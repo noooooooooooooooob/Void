@@ -104,7 +104,10 @@ func test_status_row_shows_hp_and_statuses():
 	u.add_status(st, 3, u)
 	r.set_unit(u)
 	assert_eq(r.get_node("%Hp").text, "45/45")
-	assert_string_contains(r.get_node("%Statuses").text, "출혈 3")
+	var icons: Node = r.get_node("%StatusIcons")
+	assert_eq(icons.get_child_count(), 1)
+	assert_true(icons.get_child(0) is StatusIcon)
+	assert_eq(icons.get_child(0).get_node("%Stacks").text, "3")
 
 func test_status_row_hides_empty_passive():
 	var r: UnitStatusRow = _scene("res://Scenes/ui/battle_screen/unit_status_row.tscn")
@@ -114,7 +117,27 @@ func test_status_row_hides_empty_passive():
 	st.tag = BattleTypes.StatusTag.PASSIVE
 	u.add_status(st, 0, u)
 	r.set_unit(u)
-	assert_false(r.get_node("%Statuses").text.contains("핏방울"))
+	assert_eq(r.get_node("%StatusIcons").get_child_count(), 0)
+
+func test_row_rebuilds_icons_without_leftovers():
+	var r: UnitStatusRow = _scene("res://Scenes/ui/battle_screen/unit_status_row.tscn")
+	var u := _unit()
+	u.add_status(Fixture.status("bleed"), 3, u)
+	u.add_status(Fixture.status("weak"), 1, u)
+	r.set_unit(u)
+	r.refresh()
+	r.refresh()
+	assert_eq(r.get_node("%StatusIcons").get_child_count(), 2)
+
+func test_row_show_state_uses_snapshot():
+	var r: UnitStatusRow = _scene("res://Scenes/ui/battle_screen/unit_status_row.tscn")
+	var u := _unit()
+	r.set_unit(u)
+	var st := Fixture.status("bleed")
+	r.show_state({"hp": 10, "block": 0, "stamina": 0, "statuses": [[st, 5]], "alive": true})
+	var icons: Node = r.get_node("%StatusIcons")
+	assert_eq(icons.get_child_count(), 1)
+	assert_eq(icons.get_child(0).get_node("%Stacks").text, "5")
 
 func test_float_number_frees_itself():
 	var f: FloatNumber = load("res://Scenes/ui/battle_screen/float_number.tscn").instantiate()
