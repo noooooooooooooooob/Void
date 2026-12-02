@@ -76,21 +76,22 @@ func _refresh() -> void:
 	# 3. 글
 	%Code.text = request.code
 	%Title.text = request.card_title()
-	%Title.add_theme_color_override("font_color", UiPalette.ACCENT if selected else UiPalette.TEXT)
+	# 종이 위라 잉크 글자, 고른 의뢰는 밀랍 빨강 (v7)
+	%Title.add_theme_color_override("font_color", UiPaletteV7.WAX if selected else UiPaletteV7.INK)
 	%Client.text = request.client_line()
 	%Reward.text = request.reward_text
-	# 4. 칩 (Figma: 긴급 = Rose 바탕 + Ink 글, 반복 = Teal, 본 이야기 = Accent)
+	# 4. 칩 (v7: 긴급 = 밀랍 바탕 + 양피지색 글, 반복 = 청록 잉크, 본 이야기 = 세피아)
 	var chip_text := "본편"
 	var chip_tex: Texture2D = CHIP_MAIN
-	var chip_color := UiPalette.ACCENT
+	var chip_color := UiPaletteV7.SEPIA
 	if request.urgent:
 		chip_text = "긴급"
 		chip_tex = CHIP_URGENT
-		chip_color = UiPalette.INK
+		chip_color = UiPaletteV7.PARCHMENT
 	elif request.kind == RequestData.Kind.REPEAT:
 		chip_text = "반복"
 		chip_tex = CHIP_REPEAT
-		chip_color = UiPalette.TEAL
+		chip_color = UiPaletteV7.TEAL
 	%Chip.texture = chip_tex
 	%ChipLabel.text = chip_text
 	%ChipLabel.add_theme_color_override("font_color", chip_color)

@@ -92,19 +92,19 @@ func _refresh() -> void:
 	%Badge.visible = badge_count > 0
 	%BadgeCount.text = str(badge_count)
 	%Badge.texture = amber_badge if badge_kind == BadgeKind.AMBER else rose_badge
-	# 배지 숫자 색: 빨강 배지 = 밝은 글자, 호박색 배지 = 어두운 글자 (Figma)
-	%BadgeCount.add_theme_color_override("font_color", UiPalette.INK if badge_kind == BadgeKind.AMBER else UiPalette.TEXT)
+	# 배지 숫자 색: 밀랍 봉인(빨강) = 양피지색 글자, 놋쇠 압정(호박색) = 잉크 글자 (v7)
+	%BadgeCount.add_theme_color_override("font_color", UiPaletteV7.INK if badge_kind == BadgeKind.AMBER else UiPaletteV7.PARCHMENT)
 	# 2. 선택 모양: 막대·화살표·연결선은 선택일 때만, 바탕은 마우스를 올려도 옅게
 	%SelBar.visible = selected
 	%Pointer.visible = selected
 	%Link.visible = selected
 	%SelBg.visible = selected or _hover
 	%SelBg.modulate.a = 1.0 if selected else hover_strength
-	# 3. 글 색 (Figma: 선택 = 번호·이름 Accent, 영문 Line, 상태 Text / 보통 = 번호 Dim, 이름 Text, 영문 Sub 80%, 상태 Sub)
-	%Number.add_theme_color_override("font_color", UiPalette.ACCENT if selected else UiPalette.DIM)
-	%TitleKo.add_theme_color_override("font_color", UiPalette.ACCENT if selected else UiPalette.TEXT)
-	var en := UiPalette.LINE if selected else UiPalette.SUB
+	# 3. 글 색 (v7: 선택 = 양피지 탭 위라 잉크 글자·밀랍 번호 / 보통 = 나무판 위라 양피지색 글자)
+	%Number.add_theme_color_override("font_color", UiPaletteV7.WAX if selected else UiPaletteV7.PARCHMENT_DIM)
+	%TitleKo.add_theme_color_override("font_color", UiPaletteV7.INK if selected else UiPaletteV7.PARCHMENT)
+	var en := UiPaletteV7.SEPIA if selected else UiPaletteV7.PARCHMENT_DIM
 	if not selected:
 		en.a = 0.8
 	%TitleEn.add_theme_color_override("font_color", en)
-	%Status.add_theme_color_override("font_color", UiPalette.TEXT if selected else UiPalette.SUB)
+	%Status.add_theme_color_override("font_color", UiPaletteV7.WAX if selected else UiPaletteV7.PARCHMENT_DIM)
