@@ -1,23 +1,51 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://2qra6uu2owi6"]
 
-[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_f0cg3"]
-[ext_resource type="Script" uid="uid://cbp44owk6aaov" path="res://Scripts/cards/values/missing_hp_percent_value.gd" id="2_4xegu"]
-[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_rq7eg"]
-[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_4xegu"]
+[ext_resource type="Script" path="res://Scripts/statuses/stat_modifier.gd" id="1_f0cg3"]
+[ext_resource type="Script" path="res://Scripts/statuses/status_data.gd" id="2_rq7eg"]
+[ext_resource type="Script" path="res://Scripts/statuses/status_trigger.gd" id="3_4xegu"]
+[ext_resource type="Script" path="res://Scripts/cards/card_effect.gd" id="4_hb4u7"]
+[ext_resource type="Script" path="res://Scripts/cards/effects/hp_threshold_status_effect.gd" id="5_1awp2"]
+[ext_resource type="Resource" path="res://statuses/data/frenzy.tres" id="6_v07xo"]
 
-[sub_resource type="Resource" id="Resource_hb4u7"]
-script = ExtResource("2_4xegu")
+[sub_resource type="Resource" id="Resource_13cxa"]
+script = ExtResource("5_1awp2")
+status = ExtResource("6_v07xo")
 
-[sub_resource type="Resource" id="Resource_1awp2"]
-script = ExtResource("1_f0cg3")
-amount = 0.5
-scale = SubResource("Resource_hb4u7")
+[sub_resource type="Resource" id="Resource_jsaua"]
+script = ExtResource("3_4xegu")
+event = 0
+effects = Array[ExtResource("4_hb4u7")]([SubResource("Resource_13cxa")])
+
+[sub_resource type="Resource" id="Resource_5ibea"]
+script = ExtResource("3_4xegu")
+event = 14
+effects = Array[ExtResource("4_hb4u7")]([SubResource("Resource_13cxa")])
+
+[sub_resource type="Resource" id="Resource_yl7f8"]
+script = ExtResource("3_4xegu")
+event = 15
+effects = Array[ExtResource("4_hb4u7")]([SubResource("Resource_13cxa")])
+
+[sub_resource type="Resource" id="Resource_3hftl"]
+script = ExtResource("3_4xegu")
+event = 26
+effects = Array[ExtResource("4_hb4u7")]([SubResource("Resource_13cxa")])
+
+[sub_resource type="Resource" id="Resource_gtpu5"]
+script = ExtResource("3_4xegu")
+event = 18
+effects = Array[ExtResource("4_hb4u7")]([SubResource("Resource_13cxa")])
+
+[sub_resource type="Resource" id="Resource_h2xno"]
+script = ExtResource("3_4xegu")
+event = 19
+effects = Array[ExtResource("4_hb4u7")]([SubResource("Resource_13cxa")])
 
 [resource]
 script = ExtResource("2_rq7eg")
 id = "blood_lust"
 display_name = "피의 갈망"
-description = "HP가 적을수록 ATK이 늘어나고 주는 대미지의 일정 비율 회복, 대미지의 일정 비율 혈갑으로 흡수"
+description = "HP 40% 이하면 광폭: 공격 피해 +20%, 준 피해의 10% 회복. 회복해서 40%를 넘으면 광폭 해제"
 tag = 2
 uses_stacks = false
-modifiers = Array[ExtResource("1_f0cg3")]([SubResource("Resource_1awp2")])
+triggers = Array[ExtResource("3_4xegu")]([SubResource("Resource_jsaua"), SubResource("Resource_5ibea"), SubResource("Resource_yl7f8"), SubResource("Resource_3hftl"), SubResource("Resource_gtpu5"), SubResource("Resource_h2xno")])

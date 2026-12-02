@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://b352jri0fryh"]
+
+[ext_resource type="Script" path="res://Scripts/statuses/stat_modifier.gd" id="1_6gcc6"]
+[ext_resource type="Script" path="res://Scripts/statuses/status_data.gd" id="2_mjbwl"]
+[ext_resource type="Script" path="res://Scripts/statuses/status_trigger.gd" id="3_0inhs"]
+[ext_resource type="Script" path="res://Scripts/cards/card_effect.gd" id="4_8eunn"]
+[ext_resource type="Script" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="5_m3wpw"]
+
+[sub_resource type="Resource" id="Resource_m084i"]
+script = ExtResource("5_m3wpw")
+status_id = "seal_skill"
+delta = -1
+target = 2
+
+[sub_resource type="Resource" id="Resource_sjr0t"]
+script = ExtResource("3_0inhs")
+filter = 1
+effects = Array[ExtResource("4_8eunn")]([SubResource("Resource_m084i")])
+
+[resource]
+script = ExtResource("2_mjbwl")
+id = "seal_skill"
+display_name = "봉인(스킬)"
+description = "지속 시간 동안 스킬 카드를 사용할 수 없음"
+tag = 1
+triggers = Array[ExtResource("3_0inhs")]([SubResource("Resource_sjr0t")])
+sealed_category = "skill"

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://btj2s8k3bkfa0"]
+
+[ext_resource type="Script" path="res://Scripts/statuses/stat_modifier.gd" id="1_8mu0g"]
+[ext_resource type="Script" path="res://Scripts/statuses/status_data.gd" id="2_28efy"]
+[ext_resource type="Script" path="res://Scripts/statuses/status_trigger.gd" id="3_1ypgk"]
+[ext_resource type="Script" path="res://Scripts/cards/card_effect.gd" id="4_45glh"]
+[ext_resource type="Script" path="res://Scripts/cards/values/stack_count_value.gd" id="5_j7drx"]
+[ext_resource type="Script" path="res://Scripts/cards/effects/heal_effect.gd" id="6_2fq18"]
+[ext_resource type="Script" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="7_kpib7"]
+
+[sub_resource type="Resource" id="Resource_vm7sh"]
+script = ExtResource("5_j7drx")
+status_id = "regen"
+
+[sub_resource type="Resource" id="Resource_0ogrw"]
+script = ExtResource("6_2fq18")
+multiplier = SubResource("Resource_vm7sh")
+use_flat = true
+flat = 1
+target = 2
+
+[sub_resource type="Resource" id="Resource_vyoe7"]
+script = ExtResource("7_kpib7")
+status_id = "regen"
+delta = -1
+target = 2
+
+[sub_resource type="Resource" id="Resource_46sd4"]
+script = ExtResource("3_1ypgk")
+event = 4
+filter = 1
+effects = Array[ExtResource("4_45glh")]([SubResource("Resource_0ogrw"), SubResource("Resource_vyoe7")])
+
+[resource]
+script = ExtResource("2_28efy")
+id = "regen"
+display_name = "재생"
+description = "차례 시작 시 수치만큼 HP 회복, 그 뒤 수치 1 감소"
+triggers = Array[ExtResource("3_1ypgk")]([SubResource("Resource_46sd4")])

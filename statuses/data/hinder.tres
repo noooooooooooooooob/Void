@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://oglygafn440q"]
+
+[ext_resource type="Script" path="res://Scripts/statuses/stat_modifier.gd" id="1_sjpw6"]
+[ext_resource type="Script" path="res://Scripts/statuses/status_data.gd" id="2_myk70"]
+[ext_resource type="Script" path="res://Scripts/statuses/status_trigger.gd" id="3_nlvlk"]
+[ext_resource type="Script" path="res://Scripts/cards/card_effect.gd" id="4_mhcdl"]
+[ext_resource type="Script" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="5_86itg"]
+
+[sub_resource type="Resource" id="Resource_xmbgr"]
+script = ExtResource("5_86itg")
+status_id = "hinder"
+delta = -1
+target = 2
+
+[sub_resource type="Resource" id="Resource_lgfli"]
+script = ExtResource("3_nlvlk")
+event = 6
+filter = 1
+effects = Array[ExtResource("4_mhcdl")]([SubResource("Resource_xmbgr")])
+
+[resource]
+script = ExtResource("2_myk70")
+id = "hinder"
+display_name = "방해"
+description = "다음 차례 드로우 -1장"
+tag = 1
+triggers = Array[ExtResource("3_nlvlk")]([SubResource("Resource_lgfli")])
+draw_change = -1

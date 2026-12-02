@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://crdocjtkydgfj"]
+
+[ext_resource type="Script" path="res://Scripts/statuses/stat_modifier.gd" id="1_5cipb"]
+[ext_resource type="Script" path="res://Scripts/statuses/status_data.gd" id="2_rgy57"]
+[ext_resource type="Script" path="res://Scripts/statuses/status_trigger.gd" id="3_qbpyb"]
+[ext_resource type="Script" path="res://Scripts/cards/card_effect.gd" id="4_f8fv2"]
+[ext_resource type="Script" path="res://Scripts/cards/effects/damage_effect.gd" id="5_13csx"]
+[ext_resource type="Script" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="6_vlt03"]
+
+[sub_resource type="Resource" id="Resource_a0i7k"]
+script = ExtResource("5_13csx")
+percent = 50.0
+act_as_owner = true
+target = 5
+
+[sub_resource type="Resource" id="Resource_u8cqc"]
+script = ExtResource("3_qbpyb")
+event = 14
+filter = 2
+source_attack_type = "melee"
+effects = Array[ExtResource("4_f8fv2")]([SubResource("Resource_a0i7k")])
+
+[sub_resource type="Resource" id="Resource_03dr8"]
+script = ExtResource("6_vlt03")
+status_id = "counter"
+delta = -1
+target = 2
+
+[sub_resource type="Resource" id="Resource_jv5nf"]
+script = ExtResource("3_qbpyb")
+event = 4
+filter = 1
+effects = Array[ExtResource("4_f8fv2")]([SubResource("Resource_03dr8")])
+
+[resource]
+script = ExtResource("2_rgy57")
+id = "counter"
+display_name = "반격"
+description = "지속 시간 동안 근접 공격을 받으면 공격한 적에게 ATK 50%로 반격"
+triggers = Array[ExtResource("3_qbpyb")]([SubResource("Resource_u8cqc"), SubResource("Resource_jv5nf")])

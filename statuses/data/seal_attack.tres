@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://ocl64xhp7iea"]
+
+[ext_resource type="Script" path="res://Scripts/statuses/stat_modifier.gd" id="1_8n151"]
+[ext_resource type="Script" path="res://Scripts/statuses/status_data.gd" id="2_27tyk"]
+[ext_resource type="Script" path="res://Scripts/statuses/status_trigger.gd" id="3_ex3t8"]
+[ext_resource type="Script" path="res://Scripts/cards/card_effect.gd" id="4_spahj"]
+[ext_resource type="Script" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="5_20ikx"]
+
+[sub_resource type="Resource" id="Resource_anibn"]
+script = ExtResource("5_20ikx")
+status_id = "seal_attack"
+delta = -1
+target = 2
+
+[sub_resource type="Resource" id="Resource_7y3ft"]
+script = ExtResource("3_ex3t8")
+filter = 1
+effects = Array[ExtResource("4_spahj")]([SubResource("Resource_anibn")])
+
+[resource]
+script = ExtResource("2_27tyk")
+id = "seal_attack"
+display_name = "봉인(공격)"
+description = "지속 시간 동안 공격 카드를 사용할 수 없음"
+tag = 1
+triggers = Array[ExtResource("3_ex3t8")]([SubResource("Resource_7y3ft")])
+sealed_category = "attack"
