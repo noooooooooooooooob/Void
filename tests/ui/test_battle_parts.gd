@@ -272,3 +272,15 @@ func test_unit_token_hides_color_box_when_unit_has_sprite():
 	drawn.data.battle_frames = SpriteFrames.new()
 	t.set_unit(drawn)
 	assert_false(t.get_node("%Body").visible)
+
+func test_row_reuses_icons_when_refreshing():
+	# 갱신마다 아이콘을 새로 만들면 열린 툴팁이 닫힌다 → 같은 칸을 다시 쓴다 (코드 리뷰 2026-12-02)
+	var r: UnitStatusRow = _scene("res://Scenes/ui/battle_screen/unit_status_row.tscn")
+	var u := _unit()
+	u.add_status(Fixture.status("bleed"), 3, u)
+	r.set_unit(u)
+	var first: Node = r.get_node("%StatusIcons").get_child(0)
+	u.change_stacks("bleed", 2)
+	r.refresh()
+	assert_same(r.get_node("%StatusIcons").get_child(0), first)
+	assert_eq(first.get_node("%Stacks").text, "5")

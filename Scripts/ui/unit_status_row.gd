@@ -50,17 +50,18 @@ func _render(hp: int, block: int, stamina: int, statuses: Array, alive: bool) ->
 	_hp.text = "%d/%d" % [hp, max_hp]
 	_block.text = "방어도 %d" % block
 	_stamina.text = "스태미너 %d" % stamina
-	# 상태 아이콘: 지난 칸을 지우고 다시 만든다 (remove_child 먼저 — queue_free 는 프레임 끝이라 개수가 바로 안 줄어듦)
-	for old in _status_icons.get_children():
-		_status_icons.remove_child(old)
-		old.queue_free()
+	# 상태 아이콘: 있던 칸을 다시 쓰고 모자라면 만들고 남으면 뺀다.
+	# 갱신마다 새로 만들면 마우스 아래 칸이 바뀌어 열린 툴팁이 닫히므로 (코드 리뷰 2026-12-02)
 	# 패시브인데 수치가 0 인 것(쌓기 전 핏방울 등)은 보여 줄 게 없어서 숨긴다.
-	for pair in statuses:
-		var data: StatusData = pair[0]
-		var stacks: int = pair[1]
-		if data.tag == BattleTypes.StatusTag.PASSIVE and stacks <= 0:
-			continue
-		var icon: StatusIcon = STATUS_ICON.instantiate()
-		_status_icons.add_child(icon)
-		icon.set_status(data, stacks, unit)
+	var shown := statuses.filter(func(pair): return not (pair[0].tag == BattleTypes.StatusTag.PASSIVE and pair[1] <= 0))
+	while _status_icons.get_child_count() < shown.size():
+		_status_icons.add_child(STATUS_ICON.instantiate())
+	while _status_icons.get_child_count() > shown.size():
+		# remove_child 먼저 — queue_free 는 프레임 끝이라 개수가 바로 안 줄어듦
+		var extra := _status_icons.get_child(_status_icons.get_child_count() - 1)
+		_status_icons.remove_child(extra)
+		extra.queue_free()
+	for i in shown.size():
+		var icon: StatusIcon = _status_icons.get_child(i)
+		icon.set_status(shown[i][0], shown[i][1], unit)
 	modulate.a = 1.0 if alive else 0.45

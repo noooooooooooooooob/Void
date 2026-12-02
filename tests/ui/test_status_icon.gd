@@ -81,3 +81,17 @@ func test_tooltip_with_empty_description():
 	var t := _tip(i)
 	assert_eq(t.get_node("%Title").text, "탈진 1")
 	assert_false(t.get_node("%Body").visible)
+
+func test_tooltip_removes_engine_frame():
+	# Godot 은 커스텀 툴팁을 TooltipPanel 틀(어두운 기본 상자) 안에 넣는다 → 우리 상자만 보이게 틀을 비운다
+	var i := _icon()
+	i.set_status(_data("bleed", "출혈"), 1)
+	var popup := PopupPanel.new()
+	add_child_autofree(popup)
+	popup.add_child(i._make_custom_tooltip(""))
+	assert_true(popup.get_theme_stylebox("panel") is StyleBoxEmpty)
+
+func test_tooltip_title_uses_id_when_name_empty():
+	var i := _icon()
+	i.set_status(_data("weak", "", "x"), 2)
+	assert_eq(_tip(i).get_node("%Title").text, "weak 2")

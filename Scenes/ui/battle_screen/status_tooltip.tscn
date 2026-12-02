@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://d02ujvna73uvs"]
 
+[ext_resource type="Script" uid="uid://dsvmhcp84164u" path="res://Scripts/ui/status_tooltip.gd" id="1_ftglw"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ey5x"]
 content_margin_left = 10.0
 content_margin_top = 10.0
@@ -20,6 +22,7 @@ corner_radius_bottom_left = 8
 custom_minimum_size = Vector2(220, 0)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_2ey5x")
+script = ExtResource("1_ftglw")
 
 [node name="Box" type="VBoxContainer" parent="." unique_id=817940095]
 layout_mode = 2
