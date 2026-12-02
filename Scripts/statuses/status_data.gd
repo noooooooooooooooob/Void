@@ -63,6 +63,10 @@ extends Resource
 ## 봉인: 이 분류(카드 category 값 attack 공격 / skill 스킬 / special 특수)의 카드를 쓸 수 없다. 비우면 없음.
 @export var sealed_category: String = ""
 
+@export_group("표시")
+## 상태 패널 아이콘 그림 (정사각형 권장, 32×32 칸에 맞춰 그림). 비우면 분류 색 네모 + 이름 첫 글자로 임시 표시.
+@export var icon: Texture2D
+
 @export_group("전투 이펙트")
 ## 이 상태를 가진 동안 유닛 그림 **뒤**에 반복 재생할 애니메이션 묶음 (첫 애니메이션을 튼다). 비우면 없음.
 ## 예) 혈갑: bloodswirl_behind. 수치를 쓰는 상태는 수치가 0 이 되어 사라지면 같이 사라진다.

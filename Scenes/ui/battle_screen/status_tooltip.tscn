@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://d02ujvna73uvs"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ey5x"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8627451, 0.8509804, 0.8901961, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="StatusTooltip" type="PanelContainer" unique_id=2113903088]
+custom_minimum_size = Vector2(220, 0)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2ey5x")
+
+[node name="Box" type="VBoxContainer" parent="." unique_id=817940095]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Box" unique_id=768067926]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6901961, 0.4, 0.101960786, 1)
+theme_override_font_sizes/font_size = 13
+text = "상태"
+
+[node name="Body" type="Label" parent="Box" unique_id=1003487298]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11372549, 0.105882354, 0.14117648, 1)
+theme_override_font_sizes/font_size = 12
+text = "설명"
+autowrap_mode = 3
+
+[node name="Notes" type="Label" parent="Box" unique_id=741254010]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6901961, 0.4, 0.101960786, 1)
+theme_override_font_sizes/font_size = 12
+text = "추가 설명"
+autowrap_mode = 3

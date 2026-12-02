@@ -22,6 +22,9 @@ var applier: BattleUnit:
 var stacks: int = 0
 ## 아직 붙어 있는지. 제거되면 false 가 되고, 이후 트리거는 무시된다.
 var active: bool = true
+## 추가 설명 줄: 상태가 붙은 뒤 생긴 사실 (예: 혈안 — 레벨업 때 고른 본능 카드 "본능: 송곳니").
+## 상태 아이콘 툴팁이 데이터 설명 아래에 줄마다 보여 준다. 상태가 사라지면 같이 사라진다.
+var notes: PackedStringArray = PackedStringArray()
 ## 이 상태의 트리거들이 BattleEvents 에 구독한 id. 제거할 때 전부 해제한다.
 var subscription_ids: Array[int] = []
 
