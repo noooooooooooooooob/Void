@@ -384,7 +384,10 @@ func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = n
 	# 1. 방어도가 먼저 막고, 남은 만큼 HP 가 깎인다.
 	var blocked := mini(target.block, amount)
 	target.block -= blocked
-	target.hp -= amount - blocked
+	var undying := _undying_for(target, amount - blocked)
+	target.hp -= amount - blocked if undying == null else target.hp - 1
+	if undying:
+		change_stacks(target, undying.data.id, -1)
 
 	# 2. 대상 스태미너는 막힌 양까지 포함한 전체 피해만큼 깎인다.
 	#    0 보다 컸다가 0 이 되는 순간에만 "스태미너 0" 처리를 한다 (이미 0 이면 다시 안 함).
@@ -421,6 +424,14 @@ func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = n
 		if steal > 0:
 			var lifesteal_inst := _first_with_value(actor, &"lifesteal_percent")
 			heal(actor, steal, lifesteal_inst.data if lifesteal_inst else null)
+
+
+## HP 가 loss 만큼 줄면 0 이 될 때 버티게 해 줄 불굴 상태 (prevents_death). 0 이 안 되거나 불굴이 없으면 null.
+## 쓰는 쪽이 HP 를 1 로 두고 수치를 1 줄인다.
+func _undying_for(target: BattleUnit, loss: int) -> StatusInstance:
+	if loss <= 0 or target.hp - loss > 0:
+		return null
+	return target.first_status_with(&"prevents_death")
 
 
 ## 피해 배율을 적용한 피해량: amount × (1 + 행위자 주는 피해 % 합/100) × (1 + 대상 받는 피해 % 합/100), 내림, 최소 1.
@@ -461,7 +472,13 @@ func lose_hp(target: BattleUnit, amount: int, source = null) -> void:
 	if amount <= 0 or target == null or not target.alive:
 		return
 	var lost := mini(amount, target.hp)
+	# 불굴: 피해가 아닌 HP 감소로 0 이 되어도 1 로 버틴다 (사용자 결정 2026-12-02)
+	var undying := _undying_for(target, lost)
+	if undying:
+		lost = target.hp - 1
 	target.hp -= lost
+	if undying:
+		change_stacks(target, undying.data.id, -1)
 	events.emit(BattleEvent.make(BattleTypes.Event.HP_LOST, null, target, lost, source))
 	if target.alive and target.hp <= 0:
 		_on_unit_died(target)
@@ -572,7 +589,13 @@ func use_item(item: ConsumableData, target: BattleUnit) -> bool:
 
 ## target 에 상태를 붙인다. 이미 있으면 수치를 합치고 건 유닛을 갱신한다. STATUS_APPLIED 발행.
 ## 새로 붙은 상태면 그 상태의 트리거들을 이벤트에 구독한다 (합칠 때는 다시 구독하지 않는다).
+## 면역(blocks_debuffs): 디버프면 걸지 않고 면역 수치 −1, null 반환, STATUS_APPLIED 없음 (이미 걸린 디버프의 수치 추가도 막음).
 func apply_status(target: BattleUnit, status: StatusData, stacks: int, applier: BattleUnit) -> StatusInstance:
+	if status.tag == BattleTypes.StatusTag.DEBUFF:
+		var immune := target.first_status_with(&"blocks_debuffs")
+		if immune:
+			change_stacks(target, immune.data.id, -1)
+			return null
 	var is_new := target.get_status(status.id) == null
 	var inst := target.add_status(status, stacks, applier)
 	if is_new:

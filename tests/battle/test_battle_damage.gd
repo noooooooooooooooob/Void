@@ -202,3 +202,84 @@ func test_lifesteal_heals_actor_after_damage():
 	# 상태 피해(행위자 없음)는 흡혈 없음
 	battle.apply_damage(null, target, 5, null, attacker)
 	assert_eq(attacker.hp, 60)
+
+
+# --- 불굴·면역 (2026-12-02) ---
+
+func _undying() -> StatusData:
+	var s := Fixture.status("undying")
+	s.prevents_death = true
+	s.tag = BattleTypes.StatusTag.BUFF
+	return s
+
+func _immune() -> StatusData:
+	var s := Fixture.status("immune")
+	s.blocks_debuffs = true
+	return s
+
+func _debuff(id: String) -> StatusData:
+	var s := Fixture.status(id)
+	s.tag = BattleTypes.StatusTag.DEBUFF
+	return s
+
+func test_undying_keeps_one_hp_and_spends_a_stack():
+	battle.apply_status(target, _undying(), 2, target)
+	target.hp = 10
+	battle.apply_damage(attacker, target, 50)
+	assert_eq(target.hp, 1)
+	assert_true(target.alive)
+	assert_eq(target.stacks_of("undying"), 1)
+	assert_true(_types().has(Ev.DAMAGE_TAKEN))
+
+func test_undying_also_stops_lose_hp():
+	battle.apply_status(target, _undying(), 1, target)
+	battle.lose_hp(target, 999)
+	assert_eq(target.hp, 1)
+	assert_true(target.alive)
+	assert_null(target.get_status("undying"))
+
+func test_undying_runs_out():
+	battle.apply_status(target, _undying(), 1, target)
+	battle.apply_damage(attacker, target, 500)
+	battle.apply_damage(attacker, target, 500)
+	assert_false(target.alive)
+	assert_null(target.get_status("undying"))
+
+func test_undying_and_vulnerable_use_guard():
+	var guard_unit := Fixture.unit(E, Vector2i(2, 1))
+	var units: Array[BattleUnit] = [attacker, target, guard_unit]
+	battle = Battle.new(units)
+	var guarded := Fixture.status("guarded")
+	guarded.guarded_by_applier = true
+	battle.apply_status(target, guarded, 1, guard_unit)
+	var vul := Fixture.status("vulnerable")
+	vul.damage_taken_percent = 25
+	battle.apply_status(guard_unit, vul, 1, attacker)
+	battle.apply_status(guard_unit, _undying(), 1, guard_unit)
+	guard_unit.hp = 10
+	battle.apply_damage(attacker, target, 100)
+	assert_eq(guard_unit.hp, 1)
+	assert_eq(target.hp, 100)
+
+func test_immune_blocks_one_debuff_only():
+	battle.apply_status(target, _immune(), 1, target)
+	log.clear()
+	battle.apply_status(target, _debuff("weak"), 1, attacker)
+	assert_null(target.get_status("weak"))
+	assert_null(target.get_status("immune"))
+	assert_false(log.any(func(e): return e.type == Ev.STATUS_APPLIED))
+	battle.apply_status(target, _debuff("slow"), 1, attacker)
+	assert_not_null(target.get_status("slow"))
+
+func test_immune_ignores_buffs():
+	battle.apply_status(target, _immune(), 1, target)
+	battle.apply_status(target, Fixture.status("haste"), 1, target)
+	assert_not_null(target.get_status("haste"))
+	assert_eq(target.stacks_of("immune"), 1)
+
+func test_immune_blocks_stack_increase():
+	battle.apply_status(target, _debuff("bleed"), 3, attacker)
+	battle.apply_status(target, _immune(), 2, target)
+	battle.apply_status(target, _debuff("bleed"), 2, attacker)
+	assert_eq(target.stacks_of("bleed"), 3)
+	assert_eq(target.stacks_of("immune"), 1)
