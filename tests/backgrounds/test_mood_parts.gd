@@ -75,26 +75,101 @@ const RAYS := "res://Scenes/backgrounds/parts/light_rays.tscn"
 func _beams(r: Node) -> Array:
 	return r.get_children().filter(func(c): return c is Polygon2D)
 
-func test_beams_start_at_source_and_land_at_position():
+func _near_mid(b: Polygon2D) -> Vector2:
+	return b.to_global((b.polygon[0] + b.polygon[1]) / 2)
+
+func _far_mid(b: Polygon2D) -> Vector2:
+	return b.to_global((b.polygon[3] + b.polygon[4]) / 2)
+
+# 빛줄기는 해·달에서 나오지 않는다 (2026-12-01): 화면 위 바깥(SKY_TOP_Y)에서 시작해 닿는 곳까지
+func test_beams_start_above_screen_and_land_at_position():
 	var r = load(RAYS).instantiate()
 	add_child_autofree(r)
+	r.sway_px = 0.0
+	r.pivot_height = 0.0
 	assert_true(r is MoodRays)
 	assert_true(r.is_in_group("mood_rays"))
 	r.source = Vector2(1700, 100)
 	r.has_source = true
 	for b in _beams(r):
 		var poly: PackedVector2Array = b.polygon
-		assert_eq(poly.size(), 4)
-		var near_mid: Vector2 = b.to_global((poly[0] + poly[1]) / 2)
-		var far_mid: Vector2 = b.to_global((poly[2] + poly[3]) / 2)
-		assert_almost_eq(near_mid.distance_to(Vector2(1700, 100)), 0.0, 0.5)
-		assert_almost_eq(far_mid.distance_to(b.global_position), 0.0, 0.5)
+		assert_eq(poly.size(), 6)
+		assert_almost_eq(_near_mid(b).y, MoodRays.SKY_TOP_Y, 0.5)
+		assert_almost_eq(_far_mid(b).distance_to(b.global_position), 0.0, 0.5)
 		assert_almost_eq(poly[0].distance_to(poly[1]), r.width_near, 0.5)
-		assert_almost_eq(poly[2].distance_to(poly[3]), r.width_far, 0.5)
-		assert_almost_eq(b.vertex_colors[0].a, 1.0, 0.001)
-		assert_almost_eq(b.vertex_colors[1].a, 1.0, 0.001)
-		assert_almost_eq(b.vertex_colors[2].a, 0.0, 0.001)
-		assert_almost_eq(b.vertex_colors[3].a, 0.0, 0.001)
+		assert_almost_eq(poly[3].distance_to(poly[4]), r.width_far, 0.5)
+		# 레퍼런스: 위는 거의 안 보이고 땅 가까이(PEAK_AT)가 가장 밝고 닿는 곳에서 사라짐
+		var a: Array = Array(b.vertex_colors).map(func(c): return c.a)
+		assert_almost_eq(a[0], r.beam_alpha * MoodRays.TOP_FADE, 0.001)
+		assert_almost_eq(a[1], r.beam_alpha * MoodRays.TOP_FADE, 0.001)
+		assert_almost_eq(a[2], r.beam_alpha, 0.001)
+		assert_almost_eq(a[5], r.beam_alpha, 0.001)
+		assert_almost_eq(a[3], 0.0, 0.001)
+		assert_almost_eq(a[4], 0.0, 0.001)
+		# 가장 밝은 곳은 땅 쪽 (닿는 곳에서 빔 길이의 1 - PEAK_AT)
+		var mid: Vector2 = b.to_global((poly[2] + poly[5]) / 2)
+		var beam_len := _near_mid(b).distance_to(b.global_position)
+		assert_almost_eq(mid.distance_to(b.global_position), beam_len * (1.0 - MoodRays.PEAK_AT), 0.5)
+
+# 빔이 모두 나란하고, 해·달 쪽(오른쪽 위)에서 온다
+func test_beams_parallel_from_sun_side():
+	var r = load(RAYS).instantiate()
+	add_child_autofree(r)
+	r.source = Vector2(1700, 100)
+	r.has_source = true
+	var dirs := []
+	for b in _beams(r):
+		dirs.append((_far_mid(b) - _near_mid(b)).normalized())
+	for d in dirs:
+		assert_almost_eq(d.angle_to(dirs[0]), 0.0, 0.001)
+	assert_lt(dirs[0].x, 0.0)  # 오른쪽 위에서 왼쪽 아래로
+	assert_gt(dirs[0].y, 0.0)
+
+# 해·달은 아주 높이 있다: 높이와 상관없이 옆으로 떨어진 만큼만 살짝 기운다 (2026-12-01)
+func test_light_direction_mostly_from_above():
+	# 가운데 위 → 똑바로 아래
+	assert_almost_eq(MoodRays.light_direction(Vector2(700, 0), Vector2(700, 1000), true, 12.0), Vector2.DOWN, Vector2(0.001, 0.001))
+	# 화면 너비 반만큼 왼쪽 → 최대 기울기(오른쪽 아래로), 높이가 달라도 같다
+	var d := MoodRays.light_direction(Vector2(700 - 960, 990), Vector2(700, 1000), true, 12.0)
+	assert_almost_eq(rad_to_deg(atan2(d.x, d.y)), 12.0, 0.01)
+	var d2 := MoodRays.light_direction(Vector2(700 - 960, -500), Vector2(700, 1000), true, 12.0)
+	assert_almost_eq(d2, d, Vector2(0.001, 0.001))
+	# 그보다 멀어도 최대까지만, 반만 떨어지면 반만
+	var far := MoodRays.light_direction(Vector2(-5000, 0), Vector2(700, 1000), true, 12.0)
+	assert_almost_eq(rad_to_deg(atan2(far.x, far.y)), 12.0, 0.01)
+	var half := MoodRays.light_direction(Vector2(700 + 480, 0), Vector2(700, 1000), true, 12.0)
+	assert_almost_eq(rad_to_deg(atan2(half.x, half.y)), -6.0, 0.01)
+
+# 빛줄기는 은은하게: 기본 진하기는 낮다
+func test_beams_subtle_by_default():
+	var r = load(RAYS).instantiate()
+	add_child_autofree(r)
+	assert_lt(r.beam_alpha, 0.5)
+
+# 해·달이 옆으로 가면 닿는 곳이 반대쪽으로 밀린다 (높은 틈새를 지나는 빛, 2026-12-01)
+func test_landing_shifts_with_sun():
+	var r = load(RAYS).instantiate()
+	add_child_autofree(r)
+	r.sway_px = 0.0
+	r.pivot_height = 700.0
+	r.has_source = true
+	var b := r.get_node("Beam1") as Polygon2D
+	r.source = Vector2(710, -1000)  # 빔들 가운데 바로 위
+	assert_almost_eq(_far_mid(b).distance_to(b.global_position), 0.0, 0.5)
+	r.source = Vector2(710 + 960, -1000)  # 오른쪽 → 빛은 왼쪽 아래로, 닿는 곳은 왼쪽으로
+	var expect := -700.0 * tan(deg_to_rad(r.max_tilt_deg))
+	assert_almost_eq(_far_mid(b).x - b.global_position.x, expect, 0.5)
+	assert_almost_eq(_far_mid(b).y, b.global_position.y, 0.5)
+
+# 흔들림: 빔마다 따로, 시간에 따라 바뀌고 폭 안에서
+func test_sway_differs_per_beam_and_time():
+	var r = load(RAYS).instantiate()
+	add_child_autofree(r)
+	assert_gt(r.sway_px, 0.0)
+	assert_ne(r.sway_offset(0, 3.0), r.sway_offset(1, 3.0))
+	assert_ne(r.sway_offset(0, 3.0), r.sway_offset(0, 6.0))
+	for t in [0.0, 1.3, 7.7, 30.0]:
+		assert_lte(absf(r.sway_offset(2, t)), r.sway_px + 0.001)
 
 func test_landings_kept_from_old_shape():
 	var r = load(RAYS).instantiate()
@@ -112,15 +187,6 @@ func test_no_source_points_straight_down():
 	var near_mid: Vector2 = (b.polygon[0] + b.polygon[1]) / 2
 	assert_almost_eq(near_mid.x, 0.0, 0.5)
 	assert_lt(near_mid.y, -500.0)
-
-func test_zero_length_beam_is_safe():
-	var r = load(RAYS).instantiate()
-	add_child_autofree(r)
-	r.source = (r.get_node("Beam1") as Node2D).global_position
-	r.has_source = true
-	assert_eq((r.get_node("Beam1") as Polygon2D).polygon.size(), 0)
-	r.source = Vector2(1700, 100)
-	assert_eq((r.get_node("Beam1") as Polygon2D).polygon.size(), 4)
 
 const FOG := "res://Scenes/backgrounds/parts/ground_fog.tscn"
 

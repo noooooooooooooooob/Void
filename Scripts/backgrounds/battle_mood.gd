@@ -67,7 +67,7 @@ const FILL_DISTANCE := 4000.0
 		_apply()
 
 @export_group("빛줄기")
-## 빛줄기(MoodRays, 그룹 mood_rays) 색. 빛줄기는 배경 안 보이는 해·달(SkyBody) 중 첫 번째에서 뻗는다
+## 빛줄기(MoodRays, 그룹 mood_rays) 색. 빛줄기는 화면 위 바깥에서 나란히 들어오고, 기울기만 보이는 해·달(SkyBody) 중 첫 번째 쪽을 따른다
 @export var rays_color := Color(1, 0.8, 0.55):
 	set(v):
 		rays_color = v
@@ -179,6 +179,12 @@ const FILL_DISTANCE := 4000.0
 @export var time_flows := true
 ## 하루 한 바퀴(24시간)에 걸리는 실제 시간 (초). 0 이하면 흐르지 않음
 @export_range(1.0, 3600.0, 1.0) var day_length_sec := 240.0
+## 해·달이 뜨고 지는 높이 (px, 기준 해상도 1920×1080, 위가 0). 반원 궤도의 양 끝이 이 높이의 화면 밖이다.
+## 해·달은 배경 그림 뒤라 이 높이를 산·건물 선 아래로 두면 그 뒤로 지는 것처럼 보인다
+@export_range(0.0, 1080.0, 1.0) var sky_horizon_y := 700.0:
+	set(v):
+		sky_horizon_y = v
+		_apply_time()
 
 
 ## 배경 부품 그룹 (부품 씬이 들어 있음)
@@ -229,14 +235,19 @@ func _process(delta: float) -> void:
 	time_of_day = fposmod(time_of_day + delta * 24.0 / day_length_sec, 24.0)
 
 
-## 해·달 위치. 하늘을 지나는 동안 화면 위 가장자리를 왼쪽 밖(x = -지름/2) → 오른쪽 밖(x = 화면 너비 + 지름/2) 으로 가고,
-## y = -지름/6 이라 원반의 1/3 만 화면 안에 보인다 (사용자 결정). 자기 시간이 아니면 null (안 보임)
-static func body_position(hour: float, is_moon: bool, screen: Vector2, diameter: float) -> Variant:
+## 해·달 위치. 하늘을 지나는 동안 반원(가로로 늘인 타원) 궤도를 왼쪽 → 오른쪽으로 돈다 (2026-12-01 사용자 결정, 예전 직선 대체).
+## 양 끝 = 지평선 높이 horizon_y 의 화면 밖(x = -지름/2, 화면 너비 + 지름/2), 한가운데(해 12시·달 0시) = 화면 위 가장자리
+## y = -지름/6 (원반 1/3 만 보임, 사용자 결정). 궤도 진행에 따라 각도가 고르게 돌아 끝에서는 천천히 오르내린다.
+## 자기 시간이 아니면 null (안 보임)
+static func body_position(hour: float, is_moon: bool, screen: Vector2, diameter: float, horizon_y: float) -> Variant:
 	var t := body_progress(hour, is_moon)
 	if t < 0.0:
 		return null
 	var r := diameter * 0.5
-	return Vector2(lerpf(-r, screen.x + r, t), -diameter / 6.0)
+	var top := -diameter / 6.0
+	var angle := PI * t  # 0 = 뜨는 쪽(왼쪽), PI = 지는 쪽(오른쪽)
+	var rx := screen.x * 0.5 + r
+	return Vector2(screen.x * 0.5 - cos(angle) * rx, horizon_y - sin(angle) * (horizon_y - top))
 
 
 ## 해·달이 궤도를 지나간 정도 (0~1, 왼쪽 → 오른쪽). 하늘에 없으면 -1.
@@ -262,7 +273,7 @@ func _place_sky_bodies(sun_color: Color) -> void:
 	_sky_factor = 0.0
 	for b in _parts(SKY_BODY_GROUP):
 		var body := b as SkyBody
-		var pos = body_position(time_of_day, body.is_moon, screen, body.body_size)
+		var pos = body_position(time_of_day, body.is_moon, screen, body.body_size, sky_horizon_y)
 		body.visible = pos != null
 		if pos != null:
 			body.position = pos

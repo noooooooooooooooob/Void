@@ -2,7 +2,7 @@
 class_name SkyBody
 extends Node2D
 ## 하늘의 해·달. 부품 Scenes/backgrounds/parts/sun.tscn, moon.tscn 의 루트 (같은 스크립트, 값만 다름). 그룹 mood_sky_body.
-## 배경 씬에 놓고 에디터 2D 화면에서 끌어 옮긴다. 빛줄기(MoodRays)는 BattleMood 를 거쳐 이 위치에서 뻗어 나온다
+## 배경 씬에 놓고 에디터 2D 화면에서 끌어 옮긴다. 빛줄기(MoodRays)는 BattleMood 를 거쳐 이 위치 쪽에서 비스듬히 들어온다 (해에서 직접 나오지는 않음)
 ## (보이는 해·달 중 첫 번째, 설계 docs/superpowers/specs/2026-11-27-battle-mood-sliders-design.md).
 ##
 ## 자식: Glow (Sprite2D, 더하기 헤일로) / Disc (Sprite2D, 원반). 둘 다 빛을 안 받는다 (light_mask 0, unshaded).

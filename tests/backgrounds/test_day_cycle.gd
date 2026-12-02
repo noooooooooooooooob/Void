@@ -58,21 +58,36 @@ func test_no_presets_keeps_inspector_values():
 	assert_eq(m.darkness, Color(0.1, 0.2, 0.3))
 
 
-# 해·달 궤도: 화면 위 가장자리, 원반 1/3 만 보임 (y = -지름/6)
+# 해·달 궤도: 반원(타원) — 양 끝은 지평선(horizon_y)·화면 밖, 한가운데(12시·0시)는 위 가장자리(원반 1/3 보임, y = -지름/6)
 func test_body_position_sun():
 	var s := Vector2(1920, 1080)
-	assert_eq(BattleMood.body_position(9.0, false, s, 120.0), Vector2(450, -20))
-	assert_eq(BattleMood.body_position(12.0, false, s, 120.0), Vector2(960, -20))
-	assert_null(BattleMood.body_position(0.0, false, s, 120.0))
+	assert_eq(BattleMood.body_position(12.0, false, s, 120.0, 700.0), Vector2(960, -20))
+	# 9시 = 궤도 1/4 = 45도: x = 960 - cos45*1020, y = 700 - sin45*720
+	var p: Vector2 = BattleMood.body_position(9.0, false, s, 120.0, 700.0)
+	assert_almost_eq(p.x, 960.0 - 0.70711 * 1020.0, 0.5)
+	assert_almost_eq(p.y, 700.0 - 0.70711 * 720.0, 0.5)
+	# 15시는 9시와 좌우 대칭
+	var q: Vector2 = BattleMood.body_position(15.0, false, s, 120.0, 700.0)
+	assert_almost_eq(q.x, 1920.0 - p.x, 0.5)
+	assert_almost_eq(q.y, p.y, 0.5)
+	assert_null(BattleMood.body_position(0.0, false, s, 120.0, 700.0))
 	# 궤도 양 끝(원반이 화면 밖에 완전히 나간 자리)은 하늘에 없는 것으로 (2026-11-28 리뷰: 6·18시 뒤집힘)
-	assert_null(BattleMood.body_position(6.0, false, s, 120.0))
-	assert_null(BattleMood.body_position(18.0, false, s, 120.0))
+	assert_null(BattleMood.body_position(6.0, false, s, 120.0, 700.0))
+	assert_null(BattleMood.body_position(18.0, false, s, 120.0, 700.0))
+
+
+# 궤도 끝 가까이는 지평선 높이에 가깝다 (뜨고 질 때 낮게)
+func test_body_position_low_near_ends():
+	var s := Vector2(1920, 1080)
+	var p: Vector2 = BattleMood.body_position(6.1, false, s, 120.0, 700.0)
+	assert_gt(p.y, 650.0)
+	assert_lt(p.x, 0.0)
 
 
 func test_body_position_moon():
 	var s := Vector2(1920, 1080)
-	assert_eq(BattleMood.body_position(0.0, true, s, 120.0), Vector2(960, -20))
-	assert_null(BattleMood.body_position(12.0, true, s, 120.0))
+	assert_eq(BattleMood.body_position(0.0, true, s, 120.0, 700.0), Vector2(960, -20))
+	assert_null(BattleMood.body_position(12.0, true, s, 120.0, 700.0))
 
 
 func test_time_flows():
