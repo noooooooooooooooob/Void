@@ -35,7 +35,7 @@ func effective_card(u: BattleUnit, card: CardData) -> CardData:
 
 
 ## u 가 card 를 쓸 수 있는지. "" 면 가능, 아니면 이유(UI 툴팁용):
-## "dead" 죽음 / "not_in_hand" 손패에 없음 / "sp" SP 부족 / "melee_target" 같은 행에 적 없음 /
+## "dead" 죽음 / "not_in_hand" 손패에 없음 / "sealed" 봉인된 분류 / "sp" SP 부족 / "melee_target" 같은 행에 적 없음 /
 ## "origin" 대상 지정이 잘못됨 / "cost" 추가 비용 부족 / "condition" 사용 조건 불만족
 ## origin: 원거리·아군 카드의 기준 유닛 (근접·자신 카드는 무시)
 func can_play(u: BattleUnit, card: CardData, origin: BattleUnit = null) -> String:
@@ -44,6 +44,9 @@ func can_play(u: BattleUnit, card: CardData, origin: BattleUnit = null) -> Strin
 	if not u.hand.has(card):
 		return "not_in_hand"
 	var eff := effective_card(u, card)
+	# 봉인: 그 분류(실제로 쓰는 카드 기준)의 카드는 못 쓴다
+	if u.has_seal(eff.category):
+		return "sealed"
 	if u.sp < eff.sp:
 		return "sp"
 	var target_reason := _origin_error(u, eff, origin)
@@ -110,9 +113,8 @@ func _origin_error(u: BattleUnit, eff: CardData, origin: BattleUnit) -> String:
 		"ranged":
 			if not (origin and origin.alive and origin.side != u.side):
 				return "origin"
-			# 도발: 상대 편에 도발한 유닛이 있으면 그 유닛만 지정할 수 있다.
-			var forced: Array[BattleUnit] = battle.taunters(origin.side)
-			return "" if forced.is_empty() or forced.has(origin) else "origin"
+			# 도발한 유닛이 있으면 그 유닛만, 은신한 유닛은 못 고름 (규칙은 Battle.ranged_candidates)
+			return "" if battle.ranged_candidates(origin.side).has(origin) else "origin"
 		"ally":
 			return "" if origin and origin.alive and origin.side == u.side else "origin"
 		"self":

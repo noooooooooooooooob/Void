@@ -187,3 +187,23 @@ func test_endless_empty_rounds_stop_at_limit():
 	battle.events.subscribe(Ev.ROUND_START, func(_e): starts[0] += 1)
 	assert_null(battle.next_turn())
 	assert_eq(starts[0], BattleTypes.EMPTY_ROUND_LIMIT)
+
+
+# --- 방해 (2026-12-02) ---
+
+func _hinder() -> StatusData:
+	var s := Fixture.status("hinder")
+	s.draw_change = -1
+	return s
+
+func test_hinder_reduces_ally_draw():
+	battle.start_battle()
+	battle.apply_status(me, _hinder(), 1, foe)
+	battle.begin_turn(me)
+	assert_eq(me.hand.size(), 4)
+
+func test_hinder_does_nothing_to_enemy():
+	battle.start_battle()
+	battle.apply_status(foe, _hinder(), 1, me)
+	battle.begin_turn(foe)
+	assert_eq(foe.hand.size(), 1)

@@ -158,11 +158,19 @@ func begin_turn(u: BattleUnit) -> bool:
 	if u.data.is_boss:
 		draw_boss_card(u)
 	else:
-		draw(u, u.data.draw_count if u.side == BattleTypes.Side.ALLY else 1)
+		draw(u, _draw_count(u))
 	events.emit(BattleEvent.make(BattleTypes.Event.DRAW_PHASE, u))
 	if u.alive:
 		events.emit(BattleEvent.make(BattleTypes.Event.STANDBY_PHASE, u))
 	return u.alive
+
+
+## 차례 시작에 뽑을 장수: 아군 = draw_count + 상태의 드로우 증감(방해 등) 합, 최소 0 / 일반 적 = 1.
+## 드로우 증감은 아군에게만 (사용자 결정 2026-12-02: 적은 1장 뽑기·못 쓰면 한 장 더 규칙이라 의미 없음).
+func _draw_count(u: BattleUnit) -> int:
+	if u.side != BattleTypes.Side.ALLY:
+		return 1
+	return maxi(0, u.data.draw_count + int(u.status_sum(&"draw_change")))
 
 
 ## 차례를 끝낸다: END_PHASE → 손패를 전부 버린다(장마다 CARD_DISCARDED) → TURN_END.
@@ -291,6 +299,21 @@ func taunters(side: int) -> Array[BattleUnit]:
 				out.append(u)
 				break
 	return out
+
+
+## 그 편에서 원거리 공격의 대상으로 고를 수 있는 유닛들 (플레이어 지정·적 AI 공통).
+## 1. 도발한 유닛이 있으면 그 유닛들 (은신 무시 — 도발이 먼저)
+## 2. 아니면 은신하지 않은 살아 있는 유닛들
+## 3. 그 편이 모두 은신이면 살아 있는 전원 (노션: 모두 은신이면 평소처럼 대상이 됨)
+func ranged_candidates(side: int) -> Array[BattleUnit]:
+	var forced := taunters(side)
+	if not forced.is_empty():
+		return forced
+	var out: Array[BattleUnit] = []
+	for u in living(side):
+		if not u.is_stealthed():
+			out.append(u)
+	return out if not out.is_empty() else living(side)
 
 
 ## 광역 대상: 기준 유닛(origin)의 칸에 오프셋들을 더한 칸의 유닛들.

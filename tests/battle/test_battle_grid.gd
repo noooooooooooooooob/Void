@@ -88,3 +88,68 @@ func test_living_allies_enemies():
 	assert_eq(b.enemies_of(a1), [e1] as Array[BattleUnit])
 	assert_same(b.unit_at(E, Vector2i(0, 0)), e1)
 	assert_null(b.unit_at(A, Vector2i(1, 0)))
+
+
+# --- 은신·봉인 (2026-12-02) ---
+
+func _flag_status(id: String, field: StringName, value) -> StatusData:
+	var s := Fixture.status(id)
+	s.set(field, value)
+	return s
+
+func _card(attack_type: String, category := "attack") -> CardData:
+	var c := CardData.new()
+	c.attack_type = attack_type
+	c.category = category
+	c.sp = 0
+	return c
+
+func test_stealthed_enemy_not_a_ranged_origin():
+	var a := Fixture.unit(A, Vector2i(3, 0))
+	var hidden := Fixture.unit(E, Vector2i(3, 0))
+	var seen := Fixture.unit(E, Vector2i(3, 1))
+	var b := _battle([a, hidden, seen])
+	b.apply_status(hidden, _flag_status("stealth", &"stealth", true), 1, hidden)
+	var c := _card("ranged")
+	a.hand.append(c)
+	assert_eq(b.can_play(a, c, hidden), "origin")
+	assert_eq(b.can_play(a, c, seen), "")
+
+func test_all_stealthed_still_targetable():
+	var a := Fixture.unit(A, Vector2i(3, 0))
+	var e1 := Fixture.unit(E, Vector2i(3, 0))
+	var e2 := Fixture.unit(E, Vector2i(3, 1))
+	var b := _battle([a, e1, e2])
+	for e in [e1, e2]:
+		b.apply_status(e, _flag_status("stealth", &"stealth", true), 1, e)
+	var c := _card("ranged")
+	a.hand.append(c)
+	assert_eq(b.can_play(a, c, e1), "")
+	assert_eq(b.ranged_candidates(E).size(), 2)
+
+func test_taunt_beats_stealth():
+	var a := Fixture.unit(A, Vector2i(3, 0))
+	var tank := Fixture.unit(E, Vector2i(3, 0))
+	var other := Fixture.unit(E, Vector2i(3, 1))
+	var b := _battle([a, tank, other])
+	b.apply_status(tank, _flag_status("stealth", &"stealth", true), 1, tank)
+	b.apply_status(tank, _flag_status("taunt", &"taunts", true), 1, tank)
+	assert_eq(b.ranged_candidates(E), [tank])
+
+func test_stealth_does_not_stop_melee():
+	var a := Fixture.unit(A, Vector2i(3, 0))
+	var front := Fixture.unit(E, Vector2i(3, 0))
+	var back := Fixture.unit(E, Vector2i(1, 0))
+	var b := _battle([a, front, back])
+	b.apply_status(front, _flag_status("stealth", &"stealth", true), 1, front)
+	assert_same(b.melee_target(a), front)
+
+func test_sealed_category_blocks_card():
+	var a := Fixture.unit(A, Vector2i(3, 0))
+	var b := _battle([a, Fixture.unit(E, Vector2i(3, 0))])
+	b.apply_status(a, _flag_status("seal_skill", &"sealed_category", "skill"), 1, a)
+	var skill := _card("self", "skill")
+	var atk := _card("self", "attack")
+	a.hand.append_array([skill, atk])
+	assert_eq(b.can_play(a, skill), "sealed")
+	assert_eq(b.can_play(a, atk), "")
