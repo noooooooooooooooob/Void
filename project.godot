@@ -18,8 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 StageRun="*res://Scripts/stage/stage_run.gd"
-_mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
 GameSettings="*res://Scripts/settings/game_settings.gd"
+_mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
 
 [display]
 
@@ -36,6 +36,7 @@ enabled=PackedStringArray("res://addons/board_shape_editor/plugin.cfg", "res://a
 
 [gui]
 
+timers/tooltip_delay_sec=0.1
 theme/custom="uid://duclqgolp11xj"
 
 [input]
