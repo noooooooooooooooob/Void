@@ -1,9 +1,9 @@
 class_name UiPaletteV7
 extends RefCounted
 ## v7 양피지·핀보드 팔레트 (Figma `Project Void UI Wireframes` › v7 · 양피지 핀보드 › 00-B 규칙 노트, 2026-12-02).
-## 사무소·의뢰 게시판 스크립트가 상태(선택·비활성 등)에 따라 글자색을 바꿀 때 쓴다.
-## 타이틀·메인 메뉴는 아직 v6 이라 `UiPalette` 를 그대로 쓴다.
-## 사무소 테마(`Scenes/ui/office_theme.tres`)와 같은 값을 유지한다.
+## 타이틀·메인 메뉴·사무소·의뢰 게시판 스크립트가 상태(선택·비활성 등)에 따라 글자색을 바꿀 때 쓴다.
+## 예전 v6 연보라 `UiPalette` 는 지금 쓰는 곳이 없지만 지우지 않고 남겨 둠 (2026-12-02).
+## 사무소 테마(`Scenes/ui/office_theme.tres`, 타이틀도 같이 씀)와 같은 값을 유지한다.
 
 ## 진한 잉크: 종이 위 본문·제목 글자
 const INK := Color("231a12")

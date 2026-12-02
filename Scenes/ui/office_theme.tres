@@ -2,7 +2,6 @@
 
 [ext_resource type="FontFile" uid="uid://c13si8xashwfm" path="res://Art/fonts/noto_sans_kr/noto_sans_kr_medium.otf" id="1_fhxn7"]
 [ext_resource type="FontVariation" uid="uid://csicnbyuchdyq" path="res://Art/fonts/cormorant_garamond/cormorant_garamond_semibold_italic.tres" id="2_3br7c"]
-[ext_resource type="FontFile" uid="uid://bjnijpdqh352w" path="res://Art/fonts/noto_serif_kr/noto_serif_kr_bold.otf" id="3_it4hn"]
 [ext_resource type="FontVariation" uid="uid://do6oo613uctuo" path="res://Art/fonts/ibm_plex_mono/ibm_plex_mono_medium_wide.tres" id="4_v80og"]
 [ext_resource type="FontFile" uid="uid://c4325xmxdye0y" path="res://Art/fonts/ibm_plex_mono/ibm_plex_mono_semibold.ttf" id="5_a1uy3"]
 [ext_resource type="Texture2D" uid="uid://d3606nmyptb0q" path="res://Art/ui/office/end_day_button.svg" id="6_ssjnh"]
@@ -102,25 +101,25 @@ GhostButton/styles/normal = SubResource("StyleBoxFlat_3br7c")
 GhostButton/styles/pressed = SubResource("StyleBoxFlat_v80og")
 Label/colors/font_color = Color(0.13725491, 0.101960786, 0.07058824, 1)
 LogoEn/base_type = &"Label"
-LogoEn/colors/font_color = Color(0.8, 0.722, 1, 1)
+LogoEn/colors/font_color = Color(0.6901961, 0.5411765, 0.2901961, 1)
 LogoEn/font_sizes/font_size = 50
 LogoEn/fonts/font = ExtResource("2_3br7c")
 LogoKo/base_type = &"Label"
-LogoKo/colors/font_color = Color(0.949, 0.929, 0.988, 1)
-LogoKo/colors/font_shadow_color = Color(0.6, 0.502, 1, 0.55)
+LogoKo/colors/font_color = Color(0.8627451, 0.78431374, 0.6039216, 1)
+LogoKo/colors/font_shadow_color = Color(0.078431375, 0.047058824, 0.023529412, 0.7019608)
 LogoKo/constants/shadow_offset_x = 0
 LogoKo/constants/shadow_offset_y = 0
 LogoKo/constants/shadow_outline_size = 30
 LogoKo/font_sizes/font_size = 108
-LogoKo/fonts/font = ExtResource("3_it4hn")
+LogoKo/fonts/font = ExtResource("7_3br7c")
 MenuEn/base_type = &"Label"
-MenuEn/colors/font_color = Color(0.678, 0.639, 0.8, 0.85)
+MenuEn/colors/font_color = Color(0.65882355, 0.5686275, 0.41568628, 0.8509804)
 MenuEn/font_sizes/font_size = 20
 MenuEn/fonts/font = ExtResource("2_3br7c")
 MenuKo/base_type = &"Label"
-MenuKo/colors/font_color = Color(0.949, 0.929, 0.988, 1)
+MenuKo/colors/font_color = Color(0.8627451, 0.78431374, 0.6039216, 1)
 MenuKo/font_sizes/font_size = 28
-MenuKo/fonts/font = ExtResource("3_it4hn")
+MenuKo/fonts/font = ExtResource("7_3br7c")
 MonoLabel/base_type = &"Label"
 MonoLabel/colors/font_color = Color(0.36862746, 0.2627451, 0.14901961, 1)
 MonoLabel/font_sizes/font_size = 11
