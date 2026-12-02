@@ -145,3 +145,41 @@ func test_battle_prepares_from_run_deck():
 	b.start_battle()
 	assert_eq(u.deck.size() + u.hand.size() + u.discard.size(), 2)
 	assert_eq(u.data.deck.size(), 3)
+
+
+# --- 버프 상태 (2026-12-02) ---
+
+func test_set_modifier_fixes_final_value_lowest_wins():
+	var u := _with_mods({"move": 2}, [Fixture.modifier(S.MOVE, K.FLAT, 3),
+		Fixture.modifier(S.MOVE, K.SET, 1), Fixture.modifier(S.MOVE, K.SET, 0)])
+	assert_eq(u.get_stat(S.MOVE), 0)
+
+func test_speed_never_below_one():
+	var u := _with_mods({}, [Fixture.modifier(S.SPEED, K.FLAT, -2)])
+	assert_eq(u.modified_speed(2), 1)
+	assert_eq(u.modified_speed(5), 3)
+
+func test_set_speed_fixes_rolled_speed():
+	var u := _with_mods({}, [Fixture.modifier(S.SPEED, K.SET, 1)])
+	assert_eq(u.modified_speed(9), 1)
+
+func test_status_sum_and_flags():
+	var u := Fixture.unit(BattleTypes.Side.ALLY, Vector2i.ZERO)
+	var v := Fixture.status("vulnerable")
+	v.damage_taken_percent = 25
+	var p := Fixture.status("protect")
+	p.damage_taken_percent = -25
+	p.stealth = true
+	var seal := Fixture.status("seal_skill")
+	seal.sealed_category = "skill"
+	for s in [v, p, seal]:
+		u.add_status(s, 1, u)
+	assert_eq(u.status_sum(&"damage_taken_percent"), 0.0)
+	assert_true(u.is_stealthed())
+	assert_true(u.has_seal("skill"))
+	assert_false(u.has_seal("attack"))
+	assert_null(u.first_status_with(&"prevents_death"))
+	var und := Fixture.status("undying")
+	und.prevents_death = true
+	u.add_status(und, 1, u)
+	assert_same(u.first_status_with(&"prevents_death").data, und)

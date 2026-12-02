@@ -38,6 +38,31 @@ extends Resource
 ## 이 상태를 가진 유닛이 원본 카드를 보거나 쓰면 대체 카드로 취급한다.
 @export var replacements: Dictionary = {}
 
+@export_group("전투 규칙")
+## 받는 피해 % (25 = 25% 더 받음, −25 = 25% 덜 받음). 붙은 상태들의 값을 더한다. 상태 피해(출혈 등)에도 적용.
+## 예) 취약 +25, 보호 −25. 피해 = 들어온 피해 × (1 + 주는 쪽 합/100) × (1 + 받는 쪽 합/100), 내림, 최소 1
+@export var damage_taken_percent: float = 0.0
+## 주는 피해 %. 행위자가 있는 피해(카드·반격)에만 적용 — 상태로 생긴 피해는 아무도 준 것이 아니다.
+## 예) 약화 −25, 광폭 +20
+@export var damage_dealt_percent: float = 0.0
+## 받는 회복 %. 모든 회복(카드·아이템·재생·흡혈)에 적용, 내림, 최소 1. 예) 치유 감소 −50
+@export var heal_received_percent: float = 0.0
+## 얻는 방어도 %. 모든 방어도 얻기에 적용, 내림, 최소 1. 예) 균열 −50
+@export var block_gained_percent: float = 0.0
+## 차례 시작 드로우 장수 증감 (장). 아군에게만 효과 — 적은 1장 뽑기 규칙이라 무시 (사용자 결정 2026-12-02). 예) 방해 −1
+@export var draw_change: int = 0
+## 흡혈: 주인이 준 피해(최종 피해량)의 이 % 만큼 주인이 회복한다 (내림, 0 이면 없음). 예) 광폭 10
+@export var lifesteal_percent: float = 0.0
+## 불굴: HP 가 0 이 될 때(피해든 HP 감소든) 1 로 버티고 수치 −1 (사용자 결정 2026-12-02).
+@export var prevents_death: bool = false
+## 면역: 디버프가 걸리려 할 때 막고 수치 −1. 이미 걸린 디버프의 수치 추가도 막는다.
+@export var blocks_debuffs: bool = false
+## 은신: 원거리 공격의 대상으로 고를 수 없다 (근접·광역은 그대로 맞음, 사용자 결정 2026-12-02).
+## 그 편이 모두 은신이면 평소처럼 고를 수 있고, 도발이 있으면 도발이 먼저다.
+@export var stealth: bool = false
+## 봉인: 이 분류(카드 category 값 attack 공격 / skill 스킬 / special 특수)의 카드를 쓸 수 없다. 비우면 없음.
+@export var sealed_category: String = ""
+
 @export_group("전투 이펙트")
 ## 이 상태를 가진 동안 유닛 그림 **뒤**에 반복 재생할 애니메이션 묶음 (첫 애니메이션을 튼다). 비우면 없음.
 ## 예) 혈갑: bloodswirl_behind. 수치를 쓰는 상태는 수치가 0 이 되어 사라지면 같이 사라진다.
