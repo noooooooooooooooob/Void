@@ -671,6 +671,7 @@ func _subscribe_triggers(inst: StatusInstance) -> void:
 ##          / TARGET_IS_ENEMY_OF_OWNER(이벤트 대상이 주인의 적 — 예: 핏방울은 적이 받은 출혈 피해 전부)
 ##          / APPLIER_IS_ACTOR(상태를 건 유닛이 이벤트를 일으킴 — 예: 대신 맞기는 건 유닛의 다음 차례에 끝남)
 ## 3. 출처 필터: source_status_id 가 있으면 이벤트 출처가 그 상태일 때만 (예: 핏방울은 출혈 피해에만)
+##    source_attack_type 이 있으면 출처가 그 공격 종류의 카드일 때만 (예: 반격은 근접 카드에만)
 ## 4. 실행 정보: 행위자 = 없음, 주인 = 상태를 가진 유닛, 건 유닛 = 기억만, 출처 = 상태 데이터
 ##    상태로 생긴 효과는 아무도 "준" 것이 아니다 (사용자 결정): 출혈 피해로는 누구도 스태미너를 회복하지
 ##    않고 치명도 없다. 수치 계산은 주인의 스탯으로 한다.
@@ -695,6 +696,10 @@ func _on_trigger(e: BattleEvent, inst: StatusInstance, trigger: StatusTrigger) -
 				return
 	if trigger.source_status_id != "":
 		if not (e.source is StatusData and e.source.id == trigger.source_status_id):
+			return
+	# 공격 종류 필터: 출처가 그 공격 종류의 카드일 때만 (예: 반격은 근접 카드 피해에만)
+	if trigger.source_attack_type != "":
+		if not (e.source is CardData and e.source.attack_type == trigger.source_attack_type):
 			return
 	var ctx := EffectContext.new()
 	ctx.battle = self

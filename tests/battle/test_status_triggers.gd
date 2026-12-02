@@ -252,3 +252,73 @@ func test_passive_applied_at_battle_start():
 	assert_not_null(inst)
 	assert_same(inst.applier, u)
 	assert_eq(inst.stacks, 0)  # 패시브는 수치 0 으로 시작 (쌓는 패시브가 0 부터 세도록)
+
+
+# --- 반격 (2026-12-02) ---
+
+# 반격: 근접 카드 피해를 받으면 때린 유닛에게 주인의 ATK 50% (주인이 친 공격)
+func _counter() -> StatusData:
+	var d := DamageEffect.new()
+	d.percent = 50
+	d.target = T.EVENT_ACTOR
+	d.act_as_owner = true
+	var trig := _trigger(Ev.DAMAGE_TAKEN, F.OWNER_IS_TARGET, [d])
+	trig.source_attack_type = "melee"
+	var st := Fixture.status("counter")
+	st.triggers.assign([trig])
+	return st
+
+func _attack_card(attack_type: String, area: Array[Vector2i] = []) -> CardData:
+	var c := CardData.new()
+	c.attack_type = attack_type
+	c.sp = 0
+	c.area = area
+	var d := DamageEffect.new()
+	d.percent = 10
+	c.effects.assign([d])
+	return c
+
+func test_counter_hits_melee_attacker_with_half_attack():
+	b.data.attack = 40
+	battle.apply_status(b, _counter(), 1, b)
+	var dealt := []
+	battle.events.subscribe(Ev.DAMAGE_DEALT, func(e): dealt.append(e))
+	var c := _attack_card("melee")
+	a.hand.append(c)
+	assert_true(battle.play_card(a, c))
+	assert_eq(a.hp, 80)
+	assert_same(dealt[1].actor, b)
+	assert_same(dealt[1].target, a)
+
+func test_counter_ignores_ranged_and_status_damage():
+	battle.apply_status(b, _counter(), 1, b)
+	var c := _attack_card("ranged")
+	a.hand.append(c)
+	assert_true(battle.play_card(a, c, b))
+	battle.apply_damage(null, b, 5, _bleed(), a)
+	assert_eq(a.hp, 100)
+
+func test_counter_does_not_counter_a_counter():
+	battle.apply_status(a, _counter(), 1, a)
+	battle.apply_status(b, _counter(), 1, b)
+	var c := _attack_card("melee")
+	a.hand.append(c)
+	battle.play_card(a, c)
+	assert_eq(a.hp, 95)  # b 의 반격 한 번 (공격 10 × 50%)
+	assert_eq(b.hp, 90)  # a 의 카드만
+
+func test_counter_kills_attacker_mid_card():
+	var b2 := Fixture.unit(E, Vector2i(3, 1), {"attack": 400})
+	b.data.attack = 400
+	var units: Array[BattleUnit] = [a, b, b2]
+	battle = Battle.new(units, 1)
+	battle.start_battle()
+	battle.apply_status(b, _counter(), 1, b)
+	battle.apply_status(b2, _counter(), 1, b2)
+	var c := _attack_card("melee", [Vector2i(0, 0), Vector2i(0, 1)])
+	a.hand.append(c)
+	var dealt := []
+	battle.events.subscribe(Ev.DAMAGE_DEALT, func(e): dealt.append(e))
+	assert_true(battle.play_card(a, c))
+	assert_false(a.alive)
+	assert_eq(dealt.filter(func(e): return e.actor != a).size(), 1)

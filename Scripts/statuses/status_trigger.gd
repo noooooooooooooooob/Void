@@ -17,5 +17,8 @@ extends Resource
 @export var filter: BattleTypes.Filter = BattleTypes.Filter.ANY
 ## 비어 있지 않으면, 이벤트의 출처가 이 id 의 상태일 때만 반응한다. (예: "bleed" → 출혈 피해에만)
 @export var source_status_id: String = ""
+## 비어 있지 않으면, 이벤트의 출처가 이 공격 종류(melee / ranged / ally / self)의 카드일 때만 반응한다.
+## 예) 반격: "melee" → 근접 카드 피해에만 (원거리 카드·상태 피해·반격 피해에는 안 함)
+@export var source_attack_type: String = ""
 ## 조건이 맞을 때 실행할 효과들. 카드와 같은 효과 부품을 쓴다.
 @export var effects: Array[CardEffect] = []
