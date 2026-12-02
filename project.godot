@@ -36,7 +36,7 @@ enabled=PackedStringArray("res://addons/board_shape_editor/plugin.cfg", "res://a
 
 [gui]
 
-timers/tooltip_delay_sec=0.1
+timers/tooltip_delay_sec=0.0
 theme/custom="uid://duclqgolp11xj"
 
 [input]
