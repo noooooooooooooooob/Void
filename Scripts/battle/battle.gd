@@ -366,7 +366,7 @@ func exile_card(u: BattleUnit, card: CardData) -> void:
 ## actor 는 null 일 수 있다: 상태로 생긴 피해(출혈 등)는 아무도 "준" 것이 아니다 → 스태미너 회복 없음.
 ## source 는 이벤트에 담길 출처, applier 는 상태로 생긴 피해일 때 그 상태를 건 유닛(이벤트에 기록만).
 ## crit 은 치명타였는지 — 이벤트에 표시만 한다 (화면 강조용, 수치는 부르는 쪽이 이미 반영).
-## 순서: 대신 맞기 → 방어도 → HP / 대상 스태미너 감소 / 준 쪽 스태미너 회복 / 이벤트 / 사망
+## 순서: 대신 맞기 → 피해 배율 → 방어도 → HP / 대상 스태미너 감소 / 준 쪽 스태미너 회복 / 이벤트 / 사망 / 흡혈
 func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = null, applier: BattleUnit = null, crit := false) -> void:
 	if amount <= 0 or target == null or not target.alive:
 		return
@@ -376,6 +376,10 @@ func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = n
 	if guard:
 		amount = maxi(1, floori(amount * (100.0 - guard.data.guard_reduction) / 100.0))
 		target = guard.applier
+
+	# 0-1. 피해 배율 (버프 상태 설계 2026-12-02): 주는 쪽(약화·광폭) 합과 받는 쪽(보호·취약) 합을 각각 곱한다.
+	#      행위자가 없으면(상태로 생긴 피해) 주는 쪽은 1. 내림, 최소 1.
+	amount = damage_after_modifiers(actor, target, amount)
 
 	# 1. 방어도가 먼저 막고, 남은 만큼 HP 가 깎인다.
 	var blocked := mini(target.block, amount)
@@ -410,12 +414,40 @@ func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = n
 		target.hp = 0
 		_on_unit_died(target)
 
+	# 6. 흡혈 (광폭 등): 행위자가 살아 있으면 준 피해의 lifesteal % 만큼 회복 (내림, 0 이면 없음).
+	#    상태로 생긴 피해는 행위자가 없으므로 흡혈 없음.
+	if actor != null and actor.alive:
+		var steal := floori(amount * actor.status_sum(&"lifesteal_percent") / 100.0)
+		if steal > 0:
+			var lifesteal_inst := _first_with_value(actor, &"lifesteal_percent")
+			heal(actor, steal, lifesteal_inst.data if lifesteal_inst else null)
+
+
+## 피해 배율을 적용한 피해량: amount × (1 + 행위자 주는 피해 % 합/100) × (1 + 대상 받는 피해 % 합/100), 내림, 최소 1.
+## 행위자가 없으면 주는 쪽 배율은 1 (상태로 생긴 피해는 아무도 준 것이 아님).
+func damage_after_modifiers(actor: BattleUnit, target: BattleUnit, amount: int) -> int:
+	var dealt := actor.status_sum(&"damage_dealt_percent") if actor != null else 0.0
+	var taken := target.status_sum(&"damage_taken_percent")
+	if dealt == 0.0 and taken == 0.0:
+		return amount
+	return maxi(1, floori(amount * (1.0 + dealt / 100.0) * (1.0 + taken / 100.0)))
+
+
+## 숫자 칸 field 가 0 이 아닌 u 의 첫 상태 (이벤트 출처용). 없으면 null.
+func _first_with_value(u: BattleUnit, field: StringName) -> StatusInstance:
+	for inst in u.statuses:
+		if float(inst.data.get(field)) != 0.0:
+			return inst
+	return null
+
 
 ## target 의 HP 를 amount 만큼 회복한다. 최대 HP 를 넘지 않는다.
 ## HEALED 이벤트의 amount 는 실제로 회복한 양이다.
+## 받는 회복 % (치유 감소 등)를 적용한다: 양 × (1 + 합/100), 내림, 최소 1.
 func heal(target: BattleUnit, amount: int, source = null) -> void:
 	if amount <= 0 or target == null or not target.alive:
 		return
+	amount = _scaled(amount, target.status_sum(&"heal_received_percent"))
 	var max_hp := target.get_stat(BattleTypes.Stat.HP)
 	var gained := mini(amount, max_hp - target.hp)
 	target.hp += gained
@@ -436,9 +468,11 @@ func lose_hp(target: BattleUnit, amount: int, source = null) -> void:
 
 
 ## target 이 방어도(쉴드)를 amount 만큼 얻는다. 방어도는 라운드 시작 시 초기화된다.
+## 얻는 방어도 % (균열 등)를 적용한다: 양 × (1 + 합/100), 내림, 최소 1.
 func add_block(target: BattleUnit, amount: int, source = null) -> void:
 	if amount <= 0 or target == null or not target.alive:
 		return
+	amount = _scaled(amount, target.status_sum(&"block_gained_percent"))
 	target.block += amount
 	events.emit(BattleEvent.make(BattleTypes.Event.BLOCK_GAINED, null, target, amount, source))
 
@@ -462,6 +496,13 @@ func _guard_of(actor: BattleUnit, target: BattleUnit) -> StatusInstance:
 		if inst.data.guarded_by_applier and inst.applier and inst.applier.alive and inst.applier != target:
 			return inst
 	return null
+
+
+## amount × (1 + percent/100), 내림, 최소 1. percent 가 0 이면 그대로. (회복·방어도 배율)
+func _scaled(amount: int, percent: float) -> int:
+	if percent == 0.0:
+		return amount
+	return maxi(1, floori(amount * (1.0 + percent / 100.0)))
 
 
 # --- 아이템 ---
