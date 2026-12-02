@@ -153,7 +153,7 @@ func next_turn() -> BattleUnit:
 ## 반환: 차례를 이어갈 수 있으면 true (유닛이 살아 있음). false 면 부르는 쪽이 이 차례를 건너뛴다.
 func begin_turn(u: BattleUnit) -> bool:
 	events.emit(BattleEvent.make(BattleTypes.Event.TURN_START, u))
-	u.sp = u.get_stat(BattleTypes.Stat.SP)
+	u.sp = maxi(0, u.get_stat(BattleTypes.Stat.SP))  # 쇠약 등으로 최대 SP 가 0 아래여도 SP 는 0
 	u.move_left = u.get_stat(BattleTypes.Stat.MOVE)
 	if u.data.is_boss:
 		draw_boss_card(u)
@@ -479,7 +479,8 @@ func _first_with_value(u: BattleUnit, field: StringName) -> StatusInstance:
 ## HEALED 이벤트의 amount 는 실제로 회복한 양이다.
 ## 받는 회복 % (치유 감소 등)를 적용한다: 양 × (1 + 합/100), 내림, 최소 1.
 func heal(target: BattleUnit, amount: int, source = null) -> void:
-	if amount <= 0 or target == null or not target.alive:
+	# HP 0 인 유닛은 회복하지 않는다 (사망 처리 직전의 유닛이 되살아나지 않게, 코드 리뷰 2026-12-02)
+	if amount <= 0 or target == null or not target.alive or target.hp <= 0:
 		return
 	amount = _scaled(amount, target.status_sum(&"heal_received_percent"))
 	var max_hp := target.get_stat(BattleTypes.Stat.HP)
@@ -676,7 +677,9 @@ func _subscribe_triggers(inst: StatusInstance) -> void:
 ##    상태로 생긴 효과는 아무도 "준" 것이 아니다 (사용자 결정): 출혈 피해로는 누구도 스태미너를 회복하지
 ##    않고 치명도 없다. 수치 계산은 주인의 스탯으로 한다.
 func _on_trigger(e: BattleEvent, inst: StatusInstance, trigger: StatusTrigger) -> void:
-	if not inst.active or inst.owner == null or not inst.owner.alive:
+	# HP 0 은 사망 처리 직전(피해 이벤트 도중)이라도 죽은 것으로 본다 — 치명타를 맞은 유닛이 반격·흡혈로
+	# 되살아나지 않게 (코드 리뷰 2026-12-02)
+	if not inst.active or inst.owner == null or not inst.owner.alive or inst.owner.hp <= 0:
 		return
 	match trigger.filter:
 		BattleTypes.Filter.OWNER_IS_ACTOR:

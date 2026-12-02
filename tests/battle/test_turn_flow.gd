@@ -207,3 +207,13 @@ func test_hinder_does_nothing_to_enemy():
 	battle.apply_status(foe, _hinder(), 1, me)
 	battle.begin_turn(foe)
 	assert_eq(foe.hand.size(), 1)
+
+
+func test_drained_never_makes_sp_negative():
+	me.data.max_sp = 0
+	battle.start_battle()
+	var st := Fixture.status("drained")
+	st.modifiers.assign([Fixture.modifier(BattleTypes.Stat.SP, BattleTypes.ModKind.FLAT, -1)])
+	battle.apply_status(me, st, 1, foe)
+	battle.begin_turn(me)
+	assert_eq(me.sp, 0)

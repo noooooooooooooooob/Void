@@ -458,3 +458,22 @@ func test_focus_applied_mid_turn_gives_sp_next_turn():
 	battle.begin_turn(a)
 	assert_eq(a.sp, base_sp + 1)
 	assert_null(a.get_status("focus"))
+
+
+# --- 최종 리뷰 수정 (2026-12-02) ---
+
+func test_lethally_hit_counter_holder_dies_without_countering():
+	battle.apply_status(b, _counter(), 1, b)
+	battle.apply_status(b, _frenzy(), 0, b)  # 흡혈로 되살아나면 안 됨
+	b.hp = 5
+	var c := _attack_card("melee")
+	c.effects[0].percent = 100
+	a.hand.append(c)
+	battle.play_card(a, c)
+	assert_false(b.alive)
+	assert_eq(a.hp, 100)
+
+func test_heal_does_nothing_at_zero_hp():
+	b.hp = 0
+	battle.heal(b, 10)
+	assert_eq(b.hp, 0)
