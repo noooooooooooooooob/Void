@@ -7,13 +7,25 @@ extends Resource
 ## 지금은 어떤 의뢰를 골라도 같은 1층 의뢰(랜덤 지도)가 시작된다. 고른 의뢰는 StageRun.current_request 에 남는다.
 ## 등급·지역·보상·목표는 글일 뿐이다 (자금·명성·목표 진행 시스템이 아직 없음).
 
-## 의뢰 종류. 필터 칩·카드 칩·장 줄이 이것을 본다
+## 의뢰 종류. 필터 탭·카드 칩·장 줄이 이것을 본다 (값 순서는 .tres 에 숫자로 저장되므로 바꾸지 않는다)
 enum Kind {
 	MAIN,    ## 본 이야기 (장 번호가 있음)
-	REPEAT,  ## 반복 의뢰
+	REPEAT,  ## 반복 의뢰 (끝내도 게시판에 남음)
+	SIDE,    ## 사이드 의뢰 (한 번뿐인 곁가지 의뢰, 2026-12-03)
 }
-## 게시판 필터 칩 (전체 / 본 이야기 / 반복 의뢰)
-enum Filter { ALL, MAIN, REPEAT }
+## 게시판 종류 탭 (전체 / 본편 / 사이드 / 반복, 2026-12-03 사용자 결정)
+enum Filter { ALL, MAIN, SIDE, REPEAT }
+## 게시판 수락 보기 (전체 / 수락한 것만 / 수락 안 한 것만)
+enum Show { ALL, ACCEPTED, NOT_ACCEPTED }
+## 게시판 정렬. 어느 정렬이든 수락한 의뢰가 맨 앞, 잠긴 의뢰가 맨 뒤
+enum Sort {
+	DEFAULT,     ## 긴급 → 본편(장 순서) → 사이드 → 반복 → 번호
+	DIFFICULTY,  ## 어려운 것 먼저 → 번호
+	CODE,        ## 번호 순
+	TITLE,       ## 제목 가나다 순
+}
+## 정렬 버튼에 보이는 이름 (Sort 순서)
+const SORT_NAMES := ["기본", "난이도", "번호", "제목"]
 
 ## 의뢰 번호. 카드 오른쪽 위에 보인다 ("REQ-0312"). 같은 번호는 정렬 마지막 기준
 @export var code := "REQ-0000"
@@ -52,6 +64,10 @@ enum Filter { ALL, MAIN, REPEAT }
 	set(v):
 		difficulty = clampi(v, 1, 3)
 
+@export_group("공허 지도")
+## 공허 지도 위 핀 자리 (0~1, 지도 왼쪽 위 = (0,0), 오른쪽 아래 = (1,1)). 수락한 의뢰만 지도에 핀으로 보인다
+@export var map_position := Vector2(0.5, 0.5)
+
 @export_group("잠금")
 ## 잠긴 의뢰 (스토리 진행 전). 목록 맨 뒤에 흐리게 보이고 고를 수 없다
 @export var locked := false
@@ -68,8 +84,11 @@ func card_title() -> String:
 
 ## 자세히 보기 맨 위 줄 ("CHAPTER 03  —  MAIN STORY" / "REPEATABLE  —  SIDE REQUEST")
 func chapter_line() -> String:
-	if kind == Kind.MAIN:
-		return "CHAPTER %02d  —  MAIN STORY" % chapter
+	match kind:
+		Kind.MAIN:
+			return "CHAPTER %02d  —  MAIN STORY" % chapter
+		Kind.SIDE:
+			return "ONE-OFF  —  SIDE REQUEST"
 	return "REPEATABLE  —  SIDE REQUEST"
 
 
@@ -88,25 +107,31 @@ func matches(filter: Filter) -> bool:
 	match filter:
 		Filter.MAIN:
 			return kind == Kind.MAIN
+		Filter.SIDE:
+			return kind == Kind.SIDE
 		Filter.REPEAT:
 			return kind == Kind.REPEAT
 	return true
 
 
 ## 게시판 순서로 정렬한 새 배열 (원본은 그대로).
-## 규칙(Figma 01-A 순서): 잠기지 않은 것 먼저 → 긴급 먼저 → 본 이야기 먼저(장 순서) → 번호 순
-static func sort_for_board(list: Array[RequestData]) -> Array[RequestData]:
+## 규칙: 수락한 의뢰(accepted 의 번호) 먼저 → 잠기지 않은 것 먼저 → 그다음 sort 기준 → 번호 순
+static func sort_for_board(list: Array[RequestData], accepted: PackedStringArray = PackedStringArray(), sort := Sort.DEFAULT) -> Array[RequestData]:
 	var out := list.duplicate()
-	out.sort_custom(_board_less)
+	out.sort_custom(func(a: RequestData, b: RequestData) -> bool: return _board_less(a, b, accepted, sort))
 	return out
 
 
-## list 중 filter 에 걸리는 것만 (순서 유지)
-static func filtered(list: Array[RequestData], filter: Filter) -> Array[RequestData]:
+## list 중 filter(종류 탭)와 show(수락 보기)에 걸리는 것만 (순서 유지)
+static func filtered(list: Array[RequestData], filter: Filter, show := Show.ALL, accepted: PackedStringArray = PackedStringArray()) -> Array[RequestData]:
 	var out: Array[RequestData] = []
 	for r in list:
-		if r.matches(filter):
-			out.append(r)
+		if not r.matches(filter):
+			continue
+		var on := r.code in accepted
+		if (show == Show.ACCEPTED and not on) or (show == Show.NOT_ACCEPTED and on):
+			continue
+		out.append(r)
 	return out
 
 
@@ -121,13 +146,38 @@ static func load_all(dir: String) -> Array[RequestData]:
 
 
 ## sort_for_board 의 비교: a 가 b 보다 앞이면 true
-static func _board_less(a: RequestData, b: RequestData) -> bool:
+static func _board_less(a: RequestData, b: RequestData, accepted: PackedStringArray, sort: Sort) -> bool:
+	# 1. 수락한 의뢰 먼저, 잠긴 의뢰는 맨 뒤 (어느 정렬이든)
+	var a_on := a.code in accepted
+	var b_on := b.code in accepted
+	if a_on != b_on:
+		return a_on
 	if a.locked != b.locked:
 		return not a.locked
-	if a.urgent != b.urgent:
-		return a.urgent
-	if a.kind != b.kind:
-		return a.kind == Kind.MAIN
-	if a.kind == Kind.MAIN and a.chapter != b.chapter:
-		return a.chapter < b.chapter
+	# 2. 고른 정렬 기준
+	match sort:
+		Sort.DIFFICULTY:
+			if a.difficulty != b.difficulty:
+				return a.difficulty > b.difficulty
+		Sort.TITLE:
+			if a.title != b.title:
+				return a.title < b.title
+		Sort.DEFAULT:
+			if a.urgent != b.urgent:
+				return a.urgent
+			if a.kind != b.kind:
+				return _kind_rank(a.kind) < _kind_rank(b.kind)
+			if a.kind == Kind.MAIN and a.chapter != b.chapter:
+				return a.chapter < b.chapter
+	# 3. 마지막은 번호 순
 	return a.code < b.code
+
+
+## 기본 정렬에서 종류 순서: 본편 → 사이드 → 반복
+static func _kind_rank(k: Kind) -> int:
+	match k:
+		Kind.MAIN:
+			return 0
+		Kind.SIDE:
+			return 1
+	return 2

@@ -1,0 +1,180 @@
+[gd_scene format=3 uid="uid://3infvfg4a5l6"]
+
+[ext_resource type="Theme" uid="uid://bg60h8oud1q" path="res://Scenes/ui/office_theme.tres" id="1_8cdal"]
+[ext_resource type="Script" uid="uid://dw2t3of0n8jkw" path="res://Scripts/ui/void_map.gd" id="2_f8hxx"]
+[ext_resource type="Texture2D" uid="uid://cp1hq1ur80rsi" path="res://Art/ui/requests/dossier_paper.svg" id="3_s0p7f"]
+[ext_resource type="Texture2D" uid="uid://517tfvpxr8dj" path="res://Art/ui/requests/diff_on.svg" id="4_eui2v"]
+
+[node name="VoidMap" type="Control" unique_id=1479323189]
+custom_minimum_size = Vector2(1304, 736)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1304.0
+offset_bottom = 736.0
+mouse_filter = 2
+theme = ExtResource("1_8cdal")
+script = ExtResource("2_f8hxx")
+
+[node name="MapArea" type="Control" parent="." unique_id=629861490]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 820.0
+offset_bottom = 736.0
+mouse_filter = 2
+
+[node name="MapPaper" type="TextureRect" parent="MapArea" unique_id=147768231]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("3_s0p7f")
+expand_mode = 1
+
+[node name="MapCaption" type="Label" parent="MapArea" unique_id=186694540]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 24.0
+offset_right = 32.0
+offset_bottom = 24.0
+theme_type_variation = &"MonoLabel"
+text = "VOID MAP  —  DISTRICT 07   (지도 그림 자리)"
+
+[node name="EmptyHint" type="Label" parent="MapArea" unique_id=267069620]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(0.36862746, 0.2627451, 0.14901961, 1)
+theme_override_font_sizes/font_size = 22
+text = "수락한 의뢰가 없습니다
+의뢰 게시판에서 의뢰를 수락하세요"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PinTemplate" type="Button" parent="MapArea" unique_id=929801008]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 300.0
+offset_top = 300.0
+offset_right = 300.0
+offset_bottom = 300.0
+focus_mode = 0
+theme_type_variation = &"GhostButton"
+theme_override_font_sizes/font_size = 17
+toggle_mode = true
+text = "의뢰 핀"
+icon = ExtResource("4_eui2v")
+
+[node name="Info" type="Control" parent="." unique_id=58245391]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 884.0
+offset_right = 1304.0
+offset_bottom = 736.0
+mouse_filter = 2
+
+[node name="InfoPaper" type="TextureRect" parent="Info" unique_id=1078963541]
+layout_mode = 0
+offset_left = -24.0
+offset_top = -16.0
+offset_right = 444.0
+offset_bottom = 624.0
+mouse_filter = 2
+texture = ExtResource("3_s0p7f")
+expand_mode = 1
+
+[node name="InfoChapter" type="Label" parent="Info" unique_id=299794257]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 229.0
+offset_bottom = 32.0
+theme_type_variation = &"MonoLabel"
+theme_override_colors/font_color = Color(0.49411765, 0.16470589, 0.11764706, 1)
+text = "CHAPTER 03  —  MAIN STORY"
+
+[node name="InfoTitle" type="Label" parent="Info" unique_id=1157989004]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 44.0
+offset_right = 406.0
+offset_bottom = 134.0
+theme_type_variation = &"TitleKo"
+theme_override_font_sizes/font_size = 32
+text = "의뢰 제목"
+autowrap_mode = 3
+
+[node name="Facts" type="GridContainer" parent="Info" unique_id=736555085]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 160.0
+offset_right = 436.0
+offset_bottom = 360.0
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 14
+columns = 2
+
+[node name="RegionKey" type="Label" parent="Info/Facts" unique_id=1680355695]
+layout_mode = 2
+theme_type_variation = &"MonoLabel"
+text = "지역"
+
+[node name="InfoRegion" type="Label" parent="Info/Facts" unique_id=91876177]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "-"
+
+[node name="RankKey" type="Label" parent="Info/Facts" unique_id=1311276305]
+layout_mode = 2
+theme_type_variation = &"MonoLabel"
+text = "권장 등급"
+
+[node name="InfoRank" type="Label" parent="Info/Facts" unique_id=1699923011]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "-"
+
+[node name="EnemiesKey" type="Label" parent="Info/Facts" unique_id=490114314]
+layout_mode = 2
+theme_type_variation = &"MonoLabel"
+text = "적 정보"
+
+[node name="InfoEnemies" type="Label" parent="Info/Facts" unique_id=1877218246]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "-"
+
+[node name="RewardKey" type="Label" parent="Info/Facts" unique_id=1007444940]
+layout_mode = 2
+theme_type_variation = &"MonoLabel"
+text = "보상"
+
+[node name="InfoReward" type="Label" parent="Info/Facts" unique_id=1149287421]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "-"
+
+[node name="EnterButton" type="Button" parent="Info" unique_id=577776725]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 640.0
+offset_right = 420.0
+offset_bottom = 712.0
+focus_mode = 0
+theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 24
+text = "공허로 진입  →"
+
+[node name="Divider" type="ColorRect" parent="." unique_id=578880440]
+layout_mode = 0
+offset_left = 852.0
+offset_right = 853.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.36862746, 0.2627451, 0.14901961, 0.2509804)

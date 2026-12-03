@@ -25,6 +25,8 @@ const DIFF_OFF := preload("res://Art/ui/requests/diff_off.svg")
 var request: RequestData
 ## 지금 선택된 카드인지 (set_selected 로 바꾼다)
 var selected := false
+## 수락해 둔 의뢰인지 (set_accepted 로 바꾼다). 왼쪽 띠 + "수락함" 꼬리표가 보인다 (2026-12-03)
+var accepted := false
 
 var _normal_height := 146.0  # 씬에 놓인 보통 카드 높이
 
@@ -53,6 +55,12 @@ func set_selected(on: bool) -> void:
 	_refresh()
 
 
+## 수락 표시를 켜고 끈다
+func set_accepted(on: bool) -> void:
+	accepted = on
+	_refresh()
+
+
 ## 지금 값으로 화면을 맞춘다
 func _refresh() -> void:
 	if request == null:
@@ -69,6 +77,9 @@ func _refresh() -> void:
 		n.visible = not locked
 	for n in [%LockedTitle, %LockedHint, %LockedLabel]:
 		n.visible = locked
+	# 수락 표시 (잠긴 의뢰는 수락할 수 없음)
+	%AcceptedBar.visible = accepted and not locked
+	%AcceptedTag.visible = accepted and not locked
 	if locked:
 		%LockedTitle.text = request.card_title()
 		%LockedHint.text = request.unlock_hint
@@ -92,6 +103,8 @@ func _refresh() -> void:
 		chip_text = "반복"
 		chip_tex = CHIP_REPEAT
 		chip_color = UiPaletteV7.TEAL
+	elif request.kind == RequestData.Kind.SIDE:
+		chip_text = "사이드"
 	%Chip.texture = chip_tex
 	%ChipLabel.text = chip_text
 	%ChipLabel.add_theme_color_override("font_color", chip_color)

@@ -77,3 +77,29 @@ func test_load_all_from_dir():
 	assert_eq(list.size(), 4, "예시 의뢰 4개")
 	assert_eq(list[0].code, "REQ-0312", "긴급 3장이 맨 앞")
 	assert_true(list[list.size() - 1].locked, "잠긴 4장이 맨 뒤")
+
+func test_side_kind_filter_and_chapter_line():
+	var side := _req("S", RequestData.Kind.SIDE)
+	assert_true(side.matches(RequestData.Filter.SIDE))
+	assert_false(side.matches(RequestData.Filter.REPEAT))
+	assert_eq(side.chapter_line(), "ONE-OFF  —  SIDE REQUEST")
+
+func test_default_sort_accepted_first_then_main_side_repeat():
+	var list: Array[RequestData] = [_req("R1"), _req("S1", RequestData.Kind.SIDE), _req("M1", RequestData.Kind.MAIN, 1), _req("R2")]
+	assert_eq(_codes(RequestData.sort_for_board(list)), ["M1", "S1", "R1", "R2"])
+	assert_eq(_codes(RequestData.sort_for_board(list, PackedStringArray(["R2"]))), ["R2", "M1", "S1", "R1"])
+
+func test_sort_by_difficulty_and_title_keep_accepted_first():
+	var a := _req("A"); a.difficulty = 1; a.title = "다"
+	var b := _req("B"); b.difficulty = 3; b.title = "가"
+	var c := _req("C"); c.difficulty = 2; c.title = "나"
+	var list: Array[RequestData] = [a, b, c]
+	assert_eq(_codes(RequestData.sort_for_board(list, PackedStringArray(), RequestData.Sort.DIFFICULTY)), ["B", "C", "A"])
+	assert_eq(_codes(RequestData.sort_for_board(list, PackedStringArray(), RequestData.Sort.TITLE)), ["B", "C", "A"])
+	assert_eq(_codes(RequestData.sort_for_board(list, PackedStringArray(["A"]), RequestData.Sort.DIFFICULTY)), ["A", "B", "C"])
+
+func test_filtered_by_accepted_view():
+	var list: Array[RequestData] = [_req("A"), _req("B"), _req("C")]
+	var on := PackedStringArray(["B"])
+	assert_eq(_codes(RequestData.filtered(list, RequestData.Filter.ALL, RequestData.Show.ACCEPTED, on)), ["B"])
+	assert_eq(_codes(RequestData.filtered(list, RequestData.Filter.ALL, RequestData.Show.NOT_ACCEPTED, on)), ["A", "C"])

@@ -21,16 +21,17 @@ offset_right = 1304.0
 offset_bottom = 736.0
 mouse_filter = 2
 script = ExtResource("1_k82qj")
+chip_padding = 18.0
 
 [node name="Filters" type="HBoxContainer" parent="." unique_id=336365287]
 unique_name_in_owner = true
 layout_mode = 0
-offset_right = 300.0
-offset_bottom = 25.0
-theme_override_constants/separation = 8
+offset_right = 520.0
+offset_bottom = 40.0
+theme_override_constants/separation = 10
 
 [node name="FilterAll" type="NinePatchRect" parent="Filters" unique_id=277178602]
-custom_minimum_size = Vector2(52, 25)
+custom_minimum_size = Vector2(80, 40)
 layout_mode = 2
 mouse_filter = 0
 mouse_default_cursor_shape = 2
@@ -42,15 +43,15 @@ patch_margin_bottom = 6
 
 [node name="Label" type="Label" parent="Filters/FilterAll" unique_id=1020352429]
 layout_mode = 0
-offset_left = 10.0
-offset_top = 3.0
-offset_right = 10.0
-offset_bottom = 3.0
-theme_override_font_sizes/font_size = 12
+offset_left = 18.0
+offset_top = 7.0
+offset_right = 51.0
+offset_bottom = 36.0
+theme_override_font_sizes/font_size = 19
 text = "전체 4"
 
 [node name="FilterMain" type="NinePatchRect" parent="Filters" unique_id=1693949281]
-custom_minimum_size = Vector2(67, 25)
+custom_minimum_size = Vector2(80, 40)
 layout_mode = 2
 mouse_filter = 0
 mouse_default_cursor_shape = 2
@@ -62,15 +63,35 @@ patch_margin_bottom = 6
 
 [node name="Label" type="Label" parent="Filters/FilterMain" unique_id=1752611715]
 layout_mode = 0
-offset_left = 10.0
-offset_top = 3.0
-offset_right = 10.0
-offset_bottom = 3.0
-theme_override_font_sizes/font_size = 12
+offset_left = 18.0
+offset_top = 7.0
+offset_right = 66.0
+offset_bottom = 36.0
+theme_override_font_sizes/font_size = 19
 text = "본 이야기"
 
+[node name="FilterSide" type="NinePatchRect" parent="Filters" unique_id=1725511768]
+custom_minimum_size = Vector2(80, 40)
+layout_mode = 2
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+texture = ExtResource("2_um1fq")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+
+[node name="Label" type="Label" parent="Filters/FilterSide" unique_id=407375554]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 7.0
+offset_right = 66.0
+offset_bottom = 36.0
+theme_override_font_sizes/font_size = 19
+text = "사이드"
+
 [node name="FilterRepeat" type="NinePatchRect" parent="Filters" unique_id=984047647]
-custom_minimum_size = Vector2(67, 25)
+custom_minimum_size = Vector2(80, 40)
 layout_mode = 2
 mouse_filter = 0
 mouse_default_cursor_shape = 2
@@ -82,19 +103,81 @@ patch_margin_bottom = 6
 
 [node name="Label" type="Label" parent="Filters/FilterRepeat" unique_id=1253259874]
 layout_mode = 0
-offset_left = 10.0
-offset_top = 3.0
-offset_right = 10.0
-offset_bottom = 3.0
-theme_override_font_sizes/font_size = 12
+offset_left = 18.0
+offset_top = 7.0
+offset_right = 66.0
+offset_bottom = 36.0
+theme_override_font_sizes/font_size = 19
 text = "반복 의뢰"
 
-[node name="CardList" type="VBoxContainer" parent="." unique_id=862799471]
+[node name="ShowButtons" type="HBoxContainer" parent="." unique_id=2050803370]
 unique_name_in_owner = true
 layout_mode = 0
-offset_top = 44.0
+offset_top = 54.0
+offset_right = 360.0
+offset_bottom = 90.0
+theme_override_constants/separation = 6
+
+[node name="ShowAll" type="Button" parent="ShowButtons" unique_id=908457983]
+custom_minimum_size = Vector2(100, 36)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"GhostButton"
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+text = "모두"
+
+[node name="ShowAccepted" type="Button" parent="ShowButtons" unique_id=1898613984]
+custom_minimum_size = Vector2(100, 36)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"GhostButton"
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+text = "수락함"
+
+[node name="ShowOpen" type="Button" parent="ShowButtons" unique_id=1062808512]
+custom_minimum_size = Vector2(100, 36)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"GhostButton"
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+text = "미수락"
+
+[node name="SortButton" type="Button" parent="." unique_id=865761385]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 370.0
+offset_top = 54.0
 offset_right = 520.0
-offset_bottom = 664.0
+offset_bottom = 90.0
+tooltip_text = "누를 때마다 다음 정렬 (기본 → 난이도 → 번호 → 제목)"
+focus_mode = 0
+theme_type_variation = &"GhostButton"
+theme_override_font_sizes/font_size = 16
+text = "정렬: 기본  ▾"
+
+[node name="CardScroll" type="ScrollContainer" parent="." unique_id=614472653]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -24.0
+offset_top = 98.0
+offset_right = 564.0
+offset_bottom = 736.0
+horizontal_scroll_mode = 0
+
+[node name="CardMargin" type="MarginContainer" parent="CardScroll" unique_id=614396311]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="CardList" type="VBoxContainer" parent="CardScroll/CardMargin" unique_id=862799471]
+unique_name_in_owner = true
+layout_mode = 2
 theme_override_constants/separation = 14
 
 [node name="Divider" type="ColorRect" parent="." unique_id=104893520]

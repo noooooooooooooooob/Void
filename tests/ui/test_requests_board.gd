@@ -1,5 +1,5 @@
 extends GutTest
-# 의뢰 게시판 (v6 01-A): 처음 선택, 필터, 잠김 건너뛰기, 키 이동, 수락·지도 시그널, 자세히 글.
+# 의뢰 게시판 (메일함식, 2026-12-03): 처음 선택, 종류 탭·수락 보기·정렬, 잠김 건너뛰기, 키 이동, 수락 켜고 끄기, 지도 시그널, 자세히 글.
 
 const SCENE := "res://Scenes/ui/office_screen/requests_board.tscn"
 
@@ -24,9 +24,15 @@ func _list() -> Array[RequestData]:
 		_req("B"),
 	]
 
+const RUN_SCRIPT := preload("res://Scripts/stage/stage_run.gd")
+
+var run: Node
+
 func _board(list := _list()) -> RequestsBoard:
 	var b: RequestsBoard = load(SCENE).instantiate()
 	add_child_autofree(b)
+	run = autofree(RUN_SCRIPT.new())
+	b.set_run(run)
 	b.set_requests(list)
 	return b
 
@@ -74,7 +80,7 @@ func test_chip_texts():
 	var labels := []
 	for chip in b.get_node("%Filters").get_children():
 		labels.append(chip.get_child(0).text)
-	assert_eq(labels, ["전체 4", "본 이야기", "반복 의뢰"])
+	assert_eq(labels, ["전체 4", "본편", "사이드", "반복"])
 
 func test_locked_cannot_be_selected():
 	var b := _board()
@@ -101,19 +107,69 @@ func test_keys_move_and_skip_locked_and_stop_at_ends():
 	b.move_selection(-1)
 	assert_eq(b.selected.code, "A", "위 끝에서 멈춤")
 
-func test_accept_emits_selected():
+func test_accept_key_toggles_accepted_mark():
 	var b := _board()
-	watch_signals(b)
 	b._unhandled_input(_key(KEY_E))
-	assert_signal_emitted_with_parameters(b, "accepted", [b.requests[0]])
+	assert_eq(Array(run.accepted_codes), ["A"])
+	assert_true(b._cards[0].get_node("%AcceptedTag").visible, "수락 꼬리표")
+	assert_eq(b.get_node("%AcceptButton/Label").text, "수락 취소")
+	b._unhandled_input(_key(KEY_E))
+	assert_eq(Array(run.accepted_codes), [])
+	assert_eq(b.get_node("%AcceptButton/Label").text, "의뢰 수락")
 
-func test_accept_button_and_map_button():
+func test_accepted_come_first_and_stay_selected():
+	var b := _board()
+	b.select(b.requests[2])  # C
+	b.accept()
+	assert_eq(_codes(b.visible_requests()), ["C", "A", "B", "D"])
+	assert_eq(b.selected.code, "C")
+	assert_true(b._cards[0].get_node("%AcceptedBar").visible)
+	assert_false(b._cards[1].get_node("%AcceptedBar").visible)
+
+func test_view_accepted_and_not_accepted():
+	var b := _board()
+	b.select(b.requests[1])  # B
+	b.accept()
+	b.set_view(RequestData.Show.ACCEPTED)
+	assert_eq(_codes(b.visible_requests()), ["B"])
+	b.set_view(RequestData.Show.NOT_ACCEPTED)
+	assert_eq(_codes(b.visible_requests()), ["A", "C", "D"])
+	var texts := []
+	for btn in b.get_node("%ShowButtons").get_children():
+		texts.append(btn.text)
+	assert_eq(texts, ["모두 4", "수락함 1", "미수락 3"])
+	assert_true(b.get_node("%ShowButtons").get_child(2).button_pressed)
+
+func test_sort_button_cycles():
+	var b := _board()
+	b.requests[2].difficulty = 3  # C
+	b.get_node("%SortButton").pressed.emit()
+	assert_eq(b.sort, RequestData.Sort.DIFFICULTY)
+	assert_eq(b.get_node("%SortButton").text, "정렬: 난이도  ▾")
+	assert_eq(_codes(b.visible_requests())[0], "C")
+	for i in 3:
+		b.get_node("%SortButton").pressed.emit()
+	assert_eq(b.sort, RequestData.Sort.DEFAULT, "한 바퀴 돌면 기본")
+
+func test_side_filter():
+	var side := _req("S", RequestData.Kind.SIDE)
+	var list := _list()
+	list.append(side)
+	var b := _board(list)
+	b.set_filter(RequestData.Filter.SIDE)
+	assert_eq(_codes(b.visible_requests()), ["S"])
+	assert_eq(b._cards[0].get_node("%ChipLabel").text, "사이드")
+
+func test_cards_sit_in_scroll():
+	var b := _board()
+	assert_true(b.get_node("%CardScroll") is ScrollContainer)
+	assert_true(b.get_node("%CardScroll").is_ancestor_of(b._cards[0]))
+
+func test_map_button_sends_selected():
 	var b := _board()
 	watch_signals(b)
-	b.get_node("%AcceptButton").pressed.emit()
-	assert_signal_emitted(b, "accepted")
 	b.get_node("%MapButton").pressed.emit()
-	assert_signal_emitted(b, "map_requested")
+	assert_signal_emitted_with_parameters(b, "map_requested", [b.selected])
 
 func test_detail_shows_selected_request():
 	var b := _board()
