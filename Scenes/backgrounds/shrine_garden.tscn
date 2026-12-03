@@ -19,8 +19,8 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2gk7c"]
 resource_local_to_scene = true
 shader = ExtResource("2_s5611")
-shader_parameter/haze = Color(0.31725, 0.3646, 0.60575, 1)
-shader_parameter/amount = 0.4
+shader_parameter/haze = Color(0.9791667, 0.63666666, 0.44333336, 1)
+shader_parameter/amount = 0.3416666666666667
 shader_parameter/blur = 1.5
 
 [node name="ShrineGarden" type="Control" unique_id=1773737141]
@@ -33,42 +33,42 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="BattleMood" parent="." unique_id=1230135772 instance=ExtResource("1_v8p1j")]
-darkness = Color(0.2845, 0.323, 0.523, 1)
-sky_top = Color(0.0269, 0.0346, 0.0938, 1)
-sky_bottom = Color(0.1345, 0.14955, 0.27875, 1)
-fill_color = Color(0.7115, 0.77655, 1, 1)
-fill_energy = 0.877
-light_scale = 1.4655
-halo_scale = 1.277
-rays_color = Color(0.75575, 0.84425, 1, 1)
-rays_strength = 0.24425
-fog_color = Color(0.45575, 0.5154, 0.74425, 1)
-fog_density = 0.3
-vignette = 0.6385
-split_tone = 0.6884999999999999
-bloom = 0.977
-bloom_threshold = 0.8115000000000001
+darkness = Color(0.95416665, 0.76, 0.62833333, 1)
+sky_top = Color(0.25, 0.22083333, 0.4375, 1)
+sky_bottom = Color(0.9791667, 0.62083334, 0.39999998, 1)
+fill_color = Color(1, 0.72249997, 0.48749998, 1)
+fill_energy = 0.48333333333333334
+light_scale = 0.9416666666666667
+halo_scale = 0.9416666666666667
+rays_color = Color(1, 0.8125, 0.5708333, 1)
+rays_strength = 0.37916666666666665
+fog_color = Color(0.7125, 0.53166664, 0.48916665, 1)
+fog_density = 0.23916666666666667
+vignette = 0.43333333333333335
+split_tone = 0.575
+bloom = 0.7666666666666667
+bloom_threshold = 0.9166666666666667
 haze_targets = Array[NodePath]([NodePath("../FarLayer")])
-haze_color = Color(0.31725, 0.3646, 0.60575, 1)
-haze_amount = 0.4
+haze_color = Color(0.9791667, 0.63666666, 0.44333336, 1)
+haze_amount = 0.3416666666666667
 haze_material = SubResource("ShaderMaterial_2gk7c")
-shadow_color = Color(0.02345, 0.03, 0.1023, 0.26725)
-shadow_length = 0.8115000000000001
-shadow_fade = 0.6884999999999999
+shadow_color = Color(0.0775, 0.031666666, 0.06333333, 0.6041667)
+shadow_length = 0.95
+shadow_fade = 0.4916666666666667
 shadow_tilt = 1.5
 presets = Array[ExtResource("3_tj34o")]([ExtResource("4_20d21"), ExtResource("5_20d21"), ExtResource("6_v1g0x"), ExtResource("7_2gk7c")])
-time_of_day = 23.54
+time_of_day = 17.5
 day_length_sec = 44.0
 sky_horizon_y = 173.0
 
 [node name="Sun" parent="." unique_id=662062533 instance=ExtResource("4_tj34o")]
-visible = false
-position = Vector2(1943.4866, 172.05316)
-body_color = Color(1, 0.5, 0.3, 1)
+position = Vector2(1935.086, 149.39651)
+body_color = Color(1, 0.76666665, 0.47916666, 1)
 body_size = 47.0
 glow_strength = 1.0
 
 [node name="Moon" parent="." unique_id=1525796647 instance=ExtResource("4_5wf45")]
+visible = false
 position = Vector2(839.86316, -11.983785)
 
 [node name="FarLayer" type="TextureRect" parent="." unique_id=1759906676]
@@ -92,7 +92,7 @@ expand_mode = 1
 stretch_mode = 6
 
 [node name="LightRays" parent="." unique_id=956297431 instance=ExtResource("5_s5611")]
-modulate = Color(0.75575, 0.84425, 1, 0.24425)
+modulate = Color(1, 0.8125, 0.5708333, 0.1579861)
 width_near = 90.0
 width_far = 858.0
 max_tilt_deg = 30.0
@@ -100,16 +100,16 @@ beam_alpha = 0.17
 
 [node name="LanternL" parent="." unique_id=2021930565 instance=ExtResource("5_tj34o")]
 position = Vector2(143.5, 465.1)
-energy = 1.4655
+energy = 0.94166666
 brightness = 1.0
 
 [node name="LanternR" parent="." unique_id=2071396968 instance=ExtResource("5_tj34o")]
 position = Vector2(1791, 459)
-energy = 1.4655
+energy = 0.94166666
 brightness = 1.0
 
 [node name="GroundFog" parent="." unique_id=886416631 instance=ExtResource("6_5wf45")]
-modulate = Color(0.45575, 0.5154, 0.74425, 0.3)
+modulate = Color(0.7125, 0.53166664, 0.48916665, 0.23916666)
 instance_shader_parameters/speed = 0.01
 position = Vector2(0, 700)
 
