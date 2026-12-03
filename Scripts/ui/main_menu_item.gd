@@ -72,10 +72,11 @@ func _refresh() -> void:
 	%SelBg.visible = sel
 	%SelBar.visible = sel
 	%Arrow.visible = sel
-	# 2. 글 색 (Figma: 선택 = 번호·이름 Accent, 영문 Line / 보통 = 번호 Dim, 이름 Text, 영문 Sub)
-	%Number.add_theme_color_override("font_color", UiPalette.ACCENT if sel else UiPalette.DIM)
-	%TitleKo.add_theme_color_override("font_color", UiPalette.ACCENT if sel else UiPalette.TEXT)
-	var en := UiPalette.LINE if sel else UiPalette.SUB
+	# 2. 글 색 (v7, 사무소 레일과 같은 규칙: 선택 = 양피지 띠 위라 번호 밀랍·이름 잉크·영문 세피아
+	#    / 보통 = 어두운 바탕 위라 번호·영문 바랜 양피지, 이름 양피지)
+	%Number.add_theme_color_override("font_color", UiPaletteV7.WAX if sel else UiPaletteV7.PARCHMENT_DIM)
+	%TitleKo.add_theme_color_override("font_color", UiPaletteV7.INK if sel else UiPaletteV7.PARCHMENT)
+	var en := UiPaletteV7.SEPIA if sel else UiPaletteV7.PARCHMENT_DIM
 	en.a = 0.85
 	%TitleEn.add_theme_color_override("font_color", en)
 	# 3. 비활성은 줄 전체를 흐리게

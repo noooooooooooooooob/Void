@@ -27,7 +27,7 @@ offset_top = 8.0
 offset_right = 1392.0
 offset_bottom = 936.0
 mouse_filter = 2
-border_color = Color(0.702, 0.631, 0.878, 0.25)
+border_color = Color(0.36862746, 0.2627451, 0.14901961, 0.2509804)
 editor_only = false
 
 [node name="Number" type="Label" parent="." unique_id=1877651015]
@@ -37,7 +37,7 @@ offset_left = 48.0
 offset_top = 40.0
 offset_right = 48.0
 offset_bottom = 40.0
-theme_override_colors/font_color = Color(0.8, 0.722, 1, 1)
+theme_override_colors/font_color = Color(0.49411765, 0.16470589, 0.11764706, 1)
 theme_override_fonts/font = ExtResource("2_srnt5")
 theme_override_font_sizes/font_size = 15
 text = "No.01"
@@ -103,7 +103,7 @@ offset_top = 140.0
 offset_right = 1352.0
 offset_bottom = 141.0
 mouse_filter = 2
-color = Color(0.702, 0.631, 0.878, 0.4)
+color = Color(0.36862746, 0.2627451, 0.14901961, 0.4)
 
 [node name="Content" type="MarginContainer" parent="." unique_id=1092120733]
 unique_name_in_owner = true

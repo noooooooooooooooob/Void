@@ -14,6 +14,7 @@ script = ExtResource("1_byyk4")
 
 [node name="SelBg" type="TextureRect" parent="." unique_id=1354670817]
 unique_name_in_owner = true
+visible = false
 layout_mode = 0
 offset_right = 440.0
 offset_bottom = 64.0
@@ -23,14 +24,16 @@ expand_mode = 1
 
 [node name="SelBar" type="ColorRect" parent="." unique_id=1652215269]
 unique_name_in_owner = true
+visible = false
 layout_mode = 0
 offset_right = 4.0
 offset_bottom = 64.0
 mouse_filter = 2
-color = Color(0.8, 0.722, 1, 1)
+color = Color(0.49411765, 0.16470589, 0.11764706, 1)
 
 [node name="Arrow" type="TextureRect" parent="." unique_id=1895337833]
 unique_name_in_owner = true
+visible = false
 layout_mode = 0
 offset_left = 448.0
 offset_top = 22.0
@@ -47,6 +50,7 @@ offset_top = 22.0
 offset_right = 20.0
 offset_bottom = 22.0
 theme_type_variation = &"MonoNumber"
+theme_override_colors/font_color = Color(0.65882355, 0.5686275, 0.41568628, 1)
 text = "01"
 
 [node name="Titles" type="HBoxContainer" parent="." unique_id=231269226]
@@ -62,11 +66,13 @@ theme_override_constants/separation = 12
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"MenuKo"
-text = "이어하기"
+theme_override_colors/font_color = Color(0.8627451, 0.78431374, 0.6039216, 1)
+text = "메뉴"
 
 [node name="TitleEn" type="Label" parent="Titles" unique_id=1926315768]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 8
 theme_type_variation = &"MenuEn"
-text = "Continue"
+theme_override_colors/font_color = Color(0.65882355, 0.5686275, 0.41568628, 0.85)
+text = "Menu"

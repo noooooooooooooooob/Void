@@ -144,17 +144,17 @@ func _refresh_selection() -> void:
 	_refresh_detail()
 
 
-## 필터 칩 글·그림 (고른 칩 = 꽉 찬 연보라 + Ink 글)
+## 필터 칩 글·그림 (v7: 고른 칩 = 밀랍 빨강 꼬리표 + 양피지색 글, 나머지 = 종이 꼬리표 + 잉크 글)
 func _refresh_chips() -> void:
 	var chips := _chips()
 	var texts := ["전체 %d" % requests.size(), "본 이야기", "반복 의뢰"]
 	var idle_tex: Array[Texture2D] = [CHIP_MAIN, CHIP_MAIN, CHIP_REPEAT]
-	var idle_color: Array[Color] = [UiPalette.ACCENT, UiPalette.ACCENT, UiPalette.TEAL]
+	var idle_color: Array[Color] = [UiPaletteV7.SEPIA, UiPaletteV7.SEPIA, UiPaletteV7.TEAL]
 	for i in chips.size():
 		var on := i == filter
 		var label: Label = chips[i].get_child(0)
 		label.text = texts[i]
-		label.add_theme_color_override("font_color", UiPalette.INK if on else idle_color[i])
+		label.add_theme_color_override("font_color", UiPaletteV7.PARCHMENT if on else idle_color[i])
 		chips[i].texture = CHIP_FILLED if on else idle_tex[i]
 		chips[i].custom_minimum_size.x = label.get_minimum_size().x + chip_padding * 2
 
