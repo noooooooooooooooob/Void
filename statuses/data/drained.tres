@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://n4ewn6gh5ag2"]
+
+[ext_resource type="Script" path="res://Scripts/statuses/stat_modifier.gd" id="1_li1w5"]
+[ext_resource type="Script" path="res://Scripts/statuses/status_data.gd" id="2_b0sbn"]
+[ext_resource type="Script" path="res://Scripts/statuses/status_trigger.gd" id="3_kvffb"]
+[ext_resource type="Script" path="res://Scripts/cards/card_effect.gd" id="4_oftxa"]
+[ext_resource type="Script" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="5_3eyh8"]
+
+[sub_resource type="Resource" id="Resource_4iq56"]
+script = ExtResource("1_li1w5")
+stat = 1
+kind = 1
+amount = -1.0
+
+[sub_resource type="Resource" id="Resource_kl0u7"]
+script = ExtResource("5_3eyh8")
+status_id = "drained"
+delta = -1
+target = 2
+
+[sub_resource type="Resource" id="Resource_sj5x3"]
+script = ExtResource("3_kvffb")
+event = 6
+filter = 1
+effects = Array[ExtResource("4_oftxa")]([SubResource("Resource_kl0u7")])
+
+[resource]
+script = ExtResource("2_b0sbn")
+id = "drained"
+display_name = "쇠약"
+description = "다음 차례 SP -1"
+tag = 1
+triggers = Array[ExtResource("3_kvffb")]([SubResource("Resource_sj5x3")])
+modifiers = Array[ExtResource("1_li1w5")]([SubResource("Resource_4iq56")])

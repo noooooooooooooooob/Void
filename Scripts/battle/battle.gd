@@ -153,16 +153,24 @@ func next_turn() -> BattleUnit:
 ## 반환: 차례를 이어갈 수 있으면 true (유닛이 살아 있음). false 면 부르는 쪽이 이 차례를 건너뛴다.
 func begin_turn(u: BattleUnit) -> bool:
 	events.emit(BattleEvent.make(BattleTypes.Event.TURN_START, u))
-	u.sp = u.get_stat(BattleTypes.Stat.SP)
+	u.sp = maxi(0, u.get_stat(BattleTypes.Stat.SP))  # 쇠약 등으로 최대 SP 가 0 아래여도 SP 는 0
 	u.move_left = u.get_stat(BattleTypes.Stat.MOVE)
 	if u.data.is_boss:
 		draw_boss_card(u)
 	else:
-		draw(u, u.data.draw_count if u.side == BattleTypes.Side.ALLY else 1)
+		draw(u, _draw_count(u))
 	events.emit(BattleEvent.make(BattleTypes.Event.DRAW_PHASE, u))
 	if u.alive:
 		events.emit(BattleEvent.make(BattleTypes.Event.STANDBY_PHASE, u))
 	return u.alive
+
+
+## 차례 시작에 뽑을 장수: 아군 = draw_count + 상태의 드로우 증감(방해 등) 합, 최소 0 / 일반 적 = 1.
+## 드로우 증감은 아군에게만 (사용자 결정 2026-12-02: 적은 1장 뽑기·못 쓰면 한 장 더 규칙이라 의미 없음).
+func _draw_count(u: BattleUnit) -> int:
+	if u.side != BattleTypes.Side.ALLY:
+		return 1
+	return maxi(0, u.data.draw_count + int(u.status_sum(&"draw_change")))
 
 
 ## 차례를 끝낸다: END_PHASE → 손패를 전부 버린다(장마다 CARD_DISCARDED) → TURN_END.
@@ -293,6 +301,21 @@ func taunters(side: int) -> Array[BattleUnit]:
 	return out
 
 
+## 그 편에서 원거리 공격의 대상으로 고를 수 있는 유닛들 (플레이어 지정·적 AI 공통).
+## 1. 도발한 유닛이 있으면 그 유닛들 (은신 무시 — 도발이 먼저)
+## 2. 아니면 은신하지 않은 살아 있는 유닛들
+## 3. 그 편이 모두 은신이면 살아 있는 전원 (노션: 모두 은신이면 평소처럼 대상이 됨)
+func ranged_candidates(side: int) -> Array[BattleUnit]:
+	var forced := taunters(side)
+	if not forced.is_empty():
+		return forced
+	var out: Array[BattleUnit] = []
+	for u in living(side):
+		if not u.is_stealthed():
+			out.append(u)
+	return out if not out.is_empty() else living(side)
+
+
 ## 광역 대상: 기준 유닛(origin)의 칸에 오프셋들을 더한 칸의 유닛들.
 ## 기준 유닛이 있는 편의 격자 안에서만 찾고, 격자 밖·빈 칸은 무시한다. 범위가 비어 있으면 단일 대상.
 func area_targets(origin: BattleUnit, area: Array[Vector2i]) -> Array[BattleUnit]:
@@ -366,7 +389,7 @@ func exile_card(u: BattleUnit, card: CardData) -> void:
 ## actor 는 null 일 수 있다: 상태로 생긴 피해(출혈 등)는 아무도 "준" 것이 아니다 → 스태미너 회복 없음.
 ## source 는 이벤트에 담길 출처, applier 는 상태로 생긴 피해일 때 그 상태를 건 유닛(이벤트에 기록만).
 ## crit 은 치명타였는지 — 이벤트에 표시만 한다 (화면 강조용, 수치는 부르는 쪽이 이미 반영).
-## 순서: 대신 맞기 → 방어도 → HP / 대상 스태미너 감소 / 준 쪽 스태미너 회복 / 이벤트 / 사망
+## 순서: 대신 맞기 → 피해 배율 → 방어도 → HP / 대상 스태미너 감소 / 준 쪽 스태미너 회복 / 이벤트 / 사망 / 흡혈
 func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = null, applier: BattleUnit = null, crit := false) -> void:
 	if amount <= 0 or target == null or not target.alive:
 		return
@@ -377,10 +400,17 @@ func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = n
 		amount = maxi(1, floori(amount * (100.0 - guard.data.guard_reduction) / 100.0))
 		target = guard.applier
 
+	# 0-1. 피해 배율 (버프 상태 설계 2026-12-02): 주는 쪽(약화·광폭) 합과 받는 쪽(보호·취약) 합을 각각 곱한다.
+	#      행위자가 없으면(상태로 생긴 피해) 주는 쪽은 1. 내림, 최소 1.
+	amount = damage_after_modifiers(actor, target, amount)
+
 	# 1. 방어도가 먼저 막고, 남은 만큼 HP 가 깎인다.
 	var blocked := mini(target.block, amount)
 	target.block -= blocked
-	target.hp -= amount - blocked
+	var undying := _undying_for(target, amount - blocked)
+	target.hp -= amount - blocked if undying == null else target.hp - 1
+	if undying:
+		change_stacks(target, undying.data.id, -1)
 
 	# 2. 대상 스태미너는 막힌 양까지 포함한 전체 피해만큼 깎인다.
 	#    0 보다 컸다가 0 이 되는 순간에만 "스태미너 0" 처리를 한다 (이미 0 이면 다시 안 함).
@@ -410,12 +440,49 @@ func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = n
 		target.hp = 0
 		_on_unit_died(target)
 
+	# 6. 흡혈 (광폭 등): 행위자가 살아 있으면 준 피해의 lifesteal % 만큼 회복 (내림, 0 이면 없음).
+	#    상태로 생긴 피해는 행위자가 없으므로 흡혈 없음.
+	if actor != null and actor.alive:
+		var steal := floori(amount * actor.status_sum(&"lifesteal_percent") / 100.0)
+		if steal > 0:
+			var lifesteal_inst := _first_with_value(actor, &"lifesteal_percent")
+			heal(actor, steal, lifesteal_inst.data if lifesteal_inst else null)
+
+
+## HP 가 loss 만큼 줄면 0 이 될 때 버티게 해 줄 불굴 상태 (prevents_death). 0 이 안 되거나 불굴이 없으면 null.
+## 쓰는 쪽이 HP 를 1 로 두고 수치를 1 줄인다.
+func _undying_for(target: BattleUnit, loss: int) -> StatusInstance:
+	if loss <= 0 or target.hp - loss > 0:
+		return null
+	return target.first_status_with(&"prevents_death")
+
+
+## 피해 배율을 적용한 피해량: amount × (1 + 행위자 주는 피해 % 합/100) × (1 + 대상 받는 피해 % 합/100), 내림, 최소 1.
+## 행위자가 없으면 주는 쪽 배율은 1 (상태로 생긴 피해는 아무도 준 것이 아님).
+func damage_after_modifiers(actor: BattleUnit, target: BattleUnit, amount: int) -> int:
+	var dealt := actor.status_sum(&"damage_dealt_percent") if actor != null else 0.0
+	var taken := target.status_sum(&"damage_taken_percent")
+	if dealt == 0.0 and taken == 0.0:
+		return amount
+	return maxi(1, floori(amount * (1.0 + dealt / 100.0) * (1.0 + taken / 100.0)))
+
+
+## 숫자 칸 field 가 0 이 아닌 u 의 첫 상태 (이벤트 출처용). 없으면 null.
+func _first_with_value(u: BattleUnit, field: StringName) -> StatusInstance:
+	for inst in u.statuses:
+		if float(inst.data.get(field)) != 0.0:
+			return inst
+	return null
+
 
 ## target 의 HP 를 amount 만큼 회복한다. 최대 HP 를 넘지 않는다.
 ## HEALED 이벤트의 amount 는 실제로 회복한 양이다.
+## 받는 회복 % (치유 감소 등)를 적용한다: 양 × (1 + 합/100), 내림, 최소 1.
 func heal(target: BattleUnit, amount: int, source = null) -> void:
-	if amount <= 0 or target == null or not target.alive:
+	# HP 0 인 유닛은 회복하지 않는다 (사망 처리 직전의 유닛이 되살아나지 않게, 코드 리뷰 2026-12-02)
+	if amount <= 0 or target == null or not target.alive or target.hp <= 0:
 		return
+	amount = _scaled(amount, target.status_sum(&"heal_received_percent"))
 	var max_hp := target.get_stat(BattleTypes.Stat.HP)
 	var gained := mini(amount, max_hp - target.hp)
 	target.hp += gained
@@ -429,16 +496,24 @@ func lose_hp(target: BattleUnit, amount: int, source = null) -> void:
 	if amount <= 0 or target == null or not target.alive:
 		return
 	var lost := mini(amount, target.hp)
+	# 불굴: 피해가 아닌 HP 감소로 0 이 되어도 1 로 버틴다 (사용자 결정 2026-12-02)
+	var undying := _undying_for(target, lost)
+	if undying:
+		lost = target.hp - 1
 	target.hp -= lost
+	if undying:
+		change_stacks(target, undying.data.id, -1)
 	events.emit(BattleEvent.make(BattleTypes.Event.HP_LOST, null, target, lost, source))
 	if target.alive and target.hp <= 0:
 		_on_unit_died(target)
 
 
 ## target 이 방어도(쉴드)를 amount 만큼 얻는다. 방어도는 라운드 시작 시 초기화된다.
+## 얻는 방어도 % (균열 등)를 적용한다: 양 × (1 + 합/100), 내림, 최소 1.
 func add_block(target: BattleUnit, amount: int, source = null) -> void:
 	if amount <= 0 or target == null or not target.alive:
 		return
+	amount = _scaled(amount, target.status_sum(&"block_gained_percent"))
 	target.block += amount
 	events.emit(BattleEvent.make(BattleTypes.Event.BLOCK_GAINED, null, target, amount, source))
 
@@ -462,6 +537,13 @@ func _guard_of(actor: BattleUnit, target: BattleUnit) -> StatusInstance:
 		if inst.data.guarded_by_applier and inst.applier and inst.applier.alive and inst.applier != target:
 			return inst
 	return null
+
+
+## amount × (1 + percent/100), 내림, 최소 1. percent 가 0 이면 그대로. (회복·방어도 배율)
+func _scaled(amount: int, percent: float) -> int:
+	if percent == 0.0:
+		return amount
+	return maxi(1, floori(amount * (1.0 + percent / 100.0)))
 
 
 # --- 아이템 ---
@@ -531,7 +613,13 @@ func use_item(item: ConsumableData, target: BattleUnit) -> bool:
 
 ## target 에 상태를 붙인다. 이미 있으면 수치를 합치고 건 유닛을 갱신한다. STATUS_APPLIED 발행.
 ## 새로 붙은 상태면 그 상태의 트리거들을 이벤트에 구독한다 (합칠 때는 다시 구독하지 않는다).
+## 면역(blocks_debuffs): 디버프면 걸지 않고 면역 수치 −1, null 반환, STATUS_APPLIED 없음 (이미 걸린 디버프의 수치 추가도 막음).
 func apply_status(target: BattleUnit, status: StatusData, stacks: int, applier: BattleUnit) -> StatusInstance:
+	if status.tag == BattleTypes.StatusTag.DEBUFF:
+		var immune := target.first_status_with(&"blocks_debuffs")
+		if immune:
+			change_stacks(target, immune.data.id, -1)
+			return null
 	var is_new := target.get_status(status.id) == null
 	var inst := target.add_status(status, stacks, applier)
 	if is_new:
@@ -584,11 +672,14 @@ func _subscribe_triggers(inst: StatusInstance) -> void:
 ##          / TARGET_IS_ENEMY_OF_OWNER(이벤트 대상이 주인의 적 — 예: 핏방울은 적이 받은 출혈 피해 전부)
 ##          / APPLIER_IS_ACTOR(상태를 건 유닛이 이벤트를 일으킴 — 예: 대신 맞기는 건 유닛의 다음 차례에 끝남)
 ## 3. 출처 필터: source_status_id 가 있으면 이벤트 출처가 그 상태일 때만 (예: 핏방울은 출혈 피해에만)
+##    source_attack_type 이 있으면 출처가 그 공격 종류의 카드일 때만 (예: 반격은 근접 카드에만)
 ## 4. 실행 정보: 행위자 = 없음, 주인 = 상태를 가진 유닛, 건 유닛 = 기억만, 출처 = 상태 데이터
 ##    상태로 생긴 효과는 아무도 "준" 것이 아니다 (사용자 결정): 출혈 피해로는 누구도 스태미너를 회복하지
 ##    않고 치명도 없다. 수치 계산은 주인의 스탯으로 한다.
 func _on_trigger(e: BattleEvent, inst: StatusInstance, trigger: StatusTrigger) -> void:
-	if not inst.active or inst.owner == null or not inst.owner.alive:
+	# HP 0 은 사망 처리 직전(피해 이벤트 도중)이라도 죽은 것으로 본다 — 치명타를 맞은 유닛이 반격·흡혈로
+	# 되살아나지 않게 (코드 리뷰 2026-12-02)
+	if not inst.active or inst.owner == null or not inst.owner.alive or inst.owner.hp <= 0:
 		return
 	match trigger.filter:
 		BattleTypes.Filter.OWNER_IS_ACTOR:
@@ -608,6 +699,10 @@ func _on_trigger(e: BattleEvent, inst: StatusInstance, trigger: StatusTrigger) -
 				return
 	if trigger.source_status_id != "":
 		if not (e.source is StatusData and e.source.id == trigger.source_status_id):
+			return
+	# 공격 종류 필터: 출처가 그 공격 종류의 카드일 때만 (예: 반격은 근접 카드 피해에만)
+	if trigger.source_attack_type != "":
+		if not (e.source is CardData and e.source.attack_type == trigger.source_attack_type):
 			return
 	var ctx := EffectContext.new()
 	ctx.battle = self

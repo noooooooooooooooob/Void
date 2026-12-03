@@ -21,6 +21,10 @@ extends CardEffect
 @export var multiplier: ValueSource
 ## 치명타가 터질 수 있는지
 @export var can_crit: bool = true
+## true 면 상태 트리거에서도 상태 주인이 직접 친 공격으로 친다 (반격, 사용자 결정 2026-12-02):
+## 행위자 = 주인 → 치명 판정·스태미너 회복·주는 피해 배율·흡혈이 적용되고, 수치도 주인 스탯 기준.
+## 기본(false)은 기존 규칙 — 상태로 생긴 피해는 아무도 준 것이 아님.
+@export var act_as_owner: bool = false
 
 
 ## 손패 표시용 피해 수치: 공격 × percent/100 × 배율 (치명 제외). 배율 0 이하면 0, 스탯 주인이 없으면 -1.
@@ -40,7 +44,10 @@ func apply(ctx: EffectContext) -> void:
 	var mult := scale_of(ctx, multiplier)
 	if mult <= 0.0:
 		return
-	var who := stat_unit(ctx)
+	# 행위자: 보통은 ctx.actor (상태 발동이면 없음), act_as_owner 면 상태 주인
+	var actor: BattleUnit = ctx.owner if act_as_owner else ctx.actor
+	var applier: BattleUnit = null if act_as_owner else ctx.applier
+	var who: BattleUnit = actor if actor else ctx.owner
 	# 기준값: 고정값이면 flat, 아니면 공격 × %. 스탯 주인이 없으면 고정값만 가능.
 	var base: float
 	if use_flat:
@@ -53,9 +60,9 @@ func apply(ctx: EffectContext) -> void:
 		var value := base * mult
 		var crit := false
 		# 치명 판정은 대상마다 따로. 행위자 기준 치명확률·치명피해.
-		if can_crit and ctx.actor:
-			var rate := ctx.actor.get_stat(BattleTypes.Stat.CRIT_RATE)
+		if can_crit and actor:
+			var rate := actor.get_stat(BattleTypes.Stat.CRIT_RATE)
 			if ctx.battle.rng.randf() * 100.0 < rate:
-				value *= ctx.actor.get_stat(BattleTypes.Stat.CRIT_DAMAGE) / 100.0
+				value *= actor.get_stat(BattleTypes.Stat.CRIT_DAMAGE) / 100.0
 				crit = true
-		ctx.battle.apply_damage(ctx.actor, t, final_amount(value), ctx.source, ctx.applier, crit)
+		ctx.battle.apply_damage(actor, t, final_amount(value), ctx.source, applier, crit)

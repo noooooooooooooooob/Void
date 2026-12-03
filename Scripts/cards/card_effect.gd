@@ -8,6 +8,7 @@ extends Resource
 ## 효과를 누구에게 적용할지 (BattleTypes.Target)
 ## TARGETS: 카드가 정한 대상들(범위 포함) / 상태 트리거에서는 이벤트의 대상
 ## SELF: 행위자 / OWNER: 상태를 가진 유닛 (카드에서는 사용자) / ALL_ALLIES·ALL_ENEMIES: 주인 기준 아군·적 전체
+## EVENT_ACTOR: 상태 트리거를 일으킨 이벤트의 행위자
 @export var target: BattleTypes.Target = BattleTypes.Target.TARGETS
 
 
@@ -32,6 +33,9 @@ func resolve_targets(ctx: EffectContext) -> Array[BattleUnit]:
 			raw = ctx.battle.allies_of(ctx.owner) if ctx.battle and ctx.owner else []
 		BattleTypes.Target.ALL_ENEMIES:
 			raw = ctx.battle.enemies_of(ctx.owner) if ctx.battle and ctx.owner else []
+		BattleTypes.Target.EVENT_ACTOR:
+			# 트리거를 일으킨 이벤트의 행위자 (예: 반격 — 나를 때린 유닛)
+			raw = [ctx.event.actor] if ctx.event and ctx.event.actor is BattleUnit else []
 	var out: Array[BattleUnit] = []
 	for u in raw:
 		if u != null and u.alive:

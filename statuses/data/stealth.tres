@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://dqmylhls6ppgh"]
+
+[ext_resource type="Script" path="res://Scripts/statuses/stat_modifier.gd" id="1_6vg42"]
+[ext_resource type="Script" path="res://Scripts/statuses/status_data.gd" id="2_72siu"]
+[ext_resource type="Script" path="res://Scripts/statuses/status_trigger.gd" id="3_2km0f"]
+[ext_resource type="Script" path="res://Scripts/cards/card_effect.gd" id="4_qrvxt"]
+[ext_resource type="Script" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="5_vshdb"]
+
+[sub_resource type="Resource" id="Resource_s04ks"]
+script = ExtResource("1_6vg42")
+stat = 8
+kind = 2
+
+[sub_resource type="Resource" id="Resource_a1jeh"]
+script = ExtResource("5_vshdb")
+status_id = "stealth"
+delta = -1
+target = 2
+
+[sub_resource type="Resource" id="Resource_kelrv"]
+script = ExtResource("3_2km0f")
+event = 4
+filter = 1
+effects = Array[ExtResource("4_qrvxt")]([SubResource("Resource_a1jeh")])
+
+[resource]
+script = ExtResource("2_72siu")
+id = "stealth"
+display_name = "은신"
+description = "지속 시간 동안 어그로 0, 적의 대상이 되지 않음 (살아 있는 아군이 모두 은신이면 평소처럼 대상이 됨)"
+triggers = Array[ExtResource("3_2km0f")]([SubResource("Resource_kelrv")])
+modifiers = Array[ExtResource("1_6vg42")]([SubResource("Resource_s04ks")])
+stealth = true

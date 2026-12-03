@@ -15,6 +15,7 @@ extends Resource
 ## 바꿀 스탯 (BattleTypes.Stat)
 @export var stat: BattleTypes.Stat = BattleTypes.Stat.ATTACK
 ## PERCENT: amount 가 퍼센트(20 = +20%). FLAT: amount 를 그대로 더함. 음수면 감소.
+## SET: 최종값을 amount 로 고정 (여러 개면 가장 작은 값, scale 무시하지 않고 amount × scale 을 씀).
 @export var kind: BattleTypes.ModKind = BattleTypes.ModKind.PERCENT
 ## 보정량. 단위는 kind 에 따라 % 또는 스탯 값.
 @export var amount: float = 0.0

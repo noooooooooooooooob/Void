@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://gqcggsh4niuy"]
+
+[ext_resource type="Script" path="res://Scripts/statuses/stat_modifier.gd" id="1_sf8fa"]
+[ext_resource type="Script" path="res://Scripts/statuses/status_data.gd" id="2_gy4df"]
+[ext_resource type="Script" path="res://Scripts/statuses/status_trigger.gd" id="3_m3kvd"]
+[ext_resource type="Script" path="res://Scripts/cards/card_effect.gd" id="4_vl3cq"]
+[ext_resource type="Script" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="5_3526o"]
+
+[sub_resource type="Resource" id="Resource_1h84s"]
+script = ExtResource("1_sf8fa")
+stat = 6
+kind = 1
+amount = 20.0
+
+[sub_resource type="Resource" id="Resource_1gtw8"]
+script = ExtResource("5_3526o")
+status_id = "keen"
+delta = -1
+target = 2
+
+[sub_resource type="Resource" id="Resource_xtjup"]
+script = ExtResource("3_m3kvd")
+filter = 1
+effects = Array[ExtResource("4_vl3cq")]([SubResource("Resource_1gtw8")])
+
+[resource]
+script = ExtResource("2_gy4df")
+id = "keen"
+display_name = "예리함"
+description = "지속 시간 동안 치명확률 +20%p"
+triggers = Array[ExtResource("3_m3kvd")]([SubResource("Resource_xtjup")])
+modifiers = Array[ExtResource("1_sf8fa")]([SubResource("Resource_1h84s")])

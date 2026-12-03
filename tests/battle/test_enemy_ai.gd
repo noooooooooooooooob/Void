@@ -167,3 +167,15 @@ func test_ranged_target_ignores_dead():
 	for i in 20:
 		assert_same(battle.enemy_ai.pick_ranged_target(foe), hs[1])
 
+
+
+func test_enemy_ranged_skips_stealthed_hero():
+	_setup([])
+	var other := Fixture.unit(A, Vector2i(3, 1))
+	var units: Array[BattleUnit] = [hero, other, foe]
+	battle = Battle.new(units, 3)
+	var st := Fixture.status("stealth")
+	st.stealth = true
+	battle.apply_status(hero, st, 1, hero)
+	for i in 20:
+		assert_same(battle.enemy_ai.pick_ranged_target(foe), other)

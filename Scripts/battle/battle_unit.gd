@@ -125,16 +125,18 @@ func action_speed(i: int) -> int:
 	return modified_speed(speed_rolls[i])
 
 
-## 속도 값 하나에 지금 붙어 있는 속도 보정을 적용한다.
+## 속도 값 하나에 지금 붙어 있는 속도 보정을 적용한다. 최종 속도는 최소 1 (둔화 "최소 1", 항상 적용).
 func modified_speed(rolled: int) -> int:
-	return _modified(BattleTypes.Stat.SPEED, rolled)
+	return maxi(1, _modified(BattleTypes.Stat.SPEED, rolled))
 
 
 ## 기본값 base 에 붙어 있는 모든 상태의 stat 보정을 적용한다.
 ## 공식 (기획 결정): floor(기본 × (1 + %보정 합 / 100)) + 고정보정 합
+## SET 보정이 하나라도 있으면 그 결과 대신 SET 값 중 가장 작은 값 (예: 속박 — 이동 0).
 func _modified(stat: int, base: float) -> int:
 	var percent := 0.0
 	var flat := 0.0
+	var fixed: Array[float] = []
 	# 보정의 배율(scale)은 이 유닛 기준으로 계산한다.
 	var ctx := EffectContext.new()
 	ctx.actor = self
@@ -144,9 +146,10 @@ func _modified(stat: int, base: float) -> int:
 		for mod in inst.data.modifiers:
 			if mod.stat != stat:
 				continue
+			_add_mod(mod, ctx, fixed)
 			if mod.kind == BattleTypes.ModKind.PERCENT:
 				percent += mod.contribution(ctx)
-			else:
+			elif mod.kind == BattleTypes.ModKind.FLAT:
 				flat += mod.contribution(ctx)
 	# 장비 스탯: 착용 중이면 항상 적용 (기획 결정). 매번 장비에서 읽으므로 장비를 빼면 바로 빠진다.
 	for equip in data.equipment:
@@ -155,11 +158,49 @@ func _modified(stat: int, base: float) -> int:
 		for mod in equip.stats:
 			if mod == null or mod.stat != stat:
 				continue
+			_add_mod(mod, ctx, fixed)
 			if mod.kind == BattleTypes.ModKind.PERCENT:
 				percent += mod.contribution(ctx)
-			else:
+			elif mod.kind == BattleTypes.ModKind.FLAT:
 				flat += mod.contribution(ctx)
+	if not fixed.is_empty():
+		return floori(fixed.min())
 	return floori(base * (1.0 + percent / 100.0)) + floori(flat)
+
+
+## SET 보정이면 그 값을 fixed 에 모은다 (_modified 도우미).
+func _add_mod(mod: StatModifier, ctx: EffectContext, fixed: Array[float]) -> void:
+	if mod.kind == BattleTypes.ModKind.SET:
+		fixed.append(mod.contribution(ctx))
+
+
+## 붙어 있는 상태들의 숫자 칸(StatusData 의 field) 합. 예) status_sum(&"damage_taken_percent") → 취약+보호 = 0
+func status_sum(field: StringName) -> float:
+	var total := 0.0
+	for inst in statuses:
+		total += float(inst.data.get(field))
+	return total
+
+
+## bool 칸(StatusData 의 field)이 true 인 첫 상태. 없으면 null. 예) first_status_with(&"prevents_death") → 불굴
+func first_status_with(field: StringName) -> StatusInstance:
+	for inst in statuses:
+		if inst.data.get(field):
+			return inst
+	return null
+
+
+## 이 분류(attack / skill / special)의 카드가 봉인돼 있는지
+func has_seal(category: String) -> bool:
+	for inst in statuses:
+		if inst.data.sealed_category != "" and inst.data.sealed_category == category:
+			return true
+	return false
+
+
+## 은신 상태인지 (원거리 대상으로 고를 수 없음 — 규칙은 Battle.ranged_candidates)
+func is_stealthed() -> bool:
+	return first_status_with(&"stealth") != null
 
 
 ## 상태를 붙인다. 이미 같은 id 의 상태가 있으면 수치를 더하고 부여자를 갱신한다 (기획 결정: 수치 합침).

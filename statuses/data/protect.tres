@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://cvqeam8fa81q0"]
+
+[ext_resource type="Script" path="res://Scripts/statuses/stat_modifier.gd" id="1_n0hmk"]
+[ext_resource type="Script" path="res://Scripts/statuses/status_data.gd" id="2_x85ke"]
+[ext_resource type="Script" path="res://Scripts/statuses/status_trigger.gd" id="3_ymhq3"]
+[ext_resource type="Script" path="res://Scripts/cards/card_effect.gd" id="4_j4cul"]
+[ext_resource type="Script" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="5_ybod0"]
+
+[sub_resource type="Resource" id="Resource_jiqfr"]
+script = ExtResource("5_ybod0")
+status_id = "protect"
+delta = -1
+target = 2
+
+[sub_resource type="Resource" id="Resource_jqnf0"]
+script = ExtResource("3_ymhq3")
+event = 4
+filter = 1
+effects = Array[ExtResource("4_j4cul")]([SubResource("Resource_jiqfr")])
+
+[resource]
+script = ExtResource("2_x85ke")
+id = "protect"
+display_name = "보호"
+description = "지속 시간 동안 받는 피해 -25%"
+triggers = Array[ExtResource("3_ymhq3")]([SubResource("Resource_jqnf0")])
+damage_taken_percent = -25.0

@@ -33,7 +33,9 @@ enum Event {
 ## TARGETS: 카드가 정한 대상들 (광역 범위 포함) / 상태 트리거에서는 이벤트의 대상
 ## SELF: 행위자(카드를 쓴 유닛, 상태를 건 유닛) / OWNER: 상태를 가진 유닛 (카드에서는 SELF 와 같음)
 ## ALL_ALLIES / ALL_ENEMIES: 주인 기준 아군 전체 / 적 전체
-enum Target { TARGETS, SELF, OWNER, ALL_ALLIES, ALL_ENEMIES }
+## EVENT_ACTOR: 상태 트리거를 일으킨 이벤트의 행위자 (예: 반격 — 나를 때린 유닛). 이벤트·행위자가 없으면 대상 없음.
+## (새 값은 맨 뒤에 붙인다: .tres 에 숫자로 저장됨)
+enum Target { TARGETS, SELF, OWNER, ALL_ALLIES, ALL_ENEMIES, EVENT_ACTOR }
 
 ## 배율 등에서 "누구의" 값을 볼지. ACTOR 행위자 / OWNER 상태를 가진 유닛.
 enum Who { ACTOR, OWNER }
@@ -52,7 +54,9 @@ enum Filter { ANY, OWNER_IS_ACTOR, OWNER_IS_TARGET, OWNER_IS_APPLIER, TARGET_IS_
 enum StatusTag { BUFF, DEBUFF, PASSIVE }
 
 ## 스탯 보정 방식. PERCENT 는 먼저 더해서 곱하고, FLAT 은 그 뒤에 더한다.
-enum ModKind { PERCENT, FLAT }
+## SET 은 보정을 다 적용한 최종값을 amount 로 고정한다. 여러 개면 가장 작은 값 (예: 속박 — 이동 0, 속도 1).
+## (새 값은 맨 뒤에 붙인다: .tres 에 숫자로 저장됨)
+enum ModKind { PERCENT, FLAT, SET }
 
 ## 격자 크기 기본값 (행 × 열). 실제 크기는 전투마다 정한다 (Battle 생성 인자).
 ## 행 수는 양쪽 편이 같아야 하고(근접 = 같은 행), 열 수는 편마다 다를 수 있다. 열은 클수록 앞(상대 쪽).

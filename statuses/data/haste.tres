@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://dgwrpcw4288vn"]
+
+[ext_resource type="Script" path="res://Scripts/statuses/stat_modifier.gd" id="1_o54b0"]
+[ext_resource type="Script" path="res://Scripts/statuses/status_data.gd" id="2_lgb7v"]
+[ext_resource type="Script" path="res://Scripts/statuses/status_trigger.gd" id="3_5w2wk"]
+[ext_resource type="Script" path="res://Scripts/cards/card_effect.gd" id="4_w3opu"]
+[ext_resource type="Script" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="5_08dx2"]
+
+[sub_resource type="Resource" id="Resource_5vkq0"]
+script = ExtResource("1_o54b0")
+stat = 4
+kind = 1
+amount = 2.0
+
+[sub_resource type="Resource" id="Resource_ybijy"]
+script = ExtResource("5_08dx2")
+status_id = "haste"
+delta = -1
+target = 2
+
+[sub_resource type="Resource" id="Resource_6v5hb"]
+script = ExtResource("3_5w2wk")
+filter = 1
+effects = Array[ExtResource("4_w3opu")]([SubResource("Resource_ybijy")])
+
+[resource]
+script = ExtResource("2_lgb7v")
+id = "haste"
+display_name = "가속"
+description = "지속 시간 동안 속도 +2 (굴린 값에 적용)"
+triggers = Array[ExtResource("3_5w2wk")]([SubResource("Resource_6v5hb")])
+modifiers = Array[ExtResource("1_o54b0")]([SubResource("Resource_5vkq0")])

@@ -21,10 +21,18 @@ func test_hongyeon_loads_with_deck_passive_equipment():
 	assert_eq([data.crit_rate, data.crit_damage, data.aggro], [1, 175, 100])
 
 func test_hongyeon_attack_with_sword_and_blood_lust():
-	var u := _hongyeon_with_passives()
+	# 피의 갈망 (2026-12-02): 공격 스탯은 그대로, HP 40% 이하가 되면 전투에서 광폭이 붙는다
+	var data: UnitData = load("res://entities/units/hongyeon.tres")
+	var u := BattleUnit.new(data, BattleTypes.Side.ALLY, Vector2i(3, 0))
 	assert_eq(u.get_stat(BattleTypes.Stat.ATTACK), 15)  # 10 + 검 5
-	u.hp = u.data.max_hp / 2
-	assert_eq(u.get_stat(BattleTypes.Stat.ATTACK), 17)  # floor(10 × 1.25) + 5
+	var foe := Fixture.unit(BattleTypes.Side.ENEMY, Vector2i(3, 0))
+	var units: Array[BattleUnit] = [u, foe]
+	var battle := Battle.new(units, 1)
+	battle.start_battle()
+	assert_null(u.get_status("frenzy"))
+	battle.apply_damage(foe, u, u.hp - u.get_stat(BattleTypes.Stat.HP) * 40 / 100)
+	assert_not_null(u.get_status("frenzy"))
+	assert_eq(u.get_stat(BattleTypes.Stat.ATTACK), 15)
 
 func test_exhaust_keyword_data_exiles_card_in_battle():
 	# 실제 소멸 키워드(.tres)에 사용 후 제외 규칙이 들어 있고, 전투에서 카드가 제외 더미로 가는지

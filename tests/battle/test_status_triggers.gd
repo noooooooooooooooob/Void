@@ -252,3 +252,228 @@ func test_passive_applied_at_battle_start():
 	assert_not_null(inst)
 	assert_same(inst.applier, u)
 	assert_eq(inst.stacks, 0)  # 패시브는 수치 0 으로 시작 (쌓는 패시브가 0 부터 세도록)
+
+
+# --- 반격 (2026-12-02) ---
+
+# 반격: 근접 카드 피해를 받으면 때린 유닛에게 주인의 ATK 50% (주인이 친 공격)
+func _counter() -> StatusData:
+	var d := DamageEffect.new()
+	d.percent = 50
+	d.target = T.EVENT_ACTOR
+	d.act_as_owner = true
+	var trig := _trigger(Ev.DAMAGE_TAKEN, F.OWNER_IS_TARGET, [d])
+	trig.source_attack_type = "melee"
+	var st := Fixture.status("counter")
+	st.triggers.assign([trig])
+	return st
+
+func _attack_card(attack_type: String, area: Array[Vector2i] = []) -> CardData:
+	var c := CardData.new()
+	c.attack_type = attack_type
+	c.sp = 0
+	c.area = area
+	var d := DamageEffect.new()
+	d.percent = 10
+	c.effects.assign([d])
+	return c
+
+func test_counter_hits_melee_attacker_with_half_attack():
+	b.data.attack = 40
+	battle.apply_status(b, _counter(), 1, b)
+	var dealt := []
+	battle.events.subscribe(Ev.DAMAGE_DEALT, func(e): dealt.append(e))
+	var c := _attack_card("melee")
+	a.hand.append(c)
+	assert_true(battle.play_card(a, c))
+	assert_eq(a.hp, 80)
+	assert_same(dealt[1].actor, b)
+	assert_same(dealt[1].target, a)
+
+func test_counter_ignores_ranged_and_status_damage():
+	battle.apply_status(b, _counter(), 1, b)
+	var c := _attack_card("ranged")
+	a.hand.append(c)
+	assert_true(battle.play_card(a, c, b))
+	battle.apply_damage(null, b, 5, _bleed(), a)
+	assert_eq(a.hp, 100)
+
+func test_counter_does_not_counter_a_counter():
+	battle.apply_status(a, _counter(), 1, a)
+	battle.apply_status(b, _counter(), 1, b)
+	var c := _attack_card("melee")
+	a.hand.append(c)
+	battle.play_card(a, c)
+	assert_eq(a.hp, 95)  # b 의 반격 한 번 (공격 10 × 50%)
+	assert_eq(b.hp, 90)  # a 의 카드만
+
+func test_counter_kills_attacker_mid_card():
+	var b2 := Fixture.unit(E, Vector2i(3, 1), {"attack": 400})
+	b.data.attack = 400
+	var units: Array[BattleUnit] = [a, b, b2]
+	battle = Battle.new(units, 1)
+	battle.start_battle()
+	battle.apply_status(b, _counter(), 1, b)
+	battle.apply_status(b2, _counter(), 1, b2)
+	var c := _attack_card("melee", [Vector2i(0, 0), Vector2i(0, 1)])
+	a.hand.append(c)
+	var dealt := []
+	battle.events.subscribe(Ev.DAMAGE_DEALT, func(e): dealt.append(e))
+	assert_true(battle.play_card(a, c))
+	assert_false(a.alive)
+	assert_eq(dealt.filter(func(e): return e.actor != a).size(), 1)
+
+
+# --- 재생·낮잠·출혈 반감·피의 갈망·지속 시간 (2026-12-02) ---
+
+func _dec(id: String, event: int) -> StatusTrigger:
+	var m := ModifyStacksEffect.new()
+	m.status_id = id
+	m.delta = -1
+	m.target = T.OWNER
+	return _trigger(event, F.OWNER_IS_ACTOR, [m])
+
+func _halving_bleed() -> StatusData:
+	var st := _bleed()
+	var h := ModifyStacksEffect.new()
+	h.status_id = "bleed"
+	h.halve = true
+	h.target = T.OWNER
+	st.triggers[0].effects.append(h)
+	return st
+
+func _frenzy() -> StatusData:
+	var st := Fixture.status("frenzy", false)
+	st.damage_dealt_percent = 20
+	st.lifesteal_percent = 10
+	return st
+
+func _blood_lust() -> StatusData:
+	var eff := HpThresholdStatusEffect.new()
+	eff.status = _frenzy()
+	eff.hp_percent = 40
+	var st := Fixture.status("blood_lust", false)
+	st.tag = BattleTypes.StatusTag.PASSIVE
+	var trigs: Array[StatusTrigger] = []
+	for ev in [Ev.BATTLE_START, Ev.DAMAGE_TAKEN, Ev.HEALED, Ev.HP_LOST, Ev.STATUS_APPLIED, Ev.STATUS_REMOVED]:
+		trigs.append(_trigger(ev, F.ANY, [eff]))
+	st.triggers.assign(trigs)
+	return st
+
+func test_bleed_halves_after_tick():
+	battle.apply_status(b, _halving_bleed(), 5, a)
+	battle.begin_turn(b)
+	assert_eq(b.hp, 95)
+	assert_eq(b.stacks_of("bleed"), 2)
+	battle.change_stacks(b, "bleed", -1)
+	battle.begin_turn(b)
+	assert_eq(b.hp, 94)
+	assert_null(b.get_status("bleed"))
+
+func test_regen_heals_stacks_then_decays():
+	var heal := HealEffect.new()
+	heal.use_flat = true
+	heal.flat = 1
+	heal.multiplier = StackCountValue.new("regen")
+	heal.target = T.OWNER
+	var st := Fixture.status("regen")
+	var trig := _dec("regen", Ev.TURN_START)
+	trig.effects.push_front(heal)
+	st.triggers.assign([trig])
+	b.hp = 50
+	battle.apply_status(b, st, 3, b)
+	battle.begin_turn(b)
+	assert_eq(b.hp, 53)
+	assert_eq(b.stacks_of("regen"), 2)
+
+func test_nap_heals_ten_percent_at_battle_end():
+	var heal := HealEffect.new()
+	heal.max_hp_percent = 10
+	heal.target = T.OWNER
+	var st := Fixture.status("nap", false)
+	st.tag = BattleTypes.StatusTag.PASSIVE
+	st.triggers.assign([_trigger(Ev.BATTLE_END, F.ANY, [heal])])
+	battle.apply_status(a, st, 0, a)
+	a.hp = 50
+	battle.apply_damage(a, b, 999)
+	assert_eq(a.hp, 60)
+
+func test_blood_lust_toggles_frenzy_at_forty_percent():
+	battle.apply_status(a, _blood_lust(), 0, a)
+	a.hp = 41
+	battle.apply_damage(b, a, 1)
+	assert_not_null(a.get_status("frenzy"))
+	battle.heal(a, 1)
+	assert_null(a.get_status("frenzy"))
+
+func test_blood_lust_does_not_loop():
+	var applied := []
+	battle.events.subscribe(Ev.STATUS_APPLIED, func(e): if e.source.id == "frenzy": applied.append(e))
+	battle.apply_status(a, _blood_lust(), 0, a)
+	a.hp = 30
+	battle.apply_damage(b, a, 1)
+	battle.apply_damage(b, a, 1)
+	assert_eq(applied.size(), 1)
+	assert_eq(a.statuses.filter(func(i): return i.data.id == "frenzy").size(), 1)
+
+func test_frenzy_boosts_damage_and_lifesteals():
+	battle.apply_status(a, _frenzy(), 0, a)
+	a.hp = 50
+	var card := CardData.new()
+	card.attack_type = "melee"
+	card.sp = 0
+	var d := DamageEffect.new()
+	d.percent = 100
+	card.effects.assign([d])
+	a.hand.append(card)
+	var dealt := []
+	battle.events.subscribe(Ev.DAMAGE_DEALT, func(e): dealt.append(e.amount))
+	battle.play_card(a, card)
+	assert_eq(dealt, [120])
+	assert_eq(a.hp, 62)
+
+func test_duration_counts_down_on_its_phase():
+	var ids := {"s_start": Ev.TURN_START, "s_stand": Ev.STANDBY_PHASE, "s_end": Ev.TURN_END}
+	for id in ids:
+		var st := Fixture.status(id)
+		st.triggers.assign([_dec(id, ids[id])])
+		battle.apply_status(a, st, 2, a)
+	battle.begin_turn(a)
+	assert_eq([a.stacks_of("s_start"), a.stacks_of("s_stand"), a.stacks_of("s_end")], [1, 1, 2])
+	battle.end_turn(a)
+	assert_eq(a.stacks_of("s_end"), 1)
+	battle.begin_turn(b)
+	battle.end_turn(b)
+	assert_eq([a.stacks_of("s_start"), a.stacks_of("s_stand"), a.stacks_of("s_end")], [1, 1, 1])
+
+func test_focus_applied_mid_turn_gives_sp_next_turn():
+	var st := Fixture.status("focus")
+	st.modifiers.assign([Fixture.modifier(BattleTypes.Stat.SP, BattleTypes.ModKind.FLAT, 1)])
+	st.triggers.assign([_dec("focus", Ev.STANDBY_PHASE)])
+	var base_sp := a.get_stat(BattleTypes.Stat.SP)
+	battle.begin_turn(a)
+	battle.apply_status(a, st, 1, a)
+	battle.end_turn(a)
+	assert_not_null(a.get_status("focus"))
+	battle.begin_turn(a)
+	assert_eq(a.sp, base_sp + 1)
+	assert_null(a.get_status("focus"))
+
+
+# --- 최종 리뷰 수정 (2026-12-02) ---
+
+func test_lethally_hit_counter_holder_dies_without_countering():
+	battle.apply_status(b, _counter(), 1, b)
+	battle.apply_status(b, _frenzy(), 0, b)  # 흡혈로 되살아나면 안 됨
+	b.hp = 5
+	var c := _attack_card("melee")
+	c.effects[0].percent = 100
+	a.hand.append(c)
+	battle.play_card(a, c)
+	assert_false(b.alive)
+	assert_eq(a.hp, 100)
+
+func test_heal_does_nothing_at_zero_hp():
+	b.hp = 0
+	battle.heal(b, 10)
+	assert_eq(b.hp, 0)

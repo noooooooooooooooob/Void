@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://b0ak8rfkrvb5x"]
+
+[ext_resource type="Script" path="res://Scripts/statuses/stat_modifier.gd" id="1_uyq4m"]
+[ext_resource type="Script" path="res://Scripts/statuses/status_data.gd" id="2_dcpwh"]
+[ext_resource type="Script" path="res://Scripts/statuses/status_trigger.gd" id="3_vyfsa"]
+[ext_resource type="Script" path="res://Scripts/cards/card_effect.gd" id="4_ndrue"]
+[ext_resource type="Script" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="5_ntl2h"]
+
+[sub_resource type="Resource" id="Resource_bomdt"]
+script = ExtResource("5_ntl2h")
+status_id = "vulnerable"
+delta = -1
+target = 2
+
+[sub_resource type="Resource" id="Resource_xcjxe"]
+script = ExtResource("3_vyfsa")
+event = 4
+filter = 1
+effects = Array[ExtResource("4_ndrue")]([SubResource("Resource_bomdt")])
+
+[resource]
+script = ExtResource("2_dcpwh")
+id = "vulnerable"
+display_name = "취약"
+description = "지속 시간 동안 받는 피해 +25%"
+tag = 1
+triggers = Array[ExtResource("3_vyfsa")]([SubResource("Resource_xcjxe")])
+damage_taken_percent = 25.0
