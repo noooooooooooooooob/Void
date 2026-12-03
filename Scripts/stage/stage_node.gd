@@ -4,7 +4,7 @@ extends RefCounted
 ## StageGenerator 가 스테이지에 들어갈 때마다 새로 만들고, StageMap 화면이 이걸 보고 그린다.
 ##
 ## 지도 모양 (위 → 아래로 내려간다, 열은 왼 → 오):
-##   row 0 = 시작 / row 1~8 = 층마다 방 2~4개 (column 0~3) / row 9 = 보스
+##   row 0 = 시작 / row 1~8 = 층마다 방 2~5개 (column 0~4) / row 9 = 보스
 ##   시작과 보스는 가운데에 하나씩 있다 (x_offset 이 0)
 
 ## 노드 종류. 휴식·엘리트는 자리만 있고 내용은 아직 정하지 않았다 (2026-12-03).
@@ -13,7 +13,7 @@ enum Kind { START, BATTLE, EVENT, SHOP, BOSS, REST, ELITE }
 
 ## 이 노드의 종류
 var kind: Kind
-## 몇 번째 열인지. 0(왼쪽) ~ 3(오른쪽). 시작·보스는 0 이지만 화면에서는 가운데에 놓인다
+## 몇 번째 열인지. 0(왼쪽) ~ 4(오른쪽). 시작·보스는 0 이지만 화면에서는 가운데에 놓인다
 var column: int
 ## 몇 층인지. 0 = 시작, 1 ~ 8, 9 = 보스
 var row: int
@@ -47,7 +47,7 @@ func cell() -> Vector2i:
 	return Vector2i(column, row)
 
 
-## 지도 가운데에서 몇 열 떨어져 있는지. 왼쪽이 음수 (4열이면 -1.5 ~ 1.5). 시작·보스는 항상 0
+## 지도 가운데에서 몇 열 떨어져 있는지. 왼쪽이 음수 (5열이면 -2 ~ 2). 시작·보스는 항상 0
 func x_offset() -> float:
 	if kind == Kind.START or kind == Kind.BOSS:
 		return 0.0

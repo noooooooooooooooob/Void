@@ -223,3 +223,11 @@ func test_new_kinds_have_names_and_colors():
 	var names: Array = StageNodeView.KIND_NAMES.duplicate()
 	assert_eq(names.find("휴식"), StageNode.Kind.REST)
 	assert_eq(names.find("엘리트"), StageNode.Kind.ELITE)
+
+func test_locked_rooms_hide_the_lines_behind_them():
+	var m := _map()
+	var v := m.views[-1]
+	assert_eq(v.state, StageNodeView.State.LOCKED)
+	assert_eq(v.modulate.a, 1.0, "반투명이면 밑의 선이 글자 위로 비친다")
+	# 앞으로 갈 방이 지나온 방보다 잘 보인다
+	assert_gt(v.locked_modulate.get_luminance(), v.cleared_modulate.get_luminance())

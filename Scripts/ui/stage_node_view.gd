@@ -24,9 +24,9 @@ const KIND_NAMES := ["시작", "전투", "이벤트", "상점", "보스", "휴�
 	Color("4f9d69"),  # 휴식: 초록
 	Color("c8642b"),  # 엘리트: 주황
 ]
-## 아직 못 가는 노드의 색 배율 (흐리게)
-@export var locked_modulate := Color(1, 1, 1, 0.35)
-## 지나온 노드의 색 배율 (어둡게)
+## 아직 못 가는 노드의 색 배율 (조금 어둡게). 반투명으로 하면 밑의 선이 글자 위로 비치므로 알파는 1
+@export var locked_modulate := Color(0.8, 0.8, 0.8, 1)
+## 지나온 노드의 색 배율 (못 가는 노드보다 더 어둡게)
 @export var cleared_modulate := Color(0.55, 0.55, 0.55, 1)
 
 ## 이 화면이 보여주는 노드 데이터

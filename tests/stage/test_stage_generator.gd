@@ -19,10 +19,10 @@ func test_shape():
 		assert_eq(nodes[-1].row, 9)
 		for row in range(1, 9):
 			var rooms := _floor(nodes, row)
-			assert_between(rooms.size(), 2, 4, "seed %d floor %d" % [s, row])
+			assert_between(rooms.size(), 2, 5, "seed %d floor %d" % [s, row])
 			# 왼쪽부터, 겹치지 않게
 			for i in rooms.size():
-				assert_between(rooms[i].column, 0, 3)
+				assert_between(rooms[i].column, 0, 4)
 				if i > 0:
 					assert_gt(rooms[i].column, rooms[i - 1].column, "seed %d floor %d" % [s, row])
 
@@ -84,16 +84,40 @@ func test_no_repeat_and_siblings():
 				var same := n.next.filter(func(m): return m.kind == kind)
 				assert_lte(same.size(), 1, "seed %d floor %d siblings" % [s, n.row])
 
-func test_all_random_kinds_appear():
-	# 비율이 0 이 되는 실수를 잡는다: 200 장을 합치면 이벤트·엘리트·휴식·전투가 무작위 층에 모두 나온다
-	var seen := {}
-	for s in range(1, 201):
+# 지도 500장에서 층마다 종류별 방의 비율. 반환: { 층: { 종류: 비율 } }, 0 = 무작위 층 전체
+func _shares() -> Dictionary:
+	var count := {}
+	for s in range(1, 501):
 		for n in _gen(s):
-			if n.row in RANDOM_FLOORS:
-				seen[n.kind] = seen.get(n.kind, 0) + 1
-	for kind in [K.BATTLE, K.EVENT, K.ELITE, K.REST]:
-		assert_gt(seen.get(kind, 0), 0, "kind %d" % kind)
-	assert_gt(seen.get(K.BATTLE, 0), seen.get(K.EVENT, 0))
+			if n.row not in RANDOM_FLOORS:
+				continue
+			for key in [n.row, 0]:
+				if not count.has(key):
+					count[key] = {}
+				count[key][n.kind] = count[key].get(n.kind, 0) + 1
+	for key in count:
+		var total := 0.0
+		for kind in count[key]:
+			total += count[key][kind]
+		for kind in count[key]:
+			count[key][kind] /= total
+	return count
+
+func test_kind_ratios():
+	var all: Dictionary = _shares()[0]
+	# 전투는 남는 자리라 다른 종류의 개수 반올림이 모두 여기에 쌓인다 (방이 16개쯤이라 2~3% 차이)
+	assert_almost_eq(all[K.BATTLE], 0.56, 0.03)
+	assert_almost_eq(all[K.EVENT], 0.22, 0.02)
+	assert_almost_eq(all[K.ELITE], 0.12, 0.02)
+	assert_almost_eq(all[K.REST], 0.10, 0.02)
+
+func test_specials_do_not_bunch_up_on_one_floor():
+	var shares := _shares()
+	# 엘리트는 4·6·7층에 고르게 (12% × 5층 / 3층 = 20%), 휴식은 4·6층에 고르게 (10% × 5 / 2 = 25%)
+	for row in [4, 6, 7]:
+		assert_almost_eq(shares[row].get(K.ELITE, 0.0), 0.20, 0.06, "elite floor %d" % row)
+	for row in [4, 6]:
+		assert_almost_eq(shares[row].get(K.REST, 0.0), 0.25, 0.06, "rest floor %d" % row)
 
 func _signature(nodes: Array[StageNode]) -> Array:
 	return nodes.map(func(n): return [n.kind, n.cell(), n.next.map(func(m): return m.cell())])
@@ -109,5 +133,5 @@ func test_is_battle():
 func test_x_offset_is_measured_from_center():
 	assert_eq(StageNode.new(K.START, 0, 0).x_offset(), 0.0)
 	assert_eq(StageNode.new(K.BOSS, 0, 9).x_offset(), 0.0)
-	assert_eq(StageNode.new(K.BATTLE, 0, 1).x_offset(), -1.5)
-	assert_eq(StageNode.new(K.BATTLE, 3, 1).x_offset(), 1.5)
+	assert_eq(StageNode.new(K.BATTLE, 0, 1).x_offset(), -2.0)
+	assert_eq(StageNode.new(K.BATTLE, 4, 1).x_offset(), 2.0)

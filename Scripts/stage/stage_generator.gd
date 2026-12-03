@@ -4,14 +4,14 @@ extends RefCounted
 ## 슬더스와 반대로 위(시작)에서 아래(보스)로 내려간다.
 ##
 ## 규칙 (설계 docs/superpowers/specs/2026-12-03-sts-map-design.md):
-##   - 4열 × 8층 격자에 길을 4번 긋고, 길이 지나간 칸에만 방이 있다. 층마다 방 2개 이상
+##   - 5열 × 8층 격자에 길을 5번 긋고, 길이 지나간 칸에만 방이 있다. 층마다 방 2개 이상
 ##   - 한 층 내려갈 때 왼쪽 아래·바로 아래·오른쪽 아래 중 하나. 길끼리 X 자로 엇갈리지 않는다
 ##   - 시작은 1층의 모든 방과, 8층의 모든 방은 보스와 이어진다
 ##   - 1층 전투, 5층 상점, 8층 휴식. 나머지 층은 비율대로 전투·이벤트·엘리트·휴식 (상점은 5층에만)
 
-const COLUMNS := 4                ## 열 수
+const COLUMNS := 5                ## 열 수
 const FLOORS := 8                 ## 층 수 (시작·보스 빼고)
-const PATHS := 4                  ## 길을 긋는 횟수
+const PATHS := 5                  ## 길을 긋는 횟수
 const SHOP_FLOOR := 5             ## 모두 상점인 층
 const REST_FLOOR := 8             ## 모두 휴식인 층 (바로 위층에는 휴식이 안 나온다)
 const SPECIAL_MIN_FLOOR := 4      ## 엘리트·휴식이 나오기 시작하는 층
@@ -130,8 +130,8 @@ func _enough_rooms(edges: Dictionary) -> bool:
 
 # --- 종류 정하기 ---
 
-## 고정 층은 정해진 종류로, 나머지 층은 비율대로 만든 목록을 섞어서 나눠 준다 (슬더스 방식).
-## rooms 는 층 순서, 같은 층은 왼쪽부터
+## 고정 층은 정해진 종류로, 나머지 층은 비율만큼 휴식·엘리트·이벤트를 무작위 방에 놓는다.
+## 슬더스처럼 위층부터 나눠 주면 엘리트·휴식이 처음 나올 수 있는 4층에 몰려서 바꿨다 (2026-12-03 사용자 결정)
 func _assign_kinds(rooms: Array[StageNode]) -> void:
 	# 1. 고정 층 (1층은 처음부터 전투). 나머지는 random 에 모은다
 	var random: Array[StageNode] = []
@@ -142,54 +142,33 @@ func _assign_kinds(rooms: Array[StageNode]) -> void:
 			node.kind = StageNode.Kind.REST
 		elif node.row > 1:
 			random.append(node)
-	# 2. 비율대로 종류 목록을 만들고 남는 자리는 전투로 채워 섞는다
-	var kinds: Array = []
-	for pair in [[StageNode.Kind.REST, REST_RATIO], [StageNode.Kind.EVENT, EVENT_RATIO], [StageNode.Kind.ELITE, ELITE_RATIO]]:
+	# 2. 놓을 수 있는 층이 적은 종류부터, 규칙에 맞는 방 중 하나를 같은 확률로 골라 놓는다. 남은 방은 전투.
+	#    휴식은 REST_FLOOR 바로 위층에 못 오므로 그 층에 엘리트 자리가 남아 엘리트는 항상 1개 이상이다
+	for pair in [[StageNode.Kind.REST, REST_RATIO], [StageNode.Kind.ELITE, ELITE_RATIO], [StageNode.Kind.EVENT, EVENT_RATIO]]:
 		for i in roundi(random.size() * pair[1]):
-			kinds.append(pair[0])
-	while kinds.size() < random.size():
-		kinds.append(StageNode.Kind.BATTLE)
-	_shuffle(kinds)
-	# 3. 방마다 목록에서 규칙에 맞는 첫 종류를 준다. 맞는 것이 없으면 전투로 남는다
-	for node in random:
-		for i in kinds.size():
-			if _fits(node, kinds[i], rooms):
-				node.kind = kinds[i]
-				kinds.remove_at(i)
+			var options := random.filter(func(n: StageNode): return n.kind == StageNode.Kind.BATTLE and _fits(n, pair[0], rooms))
+			if options.is_empty():
 				break
-	# 4. 엘리트는 지도마다 1개 이상: 없으면 휴식 층 바로 위층의 방 하나를 바꾼다
-	#    (다른 엘리트가 없으니 연속·갈림길 규칙을 어기지 않는다)
-	if not random.any(func(n: StageNode): return n.kind == StageNode.Kind.ELITE):
-		var last := random.filter(func(n: StageNode): return n.row == REST_FLOOR - 1)
-		last[_rng.randi_range(0, last.size() - 1)].kind = StageNode.Kind.ELITE
+			options[_rng.randi_range(0, options.size() - 1)].kind = pair[0]
 
 
-## node 를 kind 로 해도 되는지. 전투는 언제나 된다
+## node 를 kind(휴식·엘리트·이벤트)로 해도 되는지. 아직 안 정한 방은 전투라 걸리지 않는다
 func _fits(node: StageNode, kind: StageNode.Kind, rooms: Array[StageNode]) -> bool:
-	if kind == StageNode.Kind.BATTLE:
-		return true
 	# 1. 층 제한: 엘리트·휴식은 SPECIAL_MIN_FLOOR 부터, 휴식 층 바로 위에는 휴식 없음
 	if kind != StageNode.Kind.EVENT and node.row < SPECIAL_MIN_FLOOR:
 		return false
 	if kind == StageNode.Kind.REST and node.row == REST_FLOOR - 1:
 		return false
+	# 2. 엘리트·휴식은 연달아 나오지 않는다 (이벤트는 된다). 놓는 순서가 섞여 있어 위·아래층을 모두 본다
+	if kind != StageNode.Kind.EVENT and node.next.any(func(n: StageNode): return n.kind == kind):
+		return false
 	for parent in rooms:
 		if node not in parent.next:
 			continue
-		# 2. 엘리트·휴식은 연달아 나오지 않는다 (이벤트는 된다)
 		if kind != StageNode.Kind.EVENT and parent.kind == kind:
 			return false
-		# 3. 한 방에서 갈라지는 방끼리 같은 종류가 아니다. 아직 안 정한 방은 전투라 걸리지 않는다
+		# 3. 한 방에서 갈라지는 방끼리 같은 종류가 아니다
 		for sibling in parent.next:
 			if sibling != node and sibling.kind == kind:
 				return false
 	return true
-
-
-## 배열을 이 생성기의 랜덤으로 섞는다 (seed 가 같으면 같은 결과가 나오게)
-func _shuffle(arr: Array) -> void:
-	for i in range(arr.size() - 1, 0, -1):
-		var j := _rng.randi_range(0, i)
-		var tmp = arr[i]
-		arr[i] = arr[j]
-		arr[j] = tmp
