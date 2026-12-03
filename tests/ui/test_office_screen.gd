@@ -104,14 +104,16 @@ func test_requests_board_sits_in_first_panel():
 	var board := o.get_node("%RequestsBoard")
 	assert_true(board is RequestsBoard)
 	assert_true(_panels(o)[0].is_ancestor_of(board), "의뢰 게시판 패널 안")
-	assert_true(board.accepted.is_connected(o._on_request_accepted), "수락 → 의뢰 시작")
 	assert_false(_panels(o)[0].show_placeholder, "의뢰 게시판은 '준비 중' 글을 끈다")
-	assert_true(_panels(o)[1].show_placeholder)
+	assert_true(o.get_node("%VoidMapView") is VoidMap)
+	assert_true(_panels(o)[1].is_ancestor_of(o.get_node("%VoidMapView")), "공허 지도 패널 안")
+	assert_false(_panels(o)[1].show_placeholder)
+	assert_true(_panels(o)[2].show_placeholder)
 
 func test_map_button_opens_void_map_panel():
 	var o := _office()
 	o.open_panel(0)
-	o.get_node("%RequestsBoard").map_requested.emit()
+	o.get_node("%RequestsBoard").map_requested.emit(RequestData.new())
 	assert_eq(o.open_index, 1)
 	assert_true(_panels(o)[1].visible)
 	assert_false(_panels(o)[0].visible)
@@ -133,3 +135,9 @@ func test_settings_panel_keeps_keyboard_focus_inside():
 		for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
 			var nb := c.find_valid_focus_neighbor(side)
 			assert_true(nb == null or p.is_ancestor_of(nb), "%s side %d" % [n, side])
+
+func test_rail_menu_scrolls_and_rail_fills_height():
+	var o := _office()
+	assert_true(o.get_node("%RailScroll") is ScrollContainer)
+	assert_true(o.get_node("%RailScroll").is_ancestor_of(o.get_node("%RailMenu")))
+	assert_eq(o.get_node("SideRail").anchor_bottom, 1.0, "레일은 화면 높이를 채운다")

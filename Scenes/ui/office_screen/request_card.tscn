@@ -178,3 +178,26 @@ theme_type_variation = &"MonoLabel"
 theme_override_font_sizes/font_size = 12
 text = "L O C K E D"
 horizontal_alignment = 2
+
+[node name="AcceptedBar" type="ColorRect" parent="." unique_id=339326265]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 146.0
+mouse_filter = 2
+color = Color(0.18431373, 0.36078432, 0.33333334, 1)
+
+[node name="AcceptedTag" type="Label" parent="." unique_id=996590158]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 220.0
+offset_top = 20.0
+offset_right = 350.0
+offset_bottom = 44.0
+theme_type_variation = &"MonoLabel"
+theme_override_colors/font_color = Color(0.18431373, 0.36078432, 0.33333334, 1)
+theme_override_font_sizes/font_size = 14
+text = "✓ 수락함"
+horizontal_alignment = 2

@@ -1,17 +1,16 @@
 class_name RequestsBoard
 extends Control
-## 사무소 의뢰 게시판 패널의 내용 (Figma v6 01-A). 씬: `Scenes/ui/office_screen/requests_board.tscn`.
+## 사무소 의뢰 게시판 패널의 내용 (Figma v6 01-A → 2026-12-03 메일함식으로 바꿈). 씬: `Scenes/ui/office_screen/requests_board.tscn`.
 ## 의뢰 게시판 패널(office_panel.tscn 의 %Content)에 넣는다. 설계 docs/superpowers/specs/2026-11-24-request-board-design.md 4-2.
 ##
-## - 왼쪽: 필터 칩 3개(전체 N / 본 이야기 / 반복 의뢰) + 의뢰 카드 목록 (request_card.tscn 을 의뢰 수만큼 복제)
-## - 오른쪽: 고른 의뢰의 의뢰인·장·제목·인용·정보·목표·보상 + "지도에서 보기" · "의뢰 수락" 버튼 + 긴급 도장
-## - 조작: 카드 클릭, ↑↓/W·S 로 고르기(잠긴 카드는 건너뜀), Enter·Space·E 로 수락. 패널이 보일 때만 키를 받는다
-## - 수락·지도 버튼은 시그널만 보낸다. 씬 바꾸기·패널 열기는 OfficeScreen 이 한다
+## - 왼쪽 위: 종류 탭 4개(전체 N / 본편 / 사이드 / 반복) + 수락 보기 3개(모두 / 수락함 / 미수락) + 정렬 버튼(누를 때마다 다음 정렬)
+## - 왼쪽: 의뢰 카드 목록 (스크롤, request_card.tscn 을 의뢰 수만큼 복제). 수락한 의뢰가 맨 앞에 표시와 함께
+## - 오른쪽: 고른 의뢰의 의뢰인·장·제목·인용·정보·목표·보상 + "지도에서 보기" · "의뢰 수락"/"수락 취소" 버튼 + 긴급 도장
+## - 조작: 카드 클릭, ↑↓/W·S 로 고르기(잠긴 카드는 건너뜀), Enter·Space·E 로 수락 켜고 끄기. 패널이 보일 때만 키를 받는다
+## - 수락은 표시만 한다 (StageRun.accepted_codes). 의뢰 시작은 공허 지도의 "공허로 진입" (2026-12-03 사용자 결정)
 
-## "의뢰 수락" (버튼·Enter). OfficeScreen 이 받아서 StageRun.start_request 를 부른다
-signal accepted(request: RequestData)
-## "지도에서 보기". OfficeScreen 이 공허 지도 패널을 연다
-signal map_requested
+## "지도에서 보기". OfficeScreen 이 공허 지도 패널을 열고 이 의뢰 핀을 고른다
+signal map_requested(request: RequestData)
 
 ## 카드 한 장 틀 씬 (의뢰 수만큼 instantiate)
 const CARD_SCENE := preload("res://Scenes/ui/office_screen/request_card.tscn")
@@ -25,10 +24,16 @@ const CHIP_REPEAT := preload("res://Art/ui/requests/chip_repeat.svg")
 ## 필터 칩 안 글자 양옆 여백 (px, Figma 10)
 @export var chip_padding := 10.0
 
-## 게시판의 의뢰 전부 (게시판 순서)
+## 게시판의 의뢰 전부 (기본 정렬 순서, 수락 표시와 무관)
 var requests: Array[RequestData] = []
-## 지금 필터
+## 지금 종류 탭
 var filter := RequestData.Filter.ALL
+## 지금 수락 보기 (모두 / 수락함 / 미수락)
+var view := RequestData.Show.ALL
+## 지금 정렬
+var sort := RequestData.Sort.DEFAULT
+## 수락 상태를 가진 노드 (기본 = 자동 로드 StageRun. 테스트는 stage_run.gd 를 new() 해서 넣는다)
+var run: Node = null
 ## 지금 고른 의뢰 (없으면 null)
 var selected: RequestData = null
 
@@ -37,16 +42,45 @@ var _objective_rows: Array[Control] = []  # 템플릿에서 복제한 목표 줄
 
 
 func _ready() -> void:
-	# 1. 필터 칩 클릭 연결 (칩 = NinePatchRect, 순서 = Filter 값)
+	# 1. 종류 탭 클릭 연결 (탭 = NinePatchRect, 순서 = Filter 값)
 	var chips := _chips()
 	for i in chips.size():
 		chips[i].gui_input.connect(_on_chip_input.bind(i))
-	# 2. 버튼
+	# 2. 수락 보기 버튼 (순서 = Show 값), 정렬 버튼
+	var shows := _show_buttons()
+	for i in shows.size():
+		shows[i].pressed.connect(set_view.bind(i))
+	%SortButton.pressed.connect(func(): set_sort((sort + 1) % RequestData.Sort.size()))
+	# 3. 오른쪽 버튼
 	%AcceptButton.pressed.connect(accept)
-	%MapButton.pressed.connect(func(): map_requested.emit())
+	%MapButton.pressed.connect(func(): if selected: map_requested.emit(selected))
 	%ObjectiveTemplate.visible = false
-	# 3. 데이터 읽기
+	# 4. 수락 상태 (자동 로드 StageRun)
+	if run == null:
+		set_run(get_node_or_null("/root/StageRun"))
+	# 5. 데이터 읽기
 	set_requests(RequestData.load_all(request_dir))
+
+
+## 수락 상태를 가진 노드를 바꾼다 (테스트용). 수락이 바뀌면 목록을 다시 그린다
+func set_run(node: Node) -> void:
+	if run and run.accepted_changed.is_connected(_rebuild):
+		run.accepted_changed.disconnect(_rebuild)
+	run = node
+	if run:
+		run.accepted_changed.connect(_rebuild)
+	if is_node_ready():
+		_rebuild()
+
+
+## 지금 수락해 둔 의뢰 번호들
+func accepted_codes() -> PackedStringArray:
+	return run.accepted_codes if run else PackedStringArray()
+
+
+## 이 의뢰를 수락해 두었는지
+func is_accepted(r: RequestData) -> bool:
+	return r != null and r.code in accepted_codes()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -58,25 +92,34 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("ui_down") or _is_key(event, KEY_S):
 		move_selection(1)
 	elif event.is_action_pressed("ui_accept") or _is_key(event, KEY_E):
-		# 수락하면 장면이 바뀌므로 처리 표시를 먼저
-		get_viewport().set_input_as_handled()
 		accept()
-		return
 	else:
 		return
 	get_viewport().set_input_as_handled()
 
 
-## 의뢰 목록을 바꾼다 (게시판 순서로 정렬). 필터는 그대로, 선택은 첫 고를 수 있는 의뢰
+## 의뢰 목록을 바꾼다 (기본 정렬로 보관). 필터는 그대로, 선택은 첫 고를 수 있는 의뢰
 func set_requests(list: Array[RequestData]) -> void:
 	requests = RequestData.sort_for_board(list)
 	selected = null
 	_rebuild()
 
 
-## 필터를 바꾼다. 고른 의뢰가 걸러지면 첫 고를 수 있는 의뢰로
+## 종류 탭을 바꾼다. 고른 의뢰가 걸러지면 첫 고를 수 있는 의뢰로
 func set_filter(f: RequestData.Filter) -> void:
 	filter = f
+	_rebuild()
+
+
+## 수락 보기를 바꾼다 (모두 / 수락함 / 미수락)
+func set_view(s: RequestData.Show) -> void:
+	view = s
+	_rebuild()
+
+
+## 정렬을 바꾼다. 수락한 의뢰는 어느 정렬이든 맨 앞
+func set_sort(s: RequestData.Sort) -> void:
+	sort = s
 	_rebuild()
 
 
@@ -88,9 +131,10 @@ func select(r: RequestData) -> void:
 	_refresh_selection()
 
 
-## 지금 필터로 목록에 보이는 의뢰들 (화면 순서)
+## 지금 탭·보기·정렬로 목록에 보이는 의뢰들 (화면 순서)
 func visible_requests() -> Array[RequestData]:
-	return RequestData.filtered(requests, filter)
+	var codes := accepted_codes()
+	return RequestData.filtered(RequestData.sort_for_board(requests, codes, sort), filter, view, codes)
 
 
 ## 선택을 dir(+1 아래, -1 위) 방향 다음 고를 수 있는 의뢰로. 끝에서는 멈춘다
@@ -106,10 +150,10 @@ func move_selection(dir: int) -> void:
 			return
 
 
-## 고른 의뢰를 수락한다 (없으면 아무 일 없음)
+## 고른 의뢰의 수락 표시를 켜고 끈다 (없으면 아무 일 없음). 목록은 accepted_changed 로 다시 그려진다
 func accept() -> void:
-	if selected:
-		accepted.emit(selected)
+	if selected and run:
+		run.toggle_accepted(selected)
 
 
 ## 필터에 맞게 카드를 다시 만들고 선택·칩·자세히를 맞춘다
@@ -124,6 +168,7 @@ func _rebuild() -> void:
 		var card: RequestCard = CARD_SCENE.instantiate()
 		%CardList.add_child(card)
 		card.set_request(r)
+		card.set_accepted(is_accepted(r))
 		card.pressed.connect(select.bind(r))
 		_cards.append(card)
 	# 3. 고른 의뢰가 목록에 없으면 첫 고를 수 있는 의뢰로
@@ -134,22 +179,40 @@ func _rebuild() -> void:
 				selected = r
 				break
 	_refresh_chips()
+	_refresh_toolbar()
 	_refresh_selection()
 
 
-## 카드 선택 모양 + 오른쪽 자세히를 지금 선택에 맞춘다
+## 카드 선택 모양 + 오른쪽 자세히를 지금 선택에 맞춘다. 고른 카드가 보이게 목록을 굴린다
 func _refresh_selection() -> void:
 	for c in _cards:
 		c.set_selected(c.request == selected)
+		if c.request == selected and is_inside_tree():
+			%CardScroll.ensure_control_visible.call_deferred(c)
 	_refresh_detail()
+
+
+## 수락 보기 버튼 글·눌림, 정렬 버튼 글
+func _refresh_toolbar() -> void:
+	var codes := accepted_codes()
+	var on := 0
+	for r in requests:
+		if r.code in codes:
+			on += 1
+	var texts := ["모두 %d" % requests.size(), "수락함 %d" % on, "미수락 %d" % (requests.size() - on)]
+	var shows := _show_buttons()
+	for i in shows.size():
+		shows[i].text = texts[i]
+		shows[i].set_pressed_no_signal(i == view)
+	%SortButton.text = "정렬: %s  ▾" % RequestData.SORT_NAMES[sort]
 
 
 ## 필터 칩 글·그림 (v7: 고른 칩 = 밀랍 빨강 꼬리표 + 양피지색 글, 나머지 = 종이 꼬리표 + 잉크 글)
 func _refresh_chips() -> void:
 	var chips := _chips()
-	var texts := ["전체 %d" % requests.size(), "본 이야기", "반복 의뢰"]
-	var idle_tex: Array[Texture2D] = [CHIP_MAIN, CHIP_MAIN, CHIP_REPEAT]
-	var idle_color: Array[Color] = [UiPaletteV7.SEPIA, UiPaletteV7.SEPIA, UiPaletteV7.TEAL]
+	var texts := ["전체 %d" % requests.size(), "본편", "사이드", "반복"]
+	var idle_tex: Array[Texture2D] = [CHIP_MAIN, CHIP_MAIN, CHIP_MAIN, CHIP_REPEAT]
+	var idle_color: Array[Color] = [UiPaletteV7.SEPIA, UiPaletteV7.SEPIA, UiPaletteV7.SEPIA, UiPaletteV7.TEAL]
 	for i in chips.size():
 		var on := i == filter
 		var label: Label = chips[i].get_child(0)
@@ -190,9 +253,20 @@ func _refresh_detail() -> void:
 	# 4. 보상 글, 긴급 도장
 	%RewardText.text = r.reward_text
 	%Stamp.visible = r.urgent
+	# 5. 수락 버튼 글: 수락했으면 "수락 취소"
+	%AcceptButton.get_node("Label").text = "수락 취소" if is_accepted(r) else "의뢰 수락"
 
 
-## 필터 칩 3개 (Filter 순서)
+## 수락 보기 버튼 3개 (Show 순서)
+func _show_buttons() -> Array[Button]:
+	var out: Array[Button] = []
+	for c in %ShowButtons.get_children():
+		if c is Button:
+			out.append(c)
+	return out
+
+
+## 종류 탭 4개 (Filter 순서)
 func _chips() -> Array[NinePatchRect]:
 	var out: Array[NinePatchRect] = []
 	for c in %Filters.get_children():

@@ -7,8 +7,10 @@ extends Control
 ## - 한 번에 패널 하나. 같은 메뉴를 다시 누르거나 ESC·닫기 → 닫힘, 다른 메뉴 → 바로 바뀜
 ## - 숫자키 1~7 로도 연다
 ## - 오른쪽 위 자금 HUD, 설정 버튼(설정 창 %SettingsPanel 열기), 하루 마치기 버튼(아직 "준비 중")
-## - 의뢰 게시판 패널 안의 게시판(%RequestsBoard, requests_board.tscn): "의뢰 수락" → StageRun.start_request,
-##   "지도에서 보기" → 공허 지도 패널 (2026-11-24, 그전의 임시 버튼 "시험 의뢰 출발"을 대신함)
+## - 의뢰 게시판 패널 안의 게시판(%RequestsBoard, requests_board.tscn): "의뢰 수락" = 수락 표시만,
+##   "지도에서 보기" → 공허 지도 패널을 열고 그 의뢰 핀을 고름 (2026-12-03)
+## - 공허 지도 패널 안의 지도(%VoidMapView, void_map.tscn): 수락한 의뢰 핀 → "공허로 진입" → StageRun.start_request
+## - 화면 크기가 1920×1080 보다 크면(다른 비율) 레일은 위아래로 늘고 패널은 오른쪽 빈 곳 가운데에 남는다 (씬의 앵커)
 
 ## 공허 지도 패널 번호 (0 부터, 레일 02). "지도에서 보기" 가 연다
 const VOID_MAP_INDEX := 1
@@ -48,8 +50,7 @@ func _ready() -> void:
 	# 의뢰 게시판 (씬에 아직 안 넣었으면 건너뜀)
 	var board := get_node_or_null("%RequestsBoard") as RequestsBoard
 	if board:
-		board.accepted.connect(_on_request_accepted)
-		board.map_requested.connect(open_panel.bind(VOID_MAP_INDEX))
+		board.map_requested.connect(_on_map_requested)
 	# 3. 처음 모양: 패널 없음, 안내 글 보임, 자금 표시
 	%FundsLabel.text = format_funds(funds)
 	_update_rail()
@@ -104,9 +105,12 @@ func _update_rail() -> void:
 	%EmptyHint.visible = open_index < 0
 
 
-## 의뢰 게시판 "의뢰 수락": 그 의뢰로 의뢰를 시작하고 스테이지 지도로 (StageRun 이 씬을 바꾼다)
-func _on_request_accepted(request: RequestData) -> void:
-	StageRun.start_request(request)
+## 의뢰 게시판 "지도에서 보기": 공허 지도 패널을 열고 그 의뢰 핀을 고른다 (수락 안 한 의뢰면 고르지 않음)
+func _on_map_requested(request: RequestData) -> void:
+	open_panel(VOID_MAP_INDEX)
+	var map := get_node_or_null("%VoidMapView") as VoidMap
+	if map:
+		map.focus(request)
 
 
 ## 자금을 세 자리마다 쉼표로 ("1250" → "1,250", 음수도)

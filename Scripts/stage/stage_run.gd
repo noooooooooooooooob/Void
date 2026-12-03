@@ -3,7 +3,8 @@ extends Node
 ## 씬이 바뀌어도(지도 → 전투 → 지도) 지도·현재 위치·파티 체력이 남는다.
 ##
 ## 흐름:
-##   사무소 의뢰 게시판 "의뢰 수락" → start_request() → 지도(StageMap) → 노드 고르고 enter_selected()
+##   사무소 의뢰 게시판 "의뢰 수락" → accept_request() (수락 표시만, 2026-12-03)
+##   공허 지도에서 수락한 의뢰 핀 → "공허로 진입" → start_request() → 지도(StageMap) → 노드 고르고 enter_selected()
 ##     (지도 씬을 F6 으로 바로 열면 StageMap 이 start_run() 한다)
 ##     전투·엘리트·보스 → 전투 화면(stage 모드) → 승리 complete_node() / 패배 fail_run()
 ##     이벤트·휴식 → 방 화면(RoomScreen) → 선택지·다음 complete_node()
@@ -11,6 +12,9 @@ extends Node
 ##   complete_node() 후 보스까지 끝났으면 방 화면(의뢰 성공) → "처음으로" end_run() → 사무소
 ## 규칙 (CLAUDE.md 의뢰 스테이지): 의뢰 안에서는 체력 유지, HP 0 파티원은 남은 전투 제외,
 ##   의뢰가 끝나면 전원 회복(다음 start_run 에서 파티를 새로 만든다)
+
+## 수락한 의뢰 목록이 바뀌었다 (게시판·공허 지도가 다시 그린다)
+signal accepted_changed
 
 ## 방 화면이 무엇을 보여줄지
 ## 상점은 상점 화면(ShopScreen)이 맡아서 방 화면에는 오지 않는다 (2026-11-17)
@@ -42,6 +46,9 @@ var wallet := Wallet.new()
 ## 의뢰 게시판에서 수락한 의뢰 (2026-11-24). 게시판을 거치지 않고 시작했거나 의뢰 중이 아니면 null.
 ## 지금은 기억만 한다 — 어떤 의뢰든 같은 1층 지도로 시작 (의뢰별 지도·보상은 나중에)
 var current_request: RequestData = null
+## 의뢰 게시판에서 수락해 둔 의뢰 번호들 (RequestData.code, 2026-12-03). 사무소에 있는 동안 유지되고
+## 공허 지도에 핀으로 보인다. 그 의뢰를 성공하면 빠진다. 저장 기능이 생기기 전까지 게임을 끄면 사라진다
+var accepted_codes := PackedStringArray()
 
 
 ## 의뢰 중인지 (지도가 만들어져 있는지)
@@ -67,6 +74,27 @@ func start_request(request: RequestData, seed_value: int = 0) -> void:
 	start_run(seed_value)
 	current_request = request
 	_go(STAGE_MAP_SCENE)
+
+
+## 이 의뢰를 수락해 두었는지
+func is_accepted(request: RequestData) -> bool:
+	return request != null and request.code in accepted_codes
+
+
+## 의뢰 수락 표시를 켜고 끈다 (잠긴 의뢰는 무시). 바뀌면 accepted_changed
+func set_accepted(request: RequestData, on: bool) -> void:
+	if request == null or request.locked or is_accepted(request) == on:
+		return
+	if on:
+		accepted_codes.append(request.code)
+	else:
+		accepted_codes.remove_at(accepted_codes.find(request.code))
+	accepted_changed.emit()
+
+
+## 의뢰 게시판의 "의뢰 수락" / "수락 취소" 버튼
+func toggle_accepted(request: RequestData) -> void:
+	set_accepted(request, not is_accepted(request))
 
 
 ## 의뢰를 끝내고 상태를 비운다 (다음 start_run 에서 전원 회복된 파티로 시작)
@@ -178,8 +206,9 @@ func leave_run() -> void:
 	_go(OFFICE_SCENE)
 
 
-## 의뢰 성공 화면의 "처음으로": 의뢰를 끝내고 사무소로
+## 의뢰 성공 화면의 "처음으로": 의뢰를 끝내고 사무소로. 성공한 의뢰는 수락 목록에서 빠진다
 func finish_run() -> void:
+	set_accepted(current_request, false)
 	end_run()
 	_go(OFFICE_SCENE)
 

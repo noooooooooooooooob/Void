@@ -10,6 +10,9 @@ func _run() -> Node:
 	r.start_run(3)
 	return r
 
+func _run_node() -> Node:
+	return autofree(StageRunScript.new())
+
 func _node_of(r: Node, kind: StageNode.Kind) -> StageNode:
 	for n in r.progress.nodes:
 		if n.kind == kind:
@@ -206,3 +209,39 @@ func test_end_run_and_plain_start_clear_request():
 	r.start_request(RequestData.new(), 3)
 	r.start_run(3)
 	assert_null(r.current_request, "게시판 없이 시작하면 의뢰 없음")
+
+func test_accept_toggle_and_locked_ignored():
+	var r := _run_node()
+	var req := RequestData.new()
+	req.code = "REQ-1"
+	watch_signals(r)
+	r.toggle_accepted(req)
+	assert_true(r.is_accepted(req))
+	assert_signal_emit_count(r, "accepted_changed", 1)
+	r.set_accepted(req, true)
+	assert_signal_emit_count(r, "accepted_changed", 1, "이미 수락이면 그대로")
+	r.toggle_accepted(req)
+	assert_false(r.is_accepted(req))
+	var locked := RequestData.new()
+	locked.code = "REQ-2"
+	locked.locked = true
+	r.set_accepted(locked, true)
+	assert_false(r.is_accepted(locked))
+
+func test_finishing_request_removes_it_from_accepted():
+	var r := _run_node()
+	var req := RequestData.new()
+	req.code = "REQ-1"
+	r.set_accepted(req, true)
+	r.start_request(req, 3)
+	r.finish_run()
+	assert_false(r.is_accepted(req))
+
+func test_failing_request_keeps_it_accepted():
+	var r := _run_node()
+	var req := RequestData.new()
+	req.code = "REQ-1"
+	r.set_accepted(req, true)
+	r.start_request(req, 3)
+	r.fail_run()
+	assert_true(r.is_accepted(req))
