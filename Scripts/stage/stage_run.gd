@@ -5,8 +5,8 @@ extends Node
 ## 흐름:
 ##   사무소 의뢰 게시판 "의뢰 수락" → start_request() → 지도(StageMap) → 노드 고르고 enter_selected()
 ##     (지도 씬을 F6 으로 바로 열면 StageMap 이 start_run() 한다)
-##     전투·보스 → 전투 화면(stage 모드) → 승리 complete_node() / 패배 fail_run()
-##     이벤트 → 방 화면(RoomScreen) → 선택지 complete_node()
+##     전투·엘리트·보스 → 전투 화면(stage 모드) → 승리 complete_node() / 패배 fail_run()
+##     이벤트·휴식 → 방 화면(RoomScreen) → 선택지·다음 complete_node()
 ##     상점 → 상점 화면(ShopScreen) → 나가기 complete_node()
 ##   complete_node() 후 보스까지 끝났으면 방 화면(의뢰 성공) → "처음으로" end_run() → 사무소
 ## 규칙 (CLAUDE.md 의뢰 스테이지): 의뢰 안에서는 체력 유지, HP 0 파티원은 남은 전투 제외,
@@ -14,7 +14,7 @@ extends Node
 
 ## 방 화면이 무엇을 보여줄지
 ## 상점은 상점 화면(ShopScreen)이 맡아서 방 화면에는 오지 않는다 (2026-11-17)
-enum Room { EVENT, CLEAR }
+enum Room { EVENT, CLEAR, REST }
 
 ## 씬 경로 (파일을 옮기면 여기도 고친다)
 ## 의뢰가 끝나면(성공·실패) 돌아갈 사무소 (2026-11-21, 그전엔 시작 화면)
@@ -89,7 +89,7 @@ func enter_selected() -> void:
 	_go(scene_for(node))
 
 
-## 노드 종류마다 여는 화면: 전투·보스 → 전투 화면, 상점 → 상점 화면, 이벤트 → 방 화면
+## 노드 종류마다 여는 화면: 전투·엘리트·보스 → 전투 화면, 상점 → 상점 화면, 이벤트·휴식 → 방 화면
 func scene_for(node: StageNode) -> String:
 	if node.is_battle():
 		return BATTLE_SCENE
@@ -127,7 +127,7 @@ func roll_item_drop(chance: float, pool: Array[ConsumableData], rng: RandomNumbe
 	return pool[rng.randi_range(0, pool.size() - 1)]
 
 
-## 지금 전투 노드의 전투 데이터: 보스 노드면 보스용, 아니면 일반
+## 지금 전투 노드의 전투 데이터: 보스 노드면 보스용, 아니면 일반 (엘리트도 아직 일반)
 func battle_data() -> BattleData:
 	if is_boss_battle():
 		return BOSS_BATTLE
@@ -143,10 +143,12 @@ func living_party() -> Array[BattleUnit]:
 	return out
 
 
-## 방 화면이 보여줄 것: 보스까지 끝났으면 의뢰 성공, 아니면 들어가 있는 노드 종류(이벤트/상점)
+## 방 화면이 보여줄 것: 보스까지 끝났으면 의뢰 성공, 아니면 들어가 있는 노드 종류(휴식/이벤트)
 func room() -> Room:
 	if is_active() and progress.is_finished():
 		return Room.CLEAR
+	if is_active() and progress.entering != null and progress.entering.kind == StageNode.Kind.REST:
+		return Room.REST
 	return Room.EVENT
 
 

@@ -25,7 +25,7 @@ func _screen() -> BattleScreen:
 
 func _enter_battle_node() -> void:
 	StageRun.start_run(3)
-	StageRun.progress.enter()  # 첫 열은 모두 전투
+	StageRun.progress.enter()  # 1층은 모두 전투
 
 func test_outside_a_run_keeps_restart_button():
 	var s := _screen()
@@ -121,6 +121,18 @@ func _screen_with_pool(chance: float, n_cards := 0) -> BattleScreen:
 	s.card_pool_dir = card_dir
 	add_child_autofree(s)
 	return s
+
+func test_elite_reward_matches_battle():
+	# 엘리트 내용은 아직 정하지 않아서 일반 전투와 같은 보상 (보스처럼 조각만 주지 않는다)
+	StageRun.start_run(3)
+	for n in StageRun.progress.nodes:
+		if n.kind == StageNode.Kind.ELITE:
+			StageRun.progress.entering = n
+	var s := _screen_with_pool(1.0, 3)
+	s._on_finished(BattleTypes.Side.ALLY)
+	assert_eq(s.reward.shards, StageRun.DEFAULT_BATTLE.shard_reward)
+	assert_not_null(s.reward.item)
+	assert_eq(s.reward.cards.size(), 3)
 
 func _boss_node() -> StageNode:
 	for n in StageRun.progress.nodes:

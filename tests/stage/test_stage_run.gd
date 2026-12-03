@@ -52,6 +52,32 @@ func test_room_follows_entering_node():
 	r.progress.entering = _node_of(r, K.EVENT)
 	assert_eq(r.room(), r.Room.EVENT)
 
+func test_rest_node_opens_room():
+	var r := _run()
+	var rest := _node_of(r, K.REST)
+	r.progress.entering = rest
+	assert_false(r.in_battle())
+	assert_eq(r.scene_for(rest), r.ROOM_SCENE)
+	assert_eq(r.room(), r.Room.get("REST"))
+
+func test_rest_has_no_effect_and_moves_on():
+	var r := _run()
+	var rest := _node_of(r, K.REST)
+	r.party[0].hp = 7
+	r.progress.entering = rest
+	r.complete_node()
+	assert_eq(r.progress.current, rest)
+	assert_eq(r.party[0].hp, 7)
+
+func test_elite_is_a_normal_battle():
+	var r := _run()
+	var elite := _node_of(r, K.ELITE)
+	r.progress.entering = elite
+	assert_eq(r.scene_for(elite), r.BATTLE_SCENE)
+	assert_true(r.in_battle())
+	assert_false(r.is_boss_battle())
+	assert_eq(r.battle_data(), r.DEFAULT_BATTLE)
+
 func test_room_has_no_shop_kind():
 	# 상점은 ShopScreen 이 맡아서 방 화면에는 오지 않는다 (2026-11-17)
 	assert_false(StageRun.Room.has("SHOP"))
