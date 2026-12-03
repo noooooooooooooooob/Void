@@ -13,7 +13,7 @@ var nodes: Array[StageNode] = []
 var current: StageNode
 ## 지금 실행 중인 노드 (전투·이벤트·상점 화면에 들어가 있는 동안). 없으면 null
 var entering: StageNode = null
-## 커서 위치. choices() 안의 번호 (0 = 가장 위 행)
+## 커서 위치. choices() 안의 번호 (0 = 가장 왼쪽)
 var cursor := 0
 
 
@@ -21,12 +21,12 @@ func _init(p_nodes: Array[StageNode]) -> void:
 	nodes = p_nodes
 	current = nodes[0]
 	current.cleared = true  # 시작 노드는 처음부터 지나온 것으로 본다
-	cursor = _nearest_row_index(current.row)
+	cursor = _nearest_index(current)
 
 
-## 지금 갈 수 있는 다음 노드들. 위 행 → 아래 행 순서 (W/S 로 커서를 옮기는 순서)
+## 지금 갈 수 있는 다음 노드들. 왼쪽 → 오른쪽 순서 (A/D 로 커서를 옮기는 순서)
 func choices() -> Array[StageNode]:
-	return sorted_by_row(current.next)
+	return sorted_by_column(current.next)
 
 
 ## 커서가 가리키는 노드. 갈 곳이 없으면(보스까지 끝남) null
@@ -37,7 +37,7 @@ func selected() -> StageNode:
 	return c[clampi(cursor, 0, c.size() - 1)]
 
 
-## 커서를 delta 칸 옮긴다 (-1 = 위, +1 = 아래). 끝에서 멈춘다 (돌아가지 않음)
+## 커서를 delta 칸 옮긴다 (-1 = 왼쪽, +1 = 오른쪽). 끝에서 멈춘다 (돌아가지 않음)
 func move_cursor(delta: int) -> void:
 	var c := choices()
 	if c.is_empty():
@@ -60,14 +60,14 @@ func enter() -> StageNode:
 	return entering
 
 
-## 실행 중인 노드를 끝낸다 → 클리어 표시, 새 현재 위치, 커서는 같은 행(없으면 가장 가까운 행)으로
+## 실행 중인 노드를 끝낸다 → 클리어 표시, 새 현재 위치, 커서는 가장 가까운 열로
 func complete() -> void:
 	if entering == null:
 		return
 	entering.cleared = true
 	current = entering
 	entering = null
-	cursor = _nearest_row_index(current.row)
+	cursor = _nearest_index(current)
 
 
 ## 보스까지 끝냈는지 (= 의뢰 성공)
@@ -75,18 +75,18 @@ func is_finished() -> bool:
 	return current.kind == StageNode.Kind.BOSS
 
 
-## 노드 배열을 행 순서(위 → 아래)로 정렬한 복사본
-static func sorted_by_row(list: Array[StageNode]) -> Array[StageNode]:
+## 노드 배열을 열 순서(왼쪽 → 오른쪽)로 정렬한 복사본
+static func sorted_by_column(list: Array[StageNode]) -> Array[StageNode]:
 	var out: Array[StageNode] = list.duplicate()
-	out.sort_custom(func(a: StageNode, b: StageNode): return a.row < b.row)
+	out.sort_custom(func(a: StageNode, b: StageNode): return a.column < b.column)
 	return out
 
 
-## choices() 중 row 와 가장 가까운 행의 번호 (같은 행이 있으면 그것)
-func _nearest_row_index(row: int) -> int:
+## choices() 중 from 과 좌우로 가장 가까운 노드의 번호 (거리가 같으면 왼쪽)
+func _nearest_index(from: StageNode) -> int:
 	var c := choices()
 	var best := 0
 	for i in c.size():
-		if absi(c[i].row - row) < absi(c[best].row - row):
+		if absf(c[i].x_offset() - from.x_offset()) < absf(c[best].x_offset() - from.x_offset()):
 			best = i
 	return best
