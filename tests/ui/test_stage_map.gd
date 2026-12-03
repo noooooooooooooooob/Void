@@ -184,6 +184,30 @@ func test_drag_scrolls_without_selecting():
 	assert_eq(StageRun.progress.selected(), before)
 	assert_null(StageRun.progress.entering)
 
+func _is_on_screen(m: StageMap, node: StageNode) -> bool:
+	return Rect2(0, 0, 1920, 1080).encloses(_view_of(m, node).get_global_rect())
+
+func test_choosing_by_key_scrolls_back_to_the_choice():
+	for action in ["map_left", "map_right"]:
+		var m := _map_in(Vector2i(1920, 1080))
+		await wait_process_frames(3)
+		m.get_node("%Scroll").scroll_vertical = 99999
+		await wait_process_frames(2)
+		assert_false(_is_on_screen(m, StageRun.progress.selected()), "미리 화면 밖이어야 한다")
+		m._unhandled_input(_action(action))
+		await wait_process_frames(2)
+		assert_true(_is_on_screen(m, StageRun.progress.selected()), action)
+
+func test_enter_on_an_unseen_room_only_scrolls_back():
+	var m := _map_in(Vector2i(1920, 1080))
+	await wait_process_frames(3)
+	m.get_node("%Scroll").scroll_vertical = 99999
+	await wait_process_frames(2)
+	assert_true(m.scroll_back_if_hidden())
+	await wait_process_frames(2)
+	assert_true(_is_on_screen(m, StageRun.progress.selected()))
+	assert_false(m.scroll_back_if_hidden(), "보이면 스크롤하지 않고 바로 실행한다")
+
 func test_back_button_stays():
 	var m := _map()
 	assert_false(m.get_node("%Scroll").is_ancestor_of(m.get_node("%BackButton")))

@@ -119,20 +119,34 @@ func refresh() -> void:
 			line.default_color = _link_color
 
 
+## 커서가 있는 노드가 화면 밖이면(멀리 훑어보던 중) 현재 위치로 스크롤하고 true. 보이면 그대로 두고 false
+func scroll_back_if_hidden() -> bool:
+	var selected := StageRun.progress.selected()
+	for view in views:
+		if view.node == selected and not _scroll.get_global_rect().encloses(view.get_global_rect()):
+			scroll_to_current()
+			return true
+	return false
+
+
 # --- 입력 ---
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("map_left"):
 		StageRun.progress.move_cursor(-1)
 		refresh()
+		scroll_back_if_hidden()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("map_right"):
 		StageRun.progress.move_cursor(1)
 		refresh()
+		scroll_back_if_hidden()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()
-		StageRun.enter_selected()
+		# 안 보이는 방에 모르고 들어가지 않게, 화면 밖이면 이번에는 돌아오기만 한다
+		if not scroll_back_if_hidden():
+			StageRun.enter_selected()
 
 
 ## 노드 클릭: 커서가 있는 노드면 실행, 갈 수 있는 다른 노드면 커서만 옮긴다
