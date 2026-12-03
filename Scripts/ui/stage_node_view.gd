@@ -11,20 +11,22 @@ signal clicked(view: StageNodeView)
 ## LOCKED 아직 못 감 / CHOICE 지금 갈 수 있음 / SELECTED 커서가 있음 / CURRENT 지금 서 있는 곳 / CLEARED 지나옴
 enum State { LOCKED, CHOICE, SELECTED, CURRENT, CLEARED }
 
-## 종류별 화면 이름. 순서 = StageNode.Kind (시작, 전투, 이벤트, 상점, 보스)
-const KIND_NAMES := ["시작", "전투", "이벤트", "상점", "보스"]
+## 종류별 화면 이름. 순서 = StageNode.Kind (시작, 전투, 이벤트, 상점, 보스, 휴식, 엘리트)
+const KIND_NAMES := ["시작", "전투", "이벤트", "상점", "보스", "휴식", "엘리트"]
 
-## 종류별 색. 순서 = StageNode.Kind (시작, 전투, 이벤트, 상점, 보스). 인스펙터에서 바꿀 수 있다
+## 종류별 색. 순서 = StageNode.Kind (시작, 전투, 이벤트, 상점, 보스, 휴식, 엘리트). 인스펙터에서 바꿀 수 있다
 @export var kind_colors: Array[Color] = [
 	Color("5b6170"),  # 시작: 회색
 	Color("b8483e"),  # 전투: 빨강
 	Color("4a7bd0"),  # 이벤트: 파랑
 	Color("d0a43a"),  # 상점: 노랑
 	Color("6b2d8f"),  # 보스: 보라
+	Color("4f9d69"),  # 휴식: 초록
+	Color("c8642b"),  # 엘리트: 주황
 ]
-## 아직 못 가는 노드의 색 배율 (흐리게)
-@export var locked_modulate := Color(1, 1, 1, 0.35)
-## 지나온 노드의 색 배율 (어둡게)
+## 아직 못 가는 노드의 색 배율 (조금 어둡게). 반투명으로 하면 밑의 선이 글자 위로 비치므로 알파는 1
+@export var locked_modulate := Color(0.8, 0.8, 0.8, 1)
+## 지나온 노드의 색 배율 (못 가는 노드보다 더 어둡게)
 @export var cleared_modulate := Color(0.55, 0.55, 0.55, 1)
 
 ## 이 화면이 보여주는 노드 데이터

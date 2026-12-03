@@ -1,5 +1,5 @@
 extends GutTest
-# 방 화면: 이벤트(A/B), 의뢰 성공(처음으로)마다 보이는 글자와 버튼. (상점은 상점 화면 — test_shop_screen.gd)
+# 방 화면: 이벤트(A/B), 휴식(다음), 의뢰 성공(처음으로)마다 보이는 글자와 버튼. (상점은 상점 화면 — test_shop_screen.gd)
 
 const SCENE := "res://Scenes/ui/room_screen/room_screen.tscn"
 const K := StageNode.Kind
@@ -29,6 +29,18 @@ func test_event_shows_two_choices():
 	assert_true(r.get_node("%ChoiceA").visible)
 	assert_true(r.get_node("%ChoiceB").visible)
 	assert_false(r.get_node("%NextButton").visible)
+
+func test_rest_shows_only_next():
+	StageRun.progress.entering = _node(K.REST)
+	var r := _room()
+	assert_eq(r.get_node("%TitleLabel").text, "휴식")
+	assert_eq(r.get_node("%BodyLabel").text, "잠시 숨을 돌린다.
+(아직 휴식 효과는 없다)")
+	assert_false(r.get_node("%ChoiceA").visible)
+	assert_false(r.get_node("%ChoiceB").visible)
+	assert_true(r.get_node("%NextButton").visible)
+	assert_eq(r.get_node("%NextButton").text, "다음")
+	assert_true(r.get_node("%NextButton").pressed.is_connected(r._on_next))
 
 func test_clear_after_boss_goes_to_title():
 	StageRun.progress.current = _node(K.BOSS)

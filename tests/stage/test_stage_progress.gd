@@ -12,31 +12,44 @@ func test_starts_at_start_node():
 	assert_null(p.entering)
 	assert_false(p.is_finished())
 
-func test_choices_are_next_nodes_sorted_by_row():
-	var p := _progress()
-	var rows := p.choices().map(func(n): return n.row)
-	assert_eq(rows, [0, 1, 2])
+func test_choices_are_sorted_by_column():
+	for s in range(1, 51):
+		var p := _progress(s)
+		while not p.is_finished():
+			var c := p.choices()
+			assert_eq(c.size(), p.current.next.size())
+			for i in range(1, c.size()):
+				assert_gt(c[i].column, c[i - 1].column, "seed %d" % s)
+			p.enter()
+			p.complete()
 
-func test_first_selection_is_middle_row():
-	var p := _progress()
-	assert_eq(p.selected().row, 1)
+func test_first_selection_is_nearest_center():
+	for s in range(1, 51):
+		var p := _progress(s)
+		var nearest := 99.0
+		for n in p.choices():
+			nearest = minf(nearest, absf(n.x_offset()))
+		assert_eq(absf(p.selected().x_offset()), nearest, "seed %d" % s)
 
 func test_move_cursor_clamps():
 	var p := _progress()
+	var c := p.choices()
+	p.move_cursor(-99)
+	assert_eq(p.selected(), c[0])
 	p.move_cursor(-1)
-	assert_eq(p.selected().row, 0)
-	p.move_cursor(-1)
-	assert_eq(p.selected().row, 0)
-	p.move_cursor(5)
-	assert_eq(p.selected().row, 2)
+	assert_eq(p.selected(), c[0])
+	p.move_cursor(99)
+	assert_eq(p.selected(), c[-1])
+	p.move_cursor(1)
+	assert_eq(p.selected(), c[-1])
 
 func test_select_only_reachable_nodes():
 	var p := _progress()
 	var boss: StageNode = p.nodes[-1]
 	assert_false(p.select(boss))
-	var top: StageNode = p.choices()[0]
-	assert_true(p.select(top))
-	assert_eq(p.selected(), top)
+	var left: StageNode = p.choices()[0]
+	assert_true(p.select(left))
+	assert_eq(p.selected(), left)
 
 func test_enter_then_complete_moves_forward():
 	var p := _progress()
@@ -47,17 +60,20 @@ func test_enter_then_complete_moves_forward():
 	assert_eq(p.current, target)
 	assert_true(target.cleared)
 	assert_null(p.entering)
-	assert_eq(p.choices(), StageProgress.sorted_by_row(target.next))
+	assert_eq(p.choices(), StageProgress.sorted_by_column(target.next))
 
-func test_cursor_after_complete_prefers_same_row():
+func test_cursor_after_complete_prefers_nearest_column():
 	for s in range(1, 51):
 		var p := _progress(s)
-		p.enter()
-		p.complete()
-		var nearest := 99
-		for n in p.choices():
-			nearest = mini(nearest, absi(n.row - p.current.row))
-		assert_eq(absi(p.selected().row - p.current.row), nearest, "seed %d" % s)
+		while not p.is_finished():
+			p.enter()
+			p.complete()
+			if p.choices().is_empty():
+				break
+			var nearest := 99.0
+			for n in p.choices():
+				nearest = minf(nearest, absf(n.x_offset() - p.current.x_offset()))
+			assert_eq(absf(p.selected().x_offset() - p.current.x_offset()), nearest, "seed %d" % s)
 
 func test_walk_to_boss_finishes():
 	var p := _progress()
@@ -65,10 +81,11 @@ func test_walk_to_boss_finishes():
 	while not p.is_finished():
 		kinds.append(p.enter().kind)
 		p.complete()
-	assert_eq(kinds.size(), 5)
+	assert_eq(kinds.size(), 9)
 	assert_eq(kinds[0], K.BATTLE)
-	assert_eq(kinds[3], K.SHOP)
-	assert_eq(kinds[4], K.BOSS)
+	assert_eq(kinds[4], K.SHOP)
+	assert_eq(kinds[7], K.REST)
+	assert_eq(kinds[8], K.BOSS)
 	assert_true(p.choices().is_empty())
 	assert_null(p.selected())
 	assert_null(p.enter())

@@ -20,15 +20,27 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.19607843, 0.1764706, 0.14509805, 1)
 
-[node name="Map" type="Control" parent="." unique_id=1326271321]
+[node name="Scroll" type="ScrollContainer" parent="." unique_id=1975023599]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+horizontal_scroll_mode = 0
+
+[node name="Content" type="Control" parent="Scroll" unique_id=558625177]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+
+[node name="Map" type="Control" parent="Scroll/Content" unique_id=1326271321]
 unique_name_in_owner = true
 anchors_preset = 0
-offset_left = 310.0
-offset_top = 360.0
-offset_right = 350.0
-offset_bottom = 400.0
+anchor_left = 0.5
+anchor_right = 0.5
+mouse_filter = 2
 
-[node name="Links" type="Control" parent="Map" unique_id=419485905]
+[node name="Links" type="Control" parent="Scroll/Content/Map" unique_id=419485905]
 unique_name_in_owner = true
 anchors_preset = 0
 offset_right = 40.0
