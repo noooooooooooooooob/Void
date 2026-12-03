@@ -4,10 +4,13 @@ extends Control
 ## StageRun(자동 로드)의 지도를 그리고, 다음 노드 고르기·실행 입력을 받는다.
 ## 의뢰 중이 아니면(시작 화면에서 막 들어왔거나 이 씬을 F6 으로 열었을 때) 새 의뢰를 시작한다.
 ##
-## 조작 (림버스 컴퍼니처럼):
-##   - W / ↑, S / ↓ : 갈 수 있는 다음 노드 사이에서 커서를 위·아래로 옮긴다
+## 지도는 위(시작)에서 아래(보스)로 내려가고 세로로 스크롤된다 (2026-12-03).
+##
+## 조작:
+##   - A / ←, D / → : 갈 수 있는 다음 노드 사이에서 커서를 왼쪽·오른쪽으로 옮긴다
 ##   - 마우스 클릭   : 갈 수 있는 노드를 누르면 커서가 그리로. 커서가 있는 노드를 한 번 더 누르면 실행
 ##   - 스페이스 / 엔터 : 커서가 있는 노드를 실행
+##   - 마우스 휠, 빈 곳을 누른 채 끌기 : 지도를 위·아래로 훑어본다
 ## 노드 모양은 stage_node_view.tscn, 선 모양(두께·기본 색)은 link_line.tscn 에서 고친다.
 
 ## 노드 하나를 그리는 틀 씬
@@ -17,8 +20,10 @@ const LINK_LINE := preload("res://Scenes/ui/stage_map/link_line.tscn")
 
 ## 열 사이 간격 (px, 노드 중심 기준)
 @export var column_gap := 260.0
-## 행 사이 간격 (px, 노드 중심 기준)
-@export var row_gap := 180.0
+## 층 사이 간격 (px, 노드 중심 기준)
+@export var row_gap := 220.0
+## 맨 위(시작 노드 중심)와 맨 아래(보스 노드 중심)에 두는 여백 (px)
+@export var edge_margin := 160.0
 ## 새 의뢰를 시작할 때의 지도 seed. 0 이면 매번 다른 지도, 숫자를 넣으면 항상 같은 지도 (확인용)
 @export var map_seed := 0
 ## 지나온 길의 선 색
@@ -34,7 +39,15 @@ var views: Array[StageNodeView] = []
 var _link_lines := {}  # [출발 노드, 도착 노드] → Line2D
 var _link_color := Color.WHITE  # link_line.tscn 의 기본 선 색 (다시 칠할 때 되돌릴 색)
 
-@onready var _map: Control = %Map
+# 빈 곳을 끄는 중인지, 끌기 시작한 마우스 높이와 그때의 스크롤 값
+# (움직인 만큼씩 더하지 않고 시작점에서 다시 계산한다 — 소수 px 이동이 버려지지 않게)
+var _dragging := false
+var _drag_from_y := 0.0
+var _drag_from_scroll := 0
+
+@onready var _scroll: ScrollContainer = %Scroll
+@onready var _content: Control = %Content  # 스크롤되는 전체 영역. 높이가 지도 길이
+@onready var _map: Control = %Map  # 지도의 원점 (Content 의 위 가운데)
 @onready var _links: Control = %Links  # 선들을 담는 곳. 노드 네모보다 먼저 있어서 선이 네모 밑에 깔린다
 
 
@@ -43,6 +56,8 @@ func _ready() -> void:
 	if not StageRun.is_active():
 		StageRun.start_run(map_seed)
 	nodes = StageRun.progress.nodes
+	_content.custom_minimum_size.y = edge_margin * 2 + (StageGenerator.FLOORS + 1) * row_gap
+	_content.gui_input.connect(_on_content_gui_input)
 	# 2. 길(선)을 먼저 긋는다 → 나중에 놓는 노드 네모가 선 위에 덮여서, 선이 네모 밑에 깔린다
 	_draw_links()
 	# 3. 노드마다 틀 씬을 복제해서 Map 안에 놓는다
@@ -58,11 +73,19 @@ func _ready() -> void:
 	refresh()
 	# 5. "← 사무소로": 확인 없이 의뢰를 끝내고 사무소로
 	%BackButton.pressed.connect(StageRun.leave_run)
+	# 6. 현재 위치가 보이게. 스크롤 범위는 컨테이너 배치가 끝나야 정해지므로 한 프레임 기다린다
+	await get_tree().process_frame
+	scroll_to_current()
 
 
-## 노드의 화면 위치 (Map 기준, 노드 중심). 열 → 가로, 행 → 세로
+## 노드의 위치 (Map 기준, 노드 중심). Map 이 화면 가운데라서 가로는 가운데에서 떨어진 만큼
 func cell_position(node: StageNode) -> Vector2:
-	return Vector2(node.column * column_gap, node.row * row_gap)
+	return Vector2(node.x_offset() * column_gap, edge_margin + node.row * row_gap)
+
+
+## 현재 노드가 화면 위에서 35% 높이에 오게 스크롤한다 (아래쪽 다음 층들이 더 많이 보이게). 끝에서는 멈춘다
+func scroll_to_current() -> void:
+	_scroll.scroll_vertical = roundi(cell_position(StageRun.progress.current).y - _scroll.size.y * 0.35)
 
 
 ## 진행 상태대로 노드 상태(현재·고름·갈 수 있음·지나옴·잠김)와 선 색을 다시 칠한다
@@ -99,11 +122,11 @@ func refresh() -> void:
 # --- 입력 ---
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("map_up"):
+	if event.is_action_pressed("map_left"):
 		StageRun.progress.move_cursor(-1)
 		refresh()
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("map_down"):
+	elif event.is_action_pressed("map_right"):
 		StageRun.progress.move_cursor(1)
 		refresh()
 		get_viewport().set_input_as_handled()
@@ -119,6 +142,16 @@ func _on_view_clicked(view: StageNodeView) -> void:
 		StageRun.enter_selected()
 	elif progress.select(view.node):
 		refresh()
+
+
+## 지도의 빈 곳을 왼쪽 버튼으로 누른 채 끌면 스크롤한다 (노드 위 클릭은 노드가 먼저 받는다)
+func _on_content_gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		_dragging = event.pressed
+		_drag_from_y = event.global_position.y
+		_drag_from_scroll = _scroll.scroll_vertical
+	elif event is InputEventMouseMotion and _dragging:
+		_scroll.scroll_vertical = roundi(_drag_from_scroll + _drag_from_y - event.global_position.y)
 
 
 # --- 선 ---
