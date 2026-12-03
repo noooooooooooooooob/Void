@@ -12,6 +12,7 @@ extends Control
 ##   - 스페이스 / 엔터 : 커서가 있는 노드를 실행
 ##   - 마우스 휠, 빈 곳을 누른 채 끌기 : 지도를 위·아래로 훑어본다
 ## 노드 모양은 stage_node_view.tscn, 선 모양(두께·기본 색)은 link_line.tscn 에서 고친다.
+## v7 양피지 (2026-12-03): 어두운 사무소 그림 위에 지도 종이(%MapSheet, 스크롤과 같이 움직임)를 깔고 그 위에 잉크 선·도장 노드.
 
 ## 노드 하나를 그리는 틀 씬
 const NODE_VIEW := preload("res://Scenes/ui/stage_map/stage_node_view.tscn")
@@ -26,10 +27,10 @@ const LINK_LINE := preload("res://Scenes/ui/stage_map/link_line.tscn")
 @export var edge_margin := 160.0
 ## 새 의뢰를 시작할 때의 지도 seed. 0 이면 매번 다른 지도, 숫자를 넣으면 항상 같은 지도 (확인용)
 @export var map_seed := 0
-## 지나온 길의 선 색
-@export var passed_link_color := Color("c9b98f")
-## 지금 갈 수 있는 길의 선 색
-@export var choice_link_color := Color("f2d16b")
+## 지나온 길의 선 색 (v7: 진한 잉크)
+@export var passed_link_color := Color("231a12")
+## 지금 갈 수 있는 길의 선 색 (v7: 밀랍 빨강)
+@export var choice_link_color := Color("7e2a1e")
 
 ## 지금 지도의 노드들 ([0] = 시작, 마지막 = 보스)
 var nodes: Array[StageNode] = []

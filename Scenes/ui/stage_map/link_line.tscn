@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://clxpfuas2i6ik"]
 
 [node name="LinkLine" type="Line2D" unique_id=2074483462]
-width = 6.0
-default_color = Color(0.6116496, 0.61164963, 0.6116496, 1)
+width = 4.0
+default_color = Color(0.36862746, 0.2627451, 0.14901961, 0.5019608)
+antialiased = true
