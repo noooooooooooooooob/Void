@@ -1,6 +1,6 @@
-﻿# Project Void 개발 진행 상황
+# Project Void 개발 진행 상황
 
-마지막 갱신: 2026-12-03
+마지막 갱신: 2026-12-04
 
 코드 구조 관계도 (Figma): https://www.figma.com/design/tQfd1uNHyAqbmYuwPUHkan — 카드 데이터 흐름 / 데이터 구조 / 전투 런타임, 구현됨·예정 색 구분
 
