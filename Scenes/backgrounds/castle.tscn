@@ -69,7 +69,6 @@ expand_mode = 1
 stretch_mode = 6
 script = ExtResource("2_ph56j")
 strength = 8.0
-vertical = 0.15
 
 [node name="Floor" type="TextureRect" parent="." unique_id=311406349]
 layout_mode = 1

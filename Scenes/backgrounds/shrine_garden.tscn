@@ -17,7 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://c5yxjecsyp5ug" path="res://Scenes/ui/battle_screen/battle_board.tscn" id="7_20d21"]
 [ext_resource type="Script" uid="uid://c88tc5qecberv" path="res://Scripts/backgrounds/parallax_depth.gd" id="11_net6b"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_hnsgl"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_net6b"]
 resource_local_to_scene = true
 shader = ExtResource("2_s5611")
 shader_parameter/haze = Color(0.9791667, 0.63666666, 0.44333336, 1)
@@ -52,14 +52,13 @@ bloom_threshold = 0.9166666666666667
 haze_targets = Array[NodePath]([NodePath("../FarLayer")])
 haze_color = Color(0.9791667, 0.63666666, 0.44333336, 1)
 haze_amount = 0.3416666666666667
-haze_material = SubResource("ShaderMaterial_hnsgl")
+haze_material = SubResource("ShaderMaterial_net6b")
 shadow_color = Color(0.0775, 0.031666666, 0.06333333, 0.6041667)
 shadow_length = 0.95
 shadow_fade = 0.4916666666666667
 shadow_tilt = 1.5
 presets = Array[ExtResource("3_tj34o")]([ExtResource("4_20d21"), ExtResource("5_20d21"), ExtResource("6_v1g0x"), ExtResource("7_2gk7c")])
 time_of_day = 17.5
-day_length_sec = 44.0
 sky_horizon_y = 173.0
 
 [node name="Sun" parent="." unique_id=662062533 instance=ExtResource("4_tj34o")]
@@ -74,7 +73,7 @@ position = Vector2(839.86316, -11.983785)
 
 [node name="FarLayer" type="TextureRect" parent="." unique_id=1759906676]
 light_mask = 0
-material = SubResource("ShaderMaterial_hnsgl")
+material = SubResource("ShaderMaterial_net6b")
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0

@@ -7,6 +7,9 @@ var _tmp_dir := ""  # 드랍 후보 아이템을 넣어 두는 임시 폴더
 
 func after_each():
 	StageRun.end_run()
+	if _saved_bg:
+		(load("res://battles/test_battle.tres") as BattleData).background = _saved_bg
+		_saved_bg = null
 	if _tmp_dir != "":
 		var cards := _tmp_dir.path_join("cards")
 		for f in DirAccess.get_files_at(cards):
@@ -418,6 +421,15 @@ func test_swap_label_names_incoming_item():
 	assert_eq(s.get_node("%DropLabel").text, "가방이 가득 찼어요 — [드랍약] 대신 버릴 칸을 고르세요")
 
 # 하루 순환 (2026-11-28): 의뢰 전투는 시작 시각이 무작위, 그 밖은 배경에 정한 시각
+# 시험 전투 배경이 하루 순환 없는 배경일 수 있어서, 이 테스트들은 신사 정원(BattleMood 있음)으로 바꿔 두고 끝나면 되돌린다
+const MOOD_BG := "res://Scenes/backgrounds/shrine_garden.tscn"
+var _saved_bg: PackedScene = null
+
+func _use_mood_background() -> void:
+	var data: BattleData = load("res://battles/test_battle.tres")
+	_saved_bg = data.background
+	data.background = load(MOOD_BG)
+
 func _mood(s: BattleScreen) -> BattleMood:
 	return s.find_children("*", "BattleMood", true, false)[0]
 
@@ -428,6 +440,7 @@ func _scene_hour(s: BattleScreen) -> float:
 	return h
 
 func test_stage_battle_starts_at_random_time():
+	_use_mood_background()
 	_enter_battle_node()
 	seed(1)
 	var hours := []
@@ -439,5 +452,6 @@ func test_stage_battle_starts_at_random_time():
 	assert_ne(hours[0], hours[1])
 
 func test_outside_run_keeps_scene_time():
+	_use_mood_background()
 	var s := _screen()
 	assert_almost_eq(_mood(s).time_of_day, _scene_hour(s), 0.01)

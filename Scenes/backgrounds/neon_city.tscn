@@ -69,7 +69,6 @@ expand_mode = 1
 stretch_mode = 6
 script = ExtResource("2_egkfm")
 strength = 8.0
-vertical = 0.15
 
 [node name="Floor" type="TextureRect" parent="." unique_id=311406349]
 layout_mode = 1
@@ -414,7 +413,6 @@ expand_mode = 1
 stretch_mode = 6
 script = ExtResource("2_egkfm")
 strength = -12.0
-vertical = 0.15
 
 [node name="CharacterLight" type="PointLight2D" parent="." unique_id=923201154]
 position = Vector2(1548, 209)
