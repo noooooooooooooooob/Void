@@ -31,7 +31,7 @@ extends Resource
 ## ally   아군: 아군 아무나(자신 포함)
 ## self   자신: 대상 지정 없이 즉시 사용
 @export_enum("melee", "ranged", "ally", "self") var attack_type: String = "melee"
-## 광역 범위: 기준 유닛에서의 칸 오프셋 목록 (x = 앞쪽이 +, y = 행, 각각 −2..2). 비어 있으면 단일 대상.
+## 광역 범위: 기준 유닛에서의 칸 오프셋 목록 (화면 기준: x = 화면 오른쪽이 +, y = 행, 각각 −2..2 — 웹 에디터 5×5 를 보이는 대로). 비어 있으면 단일 대상.
 @export var area: Array[Vector2i] = []
 ## 키워드 id 목록. 이름·설명은 cards/keywords/ 안의 KeywordData 에 있다 (KeywordData.find 로 id 로 찾음).
 @export var keywords: PackedStringArray = []

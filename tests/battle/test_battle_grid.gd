@@ -39,17 +39,30 @@ func test_melee_skips_dead():
 	assert_same(b.melee_target(a), alive)
 
 func test_area_targets_offsets_within_origin_side():
+	# 범위 오프셋은 화면 기준(+x = 화면 오른쪽). 적 격자는 화면에서 좌우가 뒤집혀 있어
+	# 적 기준의 (1, 0) 은 한 칸 뒤(열 -1)다.
 	var origin := Fixture.unit(E, Vector2i(2, 1))
+	var behind := Fixture.unit(E, Vector2i(1, 1))
 	var front := Fixture.unit(E, Vector2i(3, 1))
 	var below := Fixture.unit(E, Vector2i(2, 2))
-	var ally_same_cell := Fixture.unit(A, Vector2i(3, 1))
-	var b := _battle([origin, front, below, ally_same_cell])
+	var ally_same_cell := Fixture.unit(A, Vector2i(1, 1))
+	var b := _battle([origin, behind, front, below, ally_same_cell])
 	var area: Array[Vector2i] = [Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(0, -2)]
 	var got := b.area_targets(origin, area)
 	assert_eq(got.size(), 3)
-	for u in [origin, front, below]:
+	for u in [origin, behind, below]:
 		assert_has(got, u)
+	assert_does_not_have(got, front)
 	assert_does_not_have(got, ally_same_cell)
+
+func test_area_targets_ally_side_uses_screen_right_as_plus_x():
+	# 아군 격자는 화면과 방향이 같아 (1, 0) 은 한 칸 앞(열 +1)
+	var origin := Fixture.unit(A, Vector2i(1, 1))
+	var front := Fixture.unit(A, Vector2i(2, 1))
+	var behind := Fixture.unit(A, Vector2i(0, 1))
+	var b := _battle([origin, front, behind])
+	var area: Array[Vector2i] = [Vector2i(0, 0), Vector2i(1, 0)]
+	assert_eq(b.area_targets(origin, area), [origin, front] as Array[BattleUnit])
 
 func test_empty_area_is_single_target():
 	var origin := Fixture.unit(E, Vector2i(2, 1))

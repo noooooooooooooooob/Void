@@ -9,8 +9,9 @@ extends RefCounted
 ##
 ## 격자 좌표: 편마다 따로인 격자의 Vector2i(열, 행). 열 0 = 뒤, 열 (그 편의 열 수 - 1) = 맨 앞(상대 쪽).
 ## 격자 크기는 전투마다 정한다. 행 수는 양쪽 공통, 열 수는 편마다 다를 수 있다. (기획 결정)
-## 아군·적 모두 같은 규칙이라, 광역 오프셋의 +x 는 항상 "앞쪽"이다.
-## (화면에서 아군은 왼쪽·적은 오른쪽에 그리는 것은 UI 의 몫)
+## (화면에서 아군은 왼쪽·적은 오른쪽에 그리는 것은 UI 의 몫 — 적 격자는 화면에서 좌우가 뒤집혀 보인다)
+## 광역 오프셋은 격자 좌표가 아니라 **화면 기준**(+x = 화면 오른쪽)이다. 웹 에디터의 5×5 칸을
+## 보이는 대로 그리면 되게 하려는 것 (2026-12-04 사용자 결정). 적 격자에 쓸 때만 x 를 뒤집는다 → area_targets
 
 ## 전투에 참여한 모든 유닛 (죽은 유닛도 남아 있고 alive 로 구분한다)
 var units: Array[BattleUnit] = []
@@ -318,12 +319,14 @@ func ranged_candidates(side: int) -> Array[BattleUnit]:
 
 ## 광역 대상: 기준 유닛(origin)의 칸에 오프셋들을 더한 칸의 유닛들.
 ## 기준 유닛이 있는 편의 격자 안에서만 찾고, 격자 밖·빈 칸은 무시한다. 범위가 비어 있으면 단일 대상.
+## 오프셋은 화면 기준이라, 화면에서 좌우가 뒤집혀 그려지는 적 격자에서는 x 를 뒤집어 더한다.
 func area_targets(origin: BattleUnit, area: Array[Vector2i]) -> Array[BattleUnit]:
 	if area.is_empty():
 		return [origin]
+	var flip := origin.side == BattleTypes.Side.ENEMY
 	var out: Array[BattleUnit] = []
 	for offset in area:
-		var cell := origin.cell + offset
+		var cell := origin.cell + (Vector2i(-offset.x, offset.y) if flip else offset)
 		if not in_grid(origin.side, cell):
 			continue
 		var u := unit_at(origin.side, cell)
