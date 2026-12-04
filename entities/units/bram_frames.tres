@@ -1,49 +1,49 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://ciiv4k826tf1k"]
 
-[ext_resource type="Texture2D" uid="uid://b2165k0dg4kv7" path="res://Art/characters/bram_welburn/bram_welburn_sheet.png" id="1_gqvcl"]
+[ext_resource type="Texture2D" uid="uid://b2165k0dg4kv7" path="res://Art/characters/bram_welburn/bram_welburn_sheet.png" id="1_js0vx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yy733"]
-atlas = ExtResource("1_gqvcl")
+atlas = ExtResource("1_js0vx")
 region = Rect2(640, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mrqdr"]
-atlas = ExtResource("1_gqvcl")
+atlas = ExtResource("1_js0vx")
 region = Rect2(768, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qpyyx"]
-atlas = ExtResource("1_gqvcl")
+atlas = ExtResource("1_js0vx")
 region = Rect2(512, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_te620"]
-atlas = ExtResource("1_gqvcl")
+atlas = ExtResource("1_js0vx")
 region = Rect2(0, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m6c38"]
-atlas = ExtResource("1_gqvcl")
+atlas = ExtResource("1_js0vx")
 region = Rect2(128, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_inuox"]
-atlas = ExtResource("1_gqvcl")
+atlas = ExtResource("1_js0vx")
 region = Rect2(256, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3b7hr"]
-atlas = ExtResource("1_gqvcl")
+atlas = ExtResource("1_js0vx")
 region = Rect2(384, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sto5l"]
-atlas = ExtResource("1_gqvcl")
+atlas = ExtResource("1_js0vx")
 region = Rect2(640, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_slgud"]
-atlas = ExtResource("1_gqvcl")
+atlas = ExtResource("1_js0vx")
 region = Rect2(768, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6ewab"]
-atlas = ExtResource("1_gqvcl")
+atlas = ExtResource("1_js0vx")
 region = Rect2(640, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x8j7x"]
-atlas = ExtResource("1_gqvcl")
+atlas = ExtResource("1_js0vx")
 region = Rect2(768, 0, 128, 128)
 
 [resource]
