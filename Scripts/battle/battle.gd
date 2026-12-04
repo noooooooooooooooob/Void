@@ -392,10 +392,12 @@ func exile_card(u: BattleUnit, card: CardData) -> void:
 ## actor 는 null 일 수 있다: 상태로 생긴 피해(출혈 등)는 아무도 "준" 것이 아니다 → 스태미너 회복 없음.
 ## source 는 이벤트에 담길 출처, applier 는 상태로 생긴 피해일 때 그 상태를 건 유닛(이벤트에 기록만).
 ## crit 은 치명타였는지 — 이벤트에 표시만 한다 (화면 강조용, 수치는 부르는 쪽이 이미 반영).
-## 순서: 대신 맞기 → 피해 배율 → 방어도 → HP / 대상 스태미너 감소 / 준 쪽 스태미너 회복 / 이벤트 / 사망 / 흡혈
-func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = null, applier: BattleUnit = null, crit := false) -> void:
+## bonus 는 피해 배율 뒤·방어도 앞에 더하는 최종 피해 추가량 (피 터뜨리기, 홍연 1단계 2026-12-04).
+## 순서: 대신 맞기 → 피해 배율 → +bonus → 방어도 → HP / 대상 스태미너 감소 / 준 쪽 스태미너 회복 / 이벤트 / 사망 / 흡혈
+## 반환: 방어도 계산 전 최종 피해량 (이벤트·흡혈에 쓰는 값). 피해가 들어가지 않았으면 0.
+func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = null, applier: BattleUnit = null, crit := false, bonus := 0) -> int:
 	if amount <= 0 or target == null or not target.alive:
-		return
+		return 0
 
 	# 0. 대신 맞기: 상대의 공격이면 상태를 건 유닛이 대신 받는다. 이후 처리는 전부 대신 맞는 유닛 기준.
 	var guard := _guard_of(actor, target)
@@ -406,6 +408,8 @@ func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = n
 	# 0-1. 피해 배율 (버프 상태 설계 2026-12-02): 주는 쪽(약화·광폭) 합과 받는 쪽(보호·취약) 합을 각각 곱한다.
 	#      행위자가 없으면(상태로 생긴 피해) 주는 쪽은 1. 내림, 최소 1.
 	amount = damage_after_modifiers(actor, target, amount)
+	# 0-2. 최종 피해 추가 (피 터뜨리기): 배율을 다 곱한 뒤, 방어도 앞
+	amount += maxi(0, bonus)
 
 	# 1. 방어도가 먼저 막고, 남은 만큼 HP 가 깎인다.
 	var blocked := mini(target.block, amount)
@@ -450,6 +454,7 @@ func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = n
 		if steal > 0:
 			var lifesteal_inst := _first_with_value(actor, &"lifesteal_percent")
 			heal(actor, steal, lifesteal_inst.data if lifesteal_inst else null)
+	return amount
 
 
 ## HP 가 loss 만큼 줄면 0 이 될 때 버티게 해 줄 불굴 상태 (prevents_death). 0 이 안 되거나 불굴이 없으면 null.

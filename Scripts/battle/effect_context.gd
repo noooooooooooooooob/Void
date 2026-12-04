@@ -26,8 +26,20 @@ var targets: Array[BattleUnit] = []
 var values: Dictionary = {}
 ## 상태를 발동시킨 이벤트 (카드 사용이면 null)
 var event: BattleEvent
+## 효과가 대상마다 값을 평가하는 동안, 지금 처리 중인 대상 (예: DamageEffect 의 final_bonus).
+## 효과가 대상 루프 안에서 설정하고 루프가 끝나면 null 로 되돌린다.
+var current_target: BattleUnit
 
 
-## BattleTypes.Who 값으로 행위자 또는 주인을 고른다.
+## BattleTypes.Who 값으로 행위자 / 주인 / 대상을 고른다.
+## TARGET: 지금 처리 중인 대상, 없으면 카드의 첫 대상(기준 유닛), 그것도 없으면 null.
+## 죽은 대상도 그대로 돌려준다 — 막타 뒤에도 그 대상에 남은 수치(출혈 등)를 읽기 위해 (홍연 1단계 설계).
 func who(w: int) -> BattleUnit:
-	return actor if w == BattleTypes.Who.ACTOR else owner
+	match w:
+		BattleTypes.Who.ACTOR:
+			return actor
+		BattleTypes.Who.TARGET:
+			if current_target:
+				return current_target
+			return targets[0] if not targets.is_empty() else null
+	return owner

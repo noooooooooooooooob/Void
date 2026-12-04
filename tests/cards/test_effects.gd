@@ -183,3 +183,38 @@ func test_preview_amount_has_no_crit():
 
 func test_preview_amount_zero_multiplier_is_zero():
 	assert_eq(_damage(100, FixedValue.new(0)).preview_amount(_ctx([])), 0)
+
+
+# --- 홍연 1단계 (2026-12-04): 최종 피해 추가 · 준 피해 기록 · 카드 피해 고정 보너스 ---
+
+func test_damage_final_bonus_reads_each_target():
+	foe.add_status(Fixture.status("bleed"), 6, me)
+	var d := _damage(60)
+	d.final_bonus = StackCountValue.new("bleed", BattleTypes.Who.TARGET)
+	d.apply(_ctx([foe, foe2]))
+	assert_eq([foe.hp, foe2.hp], [100 - 66, 100 - 60])
+
+func test_damage_records_dealt_total():
+	var c := _ctx([foe, foe2])
+	_damage(60).apply(c)
+	assert_eq(c.values.get("dealt", 0), 120)
+
+func test_card_damage_bonus_status_adds_to_base():
+	var s := Fixture.status("boiling_blood")
+	s.card_damage_bonus_per_stack = 1.0
+	me.add_status(s, 3, me)
+	_damage(60).apply(_ctx([foe]))
+	assert_eq(log[0].amount, 63)
+	me.data.crit_rate = 100
+	me.data.crit_damage = 200
+	_damage(60).apply(_ctx([foe2]))
+	assert_eq(log[1].amount, 126)  # (60 + 3) × 2
+
+func test_card_damage_bonus_ignored_without_actor():
+	var s := Fixture.status("boiling_blood")
+	s.card_damage_bonus_per_stack = 1.0
+	me.add_status(s, 3, me)
+	var c := _ctx([foe])
+	c.actor = null
+	_damage(60).apply(c)
+	assert_eq(log[0].amount, 60)

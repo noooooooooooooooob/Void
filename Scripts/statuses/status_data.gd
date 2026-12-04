@@ -53,6 +53,9 @@ extends Resource
 @export var draw_change: int = 0
 ## 흡혈: 주인이 준 피해(최종 피해량)의 이 % 만큼 주인이 회복한다 (내림, 0 이면 없음). 예) 광폭 10
 @export var lifesteal_percent: float = 0.0
+## 카드 피해 고정 보너스: 주인이 카드로 주는 피해(DamageEffect)의 기준값에 수치 × 이 값을 더한다.
+## 공격 × % 다음, 배율·치명·피해 % 앞에 더한다. 반격·상태 피해에는 붙지 않는다. 예) 들끓는 피 1 (홍연 1단계 2026-12-04)
+@export var card_damage_bonus_per_stack: float = 0.0
 ## 불굴: HP 가 0 이 될 때(피해든 HP 감소든) 1 로 버티고 수치 −1 (사용자 결정 2026-12-02).
 @export var prevents_death: bool = false
 ## 면역: 디버프가 걸리려 할 때 막고 수치 −1. 이미 걸린 디버프의 수치 추가도 막는다.

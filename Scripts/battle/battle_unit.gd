@@ -182,6 +182,17 @@ func status_sum(field: StringName) -> float:
 	return total
 
 
+## 카드 피해 고정 보너스 합: 상태마다 수치 × card_damage_bonus_per_stack (수치를 안 쓰는 상태는 1 로 침).
+## DamageEffect 가 카드 피해의 기준값에 더한다. 예) 들끓는 피 3 → +3
+func card_damage_bonus() -> float:
+	var total := 0.0
+	for inst in statuses:
+		var per: float = inst.data.card_damage_bonus_per_stack
+		if per != 0.0:
+			total += per * (inst.stacks if inst.data.uses_stacks else 1)
+	return total
+
+
 ## bool 칸(StatusData 의 field)이 true 인 첫 상태. 없으면 null. 예) first_status_with(&"prevents_death") → 불굴
 func first_status_with(field: StringName) -> StatusInstance:
 	for inst in statuses:

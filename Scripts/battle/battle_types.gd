@@ -37,8 +37,10 @@ enum Event {
 ## (새 값은 맨 뒤에 붙인다: .tres 에 숫자로 저장됨)
 enum Target { TARGETS, SELF, OWNER, ALL_ALLIES, ALL_ENEMIES, EVENT_ACTOR }
 
-## 배율 등에서 "누구의" 값을 볼지. ACTOR 행위자 / OWNER 상태를 가진 유닛.
-enum Who { ACTOR, OWNER }
+## 배율 등에서 "누구의" 값을 볼지. ACTOR 행위자 / OWNER 상태를 가진 유닛 /
+## TARGET 지금 효과를 받는 대상 (효과가 대상마다 평가할 때), 없으면 카드의 첫 대상(기준 유닛).
+## (새 값은 맨 뒤에 붙인다: .tres 에 숫자로 저장됨)
+enum Who { ACTOR, OWNER, TARGET }
 
 ## 상태 트리거가 어떤 이벤트에 반응할지.
 ## ANY 모두 / OWNER_IS_ACTOR 주인이 이벤트의 행위자일 때 (예: 내 차례, 내가 카드로 준 피해)

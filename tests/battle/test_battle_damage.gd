@@ -283,3 +283,22 @@ func test_immune_blocks_stack_increase():
 	battle.apply_status(target, _debuff("bleed"), 2, attacker)
 	assert_eq(target.stacks_of("bleed"), 3)
 	assert_eq(target.stacks_of("immune"), 1)
+
+
+# --- 최종 피해 추가 (홍연 1단계 2026-12-04, 피 터뜨리기) ---
+
+func test_bonus_added_after_percent_modifiers_before_block():
+	battle.apply_status(attacker, _st("frenzy", &"damage_dealt_percent", 20.0), 1, attacker)
+	target.block = 10
+	var dealt := battle.apply_damage(attacker, target, 60, null, null, false, 6)
+	assert_eq(dealt, 78)  # 60 × 1.2 = 72, + 6 = 78
+	assert_eq(target.block, 0)
+	assert_eq(target.hp, 100 - 68)
+	assert_eq(log.filter(func(e): return e.type == Ev.DAMAGE_DEALT)[0].amount, 78)
+
+func test_apply_damage_returns_final_amount():
+	assert_eq(battle.apply_damage(attacker, target, 30), 30)
+
+func test_apply_damage_returns_zero_on_dead_target():
+	target.alive = false
+	assert_eq(battle.apply_damage(attacker, target, 10), 0)
