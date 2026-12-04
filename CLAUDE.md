@@ -134,7 +134,7 @@ res://
 - 게임 스크립트는 반드시 `Scripts/` 아래, 씬(.tscn)은 `Scenes/` 아래에 둔다. 데이터(.tres)는 기능 폴더(cards/, statuses/ …)에 둔다
 - 예외: 플러그인 스크립트(`addons/`), 테스트(`tests/`), 카드 그림(`cards/art/` — 카드 가져오기가 관리)
 - 그림은 `Art/`, 원본은 `Art_src/`. 파일 이름 snake_case (`hongyeon_portrait.png`)
-- 캐릭터 전투 그림 (2026-12-02 결정, 2026-12-05 적용): 128×128 캔버스, 두 발 가운데가 캔버스 아래 가운데. 브람이 가장 커서 캔버스를 채우고 다른 캐릭터는 비율대로 작게. 한 줄 7칸 시트 `Art/characters/<이름>/<이름>_sheet.png` = idle 4 · hit 1 · attack 2 → `entities/units/<이름>_frames.tres`, 유닛은 `battle_scale` 10·`battle_pixel_art` 켬
+- 캐릭터 전투 그림 (2026-12-02 결정, 2026-12-05 적용): 128×128 캔버스, 두 발 가운데가 캔버스 아래 가운데. 브람이 가장 커서 캔버스를 채우고 다른 캐릭터는 비율대로 작게. 한 줄 7칸 시트 `Art/characters/<이름>/<이름>_sheet.png` = idle 4 · hit 1 · attack 2 → `entities/units/<이름>_frames.tres` (idle 은 장마다 두 번씩 8장·10fps, 홍연과 같게), 유닛은 `battle_scale` 10·`battle_pixel_art` 켬
 - 픽셀 아트는 쓰는 노드의 Texture Filter 를 Nearest 로 (프로젝트 기본은 일러스트용 Linear 유지)
 - 폴더는 필요할 때 만든다. 미리 다 만들지 않는다
 

@@ -126,6 +126,33 @@ func test_accepted_come_first_and_stay_selected():
 	assert_true(b._cards[0].get_node("%AcceptedBar").visible)
 	assert_false(b._cards[1].get_node("%AcceptedBar").visible)
 
+func _many() -> Array[RequestData]:
+	var list: Array[RequestData] = []
+	for i in 20:
+		list.append(_req("R%02d" % i))
+	return list
+
+func test_accept_scrolls_to_accepted_card_at_top():
+	# 수락하면 그 의뢰가 맨 앞으로 가므로 목록은 맨 위가 보여야 한다 (예전: 맨 아래로 굴러감)
+	var b := _board(_many())
+	var scroll: ScrollContainer = b.get_node("%CardScroll")
+	await wait_frames(3)
+	b.select(b.visible_requests()[15])
+	await wait_frames(3)
+	assert_gt(scroll.scroll_vertical, 0, "아래 의뢰를 고르면 내려감")
+	b.accept()
+	await wait_frames(3)
+	assert_eq(b.visible_requests()[0].code, "R15")
+	assert_eq(scroll.scroll_vertical, 0)
+
+func test_accept_first_card_stays_at_top():
+	var b := _board(_many())
+	var scroll: ScrollContainer = b.get_node("%CardScroll")
+	await wait_frames(3)
+	b.accept()
+	await wait_frames(3)
+	assert_eq(scroll.scroll_vertical, 0)
+
 func test_view_accepted_and_not_accepted():
 	var b := _board()
 	b.select(b.requests[1])  # B
