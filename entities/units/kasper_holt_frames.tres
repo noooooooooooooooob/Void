@@ -1,0 +1,70 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://nkvpw0pr645q"]
+
+[ext_resource type="Texture2D" uid="uid://dp7qjcyr11wu5" path="res://Art/characters/kasper_holt/kasper_holt_sheet.png" id="1_mjlek"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_moe08"]
+atlas = ExtResource("1_mjlek")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_35y7b"]
+atlas = ExtResource("1_mjlek")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hq1fp"]
+atlas = ExtResource("1_mjlek")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_awlg3"]
+atlas = ExtResource("1_mjlek")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tkdog"]
+atlas = ExtResource("1_mjlek")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1w45f"]
+atlas = ExtResource("1_mjlek")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bphlc"]
+atlas = ExtResource("1_mjlek")
+region = Rect2(384, 0, 128, 128)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_moe08")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_35y7b")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hq1fp")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_awlg3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tkdog")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1w45f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bphlc")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]

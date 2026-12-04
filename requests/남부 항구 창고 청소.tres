@@ -4,6 +4,19 @@
 [ext_resource type="Script" uid="uid://bqyw7ng7acpwr" path="res://Scripts/requests/request_data.gd" id="2_1r4a8"]
 [ext_resource type="Resource" uid="uid://bbm1xghoerkcx" path="res://battles/requests/industrial_rift.tres" id="2_c7ae1"]
 [ext_resource type="Resource" uid="uid://c1oynjl0ry1rw" path="res://battles/requests/industrial_rift_boss.tres" id="3_xnmuy"]
+[ext_resource type="Script" uid="uid://bdkb4lvbm8n5j" path="res://Scripts/battle/battle_slot.gd" id="4_t7jxw"]
+[ext_resource type="Resource" uid="uid://bwlfpjsus5qu" path="res://entities/units/serian.tres" id="5_47k2a"]
+[ext_resource type="Resource" uid="uid://bwufsyync5wwf" path="res://entities/units/protagonist.tres" id="6_nbg82"]
+
+[sub_resource type="Resource" id="Resource_givm7"]
+script = ExtResource("4_t7jxw")
+unit = ExtResource("5_47k2a")
+cell = Vector2i(3, 0)
+
+[sub_resource type="Resource" id="Resource_w8usy"]
+script = ExtResource("4_t7jxw")
+unit = ExtResource("6_nbg82")
+cell = Vector2i(3, 1)
 
 [resource]
 script = ExtResource("2_1r4a8")
@@ -20,4 +33,5 @@ reward_text = "자금 180"
 background = ExtResource("1_4gw1f")
 battle = ExtResource("2_c7ae1")
 boss_battle = ExtResource("3_xnmuy")
+party = Array[ExtResource("4_t7jxw")]([SubResource("Resource_givm7"), SubResource("Resource_w8usy")])
 map_position = Vector2(0.74, 0.64)

@@ -4,6 +4,25 @@
 [ext_resource type="Script" uid="uid://bqyw7ng7acpwr" path="res://Scripts/requests/request_data.gd" id="2_vmj4g"]
 [ext_resource type="Resource" uid="uid://djwhc1n04gd4r" path="res://battles/requests/void_mirror.tres" id="2_xh0s8"]
 [ext_resource type="Resource" uid="uid://cksjtl8bne36" path="res://battles/requests/void_mirror_boss.tres" id="3_ldt1h"]
+[ext_resource type="Script" uid="uid://bdkb4lvbm8n5j" path="res://Scripts/battle/battle_slot.gd" id="4_n5o03"]
+[ext_resource type="Resource" uid="uid://b1mvfbsokntdu" path="res://entities/units/bram_welburn.tres" id="5_7ycvk"]
+[ext_resource type="Resource" uid="uid://bwufsyync5wwf" path="res://entities/units/protagonist.tres" id="6_7a476"]
+[ext_resource type="Resource" uid="uid://bwlfpjsus5qu" path="res://entities/units/serian.tres" id="7_p7u54"]
+
+[sub_resource type="Resource" id="Resource_q56gs"]
+script = ExtResource("4_n5o03")
+unit = ExtResource("5_7ycvk")
+cell = Vector2i(3, 0)
+
+[sub_resource type="Resource" id="Resource_wt38h"]
+script = ExtResource("4_n5o03")
+unit = ExtResource("6_7a476")
+cell = Vector2i(3, 1)
+
+[sub_resource type="Resource" id="Resource_41cfw"]
+script = ExtResource("4_n5o03")
+unit = ExtResource("7_p7u54")
+cell = Vector2i(3, 2)
 
 [resource]
 script = ExtResource("2_vmj4g")
@@ -22,4 +41,5 @@ difficulty = 3
 background = ExtResource("1_is7he")
 battle = ExtResource("2_xh0s8")
 boss_battle = ExtResource("3_ldt1h")
+party = Array[ExtResource("4_n5o03")]([SubResource("Resource_q56gs"), SubResource("Resource_wt38h"), SubResource("Resource_41cfw")])
 map_position = Vector2(0.68, 0.86)

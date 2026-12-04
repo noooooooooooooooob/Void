@@ -75,6 +75,9 @@ const SORT_NAMES := ["기본", "난이도", "번호", "제목"]
 ## 이 의뢰의 보스 전투. 비어 있으면 기본 보스 전투
 @export var boss_battle: BattleData
 
+## 이 의뢰에 나가는 파티 (유닛과 아군 격자 칸, 2026-12-05). 비어 있으면 기본 시험 전투의 아군(홍연·브람)
+@export var party: Array[BattleSlot] = []
+
 @export_group("공허 지도")
 ## 공허 지도 위 핀 자리 (0~1, 지도 왼쪽 위 = (0,0), 오른쪽 아래 = (1,1)). 수락한 의뢰만 지도에 핀으로 보인다
 @export var map_position := Vector2(0.5, 0.5)

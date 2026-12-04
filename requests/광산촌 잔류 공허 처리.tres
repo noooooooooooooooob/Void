@@ -4,6 +4,31 @@
 [ext_resource type="Script" uid="uid://bqyw7ng7acpwr" path="res://Scripts/requests/request_data.gd" id="2_fhjrf"]
 [ext_resource type="Resource" uid="uid://b60mo5xiac4bd" path="res://battles/requests/amethyst_mine.tres" id="2_g5bw0"]
 [ext_resource type="Resource" uid="uid://v3wbfbgmwpxg" path="res://battles/requests/amethyst_mine_boss.tres" id="3_57mnm"]
+[ext_resource type="Script" uid="uid://bdkb4lvbm8n5j" path="res://Scripts/battle/battle_slot.gd" id="4_c4lsv"]
+[ext_resource type="Resource" uid="uid://cshnt6vc5c0k3" path="res://entities/units/kasper_holt.tres" id="5_7va18"]
+[ext_resource type="Resource" uid="uid://bwufsyync5wwf" path="res://entities/units/protagonist.tres" id="6_x3jfk"]
+[ext_resource type="Resource" uid="uid://ciwheyan4najq" path="res://entities/units/ines_halver.tres" id="7_xo3wt"]
+[ext_resource type="Resource" uid="uid://cw0q6wcvie4d1" path="res://entities/units/wes_brandt.tres" id="8_kb3vu"]
+
+[sub_resource type="Resource" id="Resource_5xex8"]
+script = ExtResource("4_c4lsv")
+unit = ExtResource("5_7va18")
+cell = Vector2i(3, 0)
+
+[sub_resource type="Resource" id="Resource_oycby"]
+script = ExtResource("4_c4lsv")
+unit = ExtResource("6_x3jfk")
+cell = Vector2i(3, 1)
+
+[sub_resource type="Resource" id="Resource_bksoq"]
+script = ExtResource("4_c4lsv")
+unit = ExtResource("7_xo3wt")
+cell = Vector2i(3, 2)
+
+[sub_resource type="Resource" id="Resource_4frs0"]
+script = ExtResource("4_c4lsv")
+unit = ExtResource("8_kb3vu")
+cell = Vector2i(2, 1)
 
 [resource]
 script = ExtResource("2_fhjrf")
@@ -21,4 +46,5 @@ difficulty = 2
 background = ExtResource("1_xlqy0")
 battle = ExtResource("2_g5bw0")
 boss_battle = ExtResource("3_57mnm")
+party = Array[ExtResource("4_c4lsv")]([SubResource("Resource_5xex8"), SubResource("Resource_oycby"), SubResource("Resource_bksoq"), SubResource("Resource_4frs0")])
 map_position = Vector2(0.32, 0.55)

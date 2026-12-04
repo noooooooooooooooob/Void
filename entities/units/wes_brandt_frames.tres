@@ -1,0 +1,70 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://vspoagxgjoob"]
+
+[ext_resource type="Texture2D" uid="uid://sdssrlgivmye" path="res://Art/characters/wes_brandt/wes_brandt_sheet.png" id="1_mj80o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_afxlc"]
+atlas = ExtResource("1_mj80o")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2c7xf"]
+atlas = ExtResource("1_mj80o")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7fpp2"]
+atlas = ExtResource("1_mj80o")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wlgxa"]
+atlas = ExtResource("1_mj80o")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rtxfq"]
+atlas = ExtResource("1_mj80o")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bxeqj"]
+atlas = ExtResource("1_mj80o")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ultu0"]
+atlas = ExtResource("1_mj80o")
+region = Rect2(384, 0, 128, 128)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_afxlc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2c7xf")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7fpp2")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wlgxa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rtxfq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bxeqj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ultu0")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]

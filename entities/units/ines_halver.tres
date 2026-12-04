@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://ciwheyan4najq"]
+
+[ext_resource type="SpriteFrames" uid="uid://buujt2oh7xoy1" path="res://entities/units/ines_halver_frames.tres" id="1_kyb8m"]
+[ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="2_fkiba"]
+[ext_resource type="Resource" uid="uid://bcro5bq723igu" path="res://cards/data/common/타격.tres" id="3_83qit"]
+[ext_resource type="Resource" uid="uid://hgxecy5umc0r" path="res://cards/data/common/방어.tres" id="4_mnd5r"]
+[ext_resource type="Resource" uid="uid://8tur81lky8gg" path="res://cards/data/common/사격.tres" id="5_70odp"]
+[ext_resource type="Resource" uid="uid://s0x8g4jkg6mg" path="res://cards/data/common/치고빠지기.tres" id="6_sjbwo"]
+[ext_resource type="Script" uid="uid://c8h6cb4oavceo" path="res://Scripts/statuses/equipment_data.gd" id="7_wiwg2"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="8_x6bta"]
+[ext_resource type="Script" uid="uid://d1mc58d4xcsay" path="res://Scripts/battle/unit_data.gd" id="9_57g1j"]
+
+[resource]
+script = ExtResource("9_57g1j")
+display_name = "이네스 할버"
+battle_frames = ExtResource("1_kyb8m")
+battle_scale = 10.0
+battle_pixel_art = true
+deck = Array[ExtResource("2_fkiba")]([ExtResource("3_83qit"), ExtResource("4_mnd5r"), ExtResource("5_70odp"), ExtResource("6_sjbwo"), ExtResource("3_83qit"), ExtResource("4_mnd5r"), ExtResource("5_70odp"), ExtResource("6_sjbwo")])

@@ -1,0 +1,70 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://beit5ksqp3gn1"]
+
+[ext_resource type="Texture2D" uid="uid://dt4i64smo6lqn" path="res://Art/characters/serian/serian_sheet.png" id="1_dc0lj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lhp5i"]
+atlas = ExtResource("1_dc0lj")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uye6t"]
+atlas = ExtResource("1_dc0lj")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_53ebt"]
+atlas = ExtResource("1_dc0lj")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mhsp7"]
+atlas = ExtResource("1_dc0lj")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yelnv"]
+atlas = ExtResource("1_dc0lj")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ngwdv"]
+atlas = ExtResource("1_dc0lj")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l51j7"]
+atlas = ExtResource("1_dc0lj")
+region = Rect2(384, 0, 128, 128)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lhp5i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uye6t")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_53ebt")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mhsp7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yelnv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ngwdv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l51j7")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]

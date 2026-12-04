@@ -1,0 +1,70 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://buujt2oh7xoy1"]
+
+[ext_resource type="Texture2D" uid="uid://p65uoecta4bi" path="res://Art/characters/ines_halver/ines_halver_sheet.png" id="1_4p1wl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qqs8q"]
+atlas = ExtResource("1_4p1wl")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qbcaj"]
+atlas = ExtResource("1_4p1wl")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_751c0"]
+atlas = ExtResource("1_4p1wl")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6y53"]
+atlas = ExtResource("1_4p1wl")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jxtwc"]
+atlas = ExtResource("1_4p1wl")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jfwwi"]
+atlas = ExtResource("1_4p1wl")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d0h17"]
+atlas = ExtResource("1_4p1wl")
+region = Rect2(384, 0, 128, 128)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qqs8q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qbcaj")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_751c0")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o6y53")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jxtwc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jfwwi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d0h17")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]

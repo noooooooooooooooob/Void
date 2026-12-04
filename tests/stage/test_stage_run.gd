@@ -252,6 +252,57 @@ func test_example_request_enemies_match_background():
 				assert_string_contains(slot.unit.resource_path, "/enemies/%s/" % folder, req.code)
 		assert_gt(req.boss_battle.shard_reward, req.battle.shard_reward, req.code + " 보스 조각이 더 많음")
 
+func _slot(unit: UnitData, cell: Vector2i) -> BattleSlot:
+	var s := BattleSlot.new()
+	s.unit = unit
+	s.cell = cell
+	return s
+
+func test_request_party_replaces_default_party():
+	var r: Node = StageRunScript.new()
+	autofree(r)
+	var req := RequestData.new()
+	var u := UnitData.new()
+	u.display_name = "의뢰 파티"
+	req.party = [_slot(u, Vector2i(3, 2))]
+	r.start_request(req, 3)
+	assert_eq(r.party.size(), 1)
+	assert_eq(r.party[0].data, u)
+	assert_eq(r.party[0].cell, Vector2i(3, 2))
+	assert_eq(r.party[0].side, BattleTypes.Side.ALLY)
+	assert_eq(r.party[0].hp, r.party[0].get_stat(BattleTypes.Stat.HP))
+
+func test_request_without_party_uses_default_party():
+	var r: Node = StageRunScript.new()
+	autofree(r)
+	r.start_request(RequestData.new(), 3)
+	assert_eq(r.party.size(), StageRunScript.DEFAULT_BATTLE.allies.size())
+
+func _party_names(req: RequestData) -> Array:
+	var out := []
+	for s in req.party:
+		out.append(s.unit.resource_path.get_file().get_basename())
+	out.sort()
+	return out
+
+func test_example_request_parties():
+	const FIRST_OFFICE := ["ines_halver", "kasper_holt", "wes_brandt"]
+	var with_first_office := []
+	for req in RequestData.load_all("res://requests"):
+		var names := _party_names(req)
+		assert_gt(names.size(), 0, req.code + " 파티")
+		var cells := {}
+		for s in req.party:
+			assert_false(cells.has(s.cell), req.code + " 칸 겹침")
+			cells[s.cell] = true
+		if names.has("kasper_holt") or names.has("wes_brandt") or names.has("ines_halver"):
+			with_first_office.append(req.code)
+			assert_eq(names, ["ines_halver", "kasper_holt", "protagonist", "wes_brandt"], "첫 사무소는 넷이 함께")
+			assert_string_contains(req.background.resource_path, "mines")
+		if req.background.resource_path.contains("castle"):
+			assert_eq(names, ["bram_welburn", "hongyeon"], "성은 홍연·브람")
+	assert_eq(with_first_office.size(), 1, "첫 사무소 인물은 의뢰 하나에만")
+
 func test_end_run_and_plain_start_clear_request():
 	var r: Node = StageRunScript.new()
 	autofree(r)

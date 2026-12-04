@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://cshnt6vc5c0k3"]
+
+[ext_resource type="SpriteFrames" uid="uid://nkvpw0pr645q" path="res://entities/units/kasper_holt_frames.tres" id="1_e8oin"]
+[ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="2_vgkfr"]
+[ext_resource type="Resource" uid="uid://bcro5bq723igu" path="res://cards/data/common/타격.tres" id="3_kit1v"]
+[ext_resource type="Resource" uid="uid://hgxecy5umc0r" path="res://cards/data/common/방어.tres" id="4_roiom"]
+[ext_resource type="Resource" uid="uid://8tur81lky8gg" path="res://cards/data/common/사격.tres" id="5_b8n3l"]
+[ext_resource type="Resource" uid="uid://s0x8g4jkg6mg" path="res://cards/data/common/치고빠지기.tres" id="6_fue62"]
+[ext_resource type="Script" uid="uid://c8h6cb4oavceo" path="res://Scripts/statuses/equipment_data.gd" id="7_swoix"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="8_30wlg"]
+[ext_resource type="Script" uid="uid://d1mc58d4xcsay" path="res://Scripts/battle/unit_data.gd" id="9_cwxlx"]
+
+[resource]
+script = ExtResource("9_cwxlx")
+display_name = "카스퍼 홀트"
+battle_frames = ExtResource("1_e8oin")
+battle_scale = 10.0
+battle_pixel_art = true
+deck = Array[ExtResource("2_vgkfr")]([ExtResource("3_kit1v"), ExtResource("4_roiom"), ExtResource("5_b8n3l"), ExtResource("6_fue62"), ExtResource("3_kit1v"), ExtResource("4_roiom"), ExtResource("5_b8n3l"), ExtResource("6_fue62")])

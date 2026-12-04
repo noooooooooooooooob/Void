@@ -4,6 +4,19 @@
 [ext_resource type="Resource" uid="uid://dga2dmkd8pjn8" path="res://battles/requests/lilac_castle.tres" id="2_52toe"]
 [ext_resource type="Script" uid="uid://bqyw7ng7acpwr" path="res://Scripts/requests/request_data.gd" id="2_wm12i"]
 [ext_resource type="Resource" uid="uid://boufwokj4i6bp" path="res://battles/requests/lilac_castle_boss.tres" id="3_31qib"]
+[ext_resource type="Script" uid="uid://bdkb4lvbm8n5j" path="res://Scripts/battle/battle_slot.gd" id="4_3kp4x"]
+[ext_resource type="Resource" uid="uid://b1mvfbsokntdu" path="res://entities/units/bram_welburn.tres" id="5_vpmm8"]
+[ext_resource type="Resource" uid="uid://b0dqweeokxjet" path="res://entities/units/hongyeon.tres" id="6_ckjeh"]
+
+[sub_resource type="Resource" id="Resource_mgnn1"]
+script = ExtResource("4_3kp4x")
+unit = ExtResource("5_vpmm8")
+cell = Vector2i(3, 0)
+
+[sub_resource type="Resource" id="Resource_kt1eq"]
+script = ExtResource("4_3kp4x")
+unit = ExtResource("6_ckjeh")
+cell = Vector2i(3, 1)
 
 [resource]
 script = ExtResource("2_wm12i")
@@ -21,6 +34,7 @@ difficulty = 3
 background = ExtResource("1_nuxj1")
 battle = ExtResource("2_52toe")
 boss_battle = ExtResource("3_31qib")
+party = Array[ExtResource("4_3kp4x")]([SubResource("Resource_mgnn1"), SubResource("Resource_kt1eq")])
 map_position = Vector2(0.72, 0.24)
 locked = true
 unlock_hint = "4장 완료 후 해금"

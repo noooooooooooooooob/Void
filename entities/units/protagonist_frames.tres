@@ -1,0 +1,70 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bx6g0f6d0byko"]
+
+[ext_resource type="Texture2D" uid="uid://1sjhlgwhl1to" path="res://Art/characters/protagonist/protagonist_sheet.png" id="1_to48h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hxhte"]
+atlas = ExtResource("1_to48h")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0gtmt"]
+atlas = ExtResource("1_to48h")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1e3e7"]
+atlas = ExtResource("1_to48h")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ptweh"]
+atlas = ExtResource("1_to48h")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_inudo"]
+atlas = ExtResource("1_to48h")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u8fot"]
+atlas = ExtResource("1_to48h")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_srjnh"]
+atlas = ExtResource("1_to48h")
+region = Rect2(384, 0, 128, 128)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hxhte")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0gtmt")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1e3e7")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ptweh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_inudo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u8fot")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_srjnh")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]

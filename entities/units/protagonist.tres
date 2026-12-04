@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://bwufsyync5wwf"]
+
+[ext_resource type="SpriteFrames" uid="uid://bx6g0f6d0byko" path="res://entities/units/protagonist_frames.tres" id="1_dnr57"]
+[ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="2_we7ju"]
+[ext_resource type="Resource" uid="uid://bcro5bq723igu" path="res://cards/data/common/타격.tres" id="3_v7yb5"]
+[ext_resource type="Resource" uid="uid://hgxecy5umc0r" path="res://cards/data/common/방어.tres" id="4_jhmrk"]
+[ext_resource type="Resource" uid="uid://8tur81lky8gg" path="res://cards/data/common/사격.tres" id="5_4fvkq"]
+[ext_resource type="Resource" uid="uid://s0x8g4jkg6mg" path="res://cards/data/common/치고빠지기.tres" id="6_h3yj7"]
+[ext_resource type="Script" uid="uid://c8h6cb4oavceo" path="res://Scripts/statuses/equipment_data.gd" id="7_pjrkp"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="8_phio5"]
+[ext_resource type="Script" uid="uid://d1mc58d4xcsay" path="res://Scripts/battle/unit_data.gd" id="9_7ikeh"]
+
+[resource]
+script = ExtResource("9_7ikeh")
+display_name = "주인공"
+battle_frames = ExtResource("1_dnr57")
+battle_scale = 10.0
+battle_pixel_art = true
+deck = Array[ExtResource("2_we7ju")]([ExtResource("3_v7yb5"), ExtResource("4_jhmrk"), ExtResource("5_4fvkq"), ExtResource("6_h3yj7"), ExtResource("3_v7yb5"), ExtResource("4_jhmrk"), ExtResource("5_4fvkq"), ExtResource("6_h3yj7")])

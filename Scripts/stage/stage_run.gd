@@ -73,6 +73,12 @@ func start_run(seed_value: int = 0) -> void:
 func start_request(request: RequestData, seed_value: int = 0) -> void:
 	start_run(seed_value)
 	current_request = request
+	# 의뢰에 파티가 정해져 있으면 기본 파티 대신 그 파티로 (가득 찬 체력의 새 유닛)
+	if request and not request.party.is_empty():
+		party.clear()
+		for s in request.party:
+			if s and s.unit:
+				party.append(BattleUnit.new(s.unit, BattleTypes.Side.ALLY, s.cell))
 	_go(STAGE_MAP_SCENE)
 
 
