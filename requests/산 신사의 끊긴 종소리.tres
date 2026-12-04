@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="RequestData" format=3 uid="uid://0mguhn4s728k"]
+
+[ext_resource type="PackedScene" uid="uid://goar44l5p1ya" path="res://Scenes/backgrounds/mountain_shrine.tscn" id="1_ukpmj"]
+[ext_resource type="Script" uid="uid://bqyw7ng7acpwr" path="res://Scripts/requests/request_data.gd" id="2_e2n74"]
+
+[resource]
+script = ExtResource("2_e2n74")
+code = "REQ-0205"
+title = "산 신사의 끊긴 종소리"
+kind = 0
+chapter = 2
+client_ko = "신사 관리인"
+client_en = "Shrine Keeper"
+quote = "“새벽마다 울리던 산 신사 종이 사흘째 조용합니다. 올라간 수행자들도 내려오지 않아요.”"
+rank = "4급 이상"
+region = "북서부 · 산 신사"
+enemies = "수호 석상 ×1 · 등롱 요괴 ×2"
+objectives = PackedStringArray("돌계단 오르기", "종루 조사", "원령 무녀 진정", "관리인에게 보고")
+reward_text = "자금 320 · 카드 팩 ×1"
+difficulty = 2
+background = ExtResource("1_ukpmj")
+map_position = Vector2(0.3, 0.16)

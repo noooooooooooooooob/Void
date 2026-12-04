@@ -162,6 +162,13 @@ func battle_data() -> BattleData:
 	return DEFAULT_BATTLE
 
 
+## 전투 데이터 data 로 싸울 때의 배경 씬: 지금 의뢰에 배경이 있으면 그것, 없으면 data 의 배경 (data 가 null 이면 null)
+func battle_background(data: BattleData) -> PackedScene:
+	if current_request and current_request.background:
+		return current_request.background
+	return data.background if data else null
+
+
 ## 전투에 나갈 파티: 살아 있는 파티원만 (HP 0 이면 남은 전투에서 빠진다)
 func living_party() -> Array[BattleUnit]:
 	var out: Array[BattleUnit] = []

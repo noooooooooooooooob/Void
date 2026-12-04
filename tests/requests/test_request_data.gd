@@ -74,9 +74,15 @@ func test_difficulty_clamped():
 
 func test_load_all_from_dir():
 	var list := RequestData.load_all("res://requests")
-	assert_eq(list.size(), 4, "예시 의뢰 4개")
+	assert_eq(list.size(), 8, "예시 의뢰 8개 (배경마다 하나)")
 	assert_eq(list[0].code, "REQ-0312", "긴급 3장이 맨 앞")
 	assert_true(list[list.size() - 1].locked, "잠긴 4장이 맨 뒤")
+
+func test_example_requests_are_scattered_on_the_map():
+	var seen := {}
+	for r in RequestData.load_all("res://requests"):
+		assert_false(seen.has(r.map_position), r.code + " 핀 자리가 겹침")
+		seen[r.map_position] = true
 
 func test_side_kind_filter_and_chapter_line():
 	var side := _req("S", RequestData.Kind.SIDE)

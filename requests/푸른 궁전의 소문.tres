@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="RequestData" format=3 uid="uid://crwj7whr77xup"]
+
+[ext_resource type="PackedScene" uid="uid://fvuqrhg4hxtc" path="res://Scenes/backgrounds/blue_palace.tscn" id="1_jhxca"]
+[ext_resource type="Script" uid="uid://bqyw7ng7acpwr" path="res://Scripts/requests/request_data.gd" id="2_iht7g"]
+
+[resource]
+script = ExtResource("2_iht7g")
+code = "REQ-0400"
+title = "푸른 궁전의 소문"
+kind = 0
+chapter = 4
+client_ko = "궁전 시종장"
+client_en = "Palace Chamberlain"
+rank = "3급 이상"
+region = "중부 · 푸른 궁전"
+objectives = PackedStringArray()
+difficulty = 2
+background = ExtResource("1_jhxca")
+map_position = Vector2(0.7, 0.44)
+locked = true
+unlock_hint = "3장 완료 후 해금"

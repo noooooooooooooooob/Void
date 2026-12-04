@@ -200,6 +200,23 @@ func test_start_request_remembers_request_and_starts_run():
 	assert_eq(r.current_request, req)
 	assert_gt(r.party.size(), 0)
 
+func test_battle_background_prefers_request_background():
+	var r: Node = StageRunScript.new()
+	autofree(r)
+	var data := BattleData.new()
+	data.background = PackedScene.new()
+	assert_eq(r.battle_background(data), data.background, "의뢰 없으면 전투 데이터 배경")
+	var req := RequestData.new()
+	r.start_request(req, 3)
+	assert_eq(r.battle_background(data), data.background, "의뢰에 배경이 없으면 전투 데이터 배경")
+	req.background = PackedScene.new()
+	assert_eq(r.battle_background(data), req.background, "의뢰 배경이 먼저")
+	assert_eq(r.battle_background(null), req.background)
+
+func test_every_example_request_has_a_background():
+	for req in RequestData.load_all("res://requests"):
+		assert_not_null(req.background, req.code + " 배경")
+
 func test_end_run_and_plain_start_clear_request():
 	var r: Node = StageRunScript.new()
 	autofree(r)

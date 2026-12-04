@@ -51,7 +51,7 @@ func _codes(list: Array[RequestData]) -> Array:
 func test_loads_sample_requests_from_folder():
 	var b: RequestsBoard = load(SCENE).instantiate()
 	add_child_autofree(b)
-	assert_eq(b.requests.size(), 4)
+	assert_eq(b.requests.size(), 8)
 	assert_eq(b.selected.code, "REQ-0312")
 
 func test_cards_in_board_order_and_first_selected():

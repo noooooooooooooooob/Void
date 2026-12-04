@@ -30,6 +30,15 @@ func _enter_battle_node() -> void:
 	StageRun.start_run(3)
 	StageRun.progress.enter()  # 1층은 모두 전투
 
+func test_stage_battle_uses_request_background():
+	var req := RequestData.new()
+	req.background = load("res://Scenes/backgrounds/mines.tscn")
+	StageRun.start_request(req, 3)
+	StageRun.progress.enter()
+	var s := _screen()
+	var layer: Control = s.get_node("%BackgroundLayer")
+	assert_eq(layer.get_child(layer.get_child_count() - 1).scene_file_path, "res://Scenes/backgrounds/mines.tscn")
+
 func test_outside_a_run_keeps_restart_button():
 	var s := _screen()
 	s._on_finished(BattleTypes.Side.ALLY)

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="RequestData" format=3 uid="uid://lebw4d475yrm"]
+
+[ext_resource type="PackedScene" uid="uid://dxnfifieosxf6" path="res://Scenes/backgrounds/purple_room.tscn" id="1_is7he"]
+[ext_resource type="Script" uid="uid://bqyw7ng7acpwr" path="res://Scripts/requests/request_data.gd" id="2_vmj4g"]
+
+[resource]
+script = ExtResource("2_vmj4g")
+code = "REQ-0330"
+title = "보라색 방의 초대장"
+kind = 2
+client_ko = "익명의 초대인"
+client_en = "Anonymous Host"
+quote = "“보라색 방에서 기다리겠습니다. 문은 한 번만 열립니다.”"
+rank = "3급 이상"
+region = "중부 · 균열 근처 저택"
+enemies = "미확인"
+objectives = PackedStringArray("초대장의 저택 찾기", "보라색 방 들어가기", "초대인의 정체 밝히기")
+reward_text = "자금 600 · 장신구 ×1"
+difficulty = 3
+background = ExtResource("1_is7he")
+map_position = Vector2(0.68, 0.86)
