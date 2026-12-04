@@ -218,3 +218,67 @@ func test_card_damage_bonus_ignored_without_actor():
 	c.actor = null
 	_damage(60).apply(c)
 	assert_eq(log[0].amount, 60)
+
+
+# --- 홍연 1단계 (2026-12-04): 수치 2배 · SP 얻기 · 조건부 묶음 ---
+
+func _double_bleed() -> ModifyStacksEffect:
+	var m := ModifyStacksEffect.new()
+	m.status_id = "bleed"
+	m.double = true
+	return m
+
+func test_modify_stacks_double_each_target_and_records_added():
+	foe.add_status(Fixture.status("bleed"), 4, me)
+	foe2.add_status(Fixture.status("bleed"), 2, me)
+	var c := _ctx([foe, foe2])
+	_double_bleed().apply(c)
+	assert_eq([foe.stacks_of("bleed"), foe2.stacks_of("bleed")], [8, 4])
+	assert_eq(c.values.get("added:bleed", 0), 6)
+
+func test_modify_stacks_double_without_status_does_nothing():
+	var c := _ctx([foe])
+	_double_bleed().apply(c)
+	assert_null(foe.get_status("bleed"))
+	assert_eq(c.values.get("added:bleed", 0), 0)
+
+func test_gain_sp_can_exceed_max():
+	me.data.max_sp = 3
+	me.sp = 3
+	var g := GainSpEffect.new()
+	g.target = BattleTypes.Target.SELF
+	g.apply(_ctx([foe]))
+	assert_eq(me.sp, 4)
+
+func test_gain_sp_scaled_by_multiplier():
+	me.sp = 0
+	var g := GainSpEffect.new()
+	g.target = BattleTypes.Target.SELF
+	g.multiplier = FixedValue.new(2)
+	g.apply(_ctx([]))
+	assert_eq(me.sp, 2)
+
+func _if_frenzy(effects: Array[CardEffect]) -> ConditionalEffect:
+	var cond := HasStatusCondition.new()
+	cond.status_id = "frenzy"
+	var e := ConditionalEffect.new()
+	e.conditions = [cond] as Array[CardCondition]
+	e.effects = effects
+	return e
+
+func test_conditional_runs_only_when_condition_holds():
+	_if_frenzy([_damage(60)] as Array[CardEffect]).apply(_ctx([foe]))
+	assert_eq(foe.hp, 100)
+	me.add_status(Fixture.status("frenzy", false), 1, me)
+	_if_frenzy([_damage(60)] as Array[CardEffect]).apply(_ctx([foe]))
+	assert_eq(foe.hp, 40)
+
+func test_conditional_second_hit_skips_dead_target():
+	me.add_status(Fixture.status("frenzy", false), 1, me)
+	foe.hp = 50
+	var c := _ctx([foe, foe2])
+	_damage(60).apply(c)
+	assert_false(foe.alive)
+	_if_frenzy([_damage(60)] as Array[CardEffect]).apply(c)
+	assert_eq(foe2.hp, 0)  # 60 + 60 → 120 피해, 죽은 foe 는 건너뜀
+	assert_eq(log.filter(func(e): return e.target == foe).size(), 1)

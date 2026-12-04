@@ -15,6 +15,11 @@ extends CardEffect
 @export var multiplier: ValueSource
 ## true 면 delta·배율을 무시하고 수치를 절반으로 (내림). 예) 출혈: 피해를 준 뒤 반으로 감소 (1 → 0 이면 사라짐)
 @export var halve: bool = false
+## true 면 delta·배율을 무시하고 대상마다 지금 수치만큼 더한다 (2배). 상태가 없으면 아무것도 안 함.
+## 늘어난 양의 합을 ctx.values["added:<status_id>"] 에 더해 기록한다 (RecordedValue 가 읽음).
+## 예) 덧난 상처: 대상의 출혈 2배 / 딱지: 그 뒤 늘어난 출혈만큼 쉴드 (홍연 1단계 2026-12-04)
+## halve 와 같이 켜지 않는다 (둘 다 켜면 halve 가 먼저).
+@export var double: bool = false
 
 
 func apply(ctx: EffectContext) -> void:
@@ -23,6 +28,16 @@ func apply(ctx: EffectContext) -> void:
 			var now := t.stacks_of(status_id)
 			if now > 0:
 				ctx.battle.change_stacks(t, status_id, floori(now / 2.0) - now)
+		return
+	if double:
+		var added := 0
+		for t in resolve_targets(ctx):
+			var now := t.stacks_of(status_id)
+			if now > 0:
+				ctx.battle.change_stacks(t, status_id, now)
+				added += now
+		var key := "added:" + status_id
+		ctx.values[key] = int(ctx.values.get(key, 0)) + added
 		return
 	var mult := scale_of(ctx, multiplier)
 	if mult <= 0.0:
