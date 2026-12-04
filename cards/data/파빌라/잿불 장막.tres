@@ -11,7 +11,6 @@ id = "m08rd2pwzz5gyf2mwi1s"
 deck_id = "c60x5olk64yzdy03rwtm"
 name_ko = "잿불 장막"
 description_ko = "방어력의 120% 방어. 보유한 불씨 1당 +20%."
-cost = 1
 category = "skill"
 attack_type = "self"
 keywords = PackedStringArray()

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dhx50qhxglgab"]
+
+[ext_resource type="Script" uid="uid://b62ah8q6oubwm" path="res://Scripts/cards/card_condition.gd" id="1_v8abm"]
+[ext_resource type="Script" uid="uid://dr8coel3mswww" path="res://Scripts/cards/card_cost.gd" id="2_mmrob"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="3_dtcjc"]
+[ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="4_3u55t"]
+
+[sub_resource type="Resource" id="Resource_a0a0v"]
+script = ExtResource("4_3u55t")
+name_ko = "탐식"
+description_ko = "ATK 60%. 대상 출혈 수치만큼 HP 회복"
+keywords = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_2lrt3"]
+script = ExtResource("4_3u55t")
+name_ko = "피 터뜨리기"
+description_ko = "ATK 60%. 대상의 출혈 수치만큼 즉시 추가 피해. 출혈은 줄지 않음"
+keywords = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_d0es6"]
+script = ExtResource("4_3u55t")
+name_ko = "들끓는 피"
+description_ko = "ATK 60%. 대상 출혈 수치의 절반만큼 이번 턴 공격 피해 증가"
+keywords = PackedStringArray()
+
+[resource]
+script = ExtResource("4_3u55t")
+id = "hy2-drain"
+deck_id = "tydpjpjfjg3c55m1gsr5"
+name_ko = "흡혈"
+description_ko = "ATK 60%. 대상 출혈 수치의 절반만큼 HP 회복"
+keywords = PackedStringArray()
+upgrades = Array[ExtResource("4_3u55t")]([SubResource("Resource_a0a0v"), SubResource("Resource_2lrt3"), SubResource("Resource_d0es6")])

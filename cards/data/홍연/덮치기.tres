@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://drerr65kixt0m"]
+
+[ext_resource type="Script" uid="uid://b62ah8q6oubwm" path="res://Scripts/cards/card_condition.gd" id="1_lpgyv"]
+[ext_resource type="Script" uid="uid://dr8coel3mswww" path="res://Scripts/cards/card_cost.gd" id="2_rtc5h"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="3_dxoqf"]
+[ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="4_gjul5"]
+
+[sub_resource type="Resource" id="Resource_ghgox"]
+script = ExtResource("4_gjul5")
+name_ko = "몰아세우기"
+description_ko = "내 진영 안에서 최대 2칸 이동한 뒤, 그 행의 맨 앞 적에게 ATK 80%
+맞은 적을 1칸 뒤로 밀어냄. 뒤에 유닛이 있거나 끝 칸이면 출혈 4"
+keywords = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_2fg4b"]
+script = ExtResource("4_gjul5")
+name_ko = "달려들기"
+description_ko = "내 진영 안에서 최대 2칸 이동한 뒤, 그 행의 맨 앞 적에게 ATK 80%
+이동한 칸 1칸당 피해 +25%"
+keywords = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_3ojw6"]
+script = ExtResource("4_gjul5")
+name_ko = "무리 사냥"
+description_ko = "내 진영 안에서 최대 2칸 이동한 뒤, 그 행의 맨 앞 적에게 ATK 80%
+이번 라운드에 아군이 공격한 적이면 피해 +60%"
+keywords = PackedStringArray()
+
+[resource]
+script = ExtResource("4_gjul5")
+id = "hy2-pounce"
+deck_id = "tydpjpjfjg3c55m1gsr5"
+name_ko = "덮치기"
+description_ko = "내 진영 안에서 최대 2칸 이동한 뒤, 그 행의 맨 앞 적에게 ATK 80%"
+keywords = PackedStringArray()
+upgrades = Array[ExtResource("4_gjul5")]([SubResource("Resource_ghgox"), SubResource("Resource_2fg4b"), SubResource("Resource_3ojw6")])

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://b6reu2v5rfqdt"]
+
+[ext_resource type="Script" uid="uid://b62ah8q6oubwm" path="res://Scripts/cards/card_condition.gd" id="1_w7hsc"]
+[ext_resource type="Script" uid="uid://dr8coel3mswww" path="res://Scripts/cards/card_cost.gd" id="2_teqjb"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="3_ii1ht"]
+[ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="4_n6aws"]
+
+[sub_resource type="Resource" id="Resource_7acm2"]
+script = ExtResource("4_n6aws")
+name_ko = "짙은 표식"
+description_ko = "적 1명에게 표식. 누구에게든 맞을 때마다 출혈 2 (라운드당 3회)"
+category = "skill"
+attack_type = "ranged"
+keywords = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_epeai"]
+script = ExtResource("4_n6aws")
+name_ko = "사냥감 표식"
+description_ko = "적 1명에게 표식. 누구에게든 맞을 때마다 출혈 1 (라운드당 3회)
+표식 대상을 공격하는 모든 아군의 피해 +20%"
+category = "skill"
+attack_type = "ranged"
+keywords = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_pexn3"]
+script = ExtResource("4_n6aws")
+name_ko = "피 냄새"
+description_ko = "적 1명에게 표식. 누구에게든 맞을 때마다 출혈 1 (라운드당 3회)
+대상과 같은 행으로 이동(내 진영 안). 1장 드로우"
+category = "skill"
+attack_type = "ranged"
+keywords = PackedStringArray()
+
+[resource]
+script = ExtResource("4_n6aws")
+id = "hy2-mark"
+deck_id = "tydpjpjfjg3c55m1gsr5"
+name_ko = "핏빛 표식"
+description_ko = "적 1명에게 표식. 누구에게든 맞을 때마다 출혈 1 (라운드당 3회)"
+category = "skill"
+attack_type = "ranged"
+keywords = PackedStringArray()
+upgrades = Array[ExtResource("4_n6aws")]([SubResource("Resource_7acm2"), SubResource("Resource_epeai"), SubResource("Resource_pexn3")])

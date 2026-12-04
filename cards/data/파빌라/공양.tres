@@ -19,7 +19,6 @@ id = "33se3nq2s7xc1hjl86as"
 deck_id = "c60x5olk64yzdy03rwtm"
 name_ko = "공양"
 description_ko = "손패 1장을 태운다. 불씨 1을 얻는다"
-cost = 1
 category = "skill"
 attack_type = "self"
 keywords = PackedStringArray()

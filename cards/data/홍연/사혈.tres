@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bjokcct5cm485"]
+
+[ext_resource type="Script" uid="uid://b62ah8q6oubwm" path="res://Scripts/cards/card_condition.gd" id="1_kdtua"]
+[ext_resource type="Script" uid="uid://dr8coel3mswww" path="res://Scripts/cards/card_cost.gd" id="2_ueyt6"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="3_crr15"]
+[ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="4_5ty48"]
+
+[sub_resource type="Resource" id="Resource_2b3mi"]
+script = ExtResource("4_5ty48")
+name_ko = "피를 쏟다"
+description_ko = "HP 5 소모. SP +1"
+sp = 0
+category = "skill"
+attack_type = "self"
+keywords = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_e0fcj"]
+script = ExtResource("4_5ty48")
+name_ko = "눈뜨는 피"
+description_ko = "HP 5 소모. 본능 레벨업."
+sp = 0
+category = "skill"
+attack_type = "self"
+keywords = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_sivpc"]
+script = ExtResource("4_5ty48")
+name_ko = "수혈"
+description_ko = "HP 5 소모. 아군 1명의 다음 턴 SP +1"
+sp = 0
+category = "skill"
+attack_type = "ally"
+keywords = PackedStringArray()
+
+[resource]
+script = ExtResource("4_5ty48")
+id = "hy2-bloodletting"
+deck_id = "tydpjpjfjg3c55m1gsr5"
+name_ko = "사혈"
+description_ko = "HP 10 소모. SP +1"
+sp = 0
+category = "skill"
+attack_type = "self"
+keywords = PackedStringArray()
+upgrades = Array[ExtResource("4_5ty48")]([SubResource("Resource_2b3mi"), SubResource("Resource_e0fcj"), SubResource("Resource_sivpc")])

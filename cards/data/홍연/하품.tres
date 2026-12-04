@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://ckqtoy7cyi4id"]
+
+[ext_resource type="Script" uid="uid://b62ah8q6oubwm" path="res://Scripts/cards/card_condition.gd" id="1_7x4fe"]
+[ext_resource type="Script" uid="uid://dr8coel3mswww" path="res://Scripts/cards/card_cost.gd" id="2_tw06n"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="3_isqm4"]
+[ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="4_x7duc"]
+
+[sub_resource type="Resource" id="Resource_cp7m2"]
+script = ExtResource("4_x7duc")
+name_ko = "웅크린 잠"
+description_ko = "쉴드(방어력의 160%). 미몽이면 1장 드로우"
+category = "skill"
+attack_type = "self"
+keywords = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_xfh1v"]
+script = ExtResource("4_x7duc")
+name_ko = "피의 막"
+description_ko = "적들의 출혈 수치 합만큼 쉴드 (최소 방어력의 100%). 미몽이면 1장 드로우"
+category = "skill"
+attack_type = "self"
+keywords = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_588l6"]
+script = ExtResource("4_x7duc")
+name_ko = "잠꼬대"
+description_ko = "아군 1명을 지정. 홍연과 그 아군에게 쉴드(방어력의 100%). 미몽이면 1장 드로우"
+category = "skill"
+attack_type = "ally"
+keywords = PackedStringArray()
+
+[resource]
+script = ExtResource("4_x7duc")
+id = "hy2-yawn"
+deck_id = "tydpjpjfjg3c55m1gsr5"
+name_ko = "하품"
+description_ko = "쉴드(방어력의 100%). 미몽이면 1장 드로우"
+category = "skill"
+attack_type = "self"
+keywords = PackedStringArray()
+upgrades = Array[ExtResource("4_x7duc")]([SubResource("Resource_cp7m2"), SubResource("Resource_xfh1v"), SubResource("Resource_588l6")])

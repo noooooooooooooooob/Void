@@ -12,6 +12,5 @@ deck_id = "9gqu9v1d185ayv1n77d8"
 name_ko = "일점 폭발"
 description_ko = "핏방울을 소모하고 일점 폭발(ATK 500 ~ 600%) 대미지"
 sp = 2
-cost = 10
 attack_type = "ranged"
 keywords = PackedStringArray()

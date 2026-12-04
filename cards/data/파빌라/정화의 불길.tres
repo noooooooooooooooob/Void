@@ -12,7 +12,6 @@ deck_id = "c60x5olk64yzdy03rwtm"
 name_ko = "정화의 불길"
 description_ko = "아군 1명의 해로운 효과를 모두 없앤다. 불씨 1을 얻는다."
 sp = 2
-cost = 2
 category = "special"
 attack_type = "ally"
 keywords = PackedStringArray()
