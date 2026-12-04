@@ -207,6 +207,14 @@ func living_all() -> Array[BattleUnit]:
 # --- 덱 ---
 # 덱 규칙은 battle_deck.gd 에 있다. 여기는 다른 코드(효과, 적 행동)가 Battle 하나만 보고 쓸 수 있게 이어 주는 창구.
 
+## 키워드 id → 키워드 데이터 (keyword_dir 안에서 id 로 찾음). 없으면 null. 한 번 읽으면 keyword_cache 에 둔다.
+## 카드 사용(소멸 등)과 덱 섞기(개전)가 같이 쓴다.
+func keyword(id: String) -> KeywordData:
+	if not keyword_cache.has(id):
+		keyword_cache[id] = KeywordData.find(keyword_dir, id)
+	return keyword_cache[id]
+
+
 ## u 가 카드를 n 장 뽑는다. reshuffle = 덱이 비면 버린 더미를 섞어 채울지
 ## (드로우 페이즈 true, 행동 중 드로우 false). 자세한 규칙은 BattleDeck.draw.
 func draw(u: BattleUnit, n: int, reshuffle: bool = true) -> void:
