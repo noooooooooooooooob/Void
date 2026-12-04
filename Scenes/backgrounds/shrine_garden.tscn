@@ -15,8 +15,9 @@
 [ext_resource type="Resource" uid="uid://fnfyf28x6bu4" path="res://moods/time_of_day/evening.tres" id="6_v1g0x"]
 [ext_resource type="Resource" uid="uid://bx345r02fd37q" path="res://moods/time_of_day/night.tres" id="7_2gk7c"]
 [ext_resource type="PackedScene" uid="uid://c5yxjecsyp5ug" path="res://Scenes/ui/battle_screen/battle_board.tscn" id="7_20d21"]
+[ext_resource type="Script" uid="uid://c88tc5qecberv" path="res://Scripts/backgrounds/parallax_depth.gd" id="11_net6b"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_2gk7c"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hnsgl"]
 resource_local_to_scene = true
 shader = ExtResource("2_s5611")
 shader_parameter/haze = Color(0.9791667, 0.63666666, 0.44333336, 1)
@@ -51,7 +52,7 @@ bloom_threshold = 0.9166666666666667
 haze_targets = Array[NodePath]([NodePath("../FarLayer")])
 haze_color = Color(0.9791667, 0.63666666, 0.44333336, 1)
 haze_amount = 0.3416666666666667
-haze_material = SubResource("ShaderMaterial_2gk7c")
+haze_material = SubResource("ShaderMaterial_hnsgl")
 shadow_color = Color(0.0775, 0.031666666, 0.06333333, 0.6041667)
 shadow_length = 0.95
 shadow_fade = 0.4916666666666667
@@ -73,7 +74,7 @@ position = Vector2(839.86316, -11.983785)
 
 [node name="FarLayer" type="TextureRect" parent="." unique_id=1759906676]
 light_mask = 0
-material = SubResource("ShaderMaterial_2gk7c")
+material = SubResource("ShaderMaterial_hnsgl")
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -81,6 +82,8 @@ mouse_filter = 2
 texture = ExtResource("3_etc4o")
 expand_mode = 1
 stretch_mode = 6
+script = ExtResource("11_net6b")
+strength = 16.0
 
 [node name="NearLayer" type="TextureRect" parent="." unique_id=1069128218]
 layout_mode = 0

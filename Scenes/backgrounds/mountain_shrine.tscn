@@ -1,7 +1,12 @@
 [gd_scene format=3 uid="uid://goar44l5p1ya"]
 
-[ext_resource type="Texture2D" uid="uid://k7kvyqli8ga3" path="res://Art/backgrounds/battle/mountain_shrine_terrace.png" id="1_u8l2e"]
+[ext_resource type="Texture2D" uid="uid://b0j2mxb4122lj" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_1_sky.png" id="1_75xxw"]
 [ext_resource type="PackedScene" uid="uid://c5yxjecsyp5ug" path="res://Scenes/ui/battle_screen/battle_board.tscn" id="2_u8l2e"]
+[ext_resource type="Script" uid="uid://c88tc5qecberv" path="res://Scripts/backgrounds/parallax_depth.gd" id="2_xvwo6"]
+[ext_resource type="Texture2D" uid="uid://ctcmme4k5l76" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_2_peaks.png" id="3_d85ih"]
+[ext_resource type="Texture2D" uid="uid://beh2u81ehbf47" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_3_clouds.png" id="4_u3v1s"]
+[ext_resource type="Texture2D" uid="uid://bsdd1fa5t66uf" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace.png" id="5_q3ops"]
+[ext_resource type="Texture2D" uid="uid://y10r80lkvkbe" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_5_frame.png" id="7_3n85n"]
 
 [sub_resource type="Gradient" id="Gradient_u8l2e"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -23,7 +28,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="FarLayer" type="TextureRect" parent="." unique_id=1537245811]
+[node name="Sky" type="TextureRect" parent="." unique_id=1537245811]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,9 +36,52 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("1_u8l2e")
+texture = ExtResource("1_75xxw")
 expand_mode = 1
 stretch_mode = 6
+script = ExtResource("2_xvwo6")
+strength = 28.0
+
+[node name="Peaks" type="TextureRect" parent="." unique_id=2097159209]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_d85ih")
+expand_mode = 1
+stretch_mode = 6
+script = ExtResource("2_xvwo6")
+strength = 18.0
+
+[node name="Clouds" type="TextureRect" parent="." unique_id=550447403]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_u3v1s")
+expand_mode = 1
+stretch_mode = 6
+script = ExtResource("2_xvwo6")
+strength = 11.0
+
+[node name="Terrace" type="TextureRect" parent="." unique_id=311406349]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_q3ops")
+expand_mode = 1
+stretch_mode = 6
+script = ExtResource("2_xvwo6")
 
 [node name="Ally Board" parent="." unique_id=1544493984 instance=ExtResource("2_u8l2e")]
 layout_mode = 0
@@ -351,6 +399,20 @@ offset_left = 652.7894
 offset_top = 657.9207
 offset_right = 911.7901
 offset_bottom = 801.8021
+
+[node name="Frame" type="TextureRect" parent="." unique_id=1594549977]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_3n85n")
+expand_mode = 1
+stretch_mode = 6
+script = ExtResource("2_xvwo6")
+strength = -14.0
 
 [node name="CharacterLight" type="PointLight2D" parent="." unique_id=923201154]
 position = Vector2(1548, 209)
