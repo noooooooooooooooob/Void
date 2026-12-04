@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://fvuqrhg4hxtc" path="res://Scenes/backgrounds/blue_palace.tscn" id="1_jhxca"]
 [ext_resource type="Script" uid="uid://bqyw7ng7acpwr" path="res://Scripts/requests/request_data.gd" id="2_iht7g"]
+[ext_resource type="Resource" uid="uid://bpdj27de1nmyv" path="res://battles/requests/dream_cathedral.tres" id="2_wcar1"]
+[ext_resource type="Resource" uid="uid://drgn3c2j4emef" path="res://battles/requests/dream_cathedral_boss.tres" id="3_rp8r0"]
 
 [resource]
 script = ExtResource("2_iht7g")
@@ -13,9 +15,12 @@ client_ko = "궁전 시종장"
 client_en = "Palace Chamberlain"
 rank = "3급 이상"
 region = "중부 · 푸른 궁전"
+enemies = "비친 기사 · 거울 사제 · 유령 등불"
 objectives = PackedStringArray()
 difficulty = 2
 background = ExtResource("1_jhxca")
+battle = ExtResource("2_wcar1")
+boss_battle = ExtResource("3_rp8r0")
 map_position = Vector2(0.7, 0.44)
 locked = true
 unlock_hint = "3장 완료 후 해금"

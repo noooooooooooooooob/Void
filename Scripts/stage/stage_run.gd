@@ -155,8 +155,14 @@ func roll_item_drop(chance: float, pool: Array[ConsumableData], rng: RandomNumbe
 	return pool[rng.randi_range(0, pool.size() - 1)]
 
 
-## 지금 전투 노드의 전투 데이터: 보스 노드면 보스용, 아니면 일반 (엘리트도 아직 일반)
+## 지금 전투 노드의 전투 데이터: 보스 노드면 보스용, 아니면 일반 (엘리트도 아직 일반).
+## 지금 의뢰에 전투가 정해져 있으면 그것(배경에 맞춘 적), 없으면 기본 전투
 func battle_data() -> BattleData:
+	var req_data: BattleData = null
+	if current_request:
+		req_data = current_request.boss_battle if is_boss_battle() else current_request.battle
+	if req_data:
+		return req_data
 	if is_boss_battle():
 		return BOSS_BATTLE
 	return DEFAULT_BATTLE

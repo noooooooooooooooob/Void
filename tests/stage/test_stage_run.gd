@@ -217,6 +217,41 @@ func test_every_example_request_has_a_background():
 	for req in RequestData.load_all("res://requests"):
 		assert_not_null(req.background, req.code + " 배경")
 
+func test_request_battles_replace_default_and_boss():
+	var r: Node = StageRunScript.new()
+	autofree(r)
+	var req := RequestData.new()
+	r.start_request(req, 3)
+	r.progress.entering = _node_of(r, K.BATTLE)
+	assert_eq(r.battle_data(), r.DEFAULT_BATTLE, "의뢰에 전투가 없으면 기본")
+	req.battle = BattleData.new()
+	req.boss_battle = BattleData.new()
+	assert_eq(r.battle_data(), req.battle)
+	r.progress.entering = _node_of(r, K.ELITE)
+	assert_eq(r.battle_data(), req.battle, "엘리트도 일반 전투")
+	r.progress.entering = _node_of(r, K.BOSS)
+	assert_eq(r.battle_data(), req.boss_battle)
+
+# 배경 씬 이름 → 그 배경 적 폴더 (entities/units/enemies/<폴더>/)
+const ENEMY_FOLDER_OF := {
+	"mountain_shrine": "mountain_shrine", "shrine_garden": "mountain_shrine",
+	"castle": "lilac_castle", "purple_room": "void_mirror", "blue_palace": "dream_cathedral",
+	"mines": "amethyst_mine", "factory_town": "industrial_rift", "neon_city": "neon_street",
+}
+
+func test_example_request_enemies_match_background():
+	for req in RequestData.load_all("res://requests"):
+		var bg := req.background.resource_path.get_file().get_basename()
+		var folder: String = ENEMY_FOLDER_OF[bg]
+		for data in [req.battle, req.boss_battle]:
+			assert_not_null(data, req.code + " 전투")
+			if data == null:
+				continue
+			assert_gt(data.enemies.size(), 0, req.code + " 적")
+			for slot in data.enemies:
+				assert_string_contains(slot.unit.resource_path, "/enemies/%s/" % folder, req.code)
+		assert_gt(req.boss_battle.shard_reward, req.battle.shard_reward, req.code + " 보스 조각이 더 많음")
+
 func test_end_run_and_plain_start_clear_request():
 	var r: Node = StageRunScript.new()
 	autofree(r)

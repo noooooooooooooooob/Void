@@ -1,7 +1,9 @@
 [gd_resource type="Resource" script_class="RequestData" format=3 uid="uid://cyyffu0fbnomb"]
 
 [ext_resource type="PackedScene" uid="uid://dwmsrr4rsvwr" path="res://Scenes/backgrounds/castle.tscn" id="1_nuxj1"]
+[ext_resource type="Resource" uid="uid://dga2dmkd8pjn8" path="res://battles/requests/lilac_castle.tres" id="2_52toe"]
 [ext_resource type="Script" uid="uid://bqyw7ng7acpwr" path="res://Scripts/requests/request_data.gd" id="2_wm12i"]
+[ext_resource type="Resource" uid="uid://boufwokj4i6bp" path="res://battles/requests/lilac_castle_boss.tres" id="3_31qib"]
 
 [resource]
 script = ExtResource("2_wm12i")
@@ -13,9 +15,12 @@ client_ko = "성주 대리"
 client_en = "Castellan"
 rank = "2급 이상"
 region = "북동부 · 고성"
+enemies = "빈 근위병 · 분수 가고일 · 시든 장미 덩굴"
 objectives = PackedStringArray()
 difficulty = 3
 background = ExtResource("1_nuxj1")
+battle = ExtResource("2_52toe")
+boss_battle = ExtResource("3_31qib")
 map_position = Vector2(0.72, 0.24)
 locked = true
 unlock_hint = "4장 완료 후 해금"

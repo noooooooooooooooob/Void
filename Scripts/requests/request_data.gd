@@ -70,6 +70,10 @@ const SORT_NAMES := ["기본", "난이도", "번호", "제목"]
 ## 이 의뢰 전투(일반·엘리트·보스)의 배경 씬 (Scenes/backgrounds/*.tscn, 2026-12-04).
 ## 비어 있으면 전투 데이터(BattleData.background)의 배경을 쓴다
 @export var background: PackedScene
+## 이 의뢰의 일반·엘리트 전투 (적 구성은 배경에 맞춘 적들, 2026-12-04). 비어 있으면 기본 시험 전투
+@export var battle: BattleData
+## 이 의뢰의 보스 전투. 비어 있으면 기본 보스 전투
+@export var boss_battle: BattleData
 
 @export_group("공허 지도")
 ## 공허 지도 위 핀 자리 (0~1, 지도 왼쪽 위 = (0,0), 오른쪽 아래 = (1,1)). 수락한 의뢰만 지도에 핀으로 보인다

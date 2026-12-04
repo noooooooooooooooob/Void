@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://dxnfifieosxf6" path="res://Scenes/backgrounds/purple_room.tscn" id="1_is7he"]
 [ext_resource type="Script" uid="uid://bqyw7ng7acpwr" path="res://Scripts/requests/request_data.gd" id="2_vmj4g"]
+[ext_resource type="Resource" uid="uid://djwhc1n04gd4r" path="res://battles/requests/void_mirror.tres" id="2_xh0s8"]
+[ext_resource type="Resource" uid="uid://cksjtl8bne36" path="res://battles/requests/void_mirror_boss.tres" id="3_ldt1h"]
 
 [resource]
 script = ExtResource("2_vmj4g")
@@ -18,4 +20,6 @@ objectives = PackedStringArray("초대장의 저택 찾기", "보라색 방 들�
 reward_text = "자금 600 · 장신구 ×1"
 difficulty = 3
 background = ExtResource("1_is7he")
+battle = ExtResource("2_xh0s8")
+boss_battle = ExtResource("3_ldt1h")
 map_position = Vector2(0.68, 0.86)

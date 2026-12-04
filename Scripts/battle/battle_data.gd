@@ -1,3 +1,4 @@
+@tool  # 에디터(Godot AI MCP)에서 전투 .tres 를 만들 수 있게. 부작용 없는 데이터라 안전
 class_name BattleData
 extends Resource
 ## 전투 하나의 데이터: 격자 크기와 유닛 배치. battles/*.tres 로 저장한다.

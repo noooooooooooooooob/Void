@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BattleData" format=3 uid="uid://cksjtl8bne36"]
+
+[ext_resource type="Script" uid="uid://bdkb4lvbm8n5j" path="res://Scripts/battle/battle_slot.gd" id="1_3jmxq"]
+[ext_resource type="PackedScene" uid="uid://dxnfifieosxf6" path="res://Scenes/backgrounds/purple_room.tscn" id="2_6n5je"]
+[ext_resource type="Resource" uid="uid://ckfjw4rl1v2xe" path="res://entities/units/enemies/void_mirror/void_hound.tres" id="3_aueke"]
+[ext_resource type="Resource" uid="uid://b4n7tlefewvrj" path="res://entities/units/enemies/void_mirror/rift_watcher.tres" id="4_h8r27"]
+[ext_resource type="Resource" uid="uid://47ntp1q1dxli" path="res://entities/units/enemies/void_mirror/afterimage.tres" id="5_o6mbp"]
+[ext_resource type="Script" uid="uid://eybl28yfjnt7" path="res://Scripts/battle/battle_data.gd" id="6_2x8or"]
+
+[sub_resource type="Resource" id="Resource_8w4rv"]
+script = ExtResource("1_3jmxq")
+unit = ExtResource("3_aueke")
+cell = Vector2i(3, 1)
+
+[sub_resource type="Resource" id="Resource_cymqg"]
+script = ExtResource("1_3jmxq")
+unit = ExtResource("4_h8r27")
+cell = Vector2i(2, 0)
+
+[sub_resource type="Resource" id="Resource_ona50"]
+script = ExtResource("1_3jmxq")
+unit = ExtResource("5_o6mbp")
+cell = Vector2i(2, 2)
+
+[resource]
+script = ExtResource("6_2x8or")
+enemies = Array[ExtResource("1_3jmxq")]([SubResource("Resource_8w4rv"), SubResource("Resource_cymqg"), SubResource("Resource_ona50")])
+background = ExtResource("2_6n5je")
+shard_reward = 50
