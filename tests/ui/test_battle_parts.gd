@@ -109,7 +109,7 @@ func test_status_row_shows_hp_and_statuses():
 	assert_true(icons.get_child(0) is StatusIcon)
 	assert_eq(icons.get_child(0).get_node("%Stacks").text, "3")
 
-func test_status_row_hides_empty_passive():
+func test_status_row_shows_empty_stacking_passive():
 	var r: UnitStatusRow = _scene("res://Scenes/ui/battle_screen/unit_status_row.tscn")
 	var u := _unit()
 	var st := Fixture.status("blood_drop")
@@ -117,7 +117,17 @@ func test_status_row_hides_empty_passive():
 	st.tag = BattleTypes.StatusTag.PASSIVE
 	u.add_status(st, 0, u)
 	r.set_unit(u)
-	assert_eq(r.get_node("%StatusIcons").get_child_count(), 0)
+	assert_eq(r.get_node("%StatusIcons").get_child_count(), 1)
+
+func test_status_row_shows_passive_without_stacks():
+	var r: UnitStatusRow = _scene("res://Scenes/ui/battle_screen/unit_status_row.tscn")
+	var u := _unit()
+	var st := Fixture.status("blood_lust")
+	st.tag = BattleTypes.StatusTag.PASSIVE
+	st.uses_stacks = false
+	u.add_status(st, 0, u)
+	r.set_unit(u)
+	assert_eq(r.get_node("%StatusIcons").get_child_count(), 1)
 
 func test_row_rebuilds_icons_without_leftovers():
 	var r: UnitStatusRow = _scene("res://Scenes/ui/battle_screen/unit_status_row.tscn")
