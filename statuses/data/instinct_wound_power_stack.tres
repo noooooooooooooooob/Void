@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://3xvt07aya54m"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_yssek"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_44dw8"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_veflv"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_ep6nr"]
+[ext_resource type="Script" uid="uid://c22ayt561tw3d" path="res://Scripts/cards/effects/remove_status_effect.gd" id="5_ti2v1"]
+
+[sub_resource type="Resource" id="Resource_1pp2g"]
+script = ExtResource("5_ti2v1")
+status_id = "instinct_wound_power_stack"
+target = 2
+
+[sub_resource type="Resource" id="Resource_ahjg2"]
+script = ExtResource("3_veflv")
+filter = 1
+effects = Array[ExtResource("4_ep6nr")]([SubResource("Resource_1pp2g")])
+
+[resource]
+script = ExtResource("2_44dw8")
+id = "instinct_wound_power_stack"
+display_name = "상처가 힘"
+description = "중첩당 주는 피해 +10% (최대 5). 내 차례가 끝나면 사라진다"
+max_stacks = 5
+triggers = Array[ExtResource("3_veflv")]([SubResource("Resource_ahjg2")])
+damage_dealt_percent_per_stack = 10.0

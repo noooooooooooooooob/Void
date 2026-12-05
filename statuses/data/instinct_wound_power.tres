@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://dvfqrxm7diheu"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_6yyd5"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_m4341"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_mrcq1"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_irr7a"]
+[ext_resource type="Script" uid="uid://c5rd1rublc5ed" path="res://Scripts/cards/effects/apply_status_effect.gd" id="5_k65ys"]
+[ext_resource type="Resource" uid="uid://3xvt07aya54m" path="res://statuses/data/instinct_wound_power_stack.tres" id="6_axh1o"]
+
+[sub_resource type="Resource" id="Resource_cbb27"]
+script = ExtResource("5_k65ys")
+status = ExtResource("6_axh1o")
+target = 2
+
+[sub_resource type="Resource" id="Resource_6rn48"]
+script = ExtResource("3_mrcq1")
+event = 14
+filter = 2
+only_card_source = true
+effects = Array[ExtResource("4_irr7a")]([SubResource("Resource_cbb27")])
+
+[resource]
+script = ExtResource("2_m4341")
+id = "instinct_wound_power"
+display_name = "상처가 힘"
+description = "피격될 때마다 다음 내 턴 공격 피해 +10% (최대 5중첩)"
+uses_stacks = false
+triggers = Array[ExtResource("3_mrcq1")]([SubResource("Resource_6rn48")])

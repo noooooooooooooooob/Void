@@ -26,6 +26,7 @@ sp = 0
 category = "skill"
 attack_type = "ranged"
 keywords = PackedStringArray()
+build = "bleed"
 effects = Array[ExtResource("3_aj1xx")]([SubResource("Resource_bo42l")])
 
 [sub_resource type="Resource" id="Resource_uu7fi"]
@@ -42,6 +43,7 @@ category = "skill"
 attack_type = "ranged"
 area = Array[Vector2i]([Vector2i(0, -1), Vector2i(-1, 0), Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1)])
 keywords = PackedStringArray()
+build = "bleed"
 effects = Array[ExtResource("3_aj1xx")]([SubResource("Resource_uu7fi")])
 
 [sub_resource type="Resource" id="Resource_prxsa"]
@@ -68,6 +70,7 @@ description_ko = "대상의 출혈 수치 2배
 category = "skill"
 attack_type = "ranged"
 keywords = PackedStringArray()
+build = "survival"
 effects = Array[ExtResource("3_aj1xx")]([SubResource("Resource_prxsa"), SubResource("Resource_e1yaq")])
 
 [resource]
@@ -80,4 +83,5 @@ category = "skill"
 attack_type = "ranged"
 keywords = PackedStringArray()
 upgrades = Array[ExtResource("4_4y1mb")]([SubResource("Resource_tl815"), SubResource("Resource_fharg"), SubResource("Resource_s7nbm")])
+build = "bleed"
 effects = Array[ExtResource("3_aj1xx")]([SubResource("Resource_ibiu0")])

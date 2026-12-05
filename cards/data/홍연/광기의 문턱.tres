@@ -31,6 +31,7 @@ description_ko = "이번 전투 동안 내 턴 시작 시 SP +1"
 category = "special"
 attack_type = "self"
 keywords = PackedStringArray("43vgq4le8g7ma4i9bc0u", "d22dskk3ouqo23i46ahj")
+build = "frenzy"
 effects = Array[ExtResource("3_xih61")]([SubResource("Resource_p3wci")])
 
 [sub_resource type="Resource" id="Resource_vqs3l"]
@@ -51,6 +52,7 @@ sp = 2
 category = "special"
 attack_type = "self"
 keywords = PackedStringArray("43vgq4le8g7ma4i9bc0u", "d22dskk3ouqo23i46ahj")
+build = "bleed"
 conditions = Array[ExtResource("1_8lmak")]([SubResource("Resource_vqs3l")])
 effects = Array[ExtResource("3_xih61")]([SubResource("Resource_piuk2")])
 
@@ -71,6 +73,7 @@ description_ko = "광폭 상태일 때만 사용 가능
 category = "special"
 attack_type = "self"
 keywords = PackedStringArray("43vgq4le8g7ma4i9bc0u", "d22dskk3ouqo23i46ahj")
+build = "survival"
 conditions = Array[ExtResource("1_8lmak")]([SubResource("Resource_5psr8")])
 effects = Array[ExtResource("3_xih61")]([SubResource("Resource_qprkk")])
 
@@ -85,5 +88,6 @@ category = "special"
 attack_type = "self"
 keywords = PackedStringArray("43vgq4le8g7ma4i9bc0u", "d22dskk3ouqo23i46ahj")
 upgrades = Array[ExtResource("4_6l057")]([SubResource("Resource_e1tl6"), SubResource("Resource_fmx2y"), SubResource("Resource_a87cs")])
+build = "frenzy"
 conditions = Array[ExtResource("1_8lmak")]([SubResource("Resource_lhwmi")])
 effects = Array[ExtResource("3_xih61")]([SubResource("Resource_2iccy")])

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://umqe8uf2xyqx"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_hf8ft"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_ji42q"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_0gvth"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_q4ejy"]
+[ext_resource type="Script" uid="uid://c22ayt561tw3d" path="res://Scripts/cards/effects/remove_status_effect.gd" id="5_f707r"]
+
+[sub_resource type="Resource" id="Resource_3voxe"]
+script = ExtResource("5_f707r")
+status_id = "instinct_night_prowl_ready"
+target = 2
+
+[sub_resource type="Resource" id="Resource_jxkb7"]
+script = ExtResource("3_0gvth")
+event = 10
+filter = 1
+source_category = "attack"
+effects = Array[ExtResource("4_q4ejy")]([SubResource("Resource_3voxe")])
+
+[sub_resource type="Resource" id="Resource_ywbn5"]
+script = ExtResource("5_f707r")
+status_id = "instinct_night_prowl_ready"
+target = 2
+
+[sub_resource type="Resource" id="Resource_phi6s"]
+script = ExtResource("3_0gvth")
+filter = 1
+effects = Array[ExtResource("4_q4ejy")]([SubResource("Resource_ywbn5")])
+
+[resource]
+script = ExtResource("2_ji42q")
+id = "instinct_night_prowl_ready"
+display_name = "야행: 이동 직후"
+description = "이동한 뒤 첫 공격 피해 +20%"
+uses_stacks = false
+triggers = Array[ExtResource("3_0gvth")]([SubResource("Resource_jxkb7"), SubResource("Resource_phi6s")])
+damage_dealt_percent = 20.0

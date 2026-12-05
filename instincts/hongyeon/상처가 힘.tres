@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="InstinctData" format=3 uid="uid://cwhijijtkbe0h"]
+
+[ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="1_oigvc"]
+[ext_resource type="Resource" uid="uid://dvfqrxm7diheu" path="res://statuses/data/instinct_wound_power.tres" id="2_xwkpx"]
+
+[resource]
+script = ExtResource("1_oigvc")
+id = "wound_power"
+display_name = "상처가 힘"
+description = "피격될 때마다 다음 내 턴 공격 피해 +10% (최대 5중첩)"
+build = "frenzy"
+status = ExtResource("2_xwkpx")

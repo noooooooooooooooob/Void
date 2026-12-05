@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://8ui1cfixkkj2"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_hmb8r"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_55l3p"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_lnmkg"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_hja8d"]
+[ext_resource type="Script" uid="uid://bubrtaft5lcun" path="res://Scripts/cards/effects/damage_effect.gd" id="5_x03vr"]
+
+[sub_resource type="Resource" id="Resource_kv4oi"]
+script = ExtResource("5_x03vr")
+percent = 30.0
+act_as_owner = true
+target = 5
+
+[sub_resource type="Resource" id="Resource_mbtpw"]
+script = ExtResource("3_lnmkg")
+event = 14
+filter = 2
+only_card_source = true
+effects = Array[ExtResource("4_hja8d")]([SubResource("Resource_kv4oi")])
+
+[resource]
+script = ExtResource("2_55l3p")
+id = "instinct_bristling"
+display_name = "털 곤두섬"
+description = "공격을 받으면 ATK 30%로 반격"
+uses_stacks = false
+triggers = Array[ExtResource("3_lnmkg")]([SubResource("Resource_mbtpw")])

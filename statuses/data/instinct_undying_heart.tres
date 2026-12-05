@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://befj3t6y6tb4s"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_pdtti"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_kgwuv"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_d230c"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_a8t25"]
+[ext_resource type="Script" uid="uid://c5rd1rublc5ed" path="res://Scripts/cards/effects/apply_status_effect.gd" id="5_627vi"]
+[ext_resource type="Resource" uid="uid://c5dyutlmt1jkn" path="res://statuses/data/instinct_undying_hold.tres" id="6_nqpg8"]
+
+[sub_resource type="Resource" id="Resource_53cst"]
+script = ExtResource("5_627vi")
+status = ExtResource("6_nqpg8")
+target = 2
+
+[sub_resource type="Resource" id="Resource_cmw14"]
+script = ExtResource("3_d230c")
+event = 27
+filter = 2
+source_status_id = "instinct_undying_heart"
+effects = Array[ExtResource("4_a8t25")]([SubResource("Resource_53cst")])
+
+[resource]
+script = ExtResource("2_kgwuv")
+id = "instinct_undying_heart"
+display_name = "죽지 않는 심장"
+description = "전투당 1회, HP가 0이 되면 1로 버티고 다음 홍연의 턴이 올 때까지 HP가 1 아래로 내려가지 않음"
+triggers = Array[ExtResource("3_d230c")]([SubResource("Resource_cmw14")])
+prevents_death = true
