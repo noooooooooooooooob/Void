@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://c5un84yy0u5mk"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_0ggxu"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_m0hn1"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_2ffy1"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_vw3xk"]
+[ext_resource type="Script" uid="uid://c7o0uvntceaq8" path="res://Scripts/cards/effects/block_effect.gd" id="5_gy2ny"]
+
+[sub_resource type="Resource" id="Resource_7tu24"]
+script = ExtResource("1_0ggxu")
+stat = 5
+kind = 1
+amount = -1.0
+
+[sub_resource type="Resource" id="Resource_tmge6"]
+script = ExtResource("5_gy2ny")
+percent = 50.0
+target = 2
+
+[sub_resource type="Resource" id="Resource_wmjkh"]
+script = ExtResource("3_2ffy1")
+filter = 1
+effects = Array[ExtResource("4_vw3xk")]([SubResource("Resource_tmge6")])
+
+[resource]
+script = ExtResource("2_m0hn1")
+id = "mimong"
+display_name = "미몽"
+description = "차례 끝에 방어도(방어 50%), 이동 −1"
+tag = 2
+uses_stacks = false
+triggers = Array[ExtResource("3_2ffy1")]([SubResource("Resource_wmjkh")])
+modifiers = Array[ExtResource("1_0ggxu")]([SubResource("Resource_7tu24")])
+hidden = true

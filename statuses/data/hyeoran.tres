@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://bhrtj6u7xrv8t"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_eyuln"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_qy16b"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_ndxac"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_kr2vb"]
+[ext_resource type="Script" uid="uid://c3oq5qhkb2wcc" path="res://Scripts/cards/effects/lose_hp_effect.gd" id="5_xyd2q"]
+
+[sub_resource type="Resource" id="Resource_h3q13"]
+script = ExtResource("1_eyuln")
+stat = 10
+kind = 1
+amount = 1.0
+
+[sub_resource type="Resource" id="Resource_ukd64"]
+script = ExtResource("5_xyd2q")
+target = 2
+
+[sub_resource type="Resource" id="Resource_c8wm4"]
+script = ExtResource("3_ndxac")
+event = 5
+filter = 1
+effects = Array[ExtResource("4_kr2vb")]([SubResource("Resource_ukd64")])
+
+[resource]
+script = ExtResource("2_qy16b")
+id = "hyeoran"
+display_name = "혈안"
+description = "라운드마다 차례 +1, 내 차례 시작마다 최대 HP 5% 잃음"
+tag = 2
+uses_stacks = false
+triggers = Array[ExtResource("3_ndxac")]([SubResource("Resource_c8wm4")])
+modifiers = Array[ExtResource("1_eyuln")]([SubResource("Resource_h3q13")])
+hidden = true

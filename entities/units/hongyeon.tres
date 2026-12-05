@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://hgxecy5umc0r" path="res://cards/data/common/방어.tres" id="4_wsoff"]
 [ext_resource type="Resource" uid="uid://vjp3d22oqhak" path="res://cards/data/홍연/할퀴기.tres" id="6_5n5g0"]
 [ext_resource type="Resource" uid="uid://dd14wqtcrf888" path="res://statuses/data/nap.tres" id="10_u1fdx"]
+[ext_resource type="Resource" uid="uid://bs7gidwik6tuw" path="res://statuses/data/blood_eye.tres" id="11_wsoff"]
 [ext_resource type="Script" uid="uid://c8h6cb4oavceo" path="res://Scripts/statuses/equipment_data.gd" id="12_dat57"]
 [ext_resource type="Resource" uid="uid://e7iwe4eets7q" path="res://statuses/equipment/test_sword.tres" id="13_pqdb5"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="14_6tskh"]
@@ -22,5 +23,5 @@ crit_rate = 1
 crit_damage = 175
 aggro = 100
 deck = Array[ExtResource("1_3td4b")]([ExtResource("3_4xdjw"), ExtResource("3_4xdjw"), ExtResource("4_wsoff"), ExtResource("4_wsoff"), ExtResource("6_5n5g0")])
-passives = Array[ExtResource("14_6tskh")]([ExtResource("15_tcbq3"), ExtResource("10_u1fdx")])
+passives = Array[ExtResource("14_6tskh")]([ExtResource("15_tcbq3"), ExtResource("10_u1fdx"), ExtResource("11_wsoff")])
 equipment = Array[ExtResource("12_dat57")]([ExtResource("13_pqdb5")])
