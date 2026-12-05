@@ -20,5 +20,11 @@ extends Resource
 ## 비어 있지 않으면, 이벤트의 출처가 이 공격 종류(melee / ranged / ally / self)의 카드일 때만 반응한다.
 ## 예) 반격: "melee" → 근접 카드 피해에만 (원거리 카드·상태 피해·반격 피해에는 안 함)
 @export var source_attack_type: String = ""
+## true 면 HP 가 실제로 줄어든 피해 이벤트(BattleEvent.hp_damage > 0)에만 반응한다. 방어도에 다 막힌 피해는 무시.
+## 예) 혈안: "HP 피해를 줌/받음" 마다 본능 코인 +1 (홍연 2단계 2026-12-05)
+@export var only_hp_damage: bool = false
+## true 면 이벤트의 출처가 카드(CardData)일 때만 반응한다 (반격·상태 피해·아이템 제외).
+## 예) 혈안: "홍연의 카드가 HP 피해를 줌" 코인
+@export var only_card_source: bool = false
 ## 조건이 맞을 때 실행할 효과들. 카드와 같은 효과 부품을 쓴다.
 @export var effects: Array[CardEffect] = []

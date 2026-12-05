@@ -477,3 +477,53 @@ func test_heal_does_nothing_at_zero_hp():
 	b.hp = 0
 	battle.heal(b, 10)
 	assert_eq(b.hp, 0)
+
+# --- 혈안 2단계 (2026-12-05): 피해 이벤트의 HP 피해량, HP 피해만·카드만 필터 ---
+
+func _count_status(event: int, filter: int) -> StatusTrigger:
+	var m := ModifyStacksEffect.new()
+	m.status_id = "count"
+	m.delta = 1
+	m.target = T.OWNER
+	return _trigger(event, filter, [m])
+
+func test_hp_damage_on_damage_events():
+	b.block = 3
+	var seen := []
+	battle.events.subscribe(Ev.DAMAGE_TAKEN, func(e): seen.append([e.amount, e.hp_damage]))
+	battle.apply_damage(a, b, 10)
+	assert_eq(seen, [[10, 7]])
+
+func test_hp_damage_with_undying():
+	var st := Fixture.status("undying")
+	st.prevents_death = true
+	b.add_status(st, 1, b)
+	b.hp = 5
+	var seen := []
+	battle.events.subscribe(Ev.DAMAGE_TAKEN, func(e): seen.append(e.hp_damage))
+	battle.apply_damage(a, b, 50)
+	assert_eq(seen, [4])
+
+func test_only_hp_damage_filter_skips_fully_blocked():
+	var st := Fixture.status("count")
+	var t := _count_status(Ev.DAMAGE_TAKEN, F.OWNER_IS_TARGET)
+	t.only_hp_damage = true
+	st.triggers.assign([t])
+	battle.apply_status(b, st, 1, b)
+	b.block = 100
+	battle.apply_damage(a, b, 10)
+	assert_eq(b.stacks_of("count"), 1)
+	b.block = 0
+	battle.apply_damage(a, b, 10)
+	assert_eq(b.stacks_of("count"), 2)
+
+func test_only_card_source_filter():
+	var st := Fixture.status("count")
+	var t := _count_status(Ev.DAMAGE_DEALT, F.OWNER_IS_ACTOR)
+	t.only_card_source = true
+	st.triggers.assign([t])
+	battle.apply_status(a, st, 1, a)
+	battle.apply_damage(a, b, 5, Fixture.status("counter"))
+	assert_eq(a.stacks_of("count"), 1)
+	battle.apply_damage(a, b, 5, CardData.new())
+	assert_eq(a.stacks_of("count"), 2)

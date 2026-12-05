@@ -423,7 +423,9 @@ func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = n
 	var blocked := mini(target.block, amount)
 	target.block -= blocked
 	var undying := _undying_for(target, amount - blocked)
+	var hp_before := target.hp
 	target.hp -= amount - blocked if undying == null else target.hp - 1
+	var hp_damage := hp_before - target.hp
 	if undying:
 		change_stacks(target, undying.data.id, -1)
 
@@ -445,9 +447,11 @@ func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = n
 	#    crit 은 화면 강조용 표시만 싣는다 (수치는 이미 amount 에 반영됨)
 	var dealt := BattleEvent.make(BattleTypes.Event.DAMAGE_DEALT, actor, target, amount, source, null, applier)
 	dealt.crit = crit
+	dealt.hp_damage = hp_damage
 	events.emit(dealt)
 	var taken := BattleEvent.make(BattleTypes.Event.DAMAGE_TAKEN, actor, target, amount, source, null, applier)
 	taken.crit = crit
+	taken.hp_damage = hp_damage
 	events.emit(taken)
 
 	# 5. 사망
@@ -729,6 +733,12 @@ func _on_trigger(e: BattleEvent, inst: StatusInstance, trigger: StatusTrigger) -
 	if trigger.source_attack_type != "":
 		if not (e.source is CardData and e.source.attack_type == trigger.source_attack_type):
 			return
+	# HP 피해만: 방어도에 다 막힌 피해에는 반응하지 않는다 (혈안 코인, 홍연 2단계 2026-12-05)
+	if trigger.only_hp_damage and e.hp_damage <= 0:
+		return
+	# 카드만: 출처가 카드인 이벤트에만 (반격·상태 피해 제외)
+	if trigger.only_card_source and not (e.source is CardData):
+		return
 	var ctx := EffectContext.new()
 	ctx.battle = self
 	ctx.actor = null
