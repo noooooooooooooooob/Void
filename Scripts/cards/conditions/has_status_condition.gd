@@ -9,10 +9,15 @@ extends CardCondition
 @export var of: BattleTypes.Who = BattleTypes.Who.ACTOR
 ## 확인할 상태 id
 @export var status_id: String
-## 최소 수치
+## 최소 수치. 0 이하면 "걸려 있기만 하면" 만족 (수치 0 상태 포함 — 예: 하품의 미몽 조건)
 @export var min_stacks: int = 1
 
 
 func check(ctx: EffectContext) -> bool:
 	var u := ctx.who(of)
-	return u != null and u.stacks_of(status_id) >= min_stacks
+	if u == null:
+		return false
+	# min_stacks 0 이하 = "걸려 있기만 하면" (수치 0 으로 걸린 미몽 같은 상태 포함, 홍연 3단계 2026-12-05)
+	if min_stacks <= 0:
+		return u.get_status(status_id) != null
+	return u.stacks_of(status_id) >= min_stacks

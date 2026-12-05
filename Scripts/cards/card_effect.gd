@@ -36,6 +36,12 @@ func resolve_targets(ctx: EffectContext) -> Array[BattleUnit]:
 		BattleTypes.Target.EVENT_ACTOR:
 			# 트리거를 일으킨 이벤트의 행위자 (예: 반격 — 나를 때린 유닛)
 			raw = [ctx.event.actor] if ctx.event and ctx.event.actor is BattleUnit else []
+		BattleTypes.Target.SELF_AND_TARGETS:
+			# 행위자 + 카드 대상, 겹치면 한 번 (잠꼬대 — 홍연과 지정한 아군)
+			raw = [ctx.actor]
+			for u in ctx.targets:
+				if not raw.has(u):
+					raw.append(u)
 	var out: Array[BattleUnit] = []
 	for u in raw:
 		if u != null and u.alive:

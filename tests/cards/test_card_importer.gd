@@ -314,3 +314,15 @@ func test_new_keyword_reusing_deleted_keywords_name_survives():
 	assert_not_null(kw)
 	if kw:
 		assert_eq(kw.id, "k2")
+
+# 홍연 3단계 (2026-12-05): build 는 Godot 담당 칸이라 다시 가져와도 유지 (강화 포함)
+func test_import_keeps_build_on_card_and_upgrades():
+	_import(_export([_card("c1", "베기", null, 1, [_face("베기+", 1)])]))
+	var card: CardData = _load(_common("베기"))
+	card.build = "bleed"
+	card.upgrades[0].build = "frenzy"
+	ResourceSaver.save(card, _common("베기"))
+	_import(_export([_card("c1", "베기", null, 2, [_face("베기+", 0)])]))
+	card = _load(_common("베기"))
+	assert_eq(card.build, "bleed")
+	assert_eq(card.upgrades[0].build, "frenzy")

@@ -357,3 +357,84 @@ func test_lose_hp_effect_min_one():
 	ctx.owner = u
 	eff.apply(ctx)
 	assert_eq(u.hp, 9)
+
+# --- 상태가 걸려 있는지 (수치 0 포함, 홍연 3단계 2026-12-05) ---
+
+func test_has_status_min_zero_means_present():
+	var cond := HasStatusCondition.new()
+	cond.status_id = "mimong"
+	cond.min_stacks = 0
+	assert_false(cond.check(_ctx([])), "상태 없음")
+	battle.apply_status(me, Fixture.status("mimong", false), 0, me)
+	assert_true(cond.check(_ctx([])), "수치 0 으로 걸림")
+
+# --- 반복·최소 방어도·자신과 대상 (홍연 3단계 2026-12-05) ---
+
+func _flat_damage(n: int) -> DamageEffect:
+	var d := DamageEffect.new()
+	d.use_flat = true
+	d.flat = n
+	d.can_crit = false
+	return d
+
+func test_repeat_runs_n_times():
+	var inst := battle.apply_status(me, Fixture.status("eye"), 0, me)
+	inst.level = 2
+	var lv := StatusLevelValue.new()
+	lv.status_id = "eye"
+	lv.offset = 1
+	var r := RepeatEffect.new()
+	r.count = lv
+	r.effects.assign([_flat_damage(1)])
+	r.apply(_ctx([foe]))
+	assert_eq(foe.hp, 97)
+	assert_eq(log.size(), 3)
+
+func test_repeat_stops_when_targets_dead():
+	var r := RepeatEffect.new()
+	r.count = FixedValue.new(5)
+	r.effects.assign([_flat_damage(60)])
+	r.apply(_ctx([foe]))
+	assert_eq(log.size(), 2)
+
+func test_block_min_percent():
+	var b := BlockEffect.new()
+	b.use_flat = true
+	b.flat = 1
+	var sum := EnemyStacksSumValue.new()
+	sum.status_id = "bleed"
+	b.multiplier = sum
+	b.min_percent = 100
+	b.target = BattleTypes.Target.SELF
+	b.apply(_ctx([]))
+	assert_eq(me.block, 50, "출혈 0 → 방어 100%")
+	me.block = 0
+	battle.apply_status(foe, Fixture.status("bleed"), 30, me)
+	battle.apply_status(foe2, Fixture.status("bleed"), 40, me)
+	b.apply(_ctx([]))
+	assert_eq(me.block, 70, "출혈 합 70")
+
+func test_self_and_targets_dedupes():
+	var b := BlockEffect.new()
+	b.percent = 100
+	b.target = BattleTypes.Target.SELF_AND_TARGETS
+	var ally := Fixture.unit(A, Vector2i(3, 0))
+	b.apply(_ctx([me]))
+	assert_eq(me.block, 50)
+	var c := EffectContext.new()
+	c.battle = battle
+	c.actor = me
+	c.owner = me
+	c.targets.assign([ally])
+	b.apply(c)
+	assert_eq([me.block, ally.block], [100, 50], "방어도 수치는 행위자 방어 기준")
+
+func test_block_preview_respects_min_percent():
+	var b := BlockEffect.new()
+	b.use_flat = true
+	b.flat = 1
+	var sum := EnemyStacksSumValue.new()
+	sum.status_id = "bleed"
+	b.multiplier = sum
+	b.min_percent = 100
+	assert_eq(b.preview_amount(_ctx([])), 50)

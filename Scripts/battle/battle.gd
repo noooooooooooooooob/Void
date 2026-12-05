@@ -93,6 +93,10 @@ func start_battle() -> void:
 	for u in units:
 		u.stamina = u.get_stat(BattleTypes.Stat.STAMINA)
 		u.block = 0
+		u.build_counts.clear()
+		u.pending_instinct_picks = 0
+		u.instinct_offers.clear()
+		u.picked_instincts.clear()
 		var gear := _equipment_statuses(u)
 		for inst in u.statuses.duplicate():
 			if not gear.has(inst.data):
@@ -427,7 +431,7 @@ func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = n
 	target.hp -= amount - blocked if undying == null else target.hp - 1
 	var hp_damage := hp_before - target.hp
 	if undying:
-		change_stacks(target, undying.data.id, -1)
+		_death_prevented(target, undying)
 
 	# 2. 대상 스태미너는 막힌 양까지 포함한 전체 피해만큼 깎인다.
 	#    0 보다 컸다가 0 이 되는 순간에만 "스태미너 0" 처리를 한다 (이미 0 이면 다시 안 함).
@@ -454,10 +458,10 @@ func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = n
 	taken.hp_damage = hp_damage
 	events.emit(taken)
 
-	# 5. 사망
+	# 5. 사망 (죽인 유닛 = 행위자. 상태 피해면 없음)
 	if target.alive and target.hp <= 0:
 		target.hp = 0
-		_on_unit_died(target)
+		_on_unit_died(target, actor)
 
 	# 6. 흡혈 (광폭 등): 행위자가 살아 있으면 준 피해의 lifesteal % 만큼 회복 (내림, 0 이면 없음).
 	#    상태로 생긴 피해는 행위자가 없으므로 흡혈 없음.
@@ -477,16 +481,26 @@ func _undying_for(target: BattleUnit, loss: int) -> StatusInstance:
 	return target.first_status_with(&"prevents_death")
 
 
+## 불굴이 버텨 줬을 때: DEATH_PREVENTED 를 먼저 내고(그 상태가 아직 붙어 있을 때 — 죽지 않는 심장이 반응하도록) 수치 −1.
+func _death_prevented(target: BattleUnit, undying: StatusInstance) -> void:
+	events.emit(BattleEvent.make(BattleTypes.Event.DEATH_PREVENTED, null, target, 0, undying.data))
+	change_stacks(target, undying.data.id, -1)
+
+
 ## 피해 배율을 적용한 피해량: amount × (1 + 행위자 주는 피해 % 합/100) × (1 + 대상 받는 피해 % 합/100), 내림, 최소 1.
 ## 행위자가 없으면 주는 쪽 배율은 1 (상태로 생긴 피해는 아무도 준 것이 아님).
 func damage_after_modifiers(actor: BattleUnit, target: BattleUnit, amount: int) -> int:
 	var dealt := actor.status_sum(&"damage_dealt_percent") if actor != null else 0.0
 	# 대상 상태별 주는 피해 % (충혈 — 출혈 걸린 적에게 +20%)
+	# 수치당 주는 피해 % (상처가 힘 — 수치 × 값, 홍연 3단계 2026-12-05)
 	if actor != null:
 		for inst in actor.statuses:
+			if not actor.rules_active(inst):
+				continue
 			var id: String = inst.data.bonus_vs_status_id
 			if id != "" and target.get_status(id) != null:
 				dealt += inst.data.bonus_vs_status_percent
+			dealt += inst.stacks * inst.data.damage_dealt_percent_per_stack
 	var taken := target.status_sum(&"damage_taken_percent")
 	if dealt == 0.0 and taken == 0.0:
 		return amount
@@ -528,7 +542,7 @@ func lose_hp(target: BattleUnit, amount: int, source = null) -> void:
 		lost = target.hp - 1
 	target.hp -= lost
 	if undying:
-		change_stacks(target, undying.data.id, -1)
+		_death_prevented(target, undying)
 	events.emit(BattleEvent.make(BattleTypes.Event.HP_LOST, null, target, lost, source))
 	if target.alive and target.hp <= 0:
 		_on_unit_died(target)
@@ -739,6 +753,10 @@ func _on_trigger(e: BattleEvent, inst: StatusInstance, trigger: StatusTrigger) -
 	if trigger.source_attack_type != "":
 		if not (e.source is CardData and e.source.attack_type == trigger.source_attack_type):
 			return
+	# 분류 필터: 출처가 그 분류의 카드일 때만 (예: 송곳니는 공격 카드에만)
+	if trigger.source_category != "":
+		if not (e.source is CardData and e.source.category == trigger.source_category):
+			return
 	# HP 피해만: 방어도에 다 막힌 피해에는 반응하지 않는다 (혈안 코인, 홍연 2단계 2026-12-05)
 	if trigger.only_hp_damage and e.hp_damage <= 0:
 		return
@@ -765,13 +783,90 @@ func _refresh_speeds() -> void:
 		events.emit(BattleEvent.make(BattleTypes.Event.TURN_ORDER_CHANGED))
 
 
+# --- 본능 고르기 (홍연 3단계 2026-12-05) ---
+# 레벨업이 대기만 남기고(queue_instinct_pick), 화면이 후보를 보여 주고(instinct_offers), 고르면 상태를 건다(pick_instinct).
+
+## 아직 안 고른 본능들 (풀 − 고른 것)
+func _remaining_instincts(u: BattleUnit) -> Array[InstinctData]:
+	var out: Array[InstinctData] = []
+	for d in u.data.instincts:
+		if d and not u.picked_instincts.has(d):
+			out.append(d)
+	return out
+
+
+## 레벨업으로 고르기 1번을 남긴다. 풀이 비었거나 남은 본능이 없으면 아무것도 안 한다.
+## 적은 고르기 화면이 없으므로 바로 무작위로 고른다.
+func queue_instinct_pick(u: BattleUnit) -> void:
+	if _remaining_instincts(u).size() <= u.pending_instinct_picks:
+		return
+	u.pending_instinct_picks += 1
+	if u.side == BattleTypes.Side.ENEMY:
+		var offers := instinct_offers(u)
+		pick_instinct(u, rng.randi_range(0, offers.size() - 1))
+
+
+## 지금 고르기의 후보 (대기가 없으면 빈 배열). 처음 부를 때 굴리고, 고를 때까지 같은 후보를 돌려준다.
+func instinct_offers(u: BattleUnit) -> Array[InstinctData]:
+	if u.pending_instinct_picks <= 0:
+		return []
+	if u.instinct_offers.is_empty():
+		u.instinct_offers = _roll_instinct_offers(u)
+	return u.instinct_offers
+
+
+## 후보 굴리기 (전투 rng — 같은 시드면 같은 후보). 최대 3장, 겹치지 않게.
+## 1장은 이번 전투에서 가장 많이 쓴 카드 빌드의 본능 (동률이면 그중 무작위 빌드), 나머지는 남은 본능 전체에서 무작위.
+## 쓴 카드가 없거나 그 빌드의 본능이 남아 있지 않으면 전부 무작위. (사용자 결정 2026-12-05: 레벨별 깊이 제한 없음)
+func _roll_instinct_offers(u: BattleUnit) -> Array[InstinctData]:
+	var left := _remaining_instincts(u)
+	var out: Array[InstinctData] = []
+	# 1. 가장 많이 쓴 빌드
+	var best := 0
+	var tops: Array[String] = []
+	for b in u.build_counts:
+		var n: int = u.build_counts[b]
+		if n > best:
+			best = n
+			tops = [b]
+		elif n == best and n > 0:
+			tops.append(b)
+	if not tops.is_empty():
+		var build := tops[rng.randi_range(0, tops.size() - 1)]
+		var match_build := left.filter(func(d): return d.build == build)
+		if not match_build.is_empty():
+			var pick: InstinctData = match_build[rng.randi_range(0, match_build.size() - 1)]
+			out.append(pick)
+			left.erase(pick)
+	# 2. 나머지는 무작위로 채움
+	while out.size() < 3 and not left.is_empty():
+		out.append(left.pop_at(rng.randi_range(0, left.size() - 1)))
+	return out
+
+
+## 후보 index 를 고른다: 그 본능의 상태를 주인에게 걸고(건 유닛 = 주인), 고른 목록에 넣고, 대기 −1, 후보를 비운다.
+## 대기가 없거나 index 가 범위 밖이면 false.
+func pick_instinct(u: BattleUnit, index: int) -> bool:
+	var offers := instinct_offers(u)
+	if index < 0 or index >= offers.size():
+		return false
+	var chosen := offers[index]
+	u.picked_instincts.append(chosen)
+	u.pending_instinct_picks -= 1
+	u.instinct_offers = []
+	if chosen.status:
+		apply_status(u, chosen.status, chosen.stacks, u)
+	return true
+
+
 # --- 사망 ---
 
 ## 유닛이 죽었을 때 공통 처리: 남은 행동을 순서에서 빼고, 한쪽이 전멸했으면 전투 종료(한 번만).
-func _on_unit_died(u: BattleUnit) -> void:
+## killer: 죽인 유닛 (UNIT_DIED 의 actor — 굶주림 "적을 쓰러뜨리면", 홍연 3단계). 상태 피해·HP 감소면 null.
+func _on_unit_died(u: BattleUnit, killer: BattleUnit = null) -> void:
 	u.alive = false
 	turn_order.remove(u)
-	events.emit(BattleEvent.make(BattleTypes.Event.UNIT_DIED, null, u))
+	events.emit(BattleEvent.make(BattleTypes.Event.UNIT_DIED, killer, u))
 	var w := winner()
 	if w != -1 and not _ended:
 		_ended = true

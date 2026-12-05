@@ -92,3 +92,31 @@ func test_missing_hp_step():
 	v.base = 0.0
 	v.per_step = 1.0
 	assert_eq(v.evaluate(ctx), 3.0)
+
+# --- 홍연 3단계 (2026-12-05) ---
+
+func test_status_level_value_reads_level_plus_offset():
+	var inst := owner_unit.add_status(Fixture.status("eye"), 0, owner_unit)
+	inst.level = 2
+	var v := StatusLevelValue.new()
+	v.status_id = "eye"
+	v.offset = 1
+	assert_eq(v.evaluate(ctx), 3.0)
+
+func test_status_level_value_missing_status():
+	var v := StatusLevelValue.new()
+	v.status_id = "eye"
+	v.offset = 1
+	assert_eq(v.evaluate(ctx), 1.0)
+
+func test_enemy_stacks_sum():
+	var e1 := Fixture.unit(BattleTypes.Side.ENEMY, Vector2i(3, 0))
+	var e2 := Fixture.unit(BattleTypes.Side.ENEMY, Vector2i(3, 1))
+	var units: Array[BattleUnit] = [owner_unit, e1, e2]
+	var battle := Battle.new(units)
+	ctx.battle = battle
+	battle.apply_status(e1, Fixture.status("bleed"), 3, owner_unit)
+	battle.apply_status(e2, Fixture.status("bleed"), 4, owner_unit)
+	var v := EnemyStacksSumValue.new()
+	v.status_id = "bleed"
+	assert_eq(v.evaluate(ctx), 7.0)

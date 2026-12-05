@@ -21,6 +21,8 @@ extends Resource
 ## 단, 태그가 PASSIVE 면 0 이 되어도 사라지지 않는다 (핏방울처럼 쌓았다 쓰는 카운터용).
 ## 수치 없이 계속 유지되는 상태는 false.
 @export var uses_stacks: bool = true
+## 최대 수치 (0 = 제한 없음). 더 걸려도 이 값에서 멈춘다. 예) 상처가 힘 중첩 5 (홍연 3단계 2026-12-05)
+@export var max_stacks: int = 0
 ## 새 라운드 시작 시 방어도가 초기화되지 않게 하는 상태인지 (방어도 유지 예외용).
 @export var keeps_block: bool = false
 ## 도발: 이 상태를 가진 유닛이 있으면 상대 편의 근접·원거리 공격은 이 유닛만 노릴 수 있다.
@@ -45,11 +47,16 @@ extends Resource
 ## 주는 피해 %. 행위자가 있는 피해(카드·반격)에만 적용 — 상태로 생긴 피해는 아무도 준 것이 아니다.
 ## 예) 약화 −25, 광폭 +20
 @export var damage_dealt_percent: float = 0.0
+## 수치당 주는 피해 %: 주는 피해 % 에 수치 × 이 값을 더한다 (행위자가 있는 피해만). 예) 상처가 힘 10 (최대 5중첩)
+@export var damage_dealt_percent_per_stack: float = 0.0
 ## 대상 상태별 주는 피해: 대상이 이 id 의 상태를 가지고 있으면 bonus_vs_status_percent 를 주는 피해 % 에 더한다.
 ## 행위자가 있는 피해에만 (상태 피해 제외). 비우면 없음. 예) 충혈: "bleed" 20 — 출혈 걸린 적에게 +20% (홍연 2단계 2026-12-05)
 @export var bonus_vs_status_id: String = ""
 ## bonus_vs_status_id 상태가 걸린 대상에게 더하는 주는 피해 % (20 = 20% 더)
 @export var bonus_vs_status_percent: float = 0.0
+## 조건 상태: 비어 있지 않으면 주인이 이 id 의 상태를 가지고 있을 때만 이 그룹("전투 규칙")의 칸이 적용된다.
+## 트리거·스탯 보정은 조건과 상관없이 동작한다. 예) 버티는 짐승: "frenzy" — 광폭일 때만 받는 피해 −20% (홍연 3단계)
+@export var requires_status_id: String = ""
 ## 받는 회복 %. 모든 회복(카드·아이템·재생·흡혈)에 적용, 내림, 최소 1. 예) 치유 감소 −50
 @export var heal_received_percent: float = 0.0
 ## 얻는 방어도 %. 모든 방어도 얻기에 적용, 내림, 최소 1. 예) 균열 −50

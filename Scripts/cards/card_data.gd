@@ -41,6 +41,10 @@ extends Resource
 @export var upgrades: Array[CardData] = []
 
 @export_group("Godot")
+## 빌드 분류 (홍연 3단계 2026-12-05, 사용자 결정: 웹 에디터엔 없고 Godot 담당 칸 — 카드 가져오기가 덮어쓰지 않음).
+## none 없음(세지 않음) / bleed 출혈 / frenzy 광폭 / survival 생존 / link 연계 / common 공용.
+## 전투에서 쓴 카드의 빌드를 세어, 본능 고르기 후보 1장을 "가장 많이 쓴 빌드"에서 뽑는다.
+@export_enum("none", "bleed", "frenzy", "survival", "link", "common") var build: String = "none"
 ## 추가 비용 (SP 외). 예: 상태 수치 소모(StatusCost). 모두 지불할 수 있어야 카드를 쓸 수 있다.
 @export var costs: Array[CardCost] = []
 ## 사용 조건. 예: 특정 상태 수치 이상(HasStatusCondition). 모두 만족해야 카드를 쓸 수 있다.

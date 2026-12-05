@@ -52,6 +52,15 @@ var exiled: Array[CardData] = []
 var move_left: int = 0
 ## 이번 라운드에 행동마다 굴린 속도 (보정 전 값). roll_speeds 가 채운다. 크기 = 행동 횟수.
 var speed_rolls: Array[int] = []
+## 이번 전투에서 쓴 카드의 빌드별 장수 { 빌드: 장수 }. 빌드 "none" 은 세지 않는다. start_battle 이 비운다.
+## 본능 고르기 후보 1장을 가장 많이 쓴 빌드에서 뽑는 데 쓴다 (홍연 3단계 2026-12-05).
+var build_counts: Dictionary = {}
+## 본능 고르기 대기 수: 레벨업마다 +1, 고르면 −1. 화면은 0 보다 크면 고르기 창을 띄운다 (홍연 3단계)
+var pending_instinct_picks: int = 0
+## 지금 고르기의 후보 (한 번 굴리면 고를 때까지 그대로). 고르면 비운다.
+var instinct_offers: Array[InstinctData] = []
+## 이번 전투에서 고른 본능들 (다시 후보로 나오지 않음)
+var picked_instincts: Array[InstinctData] = []
 ## 보스가 다음에 쓸 카드의 순번 (보스는 덱 순서대로 쓴다)
 var boss_index: int = 0
 ## 전투에 들어온 순서. 속도가 같을 때 순서를 정하는 기준.
@@ -178,8 +187,17 @@ func _add_mod(mod: StatModifier, ctx: EffectContext, fixed: Array[float]) -> voi
 func status_sum(field: StringName) -> float:
 	var total := 0.0
 	for inst in statuses:
+		if not rules_active(inst):
+			continue
 		total += float(inst.data.get(field))
 	return total
+
+
+## 상태의 "전투 규칙" 칸이 지금 적용되는지: 조건 상태(requires_status_id)가 없거나, 주인이 그 상태를 가지고 있으면 true.
+## 예) 버티는 짐승은 광폭일 때만 받는 피해 −20% (홍연 3단계 2026-12-05)
+func rules_active(inst: StatusInstance) -> bool:
+	var need: String = inst.data.requires_status_id
+	return need == "" or get_status(need) != null
 
 
 ## 카드 피해 고정 보너스 합: 상태마다 수치 × card_damage_bonus_per_stack (수치를 안 쓰는 상태는 1 로 침).
@@ -196,7 +214,7 @@ func card_damage_bonus() -> float:
 ## bool 칸(StatusData 의 field)이 true 인 첫 상태. 없으면 null. 예) first_status_with(&"prevents_death") → 불굴
 func first_status_with(field: StringName) -> StatusInstance:
 	for inst in statuses:
-		if inst.data.get(field):
+		if inst.data.get(field) and rules_active(inst):
 			return inst
 	return null
 
@@ -220,6 +238,9 @@ func add_status(status: StatusData, stacks: int, applier: BattleUnit) -> StatusI
 	var inst := get_status(status.id)
 	if inst:
 		inst.stacks += stacks
+		# 최대 수치 (상처가 힘 등)
+		if status.max_stacks > 0:
+			inst.stacks = mini(inst.stacks, status.max_stacks)
 		inst.applier = applier
 		_fit_hp()
 		return inst
@@ -227,7 +248,7 @@ func add_status(status: StatusData, stacks: int, applier: BattleUnit) -> StatusI
 	inst.data = status
 	inst.owner = self
 	inst.applier = applier
-	inst.stacks = stacks
+	inst.stacks = mini(stacks, status.max_stacks) if status.max_stacks > 0 else stacks
 	statuses.append(inst)
 	_fit_hp()
 	return inst

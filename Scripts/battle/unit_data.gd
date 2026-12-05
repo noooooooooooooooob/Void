@@ -58,3 +58,5 @@ extends Resource
 @export var passives: Array[StatusData] = []
 ## 착용 장비들 (전투 시작 시 장비의 상태들이 붙는다)
 @export var equipment: Array[EquipmentData] = []
+## 본능 풀: 레벨업(혈안 등) 때 3장 중 1장을 고를 본능들. 비우면 고르기 없음 (홍연 3단계 2026-12-05)
+@export var instincts: Array[InstinctData] = []
