@@ -64,13 +64,23 @@ func _make_custom_tooltip(_for_text: String) -> Object:
 	body.text = data.description
 	body.visible = not data.description.is_empty()
 	# 추가 줄: 유닛의 지금 상태 인스턴스에서 (연출 중 이미 사라진 상태면 없음)
+	# 강조 줄(highlighted_note)은 툴팁 씬의 강조 색으로 — 혈안의 지금 단계 줄 (홍연 2단계 2026-12-05)
 	var notes := PackedStringArray()
+	var highlighted := -1
 	if owner_unit:
 		var inst := owner_unit.get_status(data.id)
 		if inst:
 			notes = inst.notes
-	var notes_label: Label = tip.get_node("%Notes")
-	notes_label.text = "\n".join(notes)
+			highlighted = inst.highlighted_note
+	var lines := PackedStringArray()
+	for i in notes.size():
+		# 줄 글자의 [ 가 BBCode 로 읽히지 않게
+		var line := notes[i].replace("[", "[lb]")
+		if i == highlighted:
+			line = "[color=#%s]%s[/color]" % [tip.highlight_color.to_html(false), line]
+		lines.append(line)
+	var notes_label: RichTextLabel = tip.get_node("%Notes")
+	notes_label.text = "\n".join(lines)
 	notes_label.visible = not notes.is_empty()
 	return tip
 

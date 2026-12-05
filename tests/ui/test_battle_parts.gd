@@ -294,3 +294,43 @@ func test_row_reuses_icons_when_refreshing():
 	r.refresh()
 	assert_same(r.get_node("%StatusIcons").get_child(0), first)
 	assert_eq(first.get_node("%Stacks").text, "5")
+
+# --- 혈안 2단계 (2026-12-05): 숨은 상태, 툴팁 강조 줄 ---
+
+func test_status_row_skips_hidden_status():
+	var r: UnitStatusRow = _scene("res://Scenes/ui/battle_screen/unit_status_row.tscn")
+	var u := _unit()
+	var st := Fixture.status("mimong", false)
+	st.hidden = true
+	u.add_status(st, 0, u)
+	u.add_status(Fixture.status("bleed"), 2, u)
+	r.set_unit(u)
+	assert_eq(r.get_node("%StatusIcons").get_child_count(), 1)
+
+func test_tooltip_highlights_current_note():
+	var icon: StatusIcon = _scene("res://Scenes/ui/battle_screen/status_icon.tscn")
+	var u := _unit()
+	var st := Fixture.status("eye")
+	st.tag = BattleTypes.StatusTag.PASSIVE
+	var inst := u.add_status(st, 2, u)
+	inst.notes = PackedStringArray(["미몽 — a", "반개 — b"])
+	inst.highlighted_note = 1
+	icon.set_status(st, 2, u)
+	var tip: Control = icon._make_custom_tooltip("")
+	add_child_autofree(tip)
+	var notes: RichTextLabel = tip.get_node("%Notes")
+	var text := notes.text
+	assert_string_contains(text, "미몽 — a")
+	assert_true(text.find("[color=") > text.find("미몽 — a"))
+	assert_true(text.find("[color=") < text.find("반개 — b"))
+
+func test_tooltip_escapes_brackets_in_notes():
+	var icon: StatusIcon = _scene("res://Scenes/ui/battle_screen/status_icon.tscn")
+	var u := _unit()
+	var st := Fixture.status("eye")
+	var inst := u.add_status(st, 1, u)
+	inst.notes = PackedStringArray(["[b]x"])
+	icon.set_status(st, 1, u)
+	var tip: Control = icon._make_custom_tooltip("")
+	add_child_autofree(tip)
+	assert_eq(tip.get_node("%Notes").get_parsed_text(), "[b]x")

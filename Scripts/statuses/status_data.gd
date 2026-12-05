@@ -72,6 +72,9 @@ extends Resource
 @export var sealed_category: String = ""
 
 @export_group("표시")
+## 상태 칸(아이콘)에 보이지 않는 상태. 규칙은 그대로 적용된다.
+## 예) 혈안의 레벨 효과(미몽·반개·개안·충혈·혈안) — 혈안 아이콘 툴팁에 단계 줄로만 보인다 (홍연 2단계 2026-12-05)
+@export var hidden: bool = false
 ## 상태 패널 아이콘 그림 (정사각형 권장, 32×32 칸에 맞춰 그림). 비우면 분류 색 네모 + 이름 첫 글자로 임시 표시.
 @export var icon: Texture2D
 

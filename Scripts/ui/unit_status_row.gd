@@ -53,7 +53,8 @@ func _render(hp: int, block: int, stamina: int, statuses: Array, alive: bool) ->
 	# 상태 아이콘: 있던 칸을 다시 쓰고 모자라면 만들고 남으면 뺀다.
 	# 갱신마다 새로 만들면 마우스 아래 칸이 바뀌어 열린 툴팁이 닫히므로 (코드 리뷰 2026-12-02)
 	# 패시브는 수치가 0 이어도 늘 보인다 (사용자 결정 2026-12-05). 다른 상태는 0 이면 이미 떨어져 있다.
-	var shown := statuses
+	# 숨은 상태(혈안의 레벨 효과 등)는 칸에 안 보인다.
+	var shown := statuses.filter(func(pair): return not pair[0].hidden)
 	while _status_icons.get_child_count() < shown.size():
 		_status_icons.add_child(STATUS_ICON.instantiate())
 	while _status_icons.get_child_count() > shown.size():
