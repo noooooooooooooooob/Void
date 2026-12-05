@@ -17,6 +17,8 @@ extends CardEffect
 
 ## 손패 표시용 방어도 수치: 방어 × percent/100 × 배율. 배율 0 이하면 0, 스탯 주인이 없으면 -1.
 func preview_amount(ctx: EffectContext) -> int:
+	if preview_unknown(multiplier):
+		return -1
 	var mult := scale_of(ctx, multiplier)
 	if mult <= 0.0:
 		return 0

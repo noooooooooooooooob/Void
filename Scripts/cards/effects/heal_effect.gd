@@ -21,6 +21,8 @@ extends CardEffect
 
 ## 손패 표시용 회복 수치. 배율 0 이하면 0, 최대 HP % 방식이거나 스탯 주인이 없으면 -1 (대상마다 다름).
 func preview_amount(ctx: EffectContext) -> int:
+	if preview_unknown(multiplier):
+		return -1
 	var mult := scale_of(ctx, multiplier)
 	if mult <= 0.0:
 		return 0

@@ -13,5 +13,10 @@ extends ValueSource
 @export var percent: float = 100.0
 
 
+## 앞 효과가 실행된 뒤에야 값이 생기므로 손패 미리보기에서는 수치를 숨긴다 (딱지가 "0" 으로 보이지 않게).
+func known_in_preview() -> bool:
+	return false
+
+
 func evaluate(ctx: EffectContext) -> float:
 	return float(ctx.values.get(key, 0)) * percent / 100.0

@@ -631,11 +631,8 @@ func use_item(item: ConsumableData, target: BattleUnit) -> bool:
 ## 새로 붙은 상태면 그 상태의 트리거들을 이벤트에 구독한다 (합칠 때는 다시 구독하지 않는다).
 ## 면역(blocks_debuffs): 디버프면 걸지 않고 면역 수치 −1, null 반환, STATUS_APPLIED 없음 (이미 걸린 디버프의 수치 추가도 막음).
 func apply_status(target: BattleUnit, status: StatusData, stacks: int, applier: BattleUnit) -> StatusInstance:
-	if status.tag == BattleTypes.StatusTag.DEBUFF:
-		var immune := target.first_status_with(&"blocks_debuffs")
-		if immune:
-			change_stacks(target, immune.data.id, -1)
-			return null
+	if debuff_blocked(target, status):
+		return null
 	var is_new := target.get_status(status.id) == null
 	var inst := target.add_status(status, stacks, applier)
 	if is_new:
@@ -643,6 +640,18 @@ func apply_status(target: BattleUnit, status: StatusData, stacks: int, applier: 
 	events.emit(BattleEvent.make(BattleTypes.Event.STATUS_APPLIED, applier, target, stacks, status))
 	_refresh_speeds()
 	return inst
+
+
+## 디버프를 면역이 막는지 확인하고, 막으면 면역 수치를 1 쓴다 (CLAUDE.md: 면역은 디버프 수치 추가도 막음).
+## 디버프가 아니거나 면역이 없으면 false. 예) apply_status, 수치 2배(ModifyStacksEffect.double)
+func debuff_blocked(target: BattleUnit, status: StatusData) -> bool:
+	if status.tag != BattleTypes.StatusTag.DEBUFF:
+		return false
+	var immune := target.first_status_with(&"blocks_debuffs")
+	if immune == null:
+		return false
+	change_stacks(target, immune.data.id, -1)
+	return true
 
 
 ## target 의 상태 수치를 delta 만큼 바꾼다. 그 결과 사라지면 STATUS_REMOVED 발행.

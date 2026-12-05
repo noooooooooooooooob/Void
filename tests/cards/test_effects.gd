@@ -242,6 +242,29 @@ func test_modify_stacks_double_without_status_does_nothing():
 	assert_null(foe.get_status("bleed"))
 	assert_eq(c.values.get("added:bleed", 0), 0)
 
+func test_modify_stacks_double_debuff_blocked_by_immunity():
+	var bleed := Fixture.status("bleed")
+	bleed.tag = BattleTypes.StatusTag.DEBUFF
+	var immune := Fixture.status("immune")
+	immune.blocks_debuffs = true
+	foe.add_status(bleed, 5, me)
+	battle.apply_status(foe, immune, 1, foe)
+	var c := _ctx([foe])
+	_double_bleed().apply(c)
+	assert_eq(foe.stacks_of("bleed"), 5)
+	assert_null(foe.get_status("immune"))
+	assert_eq(c.values.get("added:bleed", 0), 0)
+
+func test_recorded_multiplier_shows_no_preview():
+	var b := BlockEffect.new()
+	b.use_flat = true
+	b.flat = 1
+	b.multiplier = RecordedValue.new()
+	assert_eq(b.preview_amount(_ctx([])), -1)
+	var h := HealEffect.new()
+	h.multiplier = RecordedValue.new()
+	assert_eq(h.preview_amount(_ctx([])), -1)
+
 func test_gain_sp_can_exceed_max():
 	me.data.max_sp = 3
 	me.sp = 3
