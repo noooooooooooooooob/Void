@@ -105,6 +105,8 @@ const FLOAT_NUMBER := preload("res://Scenes/ui/battle_screen/float_number.tscn")
 const CARD_VIEW := preload("res://Scenes/ui/card_view/card_view.tscn")
 ## 카드 보상 후보 한 칸의 틀 (상점과 같은 칸: CardView %Card + Button %Button)
 const CARD_OFFER := preload("res://Scenes/ui/shop_screen/shop_card_offer.tscn")
+## 본능 고르기 카드 한 장 (홍연 3단계 2026-12-05)
+const INSTINCT_CARD := preload("res://Scenes/ui/battle_screen/instinct_card.tscn")
 
 ## 지금 진행 중인 세션
 var session: BattleSession
@@ -167,6 +169,9 @@ var reward: BattleReward = null
 @onready var _world_front: Control = %WorldFront
 @onready var _queue: PerformanceQueue = %PerformanceQueue
 @onready var _hit_sound: AudioStreamPlayer = %HitSound
+@onready var _instinct_pick: Control = %InstinctPick       # 본능 고르기: 회색 반투명 판 (홍연 3단계)
+@onready var _instinct_title: Label = %InstinctTitle      # "혈안 레벨 N — 본능을 고르세요"
+@onready var _instinct_row: HBoxContainer = %InstinctRow  # 본능 카드 3장 자리
 
 var _cells := {}        # Vector3i(편, 열, 행) → GridCell
 var _tokens := {}       # BattleUnit → UnitToken
@@ -369,6 +374,9 @@ func select_item(index: int) -> bool:
 ## 취소 (우클릭 / ESC). 순서: 이동 모드 → 고른 아이템 → (고른 카드가 없으면) 열린 가방 닫기 → 고른 카드 내려놓기.
 ## 무언가 취소했으면 true, 취소할 게 없었으면 false (ESC 는 이때 설정 창을 연다)
 func cancel() -> bool:
+	# 본능 고르기 창은 고를 때까지 닫히지 않는다 (넘기기 없음). ESC 설정 창도 열지 않게 처리한 것으로 친다
+	if _instinct_pick.visible:
+		return true
 	# 결과 창: 카드 고르기 창 → 바꿀 칸 고르기 순서로 닫는다 (보상 줄은 남음)
 	if _card_pick.visible:
 		close_card_pick()
@@ -471,6 +479,51 @@ func close_card_pick() -> void:
 	_result_box.visible = true
 	_draw_rewards()
 	_focus_result()
+
+
+# --- 본능 고르기 (홍연 3단계 2026-12-05) ---
+# 레벨업으로 고르기 대기가 생기면 연출이 끝난 뒤 회색 판 위에 본능 카드(후보)를 띄운다.
+# 고를 때까지 다른 입력은 막힌다 (_input_ok 가 세션의 대기를 본다). 대기가 남아 있으면 고른 뒤 다시 열린다.
+
+## 대기가 있으면 창을 열고(이미 열려 있으면 그대로), 없으면 닫는다.
+func _update_instinct_pick() -> void:
+	if not session.pick_pending():
+		_close_instinct_pick()
+		return
+	if _instinct_pick.visible and _instinct_row.get_child_count() > 0:
+		return
+	_open_instinct_pick()
+
+
+## 후보 수만큼 본능 카드를 만들어 띄운다. 제목에 혈안 레벨 (상태가 없으면 레벨 생략).
+func _open_instinct_pick() -> void:
+	_clear_instinct_row()
+	var offers := session.instinct_offers()
+	for i in offers.size():
+		var card: InstinctCard = INSTINCT_CARD.instantiate()
+		_instinct_row.add_child(card)
+		card.set_instinct(offers[i])
+		card.picked.connect(_on_instinct_picked.bind(i))
+	var eye := session.active.get_status("blood_eye")
+	_instinct_title.text = ("혈안 레벨 %d — 본능을 고르세요" % eye.level) if eye else "본능을 고르세요"
+	_instinct_pick.visible = true
+
+
+## 본능 카드 index 를 골랐을 때: 창을 닫고 세션에 알린다 (changed → refresh 에서 남은 대기가 있으면 다시 열림)
+func _on_instinct_picked(index: int) -> void:
+	_close_instinct_pick()
+	session.pick_instinct(index)
+
+
+func _close_instinct_pick() -> void:
+	_instinct_pick.visible = false
+	_clear_instinct_row()
+
+
+func _clear_instinct_row() -> void:
+	for c in _instinct_row.get_children():
+		_instinct_row.remove_child(c)
+		c.queue_free()
 
 
 ## 바꿀 칸 고르기 구역을 닫고 보상 목록·가방을 다시 그린다.
@@ -987,6 +1040,7 @@ func _on_result_button() -> void:
 func refresh() -> void:
 	if session == null or _queue.is_busy():
 		return
+	_update_instinct_pick()
 	var bt := session.battle
 	var hero := session.active
 	# 이동 모드는 이동할 수 없게 되면(적 차례·전투 끝·이동력 0) 저절로 꺼진다
@@ -1202,7 +1256,7 @@ func _use_item(u: BattleUnit) -> bool:
 ## TAB(입력 액션 toggle_bag): 가방 열기/닫기. 결과 창이 떠 있으면 무시한다.
 ## _unhandled_input 이 아니라 _input 에서 받는다: 버튼에 포커스가 있으면 TAB 을 UI 가 먼저(포커스 이동으로) 써 버린다.
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("toggle_bag") and not _result.visible:
+	if event.is_action_pressed("toggle_bag") and not _result.visible and not _instinct_pick.visible:
 		toggle_bag()
 		get_viewport().set_input_as_handled()
 
@@ -1392,7 +1446,8 @@ func _play(origin: BattleUnit) -> void:
 
 
 func _input_ok() -> bool:
-	return session != null and session.active != null and not session.is_finished() and not _queue.is_busy()
+	return session != null and session.active != null and not session.is_finished() and not _queue.is_busy() \
+		and not session.pick_pending()
 
 
 func _attack_type(card: CardData) -> String:

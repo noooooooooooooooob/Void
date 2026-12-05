@@ -411,6 +411,44 @@ focus_mode = 0
 theme_type_variation = &"GhostButton"
 text = "←  사무소로"
 
+[node name="InstinctPick" type="Control" parent="OverlayLayer" unique_id=1229473799]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Dim" type="ColorRect" parent="OverlayLayer/InstinctPick" unique_id=384950295]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.2, 0.2, 0.2, 0.7)
+
+[node name="Box" type="VBoxContainer" parent="OverlayLayer/InstinctPick" unique_id=462362473]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="InstinctTitle" type="Label" parent="OverlayLayer/InstinctPick/Box" unique_id=1609661460]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "본능을 고르세요"
+horizontal_alignment = 1
+
+[node name="InstinctRow" type="HBoxContainer" parent="OverlayLayer/InstinctPick/Box" unique_id=1893066142]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
 [node name="SettingsLayer" type="CanvasLayer" parent="." unique_id=230055396]
 layer = 10
 
