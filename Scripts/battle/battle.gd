@@ -481,6 +481,12 @@ func _undying_for(target: BattleUnit, loss: int) -> StatusInstance:
 ## 행위자가 없으면 주는 쪽 배율은 1 (상태로 생긴 피해는 아무도 준 것이 아님).
 func damage_after_modifiers(actor: BattleUnit, target: BattleUnit, amount: int) -> int:
 	var dealt := actor.status_sum(&"damage_dealt_percent") if actor != null else 0.0
+	# 대상 상태별 주는 피해 % (충혈 — 출혈 걸린 적에게 +20%)
+	if actor != null:
+		for inst in actor.statuses:
+			var id: String = inst.data.bonus_vs_status_id
+			if id != "" and target.get_status(id) != null:
+				dealt += inst.data.bonus_vs_status_percent
 	var taken := target.status_sum(&"damage_taken_percent")
 	if dealt == 0.0 and taken == 0.0:
 		return amount

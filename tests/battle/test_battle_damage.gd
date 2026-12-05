@@ -302,3 +302,15 @@ func test_apply_damage_returns_final_amount():
 func test_apply_damage_returns_zero_on_dead_target():
 	target.alive = false
 	assert_eq(battle.apply_damage(attacker, target, 10), 0)
+
+# --- 혈안 2단계 (2026-12-05): 대상 상태별 주는 피해 % (충혈) ---
+
+func test_bonus_vs_status_only_when_target_has_it():
+	var st := Fixture.status("chung", false)
+	st.bonus_vs_status_id = "bleed"
+	st.bonus_vs_status_percent = 20
+	attacker.add_status(st, 0, attacker)
+	assert_eq(battle.damage_after_modifiers(attacker, target, 100), 100)
+	target.add_status(Fixture.status("bleed"), 3, attacker)
+	assert_eq(battle.damage_after_modifiers(attacker, target, 100), 120)
+	assert_eq(battle.damage_after_modifiers(null, target, 100), 100)

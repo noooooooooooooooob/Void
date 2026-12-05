@@ -45,6 +45,11 @@ extends Resource
 ## 주는 피해 %. 행위자가 있는 피해(카드·반격)에만 적용 — 상태로 생긴 피해는 아무도 준 것이 아니다.
 ## 예) 약화 −25, 광폭 +20
 @export var damage_dealt_percent: float = 0.0
+## 대상 상태별 주는 피해: 대상이 이 id 의 상태를 가지고 있으면 bonus_vs_status_percent 를 주는 피해 % 에 더한다.
+## 행위자가 있는 피해에만 (상태 피해 제외). 비우면 없음. 예) 충혈: "bleed" 20 — 출혈 걸린 적에게 +20% (홍연 2단계 2026-12-05)
+@export var bonus_vs_status_id: String = ""
+## bonus_vs_status_id 상태가 걸린 대상에게 더하는 주는 피해 % (20 = 20% 더)
+@export var bonus_vs_status_percent: float = 0.0
 ## 받는 회복 %. 모든 회복(카드·아이템·재생·흡혈)에 적용, 내림, 최소 1. 예) 치유 감소 −50
 @export var heal_received_percent: float = 0.0
 ## 얻는 방어도 %. 모든 방어도 얻기에 적용, 내림, 최소 1. 예) 균열 −50

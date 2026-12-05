@@ -330,3 +330,30 @@ func test_level_below_condition():
 	assert_true(c.check(ctx))
 	inst.level = 4
 	assert_false(c.check(ctx))
+
+# --- 혈안 2단계 (2026-12-05): 최대 HP % 잃기 ---
+
+func test_lose_hp_effect_percent_of_max():
+	var u := Fixture.unit(A, Vector2i(2, 0), {"max_hp": 100})
+	u.block = 10
+	var lost := []
+	battle.events.subscribe(Ev.HP_LOST, func(e): lost.append(e.amount))
+	var eff := LoseHpEffect.new()
+	eff.max_hp_percent = 5
+	eff.target = BattleTypes.Target.OWNER
+	var ctx := _ctx([])
+	ctx.owner = u
+	eff.apply(ctx)
+	assert_eq(u.hp, 95)
+	assert_eq(u.block, 10)
+	assert_eq(lost, [5])
+
+func test_lose_hp_effect_min_one():
+	var u := Fixture.unit(A, Vector2i(2, 0), {"max_hp": 10})
+	var eff := LoseHpEffect.new()
+	eff.max_hp_percent = 5
+	eff.target = BattleTypes.Target.OWNER
+	var ctx := _ctx([])
+	ctx.owner = u
+	eff.apply(ctx)
+	assert_eq(u.hp, 9)
