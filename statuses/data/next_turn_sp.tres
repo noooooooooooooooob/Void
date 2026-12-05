@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://dbu2ye4sdmhk5"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_g8xd3"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_8vvc0"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_1i3o6"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_f0eyh"]
+[ext_resource type="Script" uid="uid://dad2j14vp834v" path="res://Scripts/cards/values/stack_count_value.gd" id="5_yxapo"]
+[ext_resource type="Script" uid="uid://clhux6ouuwy68" path="res://Scripts/cards/effects/gain_sp_effect.gd" id="6_c0jiy"]
+[ext_resource type="Script" uid="uid://cqxwuf5rg0o6d" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="7_th8tw"]
+
+[sub_resource type="Resource" id="Resource_h6kwn"]
+script = ExtResource("5_yxapo")
+status_id = "next_turn_sp"
+
+[sub_resource type="Resource" id="Resource_08pxu"]
+script = ExtResource("6_c0jiy")
+multiplier = SubResource("Resource_h6kwn")
+target = 2
+
+[sub_resource type="Resource" id="Resource_cibiq"]
+script = ExtResource("5_yxapo")
+status_id = "next_turn_sp"
+
+[sub_resource type="Resource" id="Resource_nw3fx"]
+script = ExtResource("7_th8tw")
+status_id = "next_turn_sp"
+delta = -1
+multiplier = SubResource("Resource_cibiq")
+target = 2
+
+[sub_resource type="Resource" id="Resource_kbmio"]
+script = ExtResource("3_1i3o6")
+event = 5
+filter = 1
+effects = Array[ExtResource("4_f0eyh")]([SubResource("Resource_08pxu"), SubResource("Resource_nw3fx")])
+
+[resource]
+script = ExtResource("2_8vvc0")
+id = "next_turn_sp"
+display_name = "수혈"
+description = "다음 차례 시작 시 SP +수치"
+triggers = Array[ExtResource("3_1i3o6")]([SubResource("Resource_kbmio")])

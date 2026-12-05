@@ -3,13 +3,55 @@
 [ext_resource type="Script" uid="uid://b62ah8q6oubwm" path="res://Scripts/cards/card_condition.gd" id="1_c3xsb"]
 [ext_resource type="Script" uid="uid://dr8coel3mswww" path="res://Scripts/cards/card_cost.gd" id="2_xby1v"]
 [ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="3_d01xj"]
+[ext_resource type="Script" uid="uid://q7084qwdv2jr" path="res://Scripts/cards/values/missing_hp_step_value.gd" id="4_pws4a"]
 [ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="4_wdu5i"]
+[ext_resource type="Script" uid="uid://bubrtaft5lcun" path="res://Scripts/cards/effects/damage_effect.gd" id="5_y35xu"]
+[ext_resource type="Script" uid="uid://c5rd1rublc5ed" path="res://Scripts/cards/effects/apply_status_effect.gd" id="7_ereg4"]
+[ext_resource type="Resource" uid="uid://cyk6ri76lk4mm" path="res://statuses/data/blood.tres" id="8_qsovy"]
+[ext_resource type="Script" uid="uid://dtjli7ufk8b1m" path="res://Scripts/cards/values/recorded_value.gd" id="9_g73jo"]
+[ext_resource type="Script" uid="uid://dy2thmqqbuwhh" path="res://Scripts/cards/effects/heal_effect.gd" id="10_nggc0"]
+
+[sub_resource type="Resource" id="Resource_txxfw"]
+script = ExtResource("4_pws4a")
+
+[sub_resource type="Resource" id="Resource_w8hys"]
+script = ExtResource("5_y35xu")
+percent = 70.0
+multiplier = SubResource("Resource_txxfw")
+
+[sub_resource type="Resource" id="Resource_15yif"]
+script = ExtResource("4_pws4a")
+per_step = 0.15
+
+[sub_resource type="Resource" id="Resource_ifppm"]
+script = ExtResource("5_y35xu")
+percent = 70.0
+multiplier = SubResource("Resource_15yif")
 
 [sub_resource type="Resource" id="Resource_dcjjb"]
 script = ExtResource("4_wdu5i")
 name_ko = "광분"
 description_ko = "ATK 70%. 잃은 HP 10%당 피해 +15%"
 keywords = PackedStringArray()
+effects = Array[ExtResource("3_d01xj")]([SubResource("Resource_ifppm")])
+
+[sub_resource type="Resource" id="Resource_70xyc"]
+script = ExtResource("4_pws4a")
+
+[sub_resource type="Resource" id="Resource_sb20t"]
+script = ExtResource("5_y35xu")
+percent = 70.0
+multiplier = SubResource("Resource_70xyc")
+
+[sub_resource type="Resource" id="Resource_t2upd"]
+script = ExtResource("4_pws4a")
+base = 0.0
+per_step = 1.0
+
+[sub_resource type="Resource" id="Resource_2hmds"]
+script = ExtResource("7_ereg4")
+status = ExtResource("8_qsovy")
+multiplier = SubResource("Resource_t2upd")
 
 [sub_resource type="Resource" id="Resource_l6qaf"]
 script = ExtResource("4_wdu5i")
@@ -17,6 +59,27 @@ name_ko = "피의 광란"
 description_ko = "ATK 70%. 잃은 HP 10%당 피해 +10%
 잃은 HP 10%당 출혈 1"
 keywords = PackedStringArray()
+effects = Array[ExtResource("3_d01xj")]([SubResource("Resource_sb20t"), SubResource("Resource_2hmds")])
+
+[sub_resource type="Resource" id="Resource_cprld"]
+script = ExtResource("4_pws4a")
+
+[sub_resource type="Resource" id="Resource_thox4"]
+script = ExtResource("5_y35xu")
+percent = 70.0
+multiplier = SubResource("Resource_cprld")
+
+[sub_resource type="Resource" id="Resource_ahley"]
+script = ExtResource("9_g73jo")
+key = "dealt"
+percent = 25.0
+
+[sub_resource type="Resource" id="Resource_jao2f"]
+script = ExtResource("10_nggc0")
+multiplier = SubResource("Resource_ahley")
+use_flat = true
+flat = 1
+target = 1
 
 [sub_resource type="Resource" id="Resource_pws4a"]
 script = ExtResource("4_wdu5i")
@@ -24,6 +87,7 @@ name_ko = "굶주린 광란"
 description_ko = "ATK 70%. 잃은 HP 10%당 피해 +10%
 준 피해의 25%만큼 회복"
 keywords = PackedStringArray()
+effects = Array[ExtResource("3_d01xj")]([SubResource("Resource_thox4"), SubResource("Resource_jao2f")])
 
 [resource]
 script = ExtResource("4_wdu5i")
@@ -33,3 +97,4 @@ name_ko = "광란"
 description_ko = "ATK 70%. 잃은 HP 10%당 피해 +10%"
 keywords = PackedStringArray()
 upgrades = Array[ExtResource("4_wdu5i")]([SubResource("Resource_dcjjb"), SubResource("Resource_l6qaf"), SubResource("Resource_pws4a")])
+effects = Array[ExtResource("3_d01xj")]([SubResource("Resource_w8hys")])

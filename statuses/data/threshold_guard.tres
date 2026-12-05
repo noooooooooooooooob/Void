@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://bcfcwmmkg55b0"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_args1"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_fpevg"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_vjv2e"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_wpkx7"]
+[ext_resource type="Script" uid="uid://dad2j14vp834v" path="res://Scripts/cards/values/stack_count_value.gd" id="5_h4xbk"]
+[ext_resource type="Script" uid="uid://c7o0uvntceaq8" path="res://Scripts/cards/effects/block_effect.gd" id="6_itkb0"]
+
+[sub_resource type="Resource" id="Resource_xeo4g"]
+script = ExtResource("5_h4xbk")
+status_id = "threshold_guard"
+
+[sub_resource type="Resource" id="Resource_cdu3i"]
+script = ExtResource("6_itkb0")
+percent = 50.0
+multiplier = SubResource("Resource_xeo4g")
+target = 2
+
+[sub_resource type="Resource" id="Resource_lpvjo"]
+script = ExtResource("3_vjv2e")
+event = 5
+filter = 1
+effects = Array[ExtResource("4_wpkx7")]([SubResource("Resource_cdu3i")])
+
+[resource]
+script = ExtResource("2_fpevg")
+id = "threshold_guard"
+display_name = "문턱: 쉴드"
+description = "이번 전투 동안 내 차례 시작 시 쉴드(방어력의 50%, 수치만큼)"
+triggers = Array[ExtResource("3_vjv2e")]([SubResource("Resource_lpvjo")])

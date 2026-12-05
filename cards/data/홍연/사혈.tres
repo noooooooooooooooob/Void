@@ -2,8 +2,27 @@
 
 [ext_resource type="Script" uid="uid://b62ah8q6oubwm" path="res://Scripts/cards/card_condition.gd" id="1_kdtua"]
 [ext_resource type="Script" uid="uid://dr8coel3mswww" path="res://Scripts/cards/card_cost.gd" id="2_ueyt6"]
+[ext_resource type="Script" uid="uid://b05mstnobgfpj" path="res://Scripts/cards/costs/hp_cost.gd" id="3_2b3mi"]
 [ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="3_crr15"]
 [ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="4_5ty48"]
+[ext_resource type="Script" uid="uid://clhux6ouuwy68" path="res://Scripts/cards/effects/gain_sp_effect.gd" id="5_e0fcj"]
+[ext_resource type="Script" uid="uid://c5rd1rublc5ed" path="res://Scripts/cards/effects/apply_status_effect.gd" id="7_sivpc"]
+[ext_resource type="Resource" uid="uid://dbu2ye4sdmhk5" path="res://statuses/data/next_turn_sp.tres" id="8_b4l5a"]
+
+[sub_resource type="Resource" id="Resource_y2oj6"]
+script = ExtResource("3_2b3mi")
+
+[sub_resource type="Resource" id="Resource_8rgah"]
+script = ExtResource("5_e0fcj")
+target = 1
+
+[sub_resource type="Resource" id="Resource_w3pw5"]
+script = ExtResource("3_2b3mi")
+amount = 5
+
+[sub_resource type="Resource" id="Resource_h1t32"]
+script = ExtResource("5_e0fcj")
+target = 1
 
 [sub_resource type="Resource" id="Resource_2b3mi"]
 script = ExtResource("4_5ty48")
@@ -13,6 +32,8 @@ sp = 0
 category = "skill"
 attack_type = "self"
 keywords = PackedStringArray()
+costs = Array[ExtResource("2_ueyt6")]([SubResource("Resource_w3pw5")])
+effects = Array[ExtResource("3_crr15")]([SubResource("Resource_h1t32")])
 
 [sub_resource type="Resource" id="Resource_e0fcj"]
 script = ExtResource("4_5ty48")
@@ -23,6 +44,14 @@ category = "skill"
 attack_type = "self"
 keywords = PackedStringArray()
 
+[sub_resource type="Resource" id="Resource_0q66i"]
+script = ExtResource("3_2b3mi")
+amount = 5
+
+[sub_resource type="Resource" id="Resource_qbtbe"]
+script = ExtResource("7_sivpc")
+status = ExtResource("8_b4l5a")
+
 [sub_resource type="Resource" id="Resource_sivpc"]
 script = ExtResource("4_5ty48")
 name_ko = "수혈"
@@ -31,6 +60,8 @@ sp = 0
 category = "skill"
 attack_type = "ally"
 keywords = PackedStringArray()
+costs = Array[ExtResource("2_ueyt6")]([SubResource("Resource_0q66i")])
+effects = Array[ExtResource("3_crr15")]([SubResource("Resource_qbtbe")])
 
 [resource]
 script = ExtResource("4_5ty48")
@@ -43,3 +74,5 @@ category = "skill"
 attack_type = "self"
 keywords = PackedStringArray()
 upgrades = Array[ExtResource("4_5ty48")]([SubResource("Resource_2b3mi"), SubResource("Resource_e0fcj"), SubResource("Resource_sivpc")])
+costs = Array[ExtResource("2_ueyt6")]([SubResource("Resource_y2oj6")])
+effects = Array[ExtResource("3_crr15")]([SubResource("Resource_8rgah")])
