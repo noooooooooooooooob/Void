@@ -87,7 +87,16 @@
 - 레벨업 = 내 `DRAW_PHASE` 에 코인 3→4→5→6 을 쓰고 1레벨 (한 차례 1레벨, 남는 코인 이월). `LevelUpEffect` + `LevelStep`
 - 레벨 효과는 쌓임 (숨은 상태): 미몽(차례 끝 방어도 50%·이동 −1, 레벨 1 에서 떨어짐)·반개(공격 +10%)·개안(이동 +1)·충혈(출혈 걸린 적에게 주는 피해 +20%)·혈안(행동 횟수 +1 → **다음 라운드부터**, 내 차례 시작마다 최대 HP 5% 잃음 — 레벨 4 가 된 차례는 안 잃음)
 - 툴팁: 다섯 단계 줄 전부, **지금 단계 줄만 노란(금색) 글씨** (`StatusInstance.highlighted_note`, 색은 `status_tooltip.tscn` 루트의 `highlight_color`)
-- 본능 카드 고르기·혈안 레벨을 쓰는 카드(본능의 발톱·하품·눈뜨는 피)는 3단계
+- 본능 카드 고르기·혈안 레벨을 쓰는 카드(본능의 발톱·하품·눈뜨는 피)는 3단계 (아래)
+
+### 홍연 3단계 — 본능 (2026-12-05, 설계 `docs/superpowers/specs/2026-12-05-hongyeon-instincts-design.md`)
+- **카드 빌드** `CardData.build` (none/bleed 출혈/frenzy 광폭/survival 생존/link 연계/common 공용) — 웹 에디터엔 없는 Godot 칸 (사용자 결정 (b)), 홍연 카드 40종에 채움. 전투에서 쓴 카드의 빌드를 `BattleUnit.build_counts` 로 센다
+- **본능 고르기**: 혈안 레벨이 오를 때마다(코인 레벨업·눈뜨는 피) 3장 중 1장. 후보 1장은 가장 많이 쓴 빌드에서, 나머지 무작위, **레벨별 깊이 제한 없음** (사용자 결정). 고른 본능은 그 전투에서 다시 안 나옴, 넘기기 없음
+- 화면: 전투 화면 위 **회색 반투명 판 + 본능 카드 3장** (사용자 결정), 클릭으로 고름. 고를 때까지 카드·이동·아이템·차례 끝내기·ESC 설정 창이 막힘 (`BattleSession.pick_pending` — 로직에서도 막음)
+- 데이터: `InstinctData` (`instincts/hongyeon/<이름>.tres`, 걸 상태 `statuses/data/instinct_*.tres`), 풀 = `UnitData.instincts`. 적은 화면 없이 무작위
+- 본능 10종: 송곳니·혈향·선혈·피의 맛(광폭 문턱 60%)·상처가 힘(**카드 공격**에 맞을 때 중첩, 다음 내 차례 끝에 사라짐)·버티는 짐승·죽지 않는 심장(불굴 1회 + 다음 내 차례 시작까지 HP 1 버팀)·털 곤두섬(카드 공격이면 근접·원거리 모두 반격 30%)·야행(이동 뒤 첫 공격 카드 +20%)·굶주림(처치 시, 출혈 처치 제외). **무리의 본능은 4단계** (표식 필요)
+- 본능의 발톱 = (혈안 레벨 + 1)회 (`RepeatEffect` + `StatusLevelValue`), 대상이 죽으면 남은 회 버림. 하품 계열 "미몽이면 드로우" = 수치 0 미몽도 걸린 것으로 (`HasStatusCondition.min_stacks` 0). 눈뜨는 피 = 코인 없이 레벨업 (`LevelUpEffect.free`), 레벨 4 면 HP 만 씀
+- 새 범용 부품: 트리거 `source_category`, `StatusData.max_stacks`·`damage_dealt_percent_per_stack`·`requires_status_id`, `RemoveStatusEffect`, 이벤트 `DEATH_PREVENTED`, `UNIT_DIED` 의 actor = 죽인 유닛, `BlockEffect.min_percent`, `Target.SELF_AND_TARGETS`, `EnemyStacksSumValue`
 
 ### 카드
 - 공격 종류: **근접**(같은 행 맨 앞 적 자동, 없으면 사용 불가) / **원거리**(상대 아무 유닛 지정) / **아군**(자신 포함) / **자신**(즉시). 빈 칸은 지정 불가
