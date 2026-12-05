@@ -305,3 +305,28 @@ func test_conditional_second_hit_skips_dead_target():
 	_if_frenzy([_damage(60)] as Array[CardEffect]).apply(c)
 	assert_eq(foe2.hp, 0)  # 60 + 60 → 120 피해, 죽은 foe 는 건너뜀
 	assert_eq(log.filter(func(e): return e.target == foe).size(), 1)
+
+# --- 혈안 2단계 (2026-12-05): 주인의 상태를 보는 조건, 레벨 조건 ---
+
+func test_has_status_condition_can_check_owner():
+	var c := HasStatusCondition.new()
+	c.status_id = "frenzy"
+	c.of = BattleTypes.Who.OWNER
+	var ctx := EffectContext.new()
+	ctx.owner = me
+	assert_false(c.check(ctx))
+	me.add_status(Fixture.status("frenzy", false), 1, me)
+	assert_true(c.check(ctx))
+
+func test_level_below_condition():
+	var c := LevelBelowCondition.new()
+	c.status_id = "eye"
+	c.below = 4
+	var ctx := EffectContext.new()
+	ctx.owner = me
+	assert_false(c.check(ctx))
+	var inst := me.add_status(Fixture.status("eye"), 0, me)
+	inst.level = 3
+	assert_true(c.check(ctx))
+	inst.level = 4
+	assert_false(c.check(ctx))

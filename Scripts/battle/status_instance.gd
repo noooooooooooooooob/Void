@@ -25,6 +25,10 @@ var active: bool = true
 ## 추가 설명 줄: 상태가 붙은 뒤 생긴 사실 (예: 혈안 — 레벨업 때 고른 본능 카드 "본능: 송곳니").
 ## 상태 아이콘 툴팁이 데이터 설명 아래에 줄마다 보여 준다. 상태가 사라지면 같이 사라진다.
 var notes: PackedStringArray = PackedStringArray()
+## 레벨 (레벨이 있는 상태만 씀, 기본 0). 예) 혈안 0~4 — LevelUpEffect 가 올리고 LevelBelowCondition 이 본다 (홍연 2단계 2026-12-05)
+var level: int = 0
+## notes 중 강조(노란 글씨)할 줄 번호. −1 이면 강조 없음. 예) 혈안 — 지금 레벨의 단계 줄
+var highlighted_note: int = -1
 ## 이 상태의 트리거들이 BattleEvents 에 구독한 id. 제거할 때 전부 해제한다.
 var subscription_ids: Array[int] = []
 
