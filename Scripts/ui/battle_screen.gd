@@ -681,7 +681,8 @@ func _on_step_results(step: PerformanceStep) -> void:
 		_add_log("%s: %s%s" % [step.actor.data.display_name, step.card.name_ko, to])
 		var token: UnitToken = _tokens.get(step.actor)
 		var totals := step.damage_totals()
-		if step.card.performance == null:
+		var has_perf := PerformanceQueue.scene_of(step) != null
+		if not has_perf:
 			if token:
 				token.play_card_animation(step.card)
 			# 연출 씬이 없으면 hit 키도 없으므로, 피해를 받은 유닛의 맞는 동작을 여기서 튼다 (2026-11-25).
@@ -696,7 +697,7 @@ func _on_step_results(step: PerformanceStep) -> void:
 			_pop(u, str(totals[u]), damage_color,
 				number_scale(totals[u], u.get_stat(BattleTypes.Stat.HP), crit))
 		# 연출이 있는 카드만: 쓰러뜨림·치명타는 결과가 보이는 순간 한 번 더 강조 (설계 5-1 의 6·7)
-		if step.card.performance:
+		if has_perf:
 			_emphasize(step)
 	# 2. 나머지 이벤트: 숫자·기록 (카드의 피해 숫자는 위에서 합쳐 띄웠으므로 기록만)
 	for e in step.events:

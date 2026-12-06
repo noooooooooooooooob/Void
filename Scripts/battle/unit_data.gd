@@ -19,6 +19,14 @@ extends Resource
 @export var battle_scale: float = 1.0
 ## 픽셀 그림이면 켠다 — 키워도 흐려지지 않게 Nearest 로 그린다 (끄면 일러스트용 Linear).
 @export var battle_pixel_art: bool = false
+## 기본 연출 (2026-12-06): 연출 씬이 없는 카드를 쓰면 카드 분류에 맞는 이 씬을 재생한다 (루트 = CardPerformance).
+## 비우면 그 분류는 연출 없이 카드의 animation 만 제자리에서 재생. 적 전용 카드는 기본 연출 없음.
+## 공격 카드의 기본 연출
+@export var attack_performance: PackedScene
+## 스킬 카드의 기본 연출
+@export var skill_performance: PackedScene
+## 특수 카드의 기본 연출
+@export var special_performance: PackedScene
 @export_group("스탯")
 ## 최대 HP
 @export var max_hp: int = 100

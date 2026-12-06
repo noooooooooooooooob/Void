@@ -70,6 +70,26 @@ var _staged := false             # set_stage 를 불렀는지
 var _authored := {}              # 노드 → 애니메이션이 쓴 원래 위치 (화면 위치와 분리해서 기억)
 
 
+## 카드를 쓸 때 재생할 연출 씬을 고른다 (설계 docs/superpowers/specs/2026-12-06-default-card-performance-design.md).
+## 1. 카드 전용 연출(CardData.performance) → 2. 카드 분류에 맞는 행위자의 기본 연출 → 3. 없으면 null (제자리 동작만).
+## 적 전용 분류는 기본 연출이 없다. card 가 null 이면 null.
+static func scene_for(card: CardData, actor: UnitData) -> PackedScene:
+	if card == null:
+		return null
+	if card.performance:
+		return card.performance
+	if actor == null:
+		return null
+	match card.category:
+		"attack":
+			return actor.attack_performance
+		"skill":
+			return actor.skill_performance
+		"special":
+			return actor.special_performance
+	return null
+
+
 ## 실제 행위자 자리·기준 대상 자리를 루트 로컬 좌표로 알려 준다. 부르지 않으면 에디터에서 짠 자리 그대로.
 func set_stage(real_home: Vector2, real_target: Vector2) -> void:
 	_real_home = real_home

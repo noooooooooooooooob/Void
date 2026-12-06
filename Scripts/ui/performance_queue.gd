@@ -57,11 +57,18 @@ func current_performance() -> CardPerformance:
 	return _perf
 
 
+## 단계가 재생할 연출 씬 — 카드 전용 연출, 없으면 행위자의 분류별 기본 연출 (CardPerformance.scene_for). 카드 단계가 아니면 null
+static func scene_of(step: PerformanceStep) -> PackedScene:
+	if step.kind != PerformanceStep.Kind.CARD:
+		return null
+	return CardPerformance.scene_for(step.card, step.actor.data if step.actor else null)
+
+
 ## 연출 씬이 나올 때까지 단계를 바로바로 처리한다. 연출 씬을 만나면 재생을 시작하고 멈춘다.
 func _run() -> void:
 	while not _steps.is_empty():
 		var step: PerformanceStep = _steps.pop_front()
-		if step.kind == PerformanceStep.Kind.CARD and step.card and step.card.performance:
+		if step.kind == PerformanceStep.Kind.CARD and scene_of(step):
 			_start(step)
 			return
 		step_results.emit(step)
@@ -72,7 +79,7 @@ func _start(step: PerformanceStep) -> void:
 	_busy = true
 	_step = step
 	_shown = false
-	_perf = step.card.performance.instantiate()
+	_perf = scene_of(step).instantiate()
 	layer.add_child(_perf)
 	# 1. Actor 가 행위자 박스의 그림과 같은 크기가 되게(루트 배율 = 그림 배율 ÷ Actor 배율 — 화면 크기로 짠 씬이면 1),
 	#    Home 이 그림 자리에 오게 띄우고, 박스의 그림은 숨긴다

@@ -658,3 +658,15 @@ func test_actor_gets_shadow():
 	var actor: Node2D = s.get_node("%PerformanceLayer").get_child(0).get_node("%Actor")
 	var shadows := actor.get_children().filter(func(n): return n is GroundShadow)
 	assert_eq(shadows.size(), 1)
+
+
+# 기본 연출 (2026-12-06): 연출 없는 공격 카드도 행위자의 attack_performance 가 있으면 그것을 재생한다
+func test_card_without_performance_uses_actor_attack_performance():
+	var d := _data()
+	d.allies[0].unit.attack_performance = _std_perf()
+	var s := _screen(d)
+	_use(s, "타격")
+	assert_true(_queue(s).is_busy())
+	assert_eq(_hp_text(s, _unit(s, "적A")), "45/45")
+	await wait_for_signal(_queue(s).drained, 2.0)
+	assert_eq(_hp_text(s, _unit(s, "적A")), "35/45")

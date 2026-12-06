@@ -218,3 +218,36 @@ func test_play_disables_camera2d_so_it_never_takes_over():
 	add_child_autofree(p)
 	p.play(null)
 	assert_false(p.get_node("Camera").enabled)
+
+
+# 기본 카드 연출 (2026-12-06): 카드 전용 연출 → 분류별 행위자 기본 연출 → 없음
+func _card(category: String, perf: PackedScene = null) -> CardData:
+	var c := CardData.new()
+	c.category = category
+	c.performance = perf
+	return c
+
+func _actor() -> UnitData:
+	var u := UnitData.new()
+	u.attack_performance = PackedScene.new()
+	u.skill_performance = PackedScene.new()
+	u.special_performance = PackedScene.new()
+	return u
+
+func test_scene_for_prefers_card_performance():
+	var own := PackedScene.new()
+	assert_eq(CardPerformance.scene_for(_card("attack", own), _actor()), own)
+
+func test_scene_for_uses_actor_by_category():
+	var u := _actor()
+	assert_eq(CardPerformance.scene_for(_card("attack"), u), u.attack_performance)
+	assert_eq(CardPerformance.scene_for(_card("skill"), u), u.skill_performance)
+	assert_eq(CardPerformance.scene_for(_card("special"), u), u.special_performance)
+
+func test_scene_for_none():
+	assert_null(CardPerformance.scene_for(_card("enemy"), _actor()))
+	assert_null(CardPerformance.scene_for(_card("attack"), UnitData.new()))
+	assert_null(CardPerformance.scene_for(_card("attack"), null))
+	assert_null(CardPerformance.scene_for(null, _actor()))
+	var own := PackedScene.new()
+	assert_eq(CardPerformance.scene_for(_card("skill", own), null), own)
