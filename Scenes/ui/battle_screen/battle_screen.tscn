@@ -27,6 +27,7 @@ grow_vertical = 2
 script = ExtResource("1_t8gdv")
 battle_data = ExtResource("2_rwkbd")
 test_items = Array[ExtResource("3_78nqw")]([ExtResource("4_yl6x5"), ExtResource("5_ui2py"), ExtResource("6_yp0aa"), ExtResource("7_hxvqh"), ExtResource("8_8gv40")])
+shake_side = 0.3
 
 [node name="World" type="Control" parent="." unique_id=499999937]
 unique_name_in_owner = true

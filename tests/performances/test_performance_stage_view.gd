@@ -550,6 +550,25 @@ func test_impact_at_reads_method_keys():
 	assert_true(PerformanceStageView.impact_at(a, 0.29))
 	assert_false(PerformanceStageView.impact_at(a, 0.31))
 
+# 방향 있는 화면 흔들림 (2026-12-07): 독도 행위자 → 적 방향으로
+func test_attack_direction_toward_enemy():
+	var v := _view()
+	var src := _fist()
+	v.set_source(src)
+	_scrub(v, src, HIT)
+	var d := v.attack_direction()
+	assert_almost_eq(d.length(), 1.0, 0.001)
+	assert_gt(d.x, 0.5)
+
+func test_camera_push_reads_card_value():
+	var v := _view()
+	var src := _fist()
+	src.set(&"camera_push", 40.0)
+	v.set_source(src)
+	assert_eq(v._reaction(&"camera_push"), 40.0)
+	src.set(&"camera_push", -1.0)
+	assert_eq(v._reaction(&"camera_push"), 0.0, "0 미만 = 공통값 (끔)")
+
 func test_enemy_hit_animation_shown_after_hit():
 	var data: BattleData = load(BATTLE).duplicate()
 	var foe := BattleSlot.new()

@@ -101,6 +101,16 @@ extends Control
 @export var kill_boost := 1.8
 ## 임팩트 프레임(연출 impact 키) 동안 행위자·맞은 대상 실루엣 색 (2026-12-07, 사용자 결정: 흰색). 배경 덮개 색은 World/ImpactBack 노드의 color
 @export var impact_color := Color.WHITE
+## 방향 있는 화면 흔들림 (2026-12-07): 흔들리는 동안 공격 축으로 왕복하는 횟수.
+## 0.5 = 공격 방향으로 밀렸다 한 번 돌아오고 끝, 1 = 밀렸다 반대로 되튄 뒤 제자리, 클수록 떨림에 가까움
+@export_range(0.25, 4.0, 0.25) var shake_cycles := 1.0
+## 방향 있는 화면 흔들림: 옆(공격 축에 수직) 떨림 세기 = 흔들림 세기 × 이 비율. 0 이면 공격 방향으로만
+@export_range(0.0, 1.0, 0.05) var shake_side := 0.1
+## 카메라 밀어 주기 (2026-12-07): hit 때 화면 전체가 공격 방향으로 쏠리는 거리 (화면 px). 0 = 끔.
+## 카드 연출 씬의 camera_push 가 0 이상이면 그것
+@export var camera_push := 0.0
+## 카메라 밀어 주기 시간 (초): 앞 20% 에 쏠리고 나머지 동안 돌아옴
+@export var camera_push_time := 0.25
 
 const GRID_CELL := preload("res://Scenes/ui/battle_screen/grid_cell.tscn")
 const UNIT_TOKEN := preload("res://Scenes/ui/battle_screen/unit_token.tscn")
@@ -205,6 +215,9 @@ var _cam_base := Transform2D.IDENTITY  # 그 연출이 시작할 때의 월드 �
 var _cam_return := 0.2  # 그 연출이 끝난 뒤 카메라가 돌아오는 시간 (초)
 var _cam_tween: Tween  # 카메라 복귀 tween
 var _screen_shake: Tween  # 화면 흔들기 tween (_shake_screen)
+var _screen_push: Tween  # 카메라 밀어 주기 tween (_push_screen)
+var _shake_off := Vector2.ZERO  # 지금 흔들기 화면 이동 (px) — 밀기와 더해 뷰포트에 넣음
+var _push_off := Vector2.ZERO  # 지금 밀어 주기 화면 이동 (px)
 var _fx_rng := RandomNumberGenerator.new()  # 흔들림·음높이·아이템 드랍 판정용 난수. 전투 rng 와 따로 (전투 결과 재현에 영향 없게)
 
 
@@ -756,8 +769,10 @@ func _on_hit(step: PerformanceStep, perf: CardPerformance) -> void:
 			_fx_layer.add_child(e)
 			if e is Node2D or e is Control:
 				e.global_position = t.get_global_rect().get_center()
-	# 2. 화면 전체 흔들림
-	_shake_screen(screen, s_time)
+	# 2. 화면 전체 흔들림 (공격 방향으로 밀렸다 되튐)
+	var dir := hit_direction(step)
+	_shake_screen(screen, s_time, dir)
+	_push_screen(dir, perf.camera_push if perf.camera_push >= 0.0 else camera_push, camera_push_time)
 	# 3. 효과음 (음높이는 매번 조금씩 다르게)
 	if snd:
 		_hit_sound.stream = snd
@@ -952,12 +967,12 @@ func _emphasize(step: PerformanceStep) -> void:
 	var freeze := perf.hitstop_freeze if perf and perf.hitstop_freeze >= 0.0 else hitstop_freeze
 	# 1. 쓰러뜨림: 흔들림 세기·시간, 정지·슬로우모션 시간 모두 kill_boost 배 (쓰러뜨림과 치명타가 겹치면 쓰러뜨림만)
 	if not step.killed().is_empty():
-		_shake_screen(screen * kill_boost, s_time * kill_boost)
+		_shake_screen(screen * kill_boost, s_time * kill_boost, hit_direction(step))
 		if perf:
 			_hitstop(perf, step.hit_targets(), stop * kill_boost, slow, freeze * kill_boost)
 	# 2. 치명타: 흔들림 세기 crit_shake_boost 배, 정지·슬로우모션 시간 crit_hitstop_boost 배
 	elif not step.crit_targets().is_empty():
-		_shake_screen(screen * crit_shake_boost, s_time)
+		_shake_screen(screen * crit_shake_boost, s_time, hit_direction(step))
 		if perf:
 			_hitstop(perf, step.hit_targets(), stop * crit_hitstop_boost, slow, freeze * crit_hitstop_boost)
 
@@ -1414,7 +1429,8 @@ func _return_camera() -> void:
 ## 루트가 아니라 뷰포트의 canvas_transform 을 흔든다: 전투 화면은 CanvasLayer 로 나뉘어 있고(전투 무드 1단계),
 ## UI·연출·덮개 층은 follow_viewport 라서 이것을 따라 같이 흔들린다. 층마다 좌표가 어긋나지 않는다.
 ## 흔드는 도중에 또 흔들면 앞의 흔들기를 멈추고 새로 시작한다.
-func _shake_screen(strength: float, time: float) -> void:
+## dir(길이 1)이 있으면 공격 방향으로 밀렸다 되튀는 모양(directional_offset), 없으면 무작위 (2026-12-07)
+func _shake_screen(strength: float, time: float, dir := Vector2.ZERO) -> void:
 	if not is_inside_tree() or strength <= 0.0 or time <= 0.0:
 		return
 	var vp := get_viewport()
@@ -1422,16 +1438,96 @@ func _shake_screen(strength: float, time: float) -> void:
 		_screen_shake.kill()
 	_screen_shake = create_tween()
 	_screen_shake.tween_method(func(t: float):
-		var left := strength * (1.0 - t)
-		vp.canvas_transform = Transform2D(0.0, Vector2(_fx_rng.randf_range(-left, left), _fx_rng.randf_range(-left, left))),
+		var off: Vector2
+		if dir != Vector2.ZERO:
+			off = directional_offset(dir, strength, t, _fx_rng.randf_range(-1.0, 1.0), shake_cycles, shake_side)
+		else:
+			var left := strength * (1.0 - t)
+			off = Vector2(_fx_rng.randf_range(-left, left), _fx_rng.randf_range(-left, left))
+		_shake_off = off
+		_apply_screen_offset(vp),
 		0.0, 1.0, time)
-	_screen_shake.finished.connect(func(): vp.canvas_transform = Transform2D.IDENTITY)
+	_screen_shake.finished.connect(func():
+		_shake_off = Vector2.ZERO
+		_apply_screen_offset(vp))
+
+
+## 카메라 밀어 주기: 화면 전체를 dir(길이 1) 쪽으로 dist px 쏠렸다가 time 초 안에 돌린다 (push_offset 모양).
+## 흔들기와 같은 뷰포트 이동에 더한다. 밀기 도중 또 밀면 앞의 것을 멈추고 새로 시작한다
+func _push_screen(dir: Vector2, dist: float, time: float) -> void:
+	if not is_inside_tree() or dir == Vector2.ZERO or dist <= 0.0 or time <= 0.0:
+		return
+	var vp := get_viewport()
+	if _screen_push and _screen_push.is_valid():
+		_screen_push.kill()
+	_screen_push = create_tween()
+	_screen_push.tween_method(func(t: float):
+		_push_off = push_offset(dir, dist, t)
+		_apply_screen_offset(vp),
+		0.0, 1.0, time)
+	_screen_push.finished.connect(func():
+		_push_off = Vector2.ZERO
+		_apply_screen_offset(vp))
+
+
+## 흔들기 + 밀기 이동을 뷰포트에 넣는다
+func _apply_screen_offset(vp: Viewport) -> void:
+	vp.canvas_transform = Transform2D(0.0, _shake_off + _push_off)
+
+
+## 카메라 밀어 주기의 t(0~1 진행) 시점 화면 이동: 앞 20% 동안 dir × dist 까지 빠르게(ease-out),
+## 나머지 동안 부드럽게(ease-in-out) 0 으로
+static func push_offset(dir: Vector2, dist: float, t: float) -> Vector2:
+	const IN := 0.2
+	var k: float
+	if t < IN:
+		var x := t / IN
+		k = 1.0 - (1.0 - x) * (1.0 - x)
+	else:
+		var x := clampf((t - IN) / (1.0 - IN), 0.0, 1.0)
+		k = 1.0 - x * x * (3.0 - 2.0 * x)
+	return dir * dist * k
+
+
+## 방향 있는 흔들림의 t(0~1 진행) 시점 화면 이동 (설계 docs/superpowers/specs/2026-12-07-directional-shake-design.md).
+## 공격 축: 처음에 dir 쪽으로 strength 만큼 → cycles 번 왕복하며 줄어 t=1 에 0.
+## 옆: side_noise(−1~1) × strength × side, 같이 줄어듦
+static func directional_offset(dir: Vector2, strength: float, t: float, side_noise: float, cycles := 1.0, side := 0.1) -> Vector2:
+	var fade := 1.0 - t
+	var along := strength * fade * cos(t * TAU * cycles)
+	var side_off := side_noise * strength * side * fade
+	return dir * along + dir.orthogonal() * side_off
+
+
+## 이 단계의 공격 방향 (화면 기준, 길이 1): 행위자 토큰 중심 → 맞은 대상(자신 제외) 토큰 중심들의 평균.
+## 행위자·대상이 없거나 같은 자리면 Vector2.ZERO (무작위 흔들림)
+func hit_direction(step: PerformanceStep) -> Vector2:
+	var from: UnitToken = _tokens.get(step.actor)
+	if from == null:
+		return Vector2.ZERO
+	var sum := Vector2.ZERO
+	var n := 0
+	for u in step.hit_targets():
+		var t: UnitToken = _tokens.get(u)
+		if t and u != step.actor:
+			sum += t.get_global_rect().get_center()
+			n += 1
+	if n == 0:
+		return Vector2.ZERO
+	var d := sum / n - from.get_global_rect().get_center()
+	return d.normalized() if d.length() > 0.001 else Vector2.ZERO
 
 
 ## 흔드는 도중에 화면이 닫히면(씬 전환·도주) 뷰포트가 어긋난 채로 남지 않게 되돌린다
 func _exit_tree() -> void:
-	if _screen_shake and _screen_shake.is_valid():
-		_screen_shake.kill()
+	var moved := false
+	for tw: Tween in [_screen_shake, _screen_push]:
+		if tw and tw.is_valid():
+			tw.kill()
+			moved = true
+	_shake_off = Vector2.ZERO
+	_push_off = Vector2.ZERO
+	if moved:
 		get_viewport().canvas_transform = Transform2D.IDENTITY
 
 

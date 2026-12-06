@@ -108,7 +108,9 @@ script = ExtResource("1_yhwbu")
 hit_shake = 30.0
 hitstop_time = 0.25
 hitstop_freeze = 0.1
+camera_push = 40.0
 knockback = 100.0
+shake_time = 0.3
 
 [node name="Home" type="Marker2D" parent="." unique_id=1714064167]
 

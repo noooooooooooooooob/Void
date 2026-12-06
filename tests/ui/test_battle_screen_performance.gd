@@ -552,6 +552,67 @@ func test_bigger_damage_bigger_number():
 	assert_almost_eq(s.number_scale(0, 45, false), 1.0, 0.001)
 	assert_almost_eq(s.number_scale(45, 45, true), (1.0 + s.big_number_boost) * s.crit_number_scale, 0.001)
 
+# 방향 있는 화면 흔들림 (2026-12-07, 설계 docs/superpowers/specs/2026-12-07-directional-shake-design.md)
+func test_directional_offset_shape():
+	var d := Vector2(1, 0)
+	assert_eq(BattleScreen.directional_offset(d, 10.0, 0.0, 0.0, 2.0, 0.2), Vector2(10, 0), "처음엔 공격 방향으로 세기만큼")
+	assert_almost_eq(BattleScreen.directional_offset(d, 10.0, 0.25, 0.0, 2.0, 0.2).x, -7.5, 0.01, "2번 왕복: 1/4 지점에서 되튐")
+	assert_almost_eq(BattleScreen.directional_offset(d, 10.0, 0.5, 0.0, 1.0, 0.2).x, -5.0, 0.01, "1번 왕복: 절반 지점에서 되튐")
+	assert_almost_eq(BattleScreen.directional_offset(d, 10.0, 1.0, 1.0, 2.0, 0.2).length(), 0.0, 0.01, "끝엔 제자리")
+	assert_almost_eq(absf(BattleScreen.directional_offset(d, 10.0, 0.0, 1.0, 2.0, 0.2).y), 2.0, 0.01, "옆 = 세기 × side")
+	assert_eq(BattleScreen.directional_offset(d, 10.0, 0.0, 1.0, 2.0, 0.0).y, 0.0, "side 0 이면 옆 떨림 없음")
+
+# 카메라 밀어 주기 (2026-12-07): 공격 방향으로 쏠렸다 돌아옴
+func test_push_offset_shape():
+	var d := Vector2(1, 0)
+	assert_eq(BattleScreen.push_offset(d, 40.0, 0.0), Vector2.ZERO)
+	assert_almost_eq(BattleScreen.push_offset(d, 40.0, 0.2).x, 40.0, 0.01, "앞 20% 에 끝까지")
+	var mid := BattleScreen.push_offset(d, 40.0, 0.6).x
+	assert_true(mid > 0.0 and mid < 40.0, "돌아오는 중")
+	assert_almost_eq(BattleScreen.push_offset(d, 40.0, 1.0).length(), 0.0, 0.01)
+
+func test_camera_push_moves_screen_toward_target():
+	var s := _screen(_data(45, null, _perf_with({"camera_push": 40.0, "hit_shake": 0.0})))
+	s.camera_push_time = 0.5
+	_use(s, "연출타격")
+	await wait_for_signal(_queue(s).hit, 1.0)
+	await wait_seconds(0.1)
+	assert_gt(s.get_viewport().canvas_transform.origin.x, 5.0, "오른쪽 적 쪽으로 쏠림")
+	await wait_seconds(0.6)
+	assert_eq(s.get_viewport().canvas_transform, Transform2D.IDENTITY)
+
+func test_camera_push_off_by_default():
+	var s := _screen(_data(45, null, _perf_with({"hit_shake": 0.0})))
+	assert_eq(s.camera_push, 0.0)
+	_use(s, "연출타격")
+	await wait_for_signal(_queue(s).hit, 1.0)
+	await wait_seconds(0.1)
+	assert_eq(s.get_viewport().canvas_transform, Transform2D.IDENTITY)
+
+func test_shake_shape_in_inspector():
+	var s := _screen()
+	# 값은 사용자가 씬 인스펙터에서 바꿈 — 항목이 있는지만 본다
+	assert_typeof(s.get(&"shake_cycles"), TYPE_FLOAT)
+	assert_typeof(s.get(&"shake_side"), TYPE_FLOAT)
+
+func test_hit_direction_from_actor_to_targets():
+	var s := _screen()
+	var got := []
+	_queue(s).hit.connect(func(st, _p): got.append(st))
+	_use(s, "연출타격")
+	await wait_for_signal(_queue(s).hit, 1.0)
+	assert_eq(got.size(), 1)
+	if got.size() == 1:
+		var step: PerformanceStep = got[0]
+		var d := s.hit_direction(step)
+		assert_almost_eq(d.length(), 1.0, 0.001)
+		assert_gt(d.x, 0.5, "아군이 오른쪽 적을 때림")
+
+func test_hit_direction_none_without_actor():
+	var s := _screen()
+	var step := PerformanceStep.new()
+	assert_eq(s.hit_direction(step), Vector2.ZERO)
+
 func test_kill_adds_extra_screen_shake_at_results():
 	var s := _screen(_data(10, null, _perf([[0.1, "show_results", []]], 0.3)))
 	s.hit_shake = 6.0

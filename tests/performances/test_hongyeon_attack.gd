@@ -90,3 +90,9 @@ func test_actor_has_afterimage():
 	var p: Node = load(SCENE).instantiate()
 	add_child_autofree(p)
 	assert_true(p.get_node("Actor/Afterimage") is AfterimageDriver)
+
+# 카메라 밀어 주기 (2026-12-07, 설계 docs/superpowers/specs/2026-12-07-directional-shake-design.md)
+func test_camera_push():
+	var p: CardPerformance = load(SCENE).instantiate()
+	add_child_autofree(p)
+	assert_almost_eq(p.camera_push, 40.0, 0.001)

@@ -43,12 +43,12 @@ const BATTLE_SCREEN := "res://Scenes/ui/battle_screen/battle_screen.tscn"
 ## 전투 화면(BattleScreen)에서 읽는 피격 반응 값 이름
 const REACTION_KEYS := [&"hit_shake", &"hit_unit_shake", &"shake_time", &"flash_color", &"flash_time",
 	&"knockback", &"knockback_return", &"hitstop_time", &"hitstop_speed", &"hit_sound", &"pitch_jitter",
-	&"crit_shake_boost", &"crit_hitstop_boost", &"hitstop_freeze"]
+	&"crit_shake_boost", &"crit_hitstop_boost", &"hitstop_freeze", &"shake_cycles", &"shake_side", &"camera_push", &"camera_push_time"]
 ## 연출 씬 루트(CardPerformance)에 카드별 값이 있으면 공통값 대신 쓰는 값
 ## (수치는 0 미만 = 공통값, 소리는 비면 공통값, 색은 알파 0 = 공통값 — 2026-11-21 부터 피격 반응 값 전부 카드별 가능.
 ##  치명타 배율은 공통값만)
 const OVERRIDE_KEYS := [&"hit_shake", &"hit_unit_shake", &"shake_time", &"flash_color", &"flash_time",
-	&"knockback", &"knockback_return", &"hitstop_time", &"hitstop_speed", &"hit_sound", &"pitch_jitter", &"hitstop_freeze"]
+	&"knockback", &"knockback_return", &"hitstop_time", &"hitstop_speed", &"hit_sound", &"pitch_jitter", &"hitstop_freeze", &"camera_push"]
 
 ## 원본 → 복제본으로 옮길 속성 (노드 종류 상관없이 있는 것만).
 ## 끝의 넷은 스머지(SmearDriver) 값 — 인스펙터에서 바꾸면 씬을 다시 열지 않아도 바로 보이게 (2026-11-25)
@@ -101,6 +101,10 @@ var _slow_speed := 1.0                 # 정지 뒤 슬로우모션 배속
 var _shake_until := 0                  # 화면 흔들림이 끝나는 시각 (msec)
 var _shake_strength := 0.0             # 화면 흔들림 세기 (픽셀)
 var _shake_ms := 1                     # 화면 흔들림 길이 (msec)
+var _shake_dir := Vector2.ZERO         # 화면 흔들림 방향 (공격 방향, 길이 1 — 2026-12-07)
+var _push_until := 0                   # 카메라 밀어 주기가 끝나는 시각 (msec)
+var _push_ms := 1                      # 카메라 밀어 주기 길이 (msec)
+var _push_dist := 0.0                  # 카메라 밀어 주기 거리 (px)
 @onready var _hit_sound: AudioStreamPlayer = %HitSound
 @onready var _crit_check: CheckBox = %CritCheck  # 켜면 결과 키 때 치명타 강조
 
@@ -531,7 +535,8 @@ func _source_time() -> float:
 
 ## 피격 반응 값: 연출 씬 루트의 카드별 값이 있으면 그것, 아니면 전투 화면 공통값
 func _reaction(key: StringName) -> Variant:
-	if _defaults.is_empty():
+	# 처음이거나, 코드가 바뀌어 새 이름이 생겼으면(독이 열린 채 스크립트 갱신) 다시 읽는다
+	if _defaults.is_empty() or not _defaults.has(key):
 		var bs: Node = load(BATTLE_SCREEN).instantiate()
 		for k in REACTION_KEYS:
 			_defaults[k] = bs.get(k)
@@ -673,11 +678,21 @@ func _draw_impact(on: bool) -> void:
 	_impact_back.visible = on
 
 
+## 공격 방향 (무대 기준, 길이 1): 복제 행위자 그림 → 적 그림. 둘 중 하나가 없으면 Vector2.ZERO
+func attack_direction() -> Vector2:
+	var actor := _mirror.get_node_or_null(^"Actor") as Node2D if _mirror else null
+	if actor == null or _enemy_sprite == null or not is_instance_valid(_enemy_sprite):
+		return Vector2.ZERO
+	var d := _enemy_sprite.global_position - actor.global_position
+	return d.normalized() if d.length() > 0.001 else Vector2.ZERO
+
+
 ## 화면(무대 World) 흔들림 시작: strength 픽셀, time 초
 func _start_screen_shake(strength: float, time: float) -> void:
 	_shake_strength = strength
 	_shake_ms = maxi(int(time * 1000.0), 1)
 	_shake_until = Time.get_ticks_msec() + _shake_ms
+	_shake_dir = attack_direction()
 
 
 ## 슬로우모션 시작: 연출 씬 AnimationPlayer 를 freeze 초 동안 0 배속으로 멈췄다가(2026-12-07) time 초 동안 speed 배속으로.
@@ -710,6 +725,10 @@ func _on_play_hit(ap: AnimationPlayer) -> void:
 		_hit_sound.play()
 	# 2. 화면 흔들림 (무대 World 를 흔든다)
 	_start_screen_shake(_reaction(&"hit_shake"), _reaction(&"shake_time"))
+	# 2-1. 카메라 밀어 주기 (공격 방향으로 쏠렸다 돌아옴, 2026-12-07)
+	_push_dist = _reaction(&"camera_push")
+	_push_ms = maxi(int(float(_reaction(&"camera_push_time")) * 1000.0), 1)
+	_push_until = Time.get_ticks_msec() + _push_ms
 	# 3. 히트스톱: 연출 씬 AnimationPlayer 를 hitstop_freeze 초 정지 → hitstop_speed 배속으로 hitstop_time 초 동안
 	_start_slowmo(ap, _reaction(&"hitstop_time"), _reaction(&"hitstop_speed"), _reaction(&"hitstop_freeze"))
 
@@ -961,8 +980,17 @@ func _set_world(x: Transform2D) -> void:
 	# 화면 흔들림: 남은 비율만큼 무작위로 (카메라 구도 위에 더함)
 	var left := _shake_until - Time.get_ticks_msec()
 	if left > 0 and _shake_strength > 0.0:
-		var a := _shake_strength * float(left) / float(_shake_ms)
-		_world.position += Vector2(randf_range(-a, a), randf_range(-a, a))
+		# 공격 방향으로 밀렸다 되튐 (게임 BattleScreen.directional_offset 과 같은 모양, 2026-12-07)
+		var t := 1.0 - float(left) / float(_shake_ms)
+		if _shake_dir != Vector2.ZERO:
+			_world.position += BattleScreen.directional_offset(_shake_dir, _shake_strength, t, randf_range(-1.0, 1.0), _reaction(&"shake_cycles"), _reaction(&"shake_side"))
+		else:
+			var a := _shake_strength * (1.0 - t)
+			_world.position += Vector2(randf_range(-a, a), randf_range(-a, a))
+	# 카메라 밀어 주기 (게임 BattleScreen.push_offset 과 같은 모양)
+	var p_left := _push_until - Time.get_ticks_msec()
+	if p_left > 0 and _push_dist > 0.0 and _shake_dir != Vector2.ZERO:
+		_world.position += BattleScreen.push_offset(_shake_dir, _push_dist, 1.0 - float(p_left) / float(_push_ms))
 	_world.rotation = x.get_rotation()
 	_world.scale = x.get_scale()
 
