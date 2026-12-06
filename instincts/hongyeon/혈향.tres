@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="InstinctData" format=3 uid="uid://c2nfyrsb432kq"]
+
+[ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="1_3tp4d"]
+[ext_resource type="Resource" uid="uid://c8ml73d8jcfhg" path="res://statuses/data/instinct_blood_scent.tres" id="2_didfu"]
+
+[resource]
+script = ExtResource("1_3tp4d")
+id = "blood_scent"
+display_name = "혈향"
+description = "출혈 걸린 적에게 주는 피해 +20%"
+build = "bleed"
+status = ExtResource("2_didfu")

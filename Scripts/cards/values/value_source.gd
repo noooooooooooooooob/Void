@@ -9,3 +9,9 @@ extends Resource
 ## 배율 값을 계산한다. ctx: 지금 실행 중인 효과·보정의 정보(EffectContext).
 func evaluate(_ctx: EffectContext) -> float:
 	return 1.0
+
+
+## 카드를 쓰기 전(손패 미리보기)에도 값을 알 수 있는지. false 면 미리보기에서 그 효과의 수치를 숨긴다.
+## 예) RecordedValue 는 앞 효과가 실행돼야 값이 생겨서, 미리보기 때는 늘 0 이라 false.
+func known_in_preview() -> bool:
+	return true

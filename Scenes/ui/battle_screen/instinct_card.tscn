@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://c6kxicqj3l3lq"]
+
+[ext_resource type="Script" uid="uid://b6yg41refud1w" path="res://Scripts/ui/instinct_card.gd" id="1_7bclb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7bclb"]
+resource_local_to_scene = true
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+bg_color = Color(0.984, 0.98, 0.969, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.5, 0.5, 0.56, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="InstinctCard" type="PanelContainer" unique_id=1805887829]
+custom_minimum_size = Vector2(300, 440)
+theme_override_styles/panel = SubResource("StyleBoxFlat_7bclb")
+script = ExtResource("1_7bclb")
+
+[node name="Box" type="VBoxContainer" parent="." unique_id=620968067]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Name" type="Label" parent="Box" unique_id=1326407518]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.105, 0.14, 1)
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+
+[node name="Build" type="Label" parent="Box" unique_id=803355926]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.105, 0.14, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="ArtBox" type="Control" parent="Box" unique_id=1627625152]
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ArtFallback" type="ColorRect" parent="Box/ArtBox" unique_id=1084667600]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Box/ArtBox" unique_id=1051488159]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Description" type="Label" parent="Box" unique_id=1198274585]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.11, 0.105, 0.14, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

@@ -9,8 +9,9 @@ extends RefCounted
 ##
 ## 격자 좌표: 편마다 따로인 격자의 Vector2i(열, 행). 열 0 = 뒤, 열 (그 편의 열 수 - 1) = 맨 앞(상대 쪽).
 ## 격자 크기는 전투마다 정한다. 행 수는 양쪽 공통, 열 수는 편마다 다를 수 있다. (기획 결정)
-## 아군·적 모두 같은 규칙이라, 광역 오프셋의 +x 는 항상 "앞쪽"이다.
-## (화면에서 아군은 왼쪽·적은 오른쪽에 그리는 것은 UI 의 몫)
+## (화면에서 아군은 왼쪽·적은 오른쪽에 그리는 것은 UI 의 몫 — 적 격자는 화면에서 좌우가 뒤집혀 보인다)
+## 광역 오프셋은 격자 좌표가 아니라 **화면 기준**(+x = 화면 오른쪽)이다. 웹 에디터의 5×5 칸을
+## 보이는 대로 그리면 되게 하려는 것 (2026-12-04 사용자 결정). 적 격자에 쓸 때만 x 를 뒤집는다 → area_targets
 
 ## 전투에 참여한 모든 유닛 (죽은 유닛도 남아 있고 alive 로 구분한다)
 var units: Array[BattleUnit] = []
@@ -92,6 +93,10 @@ func start_battle() -> void:
 	for u in units:
 		u.stamina = u.get_stat(BattleTypes.Stat.STAMINA)
 		u.block = 0
+		u.build_counts.clear()
+		u.pending_instinct_picks = 0
+		u.instinct_offers.clear()
+		u.picked_instincts.clear()
 		var gear := _equipment_statuses(u)
 		for inst in u.statuses.duplicate():
 			if not gear.has(inst.data):
@@ -206,6 +211,14 @@ func living_all() -> Array[BattleUnit]:
 # --- 덱 ---
 # 덱 규칙은 battle_deck.gd 에 있다. 여기는 다른 코드(효과, 적 행동)가 Battle 하나만 보고 쓸 수 있게 이어 주는 창구.
 
+## 키워드 id → 키워드 데이터 (keyword_dir 안에서 id 로 찾음). 없으면 null. 한 번 읽으면 keyword_cache 에 둔다.
+## 카드 사용(소멸 등)과 덱 섞기(개전)가 같이 쓴다.
+func keyword(id: String) -> KeywordData:
+	if not keyword_cache.has(id):
+		keyword_cache[id] = KeywordData.find(keyword_dir, id)
+	return keyword_cache[id]
+
+
 ## u 가 카드를 n 장 뽑는다. reshuffle = 덱이 비면 버린 더미를 섞어 채울지
 ## (드로우 페이즈 true, 행동 중 드로우 false). 자세한 규칙은 BattleDeck.draw.
 func draw(u: BattleUnit, n: int, reshuffle: bool = true) -> void:
@@ -318,12 +331,14 @@ func ranged_candidates(side: int) -> Array[BattleUnit]:
 
 ## 광역 대상: 기준 유닛(origin)의 칸에 오프셋들을 더한 칸의 유닛들.
 ## 기준 유닛이 있는 편의 격자 안에서만 찾고, 격자 밖·빈 칸은 무시한다. 범위가 비어 있으면 단일 대상.
+## 오프셋은 화면 기준이라, 화면에서 좌우가 뒤집혀 그려지는 적 격자에서는 x 를 뒤집어 더한다.
 func area_targets(origin: BattleUnit, area: Array[Vector2i]) -> Array[BattleUnit]:
 	if area.is_empty():
 		return [origin]
+	var flip := origin.side == BattleTypes.Side.ENEMY
 	var out: Array[BattleUnit] = []
 	for offset in area:
-		var cell := origin.cell + offset
+		var cell := origin.cell + (Vector2i(-offset.x, offset.y) if flip else offset)
 		if not in_grid(origin.side, cell):
 			continue
 		var u := unit_at(origin.side, cell)
@@ -389,10 +404,12 @@ func exile_card(u: BattleUnit, card: CardData) -> void:
 ## actor 는 null 일 수 있다: 상태로 생긴 피해(출혈 등)는 아무도 "준" 것이 아니다 → 스태미너 회복 없음.
 ## source 는 이벤트에 담길 출처, applier 는 상태로 생긴 피해일 때 그 상태를 건 유닛(이벤트에 기록만).
 ## crit 은 치명타였는지 — 이벤트에 표시만 한다 (화면 강조용, 수치는 부르는 쪽이 이미 반영).
-## 순서: 대신 맞기 → 피해 배율 → 방어도 → HP / 대상 스태미너 감소 / 준 쪽 스태미너 회복 / 이벤트 / 사망 / 흡혈
-func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = null, applier: BattleUnit = null, crit := false) -> void:
+## bonus 는 피해 배율 뒤·방어도 앞에 더하는 최종 피해 추가량 (피 터뜨리기, 홍연 1단계 2026-12-04).
+## 순서: 대신 맞기 → 피해 배율 → +bonus → 방어도 → HP / 대상 스태미너 감소 / 준 쪽 스태미너 회복 / 이벤트 / 사망 / 흡혈
+## 반환: 방어도 계산 전 최종 피해량 (이벤트·흡혈에 쓰는 값). 피해가 들어가지 않았으면 0.
+func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = null, applier: BattleUnit = null, crit := false, bonus := 0) -> int:
 	if amount <= 0 or target == null or not target.alive:
-		return
+		return 0
 
 	# 0. 대신 맞기: 상대의 공격이면 상태를 건 유닛이 대신 받는다. 이후 처리는 전부 대신 맞는 유닛 기준.
 	var guard := _guard_of(actor, target)
@@ -403,14 +420,18 @@ func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = n
 	# 0-1. 피해 배율 (버프 상태 설계 2026-12-02): 주는 쪽(약화·광폭) 합과 받는 쪽(보호·취약) 합을 각각 곱한다.
 	#      행위자가 없으면(상태로 생긴 피해) 주는 쪽은 1. 내림, 최소 1.
 	amount = damage_after_modifiers(actor, target, amount)
+	# 0-2. 최종 피해 추가 (피 터뜨리기): 배율을 다 곱한 뒤, 방어도 앞
+	amount += maxi(0, bonus)
 
 	# 1. 방어도가 먼저 막고, 남은 만큼 HP 가 깎인다.
 	var blocked := mini(target.block, amount)
 	target.block -= blocked
 	var undying := _undying_for(target, amount - blocked)
+	var hp_before := target.hp
 	target.hp -= amount - blocked if undying == null else target.hp - 1
+	var hp_damage := hp_before - target.hp
 	if undying:
-		change_stacks(target, undying.data.id, -1)
+		_death_prevented(target, undying)
 
 	# 2. 대상 스태미너는 막힌 양까지 포함한 전체 피해만큼 깎인다.
 	#    0 보다 컸다가 0 이 되는 순간에만 "스태미너 0" 처리를 한다 (이미 0 이면 다시 안 함).
@@ -430,15 +451,17 @@ func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = n
 	#    crit 은 화면 강조용 표시만 싣는다 (수치는 이미 amount 에 반영됨)
 	var dealt := BattleEvent.make(BattleTypes.Event.DAMAGE_DEALT, actor, target, amount, source, null, applier)
 	dealt.crit = crit
+	dealt.hp_damage = hp_damage
 	events.emit(dealt)
 	var taken := BattleEvent.make(BattleTypes.Event.DAMAGE_TAKEN, actor, target, amount, source, null, applier)
 	taken.crit = crit
+	taken.hp_damage = hp_damage
 	events.emit(taken)
 
-	# 5. 사망
+	# 5. 사망 (죽인 유닛 = 행위자. 상태 피해면 없음)
 	if target.alive and target.hp <= 0:
 		target.hp = 0
-		_on_unit_died(target)
+		_on_unit_died(target, actor)
 
 	# 6. 흡혈 (광폭 등): 행위자가 살아 있으면 준 피해의 lifesteal % 만큼 회복 (내림, 0 이면 없음).
 	#    상태로 생긴 피해는 행위자가 없으므로 흡혈 없음.
@@ -447,6 +470,7 @@ func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = n
 		if steal > 0:
 			var lifesteal_inst := _first_with_value(actor, &"lifesteal_percent")
 			heal(actor, steal, lifesteal_inst.data if lifesteal_inst else null)
+	return amount
 
 
 ## HP 가 loss 만큼 줄면 0 이 될 때 버티게 해 줄 불굴 상태 (prevents_death). 0 이 안 되거나 불굴이 없으면 null.
@@ -457,10 +481,26 @@ func _undying_for(target: BattleUnit, loss: int) -> StatusInstance:
 	return target.first_status_with(&"prevents_death")
 
 
+## 불굴이 버텨 줬을 때: DEATH_PREVENTED 를 먼저 내고(그 상태가 아직 붙어 있을 때 — 죽지 않는 심장이 반응하도록) 수치 −1.
+func _death_prevented(target: BattleUnit, undying: StatusInstance) -> void:
+	events.emit(BattleEvent.make(BattleTypes.Event.DEATH_PREVENTED, null, target, 0, undying.data))
+	change_stacks(target, undying.data.id, -1)
+
+
 ## 피해 배율을 적용한 피해량: amount × (1 + 행위자 주는 피해 % 합/100) × (1 + 대상 받는 피해 % 합/100), 내림, 최소 1.
 ## 행위자가 없으면 주는 쪽 배율은 1 (상태로 생긴 피해는 아무도 준 것이 아님).
 func damage_after_modifiers(actor: BattleUnit, target: BattleUnit, amount: int) -> int:
 	var dealt := actor.status_sum(&"damage_dealt_percent") if actor != null else 0.0
+	# 대상 상태별 주는 피해 % (충혈 — 출혈 걸린 적에게 +20%)
+	# 수치당 주는 피해 % (상처가 힘 — 수치 × 값, 홍연 3단계 2026-12-05)
+	if actor != null:
+		for inst in actor.statuses:
+			if not actor.rules_active(inst):
+				continue
+			var id: String = inst.data.bonus_vs_status_id
+			if id != "" and target.get_status(id) != null:
+				dealt += inst.data.bonus_vs_status_percent
+			dealt += inst.stacks * inst.data.damage_dealt_percent_per_stack
 	var taken := target.status_sum(&"damage_taken_percent")
 	if dealt == 0.0 and taken == 0.0:
 		return amount
@@ -502,7 +542,7 @@ func lose_hp(target: BattleUnit, amount: int, source = null) -> void:
 		lost = target.hp - 1
 	target.hp -= lost
 	if undying:
-		change_stacks(target, undying.data.id, -1)
+		_death_prevented(target, undying)
 	events.emit(BattleEvent.make(BattleTypes.Event.HP_LOST, null, target, lost, source))
 	if target.alive and target.hp <= 0:
 		_on_unit_died(target)
@@ -615,11 +655,8 @@ func use_item(item: ConsumableData, target: BattleUnit) -> bool:
 ## 새로 붙은 상태면 그 상태의 트리거들을 이벤트에 구독한다 (합칠 때는 다시 구독하지 않는다).
 ## 면역(blocks_debuffs): 디버프면 걸지 않고 면역 수치 −1, null 반환, STATUS_APPLIED 없음 (이미 걸린 디버프의 수치 추가도 막음).
 func apply_status(target: BattleUnit, status: StatusData, stacks: int, applier: BattleUnit) -> StatusInstance:
-	if status.tag == BattleTypes.StatusTag.DEBUFF:
-		var immune := target.first_status_with(&"blocks_debuffs")
-		if immune:
-			change_stacks(target, immune.data.id, -1)
-			return null
+	if debuff_blocked(target, status):
+		return null
 	var is_new := target.get_status(status.id) == null
 	var inst := target.add_status(status, stacks, applier)
 	if is_new:
@@ -627,6 +664,18 @@ func apply_status(target: BattleUnit, status: StatusData, stacks: int, applier: 
 	events.emit(BattleEvent.make(BattleTypes.Event.STATUS_APPLIED, applier, target, stacks, status))
 	_refresh_speeds()
 	return inst
+
+
+## 디버프를 면역이 막는지 확인하고, 막으면 면역 수치를 1 쓴다 (CLAUDE.md: 면역은 디버프 수치 추가도 막음).
+## 디버프가 아니거나 면역이 없으면 false. 예) apply_status, 수치 2배(ModifyStacksEffect.double)
+func debuff_blocked(target: BattleUnit, status: StatusData) -> bool:
+	if status.tag != BattleTypes.StatusTag.DEBUFF:
+		return false
+	var immune := target.first_status_with(&"blocks_debuffs")
+	if immune == null:
+		return false
+	change_stacks(target, immune.data.id, -1)
+	return true
 
 
 ## target 의 상태 수치를 delta 만큼 바꾼다. 그 결과 사라지면 STATUS_REMOVED 발행.
@@ -704,6 +753,16 @@ func _on_trigger(e: BattleEvent, inst: StatusInstance, trigger: StatusTrigger) -
 	if trigger.source_attack_type != "":
 		if not (e.source is CardData and e.source.attack_type == trigger.source_attack_type):
 			return
+	# 분류 필터: 출처가 그 분류의 카드일 때만 (예: 송곳니는 공격 카드에만)
+	if trigger.source_category != "":
+		if not (e.source is CardData and e.source.category == trigger.source_category):
+			return
+	# HP 피해만: 방어도에 다 막힌 피해에는 반응하지 않는다 (혈안 코인, 홍연 2단계 2026-12-05)
+	if trigger.only_hp_damage and e.hp_damage <= 0:
+		return
+	# 카드만: 출처가 카드인 이벤트에만 (반격·상태 피해 제외)
+	if trigger.only_card_source and not (e.source is CardData):
+		return
 	var ctx := EffectContext.new()
 	ctx.battle = self
 	ctx.actor = null
@@ -724,13 +783,90 @@ func _refresh_speeds() -> void:
 		events.emit(BattleEvent.make(BattleTypes.Event.TURN_ORDER_CHANGED))
 
 
+# --- 본능 고르기 (홍연 3단계 2026-12-05) ---
+# 레벨업이 대기만 남기고(queue_instinct_pick), 화면이 후보를 보여 주고(instinct_offers), 고르면 상태를 건다(pick_instinct).
+
+## 아직 안 고른 본능들 (풀 − 고른 것)
+func _remaining_instincts(u: BattleUnit) -> Array[InstinctData]:
+	var out: Array[InstinctData] = []
+	for d in u.data.instincts:
+		if d and not u.picked_instincts.has(d):
+			out.append(d)
+	return out
+
+
+## 레벨업으로 고르기 1번을 남긴다. 풀이 비었거나 남은 본능이 없으면 아무것도 안 한다.
+## 적은 고르기 화면이 없으므로 바로 무작위로 고른다.
+func queue_instinct_pick(u: BattleUnit) -> void:
+	if _remaining_instincts(u).size() <= u.pending_instinct_picks:
+		return
+	u.pending_instinct_picks += 1
+	if u.side == BattleTypes.Side.ENEMY:
+		var offers := instinct_offers(u)
+		pick_instinct(u, rng.randi_range(0, offers.size() - 1))
+
+
+## 지금 고르기의 후보 (대기가 없으면 빈 배열). 처음 부를 때 굴리고, 고를 때까지 같은 후보를 돌려준다.
+func instinct_offers(u: BattleUnit) -> Array[InstinctData]:
+	if u.pending_instinct_picks <= 0:
+		return []
+	if u.instinct_offers.is_empty():
+		u.instinct_offers = _roll_instinct_offers(u)
+	return u.instinct_offers
+
+
+## 후보 굴리기 (전투 rng — 같은 시드면 같은 후보). 최대 3장, 겹치지 않게.
+## 1장은 이번 전투에서 가장 많이 쓴 카드 빌드의 본능 (동률이면 그중 무작위 빌드), 나머지는 남은 본능 전체에서 무작위.
+## 쓴 카드가 없거나 그 빌드의 본능이 남아 있지 않으면 전부 무작위. (사용자 결정 2026-12-05: 레벨별 깊이 제한 없음)
+func _roll_instinct_offers(u: BattleUnit) -> Array[InstinctData]:
+	var left := _remaining_instincts(u)
+	var out: Array[InstinctData] = []
+	# 1. 가장 많이 쓴 빌드
+	var best := 0
+	var tops: Array[String] = []
+	for b in u.build_counts:
+		var n: int = u.build_counts[b]
+		if n > best:
+			best = n
+			tops = [b]
+		elif n == best and n > 0:
+			tops.append(b)
+	if not tops.is_empty():
+		var build := tops[rng.randi_range(0, tops.size() - 1)]
+		var match_build := left.filter(func(d): return d.build == build)
+		if not match_build.is_empty():
+			var pick: InstinctData = match_build[rng.randi_range(0, match_build.size() - 1)]
+			out.append(pick)
+			left.erase(pick)
+	# 2. 나머지는 무작위로 채움
+	while out.size() < 3 and not left.is_empty():
+		out.append(left.pop_at(rng.randi_range(0, left.size() - 1)))
+	return out
+
+
+## 후보 index 를 고른다: 그 본능의 상태를 주인에게 걸고(건 유닛 = 주인), 고른 목록에 넣고, 대기 −1, 후보를 비운다.
+## 대기가 없거나 index 가 범위 밖이면 false.
+func pick_instinct(u: BattleUnit, index: int) -> bool:
+	var offers := instinct_offers(u)
+	if index < 0 or index >= offers.size():
+		return false
+	var chosen := offers[index]
+	u.picked_instincts.append(chosen)
+	u.pending_instinct_picks -= 1
+	u.instinct_offers = []
+	if chosen.status:
+		apply_status(u, chosen.status, chosen.stacks, u)
+	return true
+
+
 # --- 사망 ---
 
 ## 유닛이 죽었을 때 공통 처리: 남은 행동을 순서에서 빼고, 한쪽이 전멸했으면 전투 종료(한 번만).
-func _on_unit_died(u: BattleUnit) -> void:
+## killer: 죽인 유닛 (UNIT_DIED 의 actor — 굶주림 "적을 쓰러뜨리면", 홍연 3단계). 상태 피해·HP 감소면 null.
+func _on_unit_died(u: BattleUnit, killer: BattleUnit = null) -> void:
 	u.alive = false
 	turn_order.remove(u)
-	events.emit(BattleEvent.make(BattleTypes.Event.UNIT_DIED, null, u))
+	events.emit(BattleEvent.make(BattleTypes.Event.UNIT_DIED, killer, u))
 	var w := winner()
 	if w != -1 and not _ended:
 		_ended = true

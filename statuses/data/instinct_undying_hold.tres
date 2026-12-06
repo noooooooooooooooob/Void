@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://c5dyutlmt1jkn"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_6e87v"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_wqf18"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_1x04h"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_80sfg"]
+[ext_resource type="Script" uid="uid://c22ayt561tw3d" path="res://Scripts/cards/effects/remove_status_effect.gd" id="5_ynbmu"]
+
+[sub_resource type="Resource" id="Resource_f14v8"]
+script = ExtResource("5_ynbmu")
+status_id = "instinct_undying_hold"
+target = 2
+
+[sub_resource type="Resource" id="Resource_lky8x"]
+script = ExtResource("3_1x04h")
+event = 4
+filter = 1
+effects = Array[ExtResource("4_80sfg")]([SubResource("Resource_f14v8")])
+
+[resource]
+script = ExtResource("2_wqf18")
+id = "instinct_undying_hold"
+display_name = "버티는 심장"
+description = "다음 내 차례가 올 때까지 HP 가 1 아래로 내려가지 않는다"
+uses_stacks = false
+triggers = Array[ExtResource("3_1x04h")]([SubResource("Resource_lky8x")])
+prevents_death = true

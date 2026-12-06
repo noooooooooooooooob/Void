@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://c844dltqq8q7v"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_3dji3"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_30jw8"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_u84rs"]
+
+[resource]
+script = ExtResource("2_30jw8")
+id = "instinct_taste_of_blood"
+display_name = "피의 맛"
+description = "광폭 기준이 40%에서 60%로 오른다"
+uses_stacks = false

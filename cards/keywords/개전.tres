@@ -2,9 +2,14 @@
 
 [ext_resource type="Script" uid="uid://6o5cnx55818b" path="res://Scripts/cards/keyword_data.gd" id="1_dy45a"]
 [ext_resource type="Script" uid="uid://diwqjbi2s724l" path="res://Scripts/cards/keyword_rules/keyword_rule.gd" id="1_wp1x8"]
+[ext_resource type="Script" uid="uid://cb0in3hn0pcrb" path="res://Scripts/cards/keyword_rules/deck_top_rule.gd" id="2_bvagi"]
+
+[sub_resource type="Resource" id="Resource_chup1"]
+script = ExtResource("2_bvagi")
 
 [resource]
 script = ExtResource("1_dy45a")
 id = "d22dskk3ouqo23i46ahj"
 name_ko = "개전"
 description_ko = "덱 셔플 or 처음 시작시 덱 맨 위에 올라가는 카드"
+rules = Array[ExtResource("1_wp1x8")]([SubResource("Resource_chup1")])

@@ -233,3 +233,68 @@ func test_status_cost_preview_records_fixed_amount():
 	var ctx := battle.card_play.card_context(me, _card())
 	_status_cost("blood", 2).preview(ctx)
 	assert_eq(ctx.values.get("consumed:blood"), 2)
+
+
+# --- 홍연 1단계 (2026-12-04): HP 소모 비용 ---
+
+func _hp_card(amount: int) -> CardData:
+	var c := CardData.new()
+	c.attack_type = "self"
+	c.sp = 0
+	var cost := HpCost.new()
+	cost.amount = amount
+	c.costs = [cost] as Array[CardCost]
+	me.hand.append(c)
+	return c
+
+func test_hp_cost_blocks_when_hp_not_above_amount():
+	me.hp = 10
+	assert_eq(battle.can_play(me, _hp_card(10)), "cost")
+	me.hp = 11
+	assert_eq(battle.can_play(me, _hp_card(10)), "")
+
+func test_hp_cost_loses_hp_not_damage():
+	var events := []
+	for t in [Ev.HP_LOST, Ev.DAMAGE_TAKEN]:
+		battle.events.subscribe(t, func(e): events.append(e.type))
+	me.hp = 50
+	me.block = 20
+	assert_true(battle.play_card(me, _hp_card(10)))
+	assert_eq([me.hp, me.block], [40, 20])
+	assert_eq(events, [Ev.HP_LOST])
+
+func test_hp_cost_triggers_frenzy_threshold():
+	battle.apply_status(me, load("res://statuses/data/blood_lust.tres"), 1, me)
+	me.hp = 45
+	battle.play_card(me, _hp_card(10))
+	assert_not_null(me.get_status("frenzy"))
+
+# --- 빌드 세기 (홍연 3단계 2026-12-05) ---
+
+func test_play_counts_card_build():
+	var bleed := _card()
+	bleed.build = "bleed"
+	var plain := _card()
+	me.sp = 10
+	battle.play_card(me, _in_hand(bleed))
+	battle.play_card(me, _in_hand(bleed))
+	battle.play_card(me, _in_hand(plain))
+	assert_eq(me.build_counts, {"bleed": 2})
+
+func test_play_counts_replacement_card_build():
+	var original := _card()
+	original.build = "bleed"
+	var replaced := _card()
+	replaced.build = "frenzy"
+	var st := Fixture.status("swap", false)
+	st.replacements = {original: replaced}
+	battle.apply_status(me, st, 0, me)
+	battle.play_card(me, _in_hand(original))
+	assert_eq(me.build_counts, {"frenzy": 1})
+
+func test_start_battle_clears_build_counts():
+	var c := _card()
+	c.build = "bleed"
+	battle.play_card(me, _in_hand(c))
+	battle.start_battle()
+	assert_eq(me.build_counts, {})

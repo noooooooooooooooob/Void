@@ -283,3 +283,81 @@ func test_immune_blocks_stack_increase():
 	battle.apply_status(target, _debuff("bleed"), 2, attacker)
 	assert_eq(target.stacks_of("bleed"), 3)
 	assert_eq(target.stacks_of("immune"), 1)
+
+
+# --- 최종 피해 추가 (홍연 1단계 2026-12-04, 피 터뜨리기) ---
+
+func test_bonus_added_after_percent_modifiers_before_block():
+	battle.apply_status(attacker, _st("frenzy", &"damage_dealt_percent", 20.0), 1, attacker)
+	target.block = 10
+	var dealt := battle.apply_damage(attacker, target, 60, null, null, false, 6)
+	assert_eq(dealt, 78)  # 60 × 1.2 = 72, + 6 = 78
+	assert_eq(target.block, 0)
+	assert_eq(target.hp, 100 - 68)
+	assert_eq(log.filter(func(e): return e.type == Ev.DAMAGE_DEALT)[0].amount, 78)
+
+func test_apply_damage_returns_final_amount():
+	assert_eq(battle.apply_damage(attacker, target, 30), 30)
+
+func test_apply_damage_returns_zero_on_dead_target():
+	target.alive = false
+	assert_eq(battle.apply_damage(attacker, target, 10), 0)
+
+# --- 혈안 2단계 (2026-12-05): 대상 상태별 주는 피해 % (충혈) ---
+
+func test_bonus_vs_status_only_when_target_has_it():
+	var st := Fixture.status("chung", false)
+	st.bonus_vs_status_id = "bleed"
+	st.bonus_vs_status_percent = 20
+	attacker.add_status(st, 0, attacker)
+	assert_eq(battle.damage_after_modifiers(attacker, target, 100), 100)
+	target.add_status(Fixture.status("bleed"), 3, attacker)
+	assert_eq(battle.damage_after_modifiers(attacker, target, 100), 120)
+	assert_eq(battle.damage_after_modifiers(null, target, 100), 100)
+
+# --- 홍연 3단계 범용 칸 (2026-12-05) ---
+
+func test_damage_dealt_per_stack():
+	var st := Fixture.status("wound")
+	st.damage_dealt_percent_per_stack = 10
+	battle.apply_status(attacker, st, 3, attacker)
+	battle.apply_damage(attacker, target, 50)
+	assert_eq(target.hp, 100 - 65)
+
+func test_requires_status_gates_rule_fields():
+	var beast := Fixture.status("beast", false)
+	beast.damage_taken_percent = -20
+	beast.requires_status_id = "frenzy"
+	battle.apply_status(target, beast, 0, target)
+	battle.apply_damage(attacker, target, 50)
+	assert_eq(target.hp, 50)
+	battle.apply_status(target, Fixture.status("frenzy"), 1, target)
+	battle.apply_damage(attacker, target, 50)
+	assert_eq(target.hp, 10)
+
+# --- 죽인 유닛·불굴 발동 (홍연 3단계 2026-12-05) ---
+
+func test_unit_died_actor_is_killer():
+	battle.apply_damage(attacker, target, 500, CardData.new())
+	var died: Array = log.filter(func(e): return e.type == Ev.UNIT_DIED)
+	assert_eq(died[0].actor, attacker)
+
+func test_unit_died_from_status_damage_has_no_killer():
+	battle.apply_damage(null, target, 500, Fixture.status("bleed"), attacker)
+	var died: Array = log.filter(func(e): return e.type == Ev.UNIT_DIED)
+	assert_null(died[0].actor)
+
+func test_death_prevented_event_before_stacks_drop():
+	battle.apply_status(target, _undying(), 1, target)
+	var seen := []
+	battle.events.subscribe(Ev.DEATH_PREVENTED, func(e): seen.append([e.target, e.source.id, target.get_status("undying") != null]))
+	battle.apply_damage(attacker, target, 500)
+	assert_eq(seen, [[target, "undying", true]])
+	assert_eq(target.hp, 1)
+
+func test_death_prevented_event_on_hp_loss():
+	battle.apply_status(target, _undying(), 1, target)
+	var seen := []
+	battle.events.subscribe(Ev.DEATH_PREVENTED, func(e): seen.append(target.get_status("undying") != null))
+	battle.lose_hp(target, 500)
+	assert_eq(seen, [true])

@@ -28,6 +28,7 @@ func _init(owner_battle) -> void:
 func prepare(u: BattleUnit) -> void:
 	u.deck = u.run_deck.duplicate()
 	shuffle(u.deck)
+	_raise_deck_top(u)
 	u.hand.clear()
 	u.discard.clear()
 	u.exiled.clear()
@@ -46,6 +47,7 @@ func draw(u: BattleUnit, n: int, reshuffle: bool = true) -> void:
 			u.deck = u.discard.duplicate()
 			u.discard.clear()
 			shuffle(u.deck)
+			_raise_deck_top(u)
 		var c: CardData = u.deck.pop_front()
 		u.hand.append(c)
 		battle.events.emit(BattleEvent.make(BattleTypes.Event.CARD_DRAWN, u, null, 0, null, c))
@@ -69,3 +71,30 @@ func shuffle(arr: Array) -> void:
 		var tmp = arr[i]
 		arr[i] = arr[j]
 		arr[j] = tmp
+
+
+## 개전 (홍연 1단계 2026-12-04): 섞은 직후, 키워드 규칙이 goes_on_top() 인 카드를 덱 맨 위(먼저 뽑히는 앞쪽)로.
+## 여러 장이면 섞인 순서를 그대로 두고 앞으로 모은다. 나머지 카드의 순서도 그대로.
+func _raise_deck_top(u: BattleUnit) -> void:
+	var top: Array[CardData] = []
+	var rest: Array[CardData] = []
+	for c in u.deck:
+		if _goes_on_top(c):
+			top.append(c)
+		else:
+			rest.append(c)
+	if top.is_empty():
+		return
+	u.deck = top + rest
+
+
+## 카드에 붙은 키워드 중 하나라도 "덱 맨 위로" 규칙이 있는지
+func _goes_on_top(c: CardData) -> bool:
+	for id in c.keywords:
+		var kw: KeywordData = battle.keyword(id)
+		if kw == null:
+			continue
+		for rule in kw.rules:
+			if rule and rule.goes_on_top():
+				return true
+	return false

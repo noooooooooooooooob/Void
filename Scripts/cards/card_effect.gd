@@ -36,6 +36,12 @@ func resolve_targets(ctx: EffectContext) -> Array[BattleUnit]:
 		BattleTypes.Target.EVENT_ACTOR:
 			# 트리거를 일으킨 이벤트의 행위자 (예: 반격 — 나를 때린 유닛)
 			raw = [ctx.event.actor] if ctx.event and ctx.event.actor is BattleUnit else []
+		BattleTypes.Target.SELF_AND_TARGETS:
+			# 행위자 + 카드 대상, 겹치면 한 번 (잠꼬대 — 홍연과 지정한 아군)
+			raw = [ctx.actor]
+			for u in ctx.targets:
+				if not raw.has(u):
+					raw.append(u)
 	var out: Array[BattleUnit] = []
 	for u in raw:
 		if u != null and u.alive:
@@ -52,6 +58,11 @@ func preview_amount(_ctx: EffectContext) -> int:
 # --- 하위 효과들이 같이 쓰는 계산 (설계 문서 4.4, 기획 결정) ---
 
 ## 배율 값. 비어 있으면 1. 효과는 배율이 0 이하이면 아무것도 하지 않는다.
+## 미리보기에서 이 배율을 알 수 없는지 (그러면 preview_amount 는 -1 을 돌려 수치를 숨긴다).
+func preview_unknown(multiplier: ValueSource) -> bool:
+	return multiplier != null and not multiplier.known_in_preview()
+
+
 func scale_of(ctx: EffectContext, multiplier: ValueSource) -> float:
 	return multiplier.evaluate(ctx) if multiplier else 1.0
 

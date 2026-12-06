@@ -337,6 +337,9 @@ func test_real_test_battle_plays_through_with_hongyeon_and_bram():
 			continue
 		var hero: BattleUnit = s.session.active
 		acted[hero.data.display_name] = true
+		# 혈안 레벨업 → 본능 고르기 (홍연 3단계): 고르기 전엔 행동이 막힌다
+		while s.session.pick_pending():
+			s.session.pick_instinct(0)
 		for card in hero.hand.duplicate():
 			var targets: Array[BattleUnit] = s.session.targets_for(card)
 			if not targets.is_empty():

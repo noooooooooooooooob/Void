@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://bwohnuoj6d7pu"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_tm3td"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_a7ytn"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_45q5u"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_lavsg"]
+[ext_resource type="Script" uid="uid://dad2j14vp834v" path="res://Scripts/cards/values/stack_count_value.gd" id="5_sx52d"]
+[ext_resource type="Script" uid="uid://cqxwuf5rg0o6d" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="6_giqre"]
+
+[sub_resource type="Resource" id="Resource_avvjk"]
+script = ExtResource("5_sx52d")
+status_id = "boiling_blood"
+
+[sub_resource type="Resource" id="Resource_y61pw"]
+script = ExtResource("6_giqre")
+status_id = "boiling_blood"
+delta = -1
+multiplier = SubResource("Resource_avvjk")
+target = 2
+
+[sub_resource type="Resource" id="Resource_1l64j"]
+script = ExtResource("3_45q5u")
+filter = 1
+effects = Array[ExtResource("4_lavsg")]([SubResource("Resource_y61pw")])
+
+[resource]
+script = ExtResource("2_a7ytn")
+id = "boiling_blood"
+display_name = "들끓는 피"
+description = "이번 차례 동안 카드 피해 +수치"
+triggers = Array[ExtResource("3_45q5u")]([SubResource("Resource_1l64j")])
+card_damage_bonus_per_stack = 1.0

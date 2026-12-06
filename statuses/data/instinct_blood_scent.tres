@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://c8ml73d8jcfhg"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_tk1ip"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_g512i"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_mjra4"]
+
+[resource]
+script = ExtResource("2_g512i")
+id = "instinct_blood_scent"
+display_name = "혈향"
+description = "출혈 걸린 적에게 주는 피해 +20%"
+uses_stacks = false
+bonus_vs_status_id = "bleed"
+bonus_vs_status_percent = 20.0

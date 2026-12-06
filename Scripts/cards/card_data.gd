@@ -31,7 +31,7 @@ extends Resource
 ## ally   아군: 아군 아무나(자신 포함)
 ## self   자신: 대상 지정 없이 즉시 사용
 @export_enum("melee", "ranged", "ally", "self") var attack_type: String = "melee"
-## 광역 범위: 기준 유닛에서의 칸 오프셋 목록 (x = 앞쪽이 +, y = 행, 각각 −2..2). 비어 있으면 단일 대상.
+## 광역 범위: 기준 유닛에서의 칸 오프셋 목록 (화면 기준: x = 화면 오른쪽이 +, y = 행, 각각 −2..2 — 웹 에디터 5×5 를 보이는 대로). 비어 있으면 단일 대상.
 @export var area: Array[Vector2i] = []
 ## 키워드 id 목록. 이름·설명은 cards/keywords/ 안의 KeywordData 에 있다 (KeywordData.find 로 id 로 찾음).
 @export var keywords: PackedStringArray = []
@@ -41,6 +41,10 @@ extends Resource
 @export var upgrades: Array[CardData] = []
 
 @export_group("Godot")
+## 빌드 분류 (홍연 3단계 2026-12-05, 사용자 결정: 웹 에디터엔 없고 Godot 담당 칸 — 카드 가져오기가 덮어쓰지 않음).
+## none 없음(세지 않음) / bleed 출혈 / frenzy 광폭 / survival 생존 / link 연계 / common 공용.
+## 전투에서 쓴 카드의 빌드를 세어, 본능 고르기 후보 1장을 "가장 많이 쓴 빌드"에서 뽑는다.
+@export_enum("none", "bleed", "frenzy", "survival", "link", "common") var build: String = "none"
 ## 추가 비용 (SP 외). 예: 상태 수치 소모(StatusCost). 모두 지불할 수 있어야 카드를 쓸 수 있다.
 @export var costs: Array[CardCost] = []
 ## 사용 조건. 예: 특정 상태 수치 이상(HasStatusCondition). 모두 만족해야 카드를 쓸 수 있다.

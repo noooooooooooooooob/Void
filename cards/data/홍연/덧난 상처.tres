@@ -1,0 +1,87 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://btxxlnuxbejh0"]
+
+[ext_resource type="Script" uid="uid://b62ah8q6oubwm" path="res://Scripts/cards/card_condition.gd" id="1_4cynn"]
+[ext_resource type="Script" uid="uid://dr8coel3mswww" path="res://Scripts/cards/card_cost.gd" id="2_8s85d"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="3_aj1xx"]
+[ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="4_4y1mb"]
+[ext_resource type="Script" uid="uid://cqxwuf5rg0o6d" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="4_tl815"]
+[ext_resource type="Script" uid="uid://dtjli7ufk8b1m" path="res://Scripts/cards/values/recorded_value.gd" id="6_fharg"]
+[ext_resource type="Script" uid="uid://c7o0uvntceaq8" path="res://Scripts/cards/effects/block_effect.gd" id="7_s7nbm"]
+
+[sub_resource type="Resource" id="Resource_ibiu0"]
+script = ExtResource("4_tl815")
+status_id = "bleed"
+double = true
+
+[sub_resource type="Resource" id="Resource_bo42l"]
+script = ExtResource("4_tl815")
+status_id = "bleed"
+double = true
+
+[sub_resource type="Resource" id="Resource_tl815"]
+script = ExtResource("4_4y1mb")
+name_ko = "곪은 상처"
+description_ko = "대상의 출혈 수치 2배"
+sp = 0
+category = "skill"
+attack_type = "ranged"
+keywords = PackedStringArray()
+build = "bleed"
+effects = Array[ExtResource("3_aj1xx")]([SubResource("Resource_bo42l")])
+
+[sub_resource type="Resource" id="Resource_uu7fi"]
+script = ExtResource("4_tl815")
+status_id = "bleed"
+double = true
+
+[sub_resource type="Resource" id="Resource_fharg"]
+script = ExtResource("4_4y1mb")
+name_ko = "번지는 상처"
+description_ko = "대상과 상하좌우 1칸 적의 출혈 수치 2배"
+sp = 2
+category = "skill"
+attack_type = "ranged"
+area = Array[Vector2i]([Vector2i(0, -1), Vector2i(-1, 0), Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1)])
+keywords = PackedStringArray()
+build = "bleed"
+effects = Array[ExtResource("3_aj1xx")]([SubResource("Resource_uu7fi")])
+
+[sub_resource type="Resource" id="Resource_prxsa"]
+script = ExtResource("4_tl815")
+status_id = "bleed"
+double = true
+
+[sub_resource type="Resource" id="Resource_oonfx"]
+script = ExtResource("6_fharg")
+key = "added:bleed"
+
+[sub_resource type="Resource" id="Resource_e1yaq"]
+script = ExtResource("7_s7nbm")
+use_flat = true
+flat = 1
+multiplier = SubResource("Resource_oonfx")
+target = 1
+
+[sub_resource type="Resource" id="Resource_s7nbm"]
+script = ExtResource("4_4y1mb")
+name_ko = "딱지"
+description_ko = "대상의 출혈 수치 2배
+늘어난 수치만큼 쉴드 획득"
+category = "skill"
+attack_type = "ranged"
+keywords = PackedStringArray()
+build = "survival"
+effects = Array[ExtResource("3_aj1xx")]([SubResource("Resource_prxsa"), SubResource("Resource_e1yaq")])
+
+[resource]
+script = ExtResource("4_4y1mb")
+id = "hy2-festering"
+deck_id = "tydpjpjfjg3c55m1gsr5"
+name_ko = "덧난 상처"
+description_ko = "대상의 출혈 수치 2배"
+category = "skill"
+attack_type = "ranged"
+keywords = PackedStringArray()
+upgrades = Array[ExtResource("4_4y1mb")]([SubResource("Resource_tl815"), SubResource("Resource_fharg"), SubResource("Resource_s7nbm")])
+build = "bleed"
+effects = Array[ExtResource("3_aj1xx")]([SubResource("Resource_ibiu0")])

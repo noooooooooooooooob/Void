@@ -1,0 +1,93 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://c2r4d8gss643w"]
+
+[ext_resource type="Script" uid="uid://b62ah8q6oubwm" path="res://Scripts/cards/card_condition.gd" id="1_8lmak"]
+[ext_resource type="Script" uid="uid://dr8coel3mswww" path="res://Scripts/cards/card_cost.gd" id="2_e7rpd"]
+[ext_resource type="Script" uid="uid://bnh0ympppx7jt" path="res://Scripts/cards/conditions/has_status_condition.gd" id="2_fmx2y"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="3_xih61"]
+[ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="4_6l057"]
+[ext_resource type="Script" uid="uid://c5rd1rublc5ed" path="res://Scripts/cards/effects/apply_status_effect.gd" id="5_a87cs"]
+[ext_resource type="Resource" uid="uid://df6qsqg0x7obu" path="res://statuses/data/threshold_sp.tres" id="6_qv4os"]
+[ext_resource type="Resource" uid="uid://cku51q88fwlaa" path="res://statuses/data/threshold_bleed.tres" id="8_xjblf"]
+[ext_resource type="Resource" uid="uid://bcfcwmmkg55b0" path="res://statuses/data/threshold_guard.tres" id="9_0xvjp"]
+
+[sub_resource type="Resource" id="Resource_lhwmi"]
+script = ExtResource("2_fmx2y")
+status_id = "frenzy"
+
+[sub_resource type="Resource" id="Resource_2iccy"]
+script = ExtResource("5_a87cs")
+status = ExtResource("6_qv4os")
+target = 1
+
+[sub_resource type="Resource" id="Resource_p3wci"]
+script = ExtResource("5_a87cs")
+status = ExtResource("6_qv4os")
+target = 1
+
+[sub_resource type="Resource" id="Resource_e1tl6"]
+script = ExtResource("4_6l057")
+name_ko = "열린 문턱"
+description_ko = "이번 전투 동안 내 턴 시작 시 SP +1"
+category = "special"
+attack_type = "self"
+keywords = PackedStringArray("43vgq4le8g7ma4i9bc0u", "d22dskk3ouqo23i46ahj")
+build = "frenzy"
+effects = Array[ExtResource("3_xih61")]([SubResource("Resource_p3wci")])
+
+[sub_resource type="Resource" id="Resource_vqs3l"]
+script = ExtResource("2_fmx2y")
+status_id = "frenzy"
+
+[sub_resource type="Resource" id="Resource_piuk2"]
+script = ExtResource("5_a87cs")
+status = ExtResource("8_xjblf")
+target = 1
+
+[sub_resource type="Resource" id="Resource_fmx2y"]
+script = ExtResource("4_6l057")
+name_ko = "피의 문턱"
+description_ko = "광폭 상태일 때만 사용 가능
+이번 전투 동안 내 턴 시작 시 모든 적에게 출혈 2"
+sp = 2
+category = "special"
+attack_type = "self"
+keywords = PackedStringArray("43vgq4le8g7ma4i9bc0u", "d22dskk3ouqo23i46ahj")
+build = "bleed"
+conditions = Array[ExtResource("1_8lmak")]([SubResource("Resource_vqs3l")])
+effects = Array[ExtResource("3_xih61")]([SubResource("Resource_piuk2")])
+
+[sub_resource type="Resource" id="Resource_5psr8"]
+script = ExtResource("2_fmx2y")
+status_id = "frenzy"
+
+[sub_resource type="Resource" id="Resource_qprkk"]
+script = ExtResource("5_a87cs")
+status = ExtResource("9_0xvjp")
+target = 1
+
+[sub_resource type="Resource" id="Resource_a87cs"]
+script = ExtResource("4_6l057")
+name_ko = "버티는 문턱"
+description_ko = "광폭 상태일 때만 사용 가능
+이번 전투 동안 내 턴 시작 시 쉴드(방어력의 50%)"
+category = "special"
+attack_type = "self"
+keywords = PackedStringArray("43vgq4le8g7ma4i9bc0u", "d22dskk3ouqo23i46ahj")
+build = "survival"
+conditions = Array[ExtResource("1_8lmak")]([SubResource("Resource_5psr8")])
+effects = Array[ExtResource("3_xih61")]([SubResource("Resource_qprkk")])
+
+[resource]
+script = ExtResource("4_6l057")
+id = "hy2-threshold"
+deck_id = "tydpjpjfjg3c55m1gsr5"
+name_ko = "광기의 문턱"
+description_ko = "광폭 상태일 때만 사용 가능
+이번 전투 동안 내 턴 시작 시 SP +1"
+category = "special"
+attack_type = "self"
+keywords = PackedStringArray("43vgq4le8g7ma4i9bc0u", "d22dskk3ouqo23i46ahj")
+upgrades = Array[ExtResource("4_6l057")]([SubResource("Resource_e1tl6"), SubResource("Resource_fmx2y"), SubResource("Resource_a87cs")])
+build = "frenzy"
+conditions = Array[ExtResource("1_8lmak")]([SubResource("Resource_lhwmi")])
+effects = Array[ExtResource("3_xih61")]([SubResource("Resource_2iccy")])

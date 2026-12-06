@@ -10,6 +10,7 @@
 [sub_resource type="Resource" id="Resource_13cxa"]
 script = ExtResource("5_1awp2")
 status = ExtResource("6_v07xo")
+raise_status_id = "instinct_taste_of_blood"
 
 [sub_resource type="Resource" id="Resource_jsaua"]
 script = ExtResource("3_4xegu")

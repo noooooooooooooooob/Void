@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="InstinctData" format=3 uid="uid://313o15imk84l"]
+
+[ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="1_6ypg5"]
+[ext_resource type="Resource" uid="uid://biufvrlolxkjl" path="res://statuses/data/instinct_night_prowl.tres" id="2_d2stv"]
+
+[resource]
+script = ExtResource("1_6ypg5")
+id = "night_prowl"
+display_name = "야행"
+description = "이동력 +1. 이동한 뒤 첫 공격 피해 +20%"
+build = "link"
+status = ExtResource("2_d2stv")

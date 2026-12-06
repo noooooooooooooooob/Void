@@ -10,6 +10,11 @@ extends CardEffect
 @export var status: StatusData
 ## 문턱 (최대 HP 의 %). HP ≤ 최대 HP × hp_percent / 100 이면 붙인다. 예) 피의 갈망 40
 @export var hp_percent: float = 40.0
+## 문턱 올림 상태 id: 주인이 이 상태를 가지고 있으면 문턱 = raised_percent. 비우면 없음.
+## 예) 피의 맛: "instinct_taste_of_blood" → 광폭 기준 40% → 60% (홍연 3단계 2026-12-05)
+@export var raise_status_id: String = ""
+## 올림 상태가 있을 때의 문턱 (최대 HP 의 %)
+@export var raised_percent: float = 60.0
 
 
 func apply(ctx: EffectContext) -> void:
@@ -17,7 +22,10 @@ func apply(ctx: EffectContext) -> void:
 	if status == null or u == null or not u.alive or ctx.battle == null:
 		return
 	# 1. 문턱 아래인지: HP × 100 ≤ 최대 HP × % (소수 오차 없이 비교)
-	var low := u.hp * 100.0 <= u.get_stat(BattleTypes.Stat.HP) * hp_percent
+	var limit := hp_percent
+	if raise_status_id != "" and u.get_status(raise_status_id) != null:
+		limit = raised_percent
+	var low := u.hp * 100.0 <= u.get_stat(BattleTypes.Stat.HP) * limit
 	var has := u.get_status(status.id) != null
 	# 2. 바뀔 때만 붙이거나 뗀다
 	if low and not has:

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="InstinctData" format=3 uid="uid://dlcjkegju6fkn"]
+
+[ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="1_1gqjq"]
+[ext_resource type="Resource" uid="uid://c844dltqq8q7v" path="res://statuses/data/instinct_taste_of_blood.tres" id="2_pmod6"]
+
+[resource]
+script = ExtResource("1_1gqjq")
+id = "taste_of_blood"
+display_name = "피의 맛"
+description = "광폭 기준이 40%에서 60%로 오른다"
+build = "frenzy"
+status = ExtResource("2_pmod6")

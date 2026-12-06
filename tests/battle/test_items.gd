@@ -271,8 +271,8 @@ func test_item_used_event_once_for_picked_unit():
 func test_killing_last_enemies_with_item_wins():
 	var s := _started()
 	var foes := s.battle.living(E)
-	# 적A (3,1) 기준으로 적B (2,2) 는 (-1, 1)
-	var area: Array[Vector2i] = [Vector2i(0, 0), Vector2i(-1, 1)]
+	# 적A (3,1) 기준으로 적B (2,2) 는 화면에서 오른쪽 아래 → (1, 1) (적 격자는 좌우가 뒤집혀 보임)
+	var area: Array[Vector2i] = [Vector2i(0, 0), Vector2i(1, 1)]
 	s.inventory.add(_aimed(ConsumableData.Target.ENEMY, HP, -999, area))
 	watch_signals(s)
 	assert_true(s.use_item(0, foes[0]))

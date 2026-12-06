@@ -85,6 +85,10 @@ func play_card(u: BattleUnit, card: CardData, origin: BattleUnit = null) -> bool
 	for effect in eff.effects:
 		effect.apply(ctx)
 
+	# 3-1. 빌드 세기: 실제로 쓴 카드(대체·강화 반영)의 빌드 (본능 고르기 후보용, 홍연 3단계)
+	if eff.build != "none":
+		u.build_counts[eff.build] = int(u.build_counts.get(eff.build, 0)) + 1
+
 	# 4. 카드 이동: 원래 카드가 간다 (대체 카드가 아니라).
 	#    키워드 규칙(예: 소멸 → 사용 후 제외)이 먼저 카드를 옮길 기회를 갖고, 아무도 안 옮기면 버린 더미로.
 	u.hand.erase(card)
@@ -143,17 +147,10 @@ func exile_card(u: BattleUnit, card: CardData) -> void:
 ## 규칙 중 하나라도 카드(원래 카드 card)를 옮겼으면 true. 한 번 옮겨지면 나머지 규칙은 묻지 않는다.
 func _run_after_use_rules(ctx: EffectContext, eff: CardData, card: CardData) -> bool:
 	for id in eff.keywords:
-		var kw := _keyword(id)
+		var kw: KeywordData = battle.keyword(id)
 		if kw == null:
 			continue
 		for rule in kw.rules:
 			if rule and rule.after_use(ctx, card):
 				return true
 	return false
-
-
-## 키워드 id → 키워드 데이터 (keyword_dir 안에서 id 로 찾음). 없으면 null. 한 번 읽으면 캐시에 둔다.
-func _keyword(id: String) -> KeywordData:
-	if not battle.keyword_cache.has(id):
-		battle.keyword_cache[id] = KeywordData.find(battle.keyword_dir, id)
-	return battle.keyword_cache[id]

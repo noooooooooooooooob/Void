@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://jbl6ln04tors"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_j2hv6"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_qp4l6"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_hc1rq"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_nuj0g"]
+[ext_resource type="Script" uid="uid://clhux6ouuwy68" path="res://Scripts/cards/effects/gain_sp_effect.gd" id="5_dkj4f"]
+[ext_resource type="Script" uid="uid://piubhm5skpgw" path="res://Scripts/cards/effects/draw_effect.gd" id="6_4aw2a"]
+
+[sub_resource type="Resource" id="Resource_8bcbv"]
+script = ExtResource("5_dkj4f")
+amount = 2
+target = 2
+
+[sub_resource type="Resource" id="Resource_kky2u"]
+script = ExtResource("6_4aw2a")
+target = 2
+
+[sub_resource type="Resource" id="Resource_vk4g2"]
+script = ExtResource("3_hc1rq")
+event = 21
+filter = 1
+effects = Array[ExtResource("4_nuj0g")]([SubResource("Resource_8bcbv"), SubResource("Resource_kky2u")])
+
+[resource]
+script = ExtResource("2_qp4l6")
+id = "instinct_hunger"
+display_name = "굶주림"
+description = "적을 쓰러뜨리면 SP +2, 1장 드로우"
+uses_stacks = false
+triggers = Array[ExtResource("3_hc1rq")]([SubResource("Resource_vk4g2")])

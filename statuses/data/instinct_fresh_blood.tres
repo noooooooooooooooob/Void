@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://bt4qdt3xhwj0t"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_nvvrm"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_y0cgh"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_8nnho"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_6sdym"]
+[ext_resource type="Script" uid="uid://c5rd1rublc5ed" path="res://Scripts/cards/effects/apply_status_effect.gd" id="5_vvcro"]
+[ext_resource type="Resource" uid="uid://cyk6ri76lk4mm" path="res://statuses/data/blood.tres" id="6_3lxf1"]
+
+[sub_resource type="Resource" id="Resource_aynfe"]
+script = ExtResource("5_vvcro")
+status = ExtResource("6_3lxf1")
+target = 4
+
+[sub_resource type="Resource" id="Resource_l2itg"]
+script = ExtResource("3_8nnho")
+event = 7
+filter = 1
+effects = Array[ExtResource("4_6sdym")]([SubResource("Resource_aynfe")])
+
+[resource]
+script = ExtResource("2_y0cgh")
+id = "instinct_fresh_blood"
+display_name = "선혈"
+description = "엔드 페이즈 때마다 모든 적에게 출혈 1"
+uses_stacks = false
+triggers = Array[ExtResource("3_8nnho")]([SubResource("Resource_l2itg")])

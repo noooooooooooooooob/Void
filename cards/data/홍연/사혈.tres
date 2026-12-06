@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bjokcct5cm485"]
+
+[ext_resource type="Script" uid="uid://b62ah8q6oubwm" path="res://Scripts/cards/card_condition.gd" id="1_kdtua"]
+[ext_resource type="Script" uid="uid://dr8coel3mswww" path="res://Scripts/cards/card_cost.gd" id="2_ueyt6"]
+[ext_resource type="Script" uid="uid://b05mstnobgfpj" path="res://Scripts/cards/costs/hp_cost.gd" id="3_2b3mi"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="3_crr15"]
+[ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="4_5ty48"]
+[ext_resource type="Script" uid="uid://clhux6ouuwy68" path="res://Scripts/cards/effects/gain_sp_effect.gd" id="5_e0fcj"]
+[ext_resource type="Script" uid="uid://c20xkjptgjv78" path="res://Scripts/cards/effects/level_up_effect.gd" id="7_b4l5a"]
+[ext_resource type="Script" uid="uid://c5rd1rublc5ed" path="res://Scripts/cards/effects/apply_status_effect.gd" id="7_sivpc"]
+[ext_resource type="Resource" uid="uid://dbu2ye4sdmhk5" path="res://statuses/data/next_turn_sp.tres" id="8_b4l5a"]
+[ext_resource type="Script" uid="uid://pg262awtljoe" path="res://Scripts/cards/effects/level_step.gd" id="8_y2oj6"]
+
+[sub_resource type="Resource" id="Resource_y2oj6"]
+script = ExtResource("3_2b3mi")
+
+[sub_resource type="Resource" id="Resource_8rgah"]
+script = ExtResource("5_e0fcj")
+target = 1
+
+[sub_resource type="Resource" id="Resource_w3pw5"]
+script = ExtResource("3_2b3mi")
+amount = 5
+
+[sub_resource type="Resource" id="Resource_h1t32"]
+script = ExtResource("5_e0fcj")
+target = 1
+
+[sub_resource type="Resource" id="Resource_2b3mi"]
+script = ExtResource("4_5ty48")
+name_ko = "피를 쏟다"
+description_ko = "HP 5 소모. SP +1"
+sp = 0
+category = "skill"
+attack_type = "self"
+keywords = PackedStringArray()
+build = "frenzy"
+costs = Array[ExtResource("2_ueyt6")]([SubResource("Resource_w3pw5")])
+effects = Array[ExtResource("3_crr15")]([SubResource("Resource_h1t32")])
+
+[sub_resource type="Resource" id="Resource_1cu8m"]
+script = ExtResource("3_2b3mi")
+amount = 5
+
+[sub_resource type="Resource" id="Resource_rk5ee"]
+script = ExtResource("7_b4l5a")
+status_id = "blood_eye"
+free = true
+
+[sub_resource type="Resource" id="Resource_e0fcj"]
+script = ExtResource("4_5ty48")
+name_ko = "눈뜨는 피"
+description_ko = "HP 5 소모. 본능 레벨업."
+sp = 0
+category = "skill"
+attack_type = "self"
+keywords = PackedStringArray()
+build = "common"
+costs = Array[ExtResource("2_ueyt6")]([SubResource("Resource_1cu8m")])
+effects = Array[ExtResource("3_crr15")]([SubResource("Resource_rk5ee")])
+
+[sub_resource type="Resource" id="Resource_0q66i"]
+script = ExtResource("3_2b3mi")
+amount = 5
+
+[sub_resource type="Resource" id="Resource_qbtbe"]
+script = ExtResource("7_sivpc")
+status = ExtResource("8_b4l5a")
+
+[sub_resource type="Resource" id="Resource_sivpc"]
+script = ExtResource("4_5ty48")
+name_ko = "수혈"
+description_ko = "HP 5 소모. 아군 1명의 다음 턴 SP +1"
+sp = 0
+category = "skill"
+attack_type = "ally"
+keywords = PackedStringArray()
+build = "link"
+costs = Array[ExtResource("2_ueyt6")]([SubResource("Resource_0q66i")])
+effects = Array[ExtResource("3_crr15")]([SubResource("Resource_qbtbe")])
+
+[resource]
+script = ExtResource("4_5ty48")
+id = "hy2-bloodletting"
+deck_id = "tydpjpjfjg3c55m1gsr5"
+name_ko = "사혈"
+description_ko = "HP 10 소모. SP +1"
+sp = 0
+category = "skill"
+attack_type = "self"
+keywords = PackedStringArray()
+upgrades = Array[ExtResource("4_5ty48")]([SubResource("Resource_2b3mi"), SubResource("Resource_e0fcj"), SubResource("Resource_sivpc")])
+build = "common"
+costs = Array[ExtResource("2_ueyt6")]([SubResource("Resource_y2oj6")])
+effects = Array[ExtResource("3_crr15")]([SubResource("Resource_8rgah")])

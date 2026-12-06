@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://df6qsqg0x7obu"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_f6hwj"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_brcxk"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_qln4m"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_ksrd1"]
+[ext_resource type="Script" uid="uid://dad2j14vp834v" path="res://Scripts/cards/values/stack_count_value.gd" id="5_vilhf"]
+[ext_resource type="Script" uid="uid://clhux6ouuwy68" path="res://Scripts/cards/effects/gain_sp_effect.gd" id="6_iq6hl"]
+
+[sub_resource type="Resource" id="Resource_lrnkn"]
+script = ExtResource("5_vilhf")
+status_id = "threshold_sp"
+
+[sub_resource type="Resource" id="Resource_weunu"]
+script = ExtResource("6_iq6hl")
+multiplier = SubResource("Resource_lrnkn")
+target = 2
+
+[sub_resource type="Resource" id="Resource_px3om"]
+script = ExtResource("3_qln4m")
+event = 5
+filter = 1
+effects = Array[ExtResource("4_ksrd1")]([SubResource("Resource_weunu")])
+
+[resource]
+script = ExtResource("2_brcxk")
+id = "threshold_sp"
+display_name = "문턱: SP"
+description = "이번 전투 동안 내 차례 시작 시 SP +1 (수치만큼)"
+triggers = Array[ExtResource("3_qln4m")]([SubResource("Resource_px3om")])

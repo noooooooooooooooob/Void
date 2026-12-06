@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://twsd2nekatm6"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_8qlpu"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_4j80y"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_bfiw2"]
+
+[resource]
+script = ExtResource("2_4j80y")
+id = "instinct_enduring_beast"
+display_name = "버티는 짐승"
+description = "광폭 상태에서 받는 피해 -20%"
+uses_stacks = false
+damage_taken_percent = -20.0
+requires_status_id = "frenzy"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="InstinctData" format=3 uid="uid://cj8fe4thn8xin"]
+
+[ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="1_lbxh4"]
+[ext_resource type="Resource" uid="uid://8ui1cfixkkj2" path="res://statuses/data/instinct_bristling.tres" id="2_mrthk"]
+
+[resource]
+script = ExtResource("1_lbxh4")
+id = "bristling"
+display_name = "털 곤두섬"
+description = "공격을 받으면 ATK 30%로 반격"
+build = "survival"
+status = ExtResource("2_mrthk")

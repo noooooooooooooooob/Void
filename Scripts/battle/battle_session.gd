@@ -102,7 +102,7 @@ func step_enemy() -> void:
 
 ## 지금 아군이 card 를 쓴다 (원거리·아군 카드는 origin 지정). 아군 차례가 아니면 false.
 func play(card: CardData, origin: BattleUnit = null) -> bool:
-	if active == null or _finished:
+	if active == null or _finished or pick_pending():
 		return false
 	var ok := battle.play_card(active, card, origin)
 	if ok:
@@ -114,7 +114,7 @@ func play(card: CardData, origin: BattleUnit = null) -> bool:
 
 ## 지금 아군을 cell 로 옮긴다 (이동력만큼). 아군 차례가 아니거나 못 가면 false.
 func move(cell: Vector2i) -> bool:
-	if active == null or _finished:
+	if active == null or _finished or pick_pending():
 		return false
 	var ok := battle.move_unit(active, cell)
 	if ok:
@@ -126,7 +126,7 @@ func move(cell: Vector2i) -> bool:
 
 ## 아군 차례를 끝낸다 (엔드 페이즈 → 손패 전부 버림) → 다음 차례.
 func end_player_turn() -> void:
-	if active == null or _finished:
+	if active == null or _finished or pick_pending():
 		return
 	var u := active
 	active = null
@@ -152,7 +152,7 @@ func item_targets(item: ConsumableData) -> Array[BattleUnit]:
 ## 가방의 index 칸 아이템을 target 에게 쓴다. 아군 차례가 아니거나 칸·대상이 맞지 않으면 false (가방 그대로).
 ## 성공하면 가방에서 그 칸을 뺀다. 비용 없음 (SP·행동을 쓰지 않음).
 func use_item(index: int, target: BattleUnit) -> bool:
-	if active == null or _finished:
+	if active == null or _finished or pick_pending():
 		return false
 	if index < 0 or index >= inventory.items.size():
 		return false
@@ -162,6 +162,31 @@ func use_item(index: int, target: BattleUnit) -> bool:
 	changed.emit()
 	if not _check_end():
 		_pass_if_dead()
+	return true
+
+
+# --- 본능 고르기 (홍연 3단계 2026-12-05) ---
+# 레벨업이 남긴 고르기 대기가 있으면 카드·이동·아이템·차례 끝내기를 막는다 (화면만이 아니라 로직에서도).
+
+## 지금 아군 차례 유닛에게 본능 고르기 대기가 있는지
+func pick_pending() -> bool:
+	return active != null and not _finished and active.pending_instinct_picks > 0
+
+
+## 지금 고르기의 후보 (대기가 없으면 빈 배열). 고를 때까지 같은 후보.
+func instinct_offers() -> Array[InstinctData]:
+	if not pick_pending():
+		return []
+	return battle.instinct_offers(active)
+
+
+## 후보 index 를 고른다. 성공하면 changed. 대기가 없거나 index 가 틀리면 false.
+func pick_instinct(index: int) -> bool:
+	if not pick_pending():
+		return false
+	if not battle.pick_instinct(active, index):
+		return false
+	changed.emit()
 	return true
 
 

@@ -477,3 +477,111 @@ func test_heal_does_nothing_at_zero_hp():
 	b.hp = 0
 	battle.heal(b, 10)
 	assert_eq(b.hp, 0)
+
+# --- 혈안 2단계 (2026-12-05): 피해 이벤트의 HP 피해량, HP 피해만·카드만 필터 ---
+
+func _count_status(event: int, filter: int) -> StatusTrigger:
+	var m := ModifyStacksEffect.new()
+	m.status_id = "count"
+	m.delta = 1
+	m.target = T.OWNER
+	return _trigger(event, filter, [m])
+
+func test_hp_damage_on_damage_events():
+	b.block = 3
+	var seen := []
+	battle.events.subscribe(Ev.DAMAGE_TAKEN, func(e): seen.append([e.amount, e.hp_damage]))
+	battle.apply_damage(a, b, 10)
+	assert_eq(seen, [[10, 7]])
+
+func test_hp_damage_with_undying():
+	var st := Fixture.status("undying")
+	st.prevents_death = true
+	b.add_status(st, 1, b)
+	b.hp = 5
+	var seen := []
+	battle.events.subscribe(Ev.DAMAGE_TAKEN, func(e): seen.append(e.hp_damage))
+	battle.apply_damage(a, b, 50)
+	assert_eq(seen, [4])
+
+func test_only_hp_damage_filter_skips_fully_blocked():
+	var st := Fixture.status("count")
+	var t := _count_status(Ev.DAMAGE_TAKEN, F.OWNER_IS_TARGET)
+	t.only_hp_damage = true
+	st.triggers.assign([t])
+	battle.apply_status(b, st, 1, b)
+	b.block = 100
+	battle.apply_damage(a, b, 10)
+	assert_eq(b.stacks_of("count"), 1)
+	b.block = 0
+	battle.apply_damage(a, b, 10)
+	assert_eq(b.stacks_of("count"), 2)
+
+func test_only_card_source_filter():
+	var st := Fixture.status("count")
+	var t := _count_status(Ev.DAMAGE_DEALT, F.OWNER_IS_ACTOR)
+	t.only_card_source = true
+	st.triggers.assign([t])
+	battle.apply_status(a, st, 1, a)
+	battle.apply_damage(a, b, 5, Fixture.status("counter"))
+	assert_eq(a.stacks_of("count"), 1)
+	battle.apply_damage(a, b, 5, CardData.new())
+	assert_eq(a.stacks_of("count"), 2)
+
+# --- 홍연 3단계 범용 칸 (2026-12-05) ---
+
+func _mark_effect(id: String) -> ApplyStatusEffect:
+	var ap := ApplyStatusEffect.new()
+	ap.status = Fixture.status(id)
+	ap.stacks = 1
+	ap.target = T.OWNER
+	return ap
+
+func _card_of(category: String) -> CardData:
+	var c := CardData.new()
+	c.category = category
+	return c
+
+func test_trigger_source_category_filters_cards():
+	var t := _trigger(Ev.DAMAGE_TAKEN, F.OWNER_IS_TARGET, [_mark_effect("hit")])
+	t.source_category = "attack"
+	var st := Fixture.status("watch", false)
+	st.triggers.assign([t])
+	battle.apply_status(b, st, 0, b)
+	battle.apply_damage(a, b, 5, _card_of("attack"))
+	battle.apply_damage(a, b, 5, _card_of("skill"))
+	battle.apply_damage(null, b, 5, Fixture.status("bleed"))
+	assert_eq(b.stacks_of("hit"), 1)
+
+func test_max_stacks_caps_apply():
+	var st := Fixture.status("cap")
+	st.max_stacks = 5
+	battle.apply_status(a, st, 3, a)
+	battle.apply_status(a, st, 4, a)
+	assert_eq(a.stacks_of("cap"), 5)
+
+func test_remove_status_effect():
+	var st := Fixture.status("gone", false)
+	battle.apply_status(a, st, 0, a)
+	var removed := []
+	battle.events.subscribe(Ev.STATUS_REMOVED, func(e): removed.append(e.source.id))
+	var eff := RemoveStatusEffect.new()
+	eff.status_id = "gone"
+	eff.target = T.OWNER
+	var ctx := EffectContext.new()
+	ctx.battle = battle
+	ctx.owner = a
+	eff.apply(ctx)
+	assert_null(a.get_status("gone"))
+	assert_eq(removed, ["gone"])
+
+func test_threshold_raised_by_status():
+	var lust := _blood_lust()
+	var eff: HpThresholdStatusEffect = lust.triggers[0].effects[0]
+	eff.raise_status_id = "taste"
+	eff.raised_percent = 60
+	battle.apply_status(a, lust, 0, a)
+	battle.lose_hp(a, 50)
+	assert_null(a.get_status("frenzy"), "HP 50% — 문턱 40% 위")
+	battle.apply_status(a, Fixture.status("taste", false), 0, a)
+	assert_not_null(a.get_status("frenzy"), "올림 상태 → 문턱 60%")

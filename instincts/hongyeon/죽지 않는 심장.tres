@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="InstinctData" format=3 uid="uid://cmhlmny267lwf"]
+
+[ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="1_v3k2r"]
+[ext_resource type="Resource" uid="uid://befj3t6y6tb4s" path="res://statuses/data/instinct_undying_heart.tres" id="2_5j56i"]
+
+[resource]
+script = ExtResource("1_v3k2r")
+id = "undying_heart"
+display_name = "죽지 않는 심장"
+description = "전투당 1회, HP가 0이 되면 1로 버티고 다음 홍연의 턴이 올 때까지 HP가 1 아래로 내려가지 않음"
+build = "frenzy"
+status = ExtResource("2_5j56i")
+stacks = 1

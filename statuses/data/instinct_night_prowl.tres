@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://biufvrlolxkjl"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_lhjuu"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_8fffp"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_cn4tj"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_ce51d"]
+[ext_resource type="Script" uid="uid://c5rd1rublc5ed" path="res://Scripts/cards/effects/apply_status_effect.gd" id="5_3oase"]
+[ext_resource type="Resource" uid="uid://umqe8uf2xyqx" path="res://statuses/data/instinct_night_prowl_ready.tres" id="6_irq6h"]
+
+[sub_resource type="Resource" id="Resource_dsham"]
+script = ExtResource("1_lhjuu")
+stat = 5
+kind = 1
+amount = 1.0
+
+[sub_resource type="Resource" id="Resource_4jmpi"]
+script = ExtResource("5_3oase")
+status = ExtResource("6_irq6h")
+target = 2
+
+[sub_resource type="Resource" id="Resource_46ag7"]
+script = ExtResource("3_cn4tj")
+event = 20
+filter = 1
+effects = Array[ExtResource("4_ce51d")]([SubResource("Resource_4jmpi")])
+
+[resource]
+script = ExtResource("2_8fffp")
+id = "instinct_night_prowl"
+display_name = "야행"
+description = "이동력 +1. 이동한 뒤 첫 공격 피해 +20%"
+uses_stacks = false
+triggers = Array[ExtResource("3_cn4tj")]([SubResource("Resource_46ag7")])
+modifiers = Array[ExtResource("1_lhjuu")]([SubResource("Resource_dsham")])

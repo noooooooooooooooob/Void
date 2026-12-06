@@ -1,0 +1,192 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://bs7gidwik6tuw"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_u4u2q"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_1wqnb"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_2kksd"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_gjb5m"]
+[ext_resource type="Script" uid="uid://c20xkjptgjv78" path="res://Scripts/cards/effects/level_up_effect.gd" id="5_yqej7"]
+[ext_resource type="Script" uid="uid://pg262awtljoe" path="res://Scripts/cards/effects/level_step.gd" id="6_8qyr3"]
+[ext_resource type="Resource" uid="uid://c5un84yy0u5mk" path="res://statuses/data/mimong.tres" id="7_ha6ce"]
+[ext_resource type="Resource" uid="uid://dl3tqatbiwo7l" path="res://statuses/data/bangae.tres" id="8_tqnu6"]
+[ext_resource type="Resource" uid="uid://k1u82j64bmhx" path="res://statuses/data/gaean.tres" id="9_hnms7"]
+[ext_resource type="Resource" uid="uid://o2brpujmm1ib" path="res://statuses/data/chunghyeol.tres" id="10_fjjlu"]
+[ext_resource type="Resource" uid="uid://bhrtj6u7xrv8t" path="res://statuses/data/hyeoran.tres" id="11_x4hov"]
+[ext_resource type="Script" uid="uid://b62ah8q6oubwm" path="res://Scripts/cards/card_condition.gd" id="12_1qwt3"]
+[ext_resource type="Script" uid="uid://bvtvjl04amm7p" path="res://Scripts/cards/conditions/level_below_condition.gd" id="13_ssxpk"]
+[ext_resource type="Script" uid="uid://cqxwuf5rg0o6d" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="14_f05ju"]
+[ext_resource type="Script" uid="uid://qpoi5nbu362n" path="res://Scripts/cards/effects/conditional_effect.gd" id="15_2usqu"]
+[ext_resource type="Script" uid="uid://bnh0ympppx7jt" path="res://Scripts/cards/conditions/has_status_condition.gd" id="16_thln7"]
+
+[sub_resource type="Resource" id="Resource_2vl3q"]
+script = ExtResource("6_8qyr3")
+line = "미몽 — 차례 끝에 방어도(방어 50%), 이동 −1"
+apply = Array[ExtResource("2_1wqnb")]([ExtResource("7_ha6ce")])
+
+[sub_resource type="Resource" id="Resource_5o4sg"]
+script = ExtResource("6_8qyr3")
+line = "반개 — 공격 +10%"
+coins_needed = 3
+apply = Array[ExtResource("2_1wqnb")]([ExtResource("8_tqnu6")])
+remove_ids = Array[String](["mimong"])
+
+[sub_resource type="Resource" id="Resource_hdxgf"]
+script = ExtResource("6_8qyr3")
+line = "개안 — 이동 +1"
+coins_needed = 4
+apply = Array[ExtResource("2_1wqnb")]([ExtResource("9_hnms7")])
+
+[sub_resource type="Resource" id="Resource_pehns"]
+script = ExtResource("6_8qyr3")
+line = "충혈 — 출혈 걸린 적에게 주는 피해 +20%"
+coins_needed = 5
+apply = Array[ExtResource("2_1wqnb")]([ExtResource("10_fjjlu")])
+
+[sub_resource type="Resource" id="Resource_1c3ko"]
+script = ExtResource("6_8qyr3")
+line = "혈안 — 라운드마다 차례 +1, 내 차례 시작마다 최대 HP 5% 잃음"
+coins_needed = 6
+apply = Array[ExtResource("2_1wqnb")]([ExtResource("11_x4hov")])
+
+[sub_resource type="Resource" id="Resource_10v4r"]
+script = ExtResource("5_yqej7")
+status_id = "blood_eye"
+start = true
+steps = Array[ExtResource("6_8qyr3")]([SubResource("Resource_2vl3q"), SubResource("Resource_5o4sg"), SubResource("Resource_hdxgf"), SubResource("Resource_pehns"), SubResource("Resource_1c3ko")])
+
+[sub_resource type="Resource" id="Resource_21e6b"]
+script = ExtResource("3_2kksd")
+event = 0
+effects = Array[ExtResource("4_gjb5m")]([SubResource("Resource_10v4r")])
+
+[sub_resource type="Resource" id="Resource_a0tb3"]
+script = ExtResource("5_yqej7")
+status_id = "blood_eye"
+steps = Array[ExtResource("6_8qyr3")]([SubResource("Resource_2vl3q"), SubResource("Resource_5o4sg"), SubResource("Resource_hdxgf"), SubResource("Resource_pehns"), SubResource("Resource_1c3ko")])
+
+[sub_resource type="Resource" id="Resource_v1b0o"]
+script = ExtResource("3_2kksd")
+event = 5
+filter = 1
+effects = Array[ExtResource("4_gjb5m")]([SubResource("Resource_a0tb3")])
+
+[sub_resource type="Resource" id="Resource_nhmyj"]
+script = ExtResource("13_ssxpk")
+status_id = "blood_eye"
+below = 4
+
+[sub_resource type="Resource" id="Resource_wlgk4"]
+script = ExtResource("14_f05ju")
+status_id = "blood_eye"
+target = 2
+
+[sub_resource type="Resource" id="Resource_1bn1f"]
+script = ExtResource("15_2usqu")
+conditions = Array[ExtResource("12_1qwt3")]([SubResource("Resource_nhmyj")])
+effects = Array[ExtResource("4_gjb5m")]([SubResource("Resource_wlgk4")])
+
+[sub_resource type="Resource" id="Resource_j8u7u"]
+script = ExtResource("16_thln7")
+of = 1
+status_id = "frenzy"
+
+[sub_resource type="Resource" id="Resource_70n80"]
+script = ExtResource("14_f05ju")
+status_id = "blood_eye"
+target = 2
+
+[sub_resource type="Resource" id="Resource_cbknf"]
+script = ExtResource("15_2usqu")
+conditions = Array[ExtResource("12_1qwt3")]([SubResource("Resource_nhmyj"), SubResource("Resource_j8u7u")])
+effects = Array[ExtResource("4_gjb5m")]([SubResource("Resource_70n80")])
+
+[sub_resource type="Resource" id="Resource_44aui"]
+script = ExtResource("3_2kksd")
+event = 13
+filter = 1
+only_hp_damage = true
+only_card_source = true
+effects = Array[ExtResource("4_gjb5m")]([SubResource("Resource_1bn1f"), SubResource("Resource_cbknf")])
+
+[sub_resource type="Resource" id="Resource_ie22m"]
+script = ExtResource("13_ssxpk")
+status_id = "blood_eye"
+below = 4
+
+[sub_resource type="Resource" id="Resource_gmnfv"]
+script = ExtResource("14_f05ju")
+status_id = "blood_eye"
+target = 2
+
+[sub_resource type="Resource" id="Resource_41etk"]
+script = ExtResource("15_2usqu")
+conditions = Array[ExtResource("12_1qwt3")]([SubResource("Resource_ie22m")])
+effects = Array[ExtResource("4_gjb5m")]([SubResource("Resource_gmnfv")])
+
+[sub_resource type="Resource" id="Resource_pisjr"]
+script = ExtResource("16_thln7")
+of = 1
+status_id = "frenzy"
+
+[sub_resource type="Resource" id="Resource_osrx8"]
+script = ExtResource("14_f05ju")
+status_id = "blood_eye"
+target = 2
+
+[sub_resource type="Resource" id="Resource_qburj"]
+script = ExtResource("15_2usqu")
+conditions = Array[ExtResource("12_1qwt3")]([SubResource("Resource_ie22m"), SubResource("Resource_pisjr")])
+effects = Array[ExtResource("4_gjb5m")]([SubResource("Resource_osrx8")])
+
+[sub_resource type="Resource" id="Resource_v5dnv"]
+script = ExtResource("3_2kksd")
+event = 14
+filter = 2
+only_hp_damage = true
+effects = Array[ExtResource("4_gjb5m")]([SubResource("Resource_41etk"), SubResource("Resource_qburj")])
+
+[sub_resource type="Resource" id="Resource_u1w1e"]
+script = ExtResource("13_ssxpk")
+status_id = "blood_eye"
+below = 4
+
+[sub_resource type="Resource" id="Resource_3pvbo"]
+script = ExtResource("14_f05ju")
+status_id = "blood_eye"
+target = 2
+
+[sub_resource type="Resource" id="Resource_nlarb"]
+script = ExtResource("15_2usqu")
+conditions = Array[ExtResource("12_1qwt3")]([SubResource("Resource_u1w1e")])
+effects = Array[ExtResource("4_gjb5m")]([SubResource("Resource_3pvbo")])
+
+[sub_resource type="Resource" id="Resource_11jdx"]
+script = ExtResource("16_thln7")
+of = 1
+status_id = "frenzy"
+
+[sub_resource type="Resource" id="Resource_cm03a"]
+script = ExtResource("14_f05ju")
+status_id = "blood_eye"
+target = 2
+
+[sub_resource type="Resource" id="Resource_rtala"]
+script = ExtResource("15_2usqu")
+conditions = Array[ExtResource("12_1qwt3")]([SubResource("Resource_u1w1e"), SubResource("Resource_11jdx")])
+effects = Array[ExtResource("4_gjb5m")]([SubResource("Resource_cm03a")])
+
+[sub_resource type="Resource" id="Resource_e7ov1"]
+script = ExtResource("3_2kksd")
+event = 14
+filter = 3
+source_status_id = "bleed"
+only_hp_damage = true
+effects = Array[ExtResource("4_gjb5m")]([SubResource("Resource_nlarb"), SubResource("Resource_rtala")])
+
+[resource]
+script = ExtResource("2_1wqnb")
+id = "blood_eye"
+display_name = "혈안"
+description = "본능 코인(수치)이 쌓이면 내 차례 시작에 레벨업 (코인 3→4→5→6). 레벨은 전투마다 0 부터.
+코인: 카드로 HP 피해를 줌 / HP 피해를 받음 / 내가 건 출혈이 HP 피해를 줌 — 한 번마다 +1, 광폭이면 +1 더. 레벨 4 면 안 쌓임"
+tag = 2
+triggers = Array[ExtResource("3_2kksd")]([SubResource("Resource_21e6b"), SubResource("Resource_v1b0o"), SubResource("Resource_44aui"), SubResource("Resource_v5dnv"), SubResource("Resource_e7ov1")])

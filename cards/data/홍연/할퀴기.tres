@@ -4,13 +4,101 @@
 [ext_resource type="Script" uid="uid://dr8coel3mswww" path="res://Scripts/cards/card_cost.gd" id="2_bxwqf"]
 [ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="3_m0non"]
 [ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="4_1v828"]
+[ext_resource type="Script" uid="uid://bubrtaft5lcun" path="res://Scripts/cards/effects/damage_effect.gd" id="4_yd3oy"]
+[ext_resource type="Script" uid="uid://c5rd1rublc5ed" path="res://Scripts/cards/effects/apply_status_effect.gd" id="5_ixc4c"]
+[ext_resource type="Resource" uid="uid://cyk6ri76lk4mm" path="res://statuses/data/blood.tres" id="6_3sc4f"]
+[ext_resource type="Script" uid="uid://bnh0ympppx7jt" path="res://Scripts/cards/conditions/has_status_condition.gd" id="8_fnykp"]
+[ext_resource type="Script" uid="uid://qpoi5nbu362n" path="res://Scripts/cards/effects/conditional_effect.gd" id="9_nmmxu"]
+
+[sub_resource type="Resource" id="Resource_1oarr"]
+script = ExtResource("4_yd3oy")
+percent = 60.0
+
+[sub_resource type="Resource" id="Resource_wfgma"]
+script = ExtResource("5_ixc4c")
+status = ExtResource("6_3sc4f")
+stacks = 3
+
+[sub_resource type="Resource" id="Resource_5705i"]
+script = ExtResource("4_yd3oy")
+percent = 50.0
+
+[sub_resource type="Resource" id="Resource_yxip6"]
+script = ExtResource("5_ixc4c")
+status = ExtResource("6_3sc4f")
+stacks = 5
+
+[sub_resource type="Resource" id="Resource_1dkv1"]
+script = ExtResource("4_1v828")
+name_ko = "깊은 할퀴기"
+description_ko = "대상 1명에게 ATK 50%, 출혈 5"
+keywords = PackedStringArray()
+build = "bleed"
+effects = Array[ExtResource("3_m0non")]([SubResource("Resource_5705i"), SubResource("Resource_yxip6")])
+
+[sub_resource type="Resource" id="Resource_g6s4d"]
+script = ExtResource("4_yd3oy")
+percent = 40.0
+
+[sub_resource type="Resource" id="Resource_fxglj"]
+script = ExtResource("5_ixc4c")
+status = ExtResource("6_3sc4f")
+stacks = 3
+
+[sub_resource type="Resource" id="Resource_0naf0"]
+script = ExtResource("4_1v828")
+name_ko = "피보라"
+description_ko = "대상과 상하좌우 1칸의 적에게 ATK 40%, 출혈 3"
+area = Array[Vector2i]([Vector2i(0, -1), Vector2i(-1, 0), Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1)])
+keywords = PackedStringArray()
+build = "bleed"
+effects = Array[ExtResource("3_m0non")]([SubResource("Resource_g6s4d"), SubResource("Resource_fxglj")])
+
+[sub_resource type="Resource" id="Resource_nblml"]
+script = ExtResource("4_yd3oy")
+percent = 60.0
+
+[sub_resource type="Resource" id="Resource_hj5oe"]
+script = ExtResource("5_ixc4c")
+status = ExtResource("6_3sc4f")
+stacks = 3
+
+[sub_resource type="Resource" id="Resource_yiuuf"]
+script = ExtResource("8_fnykp")
+status_id = "frenzy"
+
+[sub_resource type="Resource" id="Resource_ewujh"]
+script = ExtResource("4_yd3oy")
+percent = 60.0
+
+[sub_resource type="Resource" id="Resource_pwmid"]
+script = ExtResource("5_ixc4c")
+status = ExtResource("6_3sc4f")
+stacks = 3
+
+[sub_resource type="Resource" id="Resource_dmiuu"]
+script = ExtResource("9_nmmxu")
+conditions = Array[ExtResource("1_srh24")]([SubResource("Resource_yiuuf")])
+effects = Array[ExtResource("3_m0non")]([SubResource("Resource_ewujh"), SubResource("Resource_pwmid")])
+
+[sub_resource type="Resource" id="Resource_snk4q"]
+script = ExtResource("4_1v828")
+name_ko = "광포한 할퀴기"
+description_ko = "대상과 그 뒤 1칸에 ATK 60%, 출혈 3
+광폭이면 2회 공격"
+area = Array[Vector2i]([Vector2i(0, 0), Vector2i(1, 0)])
+keywords = PackedStringArray()
+build = "frenzy"
+effects = Array[ExtResource("3_m0non")]([SubResource("Resource_nblml"), SubResource("Resource_hj5oe"), SubResource("Resource_dmiuu")])
 
 [resource]
 script = ExtResource("4_1v828")
-id = "c3kbiqtz9jd15vysmoku"
-deck_id = "yosts0edamxi6ct05ezs"
+id = "hy2-scratch"
+deck_id = "tydpjpjfjg3c55m1gsr5"
 name_ko = "할퀴기"
-description_ko = "자신의 HP 비율(0% ~ 100%) 에 비례하여 (ATK 150% ~ 50 %)으로 공격"
-sp = 2
-area = Array[Vector2i]([Vector2i(0, -1), Vector2i(0, 0), Vector2i(0, 1)])
+description_ko = "대상과 그 뒤 1칸에 ATK 60%, 출혈 3"
+area = Array[Vector2i]([Vector2i(0, 0), Vector2i(1, 0)])
 keywords = PackedStringArray()
+upgrades = Array[ExtResource("4_1v828")]([SubResource("Resource_1dkv1"), SubResource("Resource_0naf0"), SubResource("Resource_snk4q")])
+build = "bleed"
+effects = Array[ExtResource("3_m0non")]([SubResource("Resource_1oarr"), SubResource("Resource_wfgma")])

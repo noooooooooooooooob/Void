@@ -277,8 +277,8 @@ func test_enemy_item_used_on_enemy_lowers_hp():
 	assert_eq(foe.hp, foe.get_stat(BattleTypes.Stat.HP) - 20)
 
 func test_area_item_marks_area_cells_over_hovered_enemy():
-	# 적A (3,1) 기준으로 적B (2,2) 는 (-1, 1)
-	var area: Array[Vector2i] = [Vector2i(0, 0), Vector2i(-1, 1)]
+	# 적A (3,1) 기준으로 적B (2,2) 는 화면에서 오른쪽 아래 → (1, 1) (적 격자는 좌우가 뒤집혀 보임)
+	var area: Array[Vector2i] = [Vector2i(0, 0), Vector2i(1, 1)]
 	s.session.inventory.add(_bomb(area))
 	s.toggle_bag()
 	s.select_item(2)

@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="2_qul6t"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="3_kf0uy"]
 
-[sub_resource type="Resource" id="Resource_5c67a"]
+[sub_resource type="Resource" id="Resource_w8ltd"]
 script = ExtResource("2_qul6t")
 amount = 22.0
 
@@ -13,5 +13,5 @@ script = ExtResource("1_w8ltd")
 id = "k27h5evznsk9so1hzdig"
 display_name = "쌍룡검"
 rarity = "relic"
-stats = Array[ExtResource("2_qul6t")]([SubResource("Resource_5c67a")])
+stats = Array[ExtResource("2_qul6t")]([SubResource("Resource_w8ltd")])
 keywords = PackedStringArray()

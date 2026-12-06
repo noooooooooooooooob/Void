@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://cyk6ri76lk4mm"]
 
-[ext_resource type="Script" path="res://Scripts/statuses/stat_modifier.gd" id="1_2bvjp"]
-[ext_resource type="Script" path="res://Scripts/statuses/status_data.gd" id="2_cpfvv"]
-[ext_resource type="Script" path="res://Scripts/statuses/status_trigger.gd" id="3_i267i"]
-[ext_resource type="Script" path="res://Scripts/cards/card_effect.gd" id="4_cpfvv"]
-[ext_resource type="Script" path="res://Scripts/cards/values/stack_count_value.gd" id="5_fy3j7"]
-[ext_resource type="Script" path="res://Scripts/cards/effects/damage_effect.gd" id="5_i267i"]
-[ext_resource type="Script" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="7_n3deb"]
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_2bvjp"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_cpfvv"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_i267i"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_cpfvv"]
+[ext_resource type="Script" uid="uid://dad2j14vp834v" path="res://Scripts/cards/values/stack_count_value.gd" id="5_fy3j7"]
+[ext_resource type="Script" uid="uid://bubrtaft5lcun" path="res://Scripts/cards/effects/damage_effect.gd" id="5_i267i"]
+[ext_resource type="Script" uid="uid://cqxwuf5rg0o6d" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="7_n3deb"]
 
 [sub_resource type="Resource" id="Resource_n3deb"]
 script = ExtResource("5_fy3j7")

@@ -243,3 +243,68 @@ func test_ally_dying_on_own_turn_passes_the_turn():
 	assert_not_null(s.active)
 	if s.active:
 		assert_eq(s.active.data.display_name, "후위")
+
+# --- 본능 고르기 대기 (홍연 3단계 2026-12-05) ---
+
+func _instinct(id: String) -> InstinctData:
+	var d := InstinctData.new()
+	d.id = id
+	d.build = "common"
+	d.status = Fixture.status("instinct_" + id, false)
+	return d
+
+# 아군 차례 유닛에 본능 풀을 주고 대기 n 개를 남긴다
+func _pending(s: BattleSession, n := 1) -> void:
+	s.active.data.instincts.assign([_instinct("a"), _instinct("b"), _instinct("c"), _instinct("d")])
+	for i in n:
+		s.battle.queue_instinct_pick(s.active)
+
+func _heal_item() -> ConsumableData:
+	var l := ConsumableLine.new()
+	l.amount = 5
+	var item := ConsumableData.new()
+	item.display_name = "시험약"
+	item.lines.assign([l])
+	return item
+
+func test_actions_blocked_while_pick_pending():
+	var s := _started()
+	_pending(s)
+	assert_true(s.pick_pending())
+	var u := s.active
+	var sp := u.sp
+	assert_false(s.play(_hand_card(s, "방어")))
+	assert_eq(u.sp, sp)
+	assert_false(s.move(u.cell + Vector2i(-1, 0)))
+	u.hp -= 10
+	s.inventory.add(_heal_item())
+	assert_true(s.battle.can_use_item(s.inventory.items[0], u), "대기가 없으면 쓸 수 있는 아이템")
+	assert_false(s.use_item(0, u))
+	s.end_player_turn()
+	assert_same(s.active, u, "차례 그대로")
+
+func test_pick_instinct_unblocks():
+	var s := _started()
+	_pending(s)
+	watch_signals(s)
+	assert_eq(s.instinct_offers().size(), 3)
+	assert_true(s.pick_instinct(0))
+	assert_signal_emit_count(s, "changed", 1)
+	assert_false(s.pick_pending())
+	assert_true(s.play(_hand_card(s, "방어")))
+
+func test_two_pending_picks_in_a_row():
+	var s := _started()
+	_pending(s, 2)
+	var first: InstinctData = s.instinct_offers()[0]
+	s.pick_instinct(0)
+	assert_true(s.pick_pending())
+	assert_false(s.instinct_offers().has(first))
+	s.pick_instinct(0)
+	assert_false(s.pick_pending())
+
+func test_no_pick_pending_without_active():
+	var s := _started()
+	s.end_player_turn()
+	assert_false(s.pick_pending())
+	assert_eq(s.instinct_offers(), [])

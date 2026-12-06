@@ -13,26 +13,34 @@ extends CardEffect
 @export var flat: int = 0
 ## 배율 (비우면 1)
 @export var multiplier: ValueSource
+## 최소 방어도: 방어 스탯의 이 % (내림). 계산값이 이보다 작으면(배율 0 포함) 이 값을 준다. 0 이면 없음.
+## 예) 피의 막: 적 출혈 합만큼, 최소 방어 100% (홍연 3단계 2026-12-05)
+@export var min_percent: float = 0.0
 
 
-## 손패 표시용 방어도 수치: 방어 × percent/100 × 배율. 배율 0 이하면 0, 스탯 주인이 없으면 -1.
+## 손패 표시용 방어도 수치: 방어 × percent/100 × 배율 (최소 방어도 반영). 배율 0 이하면 최소값(없으면 0), 스탯 주인이 없으면 -1.
 func preview_amount(ctx: EffectContext) -> int:
+	if preview_unknown(multiplier):
+		return -1
 	var mult := scale_of(ctx, multiplier)
-	if mult <= 0.0:
-		return 0
 	var who := stat_unit(ctx)
+	var minimum := floori(who.get_stat(BattleTypes.Stat.DEFENSE) * min_percent / 100.0) if who and min_percent > 0.0 else 0
+	if mult <= 0.0:
+		return minimum
 	if use_flat:
-		return final_amount(flat * mult)
+		return maxi(final_amount(flat * mult), minimum)
 	if who == null:
 		return -1
-	return final_amount(who.get_stat(BattleTypes.Stat.DEFENSE) * percent / 100.0 * mult)
+	return maxi(final_amount(who.get_stat(BattleTypes.Stat.DEFENSE) * percent / 100.0 * mult), minimum)
 
 
 func apply(ctx: EffectContext) -> void:
 	var mult := scale_of(ctx, multiplier)
-	if mult <= 0.0:
-		return
 	var who := stat_unit(ctx)
+	# 최소 방어도 (min_percent): 배율이 0 이어도 준다
+	var minimum := floori(who.get_stat(BattleTypes.Stat.DEFENSE) * min_percent / 100.0) if who and min_percent > 0.0 else 0
+	if mult <= 0.0 and minimum <= 0:
+		return
 	var base: float
 	if use_flat:
 		base = flat
@@ -40,6 +48,7 @@ func apply(ctx: EffectContext) -> void:
 		base = who.get_stat(BattleTypes.Stat.DEFENSE) * percent / 100.0
 	else:
 		return
-	var amount := final_amount(base * mult)
+	var amount := final_amount(base * mult) if mult > 0.0 else 0
+	amount = maxi(amount, minimum)
 	for t in resolve_targets(ctx):
 		ctx.battle.add_block(t, amount, ctx.source)

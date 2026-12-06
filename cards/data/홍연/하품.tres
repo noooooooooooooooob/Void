@@ -1,0 +1,135 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://ckqtoy7cyi4id"]
+
+[ext_resource type="Script" uid="uid://b62ah8q6oubwm" path="res://Scripts/cards/card_condition.gd" id="1_7x4fe"]
+[ext_resource type="Script" uid="uid://dr8coel3mswww" path="res://Scripts/cards/card_cost.gd" id="2_tw06n"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="3_isqm4"]
+[ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="4_x7duc"]
+[ext_resource type="Script" uid="uid://c7o0uvntceaq8" path="res://Scripts/cards/effects/block_effect.gd" id="4_xfh1v"]
+[ext_resource type="Script" uid="uid://bnh0ympppx7jt" path="res://Scripts/cards/conditions/has_status_condition.gd" id="5_588l6"]
+[ext_resource type="Script" uid="uid://piubhm5skpgw" path="res://Scripts/cards/effects/draw_effect.gd" id="6_mdaic"]
+[ext_resource type="Script" uid="uid://qpoi5nbu362n" path="res://Scripts/cards/effects/conditional_effect.gd" id="7_jiaum"]
+[ext_resource type="Script" uid="uid://dyjdqe87pr1to" path="res://Scripts/cards/values/enemy_stacks_sum_value.gd" id="9_vxpwd"]
+
+[sub_resource type="Resource" id="Resource_tmcal"]
+script = ExtResource("4_xfh1v")
+target = 1
+
+[sub_resource type="Resource" id="Resource_qb7wg"]
+script = ExtResource("5_588l6")
+status_id = "mimong"
+min_stacks = 0
+
+[sub_resource type="Resource" id="Resource_cnjit"]
+script = ExtResource("6_mdaic")
+target = 1
+
+[sub_resource type="Resource" id="Resource_u4j57"]
+script = ExtResource("7_jiaum")
+conditions = Array[ExtResource("1_7x4fe")]([SubResource("Resource_qb7wg")])
+effects = Array[ExtResource("3_isqm4")]([SubResource("Resource_cnjit")])
+
+[sub_resource type="Resource" id="Resource_bexws"]
+script = ExtResource("4_xfh1v")
+percent = 160.0
+target = 1
+
+[sub_resource type="Resource" id="Resource_ohr5n"]
+script = ExtResource("5_588l6")
+status_id = "mimong"
+min_stacks = 0
+
+[sub_resource type="Resource" id="Resource_qufri"]
+script = ExtResource("6_mdaic")
+target = 1
+
+[sub_resource type="Resource" id="Resource_kvy8f"]
+script = ExtResource("7_jiaum")
+conditions = Array[ExtResource("1_7x4fe")]([SubResource("Resource_ohr5n")])
+effects = Array[ExtResource("3_isqm4")]([SubResource("Resource_qufri")])
+
+[sub_resource type="Resource" id="Resource_cp7m2"]
+script = ExtResource("4_x7duc")
+name_ko = "웅크린 잠"
+description_ko = "쉴드(방어력의 160%). 미몽이면 1장 드로우"
+category = "skill"
+attack_type = "self"
+keywords = PackedStringArray()
+build = "survival"
+effects = Array[ExtResource("3_isqm4")]([SubResource("Resource_bexws"), SubResource("Resource_kvy8f")])
+
+[sub_resource type="Resource" id="Resource_6mexk"]
+script = ExtResource("9_vxpwd")
+status_id = "bleed"
+
+[sub_resource type="Resource" id="Resource_klsah"]
+script = ExtResource("4_xfh1v")
+use_flat = true
+flat = 1
+multiplier = SubResource("Resource_6mexk")
+min_percent = 100.0
+target = 1
+
+[sub_resource type="Resource" id="Resource_885bs"]
+script = ExtResource("5_588l6")
+status_id = "mimong"
+min_stacks = 0
+
+[sub_resource type="Resource" id="Resource_yomoy"]
+script = ExtResource("6_mdaic")
+target = 1
+
+[sub_resource type="Resource" id="Resource_2q8bt"]
+script = ExtResource("7_jiaum")
+conditions = Array[ExtResource("1_7x4fe")]([SubResource("Resource_885bs")])
+effects = Array[ExtResource("3_isqm4")]([SubResource("Resource_yomoy")])
+
+[sub_resource type="Resource" id="Resource_xfh1v"]
+script = ExtResource("4_x7duc")
+name_ko = "피의 막"
+description_ko = "적들의 출혈 수치 합만큼 쉴드 (최소 방어력의 100%). 미몽이면 1장 드로우"
+category = "skill"
+attack_type = "self"
+keywords = PackedStringArray()
+build = "bleed"
+effects = Array[ExtResource("3_isqm4")]([SubResource("Resource_klsah"), SubResource("Resource_2q8bt")])
+
+[sub_resource type="Resource" id="Resource_y6156"]
+script = ExtResource("4_xfh1v")
+target = 6
+
+[sub_resource type="Resource" id="Resource_sc82i"]
+script = ExtResource("5_588l6")
+status_id = "mimong"
+min_stacks = 0
+
+[sub_resource type="Resource" id="Resource_ktuxr"]
+script = ExtResource("6_mdaic")
+target = 1
+
+[sub_resource type="Resource" id="Resource_yubms"]
+script = ExtResource("7_jiaum")
+conditions = Array[ExtResource("1_7x4fe")]([SubResource("Resource_sc82i")])
+effects = Array[ExtResource("3_isqm4")]([SubResource("Resource_ktuxr")])
+
+[sub_resource type="Resource" id="Resource_588l6"]
+script = ExtResource("4_x7duc")
+name_ko = "잠꼬대"
+description_ko = "아군 1명을 지정. 홍연과 그 아군에게 쉴드(방어력의 100%). 미몽이면 1장 드로우"
+category = "skill"
+attack_type = "ally"
+keywords = PackedStringArray()
+build = "link"
+effects = Array[ExtResource("3_isqm4")]([SubResource("Resource_y6156"), SubResource("Resource_yubms")])
+
+[resource]
+script = ExtResource("4_x7duc")
+id = "hy2-yawn"
+deck_id = "tydpjpjfjg3c55m1gsr5"
+name_ko = "하품"
+description_ko = "쉴드(방어력의 100%). 미몽이면 1장 드로우"
+category = "skill"
+attack_type = "self"
+keywords = PackedStringArray()
+upgrades = Array[ExtResource("4_x7duc")]([SubResource("Resource_cp7m2"), SubResource("Resource_xfh1v"), SubResource("Resource_588l6")])
+build = "survival"
+effects = Array[ExtResource("3_isqm4")]([SubResource("Resource_tmcal"), SubResource("Resource_u4j57")])

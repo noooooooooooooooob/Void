@@ -11,7 +11,6 @@ id = "0iteyis6lv0hcdq52jju"
 deck_id = "9gqu9v1d185ayv1n77d8"
 name_ko = "피의 서약"
 description_ko = "아군 한 명을 지정. 현재 체력 20%를 소모하고 2턴간 공격력을 20% 증가 시킴."
-cost = 5
 category = "special"
 attack_type = "ally"
 keywords = PackedStringArray()

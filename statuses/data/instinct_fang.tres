@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://6a2725arpuav"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_logst"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_3xk8i"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_x1mpe"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_2l0e6"]
+[ext_resource type="Script" uid="uid://c5rd1rublc5ed" path="res://Scripts/cards/effects/apply_status_effect.gd" id="5_kaxyh"]
+[ext_resource type="Resource" uid="uid://cyk6ri76lk4mm" path="res://statuses/data/blood.tres" id="6_lt3oo"]
+
+[sub_resource type="Resource" id="Resource_natyr"]
+script = ExtResource("5_kaxyh")
+status = ExtResource("6_lt3oo")
+
+[sub_resource type="Resource" id="Resource_802qt"]
+script = ExtResource("3_x1mpe")
+event = 13
+filter = 1
+source_category = "attack"
+only_hp_damage = true
+only_card_source = true
+effects = Array[ExtResource("4_2l0e6")]([SubResource("Resource_natyr")])
+
+[resource]
+script = ExtResource("2_3xk8i")
+id = "instinct_fang"
+display_name = "송곳니"
+description = "공격 카드가 적에게 HP 피해를 주면 출혈 1"
+uses_stacks = false
+triggers = Array[ExtResource("3_x1mpe")]([SubResource("Resource_802qt")])
