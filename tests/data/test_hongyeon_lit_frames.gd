@@ -21,3 +21,28 @@ func test_idle_frames_use_lit_canvas_texture():
 		assert_true(canvas.diffuse_texture.resource_path.ends_with("hongyeon_idle.png"))
 		assert_true(canvas.normal_texture.resource_path.ends_with("hongyeon_idle_normal.png"))
 		assert_true(canvas.specular_texture.resource_path.ends_with("hongyeon_idle_specular.png"))
+
+
+## 공격(스트레이트) 10프레임: 타격 카드의 animation 이 "attack". 한 번만 재생, 마지막 프레임은 1초 유지
+func test_attack_frames_use_lit_canvas_texture():
+	var frames: SpriteFrames = load(FRAMES)
+	assert_true(frames.has_animation(&"attack"))
+	if not frames.has_animation(&"attack"):
+		return
+	assert_eq(frames.get_frame_count(&"attack"), 10)
+	assert_false(frames.get_animation_loop(&"attack"), "공격은 한 번만 재생 (끝나면 idle 로)")
+	assert_eq(frames.get_animation_speed(&"attack"), 10.0)
+	for i in 10:
+		assert_eq(frames.get_frame_duration(&"attack", i), 10.0 if i == 9 else 1.0)
+		var tex := frames.get_frame_texture(&"attack", i) as AtlasTexture
+		assert_not_null(tex, "프레임 %d 은 AtlasTexture" % i)
+		if tex == null:
+			continue
+		assert_eq(tex.region, Rect2(i * 128, 0, 128, 128))
+		var canvas := tex.atlas as CanvasTexture
+		assert_not_null(canvas, "프레임 %d 의 atlas 는 CanvasTexture" % i)
+		if canvas == null:
+			continue
+		assert_true(canvas.diffuse_texture.resource_path.ends_with("hongyeon_attack.png"))
+		assert_true(canvas.normal_texture.resource_path.ends_with("hongyeon_attack_normal.png"))
+		assert_true(canvas.specular_texture.resource_path.ends_with("hongyeon_attack_specular.png"))

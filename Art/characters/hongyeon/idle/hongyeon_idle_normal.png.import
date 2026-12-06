@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://do6wclbsoklit"
-path="res://.godot/imported/hongyeon_idle_normal.png-dcdc47cd8dd4f6b7050715a97a156598.ctex"
+path="res://.godot/imported/hongyeon_idle_normal.png-f2d7d5a1a11160137a7a7bdc778c5f59.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/characters/hongyeon/hongyeon_idle_normal.png"
-dest_files=["res://.godot/imported/hongyeon_idle_normal.png-dcdc47cd8dd4f6b7050715a97a156598.ctex"]
+source_file="res://Art/characters/hongyeon/idle/hongyeon_idle_normal.png"
+dest_files=["res://.godot/imported/hongyeon_idle_normal.png-f2d7d5a1a11160137a7a7bdc778c5f59.ctex"]
 
 [params]
 

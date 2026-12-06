@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://6vadx2xn31m4"]
+
+[ext_resource type="Script" uid="uid://b60ttgo8hxj7t" path="res://Scripts/performances/card_performance.gd" id="1_yhwbu"]
+[ext_resource type="Texture2D" uid="uid://cuh46q166wrwo" path="res://Art/characters/hongyeon/idle/hongyeon_idle_canvas.tres" id="2_x65dm"]
+[ext_resource type="SpriteFrames" uid="uid://clsjvjhaikvkc" path="res://entities/units/hongyeon_frames.tres" id="3_cmnp7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ncuat"]
+atlas = ExtResource("2_x65dm")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="Animation" id="Animation_ommku"]
+length = 1.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Actor:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"attack", &"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Actor:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(170, 0)]
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Camera:zoom:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(1, -0.05, 0, 0.1, 0, 1.15, -0.05, 0, 0.1, 0, 1, -0.1, 0, 0.05, 0),
+"times": PackedFloat32Array(0, 0.9, 1.3)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Camera:zoom:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(1, -0.05, 0, 0.1, 0, 1.15, -0.05, 0, 0.1, 0, 1, -0.1, 0, 0.05, 0),
+"times": PackedFloat32Array(0, 0.9, 1.3)
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.9),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"hit"
+}]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.9),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"show_results"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_28h6g"]
+_data = {
+&"perform": SubResource("Animation_ommku")
+}
+
+[node name="HongyeonAttack" type="Node2D" unique_id=1162827995]
+script = ExtResource("1_yhwbu")
+
+[node name="Home" type="Marker2D" parent="." unique_id=1714064167]
+
+[node name="Target" type="Marker2D" parent="." unique_id=188498202]
+position = Vector2(260, 0)
+
+[node name="Preview" type="Sprite2D" parent="Target" unique_id=412276131]
+modulate = Color(1, 0.6, 0.6, 0.5)
+texture_filter = 1
+scale = Vector2(1.4, 1.4)
+texture = SubResource("AtlasTexture_ncuat")
+offset = Vector2(0, -64)
+flip_h = true
+
+[node name="Actor" type="AnimatedSprite2D" parent="." unique_id=1442586773]
+unique_name_in_owner = true
+texture_filter = 1
+scale = Vector2(1.4, 1.4)
+sprite_frames = ExtResource("3_cmnp7")
+animation = &"idle"
+offset = Vector2(0, -64)
+
+[node name="Camera" type="Camera2D" parent="." unique_id=743398880]
+position = Vector2(130, -60)
+enabled = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=839223062]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_28h6g")
