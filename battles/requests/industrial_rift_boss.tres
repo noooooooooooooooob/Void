@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BattleData" format=3 uid="uid://c1oynjl0ry1rw"]
+
+[ext_resource type="Script" uid="uid://bdkb4lvbm8n5j" path="res://Scripts/battle/battle_slot.gd" id="1_7xwgd"]
+[ext_resource type="PackedScene" uid="uid://64bblr0wnxc1" path="res://Scenes/backgrounds/factory_town.tscn" id="2_vwm60"]
+[ext_resource type="Resource" uid="uid://ci7v0lb7156nd" path="res://entities/units/enemies/industrial_rift/steam_brute.tres" id="3_08kxg"]
+[ext_resource type="Resource" uid="uid://dkyomwpsfj0lw" path="res://entities/units/enemies/industrial_rift/factory_wraith.tres" id="4_d0ne8"]
+[ext_resource type="Resource" uid="uid://ca5e06cxlclyq" path="res://entities/units/enemies/industrial_rift/smog_blob.tres" id="5_muvl2"]
+[ext_resource type="Script" uid="uid://eybl28yfjnt7" path="res://Scripts/battle/battle_data.gd" id="6_dfpec"]
+
+[sub_resource type="Resource" id="Resource_oy5jp"]
+script = ExtResource("1_7xwgd")
+unit = ExtResource("3_08kxg")
+cell = Vector2i(3, 1)
+
+[sub_resource type="Resource" id="Resource_wvpbp"]
+script = ExtResource("1_7xwgd")
+unit = ExtResource("4_d0ne8")
+cell = Vector2i(2, 0)
+
+[sub_resource type="Resource" id="Resource_k21yp"]
+script = ExtResource("1_7xwgd")
+unit = ExtResource("5_muvl2")
+cell = Vector2i(2, 2)
+
+[resource]
+script = ExtResource("6_dfpec")
+enemies = Array[ExtResource("1_7xwgd")]([SubResource("Resource_oy5jp"), SubResource("Resource_wvpbp"), SubResource("Resource_k21yp")])
+background = ExtResource("2_vwm60")
+shard_reward = 50

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="BattleData" format=3 uid="uid://btc1wfhrfsr2u"]
+
+[ext_resource type="Script" uid="uid://bdkb4lvbm8n5j" path="res://Scripts/battle/battle_slot.gd" id="1_rkce3"]
+[ext_resource type="PackedScene" uid="uid://goar44l5p1ya" path="res://Scenes/backgrounds/mountain_shrine.tscn" id="2_mhtfl"]
+[ext_resource type="Resource" uid="uid://wd6aq4poynop" path="res://entities/units/enemies/mountain_shrine/cracked_komainu.tres" id="3_nnepg"]
+[ext_resource type="Resource" uid="uid://d1cfx5fqqhsea" path="res://entities/units/enemies/mountain_shrine/vengeful_miko.tres" id="4_pwekm"]
+[ext_resource type="Resource" uid="uid://ntd1ccyrn87x" path="res://entities/units/enemies/mountain_shrine/paper_lantern.tres" id="5_0syxw"]
+[ext_resource type="Script" uid="uid://eybl28yfjnt7" path="res://Scripts/battle/battle_data.gd" id="6_y1hem"]
+
+[sub_resource type="Resource" id="Resource_wdce4"]
+script = ExtResource("1_rkce3")
+unit = ExtResource("3_nnepg")
+cell = Vector2i(3, 1)
+
+[sub_resource type="Resource" id="Resource_h8841"]
+script = ExtResource("1_rkce3")
+unit = ExtResource("4_pwekm")
+cell = Vector2i(2, 0)
+
+[sub_resource type="Resource" id="Resource_6ql5d"]
+script = ExtResource("1_rkce3")
+unit = ExtResource("5_0syxw")
+cell = Vector2i(2, 2)
+
+[resource]
+script = ExtResource("6_y1hem")
+enemies = Array[ExtResource("1_rkce3")]([SubResource("Resource_wdce4"), SubResource("Resource_h8841"), SubResource("Resource_6ql5d")])
+background = ExtResource("2_mhtfl")

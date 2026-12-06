@@ -200,6 +200,109 @@ func test_start_request_remembers_request_and_starts_run():
 	assert_eq(r.current_request, req)
 	assert_gt(r.party.size(), 0)
 
+func test_battle_background_prefers_request_background():
+	var r: Node = StageRunScript.new()
+	autofree(r)
+	var data := BattleData.new()
+	data.background = PackedScene.new()
+	assert_eq(r.battle_background(data), data.background, "의뢰 없으면 전투 데이터 배경")
+	var req := RequestData.new()
+	r.start_request(req, 3)
+	assert_eq(r.battle_background(data), data.background, "의뢰에 배경이 없으면 전투 데이터 배경")
+	req.background = PackedScene.new()
+	assert_eq(r.battle_background(data), req.background, "의뢰 배경이 먼저")
+	assert_eq(r.battle_background(null), req.background)
+
+func test_every_example_request_has_a_background():
+	for req in RequestData.load_all("res://requests"):
+		assert_not_null(req.background, req.code + " 배경")
+
+func test_request_battles_replace_default_and_boss():
+	var r: Node = StageRunScript.new()
+	autofree(r)
+	var req := RequestData.new()
+	r.start_request(req, 3)
+	r.progress.entering = _node_of(r, K.BATTLE)
+	assert_eq(r.battle_data(), r.DEFAULT_BATTLE, "의뢰에 전투가 없으면 기본")
+	req.battle = BattleData.new()
+	req.boss_battle = BattleData.new()
+	assert_eq(r.battle_data(), req.battle)
+	r.progress.entering = _node_of(r, K.ELITE)
+	assert_eq(r.battle_data(), req.battle, "엘리트도 일반 전투")
+	r.progress.entering = _node_of(r, K.BOSS)
+	assert_eq(r.battle_data(), req.boss_battle)
+
+# 배경 씬 이름 → 그 배경 적 폴더 (entities/units/enemies/<폴더>/)
+const ENEMY_FOLDER_OF := {
+	"mountain_shrine": "mountain_shrine", "shrine_garden": "mountain_shrine",
+	"castle": "lilac_castle", "purple_room": "void_mirror", "blue_palace": "dream_cathedral",
+	"mines": "amethyst_mine", "factory_town": "industrial_rift", "neon_city": "neon_street",
+}
+
+func test_example_request_enemies_match_background():
+	for req in RequestData.load_all("res://requests"):
+		var bg := req.background.resource_path.get_file().get_basename()
+		var folder: String = ENEMY_FOLDER_OF[bg]
+		for data in [req.battle, req.boss_battle]:
+			assert_not_null(data, req.code + " 전투")
+			if data == null:
+				continue
+			assert_gt(data.enemies.size(), 0, req.code + " 적")
+			for slot in data.enemies:
+				assert_string_contains(slot.unit.resource_path, "/enemies/%s/" % folder, req.code)
+		assert_gt(req.boss_battle.shard_reward, req.battle.shard_reward, req.code + " 보스 조각이 더 많음")
+
+func _slot(unit: UnitData, cell: Vector2i) -> BattleSlot:
+	var s := BattleSlot.new()
+	s.unit = unit
+	s.cell = cell
+	return s
+
+func test_request_party_replaces_default_party():
+	var r: Node = StageRunScript.new()
+	autofree(r)
+	var req := RequestData.new()
+	var u := UnitData.new()
+	u.display_name = "의뢰 파티"
+	req.party = [_slot(u, Vector2i(3, 2))]
+	r.start_request(req, 3)
+	assert_eq(r.party.size(), 1)
+	assert_eq(r.party[0].data, u)
+	assert_eq(r.party[0].cell, Vector2i(3, 2))
+	assert_eq(r.party[0].side, BattleTypes.Side.ALLY)
+	assert_eq(r.party[0].hp, r.party[0].get_stat(BattleTypes.Stat.HP))
+
+func test_request_without_party_uses_default_party():
+	var r: Node = StageRunScript.new()
+	autofree(r)
+	r.start_request(RequestData.new(), 3)
+	assert_eq(r.party.size(), StageRunScript.DEFAULT_BATTLE.allies.size())
+
+func _party_names(req: RequestData) -> Array:
+	var out := []
+	for s in req.party:
+		out.append(s.unit.resource_path.get_file().get_basename())
+	out.sort()
+	return out
+
+func test_example_request_parties():
+	const FIRST_OFFICE := ["ines_halver", "kasper_holt", "wes_brandt"]
+	var with_first_office := []
+	for req in RequestData.load_all("res://requests"):
+		var names := _party_names(req)
+		assert_gt(names.size(), 0, req.code + " 파티")
+		var cells := {}
+		for s in req.party:
+			assert_false(cells.has(s.cell), req.code + " 칸 겹침")
+			cells[s.cell] = true
+		if names.has("kasper_holt") or names.has("wes_brandt") or names.has("ines_halver"):
+			with_first_office.append(req.code)
+			assert_eq(names, ["ines_halver", "kasper_holt", "protagonist", "wes_brandt"], "첫 사무소는 넷이 함께")
+			assert_string_contains(req.background.resource_path, "mines")
+		if req.background.resource_path.contains("castle"):
+			assert_eq(names, ["bram_welburn", "hongyeon"], "성은 홍연·브람")
+	assert_eq(with_first_office.size(), 1, "첫 사무소 인물은 의뢰 하나에만")
+
 func test_end_run_and_plain_start_clear_request():
 	var r: Node = StageRunScript.new()
 	autofree(r)

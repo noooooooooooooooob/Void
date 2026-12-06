@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="BattleData" format=3 uid="uid://bpdj27de1nmyv"]
+
+[ext_resource type="Script" uid="uid://bdkb4lvbm8n5j" path="res://Scripts/battle/battle_slot.gd" id="1_s0fl4"]
+[ext_resource type="PackedScene" uid="uid://fvuqrhg4hxtc" path="res://Scenes/backgrounds/blue_palace.tscn" id="2_0ee4f"]
+[ext_resource type="Resource" uid="uid://cw442nndciv6a" path="res://entities/units/enemies/dream_cathedral/reflected_knight.tres" id="3_xri5r"]
+[ext_resource type="Resource" uid="uid://ddxcso0ddr0dr" path="res://entities/units/enemies/dream_cathedral/mirror_priest.tres" id="4_pqyod"]
+[ext_resource type="Resource" uid="uid://bbepyfedsd5uo" path="res://entities/units/enemies/dream_cathedral/lantern_wisp.tres" id="5_1lfqo"]
+[ext_resource type="Script" uid="uid://eybl28yfjnt7" path="res://Scripts/battle/battle_data.gd" id="6_rl62k"]
+
+[sub_resource type="Resource" id="Resource_cddhx"]
+script = ExtResource("1_s0fl4")
+unit = ExtResource("3_xri5r")
+cell = Vector2i(3, 1)
+
+[sub_resource type="Resource" id="Resource_tv3ob"]
+script = ExtResource("1_s0fl4")
+unit = ExtResource("4_pqyod")
+cell = Vector2i(2, 0)
+
+[sub_resource type="Resource" id="Resource_kv5nl"]
+script = ExtResource("1_s0fl4")
+unit = ExtResource("5_1lfqo")
+cell = Vector2i(2, 2)
+
+[resource]
+script = ExtResource("6_rl62k")
+enemies = Array[ExtResource("1_s0fl4")]([SubResource("Resource_cddhx"), SubResource("Resource_tv3ob"), SubResource("Resource_kv5nl")])
+background = ExtResource("2_0ee4f")

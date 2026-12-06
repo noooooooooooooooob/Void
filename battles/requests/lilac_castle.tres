@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="BattleData" format=3 uid="uid://dga2dmkd8pjn8"]
+
+[ext_resource type="Script" uid="uid://bdkb4lvbm8n5j" path="res://Scripts/battle/battle_slot.gd" id="1_tgqkn"]
+[ext_resource type="PackedScene" uid="uid://dwmsrr4rsvwr" path="res://Scenes/backgrounds/castle.tscn" id="2_nhi8n"]
+[ext_resource type="Resource" uid="uid://rv7yh4kbu3n8" path="res://entities/units/enemies/lilac_castle/hollow_guard.tres" id="3_nx2ru"]
+[ext_resource type="Resource" uid="uid://yn4exysoh0ly" path="res://entities/units/enemies/lilac_castle/fountain_gargoyle.tres" id="4_w0ebc"]
+[ext_resource type="Resource" uid="uid://duts5olflc5n8" path="res://entities/units/enemies/lilac_castle/withered_rose.tres" id="5_x117d"]
+[ext_resource type="Script" uid="uid://eybl28yfjnt7" path="res://Scripts/battle/battle_data.gd" id="6_u3hnw"]
+
+[sub_resource type="Resource" id="Resource_plbit"]
+script = ExtResource("1_tgqkn")
+unit = ExtResource("3_nx2ru")
+cell = Vector2i(3, 1)
+
+[sub_resource type="Resource" id="Resource_e6jpk"]
+script = ExtResource("1_tgqkn")
+unit = ExtResource("4_w0ebc")
+cell = Vector2i(2, 0)
+
+[sub_resource type="Resource" id="Resource_qj25i"]
+script = ExtResource("1_tgqkn")
+unit = ExtResource("5_x117d")
+cell = Vector2i(2, 2)
+
+[resource]
+script = ExtResource("6_u3hnw")
+enemies = Array[ExtResource("1_tgqkn")]([SubResource("Resource_plbit"), SubResource("Resource_e6jpk"), SubResource("Resource_qj25i")])
+background = ExtResource("2_nhi8n")

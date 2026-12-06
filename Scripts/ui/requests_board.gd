@@ -158,8 +158,10 @@ func accept() -> void:
 
 ## 필터에 맞게 카드를 다시 만들고 선택·칩·자세히를 맞춘다
 func _rebuild() -> void:
-	# 1. 기존 카드 지우기 (틀 씬에서 복제한 것들)
+	# 1. 기존 카드 지우기 (틀 씬에서 복제한 것들).
+	#    목록에서 바로 빼야 새 카드가 지워질 카드 뒤에 붙지 않는다 (수락하면 목록이 맨 아래로 구르던 원인)
 	for c in _cards:
+		%CardList.remove_child(c)
 		c.queue_free()
 	_cards.clear()
 	# 2. 보이는 의뢰마다 카드 하나
@@ -188,8 +190,21 @@ func _refresh_selection() -> void:
 	for c in _cards:
 		c.set_selected(c.request == selected)
 		if c.request == selected and is_inside_tree():
-			%CardScroll.ensure_control_visible.call_deferred(c)
+			# 지연 호출: 카드 목록 정렬(이것도 지연 호출, 먼저 줄 섬)이 끝난 뒤 새 자리로 굴린다
+			_scroll_to.call_deferred(c)
 	_refresh_detail()
+
+
+## 카드 c 가 보이게 목록을 굴린다. 그사이 목록을 또 다시 만들어 c 가 빠졌으면 아무것도 안 한다
+## (c 는 타입 없이 받는다: 이미 지워진 카드가 넘어오면 타입 변환에서 오류가 나므로)
+func _scroll_to(c) -> void:
+	if not is_instance_valid(c) or not %CardScroll.is_ancestor_of(c):
+		return
+	# 맨 앞 카드면 목록 맨 위(위 여백까지)로, 아니면 그 카드가 보일 만큼만
+	if not _cards.is_empty() and c == _cards[0]:
+		%CardScroll.scroll_vertical = 0
+	else:
+		%CardScroll.ensure_control_visible(c)
 
 
 ## 수락 보기 버튼 글·눌림, 정렬 버튼 글

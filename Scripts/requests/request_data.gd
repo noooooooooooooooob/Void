@@ -1,10 +1,12 @@
+@tool  # 에디터(Godot AI MCP)에서 의뢰 .tres 를 만들고 고칠 수 있게. 부작용 없는 데이터라 안전
 class_name RequestData
 extends Resource
 ## 의뢰 한 건 (사무소 의뢰 게시판에 붙는 카드 하나). `.tres` 는 `requests/` 폴더에 둔다.
 ## 의뢰 게시판(RequestsBoard)이 이 폴더를 읽어 카드 목록과 오른쪽 자세히 보기를 만든다.
 ## 설계 docs/superpowers/specs/2026-11-24-request-board-design.md
 ##
-## 지금은 어떤 의뢰를 골라도 같은 1층 의뢰(랜덤 지도)가 시작된다. 고른 의뢰는 StageRun.current_request 에 남는다.
+## 지금은 어떤 의뢰를 골라도 같은 1층 의뢰(랜덤 지도)가 시작되고, 전투 배경만 의뢰마다 다르다(background).
+## 고른 의뢰는 StageRun.current_request 에 남는다.
 ## 등급·지역·보상·목표는 글일 뿐이다 (자금·명성·목표 진행 시스템이 아직 없음).
 
 ## 의뢰 종류. 필터 탭·카드 칩·장 줄이 이것을 본다 (값 순서는 .tres 에 숫자로 저장되므로 바꾸지 않는다)
@@ -63,6 +65,18 @@ const SORT_NAMES := ["기본", "난이도", "번호", "제목"]
 @export_range(1, 3) var difficulty := 1:
 	set(v):
 		difficulty = clampi(v, 1, 3)
+
+@export_group("전투")
+## 이 의뢰 전투(일반·엘리트·보스)의 배경 씬 (Scenes/backgrounds/*.tscn, 2026-12-04).
+## 비어 있으면 전투 데이터(BattleData.background)의 배경을 쓴다
+@export var background: PackedScene
+## 이 의뢰의 일반·엘리트 전투 (적 구성은 배경에 맞춘 적들, 2026-12-04). 비어 있으면 기본 시험 전투
+@export var battle: BattleData
+## 이 의뢰의 보스 전투. 비어 있으면 기본 보스 전투
+@export var boss_battle: BattleData
+
+## 이 의뢰에 나가는 파티 (유닛과 아군 격자 칸, 2026-12-05). 비어 있으면 기본 시험 전투의 아군(홍연·브람)
+@export var party: Array[BattleSlot] = []
 
 @export_group("공허 지도")
 ## 공허 지도 위 핀 자리 (0~1, 지도 왼쪽 위 = (0,0), 오른쪽 아래 = (1,1)). 수락한 의뢰만 지도에 핀으로 보인다

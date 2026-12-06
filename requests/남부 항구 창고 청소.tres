@@ -1,16 +1,37 @@
 [gd_resource type="Resource" script_class="RequestData" format=3 uid="uid://b3cvaxi28l75m"]
 
-[ext_resource type="Script" uid="uid://bqyw7ng7acpwr" path="res://Scripts/requests/request_data.gd" id="1_swsid"]
+[ext_resource type="PackedScene" uid="uid://64bblr0wnxc1" path="res://Scenes/backgrounds/factory_town.tscn" id="1_4gw1f"]
+[ext_resource type="Script" uid="uid://bqyw7ng7acpwr" path="res://Scripts/requests/request_data.gd" id="2_1r4a8"]
+[ext_resource type="Resource" uid="uid://bbm1xghoerkcx" path="res://battles/requests/industrial_rift.tres" id="2_c7ae1"]
+[ext_resource type="Resource" uid="uid://c1oynjl0ry1rw" path="res://battles/requests/industrial_rift_boss.tres" id="3_xnmuy"]
+[ext_resource type="Script" uid="uid://bdkb4lvbm8n5j" path="res://Scripts/battle/battle_slot.gd" id="4_t7jxw"]
+[ext_resource type="Resource" uid="uid://bwlfpjsus5qu" path="res://entities/units/serian.tres" id="5_47k2a"]
+[ext_resource type="Resource" uid="uid://bwufsyync5wwf" path="res://entities/units/protagonist.tres" id="6_nbg82"]
+
+[sub_resource type="Resource" id="Resource_givm7"]
+script = ExtResource("4_t7jxw")
+unit = ExtResource("5_47k2a")
+cell = Vector2i(3, 0)
+
+[sub_resource type="Resource" id="Resource_w8usy"]
+script = ExtResource("4_t7jxw")
+unit = ExtResource("6_nbg82")
+cell = Vector2i(3, 1)
 
 [resource]
-script = ExtResource("1_swsid")
+script = ExtResource("2_1r4a8")
 code = "REQ-0298"
 title = "남부 항구 창고 청소"
 client_ko = "항만 조합"
 client_en = "Harbor Union"
 quote = "“창고 안쪽에서 밤마다 문 긁는 소리가 나요. 짐꾼들이 들어가길 꺼립니다. 한번 싹 정리해 주십시오.”"
 rank = "5급 이상"
-region = "남부 · 항구"
-enemies = "잡졸 ×3"
-objectives = ["창고 구역 진입", "공허 잔재 정리", "조합장에게 보고"]
+region = "남부 · 공장 항구"
+enemies = "증기 거한 · 공장 망령 · 매연 덩어리"
+objectives = PackedStringArray("창고 구역 진입", "공허 잔재 정리", "조합장에게 보고")
 reward_text = "자금 180"
+background = ExtResource("1_4gw1f")
+battle = ExtResource("2_c7ae1")
+boss_battle = ExtResource("3_xnmuy")
+party = Array[ExtResource("4_t7jxw")]([SubResource("Resource_givm7"), SubResource("Resource_w8usy")])
+map_position = Vector2(0.74, 0.64)

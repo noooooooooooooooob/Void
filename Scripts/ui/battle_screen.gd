@@ -236,9 +236,11 @@ func _ready() -> void:
 		battle_data = StageRun.battle_data()
 		# 전투마다 새 시드. 씬 기본값(0)을 그대로 쓰면 모든 전투의 첫 손패·행동 순서가 같아진다
 		battle_seed = randi()
-	# 배경 씬은 전투 데이터마다 다르다. 없으면 뒤의 단색만 보인다
-	if battle_data and battle_data.background:
-		var bg := battle_data.background.instantiate()
+	# 배경 씬: 의뢰 전투는 의뢰의 배경(없으면 전투 데이터의 것), 그 밖은 전투 데이터의 배경. 없으면 뒤의 단색만 보인다
+	var bg_scene: PackedScene = StageRun.battle_background(battle_data) if _stage_mode \
+		else (battle_data.background if battle_data else null)
+	if bg_scene:
+		var bg := bg_scene.instantiate()
 		_bg_layer.add_child(bg)
 		# 하루 순환: 의뢰 전투는 시작 시각이 무작위 (순수 그래픽 — 전역 randf 라 전투 시드와 무관).
 		# 그 밖(F6 시험 전투)은 배경에 정한 시각 그대로

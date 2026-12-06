@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BattleData" format=3 uid="uid://v3wbfbgmwpxg"]
+
+[ext_resource type="Script" uid="uid://bdkb4lvbm8n5j" path="res://Scripts/battle/battle_slot.gd" id="1_npkf0"]
+[ext_resource type="PackedScene" uid="uid://dggajihokm8mf" path="res://Scenes/backgrounds/mines.tscn" id="2_brrms"]
+[ext_resource type="Resource" uid="uid://dvojw7750yn2q" path="res://entities/units/enemies/amethyst_mine/forge_golem.tres" id="3_151f1"]
+[ext_resource type="Resource" uid="uid://b1vk61pt2vemf" path="res://entities/units/enemies/amethyst_mine/crystal_miner.tres" id="4_658id"]
+[ext_resource type="Resource" uid="uid://cl1af4yx118xi" path="res://entities/units/enemies/amethyst_mine/crystal_tick.tres" id="5_0na1a"]
+[ext_resource type="Script" uid="uid://eybl28yfjnt7" path="res://Scripts/battle/battle_data.gd" id="6_cb52h"]
+
+[sub_resource type="Resource" id="Resource_clgr3"]
+script = ExtResource("1_npkf0")
+unit = ExtResource("3_151f1")
+cell = Vector2i(3, 1)
+
+[sub_resource type="Resource" id="Resource_dupho"]
+script = ExtResource("1_npkf0")
+unit = ExtResource("4_658id")
+cell = Vector2i(2, 0)
+
+[sub_resource type="Resource" id="Resource_lqtwf"]
+script = ExtResource("1_npkf0")
+unit = ExtResource("5_0na1a")
+cell = Vector2i(2, 2)
+
+[resource]
+script = ExtResource("6_cb52h")
+enemies = Array[ExtResource("1_npkf0")]([SubResource("Resource_clgr3"), SubResource("Resource_dupho"), SubResource("Resource_lqtwf")])
+background = ExtResource("2_brrms")
+shard_reward = 50

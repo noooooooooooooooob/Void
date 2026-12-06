@@ -73,6 +73,12 @@ func start_run(seed_value: int = 0) -> void:
 func start_request(request: RequestData, seed_value: int = 0) -> void:
 	start_run(seed_value)
 	current_request = request
+	# 의뢰에 파티가 정해져 있으면 기본 파티 대신 그 파티로 (가득 찬 체력의 새 유닛)
+	if request and not request.party.is_empty():
+		party.clear()
+		for s in request.party:
+			if s and s.unit:
+				party.append(BattleUnit.new(s.unit, BattleTypes.Side.ALLY, s.cell))
 	_go(STAGE_MAP_SCENE)
 
 
@@ -155,11 +161,24 @@ func roll_item_drop(chance: float, pool: Array[ConsumableData], rng: RandomNumbe
 	return pool[rng.randi_range(0, pool.size() - 1)]
 
 
-## 지금 전투 노드의 전투 데이터: 보스 노드면 보스용, 아니면 일반 (엘리트도 아직 일반)
+## 지금 전투 노드의 전투 데이터: 보스 노드면 보스용, 아니면 일반 (엘리트도 아직 일반).
+## 지금 의뢰에 전투가 정해져 있으면 그것(배경에 맞춘 적), 없으면 기본 전투
 func battle_data() -> BattleData:
+	var req_data: BattleData = null
+	if current_request:
+		req_data = current_request.boss_battle if is_boss_battle() else current_request.battle
+	if req_data:
+		return req_data
 	if is_boss_battle():
 		return BOSS_BATTLE
 	return DEFAULT_BATTLE
+
+
+## 전투 데이터 data 로 싸울 때의 배경 씬: 지금 의뢰에 배경이 있으면 그것, 없으면 data 의 배경 (data 가 null 이면 null)
+func battle_background(data: BattleData) -> PackedScene:
+	if current_request and current_request.background:
+		return current_request.background
+	return data.background if data else null
 
 
 ## 전투에 나갈 파티: 살아 있는 파티원만 (HP 0 이면 남은 전투에서 빠진다)

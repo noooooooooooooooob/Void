@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BattleData" format=3 uid="uid://xa4gjp2b8xj5"]
+
+[ext_resource type="Script" uid="uid://bdkb4lvbm8n5j" path="res://Scripts/battle/battle_slot.gd" id="1_giwh2"]
+[ext_resource type="PackedScene" uid="uid://goar44l5p1ya" path="res://Scenes/backgrounds/mountain_shrine.tscn" id="2_21iuk"]
+[ext_resource type="Resource" uid="uid://wd6aq4poynop" path="res://entities/units/enemies/mountain_shrine/cracked_komainu.tres" id="3_hben4"]
+[ext_resource type="Resource" uid="uid://d1cfx5fqqhsea" path="res://entities/units/enemies/mountain_shrine/vengeful_miko.tres" id="4_5wqvo"]
+[ext_resource type="Resource" uid="uid://ntd1ccyrn87x" path="res://entities/units/enemies/mountain_shrine/paper_lantern.tres" id="5_dw3cc"]
+[ext_resource type="Script" uid="uid://eybl28yfjnt7" path="res://Scripts/battle/battle_data.gd" id="6_hnghe"]
+
+[sub_resource type="Resource" id="Resource_3fu6f"]
+script = ExtResource("1_giwh2")
+unit = ExtResource("3_hben4")
+cell = Vector2i(3, 1)
+
+[sub_resource type="Resource" id="Resource_f7wkn"]
+script = ExtResource("1_giwh2")
+unit = ExtResource("4_5wqvo")
+cell = Vector2i(2, 0)
+
+[sub_resource type="Resource" id="Resource_1xd1y"]
+script = ExtResource("1_giwh2")
+unit = ExtResource("5_dw3cc")
+cell = Vector2i(2, 2)
+
+[resource]
+script = ExtResource("6_hnghe")
+enemies = Array[ExtResource("1_giwh2")]([SubResource("Resource_3fu6f"), SubResource("Resource_f7wkn"), SubResource("Resource_1xd1y")])
+background = ExtResource("2_21iuk")
+shard_reward = 50

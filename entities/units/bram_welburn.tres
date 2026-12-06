@@ -20,6 +20,8 @@
 script = ExtResource("14_04rbb")
 display_name = "브람 웰번"
 battle_frames = ExtResource("1_08hrn")
+battle_scale = 10.0
+battle_pixel_art = true
 crit_rate = 1
 crit_damage = 175
 aggro = 100

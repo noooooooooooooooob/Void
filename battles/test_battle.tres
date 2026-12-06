@@ -3,13 +3,13 @@
 [ext_resource type="Script" uid="uid://bdkb4lvbm8n5j" path="res://Scripts/battle/battle_slot.gd" id="1_r251t"]
 [ext_resource type="Resource" uid="uid://b0dqweeokxjet" path="res://entities/units/hongyeon.tres" id="2_y2g4p"]
 [ext_resource type="Resource" uid="uid://b1mvfbsokntdu" path="res://entities/units/bram_welburn.tres" id="3_xt4bk"]
-[ext_resource type="PackedScene" uid="uid://di2o04446jwjf" path="res://Scenes/backgrounds/shrine_garden.tscn" id="4_xt4bk"]
+[ext_resource type="PackedScene" uid="uid://dwmsrr4rsvwr" path="res://Scenes/backgrounds/castle.tscn" id="4_xt4bk"]
+[ext_resource type="Resource" uid="uid://rv7yh4kbu3n8" path="res://entities/units/enemies/lilac_castle/hollow_guard.tres" id="5_5xjpn"]
 [ext_resource type="Script" uid="uid://eybl28yfjnt7" path="res://Scripts/battle/battle_data.gd" id="5_82yrc"]
-[ext_resource type="Resource" uid="uid://wd6aq4poynop" path="res://entities/units/enemies/mountain_shrine/cracked_komainu.tres" id="5_xt4bk"]
-[ext_resource type="Resource" uid="uid://ntd1ccyrn87x" path="res://entities/units/enemies/mountain_shrine/paper_lantern.tres" id="6_82yrc"]
-[ext_resource type="Resource" uid="uid://d1cfx5fqqhsea" path="res://entities/units/enemies/mountain_shrine/vengeful_miko.tres" id="7_5xjpn"]
+[ext_resource type="Resource" uid="uid://yn4exysoh0ly" path="res://entities/units/enemies/lilac_castle/fountain_gargoyle.tres" id="6_wnmxg"]
+[ext_resource type="Resource" uid="uid://duts5olflc5n8" path="res://entities/units/enemies/lilac_castle/withered_rose.tres" id="7_c7fog"]
 
-[sub_resource type="Resource" id="Resource_5xjpn"]
+[sub_resource type="Resource" id="Resource_xt4bk"]
 script = ExtResource("1_r251t")
 unit = ExtResource("2_y2g4p")
 cell = Vector2i(3, 1)
@@ -19,23 +19,23 @@ script = ExtResource("1_r251t")
 unit = ExtResource("3_xt4bk")
 cell = Vector2i(3, 0)
 
+[sub_resource type="Resource" id="Resource_5xjpn"]
+script = ExtResource("1_r251t")
+unit = ExtResource("5_5xjpn")
+cell = Vector2i(3, 0)
+
 [sub_resource type="Resource" id="Resource_wnmxg"]
 script = ExtResource("1_r251t")
-unit = ExtResource("5_xt4bk")
-cell = Vector2i(3, 0)
+unit = ExtResource("6_wnmxg")
+cell = Vector2i(2, 1)
 
 [sub_resource type="Resource" id="Resource_c7fog"]
 script = ExtResource("1_r251t")
-unit = ExtResource("6_82yrc")
+unit = ExtResource("7_c7fog")
 cell = Vector2i(2, 2)
-
-[sub_resource type="Resource" id="Resource_piwkk"]
-script = ExtResource("1_r251t")
-unit = ExtResource("7_5xjpn")
-metadata/_custom_type_script = "uid://bdkb4lvbm8n5j"
 
 [resource]
 script = ExtResource("5_82yrc")
-allies = Array[ExtResource("1_r251t")]([SubResource("Resource_5xjpn"), SubResource("Resource_82yrc")])
-enemies = Array[ExtResource("1_r251t")]([SubResource("Resource_wnmxg"), SubResource("Resource_c7fog"), SubResource("Resource_piwkk")])
+allies = Array[ExtResource("1_r251t")]([SubResource("Resource_xt4bk"), SubResource("Resource_82yrc")])
+enemies = Array[ExtResource("1_r251t")]([SubResource("Resource_5xjpn"), SubResource("Resource_wnmxg"), SubResource("Resource_c7fog")])
 background = ExtResource("4_xt4bk")

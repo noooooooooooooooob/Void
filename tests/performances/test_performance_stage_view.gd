@@ -81,7 +81,7 @@ func test_set_background_unknown_keeps_battle_background():
 	assert_eq(bgs[0].scene_file_path, (load(BATTLE) as BattleData).background.resource_path)
 
 const BRAM := "res://entities/units/bram_welburn.tres"
-const ENEMY_A := "res://entities/units/enemies/mountain_shrine/cracked_komainu.tres"  # 시험 전투의 첫 적 (2026-11-25)
+const ENEMY_A := "res://entities/units/enemies/lilac_castle/hollow_guard.tres"  # 시험 전투의 첫 적 (2026-12-05, 성)
 
 func _bram_index() -> int:
 	var data: BattleData = load(BATTLE)

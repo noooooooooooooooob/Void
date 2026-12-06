@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BattleData" format=3 uid="uid://boufwokj4i6bp"]
+
+[ext_resource type="Script" uid="uid://bdkb4lvbm8n5j" path="res://Scripts/battle/battle_slot.gd" id="1_yff2e"]
+[ext_resource type="PackedScene" uid="uid://dwmsrr4rsvwr" path="res://Scenes/backgrounds/castle.tscn" id="2_2pamd"]
+[ext_resource type="Resource" uid="uid://rv7yh4kbu3n8" path="res://entities/units/enemies/lilac_castle/hollow_guard.tres" id="3_tenkr"]
+[ext_resource type="Resource" uid="uid://yn4exysoh0ly" path="res://entities/units/enemies/lilac_castle/fountain_gargoyle.tres" id="4_toq4b"]
+[ext_resource type="Resource" uid="uid://duts5olflc5n8" path="res://entities/units/enemies/lilac_castle/withered_rose.tres" id="5_o4nrv"]
+[ext_resource type="Script" uid="uid://eybl28yfjnt7" path="res://Scripts/battle/battle_data.gd" id="6_eskvk"]
+
+[sub_resource type="Resource" id="Resource_dlfc4"]
+script = ExtResource("1_yff2e")
+unit = ExtResource("3_tenkr")
+cell = Vector2i(3, 1)
+
+[sub_resource type="Resource" id="Resource_hjdbw"]
+script = ExtResource("1_yff2e")
+unit = ExtResource("4_toq4b")
+cell = Vector2i(2, 0)
+
+[sub_resource type="Resource" id="Resource_rmcbi"]
+script = ExtResource("1_yff2e")
+unit = ExtResource("5_o4nrv")
+cell = Vector2i(2, 2)
+
+[resource]
+script = ExtResource("6_eskvk")
+enemies = Array[ExtResource("1_yff2e")]([SubResource("Resource_dlfc4"), SubResource("Resource_hjdbw"), SubResource("Resource_rmcbi")])
+background = ExtResource("2_2pamd")
+shard_reward = 50
