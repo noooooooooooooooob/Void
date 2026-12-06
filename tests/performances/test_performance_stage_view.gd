@@ -535,3 +535,18 @@ func test_smear_values_follow_source():
 	vs[0].sync()
 	var m: SmearDriver = vs[0].mirror().get_node("Actor/Smear")
 	assert_eq([m.length_ratio, m.max_length, m.decay_time, m.min_move], [1.5, 900.0, 0.4, 5.0])
+
+
+# 유닛 그림 배율·필터는 게임(UnitToken)과 같게: 틀 배율 × battle_scale, 픽셀 그림이면 Nearest (2026-12-06 — 128px 시트가 1/10 로 보이던 문제)
+func test_unit_sprites_use_battle_scale_like_game():
+	var v := _view()
+	var data: BattleData = load(BATTLE)
+	var token: Node = load("res://Scenes/ui/battle_screen/unit_token.tscn").instantiate()
+	var base: Vector2 = token.find_child("Sprite", true, false).scale
+	token.free()
+	var ally: UnitData = data.allies[0].unit
+	assert_almost_eq(v.ally_sprite(0).scale.x, base.x * ally.battle_scale, 0.0001)
+	var expect := CanvasItem.TEXTURE_FILTER_NEAREST if ally.battle_pixel_art else CanvasItem.TEXTURE_FILTER_PARENT_NODE
+	assert_eq(v.ally_sprite(0).texture_filter, expect)
+	var enemy: UnitData = data.enemies[0].unit
+	assert_almost_eq(v.enemy_sprite().scale.x, base.x * enemy.battle_scale, 0.0001)

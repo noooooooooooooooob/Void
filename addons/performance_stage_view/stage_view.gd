@@ -64,6 +64,8 @@ const COPY_PROPS := [&"position", &"rotation", &"scale", &"visible", &"modulate"
 @onready var _world: Control = %World
 @onready var _background: Control = %Background
 @onready var _units: Control = %Units
+## 게임 유닛 박스 씬 — 유닛 그림의 기본 배율을 여기서 읽는다
+const TOKEN_SCENE := "res://Scenes/ui/battle_screen/unit_token.tscn"
 @onready var _template: Node2D = %UnitTemplate  # 유닛 하나의 틀: 편 색 박스(Box) + 그림(Sprite), 유닛 박스와 같은 크기·배율
 
 ## 편 색 (unit_token.gd 의 기본값과 같게)
@@ -604,7 +606,24 @@ func _add_unit(slot: BattleSlot, side: int, data: BattleData, boards: Dictionary
 		s.animation = &"idle"
 		# 기준점은 발밑 (게임 UnitToken 과 같은 SpritePivot 규약)
 		s.offset = SpritePivot.foot_offset(s.sprite_frames, s.offset)
+	# 크기·필터도 게임 UnitToken 과 같게: 유닛 박스 그림 배율 × battle_scale, 픽셀 그림이면 Nearest
+	# (틀의 배율을 따로 두면 유닛 박스 쪽이 바뀔 때 어긋나므로 유닛 박스 씬에서 읽는다)
+	if slot.unit:
+		var k := slot.unit.battle_scale if slot.unit.battle_scale > 0.0 else 1.0
+		s.scale = token_sprite_scale() * k
+		s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if slot.unit.battle_pixel_art 				else CanvasItem.TEXTURE_FILTER_PARENT_NODE
 	return s
+
+
+## 게임 유닛 박스(unit_token.tscn)의 Sprite 기본 배율 (battle_scale 1 일 때). 씬을 띄우지 않고 저장된 값만 읽는다
+static func token_sprite_scale() -> Vector2:
+	var st := (load(TOKEN_SCENE) as PackedScene).get_state()
+	for i in st.get_node_count():
+		if st.get_node_name(i) == &"Sprite":
+			for j in st.get_node_property_count(i):
+				if st.get_node_property_name(i, j) == &"scale":
+					return st.get_node_property_value(i, j)
+	return Vector2.ONE
 
 
 ## 칸 중심 (World 좌표). 격자판이 없으면 대략 자리 (아군 왼쪽, 적 오른쪽)
