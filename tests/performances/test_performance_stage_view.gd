@@ -462,7 +462,7 @@ func test_actor_attack_frame_follows_timeline():
 func test_actor_frame_track_used_as_keyed():
 	var v := _view()
 	var src := _hong_source(v)
-	_scrub(v, src, 0.32)
+	_scrub(v, src, 0.37)  # 홍연 6번 장 = 0.36초 (준비 동작 완급 2026-12-07)
 	var a: AnimatedSprite2D = v.mirror().get_node("Actor")
 	assert_eq(a.animation, &"attack")
 	assert_eq(a.frame, 6)
