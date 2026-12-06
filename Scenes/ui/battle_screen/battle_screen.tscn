@@ -14,6 +14,9 @@
 [ext_resource type="PackedScene" uid="uid://dcesqstjti4i6" path="res://Scenes/ui/battle_screen/item_slot.tscn" id="8_yl6x5"]
 [ext_resource type="PackedScene" uid="uid://hnrjvqpehfxa" path="res://Scenes/ui/settings_panel/settings_panel.tscn" id="13_yl6x5"]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_yl6x5"]
+light_mode = 1
+
 [node name="BattleScreen" type="Control" unique_id=1934429999]
 layout_mode = 3
 anchors_preset = 15
@@ -45,6 +48,20 @@ anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
+
+[node name="ImpactBack" type="ColorRect" parent="World" unique_id=100402497]
+unique_name_in_owner = true
+visible = false
+material = SubResource("CanvasItemMaterial_yl6x5")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -400.0
+offset_right = 400.0
+offset_bottom = 400.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
 [node name="AllyGrid" type="GridContainer" parent="World" unique_id=1490610946]
 unique_name_in_owner = true

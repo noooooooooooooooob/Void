@@ -366,6 +366,75 @@ func test_hitstop_freeze_default_zero():
 	assert_eq(s.hitstop_freeze, 0.0)
 	s.free()
 
+# --- 임팩트 프레임 (2026-12-07, 설계 docs/superpowers/specs/2026-12-07-impact-frame-design.md) ---
+const SILHOUETTE := preload("res://Scripts/performances/impact_silhouette.gdshader")
+
+# 0.1초에 hit + impact(time). 길이 1초
+func _impact_perf(time := 0.2, twice := false) -> PackedScene:
+	var keys := [[0.1, "hit", []], [0.1, "impact", [time]]]
+	if twice:
+		keys.append([0.15, "impact", [time]])
+	return _perf(keys, 1.0)
+
+func _is_silhouette(n: CanvasItem) -> bool:
+	return n.material is ShaderMaterial and (n.material as ShaderMaterial).shader == SILHOUETTE
+
+# 리뷰 지적 (2026-12-07): 실루엣은 그림의 modulate 알파(쓰러진 유닛 반투명 등)를 따른다
+func test_silhouette_keeps_modulate_alpha():
+	assert_true(SILHOUETTE.code.contains("COLOR.a"), "실루엣 알파 = 그림 알파 × 색 알파 × modulate 알파")
+
+func test_impact_back_hidden_by_default():
+	var s := _screen()
+	assert_false(s.get_node("%ImpactBack").visible)
+	assert_false(s.is_impact_active())
+
+func test_impact_shows_back_and_silhouettes():
+	var s := _screen(_data(45, null, _impact_perf()))
+	var foe_b: AnimatedSprite2D = s._tokens[_unit(s, "적B")].sprite()
+	_use(s, "연출타격")
+	await wait_for_signal(_queue(s).impact, 1.0)
+	assert_true(s.get_node("%ImpactBack").visible)
+	assert_true(s.is_impact_active())
+	assert_true(_is_silhouette(_queue(s).current_performance().get_node("%Actor")), "행위자 실루엣")
+	assert_true(_is_silhouette(s._tokens[_unit(s, "적A")].sprite()), "맞은 대상 실루엣")
+	assert_eq(foe_b.modulate, Color.BLACK, "다른 유닛은 검게")
+
+func test_impact_restores_after_time():
+	var s := _screen(_data(45, null, _impact_perf()))
+	var foe_a: AnimatedSprite2D = s._tokens[_unit(s, "적A")].sprite()
+	var foe_b: AnimatedSprite2D = s._tokens[_unit(s, "적B")].sprite()
+	var mat_before := foe_a.material
+	var mod_before := foe_b.modulate
+	_use(s, "연출타격")
+	await wait_for_signal(_queue(s).impact, 1.0)
+	await wait_seconds(0.4)
+	assert_false(s.get_node("%ImpactBack").visible)
+	assert_false(s.is_impact_active())
+	assert_eq(foe_a.material, mat_before)
+	assert_eq(foe_b.modulate, mod_before)
+
+func test_impact_overlap_restores_once():
+	var s := _screen(_data(45, null, _impact_perf(0.2, true)))
+	var foe_a: AnimatedSprite2D = s._tokens[_unit(s, "적A")].sprite()
+	var mat_before := foe_a.material
+	_use(s, "연출타격")
+	await wait_for_signal(_queue(s).impact, 1.0)
+	await wait_for_signal(_queue(s).impact, 1.0)
+	await wait_seconds(0.5)
+	assert_false(s.is_impact_active())
+	assert_eq(foe_a.material, mat_before)
+
+func test_impact_perf_freed_during_impact():
+	var s := _screen(_data(45, null, _impact_perf(0.2)))
+	var foe_a: AnimatedSprite2D = s._tokens[_unit(s, "적A")].sprite()
+	var mat_before := foe_a.material
+	_use(s, "연출타격")
+	await wait_for_signal(_queue(s).impact, 1.0)
+	_queue(s).current_performance().free()
+	await wait_seconds(0.4)
+	assert_false(s.is_impact_active())
+	assert_eq(foe_a.material, mat_before)
+
 func test_hit_plays_target_hit_animation():
 	var data := _data()
 	var frames := SpriteFrames.new()

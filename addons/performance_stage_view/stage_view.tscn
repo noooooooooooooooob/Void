@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dj23yrtmp2oh3" path="res://addons/performance_stage_view/stage_view.gd" id="1_61h52"]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_61h52"]
+light_mode = 1
+
 [node name="PerformanceStageView" type="VBoxContainer" unique_id=332714942]
 custom_minimum_size = Vector2(0, 260)
 script = ExtResource("1_61h52")
@@ -91,6 +94,20 @@ anchors_preset = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
+
+[node name="ImpactBack" type="ColorRect" parent="Frame/Screen/Viewport/World" unique_id=1836742747]
+unique_name_in_owner = true
+visible = false
+material = SubResource("CanvasItemMaterial_61h52")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -400.0
+offset_right = 400.0
+offset_bottom = 400.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
 [node name="Units" type="Control" parent="Frame/Screen/Viewport/World" unique_id=612053848]
 unique_name_in_owner = true

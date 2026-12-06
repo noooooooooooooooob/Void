@@ -26,6 +26,8 @@ signal hit_reached()
 signal results_requested()
 ## 타임라인 zoom 키: 화면을 1 + strength 배로 확대했다가 time 초 동안 원래대로
 signal zoom_requested(strength: float, time: float)
+## 타임라인 impact 키: time 초 동안 임팩트 프레임(배경 검게, 행위자·맞은 대상 실루엣)을 보여 달라 (2026-12-07)
+signal impact_requested(time: float)
 ## perform 이 끝났다 (perform 이 없으면 play 직후)
 signal done()
 
@@ -251,6 +253,11 @@ func show_results() -> void:
 ## 화면을 1 + strength 배로 확대했다가 time 초 동안 원래대로 (줌 펀치).
 func zoom(strength: float, time: float) -> void:
 	zoom_requested.emit(strength, time)
+
+
+## 임팩트 프레임: time 초 동안 배경을 검게 덮고 행위자·맞은 대상을 실루엣으로 (설계 docs/superpowers/specs/2026-12-07-impact-frame-design.md)
+func impact(time: float) -> void:
+	impact_requested.emit(time)
 
 
 func _on_finished(anim: StringName) -> void:

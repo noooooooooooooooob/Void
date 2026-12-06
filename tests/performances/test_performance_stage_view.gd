@@ -488,6 +488,68 @@ func test_default_actor_from_unit_default_performance():
 	data.allies = allies
 	assert_eq(PerformanceStageView.default_actor(data, HONG_ATTACK, "res://cards/data/"), 1)
 
+# 임팩트 프레임 (2026-12-07): 막대가 impact 키 ~ 키 + time 사이면 검은 판 + 행위자·적 실루엣
+const SILHOUETTE := preload("res://Scripts/performances/impact_silhouette.gdshader")
+
+func _fist_with_impact(v: PerformanceStageView) -> Node:
+	var src := _fist()
+	var ap: AnimationPlayer = src.get_node("AnimationPlayer")
+	var a: Animation = ap.get_animation(&"perform").duplicate()
+	var t := a.add_track(Animation.TYPE_METHOD)
+	a.track_set_path(t, ^".")
+	a.track_insert_key(t, HIT, {"method": &"impact", "args": [0.1]})
+	var lib := AnimationLibrary.new()
+	lib.add_animation(&"perform", a)
+	ap.remove_animation_library(&"")
+	ap.add_animation_library(&"", lib)
+	v.set_source(src)
+	return src
+
+func _sil(n: CanvasItem) -> bool:
+	return n.material is ShaderMaterial and (n.material as ShaderMaterial).shader == SILHOUETTE
+
+func test_impact_window_silhouettes_in_view():
+	var v := _view()
+	var src := _fist_with_impact(v)
+	_scrub(v, src, HIT + 0.05)
+	assert_true(v.get_node("%ImpactBack").visible)
+	assert_true(_sil(v.mirror().get_node("Actor")), "행위자 실루엣")
+	assert_true(_sil(v.enemy_sprite()), "적 실루엣")
+	_scrub(v, src, HIT + 0.15)
+	assert_false(v.get_node("%ImpactBack").visible)
+	assert_false(_sil(v.mirror().get_node("Actor")))
+	assert_false(_sil(v.enemy_sprite()))
+
+# 리뷰 지적 (2026-12-07): 원본이 set_source 없이 지워지면 임팩트 모양을 끈다
+func test_impact_off_when_source_freed():
+	var v := _view()
+	var src := _fist_with_impact(v)
+	_scrub(v, src, HIT + 0.05)
+	assert_true(v.get_node("%ImpactBack").visible)
+	src.free()
+	v.sync()
+	assert_false(v.get_node("%ImpactBack").visible)
+
+# 리뷰 지적: 임팩트 중에 무대를 다시 만들어도 새 행위자·적이 실루엣
+func test_impact_kept_after_rebuild():
+	var v := _view()
+	var src := _fist_with_impact(v)
+	_scrub(v, src, HIT + 0.05)
+	v.set_battle(load(BATTLE))
+	v.sync()
+	assert_true(_sil(v.mirror().get_node("Actor")))
+	assert_true(_sil(v.enemy_sprite()))
+
+func test_impact_at_reads_method_keys():
+	var a := Animation.new()
+	var t := a.add_track(Animation.TYPE_METHOD)
+	a.track_set_path(t, ^".")
+	a.track_insert_key(t, 0.2, {"method": &"impact", "args": [0.1]})
+	assert_false(PerformanceStageView.impact_at(a, 0.19))
+	assert_true(PerformanceStageView.impact_at(a, 0.2))
+	assert_true(PerformanceStageView.impact_at(a, 0.29))
+	assert_false(PerformanceStageView.impact_at(a, 0.31))
+
 func test_enemy_hit_animation_shown_after_hit():
 	var data: BattleData = load(BATTLE).duplicate()
 	var foe := BattleSlot.new()

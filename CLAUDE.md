@@ -109,7 +109,8 @@
 - **덱 코스트는 없음** (2026-11-25 사용자 결정: 웹 에디터·CardData·카드 화면에서 뺌, 예전 zip 의 cost 는 무시)
 - 적도 같은 카드 규칙 사용. 적만 쓰는 카드는 **적 전용(검정)** 분류 — 플레이어 덱·보상·상점에 나오지 않음
 - **연출** (2026-12-06, 설계 `docs/superpowers/specs/2026-12-06-default-card-performance-design.md`): 카드 전용 연출(`CardData.performance`) → 없으면 카드 분류에 맞는 행위자의 기본 연출(`UnitData.attack_/skill_/special_performance`) → 없으면 제자리 동작(`CardData.animation`)만. 적 전용 카드는 기본 연출 없음 (`CardPerformance.scene_for`). 홍연 = `Scenes/performances/hongyeon_attack.tscn`
-- **히트스톱** (2026-12-07, 설계 `docs/superpowers/specs/2026-12-07-hitstop-freeze-design.md`): hit 순간 `hitstop_freeze` 초 완전 정지 → `hitstop_time` 초 `hitstop_speed` 배속 → 1배속. 공통값 `BattleScreen`(정지 기본 0), 카드별 `CardPerformance`(0 미만 = 공통값). 치명타·처치 강조는 정지·슬로모션 시간 모두 배율. 홍연 공격 = 정지 0.08 → 0.2배속 0.25초
+- **히트스톱** (2026-12-07, 설계 `docs/superpowers/specs/2026-12-07-hitstop-freeze-design.md`): hit 순간 `hitstop_freeze` 초 완전 정지 → `hitstop_time` 초 `hitstop_speed` 배속 → 1배속. 공통값 `BattleScreen`(정지 기본 0), 카드별 `CardPerformance`(0 미만 = 공통값). 치명타·처치 강조는 정지·슬로모션 시간 모두 배율. 홍연 공격 = 정지 0.1 → 0.2배속 0.25초
+- **임팩트 프레임** (2026-12-07, 설계 `docs/superpowers/specs/2026-12-07-impact-frame-design.md`): 연출 타임라인 Call Method 키 `impact(time)` → time 초 동안 배경을 `World/ImpactBack`(검은 판)로 덮고 행위자(연출 Actor)·맞은 대상은 실루엣(`impact_silhouette.gdshader`, 색 `BattleScreen.impact_color` 흰색), 나머지 유닛은 검게. 원래 material·modulate 로 되돌림. 연출 화면 독도 막대 시각으로 같은 모양. 홍연 공격 = 0.45초에 `impact(0.1)` (히트스톱 정지와 같은 길이)
 - 카드 대체: **손패에 있는 동안만** 대체 카드로 보이고 사용됨. 사용 후 묘지(버린 더미)·제외로 갈 때는 원래 카드로 돌아감 (2026-11-04)
 - 키워드: 카드에 마우스를 올리면 카드 오른쪽에 키워드 이름과 설명이 뜬다 (웹 에디터와 같은 동작). 데이터는 `CardData.keywords`(id) → `cards/keywords/<키워드 이름>.tres`(KeywordData, 겹치면 `_<id>`). 찾을 때는 `KeywordData.find(dir, id)` 로 파일 안의 id 기준
 

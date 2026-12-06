@@ -99,6 +99,8 @@ extends Control
 @export var crit_hitstop_boost := 1.3
 ## 쓰러뜨린 결과면 결과 표시 때 화면 흔들림·히트스톱 슬로우모션을 (카드별 값 또는 공통값) × 이 값으로 한 번 더
 @export var kill_boost := 1.8
+## 임팩트 프레임(연출 impact 키) 동안 행위자·맞은 대상 실루엣 색 (2026-12-07, 사용자 결정: 흰색). 배경 덮개 색은 World/ImpactBack 노드의 color
+@export var impact_color := Color.WHITE
 
 const GRID_CELL := preload("res://Scenes/ui/battle_screen/grid_cell.tscn")
 const UNIT_TOKEN := preload("res://Scenes/ui/battle_screen/unit_token.tscn")
@@ -110,6 +112,8 @@ const CARD_VIEW := preload("res://Scenes/ui/card_view/card_view.tscn")
 const CARD_OFFER := preload("res://Scenes/ui/shop_screen/shop_card_offer.tscn")
 ## 본능 고르기 카드 한 장 (홍연 3단계 2026-12-05)
 const INSTINCT_CARD := preload("res://Scenes/ui/battle_screen/instinct_card.tscn")
+## 임팩트 프레임 실루엣 셰이더 (2026-12-07)
+const IMPACT_SILHOUETTE := preload("res://Scripts/performances/impact_silhouette.gdshader")
 
 ## 지금 진행 중인 세션
 var session: BattleSession
@@ -164,6 +168,7 @@ var reward: BattleReward = null
 @onready var _enemy_timer: Timer = %EnemyTimer
 ## 카드 연출 씬을 띄우는 곳. 월드(0층) 안, 유닛(z 1)보다 위(z 2) — 행위자 복사본도 어둠·조명·노말맵을 받게 (2026-11-27 사용자 결정)
 @onready var _perf_layer: Control = %PerformanceLayer
+@onready var _impact_back: ColorRect = %ImpactBack  # 임팩트 프레임 동안 배경을 덮는 판 (World 안, 배경 바로 위)
 ## 피격 이펙트를 띄우는 곳. 앞쪽 층(3층)이라 어둠을 안 받고 밝게 보인다
 @onready var _fx_layer: Control = %EffectLayer
 ## 연출 카메라가 움직이는 월드 묶음 (배경·격자). UI 는 여기에 없어서 고정된다
@@ -191,6 +196,8 @@ var _recorder: PerformanceRecorder  # 이번 전투의 이벤트 → 연출 단�
 var _pending_winner := -1  # 연출 중에 전투가 끝났으면 이긴 편 (연출이 끝나면 결과 창). 없으면 -1
 var _lifts: Array[float] = []  # 손패 카드마다 떠오른 정도 (0 = 내려감, 1 = 다 떠오름). 손패를 다시 깔아도 번호로 이어진다
 var _zoom_tween: Tween  # 지금 돌아오는 중인 줌 펀치 (줌이 겹치면 앞의 것을 멈추려고 기억)
+var _impact_saved: Array = []  # 임팩트 프레임 동안 바꾼 값: [노드, 속성 이름, 원래 값] — 끝나면 되돌림
+var _impact_gen := 0  # 임팩트 번호 — 겹치면 마지막 임팩트가 끝날 때만 되돌림
 var _cam_perf: CardPerformance  # 마지막으로 카메라를 따라간 연출
 var _cam_following := false  # 연출 카메라를 따라가는 중인지 (연출이 지워지면 _cam_perf 가 null 처럼 보여서 따로 기억)
 var _cam0 := Transform2D.IDENTITY  # 그 연출의 시작 카메라 자세
@@ -230,6 +237,7 @@ func _ready() -> void:
 	_queue.drained.connect(_on_drained)
 	_queue.hit.connect(_on_hit)
 	_queue.zoom.connect(_on_zoom)
+	_queue.impact.connect(_on_impact)
 	_fx_rng.randomize()
 	_arrow.visible = false
 	_result.visible = false
@@ -809,11 +817,12 @@ func _hitstop(perf: CardPerformance, targets: Array[BattleUnit], time: float, sp
 		if _hold(sp):
 			own_sprites.append(sp)
 	# 2. 완전 정지 → 3. 슬로우모션
+	# (연출이 그사이 끝나 지워졌을 수 있으므로 넘기기 전에 확인 — 지워진 객체를 타입 있는 인자로 넘기면 오류)
 	if freeze > 0.0:
-		_set_hitstop_speed(perf if own_perf else null, tw if own_perf else null, own_sprites, 0.0)
+		_set_hitstop_speed(perf if own_perf and is_instance_valid(perf) else null, tw if own_perf else null, own_sprites, 0.0)
 		await get_tree().create_timer(freeze).timeout
 	if time > 0.0:
-		_set_hitstop_speed(perf if own_perf else null, tw if own_perf else null, own_sprites, speed)
+		_set_hitstop_speed(perf if own_perf and is_instance_valid(perf) else null, tw if own_perf else null, own_sprites, speed)
 		await get_tree().create_timer(time).timeout
 	# 4. 풀기 (마지막 히트스톱만 1 배속으로)
 	if is_instance_valid(perf) and _release(perf):
@@ -851,6 +860,63 @@ func _release(n: Node) -> bool:
 		return false
 	n.remove_meta(&"_hitstop")
 	return true
+
+
+## 임팩트 프레임이 보이는 중인지
+func is_impact_active() -> bool:
+	return _impact_back.visible
+
+
+## 연출의 impact 키 (임팩트 프레임, 설계 docs/superpowers/specs/2026-12-07-impact-frame-design.md):
+## time 초 동안 배경을 검은 판으로 덮고, 행위자(연출 씬 Actor)·맞은 대상 그림은 impact_color 실루엣, 나머지 유닛 그림은 검게.
+## 원래 material·modulate 는 기억했다가 되돌린다 (Smear 가 붙인 material 도 그 객체 그대로). 겹치면 끝 시각만 늦춘다.
+func _on_impact(step: PerformanceStep, time: float) -> void:
+	if time <= 0.0:
+		return
+	_impact_gen += 1
+	var gen := _impact_gen
+	if not is_impact_active():
+		_start_impact(step)
+	await get_tree().create_timer(time).timeout
+	if gen == _impact_gen:
+		_end_impact()
+
+
+## 임팩트 프레임 모양으로 바꾼다 (바꾼 값은 _impact_saved 에 기억)
+func _start_impact(step: PerformanceStep) -> void:
+	var mat := ShaderMaterial.new()
+	mat.shader = IMPACT_SILHOUETTE
+	mat.set_shader_parameter(&"color", impact_color)
+	# 1. 실루엣: 연출 씬의 행위자 + 맞은 대상 그림
+	var lit: Array[CanvasItem] = []
+	var perf := _queue.current_performance()
+	if perf:
+		var actor := perf.get_node_or_null(^"%Actor") as CanvasItem
+		if actor:
+			lit.append(actor)
+	for u in step.hit_targets():
+		var t: UnitToken = _tokens.get(u)
+		if t and not lit.has(t.sprite()):
+			lit.append(t.sprite())
+	for n in lit:
+		_impact_saved.append([n, &"material", n.material])
+		n.material = mat
+	# 2. 나머지 유닛 그림은 검게 (검은 판 위에서 안 보이게)
+	for u in _tokens:
+		var sp: CanvasItem = _tokens[u].sprite()
+		if not lit.has(sp):
+			_impact_saved.append([sp, &"modulate", sp.modulate])
+			sp.modulate = Color.BLACK
+	_impact_back.visible = true
+
+
+## 임팩트 프레임을 끝내고 바꾼 값을 되돌린다 (그사이 지워진 노드는 건너뜀)
+func _end_impact() -> void:
+	for e in _impact_saved:
+		if is_instance_valid(e[0]):
+			e[0].set(e[1], e[2])
+	_impact_saved.clear()
+	_impact_back.visible = false
 
 
 ## 연출의 zoom 키 (줌 펀치): 기준 대상을 중심으로 화면을 1 + strength 배로 키웠다가 time 초 동안 원래대로.

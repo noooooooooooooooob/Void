@@ -72,6 +72,10 @@ const TOKEN_SCENE := "res://Scenes/ui/battle_screen/unit_token.tscn"
 const ALLY_COLOR := Color("2f6f6a")
 const ENEMY_COLOR := Color("7a2f3a")
 @onready var _perf_layer: Node2D = %PerfLayer
+@onready var _impact_back: ColorRect = %ImpactBack  # 임팩트 프레임 동안 배경을 덮는 판 (World 안, 배경 바로 위)
+## 임팩트 프레임 실루엣 셰이더 (2026-12-07)
+const IMPACT_SILHOUETTE := preload("res://Scripts/performances/impact_silhouette.gdshader")
+var _impact_saved: Array = []  # 임팩트 프레임 동안 바꾼 material: [노드, 원래 material] — 구간을 벗어나면 되돌림
 
 var _ally_sprites: Array[Node2D] = []  # 아군 그림(틀의 Sprite) (시험 전투 아군 순서)
 var _ally_frames: Array[SpriteFrames] = []  # 아군 그림 묶음 (없으면 null)
@@ -195,6 +199,8 @@ func set_battle(data: BattleData) -> void:
 	# 창이 트리에 들어가기 전에 불리면 노드가 준비될 때까지 기다린다
 	if not is_node_ready():
 		await ready
+	# 유닛을 다시 만들므로 임팩트 모양은 끈다 (다음 sync 가 새 그림에 다시 씌움)
+	_draw_impact(false)
 	# 1. 지난 무대 지우기 (트리에서 바로 빼서 프레임 끝까지 겹쳐 보이지 않게)
 	for c in _background.get_children():
 		_background.remove_child(c)
@@ -254,6 +260,7 @@ func set_source(perf: Node) -> void:
 	if not is_node_ready():
 		await ready
 	release_slowmo()
+	_draw_impact(false)  # 다른 씬으로 바뀌면 임팩트 모양도 끈다
 	_source = perf if _is_performance(perf) else null
 	_defaults = {}
 	_last_time = -1.0
@@ -281,6 +288,7 @@ func sync() -> void:
 	if _slow_player and Time.get_ticks_msec() >= _slow_until:
 		release_slowmo()
 	if _source == null or not is_instance_valid(_source):
+		_draw_impact(false)  # 원본이 set_source 없이 지워졌을 때도 임팩트 모양을 끈다
 		_set_world(Transform2D.IDENTITY)
 		return
 	if _paths(_source) != _shape:
@@ -345,6 +353,8 @@ func sync() -> void:
 	if now_t >= 0.0:
 		_draw_hit_reaction(now_t, sprite)
 		_play_hit_events(now_t)
+	# 5-1. 임팩트 프레임: 막대가 impact 키 구간 안이면 검은 판 + 행위자·적 실루엣 (2026-12-07)
+	_draw_impact(now_t >= 0.0 and impact_at(_perform(_source), now_t))
 	# 6. 카메라: perform 0초 자세 대비 지금 자세 (둘 다 같은 식으로 늘린 위치)
 	var cam := _mirror.get_node_or_null(^"Camera") as Node2D
 	var src_cam := _source.get_node_or_null(^"Camera") as Node2D
@@ -622,6 +632,47 @@ func _on_play_crit(ap: AnimationPlayer) -> void:
 	_start_slowmo(ap, stop * stop_boost, _reaction(&"hitstop_speed"), (_reaction(&"hitstop_freeze") as float) * stop_boost)
 
 
+## 애니메이션 anim 의 t 초가 impact 키 구간(키 시각 ~ 키 시각 + 첫 인자 초) 안인지
+static func impact_at(anim: Animation, t: float) -> bool:
+	if anim == null:
+		return false
+	for i in anim.get_track_count():
+		if anim.track_get_type(i) != Animation.TYPE_METHOD:
+			continue
+		for k in anim.track_get_key_count(i):
+			if anim.method_track_get_name(i, k) != &"impact":
+				continue
+			var args := anim.method_track_get_params(i, k)
+			var dur: float = float(args[0]) if args.size() > 0 else 0.0
+			var kt := anim.track_get_key_time(i, k)
+			if kt <= t and t < kt + dur:
+				return true
+	return false
+
+
+## 임팩트 프레임 모양을 켜거나(on) 끈다. 켤 때 복제 행위자·적 그림의 material 을 기억했다가 끌 때 되돌린다
+## (게임 BattleScreen._on_impact 와 같은 모양. 실루엣 색은 전투 화면 공통값 impact_color)
+func _draw_impact(on: bool) -> void:
+	if on == _impact_back.visible:
+		return
+	if on:
+		var mat := ShaderMaterial.new()
+		mat.shader = IMPACT_SILHOUETTE
+		var bs: Node = load(BATTLE_SCREEN).instantiate()
+		mat.set_shader_parameter(&"color", bs.get(&"impact_color"))
+		bs.free()
+		for n in [_mirror.get_node_or_null(^"Actor") if _mirror else null, _enemy_sprite]:
+			if n is CanvasItem:
+				_impact_saved.append([n, n.material])
+				n.material = mat
+	else:
+		for e in _impact_saved:
+			if is_instance_valid(e[0]):
+				e[0].material = e[1]
+		_impact_saved.clear()
+	_impact_back.visible = on
+
+
 ## 화면(무대 World) 흔들림 시작: strength 픽셀, time 초
 func _start_screen_shake(strength: float, time: float) -> void:
 	_shake_strength = strength
@@ -858,6 +909,8 @@ func _find_boards(node: Node) -> Array[BattleBoard]:
 
 
 func _rebuild_mirror() -> void:
+	# 임팩트 모양은 끄고 다시 만든다 (다음 sync 가 새 행위자·적에 다시 씌움)
+	_draw_impact(false)
 	if _mirror:
 		_mirror.queue_free()
 		_mirror = null

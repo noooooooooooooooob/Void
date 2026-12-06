@@ -15,6 +15,8 @@ signal step_results(step: PerformanceStep)
 signal hit(step: PerformanceStep, perf: CardPerformance)
 ## 연출의 zoom 키 (줌 펀치용)
 signal zoom(step: PerformanceStep, strength: float, time: float)
+## 연출의 impact 키 (임팩트 프레임, time 초 — 2026-12-07)
+signal impact(step: PerformanceStep, time: float)
 ## 바빴던 대기열이 다 비었을 때 (연출이 하나라도 있었을 때만)
 signal drained()
 
@@ -107,6 +109,7 @@ func _start(step: PerformanceStep) -> void:
 	_perf.hit_reached.connect(func(): hit.emit(_step, _perf))
 	_perf.results_requested.connect(_show_results)
 	_perf.zoom_requested.connect(func(s, t): zoom.emit(_step, s, t))
+	_perf.impact_requested.connect(func(t): impact.emit(_step, t))
 	_perf.done.connect(_on_done)
 	_perf.play(step.actor.data.battle_frames if step.actor else null)
 

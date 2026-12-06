@@ -34,6 +34,10 @@ func test_timeline_attack_then_hit_at_punch():
 				times[anim.method_track_get_name(i, k)] = anim.track_get_key_time(i, k)
 	assert_almost_eq(times.get(&"hit", -1.0), 0.45, 0.001)
 	assert_almost_eq(times.get(&"show_results", -1.0), 0.45, 0.001)
+	assert_almost_eq(times.get(&"impact", -1.0), 0.45, 0.001, "임팩트 프레임 (2026-12-07)")
+	assert_true(PerformanceStageView.impact_at(anim, 0.45))
+	assert_true(PerformanceStageView.impact_at(anim, 0.54), "히트스톱 정지와 같은 0.1초 동안")
+	assert_false(PerformanceStageView.impact_at(anim, 0.56))
 	assert_almost_eq(anim.length, 1.0, 0.001)
 	p.free()
 
@@ -59,7 +63,7 @@ func test_frames_keyed_and_teleport_at_frame_6():
 func test_punch_feel_like_stone_fist():
 	var p: CardPerformance = load(SCENE).instantiate()
 	assert_eq(p.hit_shake, 30.0)
-	assert_almost_eq(p.hitstop_freeze, 0.08, 0.0001, "완전 정지 (2026-12-07)")
+	assert_almost_eq(p.hitstop_freeze, 0.1, 0.0001, "완전 정지 (2026-12-07, 사용자가 에디터에서 0.1 로)")
 	assert_almost_eq(p.hitstop_time, 0.25, 0.0001)
 	assert_eq(p.knockback, 100.0)
 	assert_not_null(p.get_node_or_null("Actor/Smear"), "순간 이동 번짐")

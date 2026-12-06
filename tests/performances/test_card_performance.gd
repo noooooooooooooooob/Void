@@ -86,6 +86,18 @@ func test_keys_emit_signals_in_order():
 	await wait_for_signal(p.done, 1.0)
 	assert_eq(log.map(func(e): return e[0]), ["hit", "hit", "zoom", "results", "done"])
 
+# 임팩트 프레임 키 (2026-12-07): impact(time) → impact_requested(time)
+func test_impact_key_emits_time():
+	var p := build([[0.05, "impact", [0.08]]], 0.1)
+	add_child_autofree(p)
+	var got := []
+	p.impact_requested.connect(func(t): got.append(t))
+	p.play(null)
+	await wait_for_signal(p.done, 1.0)
+	assert_eq(got.size(), 1)
+	if got.size() == 1:
+		assert_almost_eq(got[0], 0.08, 0.0001)
+
 func test_missing_perform_finishes_immediately():
 	var p := build([], 0.0)
 	add_child_autofree(p)
