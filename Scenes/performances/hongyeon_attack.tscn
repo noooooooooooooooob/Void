@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cuh46q166wrwo" path="res://Art/characters/hongyeon/idle/hongyeon_idle_canvas.tres" id="2_x65dm"]
 [ext_resource type="SpriteFrames" uid="uid://clsjvjhaikvkc" path="res://entities/units/hongyeon_frames.tres" id="3_cmnp7"]
 [ext_resource type="PackedScene" uid="uid://dvi6gn50js0fm" path="res://Scenes/performances/smear.tscn" id="4_cmnp7"]
+[ext_resource type="PackedScene" uid="uid://b8gmsjvyjttal" path="res://Scenes/performances/afterimage.tscn" id="5_cmnp7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ncuat"]
 atlas = ExtResource("2_x65dm")
@@ -131,6 +132,8 @@ animation = &"idle"
 offset = Vector2(0, -64)
 
 [node name="Smear" parent="Actor" unique_id=1086841631 instance=ExtResource("4_cmnp7")]
+
+[node name="Afterimage" parent="Actor" unique_id=117391313 instance=ExtResource("5_cmnp7")]
 
 [node name="Camera" type="Camera2D" parent="." unique_id=743398880]
 position = Vector2(130, -60)

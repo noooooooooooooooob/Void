@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b8gmsjvyjttal"]
+
+[ext_resource type="Script" uid="uid://c1bj46t7y5udn" path="res://Scripts/performances/afterimage_driver.gd" id="1_8mpdy"]
+
+[node name="Afterimage" type="Node" unique_id=117391313]
+script = ExtResource("1_8mpdy")
+
+[node name="Ghost" type="Sprite2D" parent="." unique_id=1632322605]
+visible = false

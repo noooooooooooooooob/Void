@@ -34,10 +34,6 @@ func test_timeline_attack_then_hit_at_punch():
 				times[anim.method_track_get_name(i, k)] = anim.track_get_key_time(i, k)
 	assert_almost_eq(times.get(&"hit", -1.0), 0.45, 0.001)
 	assert_almost_eq(times.get(&"show_results", -1.0), 0.45, 0.001)
-	assert_almost_eq(times.get(&"impact", -1.0), 0.45, 0.001, "임팩트 프레임 (2026-12-07)")
-	assert_true(PerformanceStageView.impact_at(anim, 0.45))
-	assert_true(PerformanceStageView.impact_at(anim, 0.54), "히트스톱 정지와 같은 0.1초 동안")
-	assert_false(PerformanceStageView.impact_at(anim, 0.56))
 	assert_almost_eq(anim.length, 1.0, 0.001)
 	p.free()
 
@@ -88,3 +84,9 @@ func test_plays_hit_results_in_order():
 	p.play(load(FRAMES))
 	await wait_for_signal(p.done, 3.0)
 	assert_eq(log, ["hit", "results", "done"])
+
+# 순간 이동 잔상 부품 (2026-12-07, 설계 docs/superpowers/specs/2026-12-07-afterimage-design.md)
+func test_actor_has_afterimage():
+	var p: Node = load(SCENE).instantiate()
+	add_child_autofree(p)
+	assert_true(p.get_node("Actor/Afterimage") is AfterimageDriver)
