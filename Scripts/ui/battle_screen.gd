@@ -67,6 +67,9 @@ extends Control
 @export var hitstop_time := 0.15
 ## 히트스톱 동안의 배속 (0 = 정지, 0.2 = 5배 느리게). 카드 연출 씬의 hitstop_speed 가 0 이상이면 그것
 @export var hitstop_speed := 0.2
+## 히트스톱 정지: hit 순간 슬로우모션 앞에 완전히(0배속) 멈추는 시간 (초, 2026-12-07). 0 이면 바로 슬로우모션.
+## 카드 연출 씬의 hitstop_freeze 가 0 이상이면 그것
+@export var hitstop_freeze := 0.0
 ## 피격 번쩍임: hit 순간 대상 그림을 이 색(1 보다 크면 하얗게 빛남)으로 했다가 flash_time 초 동안 원래 색으로
 @export var flash_color := Color(3, 3, 3)
 ## 피격 번쩍임이 사라지는 시간 (초)
@@ -721,6 +724,7 @@ func _on_hit(step: PerformanceStep, perf: CardPerformance) -> void:
 	var screen := perf.hit_shake if perf.hit_shake >= 0.0 else hit_shake
 	var stop := perf.hitstop_time if perf.hitstop_time >= 0.0 else hitstop_time
 	var slow := perf.hitstop_speed if perf.hitstop_speed >= 0.0 else hitstop_speed
+	var freeze := perf.hitstop_freeze if perf.hitstop_freeze >= 0.0 else hitstop_freeze
 	var push := perf.knockback if perf.knockback >= 0.0 else knockback
 	var push_back := perf.knockback_return if perf.knockback_return >= 0.0 else knockback_return
 	var unit_shake := perf.hit_unit_shake if perf.hit_unit_shake >= 0.0 else hit_unit_shake
@@ -751,8 +755,8 @@ func _on_hit(step: PerformanceStep, perf: CardPerformance) -> void:
 		_hit_sound.stream = snd
 		_hit_sound.pitch_scale = 1.0 + _fx_rng.randf_range(-jitter, jitter)
 		_hit_sound.play()
-	# 4. 히트스톱 슬로우모션 (공격자만 느려지면 어색하므로 대상 그림도 함께)
-	_hitstop(perf, step.hit_targets(), stop, slow)
+	# 4. 히트스톱: 완전 정지 → 슬로우모션 (공격자만 느려지면 어색하므로 대상 그림도 함께)
+	_hitstop(perf, step.hit_targets(), stop, slow, freeze)
 
 
 ## 피격 번쩍임: 그림을 color 로 했다가 time 초 동안 원래 색(흰색)으로 (값은 _on_hit 이 공통값/카드별 값으로 정함)
@@ -783,26 +787,35 @@ func _knockback(sprite: AnimatedSprite2D, dir: float, dist: float, back: float) 
 			sprite.remove_meta(&"_kb_count"))
 
 
-## 연출 씬·이동·대상 그림을 time 초 동안 speed 배속으로 느리게(0 이면 멈춤) 했다가 보통 속도로 되돌린다.
+## 연출 씬·이동·대상 그림을 freeze 초 동안 완전히 멈췄다가(0 이면 건너뜀), time 초 동안 speed 배속으로 느리게(0 이면 멈춤)
+## 한 뒤 보통 속도로 되돌린다 (정지 단계 2026-12-07, 설계 docs/superpowers/specs/2026-12-07-hitstop-freeze-design.md).
 ## UI·타이머·흔들림은 느려지지 않는다 (Engine.time_scale 을 쓰지 않는 이유).
-func _hitstop(perf: CardPerformance, targets: Array[BattleUnit], time: float, speed := 0.0) -> void:
-	if time <= 0.0:
+## 겹친 히트스톱: 배속은 그 노드를 처음 멈춘 히트스톱만 정하고, 모든 히트스톱이 끝나야 풀린다.
+func _hitstop(perf: CardPerformance, targets: Array[BattleUnit], time: float, speed := 0.0, freeze := 0.0) -> void:
+	freeze = maxf(freeze, 0.0)
+	time = maxf(time, 0.0)
+	if time <= 0.0 and freeze <= 0.0:
 		return
 	var sprites: Array[AnimatedSprite2D] = []
 	for u in targets:
 		if _tokens.has(u):
 			sprites.append(_tokens[u].sprite())
 	var tw := _queue.return_tween if _queue.current_performance() == perf else null
-	# 느리게 하기는 노드마다 센다: 겹친 히트스톱이 있어도 각 노드는 자기를 느리게 한 히트스톱이 다 끝날 때 풀린다
 	speed = maxf(speed, 0.0)
-	if _hold(perf):
-		perf.set_speed(speed)
-		if tw and tw.is_valid():
-			tw.set_speed_scale(speed)
+	# 1. 멈춤 수를 세고, 처음 멈춘 노드만 이 히트스톱이 배속을 정한다
+	var own_perf := _hold(perf)
+	var own_sprites: Array[AnimatedSprite2D] = []
 	for sp in sprites:
 		if _hold(sp):
-			sp.speed_scale = speed
-	await get_tree().create_timer(time).timeout
+			own_sprites.append(sp)
+	# 2. 완전 정지 → 3. 슬로우모션
+	if freeze > 0.0:
+		_set_hitstop_speed(perf if own_perf else null, tw if own_perf else null, own_sprites, 0.0)
+		await get_tree().create_timer(freeze).timeout
+	if time > 0.0:
+		_set_hitstop_speed(perf if own_perf else null, tw if own_perf else null, own_sprites, speed)
+		await get_tree().create_timer(time).timeout
+	# 4. 풀기 (마지막 히트스톱만 1 배속으로)
 	if is_instance_valid(perf) and _release(perf):
 		perf.set_speed(1.0)
 		if tw and tw.is_valid():
@@ -810,6 +823,17 @@ func _hitstop(perf: CardPerformance, targets: Array[BattleUnit], time: float, sp
 	for sp in sprites:
 		if is_instance_valid(sp) and _release(sp):
 			sp.speed_scale = 1.0
+
+
+## 히트스톱 배속 적용: 연출 씬(null 이면 건너뜀)·복귀 tween·대상 그림들을 speed 배속으로. 지워진 노드는 건너뛴다
+func _set_hitstop_speed(perf: CardPerformance, tw: Tween, sprites: Array[AnimatedSprite2D], speed: float) -> void:
+	if perf and is_instance_valid(perf):
+		perf.set_speed(speed)
+		if tw and tw.is_valid():
+			tw.set_speed_scale(speed)
+	for sp in sprites:
+		if is_instance_valid(sp):
+			sp.speed_scale = speed
 
 
 ## 히트스톱 멈춤 수를 하나 늘린다. 처음 멈추는 거면 true
@@ -859,16 +883,17 @@ func _emphasize(step: PerformanceStep) -> void:
 	var s_time := perf.shake_time if perf and perf.shake_time >= 0.0 else shake_time
 	var stop := perf.hitstop_time if perf and perf.hitstop_time >= 0.0 else hitstop_time
 	var slow := perf.hitstop_speed if perf and perf.hitstop_speed >= 0.0 else hitstop_speed
-	# 1. 쓰러뜨림: 흔들림 세기·시간, 슬로우모션 시간 모두 kill_boost 배 (쓰러뜨림과 치명타가 겹치면 쓰러뜨림만)
+	var freeze := perf.hitstop_freeze if perf and perf.hitstop_freeze >= 0.0 else hitstop_freeze
+	# 1. 쓰러뜨림: 흔들림 세기·시간, 정지·슬로우모션 시간 모두 kill_boost 배 (쓰러뜨림과 치명타가 겹치면 쓰러뜨림만)
 	if not step.killed().is_empty():
 		_shake_screen(screen * kill_boost, s_time * kill_boost)
 		if perf:
-			_hitstop(perf, step.hit_targets(), stop * kill_boost, slow)
-	# 2. 치명타: 흔들림 세기 crit_shake_boost 배, 슬로우모션 시간 crit_hitstop_boost 배
+			_hitstop(perf, step.hit_targets(), stop * kill_boost, slow, freeze * kill_boost)
+	# 2. 치명타: 흔들림 세기 crit_shake_boost 배, 정지·슬로우모션 시간 crit_hitstop_boost 배
 	elif not step.crit_targets().is_empty():
 		_shake_screen(screen * crit_shake_boost, s_time)
 		if perf:
-			_hitstop(perf, step.hit_targets(), stop * crit_hitstop_boost, slow)
+			_hitstop(perf, step.hit_targets(), stop * crit_hitstop_boost, slow, freeze * crit_hitstop_boost)
 
 
 ## 이벤트 하나를 떠오르는 숫자·전투 기록·라운드 번호로 보여 준다. pop_damage 가 false 면 피해 숫자는 안 띄운다.

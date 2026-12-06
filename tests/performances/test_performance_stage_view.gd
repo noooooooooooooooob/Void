@@ -416,6 +416,78 @@ func test_scrub_is_repeatable():
 	_scrub(vs[0], vs[1], HIT + 0.05)
 	assert_eq(vs[0].enemy_sprite().position, a)
 
+# 행위자 동작 장: 에디터에선 AnimatedSprite2D 가 돌지 않으므로 Actor:animation 키에서 지난 시간으로 장을 정한다 (2026-12-07)
+# 홍연 공격: 0초 attack(10fps, 장마다 1) → 1.25초 idle
+const HONG_ATTACK := "res://Scenes/performances/hongyeon_attack.tscn"
+
+func _hong_source(v: PerformanceStageView) -> Node:
+	var src: Node = load(HONG_ATTACK).instantiate()
+	add_child_autofree(src)
+	v.set_source(src)
+	return src
+
+# Actor:frame 트랙 없이 동작 키만 있는 연출 (0초 attack → 1.25초 idle)
+func _anim_only_source(v: PerformanceStageView) -> Node:
+	var src: Node = load(HONG_ATTACK).instantiate()
+	var a := Animation.new()
+	a.length = 1.3
+	var t := a.add_track(Animation.TYPE_VALUE)
+	a.track_set_path(t, ^"Actor:animation")
+	a.value_track_set_update_mode(t, Animation.UPDATE_DISCRETE)
+	a.track_insert_key(t, 0.0, &"attack")
+	a.track_insert_key(t, 1.25, &"idle")
+	var lib := AnimationLibrary.new()
+	lib.add_animation(&"perform", a)
+	var ap: AnimationPlayer = src.get_node("AnimationPlayer")
+	ap.remove_animation_library(&"")
+	ap.add_animation_library(&"", lib)
+	add_child_autofree(src)
+	v.set_source(src)
+	return src
+
+func test_actor_attack_frame_follows_timeline():
+	var v := _view()
+	var src := _anim_only_source(v)
+	_scrub(v, src, 0.35)
+	var a: AnimatedSprite2D = v.mirror().get_node("Actor")
+	assert_eq(a.animation, &"attack")
+	assert_eq(a.frame, 3)
+	_scrub(v, src, 1.0)
+	assert_eq(a.frame, 9, "마지막 장에서 멈춤 (반복 아님)")
+	_scrub(v, src, 1.3)
+	assert_eq(a.animation, &"idle")
+	assert_eq(a.frame, 0)
+
+# Actor:frame 트랙이 있으면 그 키대로 (홍연 공격: 0.3초 6번 장, 0.45초 9번 장)
+func test_actor_frame_track_used_as_keyed():
+	var v := _view()
+	var src := _hong_source(v)
+	_scrub(v, src, 0.32)
+	var a: AnimatedSprite2D = v.mirror().get_node("Actor")
+	assert_eq(a.animation, &"attack")
+	assert_eq(a.frame, 6)
+	_scrub(v, src, 0.6)
+	assert_eq(a.frame, 9)
+
+func test_actor_frame_at_loops_and_clamps():
+	var frames := SpriteFrames.new()
+	frames.add_animation(&"run")
+	for i in 3:
+		frames.add_frame(&"run", PlaceholderTexture2D.new())
+	frames.set_animation_speed(&"run", 10.0)
+	frames.set_animation_loop(&"run", true)
+	assert_eq(PerformanceStageView.frame_after(frames, &"run", 0.25), 2)
+	assert_eq(PerformanceStageView.frame_after(frames, &"run", 0.35), 0, "반복이면 처음으로")
+	frames.set_animation_loop(&"run", false)
+	assert_eq(PerformanceStageView.frame_after(frames, &"run", 5.0), 2, "반복 아니면 마지막 장")
+
+func test_default_actor_from_unit_default_performance():
+	assert_eq(PerformanceStageView.default_actor(load(BATTLE), HONG_ATTACK, "res://cards/data/"), 0)
+	var data: BattleData = load(BATTLE).duplicate()
+	var allies: Array[BattleSlot] = [data.allies[1], data.allies[0]]  # 홍연을 두 번째로
+	data.allies = allies
+	assert_eq(PerformanceStageView.default_actor(data, HONG_ATTACK, "res://cards/data/"), 1)
+
 func test_enemy_hit_animation_shown_after_hit():
 	var data: BattleData = load(BATTLE).duplicate()
 	var foe := BattleSlot.new()
@@ -452,6 +524,28 @@ func test_playing_through_hit_slows_source_then_release():
 	ap.seek(HIT + 0.01, true)
 	vs[0].sync()
 	assert_lt(ap.speed_scale, 1.0)
+	vs[0].release_slowmo()
+	assert_eq(ap.speed_scale, 1.0)
+
+# 완전 정지 → 슬로모션 (2026-12-07)
+func test_playing_through_hit_freezes_then_slows():
+	var vs := _with_source()
+	vs[1].hitstop_freeze = 0.1
+	vs[1].hitstop_time = 0.3
+	vs[1].hitstop_speed = 0.2
+	var ap: AnimationPlayer = vs[1].get_node("AnimationPlayer")
+	ap.play(&"perform")
+	ap.seek(HIT - 0.02, true)
+	vs[0].sync()
+	ap.seek(HIT + 0.01, true)
+	vs[0].sync()
+	assert_eq(ap.speed_scale, 0.0)
+	# 연출 화면은 실제 시계(Time.get_ticks_msec)로 재므로 실제 시간으로 기다린다 (헤드리스 wait_seconds 는 실제보다 짧음)
+	var until := Time.get_ticks_msec() + 150
+	while Time.get_ticks_msec() < until:
+		await wait_process_frames(1)
+	vs[0].sync()
+	assert_almost_eq(ap.speed_scale, 0.2, 0.001)
 	vs[0].release_slowmo()
 	assert_eq(ap.speed_scale, 1.0)
 

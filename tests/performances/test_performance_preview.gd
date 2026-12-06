@@ -3,6 +3,8 @@ extends GutTest
 
 const SCENE := "res://Scenes/performances/performance_preview.tscn"
 const STONE_FIST := "res://cards/data/브람/돌주먹.tres"
+const SCRATCH := "res://cards/data/홍연/할퀴기.tres"
+const HONGYEON := "res://entities/units/hongyeon.tres"
 
 func _preview(card_path := STONE_FIST) -> PerformancePreview:
 	var p: PerformancePreview = load(SCENE).instantiate()
@@ -18,6 +20,31 @@ func test_lists_only_cards_with_performance():
 	var cs := PerformancePreview.performance_cards("res://cards/data/")
 	assert_true(cs.any(func(c): return c.name_ko == "돌주먹"))
 	assert_true(cs.all(func(c): return c.performance != null))
+
+# 카드 전용 연출이 없어도, 그 카드를 가진 유닛의 분류별 기본 연출이 있으면 목록에 든다 (2026-12-07)
+func test_lists_cards_with_owner_default_performance():
+	var hong: UnitData = load(HONGYEON)
+	var cs := PerformancePreview.performance_cards("res://cards/data/", [hong])
+	assert_true(cs.any(func(c): return c.name_ko == "할퀴기"))
+	assert_true(cs.any(func(c): return c.name_ko == "타격"))
+	assert_false(cs.any(func(c): return c.name_ko == "방어"), "방어(스킬)는 홍연 기본 연출 없음")
+	assert_true(cs.any(func(c): return c.name_ko == "돌주먹"), "카드 전용 연출은 그대로")
+
+func test_default_performance_card_in_preview_list():
+	var p := _preview(SCRATCH)
+	var list: OptionButton = p.get_node("%CardList")
+	assert_eq(list.get_item_text(list.selected), "할퀴기")
+	assert_eq(p.actor_unit().display_name, "홍연")
+
+func test_default_performance_card_plays():
+	var p := _preview(SCRATCH)
+	await wait_process_frames(2)
+	watch_signals(p)
+	p.play_once()
+	var q: PerformanceQueue = p.get_node("BattleScreen").get_node("%PerformanceQueue")
+	assert_true(q.is_busy())
+	await wait_for_signal(p.preview_finished, 5.0)
+	assert_signal_emitted(p, "preview_finished")
 
 func test_card_list_filled():
 	var p := _preview()

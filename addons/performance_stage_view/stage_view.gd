@@ -43,12 +43,12 @@ const BATTLE_SCREEN := "res://Scenes/ui/battle_screen/battle_screen.tscn"
 ## 전투 화면(BattleScreen)에서 읽는 피격 반응 값 이름
 const REACTION_KEYS := [&"hit_shake", &"hit_unit_shake", &"shake_time", &"flash_color", &"flash_time",
 	&"knockback", &"knockback_return", &"hitstop_time", &"hitstop_speed", &"hit_sound", &"pitch_jitter",
-	&"crit_shake_boost", &"crit_hitstop_boost"]
+	&"crit_shake_boost", &"crit_hitstop_boost", &"hitstop_freeze"]
 ## 연출 씬 루트(CardPerformance)에 카드별 값이 있으면 공통값 대신 쓰는 값
 ## (수치는 0 미만 = 공통값, 소리는 비면 공통값, 색은 알파 0 = 공통값 — 2026-11-21 부터 피격 반응 값 전부 카드별 가능.
 ##  치명타 배율은 공통값만)
 const OVERRIDE_KEYS := [&"hit_shake", &"hit_unit_shake", &"shake_time", &"flash_color", &"flash_time",
-	&"knockback", &"knockback_return", &"hitstop_time", &"hitstop_speed", &"hit_sound", &"pitch_jitter"]
+	&"knockback", &"knockback_return", &"hitstop_time", &"hitstop_speed", &"hit_sound", &"pitch_jitter", &"hitstop_freeze"]
 
 ## 원본 → 복제본으로 옮길 속성 (노드 종류 상관없이 있는 것만).
 ## 끝의 넷은 스머지(SmearDriver) 값 — 인스펙터에서 바꾸면 씬을 다시 열지 않아도 바로 보이게 (2026-11-25)
@@ -92,6 +92,8 @@ var _last_time := -1.0                 # 지난 sync 때 타임라인 시각 (�
 var _slow_player: AnimationPlayer      # 슬로우모션을 건 연출 씬 AnimationPlayer (없으면 null)
 var _slow_prev := 1.0                  # 걸기 전 배속
 var _slow_until := 0                   # 슬로우모션이 끝나는 시각 (Time.get_ticks_msec)
+var _freeze_until := 0                 # 완전 정지가 끝나는 시각 — 지나면 _slow_speed 배속으로 (2026-12-07)
+var _slow_speed := 1.0                 # 정지 뒤 슬로우모션 배속
 var _shake_until := 0                  # 화면 흔들림이 끝나는 시각 (msec)
 var _shake_strength := 0.0             # 화면 흔들림 세기 (픽셀)
 var _shake_ms := 1                     # 화면 흔들림 길이 (msec)
@@ -272,6 +274,9 @@ func set_actor(index: int) -> void:
 
 ## 지금 상태를 옮겨 그린다 (에디터 프레임마다 플러그인이 부른다)
 func sync() -> void:
+	# 완전 정지 시간이 지났으면 슬로우모션 배속으로 (2026-12-07)
+	if _slow_player and Time.get_ticks_msec() >= _freeze_until and is_instance_valid(_slow_player) and _slow_player.speed_scale == 0.0 and _slow_speed > 0.0:
+		_slow_player.speed_scale = _slow_speed
 	# 슬로우모션 시간이 지났으면 먼저 풀어 둔다
 	if _slow_player and Time.get_ticks_msec() >= _slow_until:
 		release_slowmo()
@@ -305,6 +310,10 @@ func sync() -> void:
 		if frames.has_animation(anim_name):
 			m_actor.animation = anim_name
 			m_actor.frame = fr
+	# 1-1. 행위자 동작 장: 에디터에선 원본 Actor 가 재생되지 않아 frame 이 0 에 머문다.
+	#      게임처럼 Actor:animation 키에서 지난 시간으로 장을 정한다 (2026-12-07)
+	if m_actor is AnimatedSprite2D:
+		_apply_actor_frame(m_actor, _perform(_source), _source_time())
 	# 2. 행위자 그림 자리에 Home, 같은 크기로 (실제 게임 PerformanceQueue 와 같은 식)
 	_update_visible()
 	var sprite := _ally_sprites[_actor] if _actor < _ally_sprites.size() else null
@@ -350,7 +359,7 @@ func sync() -> void:
 	_set_world(CameraMath.world_xform(_mirror.transform, cam0, now))
 
 
-## 이 연출을 쓰는 카드를 덱에 가진 아군 번호 (없으면 0)
+## 이 연출을 쓰는 카드를 덱에 가진 아군 번호 → 없으면 이 연출이 분류별 기본 연출인 아군 번호 (2026-12-07) → 없으면 0
 static func default_actor(data: BattleData, perf_path: String, cards_dir: String) -> int:
 	var ids := {}
 	for c in _cards_in(cards_dir):
@@ -360,7 +369,60 @@ static func default_actor(data: BattleData, perf_path: String, cards_dir: String
 		var u: UnitData = data.allies[i].unit
 		if u and u.deck.any(func(d: CardData): return d and ids.has(d.id)):
 			return i
+	for i in data.allies.size():
+		var u: UnitData = data.allies[i].unit
+		if u == null:
+			continue
+		for ps in [u.attack_performance, u.skill_performance, u.special_performance]:
+			if ps and ps.resource_path == perf_path:
+				return i
 	return 0
+
+
+## frames 의 동작 anim 을 처음부터 elapsed 초 재생했을 때의 장 번호 (AnimatedSprite2D 와 같은 계산:
+## 장 길이 = duration ÷ 동작 속도). 반복이면 처음으로 돌아가고, 아니면 마지막 장에서 멈춘다. 장이 없으면 0
+static func frame_after(frames: SpriteFrames, anim: StringName, elapsed: float) -> int:
+	var count := frames.get_frame_count(anim)
+	var fps := frames.get_animation_speed(anim)
+	if count == 0 or fps <= 0.0:
+		return 0
+	var total := 0.0
+	for f in count:
+		total += frames.get_frame_duration(anim, f) / fps
+	if total <= 0.0:
+		return 0
+	var t := maxf(elapsed, 0.0)
+	if frames.get_animation_loop(anim):
+		t = fmod(t, total)
+	var acc := 0.0
+	for f in count:
+		acc += frames.get_frame_duration(anim, f) / fps
+		if t < acc:
+			return f
+	return count - 1
+
+
+## 복제본 행위자의 동작·장을 타임라인 시각 t 에 맞춘다: 직전 Actor:animation 키의 동작을 그 키부터 재생한 장.
+## Actor:frame 트랙이 있으면(장을 직접 키로 찍은 연출) 원본에서 옮긴 값 그대로 둔다. 시각을 모르거나 직전 키가 없어도 그대로
+func _apply_actor_frame(actor: AnimatedSprite2D, anim: Animation, t: float) -> void:
+	if anim == null or t < 0.0 or actor.sprite_frames == null:
+		return
+	if anim.find_track(^"Actor:frame", Animation.TYPE_VALUE) != -1:
+		return
+	var track := anim.find_track(^"Actor:animation", Animation.TYPE_VALUE)
+	if track == -1:
+		return
+	var key := -1
+	for k in anim.track_get_key_count(track):
+		if anim.track_get_key_time(track, k) <= t + 0.0001:
+			key = k
+	if key == -1:
+		return
+	var name: StringName = anim.track_get_key_value(track, key)
+	if not actor.sprite_frames.has_animation(name):
+		return
+	actor.animation = name
+	actor.frame = frame_after(actor.sprite_frames, name, t - anim.track_get_key_time(track, key))
 
 
 ## 애니메이션 anim 의 time 초에서 Camera 의 위치·회전·줌. 트랙이 없는 값은 cam 노드의 지금 값
@@ -557,7 +619,7 @@ func _on_play_crit(ap: AnimationPlayer) -> void:
 	_start_screen_shake(shake * boost, _reaction(&"shake_time"))
 	var stop: float = _reaction(&"hitstop_time")
 	var stop_boost: float = _reaction(&"crit_hitstop_boost")
-	_start_slowmo(ap, stop * stop_boost, _reaction(&"hitstop_speed"))
+	_start_slowmo(ap, stop * stop_boost, _reaction(&"hitstop_speed"), (_reaction(&"hitstop_freeze") as float) * stop_boost)
 
 
 ## 화면(무대 World) 흔들림 시작: strength 픽셀, time 초
@@ -567,15 +629,23 @@ func _start_screen_shake(strength: float, time: float) -> void:
 	_shake_until = Time.get_ticks_msec() + _shake_ms
 
 
-## 슬로우모션 시작: 연출 씬 AnimationPlayer 를 speed 배속으로 time 초 동안 (겹치면 처음 배속을 기억해 두고 끝 시각만 바꿈)
-func _start_slowmo(ap: AnimationPlayer, time: float, speed: float) -> void:
-	if ap == null or time <= 0.0 or speed >= 1.0:
+## 슬로우모션 시작: 연출 씬 AnimationPlayer 를 freeze 초 동안 0 배속으로 멈췄다가(2026-12-07) time 초 동안 speed 배속으로.
+## 겹치면 처음 배속을 기억해 두고 끝 시각만 바꾼다. 정지 → 슬로우모션 전환과 끝은 sync 가 시각을 보고 한다
+func _start_slowmo(ap: AnimationPlayer, time: float, speed: float, freeze := 0.0) -> void:
+	freeze = maxf(freeze, 0.0)
+	if ap == null:
+		return
+	var slow := time > 0.0 and speed < 1.0
+	if not slow and freeze <= 0.0:
 		return
 	if _slow_player == null:
 		_slow_player = ap
 		_slow_prev = ap.speed_scale
-	ap.speed_scale = maxf(speed, 0.0)
-	_slow_until = Time.get_ticks_msec() + int(time * 1000.0)
+	var now := Time.get_ticks_msec()
+	_slow_speed = maxf(speed, 0.0) if slow else _slow_prev
+	_freeze_until = now + int(freeze * 1000.0)
+	_slow_until = _freeze_until + (int(time * 1000.0) if slow else 0)
+	ap.speed_scale = 0.0 if freeze > 0.0 else _slow_speed
 
 
 ## hit 키를 지남: 효과음, 화면 흔들림, 슬로우모션
@@ -589,8 +659,8 @@ func _on_play_hit(ap: AnimationPlayer) -> void:
 		_hit_sound.play()
 	# 2. 화면 흔들림 (무대 World 를 흔든다)
 	_start_screen_shake(_reaction(&"hit_shake"), _reaction(&"shake_time"))
-	# 3. 슬로우모션: 연출 씬 AnimationPlayer 를 hitstop_speed 배속으로 hitstop_time 초 동안
-	_start_slowmo(ap, _reaction(&"hitstop_time"), _reaction(&"hitstop_speed"))
+	# 3. 히트스톱: 연출 씬 AnimationPlayer 를 hitstop_freeze 초 정지 → hitstop_speed 배속으로 hitstop_time 초 동안
+	_start_slowmo(ap, _reaction(&"hitstop_time"), _reaction(&"hitstop_speed"), _reaction(&"hitstop_freeze"))
 
 
 ## 틀을 복제해 칸 중심에 놓고 그림(Sprite)을 돌려준다. 박스는 편 색, 그림 묶음이 있으면 idle

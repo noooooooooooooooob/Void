@@ -18,19 +18,51 @@ func test_scene_follows_timeline_contract():
 	assert_true(p.has_camera())
 	assert_eq(p.get_node("Actor").texture_filter, CanvasItem.TEXTURE_FILTER_NEAREST, "픽셀 그림")
 
+# 브람 돌주먹처럼 (2026-12-07, 1초로 준비 동작을 길게): 3→5번 장 가드(0.1초씩) → 0.3초 6번 장에서 순간 이동 → 0.45초 9번 장(주먹) hit → 0.9초 복귀·idle
 func test_timeline_attack_then_hit_at_punch():
 	var p: CardPerformance = load(SCENE).instantiate()
 	var anim: Animation = p.get_node("AnimationPlayer").get_animation(&"perform")
 	var t := anim.find_track(^"Actor:animation", Animation.TYPE_VALUE)
 	assert_ne(t, -1)
 	assert_eq(anim.value_track_interpolate(t, 0.0), &"attack")
+	assert_eq(anim.value_track_interpolate(t, 0.89), &"attack")
+	assert_eq(anim.value_track_interpolate(t, 0.9), &"idle")
 	var times := {}
 	for i in anim.get_track_count():
 		if anim.track_get_type(i) == Animation.TYPE_METHOD:
 			for k in anim.track_get_key_count(i):
 				times[anim.method_track_get_name(i, k)] = anim.track_get_key_time(i, k)
-	assert_almost_eq(times.get(&"hit", -1.0), 0.9, 0.001)
-	assert_almost_eq(times.get(&"show_results", -1.0), 0.9, 0.001)
+	assert_almost_eq(times.get(&"hit", -1.0), 0.45, 0.001)
+	assert_almost_eq(times.get(&"show_results", -1.0), 0.45, 0.001)
+	assert_almost_eq(anim.length, 1.0, 0.001)
+	p.free()
+
+func test_frames_keyed_and_teleport_at_frame_6():
+	var p: CardPerformance = load(SCENE).instantiate()
+	var anim: Animation = p.get_node("AnimationPlayer").get_animation(&"perform")
+	var f := anim.find_track(^"Actor:frame", Animation.TYPE_VALUE)
+	var pos := anim.find_track(^"Actor:position", Animation.TYPE_VALUE)
+	assert_ne(f, -1)
+	assert_ne(pos, -1)
+	assert_eq(anim.value_track_interpolate(f, 0.0), 3)
+	assert_eq(anim.value_track_interpolate(f, 0.1), 4)
+	assert_eq(anim.value_track_interpolate(f, 0.29), 5)
+	assert_eq(anim.value_track_interpolate(f, 0.3), 6)
+	assert_eq(anim.value_track_interpolate(f, 0.45), 9)
+	assert_eq(anim.value_track_interpolate(pos, 0.29), Vector2.ZERO, "6번 장 전엔 제자리")
+	assert_eq(anim.value_track_interpolate(pos, 0.3), Vector2(180, 0), "6번 장에서 순간 이동")
+	assert_eq(anim.value_track_interpolate(pos, 0.89), Vector2(180, 0))
+	assert_eq(anim.value_track_interpolate(pos, 0.9), Vector2.ZERO)
+	assert_eq(p.get_node("Actor").position, Vector2.ZERO, "Actor 는 Home 위에서 시작")
+	p.free()
+
+func test_punch_feel_like_stone_fist():
+	var p: CardPerformance = load(SCENE).instantiate()
+	assert_eq(p.hit_shake, 30.0)
+	assert_almost_eq(p.hitstop_freeze, 0.08, 0.0001, "완전 정지 (2026-12-07)")
+	assert_almost_eq(p.hitstop_time, 0.25, 0.0001)
+	assert_eq(p.knockback, 100.0)
+	assert_not_null(p.get_node_or_null("Actor/Smear"), "순간 이동 번짐")
 	p.free()
 
 # 화면 크기로 짠다: Actor·미리보기 = 유닛 박스 그림 배율 × 홍연 battle_scale

@@ -310,6 +310,62 @@ func test_card_override_hitstop_speed():
 	await wait_for_signal(_queue(s).hit, 1.0)
 	assert_almost_eq(_queue(s).current_performance().get_node("%AnimationPlayer").speed_scale, 0.5, 0.001)
 
+# 완전 정지 → 슬로모션 (2026-12-07, 설계 docs/superpowers/specs/2026-12-07-hitstop-freeze-design.md)
+func test_hitstop_freeze_stops_then_slows():
+	var s := _screen(_data(45, null, _perf([[0.1, "hit", []]], 1.0)))
+	s.hitstop_freeze = 0.15
+	s.hitstop_time = 0.4
+	s.hitstop_speed = 0.2
+	var foe_sprite: AnimatedSprite2D = s._tokens[_unit(s, "적A")].sprite()
+	_use(s, "연출타격")
+	await wait_for_signal(_queue(s).hit, 1.0)
+	assert_eq(_perf_speed(s), 0.0)
+	assert_eq(foe_sprite.speed_scale, 0.0)
+	await wait_seconds(0.25)
+	assert_almost_eq(_perf_speed(s), 0.2, 0.001)
+	assert_almost_eq(foe_sprite.speed_scale, 0.2, 0.001)
+	await wait_seconds(0.5)
+	assert_eq(foe_sprite.speed_scale, 1.0)
+
+func test_card_override_hitstop_freeze():
+	var ps := _perf([[0.1, "hit", []]], 1.0)
+	var p: CardPerformance = ps.instantiate()
+	p.hitstop_freeze = 0.15
+	ps.pack(p)
+	p.free()
+	var s := _screen(_data(45, null, ps))
+	_use(s, "연출타격")
+	await wait_for_signal(_queue(s).hit, 1.0)
+	assert_eq(_perf_speed(s), 0.0)
+
+func test_hitstop_freeze_only():
+	var s := _screen(_data(45, null, _perf([[0.1, "hit", []]], 1.0)))
+	s.hitstop_freeze = 0.1
+	s.hitstop_time = 0.0
+	var foe_sprite: AnimatedSprite2D = s._tokens[_unit(s, "적A")].sprite()
+	_use(s, "연출타격")
+	await wait_for_signal(_queue(s).hit, 1.0)
+	assert_eq(foe_sprite.speed_scale, 0.0)
+	await wait_seconds(0.2)
+	assert_eq(foe_sprite.speed_scale, 1.0)
+
+# 정지 중에 연출 씬이 지워져도 대상 그림은 다시 움직여야 한다 (리뷰 지적, 2026-12-07)
+func test_hitstop_freeze_perf_freed_during_freeze():
+	var s := _screen(_data(45, null, _perf([[0.1, "hit", []]], 1.0)))
+	s.hitstop_freeze = 0.1
+	s.hitstop_time = 0.1
+	var foe_sprite: AnimatedSprite2D = s._tokens[_unit(s, "적A")].sprite()
+	_use(s, "연출타격")
+	await wait_for_signal(_queue(s).hit, 1.0)
+	_queue(s).current_performance().free()
+	await wait_seconds(0.4)
+	assert_eq(foe_sprite.speed_scale, 1.0)
+
+func test_hitstop_freeze_default_zero():
+	var s: BattleScreen = load("res://Scenes/ui/battle_screen/battle_screen.tscn").instantiate()
+	assert_eq(s.hitstop_freeze, 0.0)
+	s.free()
+
 func test_hit_plays_target_hit_animation():
 	var data := _data()
 	var frames := SpriteFrames.new()

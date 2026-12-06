@@ -33,34 +33,44 @@ var _waiting := false              # 이번 재생이 끝나길 기다리는 중
 var _actor := 0                    # 행위자 아군 번호 — 고른 카드를 덱에 가진 아군으로 자동 (목록 없음, 2026-11-21)
 
 
-## dir 아래(하위 폴더 포함)에서 연출 씬이 있는 카드를 이름순으로 모은다
-static func performance_cards(dir: String) -> Array[CardData]:
+## dir 아래(하위 폴더 포함)에서 연출 씬이 있는 카드를 이름순으로 모은다.
+## 카드 전용 연출이 있거나, actors 중 그 카드를 덱에 가진 유닛에게 분류별 기본 연출이 있으면 든다
+## (전투와 같은 판단 — CardPerformance.scene_for, 2026-12-07)
+static func performance_cards(dir: String, actors: Array[UnitData] = []) -> Array[CardData]:
 	var out: Array[CardData] = []
-	_collect(dir, out)
+	_collect(dir, out, actors)
 	out.sort_custom(func(a: CardData, b: CardData): return a.name_ko < b.name_ko)
 	return out
 
 
-static func _collect(dir: String, out: Array[CardData]) -> void:
+## 카드를 덱에 가진 유닛 중 그 카드로 연출을 하는 첫 유닛 (없으면 null). 카드는 id 로 비교한다
+static func performer_of(c: CardData, actors: Array[UnitData]) -> UnitData:
+	for u in actors:
+		if u and u.deck.any(func(d: CardData): return d and d.id == c.id) and CardPerformance.scene_for(c, u):
+			return u
+	return null
+
+
+static func _collect(dir: String, out: Array[CardData], actors: Array[UnitData]) -> void:
 	var d := DirAccess.open(dir)
 	if d == null:
 		return
 	for sub in d.get_directories():
-		_collect(dir.path_join(sub), out)
+		_collect(dir.path_join(sub), out, actors)
 	for f in d.get_files():
 		# 내보낸 게임에서는 .tres.remap 으로 남으므로 그 이름도 받는다
 		var path := dir.path_join(f.trim_suffix(".remap"))
 		if not path.ends_with(".tres"):
 			continue
 		var c := load(path) as CardData
-		if c and c.performance:
+		if c and (c.performance or performer_of(c, actors)):
 			out.append(c)
 
 
 func _ready() -> void:
 	_source = _screen.battle_data
 	# 1. 카드 목록
-	_cards = performance_cards(cards_dir)
+	_cards = performance_cards(cards_dir, _ally_units())
 	for c in _cards:
 		_card_list.add_item(c.name_ko)
 	var start := 0
@@ -164,10 +174,24 @@ func _target_unit() -> BattleUnit:
 	return null
 
 
-## 행위자 = 그 카드를 덱에 가진 아군 (없으면 첫 아군)
+## 시험 전투의 아군 유닛 데이터들 (자리 순서)
+func _ally_units() -> Array[UnitData]:
+	var out: Array[UnitData] = []
+	if _source:
+		for s in _source.allies:
+			out.append(s.unit)
+	return out
+
+
+## 행위자 = 그 카드로 연출을 하는 아군 (기본 연출이 있는 주인 우선) → 없으면 그 카드를 덱에 가진 아군 → 없으면 첫 아군
 func _select_owner() -> void:
 	var c := _current_card()
 	var pick := 0
+	var units := _ally_units()
+	var performer := performer_of(c, units) if c else null
+	if performer:
+		_actor = units.find(performer)
+		return
 	if c:
 		for i in _source.allies.size():
 			if _source.allies[i].unit.deck.any(func(d: CardData): return d.id == c.id):

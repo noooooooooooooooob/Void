@@ -45,6 +45,8 @@ const PERFORM := &"perform"
 @export var hitstop_time := -1.0
 ## 히트스톱 동안의 배속 (0 = 정지, 0.2 = 5배 느리게, 1 = 그대로). 0 미만이면 공통값
 @export var hitstop_speed := -1.0
+## hit 순간 슬로우모션 앞에 완전히 멈추는 시간 (초, 2026-12-07). 0 미만이면 공통값
+@export var hitstop_freeze := -1.0
 ## hit 때 대상이 밀리는 거리 (픽셀, 넉백). 0 미만이면 공통값
 @export var knockback := -1.0
 ## 넉백 뒤 제자리로 돌아오는 시간 (초). 0 미만이면 공통값
