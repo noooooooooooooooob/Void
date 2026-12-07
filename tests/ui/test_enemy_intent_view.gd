@@ -49,3 +49,31 @@ func test_icon_hover_signal_reaches_screen():
 	assert_true(s.get_node("%IntentCard").visible)
 	icon.mouse_exited.emit()
 	assert_false(s.get_node("%IntentCard").visible)
+
+func _ranged_card() -> CardData:
+	var c := CardData.new()
+	c.name_ko = "가시"
+	c.attack_type = "ranged"
+	c.effects.assign([DamageEffect.new()])
+	return c
+
+func test_hover_draws_arrow_to_target():
+	var u := _enemy()
+	var hero: BattleUnit = s.session.battle.living(BattleTypes.Side.ALLY)[0]
+	var intent := EnemyIntent.new(_ranged_card(), hero)
+	u.intents[0] = intent
+	s.show_intent(u, intent)
+	var arrow: TargetArrow = s.get_node("%TargetArrow")
+	assert_true(arrow.visible)
+	s.hide_intent()
+	assert_false(arrow.visible)
+
+func test_no_arrow_when_targeting_self():
+	var u := _enemy()
+	var c := CardData.new()
+	c.attack_type = "self"
+	c.effects.assign([BlockEffect.new()])
+	var intent := EnemyIntent.new(c)
+	u.intents[0] = intent
+	s.show_intent(u, intent)
+	assert_false(s.get_node("%TargetArrow").visible)

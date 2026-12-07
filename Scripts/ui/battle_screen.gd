@@ -1649,6 +1649,17 @@ func _update_arrow() -> void:
 		_arrow.set_valid(over != null and session.item_targets(session.inventory.items[selected_item]).has(over))
 		_draw_marks([], over)
 		return
+	# 적 예고 아이콘 호버 (카드·아이템을 조준하지 않을 때): 그 적의 예고 줄 → 지금 대상. 대상이 자신·없음이면 화살표 없음
+	if session and selected == null and _intent:
+		var target := session.battle.intent_origin(_intent_unit, _intent)
+		if target == null or target == _intent_unit or not _tokens.has(target):
+			_arrow.visible = false
+			return
+		var row: Control = _tokens[_intent_unit].get_node("%IntentRow")
+		_arrow.visible = true
+		_arrow.set_points(row.get_global_rect().get_center(), _tokens[target].get_global_rect().get_center())
+		_arrow.set_valid(true)
+		return
 	var kind := _attack_type(selected) if selected else ""
 	if session == null or session.active == null or kind == "" or kind == "self":
 		_arrow.visible = false

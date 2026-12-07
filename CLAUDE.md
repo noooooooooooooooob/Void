@@ -114,7 +114,7 @@
 - **순간 이동 잔상** (2026-12-07, 설계 `docs/superpowers/specs/2026-12-07-afterimage-design.md`): 연출 씬 Actor 아래 부품 `Scenes/performances/afterimage.tscn` (`AfterimageDriver`) — 한 프레임에 `min_move`(60px) 이상 움직이면 출발~도착 사이에 이동 직전 모습 반투명 잔상 `count`(3)개, `start_alpha` 0.5 → `fade_time` 0.3초에 사라짐. 잔상은 연출 씬의 부모 층, 행위자 뒤. 홍연 공격에 붙음
 - **방향 있는 화면 흔들림** (2026-12-07, 설계 `docs/superpowers/specs/2026-12-07-directional-shake-design.md`): hit·쓰러뜨림·치명타 흔들림은 공격 방향(행위자 → 맞은 대상 평균, `BattleScreen.hit_direction`)으로 세기만큼 밀렸다가 그 축으로 `shake_cycles`번 왕복하며 줄어듦, 옆은 세기 × `shake_side` (스크립트 기본 1·0.1, 사용자가 씬에서 shake_side 0.3 으로) — 둘 다 전투 화면 씬 `BattleScreen` 인스펙터 값. **카메라 밀어 주기**: hit 때 화면 전체가 공격 방향으로 `camera_push` px 쏠렸다(앞 20%) 돌아옴, `camera_push_time` 0.25초. 카드별 `CardPerformance.camera_push`(0 미만 = 공통값, 공통 기본 0 = 끔). 홍연 공격 = 40
 - **홍연 공격 준비 동작 완급** (2026-12-07, 사용자 선택 A): 3번 0 → 4번 0.06 → 5번(가드) 0.12~0.36초 멈춤 → 0.36초 6번 장에서 순간 이동 → 7번 0.39 → 8번 0.42 → 9번 0.45(타격). 타격 시각은 그대로. 방향 없으면 예전처럼 무작위. 연출 화면 독도 같음
-- **적 행동 예고 화면** (2026-12-08): 적 머리 위 아이콘(`UnitToken` 의 `IntentRow`, 종류 = `EnemyIntent.kind_of` 공격>방어>이동>기타, 그림 `Art/ui/intent/` 임시) → 마우스를 올렸을 때만 마우스 오른쪽 카드 정보(`IntentCard`) + 지금 대상 강조
+- **적 행동 예고 화면** (2026-12-08): 적 머리 위 아이콘(`UnitToken` 의 `IntentRow`, 종류 = `EnemyIntent.kind_of` 공격>방어>이동>기타, 그림 `Art/ui/intent/` 임시) → 마우스를 올렸을 때만 마우스 오른쪽 카드 정보(`IntentCard`) + 지금 대상 강조 + 예고 줄 → 대상 화살표(`TargetArrow` 공용, 카드·아이템 조준 중이 아닐 때, 대상이 자신이면 없음)
 - 카드 대체: **손패에 있는 동안만** 대체 카드로 보이고 사용됨. 사용 후 묘지(버린 더미)·제외로 갈 때는 원래 카드로 돌아감 (2026-11-04)
 - 키워드: 카드에 마우스를 올리면 카드 오른쪽에 키워드 이름과 설명이 뜬다 (웹 에디터와 같은 동작). 데이터는 `CardData.keywords`(id) → `cards/keywords/<키워드 이름>.tres`(KeywordData, 겹치면 `_<id>`). 찾을 때는 `KeywordData.find(dir, id)` 로 파일 안의 id 기준
 
