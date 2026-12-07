@@ -356,9 +356,10 @@ func run_enemy_turn(u: BattleUnit) -> void:
 
 
 ## 적 u 의 예고 intent 가 지금 이 순간 노리는 기준 유닛 (대상은 실시간 — 사용자 결정 2026-12-08).
-## 근접: 지금 근접 규칙상 대상 (같은 행 맨 앞, 도발 우선). 원거리: 기억한 대상이 살아 있고 지금 고를 수 있으면
-## 그대로, 아니면 그 자리에서 다시 골라(어그로 가중 랜덤) intent.target 에 저장. 아군·자신: u.
-## 대상이 없으면 null. 화면(호버)과 적 차례가 같이 쓴다.
+## 근접: 지금 근접 규칙상 대상 (같은 행 맨 앞, 도발 우선). 원거리: 기억한 대상 (고를 수 없으면 null).
+## 아군·자신: u. 대상이 없으면 null. 화면(호버)과 적 차례가 같이 쓴다.
+## 아무것도 바꾸지 않는다 — 원거리 대상 다시 고르기는 상태·사망 뒤 _refresh_intent_targets 가 한다
+## (화면이 볼 때 고르면 마우스를 올렸는지에 따라 전투 난수가 달라지므로, 최종 리뷰 2026-12-08).
 func intent_origin(u: BattleUnit, intent: EnemyIntent) -> BattleUnit:
 	if intent == null or intent.card == null:
 		return null
@@ -366,11 +367,27 @@ func intent_origin(u: BattleUnit, intent: EnemyIntent) -> BattleUnit:
 		"melee":
 			return melee_target(u)
 		"ranged":
-			var t := intent.target
-			if t == null or not t.alive or not ranged_candidates(t.side).has(t):
-				intent.target = enemy_ai.pick_ranged_target(u)
-			return intent.target
+			return intent.target if _ranged_target_valid(intent.target) else null
 	return u
+
+
+## 원거리 예고 하나의 대상이 지금 고를 수 없으면(죽음·은신·도발 등) 다시 고른다 (어그로 가중 랜덤, 전투 난수).
+## 유효하면 그대로 둬서, 같은 대상이 유지된다. 적 차례 시작에도 부른다 (EnemyAI.run_turn).
+func refresh_intent_target(u: BattleUnit, intent: EnemyIntent) -> void:
+	if intent and intent.card and intent.card.attack_type == "ranged" and not _ranged_target_valid(intent.target):
+		intent.target = enemy_ai.pick_ranged_target(u)
+
+
+## 살아 있는 적들의 모든 원거리 예고 대상을 확인한다 (상태가 바뀐 뒤·유닛이 죽은 뒤).
+func _refresh_intent_targets() -> void:
+	for u in living(BattleTypes.Side.ENEMY):
+		for intent in u.intents:
+			refresh_intent_target(u, intent)
+
+
+## 원거리 대상 t 를 지금 고를 수 있는지 (살아 있고, 도발·은신 규칙상 후보)
+func _ranged_target_valid(t: BattleUnit) -> bool:
+	return t != null and t.alive and ranged_candidates(t.side).has(t)
 
 
 ## 적 u 의 예고 intent 가 지금 맞힐 유닛들 (기준 유닛 + 광역 범위). 기준 유닛이 없으면 빈 배열.
@@ -696,6 +713,7 @@ func apply_status(target: BattleUnit, status: StatusData, stacks: int, applier: 
 		_subscribe_triggers(inst)
 	events.emit(BattleEvent.make(BattleTypes.Event.STATUS_APPLIED, applier, target, stacks, status))
 	_refresh_speeds()
+	_refresh_intent_targets()
 	return inst
 
 
@@ -719,6 +737,7 @@ func change_stacks(target: BattleUnit, id: String, delta: int) -> void:
 	if target.change_stacks(id, delta):
 		_on_status_removed(target, inst)
 	_refresh_speeds()
+	_refresh_intent_targets()
 
 
 ## target 의 상태를 뗀다. 있었으면 STATUS_REMOVED 발행.
@@ -735,6 +754,7 @@ func _on_status_removed(target: BattleUnit, inst: StatusInstance) -> void:
 	inst.subscription_ids.clear()
 	events.emit(BattleEvent.make(BattleTypes.Event.STATUS_REMOVED, null, target, 0, inst.data))
 	_refresh_speeds()
+	_refresh_intent_targets()
 
 
 ## 상태의 트리거마다 그 이벤트에 구독한다. 구독 id 는 상태 인스턴스에 기록해 두고, 제거될 때 해제한다.
@@ -900,6 +920,7 @@ func _on_unit_died(u: BattleUnit, killer: BattleUnit = null) -> void:
 	u.alive = false
 	turn_order.remove(u)
 	discard_intents(u)
+	_refresh_intent_targets()
 	events.emit(BattleEvent.make(BattleTypes.Event.UNIT_DIED, killer, u))
 	var w := winner()
 	if w != -1 and not _ended:

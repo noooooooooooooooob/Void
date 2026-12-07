@@ -38,6 +38,7 @@ func run_turn(u: BattleUnit) -> void:
 		return
 	# 2. 예고 카드를 지금 대상에게 쓴다. 대상이 없거나 못 쓰면 취소 (카드는 차례 끝에 버려짐)
 	if intent and u.hand.has(intent.card):
+		battle.refresh_intent_target(u, intent)
 		var origin: BattleUnit = battle.intent_origin(u, intent)
 		if battle.can_play(u, intent.card, origin) == "":
 			battle.play_card(u, intent.card, origin)

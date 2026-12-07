@@ -194,3 +194,31 @@ func test_kind_other_for_heal_or_empty():
 	assert_eq(EnemyIntent.kind_of(_card_with([HealEffect.new()])), EnemyIntent.Kind.OTHER)
 	assert_eq(EnemyIntent.kind_of(_card_with([])), EnemyIntent.Kind.OTHER)
 	assert_eq(EnemyIntent.kind_of(null), EnemyIntent.Kind.OTHER)
+
+
+# --- 최종 리뷰: 화면이 대상을 볼 때 전투 난수를 쓰지 않는다 ---
+
+func test_target_repicked_when_status_changes_without_asking():
+	var other := _two_heroes([_card("가시", "ranged")])
+	var intent: EnemyIntent = foe.intents[0]
+	var first := intent.target
+	_stealth(first)
+	assert_same(intent.target, other if first == hero else hero)
+
+func test_target_repicked_on_death_without_asking():
+	var other := _two_heroes([_card("가시", "ranged")])
+	var intent: EnemyIntent = foe.intents[0]
+	var first := intent.target
+	battle.apply_damage(null, first, 9999)
+	assert_same(intent.target, other if first == hero else hero)
+
+func test_intent_origin_does_not_use_battle_rng():
+	_setup([_card("가시", "ranged")])
+	var units: Array[BattleUnit] = [hero, Fixture.unit(A, Vector2i(3, 1)), Fixture.unit(A, Vector2i(3, 2)), foe]
+	battle = Battle.new(units, 5)
+	battle.start_battle()
+	var intent: EnemyIntent = foe.intents[0]
+	intent.target.alive = false  # 이벤트 없이 무효로 만듦 (화면이 이 상태에서 물어도 난수를 쓰면 안 됨)
+	var state := battle.rng.state
+	battle.intent_origin(foe, intent)
+	assert_eq(battle.rng.state, state)
