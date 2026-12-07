@@ -164,3 +164,33 @@ func test_intent_targets_include_area():
 func test_intent_targets_empty_without_origin():
 	_setup([_card("할퀴기")], false, 2)
 	assert_eq(battle.intent_targets(foe, foe.intents[0]), [])
+
+
+# --- Task 3: 아이콘 종류 ---
+
+func _card_with(effects: Array) -> CardData:
+	var c := CardData.new()
+	c.effects.assign(effects)
+	return c
+
+func test_kind_attack_when_damage():
+	assert_eq(EnemyIntent.kind_of(_card_with([BlockEffect.new(), DamageEffect.new()])), EnemyIntent.Kind.ATTACK)
+
+func test_kind_attack_inside_repeat_and_conditional():
+	var r := RepeatEffect.new()
+	r.effects.assign([DamageEffect.new()])
+	assert_eq(EnemyIntent.kind_of(_card_with([r])), EnemyIntent.Kind.ATTACK)
+	var cond := ConditionalEffect.new()
+	cond.effects.assign([DamageEffect.new()])
+	assert_eq(EnemyIntent.kind_of(_card_with([cond])), EnemyIntent.Kind.ATTACK)
+
+func test_kind_defend_when_only_block():
+	assert_eq(EnemyIntent.kind_of(_card_with([BlockEffect.new()])), EnemyIntent.Kind.DEFEND)
+
+func test_kind_move_when_pull():
+	assert_eq(EnemyIntent.kind_of(_card_with([PullEffect.new()])), EnemyIntent.Kind.MOVE)
+
+func test_kind_other_for_heal_or_empty():
+	assert_eq(EnemyIntent.kind_of(_card_with([HealEffect.new()])), EnemyIntent.Kind.OTHER)
+	assert_eq(EnemyIntent.kind_of(_card_with([])), EnemyIntent.Kind.OTHER)
+	assert_eq(EnemyIntent.kind_of(null), EnemyIntent.Kind.OTHER)
