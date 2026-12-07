@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dt5xex2yry23a"]
+
+[ext_resource type="Script" uid="uid://cvmqw5kojet3a" path="res://Scripts/ui/intent_icon.gd" id="1_oaldb"]
+[ext_resource type="Texture2D" uid="uid://dpoyj6aueu53g" path="res://Art/ui/intent/intent_attack.png" id="2_o2y1g"]
+[ext_resource type="Texture2D" uid="uid://cvpy76h1j4dv2" path="res://Art/ui/intent/intent_defend.png" id="3_xwfvk"]
+[ext_resource type="Texture2D" uid="uid://cii646buiv7fo" path="res://Art/ui/intent/intent_move.png" id="4_75xuf"]
+[ext_resource type="Texture2D" uid="uid://dbdddi4wjv3il" path="res://Art/ui/intent/intent_other.png" id="5_vwbre"]
+
+[node name="IntentIcon" type="TextureRect" unique_id=882148928]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+mouse_filter = 0
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("1_oaldb")
+icons = Array[Texture2D]([ExtResource("2_o2y1g"), ExtResource("3_xwfvk"), ExtResource("4_75xuf"), ExtResource("5_vwbre")])

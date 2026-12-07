@@ -6,12 +6,21 @@ extends Control
 
 ## 박스가 눌렸을 때
 signal pressed(unit: BattleUnit)
+## 머리 위 행동 예고 아이콘에 마우스가 올라왔을 때 (전투 화면이 카드 정보·대상 강조를 띄운다)
+signal intent_hovered(unit: BattleUnit, intent: EnemyIntent)
+## 행동 예고 아이콘에서 마우스가 떠났을 때
+signal intent_unhovered()
+
+## 행동 예고 아이콘 한 칸의 틀 (예고 개수만큼 복제)
+const INTENT_ICON := preload("res://Scenes/ui/battle_screen/intent_icon.tscn")
 
 ## 편별 박스 색 (아군 / 적)
 @export var ally_color := Color("2f6f6a")
 @export var enemy_color := Color("7a2f3a")
 ## 대상으로 강조할 때 더하는 밝기
 @export var highlight_boost := 0.35
+## 행동 예고 아이콘 줄과 그림 꼭대기 사이 간격 (px, 화면 기준)
+@export var intent_gap := 6.0
 ## 상태 이펙트(혈갑 등) 그림의 배율. UnitData.battle_scale 과 같은 단위 (10 = 128px 픽셀 그림을 화면 2배로).
 ## 이펙트는 유닛 그림의 자식이라 흔들림·숨김을 같이 따라가고, 크기만 이 값으로 맞춘다.
 @export var effect_scale := 10.0
@@ -23,6 +32,7 @@ var unit: BattleUnit
 @onready var _sprite: AnimatedSprite2D = %Sprite  # 전투 그림 (유닛의 battle_frames)
 @onready var _effect_behind: AnimatedSprite2D = $Sprite/EffectBehind  # 상태 이펙트 (그림 뒤)
 @onready var _effect_front: AnimatedSprite2D = $Sprite/EffectFront    # 상태 이펙트 (그림 앞)
+@onready var _intent_row: HBoxContainer = %IntentRow  # 머리 위 행동 예고 아이콘 줄 (적만)
 @onready var _base_scale := _sprite.scale    # 씬에 정한 기본 그림 크기 (battle_scale 1 일 때)
 var _highlight := false
 
@@ -49,6 +59,7 @@ func refresh() -> void:
 	_body.color = base.lightened(highlight_boost) if _highlight else base
 	modulate.a = 1.0 if unit.alive else 0.35
 	_refresh_effects()
+	_refresh_intents()
 
 
 ## 연출 중 결과를 보여 줄 때: 실제 유닛 값 대신 그 단계가 끝났을 때의 값으로 흐림(쓰러짐)만 다시 그린다. HP·방어도는 상태 패널이 보여 준다.
@@ -154,6 +165,37 @@ func _show_effect(fx: AnimatedSprite2D, frames: SpriteFrames) -> void:
 	fx.offset = SpritePivot.foot_offset(frames)
 	if frames and not frames.get_animation_names().is_empty():
 		fx.play(frames.get_animation_names()[0])
+
+
+## 머리 위 예고 아이콘을 unit.intents 에 맞춘다: 개수만큼(모자라면 틀을 복제, 남으면 지움), 순서대로 그 예고를 보여 준다.
+## 아군·죽은 유닛은 예고가 없어 비어 있다. 줄은 그림 꼭대기 바로 위 가운데에 둔다.
+func _refresh_intents() -> void:
+	var shown: Array = unit.intents.duplicate() if unit.alive else []
+	while _intent_row.get_child_count() > shown.size():
+		var extra := _intent_row.get_child(_intent_row.get_child_count() - 1)
+		_intent_row.remove_child(extra)
+		extra.queue_free()
+	while _intent_row.get_child_count() < shown.size():
+		var icon: IntentIcon = INTENT_ICON.instantiate()
+		icon.hovered.connect(func(u, i): intent_hovered.emit(u, i))
+		icon.unhovered.connect(func(): intent_unhovered.emit())
+		_intent_row.add_child(icon)
+	for i in shown.size():
+		(_intent_row.get_child(i) as IntentIcon).set_intent(unit, shown[i])
+	_place_intent_row()
+
+
+## 예고 줄을 그림 꼭대기(그림이 없으면 박스 위) 위 가운데로 옮긴다.
+func _place_intent_row() -> void:
+	var top := 0.0
+	var frames := _sprite.sprite_frames
+	if _sprite.visible and frames and frames.has_animation(_sprite.animation) and frames.get_frame_count(_sprite.animation) > 0:
+		var tex := frames.get_frame_texture(_sprite.animation, 0)
+		# Sprite 는 가운데 기준(centered): 꼭대기 = 위치 + (offset.y − 높이/2) × 배율
+		top = _sprite.position.y + (_sprite.offset.y - tex.get_height() / 2.0) * _sprite.scale.y
+	var row_size := _intent_row.get_combined_minimum_size()
+	_intent_row.size = row_size
+	_intent_row.position = Vector2((size.x - row_size.x) / 2.0, top - intent_gap - row_size.y)
 
 
 ## 서 있는 동작(idle)을 튼다. 묶음에 idle 이 없으면 그대로 둔다.

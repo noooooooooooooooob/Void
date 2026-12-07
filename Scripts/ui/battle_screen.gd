@@ -176,6 +176,7 @@ var reward: BattleReward = null
 @onready var _result_box: Control = %ResultOverlay/Box       # 결과 글자·보상 목록·계속 버튼 묶음 (카드 고르기 창이 열리면 숨김)
 @onready var _skip_button: Button = %SkipButton
 @onready var _enemy_timer: Timer = %EnemyTimer
+@onready var _intent_card: CardView = %IntentCard  # 적 행동 예고 아이콘 호버 때 마우스 오른쪽에 뜨는 카드 정보 (2026-12-08)
 ## 카드 연출 씬을 띄우는 곳. 월드(0층) 안, 유닛(z 1)보다 위(z 2) — 행위자 복사본도 어둠·조명·노말맵을 받게 (2026-11-27 사용자 결정)
 @onready var _perf_layer: Control = %PerformanceLayer
 @onready var _impact_back: ColorRect = %ImpactBack  # 임팩트 프레임 동안 배경을 덮는 판 (World 안, 배경 바로 위)
@@ -194,6 +195,10 @@ var reward: BattleReward = null
 var _cells := {}        # Vector3i(편, 열, 행) → GridCell
 var _tokens := {}       # BattleUnit → UnitToken
 var _rows := {}         # BattleUnit → UnitStatusRow
+var _intent_unit: BattleUnit = null    # 호버 중인 예고 아이콘의 주인 (없으면 null)
+var _intent: EnemyIntent = null        # 호버 중인 예고 (대상 강조·카드 정보가 이것을 따른다)
+## 예고 카드 정보 창과 마우스 사이 간격 (px)
+@export var intent_card_gap := Vector2(24, -40)
 var _round := 0         # 라운드 번호 (ROUND_START 를 셈)
 var _log_texts: Array[String] = []
 var _dragging := false  # 손패 카드를 누른 채 끌고 있는지
@@ -626,6 +631,8 @@ func _build_board() -> void:
 		var t: UnitToken = UNIT_TOKEN.instantiate()
 		t.set_unit(u)
 		t.pressed.connect(func(unit): click_unit(unit))
+		t.intent_hovered.connect(show_intent)
+		t.intent_unhovered.connect(hide_intent)
 		_tokens[u] = t
 		var row: UnitStatusRow = STATUS_ROW.instantiate()
 		(_ally_panel if u.side == BattleTypes.Side.ALLY else _enemy_panel).add_child(row)
@@ -1183,6 +1190,7 @@ func refresh() -> void:
 	for u in _rows:
 		_rows[u].refresh()
 	_draw_marks(targets, null)
+	_draw_intent_targets()
 	_draw_hand()
 	# 아래쪽 숫자: 지금 아군(없으면 첫 아군) 기준
 	var who := hero if hero else (bt.living(BattleTypes.Side.ALLY)[0] if not bt.living(BattleTypes.Side.ALLY).is_empty() else null)
@@ -1227,6 +1235,58 @@ func _draw_queue() -> void:
 		var p: TurnPortrait = TURN_PORTRAIT.instantiate()
 		_turn_queue.add_child(p)
 		p.set_entry(q[i].unit, q[i].speed, i == 0)
+
+
+# --- 적 행동 예고 호버 (2026-12-08, 설계 docs/superpowers/specs/2026-12-08-enemy-intent-design.md) ---
+
+## 적 u 의 예고 intent 아이콘에 마우스가 올라왔을 때: 마우스 오른쪽에 그 카드(그 적의 지금 스탯으로 계산한 수치)를
+## 띄우고, 그 행동이 지금 맞힐 유닛(대상 + 광역)을 강조한다. 마우스를 올리지 않으면 타겟팅은 보이지 않는다 (사용자 결정).
+func show_intent(u: BattleUnit, intent: EnemyIntent) -> void:
+	if u == null or intent == null or intent.card == null:
+		return
+	_intent_unit = u
+	_intent = intent
+	_intent_card.set_card(intent.card)
+	_intent_card.show_amount(session.card_preview_for(u, intent.card))
+	_intent_card.visible = true
+	_place_intent_card()
+	refresh()
+
+
+## 예고 아이콘에서 마우스가 떠났을 때: 카드 정보와 대상 강조를 지운다.
+func hide_intent() -> void:
+	_intent_unit = null
+	_intent = null
+	_intent_card.visible = false
+	refresh()
+
+
+## 호버 중인 예고의 지금 대상들을 강조한다 (유닛 박스 + 칸). 대상은 실시간이라 다시 그릴 때마다 다시 계산한다.
+## 예고가 이미 쓰였거나(아이콘이 사라짐) 주인이 죽었으면 호버를 푼다.
+func _draw_intent_targets() -> void:
+	if _intent == null:
+		return
+	if not _intent_unit.alive or not _intent_unit.intents.has(_intent):
+		_intent_unit = null
+		_intent = null
+		_intent_card.visible = false
+		return
+	for u in session.battle.intent_targets(_intent_unit, _intent):
+		if _tokens.has(u):
+			_tokens[u].set_highlight(true)
+		_mark(u.side, u.cell, GridCell.Mark.TARGET)
+
+
+## 예고 카드 정보 창을 마우스 오른쪽에 둔다. 화면 오른쪽을 넘으면 마우스 왼쪽으로, 위아래는 화면 안으로.
+func _place_intent_card() -> void:
+	var mouse := get_global_mouse_position()
+	var card_size := _intent_card.get_combined_minimum_size().max(_intent_card.size)
+	var view := get_viewport_rect().size
+	var pos := mouse + intent_card_gap
+	if pos.x + card_size.x > view.x:
+		pos.x = mouse.x - intent_card_gap.x - card_size.x
+	pos.y = clampf(pos.y, 0.0, maxf(0.0, view.y - card_size.y))
+	_intent_card.global_position = pos
 
 
 ## 칸 표시: 카드를 골랐으면 대상 칸(빨강)과 마우스 아래 대상의 광역 범위(주황), 이동 모드면 이동 가능 칸(하늘).
@@ -1385,6 +1445,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	_update_camera()
+	if _intent_card.visible:
+		_place_intent_card()
 	if selected or selected_item >= 0:
 		_update_arrow()
 	_update_hand_lift(delta, _hand_index_under(get_global_mouse_position()))
