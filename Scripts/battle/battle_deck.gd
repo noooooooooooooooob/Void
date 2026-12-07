@@ -41,16 +41,40 @@ func prepare(u: BattleUnit) -> void:
 ## 더 뽑을 카드가 없으면 거기서 멈춘다.
 func draw(u: BattleUnit, n: int, reshuffle: bool = true) -> void:
 	for i in n:
-		if u.deck.is_empty():
-			if not reshuffle or u.discard.is_empty():
-				return
-			u.deck = u.discard.duplicate()
-			u.discard.clear()
-			shuffle(u.deck)
-			_raise_deck_top(u)
-		var c: CardData = u.deck.pop_front()
+		var c := _pop_deck(u, reshuffle)
+		if c == null:
+			return
 		u.hand.append(c)
 		battle.events.emit(BattleEvent.make(BattleTypes.Event.CARD_DRAWN, u, null, 0, null, c))
+
+
+## 적의 행동 예고용으로 카드 1장을 꺼낸다 (손패에 넣지 않음). 꺼냈으면 CARD_DRAWN 발행.
+## 일반 적: 덱 맨 앞 (드로우 페이즈 규칙 — 덱이 비면 버린 더미를 섞어 채움).
+## 보스: 정해진 순서의 다음 카드 (끝까지 쓰면 처음으로). 꺼낼 카드가 없으면 null.
+func take_card(u: BattleUnit) -> CardData:
+	var c: CardData
+	if u.data.is_boss:
+		if u.data.deck.is_empty():
+			return null
+		c = u.data.deck[u.boss_index % u.data.deck.size()]
+		u.boss_index += 1
+	else:
+		c = _pop_deck(u, true)
+	if c:
+		battle.events.emit(BattleEvent.make(BattleTypes.Event.CARD_DRAWN, u, null, 0, null, c))
+	return c
+
+
+## 덱 맨 앞 1장을 꺼낸다. 덱이 비었으면 reshuffle 일 때만 버린 더미를 섞어 채운다. 없으면 null.
+func _pop_deck(u: BattleUnit, reshuffle: bool) -> CardData:
+	if u.deck.is_empty():
+		if not reshuffle or u.discard.is_empty():
+			return null
+		u.deck = u.discard.duplicate()
+		u.discard.clear()
+		shuffle(u.deck)
+		_raise_deck_top(u)
+	return u.deck.pop_front()
 
 
 ## 보스는 덱을 섞지 않고 정해진 순서대로 1장씩 손패에 넣는다. 끝까지 쓰면 처음으로 돌아간다.

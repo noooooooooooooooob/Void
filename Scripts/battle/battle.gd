@@ -122,6 +122,9 @@ func start_round() -> void:
 			u.block = 0
 			events.emit(BattleEvent.make(BattleTypes.Event.BLOCK_RESET, null, u))
 	turn_order.start_round(living_all(), rng)
+	# 행동 수가 정해졌으니 적마다 이번 라운드 행동을 미리 정한다 (화면이 ROUND_START 에 바로 읽을 수 있게 그 전에)
+	for u in living(BattleTypes.Side.ENEMY):
+		enemy_ai.make_intents(u)
 	events.emit(BattleEvent.make(BattleTypes.Event.ROUND_START))
 
 
@@ -353,6 +356,13 @@ func area_targets(origin: BattleUnit, area: Array[Vector2i]) -> Array[BattleUnit
 ## 적 u 의 차례를 처음부터 끝까지 진행한다 (드로우한 카드를 쓸 수 있으면 쓰고, 아니면 넘김).
 func run_enemy_turn(u: BattleUnit) -> void:
 	enemy_ai.run_turn(u)
+
+
+## u 의 남은 행동 예고를 모두 버린다: 예고 카드는 버린 더미로, intents 는 비운다 (죽음·새 라운드).
+func discard_intents(u: BattleUnit) -> void:
+	for intent in u.intents:
+		u.discard.append(intent.card)
+	u.intents.clear()
 
 
 # --- 이동 ---
@@ -866,6 +876,7 @@ func pick_instinct(u: BattleUnit, index: int) -> bool:
 func _on_unit_died(u: BattleUnit, killer: BattleUnit = null) -> void:
 	u.alive = false
 	turn_order.remove(u)
+	discard_intents(u)
 	events.emit(BattleEvent.make(BattleTypes.Event.UNIT_DIED, killer, u))
 	var w := winner()
 	if w != -1 and not _ended:

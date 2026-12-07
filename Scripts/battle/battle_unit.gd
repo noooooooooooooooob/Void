@@ -63,6 +63,9 @@ var instinct_offers: Array[InstinctData] = []
 var picked_instincts: Array[InstinctData] = []
 ## 보스가 다음에 쓸 카드의 순번 (보스는 덱 순서대로 쓴다)
 var boss_index: int = 0
+## 적의 이번 라운드 행동 예고 (맨 앞 = 다음 차례에 쓸 것). 라운드 시작에 EnemyAI.make_intents 가 채우고,
+## 차례마다 Battle.begin_turn 이 맨 앞을 꺼낸다. 아군은 늘 비어 있다. (2026-12-08 적 행동 예고)
+var intents: Array[EnemyIntent] = []
 ## 전투에 들어온 순서. 속도가 같을 때 순서를 정하는 기준.
 var initial_index: int = 0
 ## 이 유닛이 속한 전투 (Battle). Battle 이 넣어 준다. 의뢰 파티는 다음 전투에 다시 들어가며 바뀐다.
