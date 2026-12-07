@@ -227,7 +227,12 @@ func reachable_cells() -> Array[Vector2i]:
 
 ## 손패에 크게 보여 줄 계산된 수치: 첫 피해/방어도/회복 효과의 미리보기 값 (치명 제외). 없으면 -1.
 func card_preview(card: CardData) -> int:
-	var who := active if active else _pending
+	return card_preview_for(active if active else _pending, card)
+
+
+## who 가 card 를 쓸 때의 첫 수치 (card_preview 와 같은 계산, 행위자를 직접 지정).
+## 적 행동 예고 호버의 카드 정보가 그 적의 지금 스탯으로 수치를 보여 줄 때 쓴다. who 가 없거나 수치가 없으면 −1.
+func card_preview_for(who: BattleUnit, card: CardData) -> int:
 	if who == null:
 		return -1
 	var eff := battle.effective_card(who, card)

@@ -219,6 +219,11 @@ func test_card_preview():
 	assert_eq(s.card_preview(_hand_card(s, "방어")), 15)
 	assert_eq(s.card_preview(CardData.new()), -1)
 
+func test_card_preview_for_enemy_uses_its_stats():
+	var s := _started()
+	var foe: BattleUnit = s.battle.living(E)[0]  # 적A 공격 9, 타격 100%
+	assert_eq(s.card_preview_for(foe, foe.intents[0].card), 9)
+
 # 쓰면 사용자가 죽는 자신 카드
 func _self_destruct() -> CardData:
 	var d := DamageEffect.new()
