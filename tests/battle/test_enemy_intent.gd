@@ -96,3 +96,71 @@ func test_intents_cleared_on_death():
 func test_allies_have_no_intents():
 	_setup([_card("A")])
 	assert_true(hero.intents.is_empty())
+
+
+# --- Task 2: 지금 대상 ---
+
+func _two_heroes(foe_deck: Array) -> BattleUnit:
+	_setup(foe_deck)
+	var other := Fixture.unit(A, Vector2i(3, 1))
+	var units: Array[BattleUnit] = [hero, other, foe]
+	battle = Battle.new(units, 5)
+	battle.start_battle()
+	return other
+
+func _stealth(u: BattleUnit) -> void:
+	var st := Fixture.status("stealth")
+	st.stealth = true
+	battle.apply_status(u, st, 1, u)
+
+func test_ranged_target_stays_while_valid():
+	_two_heroes([_card("가시", "ranged")])
+	var intent: EnemyIntent = foe.intents[0]
+	var first: BattleUnit = battle.intent_origin(foe, intent)
+	for i in 10:
+		assert_same(battle.intent_origin(foe, intent), first)
+
+func test_ranged_target_repicked_when_stealthed():
+	var other := _two_heroes([_card("가시", "ranged")])
+	var intent: EnemyIntent = foe.intents[0]
+	var first: BattleUnit = battle.intent_origin(foe, intent)
+	var second := other if first == hero else hero
+	_stealth(first)
+	assert_same(battle.intent_origin(foe, intent), second)
+	assert_same(intent.target, second)
+
+func test_ranged_target_repicked_when_dead():
+	var other := _two_heroes([_card("가시", "ranged")])
+	var intent: EnemyIntent = foe.intents[0]
+	var first: BattleUnit = battle.intent_origin(foe, intent)
+	var second := other if first == hero else hero
+	battle.apply_damage(null, first, 9999)
+	assert_same(battle.intent_origin(foe, intent), second)
+
+func test_melee_origin_is_live():
+	var other := _two_heroes([_card("할퀴기")])
+	var intent: EnemyIntent = foe.intents[0]
+	assert_same(battle.intent_origin(foe, intent), hero)
+	battle.force_move(hero, Vector2i(2, 2))
+	assert_null(battle.intent_origin(foe, intent))
+	battle.force_move(other, Vector2i(1, 0))
+	assert_same(battle.intent_origin(foe, intent), other)
+
+func test_self_origin_is_self():
+	var c := _card("웅크리기", "self")
+	_setup([c])
+	assert_same(battle.intent_origin(foe, foe.intents[0]), foe)
+
+func test_intent_targets_include_area():
+	var c := _card("가시", "ranged")
+	c.area.assign([Vector2i(0, 0), Vector2i(0, 1)])
+	var other := _two_heroes([c])
+	var intent: EnemyIntent = foe.intents[0]
+	intent.target = hero
+	var ts: Array = battle.intent_targets(foe, intent)
+	assert_eq(ts.size(), 2)
+	assert_true(ts.has(hero) and ts.has(other))
+
+func test_intent_targets_empty_without_origin():
+	_setup([_card("할퀴기")], false, 2)
+	assert_eq(battle.intent_targets(foe, foe.intents[0]), [])

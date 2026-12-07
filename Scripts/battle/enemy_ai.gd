@@ -32,18 +32,15 @@ func _init(owner_battle) -> void:
 ## 적 u 의 차례를 처음부터 끝까지 진행한다.
 ## 드로우 페이즈에 죽으면(출혈 등) 아무것도 하지 않고 끝난다.
 func run_turn(u: BattleUnit) -> void:
+	# 1. 이번 차례의 예고를 잡아 둔다 (begin_turn 이 그 카드를 손패로 옮긴다)
+	var intent: EnemyIntent = u.intents[0] if not u.intents.is_empty() else null
 	if not battle.begin_turn(u):
 		return
-	# 1. 드로우 페이즈에 뽑은 카드를 써 본다.
-	if not _try_play(u, u.hand[0] if not u.hand.is_empty() else null):
-		# 2. 못 쓰면 한 장 더 꺼내서 그 카드를 써 본다 (일반 적: 덱에서, 보스: 순서상 다음 카드).
-		var before := u.hand.size()
-		if u.data.is_boss:
-			battle.draw_boss_card(u)
-		else:
-			battle.draw(u, 1, false)
-		if u.hand.size() > before:
-			_try_play(u, u.hand[u.hand.size() - 1])
+	# 2. 예고 카드를 지금 대상에게 쓴다. 대상이 없거나 못 쓰면 취소 (카드는 차례 끝에 버려짐)
+	if intent and u.hand.has(intent.card):
+		var origin: BattleUnit = battle.intent_origin(u, intent)
+		if battle.can_play(u, intent.card, origin) == "":
+			battle.play_card(u, intent.card, origin)
 	# 3. 차례 종료 (남은 손패는 전부 버린다)
 	battle.end_turn(u)
 
@@ -59,27 +56,6 @@ func make_intents(u: BattleUnit) -> void:
 			break
 		var t: BattleUnit = pick_ranged_target(u) if c.attack_type == "ranged" else null
 		u.intents.append(EnemyIntent.new(c, t))
-
-
-## card 를 쓸 수 있으면 대상을 골라 쓰고 true. 못 쓰거나 카드가 없으면 false.
-func _try_play(u: BattleUnit, card: CardData) -> bool:
-	if card == null or not u.alive:
-		return false
-	var origin := _pick_origin(u, battle.effective_card(u, card))
-	if battle.can_play(u, card, origin) != "":
-		return false
-	return battle.play_card(u, card, origin)
-
-
-## 카드의 공격 종류에 따라 기준 유닛을 고른다.
-## 근접은 Battle 이 자동으로 정하므로 null. 원거리는 어그로 가중 랜덤. 아군·자신은 자기 자신.
-func _pick_origin(u: BattleUnit, card: CardData) -> BattleUnit:
-	match card.attack_type:
-		"ranged":
-			return pick_ranged_target(u)
-		"ally", "self":
-			return u
-	return null
 
 
 ## 적 u 의 원거리 공격 대상: 상대 편(플레이어 쪽) 살아 있는 유닛 중 어그로 비율로 가중 랜덤.

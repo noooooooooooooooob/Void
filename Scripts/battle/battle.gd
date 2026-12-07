@@ -156,15 +156,17 @@ func next_turn() -> BattleUnit:
 
 
 ## 차례를 시작한다: TURN_START → SP 가득 회복 → 이동력 = 이동속도 → 드로우 → DRAW_PHASE → STANDBY_PHASE.
-## 드로우: 아군은 draw_count 장, 일반 적은 1장, 보스는 정해진 순서의 다음 카드 1장.
+## 드로우: 아군은 draw_count 장. 적은 뽑지 않고 맨 앞 행동 예고 카드를 손패로 옮긴다 (이벤트 없음 —
+## CARD_DRAWN 은 라운드 시작에 예고를 만들 때 이미 났다, 2026-12-08).
 ## (출혈 같은 DRAW_PHASE 효과로 죽을 수 있다)
 ## 반환: 차례를 이어갈 수 있으면 true (유닛이 살아 있음). false 면 부르는 쪽이 이 차례를 건너뛴다.
 func begin_turn(u: BattleUnit) -> bool:
 	events.emit(BattleEvent.make(BattleTypes.Event.TURN_START, u))
 	u.sp = maxi(0, u.get_stat(BattleTypes.Stat.SP))  # 쇠약 등으로 최대 SP 가 0 아래여도 SP 는 0
 	u.move_left = u.get_stat(BattleTypes.Stat.MOVE)
-	if u.data.is_boss:
-		draw_boss_card(u)
+	if u.side == BattleTypes.Side.ENEMY:
+		if not u.intents.is_empty():
+			u.hand.append(u.intents.pop_front().card)
 	else:
 		draw(u, _draw_count(u))
 	events.emit(BattleEvent.make(BattleTypes.Event.DRAW_PHASE, u))
@@ -226,11 +228,6 @@ func keyword(id: String) -> KeywordData:
 ## (드로우 페이즈 true, 행동 중 드로우 false). 자세한 규칙은 BattleDeck.draw.
 func draw(u: BattleUnit, n: int, reshuffle: bool = true) -> void:
 	deck_rules.draw(u, n, reshuffle)
-
-
-## 보스가 정해진 순서의 다음 카드 1장을 손패에 넣는다. 자세한 규칙은 BattleDeck.draw_boss_card.
-func draw_boss_card(u: BattleUnit) -> void:
-	deck_rules.draw_boss_card(u)
 
 
 ## u 의 장비들이 붙여 주는 상태 데이터 목록
@@ -356,6 +353,32 @@ func area_targets(origin: BattleUnit, area: Array[Vector2i]) -> Array[BattleUnit
 ## 적 u 의 차례를 처음부터 끝까지 진행한다 (드로우한 카드를 쓸 수 있으면 쓰고, 아니면 넘김).
 func run_enemy_turn(u: BattleUnit) -> void:
 	enemy_ai.run_turn(u)
+
+
+## 적 u 의 예고 intent 가 지금 이 순간 노리는 기준 유닛 (대상은 실시간 — 사용자 결정 2026-12-08).
+## 근접: 지금 근접 규칙상 대상 (같은 행 맨 앞, 도발 우선). 원거리: 기억한 대상이 살아 있고 지금 고를 수 있으면
+## 그대로, 아니면 그 자리에서 다시 골라(어그로 가중 랜덤) intent.target 에 저장. 아군·자신: u.
+## 대상이 없으면 null. 화면(호버)과 적 차례가 같이 쓴다.
+func intent_origin(u: BattleUnit, intent: EnemyIntent) -> BattleUnit:
+	if intent == null or intent.card == null:
+		return null
+	match intent.card.attack_type:
+		"melee":
+			return melee_target(u)
+		"ranged":
+			var t := intent.target
+			if t == null or not t.alive or not ranged_candidates(t.side).has(t):
+				intent.target = enemy_ai.pick_ranged_target(u)
+			return intent.target
+	return u
+
+
+## 적 u 의 예고 intent 가 지금 맞힐 유닛들 (기준 유닛 + 광역 범위). 기준 유닛이 없으면 빈 배열.
+func intent_targets(u: BattleUnit, intent: EnemyIntent) -> Array[BattleUnit]:
+	var origin := intent_origin(u, intent)
+	if origin == null:
+		return []
+	return area_targets(origin, intent.card.area)
 
 
 ## u 의 남은 행동 예고를 모두 버린다: 예고 카드는 버린 더미로, intents 는 비운다 (죽음·새 라운드).

@@ -28,6 +28,9 @@ func _init(owner_battle) -> void:
 ## 대체는 손패에 있는 동안만이며, 사용 후 묘지·제외로 갈 때는 원래 카드로 간다. (사용자 확정)
 ## 그때그때 상태로 판단하므로, 상태가 사라지면 손패 안에서도 원래 카드로 돌아온다.
 func effective_card(u: BattleUnit, card: CardData) -> CardData:
+	# 적은 예고한 카드를 그대로 쓴다 — 대체 없음 (적 행동 예고 설계 2026-12-08)
+	if u.side == BattleTypes.Side.ENEMY:
+		return card
 	for inst in u.statuses:
 		if inst.data.replacements.has(card):
 			return inst.data.replacements[card]

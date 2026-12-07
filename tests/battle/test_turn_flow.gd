@@ -43,7 +43,8 @@ func test_begin_turn_event_order():
 		battle.events.subscribe(t, func(e): log.append(e.type))
 	battle.start_battle()
 	battle.begin_turn(foe)
-	assert_eq(log, [Ev.TURN_START, Ev.CARD_DRAWN, Ev.DRAW_PHASE, Ev.STANDBY_PHASE])
+	# 적은 라운드 시작(start_battle)에 예고 카드를 꺼내며 CARD_DRAWN, 차례에는 드로우 이벤트가 없다 (2026-12-08)
+	assert_eq(log, [Ev.CARD_DRAWN, Ev.TURN_START, Ev.DRAW_PHASE, Ev.STANDBY_PHASE])
 
 func test_enemy_draws_one():
 	battle.start_battle()

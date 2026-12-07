@@ -40,31 +40,48 @@ func test_enemy_plays_drawn_card():
 	assert_eq(foe.hand.size(), 0)
 	assert_eq(played, ["할퀴기"])
 	assert_eq(turn_ends, [foe])
+	assert_eq(foe.discard.map(func(c): return c.name_ko), ["할퀴기"])
 
-func test_enemy_skips_when_extra_card_also_unplayable():
-	_setup([_card("할퀴기"), _card("물기")], false, 2)  # 적이 2행 → 근접 카드 둘 다 못 씀
+func test_enemy_cancels_when_no_target():
+	# 예고한 근접 카드의 대상이 없으면 행동 취소 — 다른 카드를 더 뽑지 않는다 (2026-12-08 예고 규칙)
+	_setup([_card("할퀴기"), _card("가시", "ranged")], false, 2)
+	foe.intents[0].card = foe.data.deck[0]  # 예고를 근접으로 고정
+	foe.deck.assign([foe.data.deck[1]])
 	battle.run_enemy_turn(foe)
-	assert_eq(hero.hp, 100)
 	assert_eq(played, [])
-	assert_eq(foe.discard.size(), 2)  # 처음 카드 + 한 장 더 뽑은 카드 모두 버려짐
+	assert_eq(hero.hp, 100)
+	assert_eq(foe.deck.size(), 1)
+	assert_true(foe.discard.has(foe.data.deck[0]))
 	assert_eq(turn_ends, [foe])
 
-func test_enemy_draws_one_more_when_unplayable():
-	# 처음 뽑은 근접 카드는 못 씀 → 한 장 더 뽑아서(원거리) 사용 (사용자 결정)
-	_setup([_card("할퀴기"), _card("가시", "ranged")], false, 2)
-	foe.deck.assign([foe.data.deck[0], foe.data.deck[1]])  # 순서 고정: 근접 → 원거리
+func test_enemy_uses_intents_in_order():
+	_setup([_card("A"), _card("B")])
+	foe.intents.assign([EnemyIntent.new(foe.data.deck[0]), EnemyIntent.new(foe.data.deck[1])])
 	battle.run_enemy_turn(foe)
-	assert_eq(played, ["가시"])
-	assert_eq(hero.hp, 90)
+	battle.run_enemy_turn(foe)
+	assert_eq(played, ["A", "B"])
 
-func test_enemy_extra_draw_does_not_reshuffle():
-	# 추가 드로우는 행동 중 드로우 → 덱이 비면 버린 더미를 섞지 않는다
-	_setup([_card("할퀴기"), _card("가시", "ranged")], false, 2)
-	foe.deck.assign([foe.data.deck[0]])
-	foe.discard.assign([foe.data.deck[1]])
+func test_ranged_hits_repicked_target():
+	_setup([_card("가시", "ranged")], false, 2)
+	var other := Fixture.unit(A, Vector2i(3, 1))
+	var units: Array[BattleUnit] = [hero, other, foe]
+	battle = Battle.new(units, 5)
+	battle.events.subscribe(Ev.AFTER_CARD_PLAYED, func(e): played.append(e.card.name_ko))
+	battle.start_battle()
+	foe.intents[0].target = hero
+	battle.apply_damage(null, hero, 9999)
 	battle.run_enemy_turn(foe)
-	assert_eq(played, [])
-	assert_eq(hero.hp, 100)
+	assert_eq(other.hp, 90)
+
+func test_enemy_ignores_card_replacement():
+	# 예고한 카드를 그대로 쓴다 — 적에게는 카드 대체를 적용하지 않는다 (설계 2026-12-08)
+	var orig := _card("할퀴기")
+	_setup([orig])
+	var st := Fixture.status("swap")
+	st.replacements = {orig: _card("물기")}
+	battle.apply_status(foe, st, 1, foe)
+	battle.run_enemy_turn(foe)
+	assert_eq(played, ["할퀴기"])
 
 func test_enemy_ranged_targets_a_living_hero():
 	_setup([_card("가시", "ranged")], false, 2)
@@ -87,16 +104,18 @@ func test_boss_follows_sequence():
 	_setup([_card("A"), _card("B")], true)
 	for i in 3:
 		battle.run_enemy_turn(foe)
+		battle.start_round()
 	assert_eq(played, ["A", "B", "A"])
 
-func test_boss_unplayable_takes_next_card_now():
+func test_boss_unplayable_cancels_and_keeps_order():
 	var melee := _card("A", "melee")
 	var ranged := _card("B", "ranged")
-	_setup([melee, ranged], true, 2)  # 근접 A 는 대상 없음 → 순서상 다음 카드 B 를 바로 꺼내 씀
+	_setup([melee, ranged], true, 2)  # 근접 A 는 대상 없음 → 취소, 다음 라운드에 순서상 B
+	battle.run_enemy_turn(foe)
+	assert_eq(played, [])
+	battle.start_round()
 	battle.run_enemy_turn(foe)
 	assert_eq(played, ["B"])
-	battle.run_enemy_turn(foe)  # 다시 A(못 씀) → B
-	assert_eq(played, ["B", "B"])
 
 func test_boss_deck_not_shuffled_or_drawn():
 	_setup([_card("A"), _card("B"), _card("C")], true)

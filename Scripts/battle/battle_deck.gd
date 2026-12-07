@@ -1,7 +1,7 @@
 class_name BattleDeck
 extends RefCounted
 ## 전투 중 덱 규칙 (전투 준비, 드로우, 섞기, 보스 순서 드로우). Battle 이 하나 가지고 있고,
-## Battle.draw / draw_boss_card 와 전투 시작(start_battle)이 이것을 부른다.
+## Battle.draw·전투 시작(start_battle)·적 행동 예고(EnemyAI.make_intents → take_card)가 이것을 부른다.
 ## (battle.gd 가 길어져서 덱 부분만 따로 떼어 낸 파일 — 2026-11-05)
 ##
 ## 규칙 (설계 문서 3.1·3.2, CLAUDE.md):
@@ -75,17 +75,6 @@ func _pop_deck(u: BattleUnit, reshuffle: bool) -> CardData:
 		shuffle(u.deck)
 		_raise_deck_top(u)
 	return u.deck.pop_front()
-
-
-## 보스는 덱을 섞지 않고 정해진 순서대로 1장씩 손패에 넣는다. 끝까지 쓰면 처음으로 돌아간다.
-## 쓸 수 없는 카드였으면 적 행동(enemy_ai)이 이 함수를 한 번 더 불러 순서상 다음 카드를 바로 꺼낸다.
-func draw_boss_card(u: BattleUnit) -> void:
-	if u.data.deck.is_empty():
-		return
-	var c: CardData = u.data.deck[u.boss_index % u.data.deck.size()]
-	u.boss_index += 1
-	u.hand.append(c)
-	battle.events.emit(BattleEvent.make(BattleTypes.Event.CARD_DRAWN, u, null, 0, null, c))
 
 
 ## 배열을 전투의 난수로 섞는다 (Fisher–Yates). 같은 시드면 같은 결과.
