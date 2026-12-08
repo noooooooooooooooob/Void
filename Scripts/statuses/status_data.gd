@@ -23,6 +23,12 @@ extends Resource
 @export var uses_stacks: bool = true
 ## 최대 수치 (0 = 제한 없음). 더 걸려도 이 값에서 멈춘다. 예) 상처가 힘 중첩 5 (홍연 3단계 2026-12-05)
 @export var max_stacks: int = 0
+## true 면 이미 걸린 상태에 다시 걸 때 수치를 더하지 않고 큰 쪽을 남긴다 (max(지금, 새 수치)).
+## 예) 표식: 출혈 — 핏빛 표식(1) 위에 짙은 표식(2)이면 2, 반대여도 2 (홍연 4단계 2026-12-08)
+@export var keep_higher_stacks: bool = false
+## 라운드당 트리거 발동 횟수 제한 (0 = 제한 없음). 이 상태의 트리거들이 실제로 효과를 실행한 횟수를 합쳐 센다.
+## 라운드가 시작될 때 0 으로 돌아간다. 예) 표식: 출혈 "라운드당 3회"
+@export var max_triggers_per_round: int = 0
 ## 새 라운드 시작 시 방어도가 초기화되지 않게 하는 상태인지 (방어도 유지 예외용).
 @export var keeps_block: bool = false
 ## 도발: 이 상태를 가진 유닛이 있으면 상대 편의 근접·원거리 공격은 이 유닛만 노릴 수 있다.
@@ -47,6 +53,9 @@ extends Resource
 ## 주는 피해 %. 행위자가 있는 피해(카드·반격)에만 적용 — 상태로 생긴 피해는 아무도 준 것이 아니다.
 ## 예) 약화 −25, 광폭 +20
 @export var damage_dealt_percent: float = 0.0
+## 공격받는 피해 %: 받는 피해 % 와 같지만 행위자가 있는 피해(카드·반격)에만 — 상태 피해(출혈 등)에는 안 붙는다.
+## 예) 사냥감 +20 ("표식 대상을 공격하는 모든 아군의 피해 +20%", 홍연 4단계 2026-12-08)
+@export var damage_taken_percent_attacks: float = 0.0
 ## 수치당 주는 피해 %: 주는 피해 % 에 수치 × 이 값을 더한다 (행위자가 있는 피해만). 예) 상처가 힘 10 (최대 5중첩)
 @export var damage_dealt_percent_per_stack: float = 0.0
 ## 대상 상태별 주는 피해: 대상이 이 id 의 상태를 가지고 있으면 bonus_vs_status_percent 를 주는 피해 % 에 더한다.

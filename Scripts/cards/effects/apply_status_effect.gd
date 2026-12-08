@@ -12,6 +12,9 @@ extends CardEffect
 @export var stacks: int = 1
 ## 배율 (비우면 1)
 @export var multiplier: ValueSource
+## true 면 상태 트리거 안에서 건 유닛을 "발동한 상태를 건 유닛"(ctx.applier)으로 한다 (카드 사용에서는 무시).
+## 예) 표식: 출혈 — 적이 가진 표식이 거는 출혈은 표식을 건 홍연이 건 것 (혈안 코인 "내가 건 출혈", 홍연 4단계)
+@export var by_applier: bool = false
 
 
 func apply(ctx: EffectContext) -> void:
@@ -21,4 +24,13 @@ func apply(ctx: EffectContext) -> void:
 	if amount <= 0:
 		return
 	for t in resolve_targets(ctx):
-		ctx.battle.apply_status(t, status, amount, ctx.actor if ctx.actor else ctx.owner)
+		ctx.battle.apply_status(t, status, amount, _applier(ctx))
+
+
+## 건 유닛: 카드면 사용한 유닛, 상태 발동이면 주인 (by_applier 면 그 상태를 건 유닛, 없으면 주인)
+func _applier(ctx: EffectContext) -> BattleUnit:
+	if ctx.actor:
+		return ctx.actor
+	if by_applier and ctx.applier:
+		return ctx.applier
+	return ctx.owner

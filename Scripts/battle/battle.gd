@@ -125,6 +125,10 @@ func start_round() -> void:
 	# 행동 수가 정해졌으니 적마다 이번 라운드 행동을 미리 정한다 (화면이 ROUND_START 에 바로 읽을 수 있게 그 전에)
 	for u in living(BattleTypes.Side.ENEMY):
 		enemy_ai.make_intents(u)
+	# 라운드당 발동 횟수를 새로 센다 (표식: 출혈 "라운드당 3회", 홍연 4단계 2026-12-08)
+	for u in units:
+		for inst in u.statuses:
+			inst.triggers_this_round = 0
 	events.emit(BattleEvent.make(BattleTypes.Event.ROUND_START))
 
 
@@ -569,6 +573,9 @@ func damage_after_modifiers(actor: BattleUnit, target: BattleUnit, amount: int) 
 				dealt += inst.data.bonus_vs_status_percent
 			dealt += inst.stacks * inst.data.damage_dealt_percent_per_stack
 	var taken := target.status_sum(&"damage_taken_percent")
+	# 공격받는 피해 % (사냥감) — 행위자가 있는 피해에만
+	if actor != null:
+		taken += target.status_sum(&"damage_taken_percent_attacks")
 	if dealt == 0.0 and taken == 0.0:
 		return amount
 	return maxi(1, floori(amount * (1.0 + dealt / 100.0) * (1.0 + taken / 100.0)))
@@ -816,6 +823,9 @@ func _on_trigger(e: BattleEvent, inst: StatusInstance, trigger: StatusTrigger) -
 		BattleTypes.Filter.APPLIER_IS_ACTOR:
 			if e.actor == null or e.actor != inst.applier:
 				return
+		BattleTypes.Filter.ACTOR_IS_OTHER_ALLY:
+			if not (e.actor is BattleUnit and e.actor != inst.owner and e.actor.side == inst.owner.side):
+				return
 	if trigger.source_status_id != "":
 		if not (e.source is StatusData and e.source.id == trigger.source_status_id):
 			return
@@ -833,6 +843,14 @@ func _on_trigger(e: BattleEvent, inst: StatusInstance, trigger: StatusTrigger) -
 	# 카드만: 출처가 카드인 이벤트에만 (반격·상태 피해 제외)
 	if trigger.only_card_source and not (e.source is CardData):
 		return
+	# 행위자 있는 이벤트만: 상태 피해·아이템 제외 (표식: 출혈, 홍연 4단계 2026-12-08)
+	if trigger.only_with_actor and e.actor == null:
+		return
+	# 라운드당 발동 횟수 제한 — 실제로 실행할 때만 센다
+	if inst.data.max_triggers_per_round > 0:
+		if inst.triggers_this_round >= inst.data.max_triggers_per_round:
+			return
+		inst.triggers_this_round += 1
 	var ctx := EffectContext.new()
 	ctx.battle = self
 	ctx.actor = null

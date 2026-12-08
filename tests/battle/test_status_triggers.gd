@@ -585,3 +585,84 @@ func test_threshold_raised_by_status():
 	assert_null(a.get_status("frenzy"), "HP 50% — 문턱 40% 위")
 	battle.apply_status(a, Fixture.status("taste", false), 0, a)
 	assert_not_null(a.get_status("frenzy"), "올림 상태 → 문턱 60%")
+
+
+# --- 표식 부품 (홍연 4단계 2026-12-08) ---
+
+# 표식: 출혈 비슷한 시험 상태 — 맞을 때(행위자 있음)마다 출혈 1, 라운드당 max 회, 건 유닛이 출혈을 건 것으로
+func _mark(max_per_round := 3) -> StatusData:
+	var ap := ApplyStatusEffect.new()
+	ap.status = Fixture.status("bleed")
+	ap.stacks = 1
+	ap.target = T.OWNER
+	ap.by_applier = true
+	var tr := _trigger(Ev.DAMAGE_TAKEN, F.OWNER_IS_TARGET, [ap])
+	tr.only_with_actor = true
+	var st := Fixture.status("mark_test")
+	st.tag = BattleTypes.StatusTag.DEBUFF
+	st.max_triggers_per_round = max_per_round
+	st.triggers.assign([tr])
+	return st
+
+func _stacks(u: BattleUnit, id: String) -> int:
+	var inst := u.get_status(id)
+	return inst.stacks if inst else 0
+
+func test_keep_higher_stacks():
+	var st := Fixture.status("kh")
+	st.keep_higher_stacks = true
+	battle.apply_status(b, st, 2, a)
+	battle.apply_status(b, st, 1, a)
+	assert_eq(_stacks(b, "kh"), 2)
+	battle.apply_status(b, st, 3, a)
+	assert_eq(_stacks(b, "kh"), 3)
+
+func test_trigger_limit_per_round():
+	battle.apply_status(b, _mark(3), 1, a)
+	for i in 4:
+		battle.apply_damage(a, b, 1)
+	assert_eq(_stacks(b, "bleed"), 3)
+	battle.start_round()
+	battle.apply_damage(a, b, 1)
+	assert_eq(_stacks(b, "bleed"), 4)
+
+func test_mark_ignores_status_damage():
+	battle.apply_status(b, _mark(1), 1, a)
+	# 행위자 없는 피해(상태 피해) — 반응도, 횟수 세기도 안 함
+	battle.apply_damage(null, b, 1, Fixture.status("bleed"), a)
+	assert_eq(_stacks(b, "bleed"), 0)
+	battle.apply_damage(a, b, 1)
+	assert_eq(_stacks(b, "bleed"), 1)
+
+func test_by_applier_sets_applier():
+	battle.apply_status(b, _mark(), 1, a)
+	battle.apply_damage(a, b, 1)
+	assert_same(b.get_status("bleed").applier, a)
+
+func test_actor_is_other_ally_filter():
+	var ally2 := Fixture.unit(A, Vector2i(3, 1), {"attack": 100})
+	var units: Array[BattleUnit] = [a, ally2, b]
+	battle = Battle.new(units, 1)
+	battle.start_battle()
+	var ap := ApplyStatusEffect.new()
+	ap.status = Fixture.status("hit_mark")
+	ap.stacks = 1
+	var st := Fixture.status("pack_test", false)
+	st.triggers.assign([_trigger(Ev.DAMAGE_TAKEN, F.ACTOR_IS_OTHER_ALLY, [ap])])
+	battle.apply_status(a, st, 0, a)
+	battle.apply_damage(a, b, 1)
+	assert_eq(_stacks(b, "hit_mark"), 0)
+	battle.apply_damage(b, ally2, 1)
+	assert_eq(_stacks(ally2, "hit_mark"), 0)
+	battle.apply_damage(ally2, b, 1)
+	assert_eq(_stacks(b, "hit_mark"), 1)
+
+func test_mark_removed_at_round_end():
+	var rm := RemoveStatusEffect.new()
+	rm.status_id = "round_mark"
+	rm.target = T.OWNER
+	var st := Fixture.status("round_mark")
+	st.triggers.assign([_trigger(Ev.ROUND_END, F.ANY, [rm])])
+	battle.apply_status(b, st, 1, a)
+	battle.events.emit(BattleEvent.make(Ev.ROUND_END))
+	assert_null(b.get_status("round_mark"))

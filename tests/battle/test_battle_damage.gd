@@ -361,3 +361,14 @@ func test_death_prevented_event_on_hp_loss():
 	battle.events.subscribe(Ev.DEATH_PREVENTED, func(e): seen.append(target.get_status("undying") != null))
 	battle.lose_hp(target, 500)
 	assert_eq(seen, [true])
+
+func test_taken_percent_attacks_only():
+	var st := Fixture.status("prey", false)
+	st.damage_taken_percent_attacks = 20.0
+	battle.apply_status(target, st, 1, attacker)
+	var before := target.hp
+	battle.apply_damage(attacker, target, 10)
+	assert_eq(before - target.hp, 12)
+	before = target.hp
+	battle.apply_damage(null, target, 10, Fixture.status("bleed"), attacker)
+	assert_eq(before - target.hp, 10)

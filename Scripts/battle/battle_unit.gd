@@ -240,7 +240,8 @@ func is_stealthed() -> bool:
 func add_status(status: StatusData, stacks: int, applier: BattleUnit) -> StatusInstance:
 	var inst := get_status(status.id)
 	if inst:
-		inst.stacks += stacks
+		# 큰 쪽 유지 (표식: 출혈) 아니면 더하기
+		inst.stacks = maxi(inst.stacks, stacks) if status.keep_higher_stacks else inst.stacks + stacks
 		# 최대 수치 (상처가 힘 등)
 		if status.max_stacks > 0:
 			inst.stacks = mini(inst.stacks, status.max_stacks)
