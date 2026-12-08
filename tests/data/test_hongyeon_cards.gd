@@ -266,6 +266,6 @@ func test_opening_keyword_has_deck_top_rule():
 func test_hongyeon_unit():
 	var u: UnitData = load("res://entities/units/hongyeon.tres")
 	var names := u.deck.map(func(c): return c.name_ko if c else "(없음)")
-	assert_eq(names, ["타격", "타격", "방어", "방어", "할퀴기"])
+	assert_eq(names, ["타격", "타격", "방어", "방어", "할퀴기", "덮치기"])
 	var ids := u.passives.map(func(s): return s.id)
 	assert_true(ids.has("blood_lust") and ids.has("nap"))

@@ -35,11 +35,11 @@ func test_layers_follow_viewport():
 		assert_true((s.get_node(n) as CanvasLayer).follow_viewport_enabled, n)
 
 func test_screen_shake_moves_viewport_then_returns():
-	await wait_frames(3)   # 화면을 막 띄운 첫 프레임은 길어서, 짧은 흔들기가 한 프레임에 끝날 수 있음
-	s._shake_screen(6.0, 0.5)
+	# 전체 테스트 중엔 한 프레임이 길어 짧은 흔들기가 두 프레임 안에 끝나 버려서(간헐 실패) 길게 흔들고 끝은 직접 넘긴다
+	s._shake_screen(6.0, 30.0)
 	await wait_frames(2)
 	assert_ne(s.get_viewport().canvas_transform.origin, Vector2.ZERO)
-	await wait_seconds(0.7)
+	s._screen_shake.custom_step(31.0)
 	assert_eq(s.get_viewport().canvas_transform, Transform2D.IDENTITY)
 
 func test_closing_mid_shake_resets_viewport():

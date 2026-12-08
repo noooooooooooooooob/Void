@@ -147,4 +147,4 @@ func test_level_statuses_are_hidden():
 func test_hongyeon_unit_passives():
 	var u: UnitData = load("res://entities/units/hongyeon.tres")
 	assert_eq(u.passives.map(func(s): return s.id), ["blood_lust", "nap", "blood_eye"])
-	assert_eq(u.deck.map(func(c): return c.name_ko), ["타격", "타격", "방어", "방어", "할퀴기"])
+	assert_eq(u.deck.map(func(c): return c.name_ko), ["타격", "타격", "방어", "방어", "할퀴기", "덮치기"])

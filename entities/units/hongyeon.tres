@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://bcro5bq723igu" path="res://cards/data/common/타격.tres" id="3_4xdjw"]
 [ext_resource type="Resource" uid="uid://hgxecy5umc0r" path="res://cards/data/common/방어.tres" id="4_wsoff"]
 [ext_resource type="Resource" uid="uid://vjp3d22oqhak" path="res://cards/data/홍연/할퀴기.tres" id="6_5n5g0"]
+[ext_resource type="Resource" uid="uid://drerr65kixt0m" path="res://cards/data/홍연/덮치기.tres" id="7_cf473"]
 [ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="8_u3acd"]
 [ext_resource type="Resource" uid="uid://bk5hnpvx6fydu" path="res://instincts/hongyeon/송곳니.tres" id="9_e851c"]
 [ext_resource type="Resource" uid="uid://c2nfyrsb432kq" path="res://instincts/hongyeon/혈향.tres" id="10_as77w"]
@@ -36,7 +37,7 @@ attack_performance = ExtResource("1_e851c")
 crit_rate = 1
 crit_damage = 175
 aggro = 100
-deck = Array[ExtResource("1_3td4b")]([ExtResource("3_4xdjw"), ExtResource("3_4xdjw"), ExtResource("4_wsoff"), ExtResource("4_wsoff"), ExtResource("6_5n5g0")])
+deck = Array[ExtResource("1_3td4b")]([ExtResource("3_4xdjw"), ExtResource("3_4xdjw"), ExtResource("4_wsoff"), ExtResource("4_wsoff"), ExtResource("6_5n5g0"), ExtResource("7_cf473")])
 passives = Array[ExtResource("14_6tskh")]([ExtResource("15_tcbq3"), ExtResource("10_u1fdx"), ExtResource("11_wsoff")])
 equipment = Array[ExtResource("12_dat57")]([ExtResource("13_pqdb5")])
 instincts = Array[ExtResource("8_u3acd")]([ExtResource("9_e851c"), ExtResource("10_as77w"), ExtResource("11_cf473"), ExtResource("12_pqdb5"), ExtResource("13_6tskh"), ExtResource("14_tcbq3"), ExtResource("15_8hmqd"), ExtResource("16_6slma"), ExtResource("17_7n63m"), ExtResource("18_laaf6"), ExtResource("20_as77w")])
