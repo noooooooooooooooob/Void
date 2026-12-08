@@ -101,7 +101,7 @@
 ### 홍연 4단계 — 표식·덮치기 (2026-12-08, 설계 `docs/superpowers/specs/2026-12-08-hongyeon-marks-pounce-design.md`)
 - **표식: 출혈** `statuses/data/mark_bleed.tres` (노션 "표식"(맞으면 +50% 후 사라짐)과 다른 상태, 그건 아직 없음): 누구에게든 **행위자 있는 피해**(카드·반격)를 맞을 때마다 출혈 N(수치), **라운드당 3회**, **건 라운드가 끝나면 사라짐**. 출혈 피해로는 발동 안 함. 다시 걸면 큰 수치 유지(`StatusData.keep_higher_stacks`). 출혈의 건 유닛 = 표식을 건 유닛(`ApplyStatusEffect.by_applier`)
 - 핏빛 표식 1 / 짙은 표식 2 / 사냥감 표식 1 + 사냥감(`prey_mark`, 공격받는 피해 +20% — 상태 피해 제외, 라운드 끝에 사라짐) / 피 냄새 1 + 대상 행으로 이동(지금 열 → 가장 가까운 빈 칸, 같으면 앞쪽 → 가득이면 안 감) + 1장 드로우
-- **덮치기 카드** = `CardData.dash_range`(Godot 칸, 2): 카드를 끌면 내 진영의 갈 칸(지금 칸 포함, 2칸 이내, 다른 유닛 칸 통과 불가, 이동력 안 씀)이 보이고, 칸 위에 올리면 맞을 적 강조, 놓으면 이동 → 그 행 근접 대상(도발 우선)을 침. **그 행에 적이 없어도 이동만 하고 카드는 쓴 것** (사용자 결정). `Battle.play_card(..., dash_to)`, 옮긴 칸 수 = `ctx.values["dashed"]`
+- **덮치기 카드** = `CardData.dash_range`(Godot 칸, 2): 카드를 끌면 내 진영의 갈 칸(지금 칸 포함, 2칸 이내, 다른 유닛 칸 통과 불가, 이동력 안 씀)이 보이고, 칸 위에 올리면 맞을 적 강조, 놓으면 이동 → 그 행 근접 대상(도발 우선)을 침. **그 행에 적이 없어도 이동만 하고 카드는 쓴 것** (사용자 결정). `Battle.play_card(..., dash_to)`, 옮긴 칸 수 = `ctx.values["dashed"]`. 이동은 BEFORE_CARD_PLAYED **앞**에 일어나 화면은 이동을 먼저 보여 주고, 공격 연출은 새 칸에서 맞을 적을 향해 재생 (사용자 요청)
 - 몰아세우기: 1칸 밀어냄(`PushEffect`), 뒤가 끝·유닛이면 출혈 4 / 달려들기: 칸당 +25% (`RecordedValue.plus`) / 무리 사냥: 이번 라운드에 **홍연 외 아군**이 카드로 친 적이면 128%, 아니면 80% (`HitThisRoundCondition`, `BattleUnit.round_attackers`)
 - **무리의 본능** (본능 11종째, link): 다른 아군이 카드로 적을 치면 그 적에게 표식: 출혈 1 (`Filter.ACTOR_IS_OTHER_ALLY`)
 - 덮치기 이동도 UNIT_MOVED 라 야행이 붙는다

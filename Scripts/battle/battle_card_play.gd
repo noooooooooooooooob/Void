@@ -70,7 +70,8 @@ func can_play(u: BattleUnit, card: CardData, origin: BattleUnit = null, dash_to 
 ## u 가 card 를 쓴다. 쓸 수 없으면 아무것도 바꾸지 않고 false.
 ## 순서: BEFORE_CARD_PLAYED → SP 지불 → 추가 비용 지불(소모량 기록) → 범위 안 대상 정하기 →
 ##       효과를 위에서부터 차례로 → 원래 카드를 버린 더미(또는 제외 더미)로 → AFTER_CARD_PLAYED
-## 덮치기 카드: 비용 다음에 dash_to 로 이동(옮긴 칸 수 = ctx.values["dashed"]), 기준 유닛은 이동한 뒤의 근접 대상.
+## 덮치기 카드: BEFORE_CARD_PLAYED 앞에서 dash_to 로 이동(옮긴 칸 수 = ctx.values["dashed"]), 기준 유닛은 이동한 뒤의 근접 대상.
+##   이동이 카드 단계 밖이라 화면은 이동을 먼저 보여 주고, 공격 연출은 새 칸에서 그 대상을 향해 재생된다 (2026-12-08 사용자 요청).
 ##   그 행에 적이 없으면 대상 없이 효과를 돌린다 (피해 없음, 카드는 쓴 것으로). dash_to 가 없으면 쓰지 않는다.
 func play_card(u: BattleUnit, card: CardData, origin: BattleUnit = null, dash_to := BattleTypes.NO_CELL) -> bool:
 	var eff := effective_card(u, card)
@@ -78,20 +79,20 @@ func play_card(u: BattleUnit, card: CardData, origin: BattleUnit = null, dash_to
 		return false
 	if can_play(u, card, origin, dash_to) != "":
 		return false
-	# 덮치기는 이동한 뒤에야 대상이 정해진다 (아래 1-1)
-	var base: BattleUnit = null if eff.dash_range > 0 else _resolve_origin(u, eff, origin)
 	var ctx := card_context(u, eff)
+	# 0. 덮치기: 고른 칸으로 먼저 이동한 뒤 그 행의 근접 대상이 기준 (홍연 4단계 2026-12-08)
+	var base: BattleUnit
+	if eff.dash_range > 0:
+		ctx.values["dashed"] = battle.dash(u, dash_to, eff.dash_range)
+		base = battle.melee_target(u)
+	else:
+		base = _resolve_origin(u, eff, origin)
 	battle.events.emit(BattleEvent.make(BattleTypes.Event.BEFORE_CARD_PLAYED, u, base, 0, eff, eff))
 
 	# 1. 비용: SP 는 카드의 sp 값, 추가 비용은 costs 순서대로
 	u.sp -= eff.sp
 	for cost in eff.costs:
 		cost.pay(ctx)
-
-	# 1-1. 덮치기: 고른 칸으로 이동한 뒤 그 행의 근접 대상이 기준 (홍연 4단계 2026-12-08)
-	if eff.dash_range > 0:
-		ctx.values["dashed"] = battle.dash(u, dash_to, eff.dash_range)
-		base = battle.melee_target(u)
 
 	# 2. 대상: 기준 유닛 주변의 범위 (범위가 비면 기준 유닛 하나). 기준이 없으면(덮치기로 간 행에 적 없음) 대상 없음
 	if base:

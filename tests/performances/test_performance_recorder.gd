@@ -115,3 +115,21 @@ func test_snapshot_has_stamina_and_statuses():
 	var s: Dictionary = steps.back().state[foe]
 	assert_eq(s.stamina, foe.stamina)
 	assert_eq(s.statuses, [[st, 3]])
+
+
+# 덮치기: 이동이 먼저 즉시 단계로 끝나고, 공격 카드 단계는 새 칸에서 맞을 적을 대상으로 (2026-12-08 사용자 요청)
+func test_dash_move_is_its_own_step_before_the_card():
+	var foe2 := Fixture.unit(E, Vector2i(3, 2), {"max_hp": 45})
+	var units: Array[BattleUnit] = [hero, foe, foe2]
+	battle = Battle.new(units)
+	rec = PerformanceRecorder.new(battle)
+	var c := _card([_dmg(10)])
+	c.dash_range = 2
+	assert_true(battle.play_card(hero, c, null, Vector2i(3, 2)))
+	var steps := rec.take_steps()
+	assert_eq(steps.size(), 2)
+	assert_eq(steps[0].kind, K.INSTANT)
+	assert_eq(steps[0].events[0].type, Ev.UNIT_MOVED)
+	assert_eq(steps[0].state[hero].cell, Vector2i(3, 2))
+	assert_eq(steps[1].kind, K.CARD)
+	assert_same(steps[1].target, foe2)
