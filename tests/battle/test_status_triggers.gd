@@ -666,3 +666,18 @@ func test_mark_removed_at_round_end():
 	battle.apply_status(b, st, 1, a)
 	battle.events.emit(BattleEvent.make(Ev.ROUND_END))
 	assert_null(b.get_status("round_mark"))
+
+func test_round_limit_exempt_trigger_still_runs():
+	# 라운드당 1회 제한 상태: 한 번 발동한 뒤에도 제외 표시한 라운드 끝 제거 트리거는 돈다
+	var st := _mark(1)
+	st.id = "mark_ex"
+	var rm := RemoveStatusEffect.new()
+	rm.status_id = "mark_ex"
+	rm.target = T.OWNER
+	var end := _trigger(Ev.ROUND_END, F.ANY, [rm])
+	end.exempt_from_round_limit = true
+	st.triggers.append(end)
+	battle.apply_status(b, st, 1, a)
+	battle.apply_damage(a, b, 1)
+	battle.events.emit(BattleEvent.make(Ev.ROUND_END))
+	assert_null(b.get_status("mark_ex"))

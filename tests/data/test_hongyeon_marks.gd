@@ -142,3 +142,10 @@ func test_pack_instinct_marks_on_ally_hit():
 	assert_same(foe.get_status("mark_bleed").applier, hy)
 	_hit(hy, foe_top)
 	assert_null(foe_top.get_status("mark_bleed"))
+
+func test_mark_gone_after_round_even_after_three_hits():
+	_play(_card("핏빛 표식"), foe_top)
+	for i in 3:
+		_hit(bram, foe_top)
+	battle.events.emit(BattleEvent.make(Ev.ROUND_END))
+	assert_null(foe_top.get_status("mark_bleed"))

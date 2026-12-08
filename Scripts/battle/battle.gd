@@ -854,7 +854,7 @@ func _on_trigger(e: BattleEvent, inst: StatusInstance, trigger: StatusTrigger) -
 	if trigger.only_with_actor and e.actor == null:
 		return
 	# 라운드당 발동 횟수 제한 — 실제로 실행할 때만 센다
-	if inst.data.max_triggers_per_round > 0:
+	if inst.data.max_triggers_per_round > 0 and not trigger.exempt_from_round_limit:
 		if inst.triggers_this_round >= inst.data.max_triggers_per_round:
 			return
 		inst.triggers_this_round += 1

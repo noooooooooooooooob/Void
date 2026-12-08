@@ -35,6 +35,7 @@ target = 2
 [sub_resource type="Resource" id="Resource_g8myf"]
 script = ExtResource("3_jpajq")
 event = 3
+exempt_from_round_limit = true
 effects = Array[ExtResource("4_su8t6")]([SubResource("Resource_jlfrk")])
 
 [resource]

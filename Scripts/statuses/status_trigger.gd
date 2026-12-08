@@ -32,5 +32,8 @@ extends Resource
 ## true 면 이벤트에 행위자가 있을 때만 반응한다 (카드·반격 피해. 상태 피해·아이템은 제외).
 ## 예) 표식: 출혈 — "누구에게든 맞을 때마다", 출혈 피해로는 발동하지 않음 (출혈 → 표식 → 출혈 고리 방지, 홍연 4단계)
 @export var only_with_actor: bool = false
+## true 면 이 트리거는 StatusData.max_triggers_per_round 제한을 받지 않고 횟수도 세지 않는다.
+## 예) 표식: 출혈의 라운드 끝 제거 — 3번 다 발동한 라운드에도 표식이 사라져야 한다 (최종 검토 2026-12-08)
+@export var exempt_from_round_limit: bool = false
 ## 조건이 맞을 때 실행할 효과들. 카드와 같은 효과 부품을 쓴다.
 @export var effects: Array[CardEffect] = []
