@@ -438,3 +438,98 @@ func test_block_preview_respects_min_percent():
 	b.multiplier = sum
 	b.min_percent = 100
 	assert_eq(b.preview_amount(_ctx([])), 50)
+
+
+# --- 밀어내기·대상 행으로 이동 (홍연 4단계 2026-12-08) ---
+
+func _bleed_on_block(n: int) -> PushEffect:
+	var ap := ApplyStatusEffect.new()
+	ap.status = Fixture.status("bleed")
+	ap.stacks = n
+	var p := PushEffect.new()
+	p.blocked_effects.assign([ap])
+	return p
+
+func _rebuild(units_in: Array) -> void:
+	var units: Array[BattleUnit] = []
+	units.assign(units_in)
+	battle = Battle.new(units, 7)
+
+func test_push_moves_back_one():
+	_bleed_on_block(4).apply(_ctx([foe]))
+	assert_eq(foe.cell, Vector2i(2, 1))
+	assert_null(foe.get_status("bleed"))
+
+func test_push_blocked_by_unit_runs_effects():
+	var behind := Fixture.unit(E, Vector2i(2, 1))
+	_rebuild([me, foe, foe2, behind])
+	_bleed_on_block(4).apply(_ctx([foe, foe2]))
+	assert_eq(foe.cell, Vector2i(3, 1))
+	assert_eq(foe.get_status("bleed").stacks, 4)
+	# foe2 는 밀려남, 출혈 없음
+	assert_eq(foe2.cell, Vector2i(2, 2))
+	assert_null(foe2.get_status("bleed"))
+
+func test_push_blocked_at_back_edge():
+	foe.cell = Vector2i(0, 1)
+	_bleed_on_block(4).apply(_ctx([foe]))
+	assert_eq(foe.cell, Vector2i(0, 1))
+	assert_eq(foe.get_status("bleed").stacks, 4)
+
+func test_move_to_target_row_same_column():
+	MoveToTargetRowEffect.new().apply(_ctx([foe2]))
+	assert_eq(me.cell, Vector2i(3, 2))
+
+func test_move_to_target_row_nearest_free():
+	# (3,2) 막힘 → 가장 가까운 (2,2)
+	_rebuild([me, foe, foe2, Fixture.unit(A, Vector2i(3, 2))])
+	MoveToTargetRowEffect.new().apply(_ctx([foe2]))
+	assert_eq(me.cell, Vector2i(2, 2))
+
+func test_move_to_target_row_tie_prefers_front():
+	me.cell = Vector2i(1, 1)
+	# (1,2) 막힘 → (0,2) 와 (2,2) 가 같은 거리 → 앞쪽 (2,2)
+	_rebuild([me, foe, foe2, Fixture.unit(A, Vector2i(1, 2))])
+	MoveToTargetRowEffect.new().apply(_ctx([foe2]))
+	assert_eq(me.cell, Vector2i(2, 2))
+
+func test_move_to_target_row_full_row_stays():
+	_rebuild([me, foe, foe2, Fixture.unit(A, Vector2i(0, 2)), Fixture.unit(A, Vector2i(1, 2)),
+		Fixture.unit(A, Vector2i(2, 2)), Fixture.unit(A, Vector2i(3, 2))])
+	MoveToTargetRowEffect.new().apply(_ctx([foe2]))
+	assert_eq(me.cell, Vector2i(3, 1))
+
+
+# --- 이번 라운드에 다른 아군에게 맞은 적 ---
+
+func _hit_card(by: BattleUnit, t: BattleUnit) -> void:
+	battle.apply_damage(by, t, 1, CardData.new())
+
+func _hit_cond(negate := false) -> HitThisRoundCondition:
+	var c := HitThisRoundCondition.new()
+	c.negate = negate
+	return c
+
+func test_hit_this_round_condition():
+	var bram := Fixture.unit(A, Vector2i(3, 0), {"attack": 100})
+	_rebuild([me, bram, foe, foe2])
+	_hit_card(bram, foe)
+	assert_true(_hit_cond().check(_ctx([foe])))
+	_hit_card(me, foe2)
+	assert_false(_hit_cond().check(_ctx([foe2])))
+	battle.apply_damage(null, foe2, 1, Fixture.status("bleed"), bram)
+	assert_false(_hit_cond().check(_ctx([foe2])))
+
+func test_hit_this_round_negate():
+	var bram := Fixture.unit(A, Vector2i(3, 0), {"attack": 100})
+	_rebuild([me, bram, foe, foe2])
+	_hit_card(bram, foe)
+	assert_false(_hit_cond(true).check(_ctx([foe])))
+	assert_true(_hit_cond(true).check(_ctx([foe2])))
+
+func test_round_hits_cleared_on_new_round():
+	var bram := Fixture.unit(A, Vector2i(3, 0), {"attack": 100})
+	_rebuild([me, bram, foe, foe2])
+	_hit_card(bram, foe)
+	battle.start_round()
+	assert_false(_hit_cond().check(_ctx([foe])))

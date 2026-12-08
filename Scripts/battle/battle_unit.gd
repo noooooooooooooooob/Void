@@ -52,6 +52,9 @@ var exiled: Array[CardData] = []
 var move_left: int = 0
 ## 이번 라운드에 행동마다 굴린 속도 (보정 전 값). roll_speeds 가 채운다. 크기 = 행동 횟수.
 var speed_rolls: Array[int] = []
+## 이번 라운드에 이 유닛에게 카드 피해를 준 유닛들 (행위자가 있고 출처가 카드인 피해). 라운드 시작·전투 시작에 비운다.
+## 예) 무리 사냥 "이번 라운드에 아군이 공격한 적이면 피해 +60%" (HitThisRoundCondition, 홍연 4단계 2026-12-08)
+var round_attackers: Array[BattleUnit] = []
 ## 이번 전투에서 쓴 카드의 빌드별 장수 { 빌드: 장수 }. 빌드 "none" 은 세지 않는다. start_battle 이 비운다.
 ## 본능 고르기 후보 1장을 가장 많이 쓴 빌드에서 뽑는 데 쓴다 (홍연 3단계 2026-12-05).
 var build_counts: Dictionary = {}

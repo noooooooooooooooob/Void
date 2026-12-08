@@ -94,6 +94,7 @@ func start_battle() -> void:
 		u.stamina = u.get_stat(BattleTypes.Stat.STAMINA)
 		u.block = 0
 		u.build_counts.clear()
+		u.round_attackers.clear()
 		u.pending_instinct_picks = 0
 		u.instinct_offers.clear()
 		u.picked_instincts.clear()
@@ -126,7 +127,9 @@ func start_round() -> void:
 	for u in living(BattleTypes.Side.ENEMY):
 		enemy_ai.make_intents(u)
 	# 라운드당 발동 횟수를 새로 센다 (표식: 출혈 "라운드당 3회", 홍연 4단계 2026-12-08)
+	# 이번 라운드에 맞은 기록도 비운다 (무리 사냥)
 	for u in units:
+		u.round_attackers.clear()
 		for inst in u.statuses:
 			inst.triggers_this_round = 0
 	events.emit(BattleEvent.make(BattleTypes.Event.ROUND_START))
@@ -517,6 +520,10 @@ func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = n
 	if actor != null and actor.alive:
 		var max_stamina := actor.get_stat(BattleTypes.Stat.STAMINA)
 		actor.stamina = mini(max_stamina, actor.stamina + amount / 2)
+
+	# 3-1. 이번 라운드에 카드로 친 유닛 기록 (무리 사냥, 홍연 4단계 2026-12-08)
+	if actor != null and source is CardData and not target.round_attackers.has(actor):
+		target.round_attackers.append(actor)
 
 	# 4. 이벤트: 준 쪽 기준(DEALT) → 받은 쪽 기준(TAKEN) 순서.
 	#    crit 은 화면 강조용 표시만 싣는다 (수치는 이미 amount 에 반영됨)
