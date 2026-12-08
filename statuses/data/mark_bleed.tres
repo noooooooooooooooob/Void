@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://cvd60j521g3a8"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_hka2y"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_oviga"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_jpajq"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_su8t6"]
+[ext_resource type="Script" uid="uid://dad2j14vp834v" path="res://Scripts/cards/values/stack_count_value.gd" id="5_blix2"]
+[ext_resource type="Script" uid="uid://c5rd1rublc5ed" path="res://Scripts/cards/effects/apply_status_effect.gd" id="6_l8ex4"]
+[ext_resource type="Resource" uid="uid://cyk6ri76lk4mm" path="res://statuses/data/blood.tres" id="7_maje4"]
+[ext_resource type="Script" uid="uid://c22ayt561tw3d" path="res://Scripts/cards/effects/remove_status_effect.gd" id="8_2dxcw"]
+
+[sub_resource type="Resource" id="Resource_d2a0u"]
+script = ExtResource("5_blix2")
+status_id = "mark_bleed"
+
+[sub_resource type="Resource" id="Resource_kkkwl"]
+script = ExtResource("6_l8ex4")
+status = ExtResource("7_maje4")
+multiplier = SubResource("Resource_d2a0u")
+by_applier = true
+target = 2
+
+[sub_resource type="Resource" id="Resource_mw2ny"]
+script = ExtResource("3_jpajq")
+event = 14
+filter = 2
+only_with_actor = true
+effects = Array[ExtResource("4_su8t6")]([SubResource("Resource_kkkwl")])
+
+[sub_resource type="Resource" id="Resource_jlfrk"]
+script = ExtResource("8_2dxcw")
+status_id = "mark_bleed"
+target = 2
+
+[sub_resource type="Resource" id="Resource_g8myf"]
+script = ExtResource("3_jpajq")
+event = 3
+effects = Array[ExtResource("4_su8t6")]([SubResource("Resource_jlfrk")])
+
+[resource]
+script = ExtResource("2_oviga")
+id = "mark_bleed"
+display_name = "표식: 출혈"
+description = "누구에게든 맞을 때마다 표식 수치만큼 출혈 (라운드당 3회). 라운드가 끝나면 사라짐"
+tag = 1
+keep_higher_stacks = true
+max_triggers_per_round = 3
+triggers = Array[ExtResource("3_jpajq")]([SubResource("Resource_mw2ny"), SubResource("Resource_g8myf")])

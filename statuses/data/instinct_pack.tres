@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://efro5gkt0apb"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_qrx7c"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_6btn1"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_q1d6s"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_vwfue"]
+[ext_resource type="Script" uid="uid://c5rd1rublc5ed" path="res://Scripts/cards/effects/apply_status_effect.gd" id="5_6ytwr"]
+[ext_resource type="Resource" uid="uid://cvd60j521g3a8" path="res://statuses/data/mark_bleed.tres" id="6_ueawf"]
+
+[sub_resource type="Resource" id="Resource_nrweu"]
+script = ExtResource("5_6ytwr")
+status = ExtResource("6_ueawf")
+
+[sub_resource type="Resource" id="Resource_b117m"]
+script = ExtResource("3_q1d6s")
+event = 14
+filter = 6
+only_card_source = true
+effects = Array[ExtResource("4_vwfue")]([SubResource("Resource_nrweu")])
+
+[resource]
+script = ExtResource("2_6btn1")
+id = "instinct_pack"
+display_name = "무리의 본능"
+description = "다른 아군이 카드로 적을 공격하면 그 적에게 표식: 출혈 1"
+uses_stacks = false
+triggers = Array[ExtResource("3_q1d6s")]([SubResource("Resource_b117m")])

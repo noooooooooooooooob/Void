@@ -3,7 +3,21 @@
 [ext_resource type="Script" uid="uid://b62ah8q6oubwm" path="res://Scripts/cards/card_condition.gd" id="1_w7hsc"]
 [ext_resource type="Script" uid="uid://dr8coel3mswww" path="res://Scripts/cards/card_cost.gd" id="2_teqjb"]
 [ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="3_ii1ht"]
+[ext_resource type="Script" uid="uid://c5rd1rublc5ed" path="res://Scripts/cards/effects/apply_status_effect.gd" id="4_epeai"]
 [ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="4_n6aws"]
+[ext_resource type="Resource" uid="uid://cvd60j521g3a8" path="res://statuses/data/mark_bleed.tres" id="5_pexn3"]
+[ext_resource type="Resource" uid="uid://du0xnkisdfaqo" path="res://statuses/data/prey_mark.tres" id="7_8hbwh"]
+[ext_resource type="Script" uid="uid://dqvfxwi8gjjng" path="res://Scripts/cards/effects/move_to_target_row_effect.gd" id="8_elq5j"]
+[ext_resource type="Script" uid="uid://piubhm5skpgw" path="res://Scripts/cards/effects/draw_effect.gd" id="9_kcskx"]
+
+[sub_resource type="Resource" id="Resource_x8fkr"]
+script = ExtResource("4_epeai")
+status = ExtResource("5_pexn3")
+
+[sub_resource type="Resource" id="Resource_e0des"]
+script = ExtResource("4_epeai")
+status = ExtResource("5_pexn3")
+stacks = 2
 
 [sub_resource type="Resource" id="Resource_7acm2"]
 script = ExtResource("4_n6aws")
@@ -13,6 +27,15 @@ category = "skill"
 attack_type = "ranged"
 keywords = PackedStringArray()
 build = "bleed"
+effects = Array[ExtResource("3_ii1ht")]([SubResource("Resource_e0des")])
+
+[sub_resource type="Resource" id="Resource_cmmo1"]
+script = ExtResource("4_epeai")
+status = ExtResource("5_pexn3")
+
+[sub_resource type="Resource" id="Resource_kblgq"]
+script = ExtResource("4_epeai")
+status = ExtResource("7_8hbwh")
 
 [sub_resource type="Resource" id="Resource_epeai"]
 script = ExtResource("4_n6aws")
@@ -23,6 +46,18 @@ category = "skill"
 attack_type = "ranged"
 keywords = PackedStringArray()
 build = "link"
+effects = Array[ExtResource("3_ii1ht")]([SubResource("Resource_cmmo1"), SubResource("Resource_kblgq")])
+
+[sub_resource type="Resource" id="Resource_k0hsy"]
+script = ExtResource("4_epeai")
+status = ExtResource("5_pexn3")
+
+[sub_resource type="Resource" id="Resource_0ku7i"]
+script = ExtResource("8_elq5j")
+
+[sub_resource type="Resource" id="Resource_ds8kc"]
+script = ExtResource("9_kcskx")
+target = 1
 
 [sub_resource type="Resource" id="Resource_pexn3"]
 script = ExtResource("4_n6aws")
@@ -33,6 +68,7 @@ category = "skill"
 attack_type = "ranged"
 keywords = PackedStringArray()
 build = "link"
+effects = Array[ExtResource("3_ii1ht")]([SubResource("Resource_k0hsy"), SubResource("Resource_0ku7i"), SubResource("Resource_ds8kc")])
 
 [resource]
 script = ExtResource("4_n6aws")
@@ -45,3 +81,4 @@ attack_type = "ranged"
 keywords = PackedStringArray()
 upgrades = Array[ExtResource("4_n6aws")]([SubResource("Resource_7acm2"), SubResource("Resource_epeai"), SubResource("Resource_pexn3")])
 build = "link"
+effects = Array[ExtResource("3_ii1ht")]([SubResource("Resource_x8fkr")])

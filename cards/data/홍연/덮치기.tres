@@ -3,7 +3,31 @@
 [ext_resource type="Script" uid="uid://b62ah8q6oubwm" path="res://Scripts/cards/card_condition.gd" id="1_lpgyv"]
 [ext_resource type="Script" uid="uid://dr8coel3mswww" path="res://Scripts/cards/card_cost.gd" id="2_rtc5h"]
 [ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="3_dxoqf"]
+[ext_resource type="Script" uid="uid://bubrtaft5lcun" path="res://Scripts/cards/effects/damage_effect.gd" id="4_b4mtu"]
 [ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="4_gjul5"]
+[ext_resource type="Script" uid="uid://c5rd1rublc5ed" path="res://Scripts/cards/effects/apply_status_effect.gd" id="6_t8qi6"]
+[ext_resource type="Resource" uid="uid://cyk6ri76lk4mm" path="res://statuses/data/blood.tres" id="7_ovtpe"]
+[ext_resource type="Script" uid="uid://bfayoypmpdeej" path="res://Scripts/cards/effects/push_effect.gd" id="8_d5qyy"]
+[ext_resource type="Script" uid="uid://dtjli7ufk8b1m" path="res://Scripts/cards/values/recorded_value.gd" id="9_bwi82"]
+[ext_resource type="Script" uid="uid://dugy3tih645ib" path="res://Scripts/cards/conditions/hit_this_round_condition.gd" id="10_qy30d"]
+[ext_resource type="Script" uid="uid://qpoi5nbu362n" path="res://Scripts/cards/effects/conditional_effect.gd" id="11_ynoo5"]
+
+[sub_resource type="Resource" id="Resource_m0quv"]
+script = ExtResource("4_b4mtu")
+percent = 80.0
+
+[sub_resource type="Resource" id="Resource_hdsjs"]
+script = ExtResource("4_b4mtu")
+percent = 80.0
+
+[sub_resource type="Resource" id="Resource_erc57"]
+script = ExtResource("6_t8qi6")
+status = ExtResource("7_ovtpe")
+stacks = 4
+
+[sub_resource type="Resource" id="Resource_h4gel"]
+script = ExtResource("8_d5qyy")
+blocked_effects = Array[ExtResource("3_dxoqf")]([SubResource("Resource_erc57")])
 
 [sub_resource type="Resource" id="Resource_ghgox"]
 script = ExtResource("4_gjul5")
@@ -12,6 +36,19 @@ description_ko = "내 진영 안에서 최대 2칸 이동한 뒤, 그 행의 맨
 맞은 적을 1칸 뒤로 밀어냄. 뒤에 유닛이 있거나 끝 칸이면 출혈 4"
 keywords = PackedStringArray()
 build = "bleed"
+dash_range = 2
+effects = Array[ExtResource("3_dxoqf")]([SubResource("Resource_hdsjs"), SubResource("Resource_h4gel")])
+
+[sub_resource type="Resource" id="Resource_e5b1v"]
+script = ExtResource("9_bwi82")
+key = "dashed"
+percent = 25.0
+plus = 1.0
+
+[sub_resource type="Resource" id="Resource_fhjm0"]
+script = ExtResource("4_b4mtu")
+percent = 80.0
+multiplier = SubResource("Resource_e5b1v")
 
 [sub_resource type="Resource" id="Resource_2fg4b"]
 script = ExtResource("4_gjul5")
@@ -20,6 +57,33 @@ description_ko = "내 진영 안에서 최대 2칸 이동한 뒤, 그 행의 맨
 이동한 칸 1칸당 피해 +25%"
 keywords = PackedStringArray()
 build = "frenzy"
+dash_range = 2
+effects = Array[ExtResource("3_dxoqf")]([SubResource("Resource_fhjm0")])
+
+[sub_resource type="Resource" id="Resource_e3ly1"]
+script = ExtResource("10_qy30d")
+
+[sub_resource type="Resource" id="Resource_csacy"]
+script = ExtResource("4_b4mtu")
+percent = 128.0
+
+[sub_resource type="Resource" id="Resource_anagy"]
+script = ExtResource("11_ynoo5")
+conditions = Array[ExtResource("1_lpgyv")]([SubResource("Resource_e3ly1")])
+effects = Array[ExtResource("3_dxoqf")]([SubResource("Resource_csacy")])
+
+[sub_resource type="Resource" id="Resource_5kcib"]
+script = ExtResource("10_qy30d")
+negate = true
+
+[sub_resource type="Resource" id="Resource_ph2ff"]
+script = ExtResource("4_b4mtu")
+percent = 80.0
+
+[sub_resource type="Resource" id="Resource_qxcsd"]
+script = ExtResource("11_ynoo5")
+conditions = Array[ExtResource("1_lpgyv")]([SubResource("Resource_5kcib")])
+effects = Array[ExtResource("3_dxoqf")]([SubResource("Resource_ph2ff")])
 
 [sub_resource type="Resource" id="Resource_3ojw6"]
 script = ExtResource("4_gjul5")
@@ -28,6 +92,8 @@ description_ko = "내 진영 안에서 최대 2칸 이동한 뒤, 그 행의 맨
 이번 라운드에 아군이 공격한 적이면 피해 +60%"
 keywords = PackedStringArray()
 build = "link"
+dash_range = 2
+effects = Array[ExtResource("3_dxoqf")]([SubResource("Resource_anagy"), SubResource("Resource_qxcsd")])
 
 [resource]
 script = ExtResource("4_gjul5")
@@ -38,3 +104,5 @@ description_ko = "내 진영 안에서 최대 2칸 이동한 뒤, 그 행의 맨
 keywords = PackedStringArray()
 upgrades = Array[ExtResource("4_gjul5")]([SubResource("Resource_ghgox"), SubResource("Resource_2fg4b"), SubResource("Resource_3ojw6")])
 build = "common"
+dash_range = 2
+effects = Array[ExtResource("3_dxoqf")]([SubResource("Resource_m0quv")])

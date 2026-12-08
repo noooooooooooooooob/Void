@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://du0xnkisdfaqo"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_ss561"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_kmupm"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_4j34g"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_aysh0"]
+[ext_resource type="Script" uid="uid://c22ayt561tw3d" path="res://Scripts/cards/effects/remove_status_effect.gd" id="5_756lu"]
+
+[sub_resource type="Resource" id="Resource_jskaj"]
+script = ExtResource("5_756lu")
+status_id = "prey_mark"
+target = 2
+
+[sub_resource type="Resource" id="Resource_0og3m"]
+script = ExtResource("3_4j34g")
+event = 3
+effects = Array[ExtResource("4_aysh0")]([SubResource("Resource_jskaj")])
+
+[resource]
+script = ExtResource("2_kmupm")
+id = "prey_mark"
+display_name = "사냥감"
+description = "공격받는 피해 +20%. 라운드가 끝나면 사라짐"
+tag = 1
+uses_stacks = false
+triggers = Array[ExtResource("3_4j34g")]([SubResource("Resource_0og3m")])
+damage_taken_percent_attacks = 20.0

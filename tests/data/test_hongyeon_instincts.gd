@@ -11,6 +11,7 @@ const INSTINCTS := {
 	"fang": "bleed", "blood_scent": "bleed", "fresh_blood": "bleed",
 	"taste_of_blood": "frenzy", "wound_power": "frenzy", "enduring_beast": "frenzy", "undying_heart": "frenzy",
 	"bristling": "survival", "night_prowl": "link", "hunger": "common",
+	"pack": "link",
 }
 const BUILDS := {
 	"할퀴기": "bleed", "깊은 할퀴기": "bleed", "피보라": "bleed", "광포한 할퀴기": "frenzy",
@@ -86,7 +87,7 @@ func _hits() -> Array:
 
 # --- 데이터 ---
 
-func test_hongyeon_has_ten_instincts():
+func test_hongyeon_has_eleven_instincts():
 	var got := {}
 	for d in HONGYEON.instincts:
 		assert_not_null(d.status, d.id)
