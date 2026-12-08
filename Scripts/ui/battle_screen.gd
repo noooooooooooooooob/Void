@@ -780,9 +780,12 @@ func _on_hit(step: PerformanceStep, perf: CardPerformance) -> void:
 			_knockback(t.sprite(), signf(t.get_global_rect().get_center().x - from.get_global_rect().get_center().x), push, push_back)
 		if fx:
 			var e: Node = fx.instantiate()
+			# 방향을 받는 이펙트(피격 불똥 HitBurst 등)는 행위자 → 이 대상 방향, 즉 대상 뒤쪽으로 튄다 (2026-12-09)
+			if from and u != step.actor and e.has_method(&"set_direction"):
+				e.call(&"set_direction", effect_direction(from.get_global_rect().get_center(), t.get_global_rect().get_center()))
 			_fx_layer.add_child(e)
 			if e is Node2D or e is Control:
-				e.global_position = t.get_global_rect().get_center()
+				e.global_position = t.sprite_center()  # 캐릭터 그림 가운데 (2026-12-09)
 	# 2. 화면 전체 흔들림 (공격 방향으로 밀렸다 되튐)
 	var dir := hit_direction(step)
 	_shake_screen(screen, s_time, dir)
@@ -1583,6 +1586,12 @@ static func directional_offset(dir: Vector2, strength: float, t: float, side_noi
 	var along := strength * fade * cos(t * TAU * cycles)
 	var side_off := side_noise * strength * side * fade
 	return dir * along + dir.orthogonal() * side_off
+
+
+## 피격 이펙트 방향 (화면 기준, 길이 1): 행위자 자리 from → 대상 자리 to. 같은 자리면 Vector2.ZERO
+static func effect_direction(from: Vector2, to: Vector2) -> Vector2:
+	var d := to - from
+	return d.normalized() if d.length() > 0.001 else Vector2.ZERO
 
 
 ## 이 단계의 공격 방향 (화면 기준, 길이 1): 행위자 토큰 중심 → 맞은 대상(자신 제외) 토큰 중심들의 평균.

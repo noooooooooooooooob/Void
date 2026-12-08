@@ -43,12 +43,12 @@ const BATTLE_SCREEN := "res://Scenes/ui/battle_screen/battle_screen.tscn"
 ## 전투 화면(BattleScreen)에서 읽는 피격 반응 값 이름
 const REACTION_KEYS := [&"hit_shake", &"hit_unit_shake", &"shake_time", &"flash_color", &"flash_time",
 	&"knockback", &"knockback_return", &"hitstop_time", &"hitstop_speed", &"hit_sound", &"pitch_jitter",
-	&"crit_shake_boost", &"crit_hitstop_boost", &"hitstop_freeze", &"shake_cycles", &"shake_side", &"camera_push", &"camera_push_time"]
+	&"crit_shake_boost", &"crit_hitstop_boost", &"hitstop_freeze", &"shake_cycles", &"shake_side", &"camera_push", &"camera_push_time", &"hit_effect"]
 ## 연출 씬 루트(CardPerformance)에 카드별 값이 있으면 공통값 대신 쓰는 값
 ## (수치는 0 미만 = 공통값, 소리는 비면 공통값, 색은 알파 0 = 공통값 — 2026-11-21 부터 피격 반응 값 전부 카드별 가능.
 ##  치명타 배율은 공통값만)
 const OVERRIDE_KEYS := [&"hit_shake", &"hit_unit_shake", &"shake_time", &"flash_color", &"flash_time",
-	&"knockback", &"knockback_return", &"hitstop_time", &"hitstop_speed", &"hit_sound", &"pitch_jitter", &"hitstop_freeze", &"camera_push"]
+	&"knockback", &"knockback_return", &"hitstop_time", &"hitstop_speed", &"hit_sound", &"pitch_jitter", &"hitstop_freeze", &"camera_push", &"hit_effect"]
 
 ## 원본 → 복제본으로 옮길 속성 (노드 종류 상관없이 있는 것만).
 ## 끝의 넷은 스머지(SmearDriver) 값 — 인스펙터에서 바꾸면 씬을 다시 열지 않아도 바로 보이게 (2026-11-25)
@@ -90,6 +90,9 @@ var _enemy_cell_pick := NO_CELL        # 고른 적 칸 (NO_CELL = 첫 적의 �
 var _actor := 0                        # 행위자 아군 번호
 var _source: Node                      # 편집 중인 연출 씬 루트
 var _mirror: Node2D                    # 무대에 올린 복제본
+var _hit_fx: AnimatedSprite2D             # 피격 이펙트 미리보기 그림 (hit_effect 씬 루트가 AnimatedSprite2D 일 때)
+var _hit_fx_scene: PackedScene           # 미리보기 그림을 만든 이펙트 씬 (바뀌면 다시 만듦)
+var _hit_fx_sig := ""                    # 그때 이펙트 씬 루트에 저장돼 있던 값 (고쳐 저장하면 달라져 다시 만듦)
 var _shape := PackedStringArray()      # 원본 노드 경로 목록 (바뀌면 다시 복제)
 var _defaults := {}                    # 피격 반응 공통값 (연출 씬이 바뀔 때 다시 읽음)
 var _last_time := -1.0                 # 지난 sync 때 타임라인 시각 (▶ 중 hit 키를 지났는지 보려고)
@@ -326,6 +329,8 @@ func sync() -> void:
 	#      게임처럼 Actor:animation 키에서 지난 시간으로 장을 정한다 (2026-12-07)
 	if m_actor is AnimatedSprite2D:
 		_apply_actor_frame(m_actor, _perform(_source), _source_time())
+	# 1-2. 연기(SmokePuff): 에디터에선 Call Method 키가 불리지 않으므로 puff 키에서 지난 시간으로 보이기·장을 정한다 (2026-12-09)
+	_apply_puffs(_perform(_source), _source_time())
 	# 2. 행위자 그림 자리에 Home, 같은 크기로 (실제 게임 PerformanceQueue 와 같은 식)
 	_update_visible()
 	var sprite := _ally_sprites[_actor] if _actor < _ally_sprites.size() else null
@@ -357,6 +362,8 @@ func sync() -> void:
 	if now_t >= 0.0:
 		_draw_hit_reaction(now_t, sprite)
 		_play_hit_events(now_t)
+	# 5-0. 피격 이펙트: hit 키부터 재생 길이 동안 적 자리에 (2026-12-09)
+	_draw_hit_effect(now_t)
 	# 5-1. 임팩트 프레임: 막대가 impact 키 구간 안이면 검은 판 + 행위자·적 실루엣 (2026-12-07)
 	_draw_impact(now_t >= 0.0 and impact_at(_perform(_source), now_t))
 	# 6. 카메라: perform 0초 자세 대비 지금 자세 (둘 다 같은 식으로 늘린 위치)
@@ -414,6 +421,110 @@ static func frame_after(frames: SpriteFrames, anim: StringName, elapsed: float) 
 		if t < acc:
 			return f
 	return count - 1
+
+
+## 피격 이펙트 미리보기 (게임 BattleScreen._on_hit 의 hit_effect 를 시간의 함수로): 직전 hit 키부터 이펙트 재생 길이 안이면
+## 적 유닛 가운데에 지난 시간의 장으로 보이고, 아니면 숨긴다. 이펙트 씬 루트가 AnimatedSprite2D 일 때만 (그 밖의 씬은 미리보기 없음)
+func _draw_hit_effect(t: float) -> void:
+	var scene: PackedScene = _reaction(&"hit_effect")
+	# 이펙트 씬이 바뀌었거나 그 씬을 고쳐 저장했으면(저장된 값이 달라짐) 미리보기 그림을 다시 만든다
+	# (스크립트는 빼고 그림만 — 게임용 스크립트가 스스로 지우지 않게)
+	var sig := _scene_signature(scene)
+	if scene != _hit_fx_scene or sig != _hit_fx_sig:
+		_hit_fx_sig = sig
+		if _hit_fx:
+			_hit_fx.queue_free()
+			_hit_fx = null
+		_hit_fx_scene = scene
+		if scene:
+			var inst := scene.instantiate()
+			if inst is AnimatedSprite2D:
+				inst.set_script(null)
+				_hit_fx = inst
+				_world.add_child(_hit_fx)
+			else:
+				inst.free()
+	if _hit_fx == null:
+		return
+	var frames := _hit_fx.sprite_frames
+	var times := method_times(_perform(_source), &"hit")
+	var kt := -1.0
+	for h in times:
+		if t >= 0.0 and h <= t:
+			kt = h
+	var shown := kt >= 0.0 and _enemy_sprite != null and frames != null and frames.has_animation(_hit_fx.animation) 			and t - kt < _anim_length(frames, _hit_fx.animation)
+	_hit_fx.visible = shown
+	if shown:
+		_hit_fx.frame = frame_after(frames, _hit_fx.animation, t - kt)
+		_hit_fx.position = _enemy_center()
+
+
+## 씬 루트에 저장된 값들을 한 줄 글로 (씬을 고쳐 저장했는지 알아보는 데 씀). 씬이 없으면 빈 글
+static func _scene_signature(scene: PackedScene) -> String:
+	if scene == null:
+		return ""
+	var st := scene.get_state()
+	if st.get_node_count() == 0:
+		return ""
+	var parts := PackedStringArray()
+	for i in st.get_node_property_count(0):
+		parts.append("%s=%s" % [st.get_node_property_name(0, i), st.get_node_property_value(0, i)])
+	return ";".join(parts)
+
+
+## 적 그림의 가운데 (World 좌표, 피격 이펙트 자리 — 게임 UnitToken.sprite_center 와 같은 식)
+func _enemy_center() -> Vector2:
+	# 피격 반응(넉백 offset·흔들림 position)을 뺀 원래 자리로 — 안 그러면 이펙트가 넉백 거리만큼 뒤에서 터짐
+	var sp := _enemy_sprite as AnimatedSprite2D
+	var base := SpritePivot.foot_offset(sp.sprite_frames, (_template.get_node(^"Sprite") as AnimatedSprite2D).offset)
+	var rest := Transform2D(sp.rotation, sp.scale, sp.skew, Vector2.ZERO)
+	return _in_world(sp.get_parent() as Node2D) * (rest * base)
+
+
+## 피격 이펙트 미리보기 그림 (없으면 null) — 테스트용
+func hit_fx() -> Node2D:
+	return _hit_fx
+
+
+## 복제본의 연기(SmokePuff)마다: 그 노드의 puff 키 중 t 직전 키부터 재생 길이 안이면 지난 시간의 장으로 보이고, 아니면 숨긴다.
+## 게임에서는 키 순간 그 자리에 복제본을 띄우지만, 독에서는 막대를 앞뒤로 끌어도 같은 모양이 되게 시간으로 정한다
+func _apply_puffs(anim: Animation, t: float) -> void:
+	for n in _mirror.find_children("*", "AnimatedSprite2D", true, false):
+		if not n is SmokePuff:
+			continue
+		var puff := n as SmokePuff
+		var kt := _last_puff_key(anim, String(_mirror.get_path_to(puff)), t)
+		var frames := puff.sprite_frames
+		var shown := kt >= 0.0 and frames != null and frames.has_animation(puff.animation) 				and t - kt < _anim_length(frames, puff.animation)
+		puff.visible = shown
+		if shown:
+			puff.frame = frame_after(frames, puff.animation, t - kt)
+
+
+## anim 에서 path 노드를 가리키는 puff 키 중 t 이하인 가장 늦은 시각. 없거나 t 를 모르면 -1
+static func _last_puff_key(anim: Animation, path: String, t: float) -> float:
+	var best := -1.0
+	if anim == null or t < 0.0:
+		return best
+	for i in anim.get_track_count():
+		if anim.track_get_type(i) != Animation.TYPE_METHOD or String(anim.track_get_path(i)) != path:
+			continue
+		for k in anim.track_get_key_count(i):
+			var kt := anim.track_get_key_time(i, k)
+			if anim.method_track_get_name(i, k) == SmokePuff.METHOD and kt <= t and kt > best:
+				best = kt
+	return best
+
+
+## 그림 묶음 frames 의 동작 anim 한 번 재생 길이 (초)
+static func _anim_length(frames: SpriteFrames, anim: StringName) -> float:
+	var fps := frames.get_animation_speed(anim)
+	if fps <= 0.0:
+		return 0.0
+	var total := 0.0
+	for f in frames.get_frame_count(anim):
+		total += frames.get_frame_duration(anim, f) / fps
+	return total
 
 
 ## 복제본 행위자의 동작·장을 타임라인 시각 t 에 맞춘다: 직전 Actor:animation 키의 동작을 그 키부터 재생한 장.
@@ -544,7 +655,7 @@ func _reaction(key: StringName) -> Variant:
 	var d: Variant = _defaults.get(key)
 	if _source and key in OVERRIDE_KEYS:
 		var o: Variant = _source.get(key)
-		if o is AudioStream or (o is float and o >= 0.0) or (o is Color and o.a > 0.0):
+		if o is AudioStream or o is PackedScene or (o is float and o >= 0.0) or (o is Color and o.a > 0.0):
 			return o
 	return d
 
@@ -731,6 +842,24 @@ func _on_play_hit(ap: AnimationPlayer) -> void:
 	_push_until = Time.get_ticks_msec() + _push_ms
 	# 3. 히트스톱: 연출 씬 AnimationPlayer 를 hitstop_freeze 초 정지 → hitstop_speed 배속으로 hitstop_time 초 동안
 	_start_slowmo(ap, _reaction(&"hitstop_time"), _reaction(&"hitstop_speed"), _reaction(&"hitstop_freeze"))
+	# 4. 그림(AnimatedSprite2D)이 아닌 피격 이펙트(파티클 불똥 등): 적 자리에 한 번 띄운다 — 무작위라 막대 끌기에는 없음 (2026-12-09)
+	_spawn_hit_effect()
+
+
+## 피격 이펙트 씬을 적 유닛 가운데에 한 번 띄운다 (게임 BattleScreen._on_hit 과 같게, 방향을 받으면 공격 방향).
+## 그림 이펙트는 _draw_hit_effect 가 시간으로 그리므로 여기선 건너뛴다. 이펙트는 스스로 지워진다
+func _spawn_hit_effect() -> void:
+	var scene: PackedScene = _reaction(&"hit_effect")
+	if scene == null or _enemy_sprite == null or not is_instance_valid(_enemy_sprite):
+		return
+	var e := scene.instantiate()
+	if e is AnimatedSprite2D or not e is Node2D:
+		e.free()
+		return
+	if e.has_method(&"set_direction"):
+		e.call(&"set_direction", attack_direction())
+	_world.add_child(e)
+	(e as Node2D).position = _enemy_center()
 
 
 ## 틀을 복제해 칸 중심에 놓고 그림(Sprite)을 돌려준다. 박스는 편 색, 그림 묶음이 있으면 idle

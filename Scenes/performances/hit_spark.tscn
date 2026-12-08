@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://4toa3d0d5kkx"]
+
+[ext_resource type="Texture2D" uid="uid://ewksu3l02xlt" path="res://Art/vfx/hit-spark.png" id="1_xlwtt"]
+[ext_resource type="Script" uid="uid://dvi3oh0khuoce" path="res://Scripts/performances/one_shot_effect.gd" id="2_rsg0d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xlwtt"]
+atlas = ExtResource("1_xlwtt")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rsg0d"]
+atlas = ExtResource("1_xlwtt")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yxl84"]
+atlas = ExtResource("1_xlwtt")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_anjku"]
+atlas = ExtResource("1_xlwtt")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xyspf"]
+atlas = ExtResource("1_xlwtt")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x83bj"]
+atlas = ExtResource("1_xlwtt")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dhv3h"]
+atlas = ExtResource("1_xlwtt")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_46v23"]
+atlas = ExtResource("1_xlwtt")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1nhu2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xlwtt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rsg0d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yxl84")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_anjku")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xyspf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x83bj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dhv3h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_46v23")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 60.0
+}]
+
+[node name="HitSpark" type="AnimatedSprite2D" unique_id=2023806276]
+texture_filter = 1
+scale = Vector2(1.4, 1.4)
+sprite_frames = SubResource("SpriteFrames_1nhu2")
+offset = Vector2(0, -50)
+script = ExtResource("2_rsg0d")

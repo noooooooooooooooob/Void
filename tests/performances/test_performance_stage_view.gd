@@ -725,3 +725,96 @@ func test_unit_sprites_use_battle_scale_like_game():
 	assert_eq(v.ally_sprite(0).texture_filter, expect)
 	var enemy: UnitData = data.enemies[0].unit
 	assert_almost_eq(v.enemy_sprite().scale.x, base.x * enemy.battle_scale, 0.0001)
+
+# 연기(SmokePuff, 2026-12-09): 독에선 Call Method 키가 안 불리므로 puff 키에서 지난 시간으로 보이기·장
+func _puff_source(v: PerformanceStageView) -> Node:
+	var src: Node = load(HONG_ATTACK).instantiate()
+	var p: Node = load("res://Scenes/performances/smoke_puff.tscn").instantiate()
+	p.name = "PuffTest"
+	src.add_child(p)
+	var a: Animation = src.get_node("AnimationPlayer").get_animation(&"perform").duplicate()
+	var t := a.add_track(Animation.TYPE_METHOD)
+	a.track_set_path(t, ^"PuffTest")
+	a.track_insert_key(t, 0.2, {"method": &"puff", "args": []})
+	var lib := AnimationLibrary.new()
+	lib.add_animation(&"perform", a)
+	var ap: AnimationPlayer = src.get_node("AnimationPlayer")
+	ap.remove_animation_library(&"")
+	ap.add_animation_library(&"", lib)
+	add_child_autofree(src)
+	v.set_source(src)
+	return src
+
+func test_puff_shown_only_after_key_for_its_length():
+	var v := _view()
+	var src := _puff_source(v)
+	_scrub(v, src, 0.1)
+	var m: AnimatedSprite2D = v.mirror().get_node("PuffTest")
+	assert_false(m.visible, "키 전")
+	_scrub(v, src, 0.2 + 2.5 / 25.0)
+	assert_true(m.visible)
+	assert_eq(m.frame, 2)
+	_scrub(v, src, 0.2 + 9.5 / 25.0)
+	assert_false(m.visible, "재생 끝")
+
+# 피격 이펙트 (2026-12-09): hit 키 시각부터 이펙트 재생 길이 동안 적 자리에 지난 시간의 장 (hit_spark 8장)
+func test_hit_effect_shown_at_enemy_after_hit_key():
+	var v := _view()
+	var src := _hong_source(v)
+	src.set(&"hit_effect", load("res://Scenes/performances/hit_spark.tscn"))  # 공통값은 지금 비어 있음 (2026-12-09 뺌)
+	_scrub(v, src, 0.4)
+	var fx := v.hit_fx() as AnimatedSprite2D
+	assert_not_null(fx)
+	if fx == null:
+		return
+	assert_false(fx.visible, "hit 전")
+	var fps := fx.sprite_frames.get_animation_speed(fx.animation)  # 속도는 씬 값을 따름
+	_scrub(v, src, 0.45 + 2.5 / fps)
+	assert_true(fx.visible)
+	assert_eq(fx.frame, 2)
+	assert_almost_eq(_in_world(v, fx), _sprite_center_in_world(v, v.enemy_sprite()), EPS, "적 그림 가운데")
+	_scrub(v, src, 0.45 + 8.5 / fps)
+	assert_false(fx.visible, "재생 끝")
+
+# 독이 열린 채 이펙트 씬을 고쳐 저장하면(같은 PackedScene 이 다시 pack 됨) 미리보기 그림도 새 값으로
+func test_hit_effect_follows_scene_resave():
+	var v := _view()
+	var src := _hong_source(v)
+	var fx_scene := PackedScene.new()
+	var a := AnimatedSprite2D.new()
+	a.sprite_frames = load("res://Scenes/performances/hit_spark.tscn").instantiate().sprite_frames
+	a.offset = Vector2(0, -10)
+	fx_scene.pack(a)
+	src.set(&"hit_effect", fx_scene)
+	_scrub(v, src, 0.5)
+	assert_eq((v.hit_fx() as AnimatedSprite2D).offset, Vector2(0, -10))
+	a.offset = Vector2(0, -50)
+	fx_scene.pack(a)
+	a.free()
+	_scrub(v, src, 0.5)
+	assert_eq((v.hit_fx() as AnimatedSprite2D).offset, Vector2(0, -50))
+
+# 파티클 피격 이펙트 (불똥, 2026-12-09): ▶ 로 hit 키를 지날 때 적 자리에 한 번, 공격 방향으로
+func test_playing_through_hit_spawns_burst_at_enemy():
+	var vs := _with_source()
+	vs[1].set(&"hit_effect", load("res://Scenes/performances/hit_burst.tscn"))
+	_play_across(vs[0], vs[1], HIT - 0.02, HIT + 0.01)
+	var bursts: Array = vs[0].world().get_children().filter(func(c): return c is HitBurst)
+	assert_eq(bursts.size(), 1)
+	if bursts.size() == 1:
+		assert_almost_eq(_in_world(vs[0], bursts[0]), _sprite_center_in_world(vs[0], vs[0].enemy_sprite()), EPS, "적 그림 가운데")
+		var dir: Vector2 = vs[0].attack_direction()
+		assert_almost_eq(bursts[0].get_node("Sparks").direction, dir, Vector2(0.001, 0.001))
+	vs[0].release_slowmo()
+
+func test_scrubbing_through_hit_spawns_no_burst():
+	var vs := _with_source()
+	vs[1].set(&"hit_effect", load("res://Scenes/performances/hit_burst.tscn"))
+	_scrub(vs[0], vs[1], HIT + 0.05)
+	assert_eq(vs[0].world().get_children().filter(func(c): return c is HitBurst).size(), 0)
+
+# 그림 s 의 원래 자리 가운데 (창의 World 좌표 — 피격 반응의 넉백·흔들림은 뺌)
+func _sprite_center_in_world(v: PerformanceStageView, s: AnimatedSprite2D) -> Vector2:
+	var base := SpritePivot.foot_offset(s.sprite_frames, (v.get_node("%UnitTemplate/Sprite") as AnimatedSprite2D).offset)
+	var g: Vector2 = (s.get_parent() as Node2D).get_global_transform() * (Transform2D(0.0, s.scale, 0.0, Vector2.ZERO) * base)
+	return v.world().get_global_transform().affine_inverse() * g

@@ -78,6 +78,24 @@ func sprite() -> AnimatedSprite2D:
 	return _sprite
 
 
+## 캐릭터 그림의 가운데 (전역 좌표, 피격 이펙트 자리 — 2026-12-09). 그림이 없거나 숨었으면 박스 가운데
+func sprite_center() -> Vector2:
+	if _sprite.visible and _sprite.sprite_frames:
+		return center_of(_sprite)
+	return get_global_rect().get_center()
+
+
+## 가운데 기준(centered) 그림 s 의 그림 가운데 (전역 좌표) = 위치 + offset × 배율.
+## 피격 반응으로 잠깐 옮겨진 자리는 빼고 원래 자리로 잰다 — 흔들림(Shaker 의 원래 위치), 넉백(BattleScreen._knockback 의 원래 offset)
+static func center_of(s: Node2D) -> Vector2:
+	var off: Vector2 = s.get(&"offset") if &"offset" in s else Vector2.ZERO
+	off = s.get_meta(&"_kb_home", off)
+	var pos := Shaker.origin(s)
+	var local := Transform2D(s.rotation, s.scale, s.skew, pos) * off
+	var parent := s.get_parent() as CanvasItem
+	return parent.get_global_transform() * local if parent else local
+
+
 ## 대상 후보로 강조할지
 func set_highlight(on: bool) -> void:
 	_highlight = on

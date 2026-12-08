@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://dnx00e1bacyfj"]
+
+[ext_resource type="Texture2D" uid="uid://b1x3tsfp5puyh" path="res://Art/vfx/smoke.png" id="1_ldgwl"]
+[ext_resource type="Script" uid="uid://c0faj5llrogtl" path="res://Scripts/performances/smoke_puff.gd" id="2_04v02"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ldgwl"]
+atlas = ExtResource("1_ldgwl")
+region = Rect2(0, 0, 160, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_04v02"]
+atlas = ExtResource("1_ldgwl")
+region = Rect2(160, 0, 160, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s7k4n"]
+atlas = ExtResource("1_ldgwl")
+region = Rect2(320, 0, 160, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f7rsp"]
+atlas = ExtResource("1_ldgwl")
+region = Rect2(480, 0, 160, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1evmn"]
+atlas = ExtResource("1_ldgwl")
+region = Rect2(640, 0, 160, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7mvtt"]
+atlas = ExtResource("1_ldgwl")
+region = Rect2(800, 0, 160, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmxgk"]
+atlas = ExtResource("1_ldgwl")
+region = Rect2(960, 0, 160, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wn71s"]
+atlas = ExtResource("1_ldgwl")
+region = Rect2(1120, 0, 160, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yyikm"]
+atlas = ExtResource("1_ldgwl")
+region = Rect2(1280, 0, 160, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ginm1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ldgwl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_04v02")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s7k4n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f7rsp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1evmn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7mvtt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lmxgk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wn71s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yyikm")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 25.0
+}]
+
+[node name="SmokePuff" type="AnimatedSprite2D" unique_id=1675756758]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_ginm1")
+frame = 3
+offset = Vector2(0, -36)
+script = ExtResource("2_04v02")

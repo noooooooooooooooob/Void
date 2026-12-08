@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://du83awcoweubk"]
+
+[ext_resource type="Script" uid="uid://beacjymxualya" path="res://Scripts/performances/hit_burst.gd" id="1_un0im"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_un0im"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_kehr8"]
+offsets = PackedFloat32Array(0, 0.55, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 0.95, 0.8, 0, 1, 0.95, 0.8, 1, 1, 0.9, 0.6, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3m70u"]
+gradient = SubResource("Gradient_kehr8")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_3m70u"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_r5iw7"]
+gradient = SubResource("Gradient_3m70u")
+width = 3
+height = 18
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Curve" id="Curve_w431w"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.3), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_un0im"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 0.85, 1, 1, 0.75, 0.25, 1, 1, 0.4, 0.1, 0)
+
+[sub_resource type="Animation" id="Animation_r5iw7"]
+length = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ring:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(0.3, 1),
+"update": 0,
+"values": [Vector2(0.2, 0.2), Vector2(1.2, 1.2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Ring:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_w431w"]
+_data = {
+&"ring": SubResource("Animation_r5iw7")
+}
+
+[node name="HitBurst" type="Node2D" unique_id=763504452]
+script = ExtResource("1_un0im")
+
+[node name="Ring" type="Sprite2D" parent="." unique_id=2064183779]
+material = SubResource("CanvasItemMaterial_un0im")
+scale = Vector2(0.2, 0.2)
+texture = SubResource("GradientTexture2D_3m70u")
+
+[node name="Sparks" type="CPUParticles2D" parent="." unique_id=1124974583]
+texture_filter = 1
+emitting = false
+amount = 20
+texture = SubResource("GradientTexture2D_r5iw7")
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+lifetime_randomness = 0.3
+local_coords = true
+particle_flag_align_y = true
+spread = 30.0
+gravity = Vector2(0, 300)
+initial_velocity_min = 300.0
+initial_velocity_max = 520.0
+damping_min = 700.0
+damping_max = 1000.0
+scale_amount_max = 1.6
+scale_amount_curve = SubResource("Curve_w431w")
+color_ramp = SubResource("Gradient_un0im")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1697062486]
+libraries/ = SubResource("AnimationLibrary_w431w")
