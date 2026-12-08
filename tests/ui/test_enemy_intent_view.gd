@@ -77,3 +77,15 @@ func test_no_arrow_when_targeting_self():
 	u.intents[0] = intent
 	s.show_intent(u, intent)
 	assert_false(s.get_node("%TargetArrow").visible)
+
+# 호버 중인 아이콘이 지워질 때 Godot 은 그 자리에서 mouse_exited 를 보내고, 그게 다시 화면 전체를 그려
+# 아이콘을 지우는 중에 또 지우려 했다 (remove_child 실패 → while 이 끝나지 않아 멈춤, 2026-12-08 로그)
+func test_removing_hovered_icon_does_not_reenter():
+	var u := _enemy()
+	var icon: IntentIcon = _row(u).get_child(0)
+	icon.mouse_entered.emit()
+	icon.tree_exiting.connect(func(): icon.mouse_exited.emit())
+	u.intents.clear()
+	s.refresh()
+	assert_eq(_row(u).get_child_count(), 0)
+	assert_false(s.get_node("%IntentCard").visible)

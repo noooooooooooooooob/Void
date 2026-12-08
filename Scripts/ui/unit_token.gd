@@ -35,6 +35,9 @@ var unit: BattleUnit
 @onready var _intent_row: HBoxContainer = %IntentRow  # 머리 위 행동 예고 아이콘 줄 (적만)
 @onready var _base_scale := _sprite.scale    # 씬에 정한 기본 그림 크기 (battle_scale 1 일 때)
 var _highlight := false
+## 예고 아이콘을 고치는 중인지. 호버 중인 아이콘을 지우면 Godot 이 그 자리에서 mouse_exited 를 보내고,
+## 전투 화면이 다시 그리며 이 함수로 돌아온다 — 그때는 건너뛴다 (지우는 중 remove_child 가 실패해 무한 반복했음, 2026-12-08)
+var _refreshing_intents := false
 
 
 func _ready() -> void:
@@ -170,6 +173,9 @@ func _show_effect(fx: AnimatedSprite2D, frames: SpriteFrames) -> void:
 ## 머리 위 예고 아이콘을 unit.intents 에 맞춘다: 개수만큼(모자라면 틀을 복제, 남으면 지움), 순서대로 그 예고를 보여 준다.
 ## 아군·죽은 유닛은 예고가 없어 비어 있다. 줄은 그림 꼭대기 바로 위 가운데에 둔다.
 func _refresh_intents() -> void:
+	if _refreshing_intents:
+		return
+	_refreshing_intents = true
 	var shown: Array = unit.intents.duplicate() if unit.alive else []
 	while _intent_row.get_child_count() > shown.size():
 		var extra := _intent_row.get_child(_intent_row.get_child_count() - 1)
@@ -183,6 +189,7 @@ func _refresh_intents() -> void:
 	for i in shown.size():
 		(_intent_row.get_child(i) as IntentIcon).set_intent(unit, shown[i])
 	_place_intent_row()
+	_refreshing_intents = false
 
 
 ## 예고 줄을 그림 꼭대기(그림이 없으면 박스 위) 위 가운데로 옮긴다.
