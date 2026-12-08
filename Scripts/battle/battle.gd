@@ -292,12 +292,18 @@ func enemies_of(u: BattleUnit) -> Array[BattleUnit]:
 ## 그 행에 적이 없으면 null (= 근접 카드를 쓸 수 없음). (노션 구현 확정)
 ## 도발: 상대 편에 도발한 유닛이 있으면 행과 상관없이 그 유닛을 친다.
 func melee_target(u: BattleUnit) -> BattleUnit:
+	return melee_target_from(u, u.cell.y)
+
+
+## u 가 row 행에 서 있다고 칠 때의 근접 대상 (도발 우선, 없으면 그 행 맨 앞 적, 없으면 null).
+## 덮치기 카드의 "이 칸에 서면 누구를 치나" 미리보기에 쓴다 (홍연 4단계 2026-12-08).
+func melee_target_from(u: BattleUnit, row: int) -> BattleUnit:
 	var enemy_side := _other_side(u.side)
 	var forced := taunters(enemy_side)
 	if not forced.is_empty():
 		return forced[0]
 	for col in range(cols_of(enemy_side) - 1, -1, -1):
-		var hit := unit_at(enemy_side, Vector2i(col, u.cell.y))
+		var hit := unit_at(enemy_side, Vector2i(col, row))
 		if hit:
 			return hit
 	return null
@@ -418,6 +424,16 @@ func path_length(u: BattleUnit, to: Vector2i) -> int:
 	return movement.path_length(u, to)
 
 
+## 덮치기로 u 가 갈 수 있는 칸들 (지금 칸 포함, max_steps 이내, 이동력 안 봄).
+func dash_cells(u: BattleUnit, max_steps: int) -> Array[Vector2i]:
+	return movement.dash_cells(u, max_steps)
+
+
+## 덮치기 이동. 옮긴 칸 수(제자리 0), 갈 수 없으면 −1.
+func dash(u: BattleUnit, to: Vector2i, max_steps: int) -> int:
+	return movement.dash(u, to, max_steps)
+
+
 ## 카드 효과로 u 를 to 칸으로 옮긴다 (이동력 안 씀, 도착 칸이 비어 있어야 함). 옮겼으면 true.
 func force_move(u: BattleUnit, to: Vector2i) -> bool:
 	return movement.force_move(u, to)
@@ -433,14 +449,15 @@ func effective_card(u: BattleUnit, card: CardData) -> CardData:
 
 
 ## u 가 card 를 쓸 수 있는지. "" 면 가능, 아니면 이유 ("dead" / "not_in_hand" / "sp" /
-## "melee_target" / "origin" / "cost" / "condition"). origin: 원거리·아군 카드의 기준 유닛.
-func can_play(u: BattleUnit, card: CardData, origin: BattleUnit = null) -> String:
-	return card_play.can_play(u, card, origin)
+## "melee_target" / "origin" / "cost" / "condition" / "dash_cell"). origin: 원거리·아군 카드의 기준 유닛.
+## dash_to: 덮치기 카드의 도착 칸 (BattleTypes.NO_CELL 이면 칸 검사 없이 "쓸 수 있는 카드인지"만).
+func can_play(u: BattleUnit, card: CardData, origin: BattleUnit = null, dash_to := BattleTypes.NO_CELL) -> String:
+	return card_play.can_play(u, card, origin, dash_to)
 
 
-## u 가 card 를 쓴다. 쓸 수 없으면 아무것도 바꾸지 않고 false.
-func play_card(u: BattleUnit, card: CardData, origin: BattleUnit = null) -> bool:
-	return card_play.play_card(u, card, origin)
+## u 가 card 를 쓴다. 쓸 수 없으면 아무것도 바꾸지 않고 false. 덮치기 카드는 dash_to 가 있어야 한다.
+func play_card(u: BattleUnit, card: CardData, origin: BattleUnit = null, dash_to := BattleTypes.NO_CELL) -> bool:
+	return card_play.play_card(u, card, origin, dash_to)
 
 
 ## u 의 card 를 제외 더미로 보낸다 (이번 전투에서 다시 돌아오지 않음). 키워드 규칙이 부른다.

@@ -326,3 +326,14 @@ func test_import_keeps_build_on_card_and_upgrades():
 	card = _load(_common("베기"))
 	assert_eq(card.build, "bleed")
 	assert_eq(card.upgrades[0].build, "frenzy")
+
+func test_import_keeps_dash_range():
+	_import(_export([_card("c1", "베기", null, 1, [_face("베기+", 1)])]))
+	var card: CardData = _load(_common("베기"))
+	card.dash_range = 2
+	card.upgrades[0].dash_range = 2
+	ResourceSaver.save(card, _common("베기"))
+	_import(_export([_card("c1", "베기", null, 2, [_face("베기+", 0)])]))
+	card = _load(_common("베기"))
+	assert_eq(card.dash_range, 2)
+	assert_eq(card.upgrades[0].dash_range, 2)

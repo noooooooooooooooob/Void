@@ -45,6 +45,10 @@ extends Resource
 ## none 없음(세지 않음) / bleed 출혈 / frenzy 광폭 / survival 생존 / link 연계 / common 공용.
 ## 전투에서 쓴 카드의 빌드를 세어, 본능 고르기 후보 1장을 "가장 많이 쓴 빌드"에서 뽑는다.
 @export_enum("none", "bleed", "frenzy", "survival", "link", "common") var build: String = "none"
+## 덮치기 칸 수 (홍연 4단계 2026-12-08, Godot 담당 칸 — 카드 가져오기가 덮어쓰지 않음). 0 이면 보통 카드.
+## 0 보다 크면 "덮치기 카드": 쓸 때 내 진영의 칸을 하나 고르고(지금 칸 포함, 이 칸 수 이내, 이동력 안 씀),
+## 그 칸으로 이동한 뒤 그 행의 근접 대상을 친다. 그 행에 적이 없으면 이동만 하고 공격은 없다 (사용자 결정).
+@export var dash_range: int = 0
 ## 추가 비용 (SP 외). 예: 상태 수치 소모(StatusCost). 모두 지불할 수 있어야 카드를 쓸 수 있다.
 @export var costs: Array[CardCost] = []
 ## 사용 조건. 예: 특정 상태 수치 이상(HasStatusCondition). 모두 만족해야 카드를 쓸 수 있다.

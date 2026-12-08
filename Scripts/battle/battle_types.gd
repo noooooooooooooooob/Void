@@ -6,6 +6,9 @@ extends RefCounted
 ## 편. 격자도 편마다 따로 있다 (왼쪽 아군, 오른쪽 적).
 enum Side { ALLY, ENEMY }
 
+## "칸 없음" 표시. 예) 덮치기 카드의 도착 칸을 아직 고르지 않음 (Battle.can_play / play_card 의 dash_to 기본값)
+const NO_CELL := Vector2i(-1, -1)
+
 ## 스탯 종류. 최종값 = floor(기본 × (1 + %보정 합/100)) + 고정보정 합.
 ## SPEED 속도 = 행동 순서. 고정값이 아니라 최소~최대 범위이고, 매 라운드 행동마다 굴린다.
 ##   SPEED 보정은 굴린 값에 적용한다 (BattleUnit.action_speed). get_stat(SPEED) 는 쓰지 않는다.

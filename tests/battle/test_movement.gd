@@ -96,3 +96,40 @@ func test_move_enables_melee():
 	me.move_left = 1
 	assert_true(battle.move_unit(me, Vector2i(3, 1)))
 	assert_eq(battle.can_play(me, card), "")
+
+
+# --- 덮치기 이동 (홍연 4단계 2026-12-08) ---
+
+func test_dash_cells_within_two_steps():
+	me = Fixture.unit(A, Vector2i(1, 1))
+	var units: Array[BattleUnit] = [me, Fixture.unit(A, Vector2i(1, 2))]
+	battle = Battle.new(units, 0, 3, 4, 4)
+	var cells := battle.dash_cells(me, 2)
+	assert_has(cells, Vector2i(1, 1))
+	assert_has(cells, Vector2i(3, 1))
+	assert_has(cells, Vector2i(0, 2))
+	assert_does_not_have(cells, Vector2i(1, 2))
+	assert_does_not_have(cells, Vector2i(3, 0))  # 맨해튼 3
+	# (2,2)는 (2,1) 을 거쳐 2칸 — 들어감
+	assert_has(cells, Vector2i(2, 2))
+
+func test_dash_cells_blocked_detour_excluded():
+	# (0,0) 에서 (0,1) 이 막히면 (0,2) 는 돌아가야 4칸
+	_setup([Fixture.unit(A, Vector2i(0, 1))])
+	assert_does_not_have(battle.dash_cells(me, 2), Vector2i(0, 2))
+
+func test_dash_moves_without_move_points():
+	_setup()
+	me.move_left = 0
+	assert_eq(battle.dash(me, Vector2i(1, 1), 2), 2)
+	assert_eq([me.cell, me.move_left], [Vector2i(1, 1), 0])
+	assert_eq(moved.size(), 1)
+	assert_eq(moved[0].amount, 2)
+
+func test_dash_in_place_and_out_of_range():
+	_setup()
+	assert_eq(battle.dash(me, Vector2i(0, 0), 2), 0)
+	assert_eq(moved, [])
+	assert_eq(battle.dash(me, Vector2i(3, 0), 2), -1)
+	assert_eq(me.cell, Vector2i(0, 0))
+	assert_eq(moved, [])

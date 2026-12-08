@@ -74,6 +74,42 @@ func force_move(u: BattleUnit, to: Vector2i) -> bool:
 	return true
 
 
+## 덮치기로 갈 수 있는 칸들: 지금 칸(0칸) 포함, 가장 짧은 길이 max_steps 이하인 내 진영 칸.
+## 길 규칙은 path_length 와 같다 (상하좌우, 다른 살아 있는 같은 편 유닛 칸은 지나갈 수 없음). 이동력은 보지 않는다.
+func dash_cells(u: BattleUnit, max_steps: int) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	if not u.alive:
+		return out
+	var dist := {u.cell: 0}
+	var queue: Array[Vector2i] = [u.cell]
+	out.append(u.cell)
+	while not queue.is_empty():
+		var cur: Vector2i = queue.pop_front()
+		if dist[cur] >= max_steps:
+			continue
+		for d in _DIRS:
+			var next := cur + d
+			if dist.has(next) or not battle.in_grid(u.side, next) or _blocked(u, next):
+				continue
+			dist[next] = dist[cur] + 1
+			out.append(next)
+			queue.append(next)
+	return out
+
+
+## 덮치기 이동: u 를 to 로 옮긴다 (이동력 안 씀). to 가 dash_cells 안이어야 한다.
+## 반환: 옮긴 칸 수(가장 짧은 길, 제자리 0), 갈 수 없으면 −1. 1칸 이상 옮겼으면 UNIT_MOVED(amount = 칸 수).
+func dash(u: BattleUnit, to: Vector2i, max_steps: int) -> int:
+	if not dash_cells(u, max_steps).has(to):
+		return -1
+	var steps := path_length(u, to)
+	if steps <= 0:
+		return 0
+	u.cell = to
+	battle.events.emit(BattleEvent.make(BattleTypes.Event.UNIT_MOVED, u, null, steps))
+	return steps
+
+
 ## 그 칸에 u 말고 다른 살아 있는 같은 편 유닛이 있는지
 func _blocked(u: BattleUnit, cell: Vector2i) -> bool:
 	var other: BattleUnit = battle.unit_at(u.side, cell)

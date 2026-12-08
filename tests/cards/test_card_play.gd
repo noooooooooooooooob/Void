@@ -298,3 +298,70 @@ func test_start_battle_clears_build_counts():
 	battle.play_card(me, _in_hand(c))
 	battle.start_battle()
 	assert_eq(me.build_counts, {})
+
+
+# --- 덮치기 카드 (홍연 4단계 2026-12-08) ---
+
+## 기본 유닛에 extra 를 더해 전투를 다시 만든다
+func _rebuild(extra: Array) -> void:
+	var units: Array[BattleUnit] = [me, buddy, foe]
+	units.append_array(extra)
+	battle = Battle.new(units)
+
+func _dash_card(percent := 80.0) -> CardData:
+	var c := _card("melee", 1, percent)
+	c.dash_range = 2
+	return c
+
+func test_dash_card_moves_then_hits_row_front():
+	var foe2 := Fixture.unit(E, Vector2i(2, 2), {"max_hp": 1000})
+	_rebuild([foe2])
+	var c := _in_hand(_dash_card())
+	assert_true(battle.play_card(me, c, null, Vector2i(3, 2)))
+	assert_eq(me.cell, Vector2i(3, 2))
+	assert_eq(foe2.hp, 1000 - 80)
+	assert_eq(foe.hp, 1000)
+
+func test_dash_card_needs_cell():
+	var c := _in_hand(_dash_card())
+	assert_false(battle.play_card(me, c))
+	assert_eq(battle.can_play(me, c, null, Vector2i(0, 1)), "dash_cell")  # 3칸
+	assert_eq(battle.can_play(me, c, null, Vector2i(3, 0)), "dash_cell")  # 브람 칸
+	assert_eq(battle.can_play(me, c), "")
+	assert_eq(me.hand.size(), 1)
+
+func test_dash_without_enemy_moves_only():
+	var c := _in_hand(_dash_card())
+	var taken := []
+	battle.events.subscribe(Ev.DAMAGE_TAKEN, func(e): taken.append(e))
+	assert_eq(battle.can_play(me, c, null, Vector2i(3, 2)), "")
+	assert_true(battle.play_card(me, c, null, Vector2i(3, 2)))
+	assert_eq(me.cell, Vector2i(3, 2))
+	assert_eq(me.sp, 2)
+	assert_has(me.discard, c)
+	assert_eq(taken, [])
+
+func test_dash_respects_taunt():
+	var taunt := Fixture.status("taunt", false)
+	taunt.taunts = true
+	var foe2 := Fixture.unit(E, Vector2i(3, 2), {"max_hp": 1000})
+	_rebuild([foe2])
+	battle.apply_status(foe, taunt, 1, foe)
+	var c := _in_hand(_dash_card())
+	assert_true(battle.play_card(me, c, null, Vector2i(3, 2)))
+	assert_eq(foe.hp, 1000 - 80)
+	assert_eq(foe2.hp, 1000)
+
+func test_dash_records_steps():
+	var c := _dash_card()
+	var rv := RecordedValue.new()
+	rv.key = "dashed"
+	rv.percent = 25.0
+	rv.plus = 1.0
+	(c.effects[0] as DamageEffect).multiplier = rv
+	_in_hand(c)
+	var foe2 := Fixture.unit(E, Vector2i(2, 2), {"max_hp": 1000})
+	_rebuild([foe2])
+	# (3,1) → (2,2) 2칸
+	assert_true(battle.play_card(me, c, null, Vector2i(2, 2)))
+	assert_eq(foe2.hp, 1000 - 120)

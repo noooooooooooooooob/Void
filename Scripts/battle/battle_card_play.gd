@@ -41,7 +41,9 @@ func effective_card(u: BattleUnit, card: CardData) -> CardData:
 ## "dead" 죽음 / "not_in_hand" 손패에 없음 / "sealed" 봉인된 분류 / "sp" SP 부족 / "melee_target" 같은 행에 적 없음 /
 ## "origin" 대상 지정이 잘못됨 / "cost" 추가 비용 부족 / "condition" 사용 조건 불만족
 ## origin: 원거리·아군 카드의 기준 유닛 (근접·자신 카드는 무시)
-func can_play(u: BattleUnit, card: CardData, origin: BattleUnit = null) -> String:
+## dash_to: 덮치기 카드(dash_range > 0)의 도착 칸. 덮치기 카드는 근접 대상 검사 대신 이 칸을 본다 —
+##   NO_CELL 이면 통과(손패 밝기·고르기용), 아니면 갈 수 있는 칸이어야 함 ("dash_cell"). 그 행에 적이 없어도 된다.
+func can_play(u: BattleUnit, card: CardData, origin: BattleUnit = null, dash_to := BattleTypes.NO_CELL) -> String:
 	if not u.alive:
 		return "dead"
 	if not u.hand.has(card):
@@ -52,7 +54,7 @@ func can_play(u: BattleUnit, card: CardData, origin: BattleUnit = null) -> Strin
 		return "sealed"
 	if u.sp < eff.sp:
 		return "sp"
-	var target_reason := _origin_error(u, eff, origin)
+	var target_reason := _dash_error(u, eff, dash_to) if eff.dash_range > 0 else _origin_error(u, eff, origin)
 	if target_reason != "":
 		return target_reason
 	var ctx := card_context(u, eff)
@@ -68,11 +70,16 @@ func can_play(u: BattleUnit, card: CardData, origin: BattleUnit = null) -> Strin
 ## u 가 card 를 쓴다. 쓸 수 없으면 아무것도 바꾸지 않고 false.
 ## 순서: BEFORE_CARD_PLAYED → SP 지불 → 추가 비용 지불(소모량 기록) → 범위 안 대상 정하기 →
 ##       효과를 위에서부터 차례로 → 원래 카드를 버린 더미(또는 제외 더미)로 → AFTER_CARD_PLAYED
-func play_card(u: BattleUnit, card: CardData, origin: BattleUnit = null) -> bool:
-	if can_play(u, card, origin) != "":
-		return false
+## 덮치기 카드: 비용 다음에 dash_to 로 이동(옮긴 칸 수 = ctx.values["dashed"]), 기준 유닛은 이동한 뒤의 근접 대상.
+##   그 행에 적이 없으면 대상 없이 효과를 돌린다 (피해 없음, 카드는 쓴 것으로). dash_to 가 없으면 쓰지 않는다.
+func play_card(u: BattleUnit, card: CardData, origin: BattleUnit = null, dash_to := BattleTypes.NO_CELL) -> bool:
 	var eff := effective_card(u, card)
-	var base := _resolve_origin(u, eff, origin)
+	if eff.dash_range > 0 and dash_to == BattleTypes.NO_CELL:
+		return false
+	if can_play(u, card, origin, dash_to) != "":
+		return false
+	# 덮치기는 이동한 뒤에야 대상이 정해진다 (아래 1-1)
+	var base: BattleUnit = null if eff.dash_range > 0 else _resolve_origin(u, eff, origin)
 	var ctx := card_context(u, eff)
 	battle.events.emit(BattleEvent.make(BattleTypes.Event.BEFORE_CARD_PLAYED, u, base, 0, eff, eff))
 
@@ -81,8 +88,14 @@ func play_card(u: BattleUnit, card: CardData, origin: BattleUnit = null) -> bool
 	for cost in eff.costs:
 		cost.pay(ctx)
 
-	# 2. 대상: 기준 유닛 주변의 범위 (범위가 비면 기준 유닛 하나)
-	ctx.targets = battle.area_targets(base, eff.area)
+	# 1-1. 덮치기: 고른 칸으로 이동한 뒤 그 행의 근접 대상이 기준 (홍연 4단계 2026-12-08)
+	if eff.dash_range > 0:
+		ctx.values["dashed"] = battle.dash(u, dash_to, eff.dash_range)
+		base = battle.melee_target(u)
+
+	# 2. 대상: 기준 유닛 주변의 범위 (범위가 비면 기준 유닛 하나). 기준이 없으면(덮치기로 간 행에 적 없음) 대상 없음
+	if base:
+		ctx.targets = battle.area_targets(base, eff.area)
 
 	# 3. 효과
 	for effect in eff.effects:
@@ -127,6 +140,13 @@ func _origin_error(u: BattleUnit, eff: CardData, origin: BattleUnit) -> String:
 		"self":
 			return ""
 	return "origin"
+
+
+## 덮치기 카드의 도착 칸이 잘못됐으면 "dash_cell", 맞거나 아직 안 골랐으면(NO_CELL) "".
+func _dash_error(u: BattleUnit, eff: CardData, dash_to: Vector2i) -> String:
+	if dash_to == BattleTypes.NO_CELL:
+		return ""
+	return "" if battle.dash_cells(u, eff.dash_range).has(dash_to) else "dash_cell"
 
 
 ## 공격 종류에 따른 기준 유닛: 근접 = 같은 행 맨 앞 적(자동), 원거리·아군 = 지정한 유닛, 자신 = 사용자

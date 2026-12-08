@@ -313,3 +313,28 @@ func test_no_pick_pending_without_active():
 	s.end_player_turn()
 	assert_false(s.pick_pending())
 	assert_eq(s.instinct_offers(), [])
+
+
+# --- 덮치기 카드 (홍연 4단계 2026-12-08) ---
+
+func test_session_dash_cells_and_target():
+	var s := _started()
+	var c := _strike()
+	c.dash_range = 2
+	s.active.hand.append(c)
+	var cells := s.dash_cells(c)
+	assert_has(cells, Vector2i(3, 1))
+	assert_has(cells, Vector2i(3, 2))
+	assert_true(s.targets_for(c).is_empty())
+	assert_eq(s.dash_target(c, Vector2i(3, 2)).data.display_name, "적B")
+	assert_eq(s.dash_target(c, Vector2i(3, 0)), null)
+	assert_true(s.play(c, null, Vector2i(3, 2)))
+	assert_eq(s.active.cell if s.active else Vector2i(3, 2), Vector2i(3, 2))
+
+func test_session_dash_cells_empty_without_sp():
+	var s := _started()
+	var c := _strike()
+	c.dash_range = 2
+	s.active.hand.append(c)
+	s.active.sp = 0
+	assert_true(s.dash_cells(c).is_empty())

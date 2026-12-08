@@ -120,3 +120,12 @@ func test_enemy_stacks_sum():
 	var v := EnemyStacksSumValue.new()
 	v.status_id = "bleed"
 	assert_eq(v.evaluate(ctx), 7.0)
+
+func test_recorded_value_plus():
+	var v := RecordedValue.new()
+	v.key = "dashed"
+	v.percent = 25
+	v.plus = 1.0
+	assert_eq(v.evaluate(ctx), 1.0)
+	ctx.values["dashed"] = 2
+	assert_eq(v.evaluate(ctx), 1.5)

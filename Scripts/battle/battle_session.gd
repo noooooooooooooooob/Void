@@ -100,11 +100,11 @@ func step_enemy() -> void:
 	advance()
 
 
-## 지금 아군이 card 를 쓴다 (원거리·아군 카드는 origin 지정). 아군 차례가 아니면 false.
-func play(card: CardData, origin: BattleUnit = null) -> bool:
+## 지금 아군이 card 를 쓴다 (원거리·아군 카드는 origin, 덮치기 카드는 도착 칸 dash_to 지정). 아군 차례가 아니면 false.
+func play(card: CardData, origin: BattleUnit = null, dash_to := BattleTypes.NO_CELL) -> bool:
 	if active == null or _finished or pick_pending():
 		return false
-	var ok := battle.play_card(active, card, origin)
+	var ok := battle.play_card(active, card, origin, dash_to)
 	if ok:
 		changed.emit()
 		if not _check_end():
@@ -197,6 +197,9 @@ func targets_for(card: CardData) -> Array[BattleUnit]:
 	if active == null or _finished:
 		return out
 	var eff := battle.effective_card(active, card)
+	# 덮치기 카드는 대상이 아니라 칸을 고른다 (dash_cells) — 대상 목록은 비운다
+	if eff.dash_range > 0:
+		return out
 	match eff.attack_type:
 		"melee":
 			if battle.can_play(active, card) == "":
@@ -209,6 +212,24 @@ func targets_for(card: CardData) -> Array[BattleUnit]:
 				if battle.can_play(active, card, u) == "":
 					out.append(u)
 	return out
+
+
+## 덮치기 카드로 지금 아군이 갈 수 있는 칸들 (지금 칸 포함). 덮치기 카드가 아니거나 지금 쓸 수 없으면 빈 목록.
+func dash_cells(card: CardData) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	if active == null or _finished:
+		return out
+	var eff := battle.effective_card(active, card)
+	if eff.dash_range <= 0 or battle.can_play(active, card) != "":
+		return out
+	return battle.dash_cells(active, eff.dash_range)
+
+
+## 덮치기 카드로 cell 에 섰을 때 맞을 적 (화면 강조용). 없으면 null.
+func dash_target(_card: CardData, cell: Vector2i) -> BattleUnit:
+	if active == null:
+		return null
+	return battle.melee_target_from(active, cell.y)
 
 
 ## 지금 아군이 이동할 수 있는 빈 칸들 (자기 칸 제외, 거리 ≤ 남은 이동력).
