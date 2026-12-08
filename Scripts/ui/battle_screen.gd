@@ -1742,6 +1742,9 @@ func _play(origin: BattleUnit, dash_to := BattleTypes.NO_CELL) -> void:
 	selected = null
 	selected_index = -1
 	_dragging = false
+	# 조준 화살표·대상 칸 표시는 바로 지운다 — 연출 중에는 refresh() 가 건너뛰어져 남아 있었다 (2026-12-08)
+	_arrow.visible = false
+	_draw_marks([], null)
 	if not session.play(card, origin, dash_to):
 		refresh()
 

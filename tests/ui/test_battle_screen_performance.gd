@@ -856,3 +856,17 @@ func test_card_without_performance_uses_actor_attack_performance():
 	assert_eq(_hp_text(s, _unit(s, "적A")), "45/45")
 	await wait_for_signal(_queue(s).drained, 2.0)
 	assert_eq(_hp_text(s, _unit(s, "적A")), "35/45")
+
+
+# 카드를 쓰면 연출 중에도 조준 화살표·대상 칸 표시가 바로 사라진다 (2026-12-08 사용자 요청)
+func test_arrow_and_marks_cleared_while_playing():
+	var s := _screen()
+	var i := _index_of(s, "연출타격")
+	s.select_card(i)
+	s._update_arrow()
+	assert_true(s._arrow.visible)
+	s.select_card(i)
+	assert_true(_queue(s).is_busy())
+	assert_false(s._arrow.visible)
+	for k in s._cells:
+		assert_eq(s._cells[k]._mark_color.a, 0.0, str(k))
