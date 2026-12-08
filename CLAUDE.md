@@ -94,9 +94,17 @@
 - **본능 고르기**: 혈안 레벨이 오를 때마다(코인 레벨업·눈뜨는 피) 3장 중 1장. 후보 1장은 가장 많이 쓴 빌드에서, 나머지 무작위, **레벨별 깊이 제한 없음** (사용자 결정). 고른 본능은 그 전투에서 다시 안 나옴, 넘기기 없음
 - 화면: 전투 화면 위 **회색 반투명 판 + 본능 카드 3장** (사용자 결정), 클릭으로 고름. 고를 때까지 카드·이동·아이템·차례 끝내기·ESC 설정 창이 막힘 (`BattleSession.pick_pending` — 로직에서도 막음)
 - 데이터: `InstinctData` (`instincts/hongyeon/<이름>.tres`, 걸 상태 `statuses/data/instinct_*.tres`), 풀 = `UnitData.instincts`. 적은 화면 없이 무작위
-- 본능 10종: 송곳니·혈향·선혈·피의 맛(광폭 문턱 60%)·상처가 힘(**카드 공격**에 맞을 때 중첩, 다음 내 차례 끝에 사라짐)·버티는 짐승·죽지 않는 심장(불굴 1회 + 다음 내 차례 시작까지 HP 1 버팀)·털 곤두섬(카드 공격이면 근접·원거리 모두 반격 30%)·야행(이동 뒤 첫 공격 카드 +20%)·굶주림(처치 시, 출혈 처치 제외). **무리의 본능은 4단계** (표식 필요)
+- 본능 10종: 송곳니·혈향·선혈·피의 맛(광폭 문턱 60%)·상처가 힘(**카드 공격**에 맞을 때 중첩, 다음 내 차례 끝에 사라짐)·버티는 짐승·죽지 않는 심장(불굴 1회 + 다음 내 차례 시작까지 HP 1 버팀)·털 곤두섬(카드 공격이면 근접·원거리 모두 반격 30%)·야행(이동 뒤 첫 공격 카드 +20%)·굶주림(처치 시, 출혈 처치 제외). 무리의 본능은 4단계 (아래)
 - 본능의 발톱 = (혈안 레벨 + 1)회 (`RepeatEffect` + `StatusLevelValue`), 대상이 죽으면 남은 회 버림. 하품 계열 "미몽이면 드로우" = 수치 0 미몽도 걸린 것으로 (`HasStatusCondition.min_stacks` 0). 눈뜨는 피 = 코인 없이 레벨업 (`LevelUpEffect.free`), 레벨 4 면 HP 만 씀
 - 새 범용 부품: 트리거 `source_category`, `StatusData.max_stacks`·`damage_dealt_percent_per_stack`·`requires_status_id`, `RemoveStatusEffect`, 이벤트 `DEATH_PREVENTED`, `UNIT_DIED` 의 actor = 죽인 유닛, `BlockEffect.min_percent`, `Target.SELF_AND_TARGETS`, `EnemyStacksSumValue`
+
+### 홍연 4단계 — 표식·덮치기 (2026-12-08, 설계 `docs/superpowers/specs/2026-12-08-hongyeon-marks-pounce-design.md`)
+- **표식: 출혈** `statuses/data/mark_bleed.tres` (노션 "표식"(맞으면 +50% 후 사라짐)과 다른 상태, 그건 아직 없음): 누구에게든 **행위자 있는 피해**(카드·반격)를 맞을 때마다 출혈 N(수치), **라운드당 3회**, **건 라운드가 끝나면 사라짐**. 출혈 피해로는 발동 안 함. 다시 걸면 큰 수치 유지(`StatusData.keep_higher_stacks`). 출혈의 건 유닛 = 표식을 건 유닛(`ApplyStatusEffect.by_applier`)
+- 핏빛 표식 1 / 짙은 표식 2 / 사냥감 표식 1 + 사냥감(`prey_mark`, 공격받는 피해 +20% — 상태 피해 제외, 라운드 끝에 사라짐) / 피 냄새 1 + 대상 행으로 이동(지금 열 → 가장 가까운 빈 칸, 같으면 앞쪽 → 가득이면 안 감) + 1장 드로우
+- **덮치기 카드** = `CardData.dash_range`(Godot 칸, 2): 카드를 끌면 내 진영의 갈 칸(지금 칸 포함, 2칸 이내, 다른 유닛 칸 통과 불가, 이동력 안 씀)이 보이고, 칸 위에 올리면 맞을 적 강조, 놓으면 이동 → 그 행 근접 대상(도발 우선)을 침. **그 행에 적이 없어도 이동만 하고 카드는 쓴 것** (사용자 결정). `Battle.play_card(..., dash_to)`, 옮긴 칸 수 = `ctx.values["dashed"]`
+- 몰아세우기: 1칸 밀어냄(`PushEffect`), 뒤가 끝·유닛이면 출혈 4 / 달려들기: 칸당 +25% (`RecordedValue.plus`) / 무리 사냥: 이번 라운드에 **홍연 외 아군**이 카드로 친 적이면 128%, 아니면 80% (`HitThisRoundCondition`, `BattleUnit.round_attackers`)
+- **무리의 본능** (본능 11종째, link): 다른 아군이 카드로 적을 치면 그 적에게 표식: 출혈 1 (`Filter.ACTOR_IS_OTHER_ALLY`)
+- 덮치기 이동도 UNIT_MOVED 라 야행이 붙는다
 
 ### 카드
 - 공격 종류: **근접**(같은 행 맨 앞 적 자동, 없으면 사용 불가) / **원거리**(상대 아무 유닛 지정) / **아군**(자신 포함) / **자신**(즉시). 빈 칸은 지정 불가
