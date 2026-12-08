@@ -462,3 +462,46 @@ func test_right_click_never_opens_settings():
 	e.pressed = true
 	s._unhandled_input(e)
 	assert_false(s.get_node("%SettingsPanel").visible)
+
+
+# --- 덮치기 카드: 칸 고르기 (홍연 4단계 2026-12-08) ---
+
+func _give_dash(s: BattleScreen) -> int:
+	var c := _card("덮치기", "melee", _dmg())
+	c.dash_range = 2
+	s.session.active.hand.append(c)
+	s.refresh()
+	return s.session.active.hand.size() - 1
+
+func test_dash_card_marks_cells():
+	var s := _screen()
+	assert_true(s.select_card(_give_dash(s)))
+	assert_true(_move_marked(s, Vector2i(3, 1)))
+	assert_true(_move_marked(s, Vector2i(2, 2)))
+	assert_false(_move_marked(s, Vector2i(0, 1)))
+
+func test_dash_drop_on_cell_plays():
+	var s := _screen()
+	var i := _give_dash(s)
+	var c := s.session.active.hand[i]
+	var e2 := _enemy(s, "적B")
+	var hp := e2.hp
+	assert_true(s.select_card(i))
+	assert_true(s.click_cell(A, Vector2i(3, 2)))
+	assert_eq(s.session.active.cell, Vector2i(3, 2))
+	assert_has(s.session.active.discard, c)
+	assert_lt(e2.hp, hp)
+	assert_null(s.selected)
+
+func test_dash_drop_on_bad_cell_cancels():
+	var s := _screen()
+	var i := _give_dash(s)
+	var c := s.session.active.hand[i]
+	assert_true(s.select_card(i))
+	assert_false(s.click_cell(A, Vector2i(0, 1)))
+	assert_has(s.session.active.hand, c)
+	assert_null(s.selected)
+	assert_true(s.select_card(i))
+	assert_false(s.click_cell(E, Vector2i(3, 1)))
+	assert_has(s.session.active.hand, c)
+	assert_eq(s.session.active.cell, Vector2i(3, 1))

@@ -294,12 +294,12 @@ func select_card(index: int) -> bool:
 		return false
 	var card := session.active.hand[index]
 	if index == selected_index:
-		# 같은 카드를 다시 누름: 자신 카드 = 사용, 근접 카드 = 자동 대상에 사용
+		# 같은 카드를 다시 누름: 자신 카드 = 사용, 근접 카드 = 자동 대상에 사용 (덮치기 카드는 칸을 골라야 해서 안 씀)
 		var kind := _attack_type(card)
-		if kind == "self" or kind == "melee":
+		if not _is_dash(card) and (kind == "self" or kind == "melee"):
 			_play(null)
 		return true
-	if session.targets_for(card).is_empty():
+	if not _can_aim(card):
 		return false
 	selected = card
 	selected_index = index
@@ -329,6 +329,13 @@ func click_unit(u: BattleUnit) -> bool:
 ## 이동하면 이동 모드는 꺼진다 (이동력이 남아도 다시 버튼을 눌러야 함 — 2026-11-17 사용자 승인).
 func click_cell(side: int, cell: Vector2i) -> bool:
 	if not _input_ok():
+		return false
+	# 덮치기 카드: 갈 수 있는 내 진영 칸이면 그 칸으로 쓰고, 아니면 고르기를 취소한다 (홍연 4단계 2026-12-08)
+	if selected and _is_dash(selected):
+		if side == session.active.side and session.dash_cells(selected).has(cell):
+			_play(null, cell)
+			return true
+		cancel()
 		return false
 	if selected or selected_item >= 0:
 		return click_unit(session.battle.unit_at(side, cell))
@@ -1295,7 +1302,16 @@ func _draw_marks(targets: Array[BattleUnit], hover: BattleUnit) -> void:
 		_cells[k].set_mark(GridCell.Mark.NONE)
 	if session.active == null:
 		return
-	if selected:
+	if selected and _is_dash(selected):
+		# 덮치기: 갈 수 있는 칸 + 마우스가 올라간 칸에 서면 맞을 적
+		for cell in session.dash_cells(selected):
+			_mark(session.active.side, cell, GridCell.Mark.MOVE)
+		var at := _cell_under(get_global_mouse_position())
+		if at.x == session.active.side and session.dash_cells(selected).has(Vector2i(at.y, at.z)):
+			var hit := session.dash_target(selected, Vector2i(at.y, at.z))
+			if hit:
+				_mark(hit.side, hit.cell, GridCell.Mark.TARGET)
+	elif selected:
 		for u in targets:
 			_mark(u.side, u.cell, GridCell.Mark.TARGET)
 		if hover and targets.has(hover):
@@ -1336,7 +1352,7 @@ func _draw_hand() -> void:
 		_hand.add_child(v)
 		v.set_card(session.battle.effective_card(hero, card))
 		v.show_amount(session.card_preview(card))
-		v.set_dimmed(session.targets_for(card).is_empty())
+		v.set_dimmed(not _can_aim(card))
 		# 고른 카드는 손패 줄 위쪽에 붙어서 올라와 보이고, 나머지는 아래쪽에 붙는다.
 		v.size_flags_vertical = Control.SIZE_SHRINK_BEGIN if i == selected_index else Control.SIZE_SHRINK_END
 		v.gui_input.connect(_on_card_input.bind(i))
@@ -1359,6 +1375,14 @@ func _on_card_input(event: InputEvent, index: int) -> void:
 func _release_drag(mouse: Vector2) -> void:
 	_dragging = false
 	if selected == null:
+		return
+	# 덮치기 카드: 뗀 자리의 칸으로 (칸 밖이면 취소)
+	if _is_dash(selected):
+		var at := _cell_under(mouse)
+		if at.x < 0:
+			cancel()
+		else:
+			click_cell(at.x, Vector2i(at.y, at.z))
 		return
 	var hover := _unit_under(mouse)
 	if hover and click_unit(hover):
@@ -1669,6 +1693,19 @@ func _update_arrow() -> void:
 		_arrow.visible = false
 		return
 	var from := view.get_global_rect().get_center() - Vector2(0, view.size.y * 0.5)
+	# 덮치기: 화살표는 마우스가 올라간 칸 가운데로 (갈 수 있는 칸이면 유효)
+	if _is_dash(selected):
+		var at := _cell_under(get_global_mouse_position())
+		var ok := at.x == session.active.side and session.dash_cells(selected).has(Vector2i(at.y, at.z))
+		var to_cell := get_global_mouse_position()
+		if ok:
+			var gc: GridCell = _cells[at]
+			to_cell = gc.get_global_transform() * gc.center()
+		_arrow.visible = true
+		_arrow.set_points(from, to_cell)
+		_arrow.set_valid(ok)
+		_draw_marks([], null)
+		return
 	var targets := session.targets_for(selected)
 	var hover := _unit_under(get_global_mouse_position())
 	var to := get_global_mouse_position()
@@ -1699,13 +1736,35 @@ func _unit_under(pos: Vector2) -> BattleUnit:
 
 # --- 도우미 ---
 
-func _play(origin: BattleUnit) -> void:
+## 고른 카드를 쓴다. origin: 원거리·아군 카드의 대상, dash_to: 덮치기 카드의 도착 칸.
+func _play(origin: BattleUnit, dash_to := BattleTypes.NO_CELL) -> void:
 	var card := selected
 	selected = null
 	selected_index = -1
 	_dragging = false
-	if not session.play(card, origin):
+	if not session.play(card, origin, dash_to):
 		refresh()
+
+
+## 덮치기 카드인지 (손패에서 보이는 카드 기준, CardData.dash_range > 0)
+func _is_dash(card: CardData) -> bool:
+	return card != null and session.active != null and session.battle.effective_card(session.active, card).dash_range > 0
+
+
+## 지금 이 카드를 조준할 수 있는지: 덮치기 카드는 갈 칸이 있어야, 나머지는 대상이 있어야 한다.
+func _can_aim(card: CardData) -> bool:
+	if _is_dash(card):
+		return not session.dash_cells(card).is_empty()
+	return not session.targets_for(card).is_empty()
+
+
+## 화면 좌표 아래의 격자 칸 Vector3i(편, 열, 행). 없으면 (−1, −1, −1). 칸 모양(격자판 quad)대로 판정한다.
+func _cell_under(pos: Vector2) -> Vector3i:
+	for k in _cells:
+		var c: GridCell = _cells[k]
+		if c.is_visible_in_tree() and c._has_point(c.get_global_transform().affine_inverse() * pos):
+			return k
+	return Vector3i(-1, -1, -1)
 
 
 func _input_ok() -> bool:
