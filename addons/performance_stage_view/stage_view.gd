@@ -474,12 +474,25 @@ static func _scene_signature(scene: PackedScene) -> String:
 	return ";".join(parts)
 
 
+## 적 그림의 원래 배율 (피격 찌그러짐이 없을 때) = 유닛 박스 그림 배율 × 적 유닛 battle_scale (_add_unit 과 같은 식).
+## 메타 등에 기억하지 않고 매번 계산한다 — 독이 열린 채 스크립트가 바뀌어도 어긋나지 않게
+func _enemy_rest_scale() -> Vector2:
+	var unit: UnitData = null
+	if not _enemy_path.is_empty():
+		unit = load(_enemy_path) as UnitData
+	elif _battle and not _battle.enemies.is_empty():
+		unit = _battle.enemies[0].unit
+	if unit == null:
+		return _enemy_sprite.scale if _enemy_sprite else Vector2.ONE
+	return token_sprite_scale() * (unit.battle_scale if unit.battle_scale > 0.0 else 1.0)
+
+
 ## 적 그림의 가운데 (World 좌표, 피격 이펙트 자리 — 게임 UnitToken.sprite_center 와 같은 식)
 func _enemy_center() -> Vector2:
-	# 피격 반응(넉백 offset·흔들림 position)을 뺀 원래 자리로 — 안 그러면 이펙트가 넉백 거리만큼 뒤에서 터짐
+	# 피격 반응(넉백 offset·흔들림 position·찌그러짐 scale)을 뺀 원래 자리로 — 안 그러면 이펙트가 넉백 거리만큼 뒤에서 터짐
 	var sp := _enemy_sprite as AnimatedSprite2D
 	var base := SpritePivot.foot_offset(sp.sprite_frames, (_template.get_node(^"Sprite") as AnimatedSprite2D).offset)
-	var rest := Transform2D(sp.rotation, sp.scale, sp.skew, Vector2.ZERO)
+	var rest := Transform2D(sp.rotation, _enemy_rest_scale(), sp.skew, Vector2.ZERO)
 	return _in_world(sp.get_parent() as Node2D) * (rest * base)
 
 
@@ -670,8 +683,8 @@ func _draw_hit_reaction(t: float, actor_sprite: Node2D) -> void:
 	if sp == null:
 		return
 	var base_offset := SpritePivot.foot_offset(sp.sprite_frames, (_template.get_node(^"Sprite") as AnimatedSprite2D).offset)
-	# 1. 반응 없는 모양으로 (원래 배율은 _add_unit 이 메타에 남겨 둔 것)
-	var base_scale: Vector2 = sp.get_meta(&"_base_scale", sp.scale)
+	# 1. 반응 없는 모양으로 (원래 배율은 유닛 데이터에서 매번 계산 — 지금 scale 을 기준으로 삼으면 찌그러짐이 프레임마다 쌓인다)
+	var base_scale := _enemy_rest_scale()
 	sp.modulate = Color.WHITE
 	sp.offset = base_offset
 	sp.position = Vector2.ZERO
@@ -888,7 +901,6 @@ func _add_unit(slot: BattleSlot, side: int, data: BattleData, boards: Dictionary
 	if slot.unit:
 		var k := slot.unit.battle_scale if slot.unit.battle_scale > 0.0 else 1.0
 		s.scale = token_sprite_scale() * k
-		s.set_meta(&"_base_scale", s.scale)  # 피격 찌그러짐이 되돌아갈 원래 배율
 		s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if slot.unit.battle_pixel_art 				else CanvasItem.TEXTURE_FILTER_PARENT_NODE
 	return s
 

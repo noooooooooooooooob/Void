@@ -408,6 +408,21 @@ func test_squash_then_returns():
 	_scrub(vs[0], vs[1], HIT + 0.3)
 	assert_eq(vs[0].enemy_sprite().scale, home)
 
+# 독이 열린 채 스크립트가 바뀌어 예전 코드가 만든 적 그림이어도(메타 없음) 막대를 끌 때마다 찌그러짐이 쌓이면 안 됨
+# (2026-12-09 버그: 세로가 0 으로 줄어 적이 사라짐)
+func test_squash_does_not_compound_on_repeated_sync():
+	var vs := _with_source()
+	_scrub(vs[0], vs[1], HIT - 0.05)
+	var sp: Node2D = vs[0].enemy_sprite()
+	var home: Vector2 = sp.scale
+	sp.remove_meta(&"_base_scale")
+	_scrub(vs[0], vs[1], HIT + 0.01)
+	var first: Vector2 = sp.scale
+	_scrub(vs[0], vs[1], HIT + 0.01)
+	assert_almost_eq(sp.scale, first, Vector2(0.0001, 0.0001))
+	_scrub(vs[0], vs[1], HIT + 0.3)
+	assert_almost_eq(sp.scale, home, Vector2(0.0001, 0.0001))
+
 func test_card_override_flash_time_in_view():
 	# 연출 씬 루트의 카드별 값이 창에도 들어간다 (번쩍임을 길게)
 	var v := _view()
@@ -826,5 +841,6 @@ func test_scrubbing_through_hit_spawns_no_burst():
 # 그림 s 의 원래 자리 가운데 (창의 World 좌표 — 피격 반응의 넉백·흔들림은 뺌)
 func _sprite_center_in_world(v: PerformanceStageView, s: AnimatedSprite2D) -> Vector2:
 	var base := SpritePivot.foot_offset(s.sprite_frames, (v.get_node("%UnitTemplate/Sprite") as AnimatedSprite2D).offset)
-	var g: Vector2 = (s.get_parent() as Node2D).get_global_transform() * (Transform2D(0.0, s.scale, 0.0, Vector2.ZERO) * base)
+	# 찌그러짐 전 원래 배율 기준 (게임 UnitToken.center_of 와 같게, 2026-12-09)
+	var g: Vector2 = (s.get_parent() as Node2D).get_global_transform() * (Transform2D(0.0, v._enemy_rest_scale(), 0.0, Vector2.ZERO) * base)
 	return v.world().get_global_transform().affine_inverse() * g
