@@ -144,6 +144,9 @@ script = ExtResource("4_5dyec")
 [node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=256951789]
 unique_name_in_owner = true
 
+[node name="DrawSound" type="AudioStreamPlayer" parent="." unique_id=419101498]
+unique_name_in_owner = true
+
 [node name="UiLayer" type="CanvasLayer" parent="." unique_id=241261196]
 layer = 2
 follow_viewport_enabled = true

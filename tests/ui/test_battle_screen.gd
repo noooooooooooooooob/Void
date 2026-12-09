@@ -53,6 +53,7 @@ func _screen(data := _data()) -> BattleScreen:
 	var s: BattleScreen = load("res://Scenes/ui/battle_screen/battle_screen.tscn").instantiate()
 	s.battle_data = data
 	s.enemy_delay = 0.0  # 테스트에서는 적 차례를 직접 진행
+	s.draw_fly_time = 0.0  # 드로우 연출 끔 — 손패 카드가 바로 제자리 (연출은 test_battle_screen_draw)
 	add_child_autofree(s)
 	return s
 
@@ -236,9 +237,10 @@ func test_same_card_copies_are_selected_separately():
 	assert_true(s.select_card(0))
 	assert_true(s.select_card(1))  # 다른 장을 누르면 선택만 바뀐다 (사용하지 않음)
 	assert_eq(s.session.active.hand.size(), 5)
+	s._update_hand_lift(10.0, -1)
 	var raised := 0
 	for v in s.get_node("%Hand").get_children():
-		if v.size_flags_vertical == Control.SIZE_SHRINK_BEGIN:
+		if v.position.y == 0.0:  # 고른 카드만 손패 줄 맨 위
 			raised += 1
 	assert_eq(raised, 1)
 	assert_eq(s.selected_index, 1)

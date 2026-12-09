@@ -42,6 +42,20 @@ extends Control
 @export var hand_sink := 150.0
 ## 손패 카드가 떠오르고 내려가는 빠르기 (클수록 빠름, 1초에 남은 거리의 대략 이 배수만큼)
 @export var hand_rise_speed := 14.0
+@export_group("드로우 연출")
+## 뽑힌 카드가 덱 뭉치에서 한 장씩 출발하는 간격 (초)
+@export var draw_interval := 0.07
+## 덱 뭉치 → 손패 자리까지 날아가는 시간 (초, 감속). 0 이하면 연출 없이 바로 제자리·앞면
+@export var draw_fly_time := 0.25
+## 손패 자리에서 뒷면 → 앞면으로 뒤집는 시간 (초)
+@export var draw_flip_time := 0.1
+## 출발할 때 카드 크기 배율 (1 = 손패 크기)
+@export var draw_start_scale := 0.5
+## 출발할 때 카드 기울기 (도, 음수 = 왼쪽으로 기울어짐)
+@export var draw_start_rotation := -15.0
+## 카드가 출발할 때마다 낼 소리 (비우면 소리 없음)
+@export var draw_sound: AudioStream
+@export_group("")
 ## 시험용 아이템: 의뢰 밖에서(F6 시험 전투) 가방에 넣어 두는 소비 아이템. "다시 하기" 때도 다시 채운다. 의뢰 전투에서는 쓰지 않는다
 @export var test_items: Array[ConsumableData] = []
 ## 의뢰의 일반 전투에서 이겼을 때 소비 아이템 1개가 나올 확률 (0 ~ 1, 전투 공통 값). 보스·시험 전투는 드랍 없음
@@ -159,6 +173,7 @@ var reward: BattleReward = null
 @onready var _sp_label: Label = %SpLabel
 @onready var _move_label: Label = %MoveLabel
 @onready var _deck_label: Label = %DeckLabel
+@onready var _deck_pile: Control = %DeckPile  # 왼쪽 아래 덱 뭉치 (뒷면 Panel 들 + 장수 글자 DeckLabel)
 @onready var _discard_label: Label = %DiscardLabel
 @onready var _exile_label: Label = %ExileLabel
 @onready var _end_turn: Button = %EndTurnButton
@@ -194,6 +209,7 @@ var reward: BattleReward = null
 @onready var _world_front: Control = %WorldFront
 @onready var _queue: PerformanceQueue = %PerformanceQueue
 @onready var _hit_sound: AudioStreamPlayer = %HitSound
+@onready var _draw_sound: AudioStreamPlayer = %DrawSound  # 드로우 연출 출발 소리 (draw_sound)
 @onready var _instinct_pick: Control = %InstinctPick       # 본능 고르기: 회색 반투명 판 (홍연 3단계)
 @onready var _instinct_title: Label = %InstinctTitle      # "혈안 레벨 N — 본능을 고르세요"
 @onready var _instinct_row: HBoxContainer = %InstinctRow  # 본능 카드 3장 자리
@@ -215,7 +231,12 @@ var _stage_mode := false  # 의뢰(스테이지) 전투인지. 그러면 결과 
 var _won := false         # 마지막 전투를 이겼는지 (의뢰 모드 결과 버튼용)
 var _recorder: PerformanceRecorder  # 이번 전투의 이벤트 → 연출 단계 기록기
 var _pending_winner := -1  # 연출 중에 전투가 끝났으면 이긴 편 (연출이 끝나면 결과 창). 없으면 -1
-var _lifts: Array[float] = []  # 손패 카드마다 떠오른 정도 (0 = 내려감, 1 = 다 떠오름). 손패를 다시 깔아도 번호로 이어진다
+var _lifts := {}  # 손패 카드 노드 → 떠오른 정도 (0 = 내려감, 1 = 다 떠오름). 노드를 유지하므로 다시 그려도 이어진다
+## 드로우 연출 중인 카드 노드 → 지난 시간(초). 음수 = 아직 덱 뭉치에서 출발 전 (그만큼 기다림)
+var _flights := {}
+var _hand_owner: BattleUnit = null  # 지금 손패 노드들의 주인 (바뀌면 노드를 모두 새로 만든다)
+var _hand_reset := false            # 새 차례가 열렸다 — 다음에 손패를 그릴 때 노드를 모두 새로 만든다
+const HAND_GAP := 8.0               # 손패 카드 사이 간격 (px, 넘치면 겹침)
 var _zoom_tween: Tween  # 지금 돌아오는 중인 줌 펀치 (줌이 겹치면 앞의 것을 멈추려고 기억)
 var _impact_saved: Array = []  # 임팩트 프레임 동안 바꾼 값: [노드, 속성 이름, 원래 값] — 끝나면 되돌림
 var _impact_gen := 0  # 임팩트 번호 — 겹치면 마지막 임팩트가 끝날 때만 되돌림
@@ -612,6 +633,8 @@ func _start(s: BattleSession) -> void:
 	_build_board()
 	_recorder = PerformanceRecorder.new(session.battle)
 	session.changed.connect(_on_changed)
+	# 같은 캐릭터의 다음 차례(행동 횟수 2)도 새로 뽑은 손패이므로 노드를 새로 만들어 날아오게 한다
+	session.turn_started.connect(func(_u): _hand_reset = true)
 	session.finished.connect(_on_finished)
 	session.start()
 	_flush()
@@ -1249,7 +1272,7 @@ func refresh() -> void:
 	if who:
 		_sp_label.text = "SP %d / %d" % [who.sp, who.get_stat(BattleTypes.Stat.SP)]
 		_move_label.text = "이동력 %d" % who.move_left
-		_deck_label.text = "덱 %d" % who.deck.size()
+		_update_deck_pile(who)
 		_discard_label.text = "버린 카드 %d" % who.discard.size()
 		_exile_label.text = "제외 %d" % who.exiled.size()
 	_end_turn.disabled = not _input_ok()
@@ -1383,29 +1406,143 @@ func _mark(side: int, cell: Vector2i, kind: int) -> void:
 
 
 ## 손패: 지금 아군의 카드를 CardView 로 깐다. 손패에서는 대체 카드로 보인다 (CLAUDE.md 카드 대체).
-## 계산된 수치를 크게 표시하고, 쓸 수 없는 카드는 어둡게, 고른 카드는 위로 올린다.
+## 계산된 수치를 크게 표시하고, 쓸 수 없는 카드는 어둡게 한다. 자리·높이는 매 프레임 _update_hand_lift 가 정한다.
+## 드로우 연출 (설계 2026-12-09-card-draw-animation-design.md): 카드 노드를 지우지 않고 새 손패와 순서대로 짝짓는다.
+##   짝지은 노드 = 그대로 두고 내용만 다시, 짝 없는 새 카드 = 뽑힌 카드 → 덱 뭉치에서 날아옴, 짝 없는 옛 노드 = 바로 지움.
+##   손패 주인이 바뀌거나 새 차례가 열리면 옛 노드는 모두 지우고 새 손패는 모두 날아온다.
+##   %Hand 의 자식 순서 = 손패 순서 (날아오는 카드 포함).
 func _draw_hand() -> void:
-	for c in _hand.get_children():
-		_hand.remove_child(c)
-		c.queue_free()
 	var hero := session.active
+	# 1. 주인이 바뀌었거나 새 차례면 옛 노드를 모두 지운다
+	if hero != _hand_owner or _hand_reset or hero == null:
+		_clear_hand()
+		_hand_owner = hero
+		_hand_reset = false
 	if hero == null:
 		return
+	# 2. 옛 노드와 새 손패를 짝짓는다 (노드마다 원래 카드를 meta "hand_card" 로 기억)
+	var old_nodes := _hand.get_children()
+	var old_cards := old_nodes.map(func(n): return n.get_meta("hand_card"))
+	var pairs := HandLayout.pair_up(old_cards, hero.hand)
+	var kept := {}
+	var views: Array[CardView] = []
+	var launches := 0
+	var wait := _launch_wait()
 	for i in hero.hand.size():
+		var v: CardView
+		if pairs[i] >= 0:
+			v = old_nodes[pairs[i]]
+			kept[v] = true
+		else:
+			v = CARD_VIEW.instantiate()
+			v.set_meta("hand_card", hero.hand[i])
+			_hand.add_child(v)
+			v.reset_size()
+			v.pivot_offset = v.size / 2.0
+			v.gui_input.connect(_on_card_input.bind(v))
+			_lifts[v] = 0.0
+			if draw_fly_time > 0.0:
+				# 뽑힌 카드: 앞서 기다리는 카드 뒤로 draw_interval 간격을 두고 출발한다
+				_flights[v] = -(wait + launches * draw_interval)
+				launches += 1
+				v.visible = false
+				v.set_face_down(true)
+		views.append(v)
+	# 3. 짝 없는 옛 노드(쓴·버린 카드)는 바로 지운다
+	for n in old_nodes:
+		if not kept.has(n):
+			_forget_card(n)
+	# 4. 자식 순서 = 손패 순서, 내용 다시 채우기
+	for i in views.size():
+		var v := views[i]
+		_hand.move_child(v, i)
 		var card := hero.hand[i]
-		var v: CardView = CARD_VIEW.instantiate()
-		_hand.add_child(v)
 		v.set_card(session.battle.effective_card(hero, card))
 		v.show_amount(session.card_preview(card))
 		v.set_dimmed(not _can_aim(card))
-		# 고른 카드는 손패 줄 위쪽에 붙어서 올라와 보이고, 나머지는 아래쪽에 붙는다.
-		v.size_flags_vertical = Control.SIZE_SHRINK_BEGIN if i == selected_index else Control.SIZE_SHRINK_END
-		v.gui_input.connect(_on_card_input.bind(i))
-	# 떠오른 정도는 번호로 이어 간다 (다시 깔 때마다 처음부터 떠오르면 깜빡여 보인다)
-	_lifts.resize(hero.hand.size())
+	# 5. 연출 없는 새 카드는 바로 제자리에 (연출 중인 카드는 _update_hand_lift 가 옮긴다)
+	var xs := _hand_xs()
+	for i in views.size():
+		if not _flights.has(views[i]) and views[i].position == Vector2.ZERO:
+			views[i].position = Vector2(xs[i], _hand_low_y(views[i]))
 
 
-func _on_card_input(event: InputEvent, index: int) -> void:
+## 손패 노드를 모두 지운다 (주인이 바뀜·새 차례·전투 다시 시작)
+func _clear_hand() -> void:
+	for n in _hand.get_children():
+		_forget_card(n)
+
+
+## 손패 노드 하나를 지우고 기록(떠오름·비행)에서도 뺀다
+func _forget_card(n: Node) -> void:
+	_lifts.erase(n)
+	_flights.erase(n)
+	_hand.remove_child(n)
+	n.queue_free()
+
+
+## 새로 뽑힌 첫 카드가 출발 전에 기다릴 시간: 아직 출발 못 한 카드가 있으면 그 뒤로 draw_interval 만큼
+func _launch_wait() -> float:
+	var wait := 0.0
+	for e in _flights.values():
+		if e < 0.0:
+			wait = maxf(wait, -e + draw_interval)
+	return wait
+
+
+## 손패 카드마다 목표 왼쪽 x (자식 순서대로, HandLayout.xs)
+func _hand_xs() -> Array[float]:
+	var n := _hand.get_child_count()
+	var w: float = (_hand.get_child(0) as Control).size.x if n > 0 else 0.0
+	return HandLayout.xs(n, w, _hand.size.x, HAND_GAP)
+
+
+## 손패 카드의 내려간 높이 (y): 손패 줄 아래에 붙은 위치에서 hand_sink 만큼 더 내려감
+func _hand_low_y(v: Control) -> float:
+	return _hand.size.y - v.size.y + hand_sink
+
+
+## 손패 index 번 카드가 드로우 연출 중인지 (덱 뭉치에서 출발 전·날아오는 중·뒤집히는 중). 그동안은 마우스로 못 고른다
+func is_card_flying(index: int) -> bool:
+	return index >= 0 and index < _hand.get_child_count() and _flights.has(_hand.get_child(index))
+
+
+## 덱 뭉치에 보이는 장수: 지금 손패 주인의 실제 덱 + 아직 덱 뭉치에서 출발하지 않은 카드 수
+func deck_count_shown() -> int:
+	var who := _hand_owner if _hand_owner else session.active
+	if who == null:
+		return 0
+	var waiting := 0
+	if who == _hand_owner:
+		for e in _flights.values():
+			if e < 0.0:
+				waiting += 1
+	return who.deck.size() + waiting
+
+
+## 덱 뭉치 표시: 장수 글자, 0 장이면 뒷면을 숨긴다
+func _update_deck_pile(_who: BattleUnit) -> void:
+	var n := deck_count_shown()
+	_deck_label.text = "덱 %d" % n
+	for c in _deck_pile.get_children():
+		if c is Panel:
+			c.visible = n > 0
+
+
+## 덱 뭉치 맨 위 뒷면의 가운데 (손패 줄 좌표). 날아오는 카드가 여기서 출발한다
+func _deck_pile_center() -> Vector2:
+	var top: Control = _deck_pile
+	for c in _deck_pile.get_children():
+		if c is Panel:
+			top = c
+	return _hand.get_global_transform().affine_inverse() * top.get_global_rect().get_center()
+
+
+func _on_card_input(event: InputEvent, view: CardView) -> void:
+	# 노드는 손패가 바뀌어도 남으므로 번호는 누를 때 자식 순서로 구한다. 날아오는 카드는 못 고른다
+	var index := view.get_index()
+	if _flights.has(view):
+		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			_press_pos = get_global_mouse_position()
@@ -1683,30 +1820,80 @@ func _set_world_xform(x: Transform2D) -> void:
 ## 카드는 올리면 위로만 움직이므로 마우스는 계속 카드 안에 남아 깜빡이지 않는다.
 func _hand_index_under(pos: Vector2) -> int:
 	for i in _hand.get_child_count():
+		if _flights.has(_hand.get_child(i)):
+			continue  # 드로우 연출 중인 카드는 못 고른다
 		var r: Rect2 = _hand.get_child(i).get_global_rect()
 		if pos.x >= r.position.x and pos.x < r.end.x and pos.y >= r.position.y:
 			return i
 	return -1
 
 
-## 손패 카드 높이: 고른 카드는 맨 위, 마우스를 올린 카드(hover)는 떠오르고, 나머지는 hand_sink 만큼 내려간다.
-## delta 초만큼 목표 쪽으로 부드럽게 움직인다. 위치는 손패 줄(HBoxContainer)이 정한 자리를 기준으로 덮어쓴다.
+## 손패 카드 자리: 가로는 HandLayout.xs 목표로 미끄러지고(손패가 늘고 줄 때), 높이는 고른 카드는 맨 위,
+## 마우스를 올린 카드(hover)는 떠오르고, 나머지는 hand_sink 만큼 내려간다. delta 초만큼 목표 쪽으로 부드럽게.
+## 드로우 연출 중인 카드는 _fly_card 가 움직인다.
 func _update_hand_lift(delta: float, hover: int) -> void:
 	var n := _hand.get_child_count()
-	if _lifts.size() != n:
-		_lifts.resize(n)
+	var xs := _hand_xs()
 	var k := minf(1.0, delta * hand_rise_speed)
+	var launched := false
 	for i in n:
-		var v: Control = _hand.get_child(i)
+		var v: CardView = _hand.get_child(i)
+		if _flights.has(v):
+			launched = _fly_card(v, delta, Vector2(xs[i], _hand_low_y(v))) or launched
+			continue
 		var target := 1.0 if i == hover or i == selected_index else 0.0
-		_lifts[i] = lerpf(_lifts[i], target, k)
-		if absf(_lifts[i] - target) < 0.001:
-			_lifts[i] = target
-		# 고른 카드는 손패 줄 맨 위(SHRINK_BEGIN), 나머지는 맨 아래 기준에서 내려간 만큼
+		var lift: float = lerpf(_lifts.get(v, 0.0), target, k)
+		if absf(lift - target) < 0.001:
+			lift = target
+		_lifts[v] = lift
+		v.position.x = lerpf(v.position.x, xs[i], k)
+		if absf(v.position.x - xs[i]) < 0.5:
+			v.position.x = xs[i]
+		# 고른 카드는 손패 줄 맨 위, 나머지는 맨 아래 기준에서 내려간 만큼
 		if i == selected_index:
 			v.position.y = 0.0
 		else:
-			v.position.y = _hand.size.y - v.size.y + hand_sink * (1.0 - _lifts[i])
+			v.position.y = _hand.size.y - v.size.y + hand_sink * (1.0 - lift)
+	if launched and session:
+		_update_deck_pile(_hand_owner)
+
+
+## 드로우 연출 한 프레임: 출발 전(음수 시간)엔 숨김 → 출발 때 덱 뭉치 가운데에서 작고 기울어진 뒷면으로 나타나 소리 →
+## draw_fly_time 동안 감속하며 to(지금 자리 — 도중에 손패가 바뀌면 바뀐 자리)로 → draw_flip_time 동안 가로로 접혔다 앞면으로 펼침.
+## 끝나면 보통 손패 카드. 이번 프레임에 출발했으면 true (덱 뭉치 장수를 줄이려고).
+func _fly_card(v: CardView, delta: float, to: Vector2) -> bool:
+	var before: float = _flights[v]
+	var e := before + delta
+	_flights[v] = e
+	if e < 0.0:
+		return false
+	var just_launched := before < 0.0
+	v.visible = true
+	if just_launched and draw_sound:
+		_draw_sound.stream = draw_sound
+		_draw_sound.play()
+	if e < draw_fly_time:
+		var p := ease(e / draw_fly_time, 0.4)  # 0.4 = 감속 (ease out)
+		var from := _deck_pile_center() - v.size / 2.0
+		v.position = from.lerp(to, p)
+		var s := lerpf(draw_start_scale, 1.0, p)
+		v.scale = Vector2(s, s)
+		v.rotation_degrees = lerpf(draw_start_rotation, 0.0, p)
+		v.set_face_down(true)
+		return just_launched
+	v.position = to
+	v.rotation_degrees = 0.0
+	var f := (e - draw_fly_time) / draw_flip_time if draw_flip_time > 0.0 else 1.0
+	if f < 1.0:
+		# 가로 배율 1 → 0 (뒷면) → 1 (앞면)
+		v.set_face_down(f < 0.5)
+		v.scale = Vector2(absf(1.0 - 2.0 * f), 1.0)
+		return just_launched
+	v.scale = Vector2.ONE
+	v.set_face_down(false)
+	_flights.erase(v)
+	_lifts[v] = 0.0
+	return just_launched
 
 
 ## 화살표: 원거리·아군·근접 카드를 골랐을 때 고른 카드 위쪽 가운데 → 마우스(근접은 자동 대상)

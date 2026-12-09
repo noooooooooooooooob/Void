@@ -1,0 +1,131 @@
+extends GutTest
+# 전투 화면 드로우 연출: 덱 뭉치에서 뒷면으로 날아와 뒤집힘, 손패 카드 노드 유지 (설계 2026-12-09-card-draw-animation-design.md)
+
+const A := BattleTypes.Side.ALLY
+
+func _card(name: String, attack_type: String) -> CardData:
+	var c := CardData.new()
+	c.name_ko = name
+	c.attack_type = attack_type
+	c.sp = 1
+	var b := BlockEffect.new()
+	b.percent = 100
+	b.target = BattleTypes.Target.SELF
+	c.effects.assign([b])
+	return c
+
+func _unit_data(name: String, speed: int, deck: Array) -> UnitData:
+	var d := UnitData.new()
+	d.display_name = name
+	d.speed_min = speed
+	d.speed_max = speed
+	d.max_sp = 10
+	d.deck.assign(deck)
+	return d
+
+func _slot(u: UnitData, cell: Vector2i) -> BattleSlot:
+	var s := BattleSlot.new()
+	s.unit = u
+	s.cell = cell
+	return s
+
+# 첫 아군 (속도 10): 방어 카드 7장 중 5장 손패. 둘째 아군 (속도 9). 적 하나 (속도 1)
+func _data(twin: CardData = null) -> BattleData:
+	var deck: Array = []
+	for i in 7:
+		deck.append(_card("방어%d" % i, "self"))
+	if twin:
+		deck = [twin, twin, _card("막기", "self")]
+	var d := BattleData.new()
+	d.allies.assign([_slot(_unit_data("홍연", 10, deck), Vector2i(3, 1)),
+		_slot(_unit_data("브람", 9, [_card("버티기", "self")]), Vector2i(3, 0))])
+	d.enemies.assign([_slot(_unit_data("적", 1, [_card("웅크리기", "self")]), Vector2i(3, 1))])
+	return d
+
+func _screen(data := _data()) -> BattleScreen:
+	var s: BattleScreen = load("res://Scenes/ui/battle_screen/battle_screen.tscn").instantiate()
+	s.battle_data = data
+	s.enemy_delay = 0.0
+	add_child_autofree(s)
+	return s
+
+func _views(s: BattleScreen) -> Array:
+	return s.get_node("%Hand").get_children()
+
+
+func test_turn_start_cards_fly_face_down():
+	var s := _screen()
+	var views := _views(s)
+	assert_eq(views.size(), s.session.active.hand.size())
+	var last: CardView = views[-1]
+	assert_true(s.is_card_flying(views.size() - 1))
+	assert_true(last.is_face_down())
+
+func test_cards_land_face_up_within_a_second():
+	var s := _screen()
+	await wait_seconds(1.0)
+	var views := _views(s)
+	var hand: Control = s.get_node("%Hand")
+	var xs := HandLayout.xs(views.size(), views[0].size.x, hand.size.x, 8.0)
+	for i in views.size():
+		assert_false(s.is_card_flying(i), "카드 %d" % i)
+		assert_false(views[i].is_face_down())
+		assert_almost_eq(views[i].position.x, xs[i], 1.0)
+
+func test_flying_card_ignores_mouse():
+	var s := _screen()
+	await wait_frames(1)
+	var last: Control = _views(s)[-1]
+	assert_true(s.is_card_flying(_views(s).size() - 1))
+	assert_eq(s._hand_index_under(last.get_global_rect().get_center()), -1)
+
+func test_deck_count_counts_unlaunched():
+	var s := _screen()
+	var deck := s.session.active.deck.size()
+	assert_gt(s.deck_count_shown(), deck)
+	await wait_seconds(1.0)
+	assert_eq(s.deck_count_shown(), deck)
+
+func test_playing_a_card_keeps_other_nodes():
+	var s := _screen()
+	await wait_seconds(1.0)
+	var before := _views(s)
+	assert_true(s.session.play(s.session.active.hand[0]))
+	var after := _views(s)
+	assert_eq(after.size(), before.size() - 1)
+	for i in after.size():
+		assert_same(after[i], before[i + 1])
+		assert_false(s.is_card_flying(i))
+
+func test_duplicate_card_play_keeps_twin():
+	var twin := _card("방어", "self")
+	var s := _screen(_data(twin))
+	await wait_seconds(1.0)
+	var hand := s.session.active.hand
+	var first := hand.find(twin)
+	var twin_views := _views(s).filter(func(v): return v.get_meta("hand_card") == twin)
+	assert_eq(twin_views.size(), 2)
+	assert_true(s.session.play(hand[first]))
+	var left := _views(s).filter(func(v): return v.get_meta("hand_card") == twin)
+	assert_eq(left.size(), 1)
+	assert_true(twin_views.has(left[0]), "남은 한 장은 원래 노드 (새로 날아온 게 아님)")
+	assert_false(s.is_card_flying(left[0].get_index()))
+
+func test_new_owner_replaces_all_nodes():
+	var s := _screen()
+	await wait_seconds(1.0)
+	var before := _views(s)
+	s.session.end_player_turn()  # 다음 = 브람
+	await wait_frames(1)
+	assert_eq(s.session.active.data.display_name, "브람")
+	var after := _views(s)
+	for v in after:
+		assert_false(before.has(v))
+	assert_true(s.is_card_flying(0))
+
+func test_closing_while_flying_is_safe():
+	var s := _screen()
+	await wait_frames(1)
+	s.queue_free()
+	await wait_frames(5)
+	assert_true(true)
