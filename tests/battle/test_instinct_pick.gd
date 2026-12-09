@@ -100,7 +100,10 @@ func test_free_level_up_at_last_level_does_nothing():
 func test_offers_include_most_used_build():
 	for s in range(1, 11):
 		_make(_pool(["frenzy", "bleed", "bleed", "survival", "link", "common"]), s)
-		a.build_counts = {"frenzy": 3, "bleed": 1}
+		for b in ["frenzy", "frenzy", "frenzy", "bleed"]:
+			var c := CardData.new()
+			c.build = b
+			battle.history.record_card(a, c)
 		_coin_level_up(a)
 		var offers := battle.instinct_offers(a)
 		assert_eq(offers.size(), 3)

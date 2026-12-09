@@ -17,6 +17,8 @@ extends RefCounted
 var units: Array[BattleUnit] = []
 ## 이 전투의 이벤트 관리자. 상태·패시브·장비·화면이 여기에 구독한다.
 var events := BattleEvents.new()
+## 이 전투의 카드 사용·피해 기록 (라운드 번호 포함). "이번 라운드에 ~했나" 는 여기에 물어본다
+var history := BattleHistory.new()
 ## 이 전투의 모든 난수(치명타, 섞기, 적 선택)는 여기서 뽑는다. 시드를 주면 결과가 재현된다.
 var rng := RandomNumberGenerator.new()
 ## 스태미너가 0이 됐을 때 붙일 상태 (기절·탈진 등, 기획 미정이라 비워 둘 수 있음)
@@ -88,13 +90,12 @@ func _init(battle_units: Array[BattleUnit], battle_seed: int = 0,
 ## 5. 패시브 상태를 새로 붙인다 (건 유닛 = 자신, 수치 0 — 쌓는 패시브가 0 부터 세도록).
 ## 6. BATTLE_START → 첫 라운드
 func start_battle() -> void:
+	history.clear()
 	for u in units:
 		deck_rules.prepare(u)
 	for u in units:
 		u.stamina = u.get_stat(BattleTypes.Stat.STAMINA)
 		u.block = 0
-		u.build_counts.clear()
-		u.round_attackers.clear()
 		u.pending_instinct_picks = 0
 		u.instinct_offers.clear()
 		u.picked_instincts.clear()
@@ -126,10 +127,10 @@ func start_round() -> void:
 	# 행동 수가 정해졌으니 적마다 이번 라운드 행동을 미리 정한다 (화면이 ROUND_START 에 바로 읽을 수 있게 그 전에)
 	for u in living(BattleTypes.Side.ENEMY):
 		enemy_ai.make_intents(u)
+	# 새 라운드 번호 (이번 라운드 기록은 이 번호로 묶인다 — 무리 사냥 등)
+	history.next_round()
 	# 라운드당 발동 횟수를 새로 센다 (표식: 출혈 "라운드당 3회", 홍연 4단계 2026-12-08)
-	# 이번 라운드에 맞은 기록도 비운다 (무리 사냥)
 	for u in units:
-		u.round_attackers.clear()
 		for inst in u.statuses:
 			inst.triggers_this_round = 0
 	events.emit(BattleEvent.make(BattleTypes.Event.ROUND_START))
@@ -521,9 +522,8 @@ func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = n
 		var max_stamina := actor.get_stat(BattleTypes.Stat.STAMINA)
 		actor.stamina = mini(max_stamina, actor.stamina + amount / 2)
 
-	# 3-1. 이번 라운드에 카드로 친 유닛 기록 (무리 사냥, 홍연 4단계 2026-12-08)
-	if actor != null and source is CardData and not target.round_attackers.has(actor):
-		target.round_attackers.append(actor)
+	# 3-1. 전투 기록 (이벤트 앞 — 이벤트를 받는 쪽도 이 피해를 본다. 무리 사냥 등)
+	history.record_damage(actor, target, source, amount)
 
 	# 4. 이벤트: 준 쪽 기준(DEALT) → 받은 쪽 기준(TAKEN) 순서.
 	#    crit 은 화면 강조용 표시만 싣는다 (수치는 이미 amount 에 반영됨)
@@ -919,8 +919,9 @@ func _roll_instinct_offers(u: BattleUnit) -> Array[InstinctData]:
 	# 1. 가장 많이 쓴 빌드
 	var best := 0
 	var tops: Array[String] = []
-	for b in u.build_counts:
-		var n: int = u.build_counts[b]
+	var counts := history.build_counts(u)
+	for b in counts:
+		var n: int = counts[b]
 		if n > best:
 			best = n
 			tops = [b]

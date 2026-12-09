@@ -279,7 +279,7 @@ func test_play_counts_card_build():
 	battle.play_card(me, _in_hand(bleed))
 	battle.play_card(me, _in_hand(bleed))
 	battle.play_card(me, _in_hand(plain))
-	assert_eq(me.build_counts, {"bleed": 2})
+	assert_eq(battle.history.build_counts(me), {"bleed": 2})
 
 func test_play_counts_replacement_card_build():
 	var original := _card()
@@ -290,14 +290,14 @@ func test_play_counts_replacement_card_build():
 	st.replacements = {original: replaced}
 	battle.apply_status(me, st, 0, me)
 	battle.play_card(me, _in_hand(original))
-	assert_eq(me.build_counts, {"frenzy": 1})
+	assert_eq(battle.history.build_counts(me), {"frenzy": 1})
 
 func test_start_battle_clears_build_counts():
 	var c := _card()
 	c.build = "bleed"
 	battle.play_card(me, _in_hand(c))
 	battle.start_battle()
-	assert_eq(me.build_counts, {})
+	assert_eq(battle.history.build_counts(me), {})
 
 
 # --- 덮치기 카드 (홍연 4단계 2026-12-08) ---

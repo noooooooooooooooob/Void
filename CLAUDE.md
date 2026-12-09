@@ -90,7 +90,7 @@
 - 본능 카드 고르기·혈안 레벨을 쓰는 카드(본능의 발톱·하품·눈뜨는 피)는 3단계 (아래)
 
 ### 홍연 3단계 — 본능 (2026-12-05, 설계 `docs/superpowers/specs/2026-12-05-hongyeon-instincts-design.md`)
-- **카드 빌드** `CardData.build` (none/bleed 출혈/frenzy 광폭/survival 생존/link 연계/common 공용) — 웹 에디터엔 없는 Godot 칸 (사용자 결정 (b)), 홍연 카드 40종에 채움. 전투에서 쓴 카드의 빌드를 `BattleUnit.build_counts` 로 센다
+- **카드 빌드** `CardData.build` (none/bleed 출혈/frenzy 광폭/survival 생존/link 연계/common 공용) — 웹 에디터엔 없는 Godot 칸 (사용자 결정 (b)), 홍연 카드 40종에 채움. 전투에서 쓴 카드의 빌드는 전투 기록(`Battle.history.build_counts`)으로 센다
 - **본능 고르기**: 혈안 레벨이 오를 때마다(코인 레벨업·눈뜨는 피) 3장 중 1장. 후보 1장은 가장 많이 쓴 빌드에서, 나머지 무작위, **레벨별 깊이 제한 없음** (사용자 결정). 고른 본능은 그 전투에서 다시 안 나옴, 넘기기 없음
 - 화면: 전투 화면 위 **회색 반투명 판 + 본능 카드 3장** (사용자 결정), 클릭으로 고름. 고를 때까지 카드·이동·아이템·차례 끝내기·ESC 설정 창이 막힘 (`BattleSession.pick_pending` — 로직에서도 막음)
 - 데이터: `InstinctData` (`instincts/hongyeon/<이름>.tres`, 걸 상태 `statuses/data/instinct_*.tres`), 풀 = `UnitData.instincts`. 적은 화면 없이 무작위
@@ -102,7 +102,7 @@
 - **표식: 출혈** `statuses/data/mark_bleed.tres` (노션 "표식"(맞으면 +50% 후 사라짐)과 다른 상태, 그건 아직 없음): 누구에게든 **행위자 있는 피해**(카드·반격)를 맞을 때마다 출혈 N(수치), **라운드당 3회**, **건 라운드가 끝나면 사라짐**. 출혈 피해로는 발동 안 함. 다시 걸면 큰 수치 유지(`StatusData.keep_higher_stacks`). 출혈의 건 유닛 = 표식을 건 유닛(`ApplyStatusEffect.by_applier`)
 - 핏빛 표식 1 / 짙은 표식 2 / 사냥감 표식 1 + 사냥감(`prey_mark`, 공격받는 피해 +20% — 상태 피해 제외, 라운드 끝에 사라짐) / 피 냄새 1 + 대상 행으로 이동(지금 열 → 가장 가까운 빈 칸, 같으면 앞쪽 → 가득이면 안 감) + 1장 드로우
 - **덮치기 카드** = `CardData.dash_range`(Godot 칸, 2): 카드를 끌면 내 진영의 갈 칸(지금 칸 포함, 2칸 이내, 다른 유닛 칸 통과 불가, 이동력 안 씀)이 보이고, 칸 위에 올리면 맞을 적 강조, 놓으면 이동 → 그 행 근접 대상(도발 우선)을 침. **그 행에 적이 없어도 이동만 하고 카드는 쓴 것** (사용자 결정). `Battle.play_card(..., dash_to)`, 옮긴 칸 수 = `ctx.values["dashed"]`. 이동은 BEFORE_CARD_PLAYED **앞**에 일어나 화면은 이동을 먼저 보여 주고, 공격 연출은 새 칸에서 맞을 적을 향해 재생 (사용자 요청)
-- 몰아세우기: 1칸 밀어냄(`PushEffect`), 뒤가 끝·유닛이면 출혈 4 / 달려들기: 칸당 +25% (`RecordedValue.plus`) / 무리 사냥: 이번 라운드에 **홍연 외 아군**이 카드로 친 적이면 128%, 아니면 80% (`HitThisRoundCondition`, `BattleUnit.round_attackers`)
+- 몰아세우기: 1칸 밀어냄(`PushEffect`), 뒤가 끝·유닛이면 출혈 4 / 달려들기: 칸당 +25% (`RecordedValue.plus`) / 무리 사냥: 이번 라운드에 **홍연 외 아군**이 카드로 친 적이면 128%, 아니면 80% (`HitThisRoundCondition`, `Battle.history.attackers_this_round`)
 - **무리의 본능** (본능 11종째, link): 다른 아군이 카드로 적을 치면 그 적에게 표식: 출혈 1 (`Filter.ACTOR_IS_OTHER_ALLY`)
 - 덮치기 이동도 UNIT_MOVED 라 야행이 붙는다
 
@@ -146,6 +146,7 @@
 - 양쪽이 동시에 전멸하면 패배 (2026-11-10)
 - 아군이 자기 차례에 죽으면 그 차례는 바로 끝나고 다음 차례로 넘어감 (엔드 페이즈 없이, 2026-11-16)
 - 살아 있는 유닛 전원의 행동 횟수가 0 인 라운드는 아무도 행동하지 않고 다음 라운드로 넘어감 (2026-11-16). 100 라운드 연속이면 진행을 멈춤 (`BattleTypes.EMPTY_ROUND_LIMIT`)
+- **전투 기록** (2026-12-10, 설계 `docs/superpowers/specs/2026-12-10-battle-history-design.md`): 카드 사용·피해는 `Battle.history`(`BattleHistory`, 라운드 번호 포함)에 이벤트 전에 적는다. "이번 라운드/전투에 ~했나" 조건은 유닛에 변수를 늘리지 말고 여기에 질문 함수를 더한다
 - **상태로 생긴 피해(출혈 등)는 아무도 준 것이 아님**: 건 유닛은 기억만 하고(필터용), 스태미너 회복·치명 없음 (2026-11-04)
 
 ### 아직 미구현/미정 (구현 전 확인 필요)
