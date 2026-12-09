@@ -1,6 +1,6 @@
 # Project Void 개발 진행 상황
 
-마지막 갱신: 2026-12-09
+마지막 갱신: 2026-12-10
 
 코드 구조 관계도 (Figma): https://www.figma.com/design/tQfd1uNHyAqbmYuwPUHkan — 카드 데이터 흐름 / 데이터 구조 / 전투 런타임, 구현됨·예정 색 구분
 
@@ -8,6 +8,7 @@
 
 | 기능 | 내용 | 위치 |
 |---|---|---|
+| 자동 플레이 스모크 테스트 (2026-12-10) | StS2 AutoSlay 참고. 봇(`AutoPlayer`)이 화면 없이 실제 의뢰 8개 × 시드 3개를 지도 시작 → 보스(또는 전멸)까지 무작위로 돈다 (카드·대상·덮치기 칸·아이템·이동·본능 고르기·보상·상점). 실패: 전투가 행동 2,000번 안에 안 끝남, 열린 차례 없이 멈춤, `targets_for` 등이 된다고 한 행동을 `play` 가 거절, 노드 50개 안에 안 끝남, 스크립트 오류. 첫 결과 성공 15 · 전멸 9 · 멈춤 0, 약 11초 | `tests/helpers/auto_player.gd`, `tests/smoke/test_auto_play.gd`, 설계 `docs/superpowers/specs/2026-12-10-auto-play-smoke-design.md` |
 | 피격 찌그러짐 (2026-12-09) | hit 순간 맞은 대상 그림이 발밑 기준으로 가로 1.15·세로 0.85 배가 됐다가 0.25초 동안 탄성 있게(elastic out) 원래 크기로. 넉백과 같이 행위자 자신은 빼고, 히트스톱 영향 없음. 공통값 `BattleScreen.squash`·`squash_return`, 카드별 `CardPerformance.squash`(0 이하 = 공통값)·`squash_return`(음수 = 공통값). 겹쳐 맞아도 원래 크기로 돌아오고, 피격 이펙트 자리(`UnitToken.center_of`)는 원래 크기 기준. 연출 화면 독도 같은 곡선(`BattleScreen.squash_at`) | `Scripts/ui/battle_screen.gd`, `Scripts/performances/card_performance.gd`, `addons/performance_stage_view/stage_view.gd`, 설계 `docs/superpowers/specs/2026-12-09-hit-squash-design.md` |
 | 적 행동 예고 (2026-12-08) | 라운드 시작에 적이 행동 수만큼 카드를 미리 정하고(`BattleUnit.intents`), 차례엔 그 카드만 씀. 대상은 실시간(근접 = 지금 같은 행 맨 앞, 원거리 = 기억한 대상, 못 고르게 되면 그 자리에서 다시 고름), 대상이 없거나 못 쓰면 행동 취소 ("한 장 더 뽑기" 규칙 없앰), 적에겐 카드 대체 없음. 화면: 적 머리 위 아이콘(공격·방어·이동·기타, 카드 효과로 자동, 임시 그림 `Art/ui/intent/`), 마우스를 올리면 마우스 오른쪽에 카드 정보(그 적의 지금 스탯 수치) + 대상 칸·유닛 강조 + 그 적에서 대상까지 화살표(자신이 대상이면 없음). 올리지 않으면 타겟팅은 안 보임. 버그 수정: 마우스를 올린 아이콘이 적 행동으로 사라질 때 화면이 다시 그려지며 아이콘 지우기가 무한 반복해 멈추던 것 (`UnitToken._refreshing_intents`) | `Scripts/battle/enemy_intent.gd`·`enemy_ai.gd`·`Battle.intent_origin`, `Scripts/ui/intent_icon.gd`, 씬 `Scenes/ui/battle_screen/intent_icon.tscn`·`unit_token.tscn` 의 `IntentRow`·`battle_screen.tscn` 의 `IntentCard`, 설계 `docs/superpowers/specs/2026-12-08-enemy-intent-design.md` |
 | 카드 가져오기 | 웹 카드 에디터 내보내기(zip) → Godot 카드 데이터. 다시 가져와도 Godot에서 붙인 효과·비용·조건은 유지. 덱 폴더 = 덱 이름, 파일 이름 = 카드 이름(2026-11-05, 이름이 바뀌면 파일을 옮겨 uid 유지) | 프로젝트 → 도구 → 카드 가져오기... (`addons/card_importer`) |
