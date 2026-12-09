@@ -19,6 +19,42 @@
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_yl6x5"]
 light_mode = 1
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yp0aa"]
+bg_color = Color(0.17, 0.12, 0.26, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.62, 0.5, 0.85, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hxvqh"]
+bg_color = Color(0.17, 0.12, 0.26, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.62, 0.5, 0.85, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8gv40"]
+bg_color = Color(0.17, 0.12, 0.26, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.62, 0.5, 0.85, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
 [node name="BattleScreen" type="Control" unique_id=1934429999]
 layout_mode = 3
 anchors_preset = 15
@@ -169,15 +205,90 @@ theme_override_font_sizes/font_size = 15
 autowrap_mode = 3
 clip_text = true
 
-[node name="Hand" type="HBoxContainer" parent="UiLayer" unique_id=911220440]
+[node name="Hand" type="Control" parent="UiLayer" unique_id=1029175165]
 unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
 offset_left = 380.0
 offset_top = 740.0
 offset_right = 1540.0
 offset_bottom = 1060.0
 mouse_filter = 2
-theme_override_constants/separation = 8
-alignment = 1
+
+[node name="DeckPile" type="Control" parent="UiLayer" unique_id=1517315368]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 60.0
+offset_top = 690.0
+offset_right = 180.0
+offset_bottom = 860.0
+mouse_filter = 2
+
+[node name="Back0" type="Panel" parent="UiLayer/DeckPile" unique_id=277125910]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 108.0
+offset_bottom = 148.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yp0aa")
+
+[node name="Mark" type="Label" parent="UiLayer/DeckPile/Back0" unique_id=842687616]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(0.62, 0.5, 0.85, 1)
+theme_override_font_sizes/font_size = 36
+text = "◆"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Back1" type="Panel" parent="UiLayer/DeckPile" unique_id=2017720352]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 104.0
+offset_bottom = 144.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hxvqh")
+
+[node name="Mark" type="Label" parent="UiLayer/DeckPile/Back1" unique_id=628761416]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(0.62, 0.5, 0.85, 1)
+theme_override_font_sizes/font_size = 36
+text = "◆"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Back2" type="Panel" parent="UiLayer/DeckPile" unique_id=381432080]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 140.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8gv40")
+
+[node name="Mark" type="Label" parent="UiLayer/DeckPile/Back2" unique_id=919758447]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(0.62, 0.5, 0.85, 1)
+theme_override_font_sizes/font_size = 36
+text = "◆"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DeckLabel" type="Label" parent="UiLayer/DeckPile" unique_id=1733630217]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 140.0
+offset_right = 120.0
+offset_bottom = 170.0
+theme_override_font_sizes/font_size = 22
+text = "덱 5"
+horizontal_alignment = 1
 
 [node name="BottomLeft" type="VBoxContainer" parent="UiLayer" unique_id=1594822253]
 offset_left = 40.0
@@ -196,12 +307,6 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "이동력 2"
-
-[node name="DeckLabel" type="Label" parent="UiLayer/BottomLeft" unique_id=1733630217]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "덱 5"
 
 [node name="BottomRight" type="VBoxContainer" parent="UiLayer" unique_id=324942099]
 offset_left = 1600.0

@@ -133,3 +133,17 @@ func test_upgraded_card_looks_different_and_back():
 	v.set_card(base)
 	assert_eq(v.background_color(), normal_bg)
 	assert_eq(v.glow_size(), 0)
+
+
+# --- 카드 뒷면 (드로우 연출 2026-12-10) ---
+
+func test_face_down_toggles_back():
+	var v := _view(_card())
+	assert_false(v.is_face_down())
+	assert_false(v.get_node("%Back").visible)
+	v.set_face_down(true)
+	assert_true(v.is_face_down())
+	assert_true(v.get_node("%Back").visible)
+	v.set_face_down(false)
+	assert_false(v.is_face_down())
+	assert_false(v.get_node("%Back").visible)

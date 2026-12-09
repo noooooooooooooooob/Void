@@ -68,6 +68,22 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5o8a8"]
+bg_color = Color(0.17, 0.12, 0.26, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.62, 0.5, 0.85, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+expand_margin_left = 12.0
+expand_margin_top = 10.0
+expand_margin_right = 12.0
+expand_margin_bottom = 12.0
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xf3ra"]
 content_margin_left = 10.0
 content_margin_top = 10.0
@@ -362,6 +378,23 @@ theme_override_font_sizes/font_size = 12
 text = "카드 설명"
 autowrap_mode = 3
 clip_text = true
+
+[node name="Back" type="Panel" parent="." unique_id=1591069031]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5o8a8")
+
+[node name="Mark" type="Label" parent="Back" unique_id=1184633835]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(0.62, 0.5, 0.85, 1)
+theme_override_font_sizes/font_size = 72
+text = "◆"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Tooltip" type="PanelContainer" parent="." unique_id=1191914840]
 unique_name_in_owner = true

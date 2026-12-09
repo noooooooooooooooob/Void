@@ -51,6 +51,7 @@ var card: CardData
 @onready var amount_label: Label = %Amount       ## 전투 중 계산된 수치 (큰 숫자, 기본 숨김)
 @onready var tooltip: PanelContainer = %Tooltip     ## 키워드 설명 툴팁 (top_level 이라 카드 밖에 그려짐)
 @onready var _sp_circle: Panel = %SpCircle
+@onready var _back: Panel = %Back                  # 카드 뒷면 (카드 전체를 덮음, 기본 숨김 — 드로우 연출)
 @onready var _area_grid: GridContainer = %AreaGrid  # 칸 25개 (ColorRect), 왼쪽 위부터 줄 순서
 @onready var _tooltip_box: VBoxContainer = %TooltipBox
 @onready var _keyword_title: Label = %KeywordTitle  # 툴팁 항목 틀(KeywordEntry) 안의 제목
@@ -76,6 +77,17 @@ func _ready() -> void:
 	# set_card() 가 _ready 전에 불렸으면 여기서 마저 채운다.
 	if card:
 		set_card(card)
+
+
+## 뒷면으로 보일지 (드로우 연출 2026-12-10: 덱에서 날아오는 동안 뒷면, 손패에서 뒤집히며 앞면).
+## 앞면 내용은 그대로 두고 뒷면 판(%Back)이 덮을 뿐이다.
+func set_face_down(on: bool) -> void:
+	_back.visible = on
+
+
+## 지금 뒷면으로 보이는지
+func is_face_down() -> bool:
+	return _back.visible
 
 
 ## 카드 내용을 화면에 채운다. 씬에 붙기 전에 불러도 되고, 그 경우 _ready 에서 채운다.
