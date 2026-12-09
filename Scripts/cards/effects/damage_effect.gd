@@ -2,6 +2,7 @@
 class_name DamageEffect
 extends CardEffect
 ## 피해 효과. 대상마다 피해를 주고, 방어도·스태미너·사망 처리는 Battle.apply_damage 가 한다.
+## 계산 단계 ①~⑤ 는 여기서, ⑥~⑨ 는 Battle.apply_damage 에서 — 단계 이름·순서는 DamageCalc.
 ##
 ## 수치 (기획 결정):
 ##   일반:   공격 × percent/100 × 배율 × (치명이면 치명피해/100) → 마지막에 내림, 최소 1
@@ -36,17 +37,18 @@ extends CardEffect
 @export var final_bonus: ValueSource
 
 
-## 손패 표시용 피해 수치: 공격 × percent/100 × 배율 (치명 제외). 배율 0 이하면 0, 스탯 주인이 없으면 -1.
+## 손패 표시용 피해 수치: 단계 ①~③·⑤ (치명 제외 — 대상 쪽 단계 ⑥~⑨ 도 대상을 모르니 제외).
+## 카드 피해 보너스(②, 들끓는 피)도 실제 피해처럼 넣는다 (2026-12-10). 배율 0 이하면 0, 스탯 주인이 없으면 -1.
 func preview_amount(ctx: EffectContext) -> int:
 	var mult := scale_of(ctx, multiplier)
 	if mult <= 0.0:
 		return 0
 	var who := stat_unit(ctx)
-	if use_flat:
-		return final_amount(flat * mult)
-	if who == null:
+	if who == null and not use_flat:
 		return -1
-	return final_amount(who.get_stat(BattleTypes.Stat.ATTACK) * percent / 100.0 * mult)
+	var attack := who.get_stat(BattleTypes.Stat.ATTACK) if who else 0
+	var value := DamageCalc.card_bonus(DamageCalc.base(attack, percent, use_flat, flat), ctx.actor)
+	return DamageCalc.round_hit(DamageCalc.multiply(value, mult))
 
 
 func apply(ctx: EffectContext) -> void:
@@ -57,25 +59,21 @@ func apply(ctx: EffectContext) -> void:
 	var actor: BattleUnit = ctx.owner if act_as_owner else ctx.actor
 	var applier: BattleUnit = null if act_as_owner else ctx.applier
 	var who: BattleUnit = actor if actor else ctx.owner
-	# 기준값: 고정값이면 flat, 아니면 공격 × %. 스탯 주인이 없으면 고정값만 가능.
-	var base: float
-	if use_flat:
-		base = flat
-	elif who:
-		base = who.get_stat(BattleTypes.Stat.ATTACK) * percent / 100.0
-	else:
+	# ① 기준값: 고정값이면 flat, 아니면 공격 × %. 스탯 주인이 없으면 고정값만 가능.
+	if who == null and not use_flat:
 		return
-	# 카드 피해 고정 보너스 (들끓는 피): 카드를 쓴 유닛이 있을 때만 — 반격·상태 피해에는 없음
-	if ctx.actor:
-		base += ctx.actor.card_damage_bonus()
+	var base := DamageCalc.base(who.get_stat(BattleTypes.Stat.ATTACK) if who else 0, percent, use_flat, flat)
+	# ② 카드 피해 보너스 (들끓는 피): 카드를 쓴 유닛이 있을 때만 — 반격·상태 피해에는 없음
+	base = DamageCalc.card_bonus(base, ctx.actor)
 	for t in resolve_targets(ctx):
-		var value := base * mult
+		# ③ 배율
+		var value := DamageCalc.multiply(base, mult)
 		var crit := false
-		# 치명 판정은 대상마다 따로. 행위자 기준 치명확률·치명피해.
+		# ④ 치명: 판정은 대상마다 따로. 행위자 기준 치명확률·치명피해.
 		if can_crit and actor:
 			var rate := actor.get_stat(BattleTypes.Stat.CRIT_RATE)
 			if ctx.battle.rng.randf() * 100.0 < rate:
-				value *= actor.get_stat(BattleTypes.Stat.CRIT_DAMAGE) / 100.0
+				value = DamageCalc.crit(value, actor.get_stat(BattleTypes.Stat.CRIT_DAMAGE))
 				crit = true
 		# 최종 피해 추가: 지금 맞는 대상 기준으로 평가 (피 터뜨리기 = 그 대상의 출혈)
 		var bonus := 0
@@ -83,5 +81,6 @@ func apply(ctx: EffectContext) -> void:
 			ctx.current_target = t
 			bonus = floori(final_bonus.evaluate(ctx))
 			ctx.current_target = null
-		var dealt: int = ctx.battle.apply_damage(actor, t, final_amount(value), ctx.source, applier, crit, bonus)
+		# ⑤ 정리 → ⑥~⑨ 는 apply_damage
+		var dealt: int = ctx.battle.apply_damage(actor, t, DamageCalc.round_hit(value), ctx.source, applier, crit, bonus)
 		ctx.values["dealt"] = int(ctx.values.get("dealt", 0)) + dealt

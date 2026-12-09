@@ -210,6 +210,16 @@ func test_card_damage_bonus_status_adds_to_base():
 	_damage(60).apply(_ctx([foe2]))
 	assert_eq(log[1].amount, 126)  # (60 + 3) × 2
 
+func test_preview_includes_card_damage_bonus():
+	var s := Fixture.status("boiling_blood")
+	s.card_damage_bonus_per_stack = 1.0
+	me.add_status(s, 3, me)
+	assert_eq(_damage(60).preview_amount(_ctx([])), 63)
+	var flat := DamageEffect.new()
+	flat.use_flat = true
+	flat.flat = 10
+	assert_eq(flat.preview_amount(_ctx([])), 13)  # 실제 피해와 같게 고정 피해에도 붙음
+
 func test_card_damage_bonus_ignored_without_actor():
 	var s := Fixture.status("boiling_blood")
 	s.card_damage_bonus_per_stack = 1.0

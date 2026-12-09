@@ -486,20 +486,21 @@ func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = n
 	if amount <= 0 or target == null or not target.alive:
 		return 0
 
-	# 0. 대신 맞기: 상대의 공격이면 상태를 건 유닛이 대신 받는다. 이후 처리는 전부 대신 맞는 유닛 기준.
+	# 피해 계산 단계 ⑥~⑨ (①~⑤ 는 DamageEffect, 이름·순서는 DamageCalc)
+	# ⑥ 대신 맞기: 상대의 공격이면 상태를 건 유닛이 대신 받는다. 이후 처리는 전부 대신 맞는 유닛 기준.
 	var guard := _guard_of(actor, target)
 	if guard:
-		amount = maxi(1, floori(amount * (100.0 - guard.data.guard_reduction) / 100.0))
+		amount = DamageCalc.guard(amount, guard.data.guard_reduction)
 		target = guard.applier
 
-	# 0-1. 피해 배율 (버프 상태 설계 2026-12-02): 주는 쪽(약화·광폭) 합과 받는 쪽(보호·취약) 합을 각각 곱한다.
-	#      행위자가 없으면(상태로 생긴 피해) 주는 쪽은 1. 내림, 최소 1.
+	# ⑦ 피해 % (버프 상태 설계 2026-12-02): 주는 쪽(약화·광폭) 합과 받는 쪽(보호·취약) 합을 각각 곱한다.
+	#    행위자가 없으면(상태로 생긴 피해) 주는 쪽은 1. 내림, 최소 1.
 	amount = damage_after_modifiers(actor, target, amount)
-	# 0-2. 최종 피해 추가 (피 터뜨리기): 배율을 다 곱한 뒤, 방어도 앞
-	amount += maxi(0, bonus)
+	# ⑧ 최종 피해 추가 (피 터뜨리기): 배율을 다 곱한 뒤, 방어도 앞
+	amount = DamageCalc.final_bonus(amount, bonus)
 
-	# 1. 방어도가 먼저 막고, 남은 만큼 HP 가 깎인다.
-	var blocked := mini(target.block, amount)
+	# ⑨ 방어도가 먼저 막고, 남은 만큼 HP 가 깎인다.
+	var blocked := DamageCalc.blocked(amount, target.block)
 	target.block -= blocked
 	var undying := _undying_for(target, amount - blocked)
 	var hp_before := target.hp
@@ -565,7 +566,8 @@ func _death_prevented(target: BattleUnit, undying: StatusInstance) -> void:
 	change_stacks(target, undying.data.id, -1)
 
 
-## 피해 배율을 적용한 피해량: amount × (1 + 행위자 주는 피해 % 합/100) × (1 + 대상 받는 피해 % 합/100), 내림, 최소 1.
+## 피해 계산 단계 ⑦ (DamageCalc.PERCENT): 주는·받는 피해 % 를 모아 적용한 피해량.
+## amount × (1 + 행위자 주는 피해 % 합/100) × (1 + 대상 받는 피해 % 합/100), 내림, 최소 1.
 ## 행위자가 없으면 주는 쪽 배율은 1 (상태로 생긴 피해는 아무도 준 것이 아님).
 func damage_after_modifiers(actor: BattleUnit, target: BattleUnit, amount: int) -> int:
 	var dealt := actor.status_sum(&"damage_dealt_percent") if actor != null else 0.0
@@ -583,9 +585,7 @@ func damage_after_modifiers(actor: BattleUnit, target: BattleUnit, amount: int) 
 	# 공격받는 피해 % (사냥감) — 행위자가 있는 피해에만
 	if actor != null:
 		taken += target.status_sum(&"damage_taken_percent_attacks")
-	if dealt == 0.0 and taken == 0.0:
-		return amount
-	return maxi(1, floori(amount * (1.0 + dealt / 100.0) * (1.0 + taken / 100.0)))
+	return DamageCalc.percent(amount, dealt, taken)
 
 
 ## 숫자 칸 field 가 0 이 아닌 u 의 첫 상태 (이벤트 출처용). 없으면 null.
