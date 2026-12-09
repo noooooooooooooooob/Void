@@ -222,10 +222,10 @@ mouse_filter = 2
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 0
-offset_left = 60.0
-offset_top = 690.0
-offset_right = 180.0
-offset_bottom = 860.0
+offset_left = 20.0
+offset_top = 1010.0
+offset_right = 140.0
+offset_bottom = 1180.0
 mouse_filter = 2
 
 [node name="Back0" type="Panel" parent="UiLayer/DeckPile" unique_id=277125910]
@@ -286,9 +286,9 @@ vertical_alignment = 1
 [node name="DeckLabel" type="Label" parent="UiLayer/DeckPile" unique_id=1733630217]
 unique_name_in_owner = true
 layout_mode = 0
-offset_top = 140.0
+offset_top = 20.0
 offset_right = 120.0
-offset_bottom = 170.0
+offset_bottom = 50.0
 theme_override_font_sizes/font_size = 22
 text = "덱 5"
 horizontal_alignment = 1
