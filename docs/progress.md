@@ -8,6 +8,7 @@
 
 | 기능 | 내용 | 위치 |
 |---|---|---|
+| 묘지 연출 (2026-12-10) | 쓴 카드가 놓는 즉시(공격 연출과 동시에) 손패에서 빠져 오른쪽 묘지 뭉치로 날아가고 남은 카드는 미끄러짐. 차례 끝 손패 전부도 한 장씩 묘지로, 제외(소멸) 카드는 그 자리에서 흐려짐. 묘지 뭉치(임시 뒷면, 버튼 줄 위) + "묘지 N"(도착한 장만 셈). 덱 뭉치는 왼쪽 아래 모서리에 반만 보이게 옮김 | `Scripts/ui/battle_screen.gd` (`_release_card`), 씬 `battle_screen.tscn` 의 `DiscardPile` |
 | 카드 드로우 연출 (2026-12-10) | 차례 시작·카드 효과로 뽑힌 카드가 왼쪽 아래 덱 뭉치에서 뒷면으로 한 장씩(0.07초 간격) 날아와 손패 자리에서 뒤집힘 (5장 약 0.63초). 손패를 코드가 직접 배치해 카드가 늘고 줄 때 미끄러짐, 쓴 카드 외 노드는 유지. 날아오는 카드는 마우스로 못 고르고 도착한 카드는 바로 사용 가능. 덱 뭉치(임시 뒷면) + 장수, 카드 뒷면 `CardView.set_face_down`. 값은 `BattleScreen` 인스펙터 "드로우 연출" (출발 소리 `draw_sound` 비어 있음). 사용·버리기 연출은 다음 | `Scripts/ui/battle_screen.gd`, `Scripts/ui/hand_layout.gd`, `Scripts/ui/card_view.gd`, 씬 `battle_screen.tscn`(`Hand`·`DeckPile`·`DrawSound`)·`card_view.tscn`(`Back`), 설계 `docs/superpowers/specs/2026-12-09-card-draw-animation-design.md`, 계획 `docs/superpowers/plans/2026-12-10-card-draw-animation.md` |
 | 피해 계산 단계 이름 (2026-12-10) | StS2 Modify 단계 참고. 흩어져 있던 피해 계산을 `DamageCalc` 의 이름 있는 9단계(기준값 → 카드 보너스 → 배율 → 치명 → 내림 → 대신 맞기 → 주는·받는 % → 최종 추가 → 방어도)로 묶음. 계산 결과는 그대로. 손패 피해 숫자에 들끓는 피가 안 오르던 것 수정 | `Scripts/battle/damage_calc.gd`, 설계 `docs/superpowers/specs/2026-12-10-damage-stages-design.md` |
 | 전투 기록 통일 (2026-12-10) | StS2 CombatHistory 참고. 기능마다 따로 세던 `BattleUnit.round_attackers`(무리 사냥)·`build_counts`(본능 후보)를 지우고 `Battle.history`(`BattleHistory`: 카드 사용·피해 기록 + 라운드 번호, 이벤트 전에 기록)에 묻게 바꿈. 게임 동작 변화 없음 — 자동 플레이 결과도 같은 시드에서 그대로 | `Scripts/battle/battle_history.gd`, 설계 `docs/superpowers/specs/2026-12-10-battle-history-design.md` |

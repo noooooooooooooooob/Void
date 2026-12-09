@@ -55,6 +55,15 @@ extends Control
 @export var draw_start_rotation := -15.0
 ## 카드가 출발할 때마다 낼 소리 (비우면 소리 없음)
 @export var draw_sound: AudioStream
+@export_group("묘지 연출")
+## 쓴·버린 카드가 손패에서 묘지 뭉치까지 날아가는 시간 (초). 제외(소멸) 카드는 이 시간 동안 흐려지며 사라진다. 0 이하면 바로 사라짐
+@export var discard_fly_time := 0.3
+## 차례 끝에 손패 여러 장이 묘지로 갈 때 한 장씩 출발하는 간격 (초)
+@export var discard_interval := 0.04
+## 묘지 뭉치에 닿을 때 카드 크기 배율 (1 = 손패 크기)
+@export var discard_end_scale := 0.4
+## 묘지 뭉치에 닿을 때 카드 기울기 (도)
+@export var discard_end_rotation := 12.0
 @export_group("")
 ## 시험용 아이템: 의뢰 밖에서(F6 시험 전투) 가방에 넣어 두는 소비 아이템. "다시 하기" 때도 다시 채운다. 의뢰 전투에서는 쓰지 않는다
 @export var test_items: Array[ConsumableData] = []
@@ -175,6 +184,7 @@ var reward: BattleReward = null
 @onready var _deck_label: Label = %DeckLabel
 @onready var _deck_pile: Control = %DeckPile  # 왼쪽 아래 덱 뭉치 (뒷면 Panel 들 + 장수 글자 DeckLabel)
 @onready var _discard_label: Label = %DiscardLabel
+@onready var _discard_pile: Control = %DiscardPile  # 오른쪽 묘지 뭉치 (뒷면 Panel 들 + 장수 글자 DiscardLabel)
 @onready var _exile_label: Label = %ExileLabel
 @onready var _end_turn: Button = %EndTurnButton
 @onready var _bag_button: Button = %BagButton
@@ -237,6 +247,8 @@ var _flights := {}
 var _hand_owner: BattleUnit = null  # 지금 손패 노드들의 주인 (바뀌면 노드를 모두 새로 만든다)
 var _hand_reset := false            # 새 차례가 열렸다 — 다음에 손패를 그릴 때 노드를 모두 새로 만든다
 const HAND_GAP := 8.0               # 손패 카드 사이 간격 (px, 넘치면 겹침)
+## 묘지로 날아가는 중인 카드 노드 → 그 카드의 주인 (도착하면 빠짐 — 묘지 장수는 도착한 것만 센다)
+var _to_pile := {}
 var _zoom_tween: Tween  # 지금 돌아오는 중인 줌 펀치 (줌이 겹치면 앞의 것을 멈추려고 기억)
 var _impact_saved: Array = []  # 임팩트 프레임 동안 바꾼 값: [노드, 속성 이름, 원래 값] — 끝나면 되돌림
 var _impact_gen := 0  # 임팩트 번호 — 겹치면 마지막 임팩트가 끝날 때만 되돌림
@@ -1273,7 +1285,7 @@ func refresh() -> void:
 		_sp_label.text = "SP %d / %d" % [who.sp, who.get_stat(BattleTypes.Stat.SP)]
 		_move_label.text = "이동력 %d" % who.move_left
 		_update_deck_pile(who)
-		_discard_label.text = "버린 카드 %d" % who.discard.size()
+		_update_discard_pile(who)
 		_exile_label.text = "제외 %d" % who.exiled.size()
 	_end_turn.disabled = not _input_ok()
 	_move_button.disabled = not _can_move()
@@ -1415,7 +1427,7 @@ func _draw_hand() -> void:
 	var hero := session.active
 	# 1. 주인이 바뀌었거나 새 차례면 옛 노드를 모두 지운다
 	if hero != _hand_owner or _hand_reset or hero == null:
-		_clear_hand()
+		_clear_hand(_hand_owner)
 		_hand_owner = hero
 		_hand_reset = false
 	if hero == null:
@@ -1448,10 +1460,10 @@ func _draw_hand() -> void:
 				v.visible = false
 				v.set_face_down(true)
 		views.append(v)
-	# 3. 짝 없는 옛 노드(쓴·버린 카드)는 바로 지운다
+	# 3. 짝 없는 옛 노드(쓴 카드)는 손패에서 빼서 묘지로 날리거나(제외면 흐려지며) 지운다
 	for n in old_nodes:
 		if not kept.has(n):
-			_forget_card(n)
+			_release_card(n, hero, 0.0)
 	# 4. 자식 순서 = 손패 순서, 내용 다시 채우기
 	for i in views.size():
 		var v := views[i]
@@ -1467,10 +1479,81 @@ func _draw_hand() -> void:
 			views[i].position = Vector2(xs[i], _hand_low_y(views[i]))
 
 
-## 손패 노드를 모두 지운다 (주인이 바뀜·새 차례·전투 다시 시작)
-func _clear_hand() -> void:
+## 손패 노드를 모두 뺀다 (주인이 바뀜·새 차례·전투 다시 시작). old_owner 의 묘지로 간 카드는 차례대로 날아간다
+func _clear_hand(old_owner: BattleUnit) -> void:
+	var i := 0
 	for n in _hand.get_children():
+		if _release_card(n, old_owner, i * discard_interval):
+			i += 1
+
+
+## 손패에서 빠진 카드 노드 n 을 보낸다 (묘지 연출 2026-12-10, 사용자 결정 A — 놓는 즉시):
+## 주인의 묘지(버린 더미)에 있으면 delay 초 뒤 묘지 뭉치로 날아가고, 제외 더미에 있으면 그 자리에서 흐려지며 사라지고,
+## 어디에도 없으면(다시 시작 등) 바로 지운다. 묘지로 날렸으면 true.
+func _release_card(n: Node, owner: BattleUnit, delay: float) -> bool:
+	var v := n as CardView
+	var card = n.get_meta("hand_card", null)
+	var to_discard: bool = owner != null and v != null and owner.discard.has(card)
+	var to_exile: bool = owner != null and v != null and owner.exiled.has(card)
+	if discard_fly_time <= 0.0 or not (to_discard or to_exile):
 		_forget_card(n)
+		return false
+	# 손패에서 떼어 손패 줄의 부모(UI 층)로 옮긴다 — 화면 위 자리는 그대로
+	_lifts.erase(v)
+	_flights.erase(v)
+	v.reparent(_hand.get_parent(), true)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.set_face_down(false)
+	v.visible = true
+	var tw := v.create_tween()
+	if to_exile:
+		tw.tween_property(v, "modulate:a", 0.0, discard_fly_time)
+		tw.tween_callback(v.queue_free)
+		return false
+	_to_pile[v] = owner
+	var to := _pile_top_center(_discard_pile) - v.size / 2.0
+	tw.tween_interval(delay)
+	tw.set_parallel(true)
+	tw.tween_property(v, "global_position", to, discard_fly_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(v, "scale", Vector2.ONE * discard_end_scale, discard_fly_time)
+	tw.tween_property(v, "rotation_degrees", discard_end_rotation, discard_fly_time)
+	tw.set_parallel(false)
+	tw.tween_callback(_land_in_pile.bind(v))
+	return true
+
+
+## 묘지 뭉치에 닿음: 노드를 지우고 묘지 장수를 다시 센다
+func _land_in_pile(v: CardView) -> void:
+	_to_pile.erase(v)
+	v.queue_free()
+	if session:
+		_update_discard_pile(_hand_owner if _hand_owner else _first_living_ally())
+
+
+## 지금 묘지 뭉치로 날아가는 중인 카드 수
+func cards_flying_to_pile() -> int:
+	return _to_pile.size()
+
+
+## 묘지 뭉치 표시: who 의 버린 더미 장수에서 아직 날아가는 중인 그 유닛 카드를 뺀 수. 0 장이면 뒷면을 숨긴다
+func _update_discard_pile(who: BattleUnit) -> void:
+	var n := 0
+	if who:
+		n = who.discard.size()
+		for owner in _to_pile.values():
+			if owner == who:
+				n -= 1
+	n = maxi(0, n)
+	_discard_label.text = "묘지 %d" % n
+	for c in _discard_pile.get_children():
+		if c is Panel:
+			c.visible = n > 0
+
+
+## 아래 숫자들이 기준으로 삼는 유닛: 살아 있는 첫 아군 (없으면 null)
+func _first_living_ally() -> BattleUnit:
+	var allies := session.battle.living(BattleTypes.Side.ALLY)
+	return allies[0] if not allies.is_empty() else null
 
 
 ## 손패 노드 하나를 지우고 기록(떠오름·비행)에서도 뺀다
@@ -1532,11 +1615,16 @@ func _update_deck_pile(who: BattleUnit) -> void:
 
 ## 덱 뭉치 맨 위 뒷면의 가운데 (손패 줄 좌표). 날아오는 카드가 여기서 출발한다
 func _deck_pile_center() -> Vector2:
-	var top: Control = _deck_pile
-	for c in _deck_pile.get_children():
+	return _hand.get_global_transform().affine_inverse() * _pile_top_center(_deck_pile)
+
+
+## 뭉치(덱·묘지)의 맨 위 뒷면 가운데 (화면 좌표)
+func _pile_top_center(pile: Control) -> Vector2:
+	var top: Control = pile
+	for c in pile.get_children():
 		if c is Panel:
 			top = c
-	return _hand.get_global_transform().affine_inverse() * top.get_global_rect().get_center()
+	return top.get_global_rect().get_center()
 
 
 func _on_card_input(event: InputEvent, view: CardView) -> void:
@@ -1979,6 +2067,8 @@ func _unit_under(pos: Vector2) -> BattleUnit:
 ## 고른 카드를 쓴다. origin: 원거리·아군 카드의 대상, dash_to: 덮치기 카드의 도착 칸.
 func _play(origin: BattleUnit, dash_to := BattleTypes.NO_CELL) -> void:
 	var card := selected
+	var view := _selected_view()
+	var hero := session.active
 	selected = null
 	selected_index = -1
 	_dragging = false
@@ -1987,6 +2077,13 @@ func _play(origin: BattleUnit, dash_to := BattleTypes.NO_CELL) -> void:
 	_draw_marks([], null)
 	if not session.play(card, origin, dash_to):
 		refresh()
+		return
+	# 묘지 연출 (사용자 결정 A): 쓴 카드는 공격 연출을 기다리지 않고 바로 손패에서 빠져 묘지로 (제외면 흐려짐).
+	# 연출 중에는 refresh 가 손패를 다시 그리지 않으므로 여기서 직접 뺀다. 남은 카드는 _update_hand_lift 가 미끄러뜨린다
+	# 같은 카드가 여러 장이면 장수로 본다: 이 카드의 손패 노드가 손패에 남은 장수보다 많으면 쓴 장이 빠진 것
+	var nodes := _hand.get_children().filter(func(n): return n.get_meta("hand_card", null) == card).size()
+	if view and is_instance_valid(view) and view.get_parent() == _hand and nodes > hero.hand.count(card):
+		_release_card(view, hero, 0.0)
 
 
 ## 덮치기 카드인지 (손패에서 보이는 카드 기준, CardData.dash_range > 0)

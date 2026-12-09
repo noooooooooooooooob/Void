@@ -311,18 +311,86 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "이동력 2"
 
+[node name="DiscardPile" type="Control" parent="UiLayer" unique_id=812834928]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1790.0
+offset_top = 690.0
+offset_right = 1910.0
+offset_bottom = 860.0
+mouse_filter = 2
+
+[node name="Back0" type="Panel" parent="UiLayer/DiscardPile" unique_id=521014127]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 108.0
+offset_bottom = 148.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yp0aa")
+
+[node name="Mark" type="Label" parent="UiLayer/DiscardPile/Back0" unique_id=942022767]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(0.62, 0.5, 0.85, 1)
+theme_override_font_sizes/font_size = 36
+text = "◆"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Back1" type="Panel" parent="UiLayer/DiscardPile" unique_id=1439923851]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 104.0
+offset_bottom = 144.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hxvqh")
+
+[node name="Mark" type="Label" parent="UiLayer/DiscardPile/Back1" unique_id=724090918]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(0.62, 0.5, 0.85, 1)
+theme_override_font_sizes/font_size = 36
+text = "◆"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Back2" type="Panel" parent="UiLayer/DiscardPile" unique_id=1874096462]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 140.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8gv40")
+
+[node name="Mark" type="Label" parent="UiLayer/DiscardPile/Back2" unique_id=1221715308]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(0.62, 0.5, 0.85, 1)
+theme_override_font_sizes/font_size = 36
+text = "◆"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DiscardLabel" type="Label" parent="UiLayer/DiscardPile" unique_id=1772374787]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 20.0
+offset_right = 108.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 22
+text = "묘지 0"
+horizontal_alignment = 1
+
 [node name="BottomRight" type="VBoxContainer" parent="UiLayer" unique_id=324942099]
 offset_left = 1600.0
 offset_top = 840.0
 offset_right = 1880.0
 offset_bottom = 1040.0
-
-[node name="DiscardLabel" type="Label" parent="UiLayer/BottomRight" unique_id=1772374787]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "버린 카드 0"
-horizontal_alignment = 2
 
 [node name="ExileLabel" type="Label" parent="UiLayer/BottomRight" unique_id=474284963]
 unique_name_in_owner = true

@@ -160,3 +160,62 @@ func test_overlapping_hand_picks_topmost_card():
 	var p := r.position + Vector2(5, r.size.y * 0.5)
 	assert_true(views[4].get_global_rect().has_point(p), "4번과 5번이 겹친 자리")
 	assert_eq(s._hand_index_under(p), 5)
+
+
+# --- 묘지로 가는 연출 (2026-12-10, 사용자 결정 A: 카드를 놓는 즉시) ---
+
+func _landed_screen() -> BattleScreen:
+	var s := _screen()
+	s.draw_fly_time = 0.0
+	return s
+
+func test_played_card_flies_to_discard_pile():
+	var s := _landed_screen()
+	await wait_frames(2)
+	var hero := s.session.active
+	var n := _views(s).size()
+	assert_true(s.select_card(0))
+	assert_true(s.select_card(0))  # 자신 카드 다시 누름 = 사용
+	assert_eq(_views(s).size(), n - 1, "손패에서 바로 빠짐")
+	assert_eq(s.cards_flying_to_pile(), 1)
+	assert_eq(hero.discard.size(), 1)
+	assert_eq(s.get_node("%DiscardLabel").text, "묘지 0", "도착 전엔 안 셈")
+	await wait_seconds(1.0)
+	assert_eq(s.cards_flying_to_pile(), 0)
+	assert_eq(s.get_node("%DiscardLabel").text, "묘지 1")
+
+func test_turn_end_hand_flies_to_discard():
+	var s := _landed_screen()
+	await wait_frames(2)
+	var n := _views(s).size()
+	s.press_end_turn()
+	await wait_frames(1)
+	assert_eq(s.cards_flying_to_pile(), n)
+	await wait_seconds(1.0)
+	assert_eq(s.cards_flying_to_pile(), 0)
+
+func test_exiled_card_fades_in_place():
+	var s := _landed_screen()
+	await wait_frames(2)
+	var hero := s.session.active
+	var v: CardView = _views(s)[0]
+	var card: CardData = v.get_meta("hand_card")
+	hero.hand.erase(card)
+	hero.exiled.append(card)
+	s.refresh()
+	assert_eq(s.cards_flying_to_pile(), 0, "제외 카드는 묘지로 안 감")
+	assert_true(is_instance_valid(v) and v.get_parent() != s.get_node("%Hand"))
+	await wait_seconds(1.0)
+	assert_false(is_instance_valid(v), "흐려진 뒤 사라짐")
+
+func test_playing_one_of_twins_leaves_hand_at_once():
+	var twin := _card("방어", "self")
+	var s := _screen(_data(twin))
+	s.draw_fly_time = 0.0
+	await wait_seconds(1.0)
+	var i := s.session.active.hand.find(twin)
+	var n := _views(s).size()
+	assert_true(s.select_card(i))
+	assert_true(s.select_card(i))
+	assert_eq(s.cards_flying_to_pile(), 1, "같은 카드가 손패에 하나 더 있어도 쓴 장은 바로 묘지로")
+	assert_eq(_views(s).size(), n - 1)
