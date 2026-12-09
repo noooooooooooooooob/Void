@@ -1507,9 +1507,10 @@ func is_card_flying(index: int) -> bool:
 	return index >= 0 and index < _hand.get_child_count() and _flights.has(_hand.get_child(index))
 
 
-## 덱 뭉치에 보이는 장수: 지금 손패 주인의 실제 덱 + 아직 덱 뭉치에서 출발하지 않은 카드 수
-func deck_count_shown() -> int:
-	var who := _hand_owner if _hand_owner else session.active
+## 덱 뭉치에 보이는 장수: 지금 손패 주인의 실제 덱 + 아직 덱 뭉치에서 출발하지 않은 카드 수.
+## 손패 주인이 없으면(적 차례) fallback(아래 숫자들이 보여 주는 첫 아군)의 덱 — 적 차례에 빈 뭉치로 깜빡이지 않게
+func deck_count_shown(fallback: BattleUnit = null) -> int:
+	var who := _hand_owner if _hand_owner else (fallback if fallback else session.active)
 	if who == null:
 		return 0
 	var waiting := 0
@@ -1520,9 +1521,9 @@ func deck_count_shown() -> int:
 	return who.deck.size() + waiting
 
 
-## 덱 뭉치 표시: 장수 글자, 0 장이면 뒷면을 숨긴다
-func _update_deck_pile(_who: BattleUnit) -> void:
-	var n := deck_count_shown()
+## 덱 뭉치 표시: 장수 글자, 0 장이면 뒷면을 숨긴다. who = 손패 주인이 없을 때 보여 줄 유닛
+func _update_deck_pile(who: BattleUnit) -> void:
+	var n := deck_count_shown(who)
 	_deck_label.text = "덱 %d" % n
 	for c in _deck_pile.get_children():
 		if c is Panel:
@@ -1819,7 +1820,8 @@ func _set_world_xform(x: Transform2D) -> void:
 ## (손패 줄 위쪽부터 보면 내려가 있는 카드보다 한참 위의 빈 곳에서도 반응한다 — 2026-11-15 수정)
 ## 카드는 올리면 위로만 움직이므로 마우스는 계속 카드 안에 남아 깜빡이지 않는다.
 func _hand_index_under(pos: Vector2) -> int:
-	for i in _hand.get_child_count():
+	# 뒤에서부터: 겹친 손패에서는 나중 카드가 위에 그려지고 클릭(gui_input)도 그 카드로 간다
+	for i in range(_hand.get_child_count() - 1, -1, -1):
 		if _flights.has(_hand.get_child(i)):
 			continue  # 드로우 연출 중인 카드는 못 고른다
 		var r: Rect2 = _hand.get_child(i).get_global_rect()

@@ -129,3 +129,34 @@ func test_closing_while_flying_is_safe():
 	s.queue_free()
 	await wait_frames(5)
 	assert_true(true)
+
+# 리뷰 지적 1: 적 차례에도 덱 뭉치는 첫 아군의 덱을 보여 준다 (빈 뭉치로 깜빡이지 않음)
+func test_deck_pile_keeps_showing_on_enemy_turn():
+	var s := _screen()
+	await wait_seconds(1.0)
+	var hero := s.session.active
+	s.session.end_player_turn()  # 브람
+	s.session.end_player_turn()  # 적 차례 (enemy_delay 0 = 대기)
+	await wait_frames(1)
+	assert_true(s.session.is_enemy_turn())
+	assert_eq(s.get_node("%DeckLabel").text, "덱 %d" % hero.deck.size())
+	assert_gt(hero.deck.size(), 0)
+	assert_true(s.get_node("%DeckPile").get_child(0).visible)
+
+# 리뷰 지적 2: 손패가 겹치면 마우스 아래 맨 위(나중) 카드가 골라진다 — 클릭이 가는 카드와 같게
+func test_overlapping_hand_picks_topmost_card():
+	var s := _screen()
+	s.draw_fly_time = 0.0
+	await wait_seconds(1.0)
+	var hero := s.session.active
+	for i in 5:
+		hero.hand.append(_card("추가%d" % i, "self"))
+	s.refresh()
+	s._update_hand_lift(10.0, -1)
+	var views := _views(s)
+	assert_eq(views.size(), 10)
+	var r: Rect2 = views[5].get_global_rect()
+	assert_lt(views[4].get_global_rect().end.x, r.position.x + 1.0 + views[4].size.x, "겹침 확인용")
+	var p := r.position + Vector2(5, r.size.y * 0.5)
+	assert_true(views[4].get_global_rect().has_point(p), "4번과 5번이 겹친 자리")
+	assert_eq(s._hand_index_under(p), 5)
