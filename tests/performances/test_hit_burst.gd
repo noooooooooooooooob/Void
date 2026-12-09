@@ -109,6 +109,17 @@ func test_center_of_ignores_knockback_and_shake():
 	s.offset = Vector2(100, -64)                  # 넉백으로 밀림
 	assert_almost_eq(UnitToken.center_of(s), Vector2(100, 136), Vector2(0.01, 0.01))
 
+# 찌그러진 그림이어도 원래 크기의 가운데 (2026-12-09 — 안 그러면 연타 이펙트가 아래로 내려감)
+func test_center_of_ignores_squash():
+	var s := Sprite2D.new()
+	s.position = Vector2(100, 200)
+	s.offset = Vector2(0, -64)
+	s.scale = Vector2(2, 2)
+	add_child_autofree(s)
+	s.set_meta(&"_sq_home", Vector2(2, 2))
+	s.scale = Vector2(2.3, 1.7)                   # 찌그러짐 중
+	assert_almost_eq(UnitToken.center_of(s), Vector2(100, 72), Vector2(0.01, 0.01))
+
 # 불똥 모양 = 길쭉한 선 (2026-12-09 비교 후 B 안): 세로로 긴 그림 + 진행 방향 정렬 + 날아가며 가늘어짐
 func test_sparks_are_streaks_along_velocity():
 	var b: HitBurst = load(BURST).instantiate()

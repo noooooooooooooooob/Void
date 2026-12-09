@@ -546,6 +546,35 @@ func test_knockback_pushes_away_and_returns():
 	await wait_seconds(0.5)
 	assert_eq(sprite.offset, home)
 
+# 피격 찌그러짐 (2026-12-09, 설계 docs/superpowers/specs/2026-12-09-hit-squash-design.md)
+func test_squash_at_shape():
+	var sq := Vector2(1.15, 0.85)
+	assert_eq(BattleScreen.squash_at(sq, 0.0, 0.25), sq, "맞는 순간엔 최대로 찌그러짐")
+	assert_eq(BattleScreen.squash_at(sq, 0.25, 0.25), Vector2.ONE, "끝나면 원래 크기")
+	assert_eq(BattleScreen.squash_at(sq, 0.0, 0.0), Vector2.ONE, "돌아오는 시간 0 이면 안 찌그러짐")
+
+func test_hit_squashes_target():
+	var s := _screen()
+	s.hitstop_time = 0.0
+	var sprite: AnimatedSprite2D = s._tokens[_unit(s, "적A")].sprite()
+	var home := sprite.scale
+	_use(s, "연출타격")
+	await wait_for_signal(_queue(s).hit, 1.0)
+	assert_gt(sprite.scale.x, home.x)
+	assert_lt(sprite.scale.y, home.y)
+	await wait_seconds(0.5)
+	assert_eq(sprite.scale, home)
+
+func test_squash_overlap_returns_home():
+	var s := _screen()
+	var sprite: AnimatedSprite2D = s._tokens[_unit(s, "적A")].sprite()
+	var home := sprite.scale
+	s._squash(sprite, Vector2(1.15, 0.85), 0.25)
+	await wait_seconds(0.05)
+	s._squash(sprite, Vector2(1.15, 0.85), 0.25)
+	await wait_seconds(0.5)
+	assert_eq(sprite.scale, home)
+
 func test_bigger_damage_bigger_number():
 	var s := _screen()
 	assert_gt(s.number_scale(40, 45, false), s.number_scale(5, 45, false))

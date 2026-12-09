@@ -43,12 +43,14 @@ const BATTLE_SCREEN := "res://Scenes/ui/battle_screen/battle_screen.tscn"
 ## 전투 화면(BattleScreen)에서 읽는 피격 반응 값 이름
 const REACTION_KEYS := [&"hit_shake", &"hit_unit_shake", &"shake_time", &"flash_color", &"flash_time",
 	&"knockback", &"knockback_return", &"hitstop_time", &"hitstop_speed", &"hit_sound", &"pitch_jitter",
-	&"crit_shake_boost", &"crit_hitstop_boost", &"hitstop_freeze", &"shake_cycles", &"shake_side", &"camera_push", &"camera_push_time", &"hit_effect"]
+	&"crit_shake_boost", &"crit_hitstop_boost", &"hitstop_freeze", &"shake_cycles", &"shake_side", &"camera_push", &"camera_push_time", &"hit_effect",
+	&"squash", &"squash_return"]
 ## 연출 씬 루트(CardPerformance)에 카드별 값이 있으면 공통값 대신 쓰는 값
 ## (수치는 0 미만 = 공통값, 소리는 비면 공통값, 색은 알파 0 = 공통값 — 2026-11-21 부터 피격 반응 값 전부 카드별 가능.
-##  치명타 배율은 공통값만)
+##  치명타 배율은 공통값만. 찌그러짐 배율(Vector2)은 x·y 둘 다 0 보다 크면 카드별 값)
 const OVERRIDE_KEYS := [&"hit_shake", &"hit_unit_shake", &"shake_time", &"flash_color", &"flash_time",
-	&"knockback", &"knockback_return", &"hitstop_time", &"hitstop_speed", &"hit_sound", &"pitch_jitter", &"hitstop_freeze", &"camera_push", &"hit_effect"]
+	&"knockback", &"knockback_return", &"hitstop_time", &"hitstop_speed", &"hit_sound", &"pitch_jitter", &"hitstop_freeze", &"camera_push", &"hit_effect",
+	&"squash", &"squash_return"]
 
 ## 원본 → 복제본으로 옮길 속성 (노드 종류 상관없이 있는 것만).
 ## 끝의 넷은 스머지(SmearDriver) 값 — 인스펙터에서 바꾸면 씬을 다시 열지 않아도 바로 보이게 (2026-11-25)
@@ -655,7 +657,8 @@ func _reaction(key: StringName) -> Variant:
 	var d: Variant = _defaults.get(key)
 	if _source and key in OVERRIDE_KEYS:
 		var o: Variant = _source.get(key)
-		if o is AudioStream or o is PackedScene or (o is float and o >= 0.0) or (o is Color and o.a > 0.0):
+		if o is AudioStream or o is PackedScene or (o is float and o >= 0.0) or (o is Color and o.a > 0.0) \
+				or (o is Vector2 and o.x > 0.0 and o.y > 0.0):
 			return o
 	return d
 
@@ -667,10 +670,12 @@ func _draw_hit_reaction(t: float, actor_sprite: Node2D) -> void:
 	if sp == null:
 		return
 	var base_offset := SpritePivot.foot_offset(sp.sprite_frames, (_template.get_node(^"Sprite") as AnimatedSprite2D).offset)
-	# 1. 반응 없는 모양으로
+	# 1. 반응 없는 모양으로 (원래 배율은 _add_unit 이 메타에 남겨 둔 것)
+	var base_scale: Vector2 = sp.get_meta(&"_base_scale", sp.scale)
 	sp.modulate = Color.WHITE
 	sp.offset = base_offset
 	sp.position = Vector2.ZERO
+	sp.scale = base_scale
 	var frames := sp.sprite_frames
 	if frames and frames.has_animation(&"idle") and sp.animation != &"idle":
 		sp.animation = &"idle"
@@ -695,6 +700,9 @@ func _draw_hit_reaction(t: float, actor_sprite: Node2D) -> void:
 		var sx := absf(_in_world(sp).get_scale().x)
 		var left := pow(1.0 - dt / back, 2.0)
 		sp.offset = base_offset + Vector2(dir * push * left / (sx if sx != 0.0 else 1.0), 0)
+	# 4-1. 찌그러짐: 발밑 기준으로 눌렸다가 탄성 있게 원래 크기 (게임 BattleScreen._squash 와 같은 squash_at 곡선)
+	if actor_sprite:
+		sp.scale = base_scale * BattleScreen.squash_at(_reaction(&"squash"), dt, _reaction(&"squash_return"))
 	# 5. 흔들림: 세기 × 남은 비율 안에서 무작위 (같은 시각이면 같은 모양이 되게 hit 번호·프레임으로 씨앗)
 	var shake: float = _reaction(&"hit_unit_shake")
 	var shake_time: float = _reaction(&"shake_time")
@@ -880,6 +888,7 @@ func _add_unit(slot: BattleSlot, side: int, data: BattleData, boards: Dictionary
 	if slot.unit:
 		var k := slot.unit.battle_scale if slot.unit.battle_scale > 0.0 else 1.0
 		s.scale = token_sprite_scale() * k
+		s.set_meta(&"_base_scale", s.scale)  # 피격 찌그러짐이 되돌아갈 원래 배율
 		s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if slot.unit.battle_pixel_art 				else CanvasItem.TEXTURE_FILTER_PARENT_NODE
 	return s
 

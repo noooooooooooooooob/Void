@@ -78,6 +78,12 @@ extends Control
 @export var knockback := 12.0
 ## 넉백 뒤 제자리로 천천히 돌아오는 시간 (초)
 @export var knockback_return := 0.25
+## 피격 찌그러짐: hit 순간 대상 그림의 배율 (x = 가로, y = 세로, 1 = 그대로). 발밑 기준으로 눌렸다가
+## squash_return 초 동안 탄성 있게 원래 크기로 (2026-12-09, 설계 docs/superpowers/specs/2026-12-09-hit-squash-design.md).
+## 카드 연출 씬의 squash 가 둘 다 0 보다 크면 그것
+@export var squash := Vector2(1.15, 0.85)
+## 찌그러진 그림이 원래 크기로 돌아오는 시간 (초). 카드 연출 씬의 squash_return 이 0 이상이면 그것
+@export var squash_return := 0.25
 
 @export_group("숫자 색")
 ## 피해 숫자 색 (부호 없이 색으로 구분)
@@ -762,6 +768,8 @@ func _on_hit(step: PerformanceStep, perf: CardPerformance) -> void:
 	var freeze := perf.hitstop_freeze if perf.hitstop_freeze >= 0.0 else hitstop_freeze
 	var push := perf.knockback if perf.knockback >= 0.0 else knockback
 	var push_back := perf.knockback_return if perf.knockback_return >= 0.0 else knockback_return
+	var sq := perf.squash if perf.squash.x > 0.0 and perf.squash.y > 0.0 else squash
+	var sq_back := perf.squash_return if perf.squash_return >= 0.0 else squash_return
 	var unit_shake := perf.hit_unit_shake if perf.hit_unit_shake >= 0.0 else hit_unit_shake
 	var s_time := perf.shake_time if perf.shake_time >= 0.0 else shake_time
 	var f_color := perf.flash_color if perf.flash_color.a > 0.0 else flash_color
@@ -778,6 +786,7 @@ func _on_hit(step: PerformanceStep, perf: CardPerformance) -> void:
 		t.play_hit()
 		if from and u != step.actor:
 			_knockback(t.sprite(), signf(t.get_global_rect().get_center().x - from.get_global_rect().get_center().x), push, push_back)
+			_squash(t.sprite(), sq, sq_back)
 		if fx:
 			var e: Node = fx.instantiate()
 			# 방향을 받는 이펙트(피격 불똥 HitBurst 등)는 행위자 → 이 대상 방향, 즉 대상 뒤쪽으로 튄다 (2026-12-09)
@@ -825,6 +834,39 @@ func _knockback(sprite: AnimatedSprite2D, dir: float, dist: float, back: float) 
 			sprite.offset = home
 			sprite.remove_meta(&"_kb_home")
 			sprite.remove_meta(&"_kb_count"))
+
+
+## 피격 찌그러짐: 그림을 원래 크기 × s 로 했다가 back 초 동안 탄성 있게 원래 크기로 (모양은 squash_at).
+## 그림 원점이 발밑이라 발은 바닥에 붙은 채 눌린다. 겹쳐 맞아도 처음 기억한 원래 크기로 돌아온다 (넉백과 같은 방식).
+func _squash(sprite: AnimatedSprite2D, s: Vector2, back: float) -> void:
+	if s == Vector2.ONE or back <= 0.0:
+		return
+	var home: Vector2 = sprite.get_meta(&"_sq_home", sprite.scale)
+	sprite.set_meta(&"_sq_home", home)
+	# 겹치면 앞의 tween 을 멈추고 새로 시작 — 멈춘 tween 은 finished 가 안 오므로 마지막 것만 원래 크기로 되돌린다
+	if sprite.has_meta(&"_sq_tween"):
+		var old: Tween = sprite.get_meta(&"_sq_tween")
+		if old and old.is_valid():
+			old.kill()
+	sprite.scale = home * s
+	var tw := sprite.create_tween()
+	sprite.set_meta(&"_sq_tween", tw)
+	tw.tween_method(func(dt: float): sprite.scale = home * squash_at(s, dt, back), 0.0, back, back)
+	tw.finished.connect(func():
+		sprite.scale = home
+		sprite.remove_meta(&"_sq_home")
+		sprite.remove_meta(&"_sq_tween"))
+
+
+## 찌그러짐 모양: 맞은 지 dt 초일 때의 배율. 0 초엔 s, back 초 이후엔 (1, 1), 사이는 elastic out 으로 살짝 튕기며 돌아온다.
+## 게임(_squash)과 연출 화면 독이 같은 곡선을 쓰려고 순수 함수로 둔다.
+static func squash_at(s: Vector2, dt: float, back: float) -> Vector2:
+	if back <= 0.0 or dt >= back:
+		return Vector2.ONE
+	var p := clampf(dt / back, 0.0, 1.0)
+	# elastic out: 0 → 1 로 가며 1 을 조금 넘었다 돌아옴 (p = 0 에서 정확히 0)
+	var k := pow(2.0, -10.0 * p) * sin((p * 10.0 - 0.75) * TAU / 3.0) + 1.0
+	return s.lerp(Vector2.ONE, k)
 
 
 ## 연출 씬·이동·대상 그림을 freeze 초 동안 완전히 멈췄다가(0 이면 건너뜀), time 초 동안 speed 배속으로 느리게(0 이면 멈춤)

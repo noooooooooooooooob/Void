@@ -398,6 +398,16 @@ func test_knockback_pushes_away_then_returns():
 	_scrub(vs[0], vs[1], 0.69)
 	assert_eq(vs[0].enemy_sprite().offset, SpritePivot.foot_offset(vs[0].enemy_sprite().sprite_frames))
 
+func test_squash_then_returns():
+	var vs := _with_source()
+	_scrub(vs[0], vs[1], HIT - 0.05)
+	var home: Vector2 = vs[0].enemy_sprite().scale
+	_scrub(vs[0], vs[1], HIT + 0.01)
+	assert_gt(vs[0].enemy_sprite().scale.x, home.x)
+	assert_lt(vs[0].enemy_sprite().scale.y, home.y)
+	_scrub(vs[0], vs[1], HIT + 0.3)
+	assert_eq(vs[0].enemy_sprite().scale, home)
+
 func test_card_override_flash_time_in_view():
 	# 연출 씬 루트의 카드별 값이 창에도 들어간다 (번쩍임을 길게)
 	var v := _view()

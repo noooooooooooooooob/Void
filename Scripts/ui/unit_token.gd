@@ -86,12 +86,13 @@ func sprite_center() -> Vector2:
 
 
 ## 가운데 기준(centered) 그림 s 의 그림 가운데 (전역 좌표) = 위치 + offset × 배율.
-## 피격 반응으로 잠깐 옮겨진 자리는 빼고 원래 자리로 잰다 — 흔들림(Shaker 의 원래 위치), 넉백(BattleScreen._knockback 의 원래 offset)
+## 피격 반응으로 잠깐 옮겨진 자리는 빼고 원래 자리로 잰다 — 흔들림(Shaker 의 원래 위치), 넉백(BattleScreen._knockback 의 원래 offset),
+## 찌그러짐(BattleScreen._squash 의 원래 배율)
 static func center_of(s: Node2D) -> Vector2:
 	var off: Vector2 = s.get(&"offset") if &"offset" in s else Vector2.ZERO
 	off = s.get_meta(&"_kb_home", off)
 	var pos := Shaker.origin(s)
-	var local := Transform2D(s.rotation, s.scale, s.skew, pos) * off
+	var local := Transform2D(s.rotation, s.get_meta(&"_sq_home", s.scale), s.skew, pos) * off
 	var parent := s.get_parent() as CanvasItem
 	return parent.get_global_transform() * local if parent else local
 

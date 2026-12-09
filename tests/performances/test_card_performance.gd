@@ -141,6 +141,9 @@ func test_overrides_default_to_unset():
 	# 2026-11-21: 피격 반응 값 전부 카드별로 (수치 -1 = 공통값, 색은 알파 0 = 공통값)
 	assert_eq([p.hit_unit_shake, p.shake_time, p.flash_time, p.knockback_return, p.pitch_jitter], [-1.0, -1.0, -1.0, -1.0, -1.0])
 	assert_eq(p.flash_color.a, 0.0)
+	# 2026-12-09: 피격 찌그러짐 (0 이하·음수 = 공통값)
+	assert_eq(p.squash, Vector2.ZERO)
+	assert_eq(p.squash_return, -1.0)
 	p.free()
 
 func test_card_data_has_performance():

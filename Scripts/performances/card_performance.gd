@@ -55,6 +55,10 @@ const PERFORM := &"perform"
 @export var knockback := -1.0
 ## 넉백 뒤 제자리로 돌아오는 시간 (초). 0 미만이면 공통값
 @export var knockback_return := -1.0
+## hit 때 대상 그림이 찌그러지는 배율 (x = 가로, y = 세로, 1 = 그대로, 발밑 기준). x 나 y 가 0 이하면 공통값 (2026-12-09)
+@export var squash := Vector2.ZERO
+## 찌그러진 그림이 탄성 있게 원래 크기로 돌아오는 시간 (초). 0 미만이면 공통값
+@export var squash_return := -1.0
 ## hit 때 대상 캐릭터 그림 흔들림 세기 (픽셀). 0 미만이면 공통값
 @export var hit_unit_shake := -1.0
 ## hit 흔들림(화면·대상)이 이어지는 시간 (초). 0 미만이면 공통값
