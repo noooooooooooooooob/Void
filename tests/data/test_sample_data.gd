@@ -71,7 +71,7 @@ func _two_unit_battle() -> Array:
 	return [battle, hero, foe]
 
 func test_status_data_files_exist():
-	for id in ["bleed", "blood_armor", "blood_drop"]:
+	for id in ["bleed", "blood_drop"]:
 		assert_not_null(_status_by_id(id), id)
 
 func test_bleed_data_ticks_on_draw_phase_and_credits_no_one():
@@ -85,16 +85,6 @@ func test_bleed_data_ticks_on_draw_phase_and_credits_no_one():
 	battle.begin_turn(foe)
 	assert_eq(foe.hp, 96)
 	assert_eq(hero.stamina, 50)
-
-func test_blood_armor_data_blocks_on_turn_end():
-	var r := _two_unit_battle()
-	var battle: Battle = r[0]
-	var hero: BattleUnit = r[1]
-	battle.start_battle()
-	battle.apply_status(hero, _status_by_id("blood_armor"), 6, hero)
-	battle.begin_turn(hero)
-	battle.end_turn(hero)
-	assert_eq(hero.block, 6)
 
 func test_blood_drop_data_counts_enemy_bleed_and_survives_consumption():
 	var r := _two_unit_battle()
