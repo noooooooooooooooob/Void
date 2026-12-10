@@ -65,7 +65,7 @@ func test_ring_grows_and_fades_quickly():
 
 func test_spark_amount():
 	var b: HitBurst = load(BURST).instantiate()
-	assert_eq(_sparks(b).amount, 20, "불똥 20개")
+	assert_eq(_sparks(b).amount, 35, "불똥 35개 (2026-12-10 충격파 느낌)")
 	b.free()
 
 func test_effect_direction_actor_to_target():

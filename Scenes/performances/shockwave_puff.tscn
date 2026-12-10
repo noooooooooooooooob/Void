@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://nvb11rxn2vvp"]
+
+[ext_resource type="Texture2D" uid="uid://t324t2e8w7bq" path="res://Art/vfx/chunggyuk.png" id="1_03ukt"]
+[ext_resource type="Script" uid="uid://c0faj5llrogtl" path="res://Scripts/performances/smoke_puff.gd" id="2_im78r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1tgoi"]
+atlas = ExtResource("1_03ukt")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0dyd0"]
+atlas = ExtResource("1_03ukt")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5vqn0"]
+atlas = ExtResource("1_03ukt")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_21b53"]
+atlas = ExtResource("1_03ukt")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_58yju"]
+atlas = ExtResource("1_03ukt")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eoub8"]
+atlas = ExtResource("1_03ukt")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3a44j"]
+atlas = ExtResource("1_03ukt")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5uri1"]
+atlas = ExtResource("1_03ukt")
+region = Rect2(896, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u85bl"]
+atlas = ExtResource("1_03ukt")
+region = Rect2(1024, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e2n6r"]
+atlas = ExtResource("1_03ukt")
+region = Rect2(1152, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jxpa2"]
+atlas = ExtResource("1_03ukt")
+region = Rect2(1280, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g8s5s"]
+atlas = ExtResource("1_03ukt")
+region = Rect2(1408, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5cddg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1tgoi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0dyd0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5vqn0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_21b53")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_58yju")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eoub8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3a44j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5uri1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u85bl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e2n6r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jxpa2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g8s5s")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 35.0
+}]
+
+[node name="ShockwavePuff" type="AnimatedSprite2D" unique_id=728750240]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_5cddg")
+frame = 5
+offset = Vector2(0, -64)
+script = ExtResource("2_im78r")

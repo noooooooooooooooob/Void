@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cd84fmaj16uhu"
-path="res://.godot/imported/bloodswirl_front.png-afc5770a225d9ad4987f5bb9c9a03b47.ctex"
+uid="uid://t324t2e8w7bq"
+path="res://.godot/imported/chunggyuk.png-97e8ed11d107ef3125901c6eea6f8fef.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/vfx/hongyeon/bloodswirl_front.png"
-dest_files=["res://.godot/imported/bloodswirl_front.png-afc5770a225d9ad4987f5bb9c9a03b47.ctex"]
+source_file="res://Art/vfx/chunggyuk.png"
+dest_files=["res://.godot/imported/chunggyuk.png-97e8ed11d107ef3125901c6eea6f8fef.ctex"]
 
 [params]
 

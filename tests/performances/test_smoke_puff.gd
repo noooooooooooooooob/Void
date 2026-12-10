@@ -64,3 +64,27 @@ func test_copy_survives_performance_freed():
 	puff.puff()
 	perf.free()
 	assert_eq(_copies().size(), 1)
+
+# 멀리 갈 때만 (2026-12-10, 설계 2026-12-10-shockwave-min-travel-design.md)
+const PerfTest := preload("res://tests/performances/test_card_performance.gd")
+
+func _staged_puff(distance: float, min_travel: float) -> SmokePuff:
+	var p: CardPerformance = PerfTest.build([], 0.2)
+	layer.add_child(p)
+	p.set_stage(Vector2.ZERO, Vector2(distance, 0))
+	var s: SmokePuff = load(SCENE).instantiate()
+	s.min_travel = min_travel
+	p.add_child(s)
+	return s
+
+func test_min_travel_skips_short_move():
+	_staged_puff(150, 240).puff()
+	assert_eq(_copies().size(), 0)
+
+func test_min_travel_plays_long_move():
+	_staged_puff(330, 240).puff()
+	assert_eq(_copies().size(), 1)
+
+func test_min_travel_zero_always_plays():
+	_staged_puff(10, 0).puff()
+	assert_eq(_copies().size(), 1)

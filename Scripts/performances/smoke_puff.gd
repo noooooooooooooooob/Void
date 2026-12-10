@@ -14,6 +14,11 @@ extends AnimatedSprite2D
 ## 타임라인 Call Method 키 이름 (연출 화면 독이 이 이름의 키를 찾는다)
 const METHOD := &"puff"
 
+## 이동 거리가 이보다 짧으면 puff 키가 불려도 재생하지 않는다 (연출 좌표 px, 0 = 항상 재생).
+## 거리 = 실제 행위자 자리 → 기준 대상 자리 (CardPerformance.stage_distance). 순간이동 충격파처럼 멀리 갈 때만 보일 이펙트에 쓴다.
+## 참고 (홍연 1.4배 연출 기준, 시험 전투): 붙은 적 168~208, 적 둘째 열 330~400
+@export var min_travel := 0.0
+
 var _is_copy := false  # puff 가 만든 재생용 복제본인지 (복제본은 숨기지 않음)
 
 
@@ -38,6 +43,9 @@ func puff() -> void:
 		n = n.get_parent()
 	var layer := perf.get_parent() if perf else null
 	if layer == null:
+		return
+	# 가까이 가는 연출이면 건너뜀 (min_travel 0 = 항상)
+	if min_travel > 0.0 and perf is CardPerformance and (perf as CardPerformance).stage_distance() < min_travel:
 		return
 	var g := duplicate() as SmokePuff
 	g._is_copy = true

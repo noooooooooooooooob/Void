@@ -125,6 +125,13 @@ func target_position() -> Vector2:
 	return t.position if t else home_position()
 
 
+## 행위자 자리 → 기준 대상 자리 거리 (루트 로컬 px). set_stage 전에는 Home → Target (에디터에서 짠 거리)
+func stage_distance() -> float:
+	if _staged:
+		return _real_home.distance_to(_real_target)
+	return home_position().distance_to(target_position())
+
+
 ## Camera 노드가 있는지 (없으면 전투 화면은 카메라를 움직이지 않는다)
 func has_camera() -> bool:
 	return get_node_or_null(^"Camera") is Node2D

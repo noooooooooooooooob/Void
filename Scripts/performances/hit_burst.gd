@@ -1,8 +1,8 @@
 @tool
 class_name HitBurst
 extends Node2D
-## 피격 불똥 (2026-12-09): 맞은 자리에서 부드러운 빛 고리(Ring)가 빠르게 퍼져 사라지고,
-## 대상 뒤쪽(공격 방향)으로 픽셀 불똥(Sparks)이 한 번 튄다. 둘 다 끝나면 스스로 지워진다.
+## 피격 불똥 (2026-12-09): 맞은 자리에서 얇은 흰 충격파 고리(Ring)가 빠르게 퍼져 사라지고,
+## 대상 뒤쪽(공격 방향)으로 흰 불똥(Sparks)이 한 번 튄다. 둘 다 끝나면 스스로 지워진다.
 ## 고리 크기·시간은 씬 AnimationPlayer 의 "ring" 애니메이션 키(Ring:scale·Ring:modulate), 모양은 Ring 의 원형 그라데이션 텍스처에서 고친다.
 ## 공통 피격 이펙트(BattleScreen.hit_effect)로 쓴다 — 전투 화면이 대상 캐릭터 그림 가운데에 띄우고 set_direction 으로 방향을 준다.
 ## 불똥 수·속도·퍼짐·멈춤(damping)·색은 씬의 Sparks(CPUParticles2D) 인스펙터에서 고친다. Sparks 는 (0, 0) 에 둔다 (자리는 전투 화면이 정함).

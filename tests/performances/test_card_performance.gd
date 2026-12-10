@@ -266,3 +266,10 @@ func test_scene_for_none():
 	assert_null(CardPerformance.scene_for(null, _actor()))
 	var own := PackedScene.new()
 	assert_eq(CardPerformance.scene_for(_card("skill", own), null), own)
+
+func test_stage_distance_uses_real_spots():
+	var p := build([], 0.2)
+	add_child_autofree(p)
+	assert_almost_eq(p.stage_distance(), 200.0, 0.01, "set_stage 전엔 Home→Target")
+	p.set_stage(Vector2(10, 0), Vector2(10, 300))
+	assert_almost_eq(p.stage_distance(), 300.0, 0.01)
