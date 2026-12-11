@@ -26,6 +26,10 @@ enum Target {
 @export_multiline var description_ko: String
 ## 설명 (영어)
 @export_multiline var description_en: String
+## 언어별 이름 묶음 ({"ko": ..., "en": ...}). 옛 칸 display_name·name_en 를 대신할 새 칸 (옮긴 뒤 옛 칸 삭제 예정)
+@export var name_loc: Dictionary[String, String] = {}
+## 언어별 설명 묶음. 옛 칸 description_ko·description_en 를 대신할 새 칸
+@export var description_loc: Dictionary[String, String] = {}
 ## 키워드 id 목록 (cards/keywords/ 의 키워드를 카드와 함께 쓴다. KeywordData.find 로 찾음)
 @export var keywords: PackedStringArray = []
 ## 그림 경로 (res://items/consumables/art/…). 비어 있으면 그림 없음.
@@ -60,3 +64,13 @@ func describe_lines() -> String:
 		if l:
 			out.append(l.describe())
 	return "\n".join(out)
+
+
+## 지금 언어의 이름
+func loc_name() -> String:
+	return Loc.pick(name_loc)
+
+
+## 지금 언어의 설명
+func loc_description() -> String:
+	return Loc.pick(description_loc)

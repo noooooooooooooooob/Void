@@ -15,6 +15,10 @@ extends Resource
 @export var display_name: String
 ## 설명 (툴팁 등)
 @export_multiline var description: String
+## 언어별 이름 묶음 ({"ko": ..., "en": ...}). 옛 칸 display_name 를 대신할 새 칸 (옮긴 뒤 옛 칸 삭제 예정)
+@export var name_loc: Dictionary[String, String] = {}
+## 언어별 설명 묶음. 옛 칸 description 를 대신할 새 칸
+@export var description_loc: Dictionary[String, String] = {}
 ## 종류 (BUFF 버프 / DEBUFF 디버프 / PASSIVE 패시브). 규칙에는 영향 없고 분류·표시용.
 @export var tag: BattleTypes.StatusTag = BattleTypes.StatusTag.BUFF
 ## 수치를 쓰는 상태인지. true 면 수치가 0 이하가 되는 순간 사라진다.
@@ -100,3 +104,13 @@ extends Resource
 @export var effect_behind: SpriteFrames
 ## 이 상태를 가진 동안 유닛 그림 **앞**에 반복 재생할 애니메이션 묶음. 비우면 없음.
 @export var effect_front: SpriteFrames
+
+
+## 지금 언어의 이름
+func loc_name() -> String:
+	return Loc.pick(name_loc)
+
+
+## 지금 언어의 설명
+func loc_description() -> String:
+	return Loc.pick(description_loc)

@@ -7,6 +7,8 @@ extends Resource
 
 ## 화면에 보일 이름
 @export var display_name: String
+## 언어별 이름 묶음 ({"ko": ..., "en": ...}). 옛 칸 display_name 을 대신할 새 칸
+@export var name_loc: Dictionary[String, String] = {}
 
 @export_group("전투 그림")
 ## 전투 타일 위에서 쓰는 애니메이션 묶음 (SpriteFrames).
@@ -68,3 +70,9 @@ extends Resource
 @export var equipment: Array[EquipmentData] = []
 ## 본능 풀: 레벨업(혈안 등) 때 3장 중 1장을 고를 본능들. 비우면 고르기 없음 (홍연 3단계 2026-12-05)
 @export var instincts: Array[InstinctData] = []
+
+
+## 지금 언어의 이름
+func loc_name() -> String:
+	return Loc.pick(name_loc)
+

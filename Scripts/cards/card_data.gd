@@ -21,6 +21,10 @@ extends Resource
 ## 카드 설명 (한국어 / 영어)
 @export_multiline var description_ko: String
 @export_multiline var description_en: String
+## 언어별 이름 묶음 ({"ko": ..., "en": ...}). 옛 칸 name_ko·name_en 를 대신할 새 칸 (옮긴 뒤 옛 칸 삭제 예정)
+@export var name_loc: Dictionary[String, String] = {}
+## 언어별 설명 묶음. 옛 칸 description_ko·description_en 를 대신할 새 칸
+@export var description_loc: Dictionary[String, String] = {}
 ## 사용할 때 드는 SP. 전투에서 자동으로 SP 비용으로 처리된다 (costs 에 따로 넣지 않는다).
 @export var sp: int = 1
 ## 분류: attack 공격(빨강) / skill 스킬(파랑) / special 특수(보라) / enemy 적 전용(검정, 플레이어 덱에 안 나옴)
@@ -61,3 +65,13 @@ extends Resource
 ## 이 카드를 쓸 때 재생할 연출 씬 (루트 = CardPerformance). 비우면 연출 없이 결과를 바로 보여 준다.
 ## 이동 좌표·시간·피격 반응 변경 등은 전부 연출 씬 안에서 정한다. Godot 담당 칸이라 카드 가져오기가 덮어쓰지 않는다.
 @export var performance: PackedScene
+
+
+## 지금 언어의 이름
+func loc_name() -> String:
+	return Loc.pick(name_loc)
+
+
+## 지금 언어의 설명
+func loc_description() -> String:
+	return Loc.pick(description_loc)

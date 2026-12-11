@@ -15,6 +15,10 @@ extends Resource
 ## 키워드 설명 (한국어 / 영어). 툴팁에 표시된다.
 @export_multiline var description_ko: String
 @export_multiline var description_en: String
+## 언어별 이름 묶음 ({"ko": ..., "en": ...}). 옛 칸 name_ko·name_en 를 대신할 새 칸 (옮긴 뒤 옛 칸 삭제 예정)
+@export var name_loc: Dictionary[String, String] = {}
+## 언어별 설명 묶음. 옛 칸 description_ko·description_en 를 대신할 새 칸
+@export var description_loc: Dictionary[String, String] = {}
 
 @export_group("Godot")
 ## 이 키워드의 동작 부품 목록 (카드의 Effects 와 같은 방식). 특별한 동작이 없는 키워드는 비워 둔다.
@@ -57,3 +61,13 @@ static func _scan(dir: String) -> Dictionary:
 		if kw:
 			out[kw.id if not kw.id.is_empty() else path.get_file().get_basename()] = path
 	return out
+
+
+## 지금 언어의 이름
+func loc_name() -> String:
+	return Loc.pick(name_loc)
+
+
+## 지금 언어의 설명
+func loc_description() -> String:
+	return Loc.pick(description_loc)

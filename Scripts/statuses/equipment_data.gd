@@ -23,6 +23,10 @@ const RARITIES: Array[String] = ["normal", "rare", "unique", "relic"]
 @export_multiline var description_ko: String
 ## 설명 (영어)
 @export_multiline var description_en: String
+## 언어별 이름 묶음 ({"ko": ..., "en": ...}). 옛 칸 display_name·name_en 를 대신할 새 칸 (옮긴 뒤 옛 칸 삭제 예정)
+@export var name_loc: Dictionary[String, String] = {}
+## 언어별 설명 묶음. 옛 칸 description_ko·description_en 를 대신할 새 칸
+@export var description_loc: Dictionary[String, String] = {}
 ## 종류: "weapon" 무기 / "armor" 방어구 / "accessory" 장신구. 지금은 분류·표시용 (착용 칸 제한 없음)
 @export_enum("weapon", "armor", "accessory") var slot: String = "weapon"
 ## 등급: "normal" 노말 / "rare" 레어 / "unique" 유니크 / "relic" 유물
@@ -36,3 +40,13 @@ const RARITIES: Array[String] = ["normal", "rare", "unique", "relic"]
 @export var art: String
 ## 착용하면 붙는 상태들 (보통 uses_stacks = false 인 패시브). 특별한 버프·특수 효과용 — Godot 담당.
 @export var statuses: Array[StatusData] = []
+
+
+## 지금 언어의 이름
+func loc_name() -> String:
+	return Loc.pick(name_loc)
+
+
+## 지금 언어의 설명
+func loc_description() -> String:
+	return Loc.pick(description_loc)
