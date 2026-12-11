@@ -104,6 +104,8 @@ theme_type_variation = &"TitleKo"
 theme_override_font_sizes/font_size = 32
 text = "Request title"
 autowrap_mode = 3
+text_overrun_behavior = 3
+max_lines_visible = 2
 
 [node name="Facts" type="GridContainer" parent="Info" unique_id=736555085]
 layout_mode = 0
@@ -123,8 +125,10 @@ text = "UI_BOARD_REGION"
 [node name="InfoRegion" type="Label" parent="Info/Facts" unique_id=91876177]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
 text = "-"
+autowrap_mode = 3
 
 [node name="RankKey" type="Label" parent="Info/Facts" unique_id=1311276305]
 layout_mode = 2
@@ -134,8 +138,10 @@ text = "UI_BOARD_RANK"
 [node name="InfoRank" type="Label" parent="Info/Facts" unique_id=1699923011]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
 text = "-"
+autowrap_mode = 3
 
 [node name="EnemiesKey" type="Label" parent="Info/Facts" unique_id=490114314]
 layout_mode = 2
@@ -145,8 +151,10 @@ text = "UI_BOARD_ENEMIES"
 [node name="InfoEnemies" type="Label" parent="Info/Facts" unique_id=1877218246]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
 text = "-"
+autowrap_mode = 3
 
 [node name="RewardKey" type="Label" parent="Info/Facts" unique_id=1007444940]
 layout_mode = 2
@@ -156,8 +164,10 @@ text = "UI_MAP_REWARD"
 [node name="InfoReward" type="Label" parent="Info/Facts" unique_id=1149287421]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
 text = "-"
+autowrap_mode = 3
 
 [node name="EnterButton" type="Button" parent="Info" unique_id=577776725]
 unique_name_in_owner = true

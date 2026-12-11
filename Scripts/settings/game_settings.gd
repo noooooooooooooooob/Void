@@ -15,6 +15,11 @@ const LANGUAGES := [["ko", "한국어"], ["en", "English"]]
 ## 저장된 언어가 없을 때 쓰는 기본 언어 (프로젝트 기본 = 한국어)
 const DEFAULT_LOCALE := "ko"
 
+## 실행 인자(`--` 뒤)에 붙이면 영어 글이 길어 보이는 넘침 확인 모드가 켜진다
+const PSEUDO_ARG := "--loc-pseudo"
+## 넘침 확인 모드에서 화면 글자를 늘리는 비율 (0.4 = 40% 더 길게)
+const PSEUDO_EXPANSION := 0.4
+
 ## 설정 파일 경로 (테스트가 다른 경로로 바꿔 쓴다)
 var save_path := "user://settings.cfg"
 ## 지금 화면 설정 값
@@ -24,11 +29,22 @@ var locale := ""
 
 
 func _ready() -> void:
+	# 넘침 확인 모드: 데이터 글(Loc)은 긴 가짜 글로, 화면 글자(번역 키)는 엔진 의사 번역으로 늘린다
+	if has_pseudo_arg(OS.get_cmdline_user_args()):
+		Loc.pseudo = true
+		ProjectSettings.set_setting("internationalization/pseudolocalization/expansion_ratio", PSEUDO_EXPANSION)
+		TranslationServer.pseudolocalization_enabled = true
+		TranslationServer.reload_pseudolocalization()
 	if load_settings():
 		apply()
 	# 언어는 창 적용(에디터·헤드리스 건너뜀)과 무관하게 항상 적용.
 	# 저장된 값이 없으면 OS 언어 대신 프로젝트 기본(ko) — 대사 표·이름표가 한 언어로 맞게 (기획)
 	TranslationServer.set_locale(locale if locale != "" else DEFAULT_LOCALE)
+
+
+## 실행 인자 목록에 넘침 확인 모드 인자(`--loc-pseudo`)가 있으면 true
+static func has_pseudo_arg(args: PackedStringArray) -> bool:
+	return args.has(PSEUDO_ARG)
 
 
 ## save_path 에서 설정을 읽는다. 파일이 있어서 읽었으면 true (없거나 못 읽으면 기본값 그대로 false)

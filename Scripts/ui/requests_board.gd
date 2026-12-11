@@ -256,6 +256,9 @@ func _refresh_detail() -> void:
 	%Rank.text = r.loc_rank()
 	%Region.text = r.loc_region()
 	%Enemies.text = r.loc_enemies()
+	# 긴 글은 말줄임(...)으로 잘리므로 마우스를 올리면 전체 글이 툴팁으로 (영어 넘침 대비)
+	for label: Label in [%Rank, %Region, %Enemies]:
+		label.tooltip_text = label.text
 	# 3. 목표 줄: 템플릿을 복제해 목표 수만큼 (체크는 아직 없음 — 모두 빈 칸)
 	for row in _objective_rows:
 		row.queue_free()
@@ -268,6 +271,7 @@ func _refresh_detail() -> void:
 		_objective_rows.append(row)
 	# 4. 보상 글, 긴급 도장
 	%RewardText.text = r.loc_reward_text()
+	%RewardText.tooltip_text = %RewardText.text
 	%Stamp.visible = r.urgent
 	# 5. 수락 버튼 글: 수락했으면 "수락 취소"
 	%AcceptButton.get_node("Label").text = tr("UI_BOARD_UNACCEPT") if is_accepted(r) else tr("UI_BOARD_ACCEPT")

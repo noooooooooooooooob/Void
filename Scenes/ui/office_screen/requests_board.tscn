@@ -284,6 +284,8 @@ theme_type_variation = &"TitleKo"
 theme_override_font_sizes/font_size = 34
 text = "Request title"
 autowrap_mode = 3
+text_overrun_behavior = 3
+max_lines_visible = 2
 
 [node name="QuoteBar" type="ColorRect" parent="Detail" unique_id=224722057]
 layout_mode = 0
@@ -322,10 +324,12 @@ unique_name_in_owner = true
 layout_mode = 0
 offset_left = 380.0
 offset_top = 260.0
-offset_right = 380.0
+offset_right = 712.0
 offset_bottom = 260.0
+mouse_filter = 1
 theme_override_font_sizes/font_size = 14
 text = "Rank"
+text_overrun_behavior = 3
 
 [node name="RankLine" type="ColorRect" parent="Detail" unique_id=142011917]
 layout_mode = 0
@@ -351,10 +355,12 @@ unique_name_in_owner = true
 layout_mode = 0
 offset_left = 380.0
 offset_top = 290.0
-offset_right = 380.0
+offset_right = 712.0
 offset_bottom = 290.0
+mouse_filter = 1
 theme_override_font_sizes/font_size = 14
 text = "Region"
+text_overrun_behavior = 3
 
 [node name="RegionLine" type="ColorRect" parent="Detail" unique_id=1294425370]
 layout_mode = 0
@@ -380,10 +386,12 @@ unique_name_in_owner = true
 layout_mode = 0
 offset_left = 380.0
 offset_top = 320.0
-offset_right = 380.0
+offset_right = 712.0
 offset_bottom = 320.0
+mouse_filter = 1
 theme_override_font_sizes/font_size = 14
 text = "Enemies"
+text_overrun_behavior = 3
 
 [node name="EnemiesLine" type="ColorRect" parent="Detail" unique_id=1127318522]
 layout_mode = 0
@@ -479,11 +487,13 @@ unique_name_in_owner = true
 layout_mode = 0
 offset_left = 380.0
 offset_top = 556.0
-offset_right = 380.0
+offset_right = 712.0
 offset_bottom = 556.0
+mouse_filter = 1
 theme_type_variation = &"StatusText"
 theme_override_font_sizes/font_size = 12
 text = "Reward"
+text_overrun_behavior = 3
 
 [node name="MapButton" type="TextureButton" parent="Detail" unique_id=1430845463]
 unique_name_in_owner = true

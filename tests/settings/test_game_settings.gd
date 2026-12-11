@@ -95,3 +95,10 @@ func test_ready_with_saved_locale_applies_it():
 	var g := _settings()
 	g._ready()
 	assert_eq(TranslationServer.get_locale().substr(0, 2), "en")
+
+
+func test_has_pseudo_arg():
+	var g: Node = _settings()
+	assert_true(g.has_pseudo_arg(PackedStringArray(["en", "--loc-pseudo"])))
+	assert_false(g.has_pseudo_arg(PackedStringArray(["en"])))
+	assert_false(g.has_pseudo_arg(PackedStringArray()))
