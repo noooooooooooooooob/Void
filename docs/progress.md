@@ -1,6 +1,6 @@
 # Project Void 개발 진행 상황
 
-마지막 갱신: 2026-12-11
+마지막 갱신: 2026-12-12
 
 코드 구조 관계도 (Figma): https://www.figma.com/design/tQfd1uNHyAqbmYuwPUHkan — 카드 데이터 흐름 / 데이터 구조 / 전투 런타임, 구현됨·예정 색 구분
 
@@ -8,6 +8,7 @@
 
 | 기능 | 내용 | 위치 |
 |---|---|---|
+| 다국어 2부 (2026-12-12) | 데이터 글을 `*_loc` 언어 묶음 + `loc_*()`(`Loc.pick`: 언어 → 2글자 → ko)로 바꾸고(옛 `*_ko/_en` 필드 삭제, 카드 가져오기는 zip 언어를 그대로 담고 내보내기는 ko+en), 화면 글자는 `i18n/ui.csv` 키(`UI_<화면>_<무엇>`, 약 150개)로. `tests/i18n/test_ui_keys.gd` 가 키·자리표시자·한글 하드코딩(끝낸 파일만) 검사, `KoOnlyLabel` 로 꾸밈 영어 중복 숨김, `--loc-pseudo` 로 긴 글 넘침 확인. 영어 데이터는 아직 거의 없음(ko fallback). 미룬 것: 한글 하드코딩 일부(정렬·종류 이름, BUILD_NAMES), 가방 버리기 칸 레이아웃 | `Scripts/util/loc.gd`, `i18n/ui.csv`, `tests/i18n/`, 설계 `docs/superpowers/specs/2026-12-11-localization-design.md` |
 | 컷신·대사 (2026-12-11) | 대사 CSV(`keys,_speaker,_expression,_memo,ko,en`, `dialogue/`)를 Godot 번역으로 쓰고 한/영 전환(`GameSettings.locale`, 언어 줄은 타이틀 설정 창에만, 빈 칸은 ko fallback). 컷신 재생기 `Cutscene` — AnimationPlayer `play` 의 Call Method 키 `say(키)` 로 말풍선(`SpeechBubble`: 한 글자씩, 클릭·스페이스·엔터, 화자 `SpeakerData` 에 일러스트 있으면 일러스트 말풍선). 씬 1 고아원 22줄(임시 그림, 끝나면 사무소). 아직 흐름에 연결 안 됨. 내보내기 프리셋을 만들 때 `*.csv` include 필요 | `Scripts/cutscenes/`, `Scenes/cutscenes/`, `Scenes/ui/speech_bubble/`, `dialogue/` |
 | 눈빛 번쩍 이펙트 (2026-12-11) | 그림 없이 Godot 그라데이션으로 만든 **눈빛** `eye_glare.tscn` (`EyeGlare`: 둥근 빛 Glow + 가로 빛줄기 Streak, 더하기 블렌드, `glare` 0.35초). 연기와 같은 `puff` 키 규약, 연출 화면 독도 막대 시간으로 미리보기(`preview_at`). 홍연 표식 연출 0.45초(가리키기 시작)에 눈 자리 (29, −129) | `Scripts/performances/eye_glare.gd`, `Scenes/performances/eye_glare.tscn`·`hongyeon_mark.tscn`, `addons/performance_stage_view/stage_view.gd`, 설계 `docs/superpowers/specs/2026-12-11-eye-glare-design.md` |
 | 표식·충격파 이펙트, 피격 불똥 다듬기 (2026-12-10) | 피격 불똥을 흰 충격파 고리(0.2→1.0배, 0.18초) + 끝만 밝은 혜성 꼬리 불똥 35개(점점 작아짐)로. PXF 에서 다듬은 **표식 이펙트** `mark_effect.tscn`(`Art/vfx/pyosik.png`, 십자가 커짐→줄어듦→커지며 가운데부터 사라짐)과 홍연 표식 연출 `hongyeon_mark.tscn`(아직 카드에 연결 안 함). **순간이동 충격파** `shockwave_puff.tscn`(`Art/vfx/chunggyuk.png`, 흰 고리가 뒤로 밀려나며 퍼짐) — 홍연 공격에 넣어 봤다가 뺌. `SmokePuff.min_travel` = 이동 거리(`CardPerformance.stage_distance`)가 짧으면 재생 안 함. 혈갑 bloodswirl 그림 삭제 — 혈갑 데이터 테스트 9개 실패 중 (정리 필요) | `Scenes/performances/hit_burst.tscn`·`mark_effect.tscn`·`hongyeon_mark.tscn`·`shockwave_puff.tscn`, `Scripts/performances/smoke_puff.gd`, 설계 `docs/superpowers/specs/2026-12-10-shockwave-min-travel-design.md` |

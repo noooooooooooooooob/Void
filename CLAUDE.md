@@ -16,7 +16,7 @@
 - 테스트: GUT 9.7.1 (`addons/gut`). 실행:
   `Godot_v4.7.2-stable_win64_console.exe --headless --path . --import` 후
   `... --headless --path . -s res://addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit`
-- 카드 데이터: 웹 카드 에디터 → 내보내기 zip → Godot **프로젝트 → 도구 → 카드 가져오기...** (`addons/card_importer`). `cards/data/` 의 `.tres` 는 웹 에디터 칸만 덮어쓰고 effects/costs/conditions 는 유지. 파일 이름 = 카드 이름(겹치면 `_<id>`), 찾을 때는 파일 안의 id 기준
+- 카드 데이터: 웹 카드 에디터 → 내보내기 zip → Godot **프로젝트 → 도구 → 카드 가져오기...** (`addons/card_importer`). `cards/data/` 의 `.tres` 는 웹 에디터 칸만(이름·설명은 `name_loc`·`description_loc` 언어 묶음 — zip 의 언어를 그대로 담음, 아래 "다국어") 덮어쓰고 effects/costs/conditions 는 유지. 파일 이름 = 카드 이름(겹치면 `_<id>`), 찾을 때는 파일 안의 id 기준
 - 장비 데이터 (2026-11-10): 웹 에디터 **장비** 탭(이름·설명·그림·종류 무기/방어구/장신구·등급 노말/레어/유니크/유물·스탯 줄·키워드) → 같은 zip → **카드 가져오기**가 `statuses/equipment/<종류>/<이름>.tres` 로 만든다. 웹 칸만 덮어쓰고 `statuses`(특별한 버프·특수 효과)는 Godot 담당이라 유지. id 없는 장비 파일은 건드리지 않고, 유닛이 착용 중인 장비는 웹에서 지워도 남김. 장비 스탯(`EquipmentData.stats`)은 착용 중 항상 적용, 빼면 바로 빠짐
 - 소비 아이템 데이터 (2026-11-16, 2026-11-17 갱신): 웹 에디터 **소비 아이템** 탭(이름·설명·그림·키워드·**사용 대상** 아군/적/둘 다·**범위** 5×5·효과 줄 `heal_hp`/`heal_sp`/`buff`, 수치 음수 가능) → zip `cards.json` 의 `consumables` → **카드 가져오기**가 `items/consumables/<이름>.tres`(`ConsumableData`, 그림 `items/consumables/art/`)로 만든다 (`addons/card_importer/consumable_importer.gd`). 웹 칸만 덮어쓰고 `effects`(특수 효과)는 Godot 담당이라 유지, id 없는 파일은 건드리지 않음. **스탯 버프(`buff`) 줄은 Godot 에 아직 없어 빼고 가져오고** 확인 창에 경고 (설계 `docs/superpowers/specs/2026-11-17-consumable-targets-design.md`)
 - 적 그림 (2026-11-25): `Art/enemies/<배경>/<이름>/<이름>_<동작>.png` (idle 반복, hit·attack 등은 한 번, 여러 장이면 `_<번호>`) → **프로젝트 → 도구 → 적 그림 가져오기...** 가 `entities/units/enemies/<배경>/` 에 `<이름>_frames.tres`(매번 다시 채움, uid 유지)와 `<이름>.tres`(없을 때만, 시험용 적 A 의 스탯·덱 복사)를 만든다 (`addons/card_importer/enemy_frames_builder.gd`). 이미 있는 유닛의 이름·스탯·덱은 건드리지 않음
@@ -165,6 +165,16 @@
 - **씬 1 고아원** `Scenes/cutscenes/scene_01_orphanage.tscn` (`dialogue/scene_01.csv`, 노션 대본 22줄 S01_001~022), 임시 그림, 끝나면 사무소. **아직 게임 흐름에 연결 안 됨** (진입 경로는 나중)
 - **내보내기 프리셋을 만들 때 include filter 에 `*.csv` 추가** (dialogue 표 읽기용 — 아직 프리셋 없음. 빠뜨리면 `_speaker` 열을 못 읽어 말하는 사람이 id 로, 일반 말풍선으로 나옴)
 
+### 다국어 (2026-12-11~12, 설계 `docs/superpowers/specs/2026-12-11-localization-design.md`)
+- **데이터 글** (카드·키워드·장비·소비 아이템·상태·본능·유닛·의뢰·레벨 단계): 옛 `name_ko`/`name_en`/`description_ko` 류는 없앴고 `*_loc: Dictionary[String,String]`(`name_loc`·`description_loc`·`line_loc` …) + 읽는 함수 `loc_*()` → 전부 `Loc.pick`(`Scripts/util/loc.gd`): 지금 언어 전체 → 앞 2글자 → `ko` → `""`. 글을 읽는 곳은 필드 말고 항상 `loc_*()` 로
+- **화면 글자**: 키 `UI_<화면>_<무엇>` + `i18n/ui.csv` (`keys,_memo,ko,en`, `_` 열은 번역이 무시). **새 화면 글은 반드시 키로** (하드코딩 한글·영어 금지). 숫자가 2개 이상이면 `%d %d` 대신 `{name}` + `String.format`. ui.csv 를 고치면 다시 가져오기 후 새로 생긴 `.translation` 을 project.godot 번역 목록에 등록
+- 검사 `tests/i18n/test_ui_keys.gd`: `"UI_…"` 글자가 ui.csv 에 있는지·ko 비어 있지 않은지·자리표시자 일치. 한글 하드코딩 검사는 끝낸 파일만(`DONE_FILES`·`DONE_SCENES`), 의도한 한글은 줄 끝에 `# i18n-ignore`(.gd 만)
+- 꾸밈용 영어 줄이 번역된 줄과 겹치면 `KoOnlyLabel`(`Scripts/ui/ko_only_label.gd`)로 — ko 일 때만 보임. 메뉴 항목은 `title_key`(번역) + `subtitle`(꾸밈 영어, 번역 제목과 같으면 숨김)
+- **카드 가져오기**: zip 의 언어 묶음을 그대로 `*_loc` 에 담는다. **다시 가져오면 묶음 통째로 교체** — Godot 에만 넣은 추가 언어(예: ja)는 zip 에 없으면 사라짐. **내보내기**는 `ko`+`en` 만 씀
+- **긴 글 시험**: 실행 인자 `-- --loc-pseudo` (`--` 뒤) = 영어 아닌 언어에서 빠진 글을 긴 가짜 글 `⟦…⟧` 로 채움 (넘침·줄바꿈 확인용, `Loc.pseudo`)
+- 데이터(카드·의뢰 등)의 영어는 아직 거의 없음 → 영어로 바꾸면 한글로 fallback. 화면 글자 영어(`ui.csv` en)는 구현하며 채움, 사용자 검토 대상
+- 미룬 것: `RequestData.SORT_NAMES`·종류 이름·`card_title()`·`InstinctData.BUILD_NAMES` 한글 하드코딩, 키 `UI_BATTLE_REWARDS` 미사용, 가방 창 버리기 칸이 오른쪽 밖으로 나감(ko 에서도, 기존 레이아웃 버그), 가짜 글에서 의뢰 게시판 탭이 80px 보다 넓어짐
+
 ### 아직 미구현/미정 (구현 전 확인 필요)
 키워드(버리기·연결 등), 덱 장수 제한, 2층 이상·공허 깊이, 이벤트/휴식 효과, 엘리트 적 구성·보상, 장비 강화, 궁극기 게이지, 패시브, 흐트러짐 게이지, 친밀도·협공, 장비 숙련도·등급(노말→레어→유니크→유물)
 
@@ -180,10 +190,12 @@ res://
     stage/       #   의뢰 진행 (지도, StageRun, 공허 조각 지갑)
     ui/          #   화면 스크립트 (card_view, card_gallery …)
     cutscenes/   #   컷신 재생기·배우·대사 표·화자 데이터
+    util/        #   공용 도우미 (`Loc` 다국어 글 고르기)
   cards/         # 카드 데이터 .tres (data/<덱>/, keywords/, art/) — 카드 가져오기로 생성
   statuses/      # 상태(data/)·장비(equipment/)·상태 전투 이펙트 SpriteFrames(effects/) .tres
   items/         # 소비 아이템 .tres (consumables/)
   shop/          # 상점 설정 .tres (shop_data.tres)
+  i18n/          # 화면 글자 번역 표 (`ui.csv` + 가져온 .translation)
   dialogue/      # 대사 CSV(+가져온 .translation)·화자 데이터(speakers/)
   battles/       # 전투 데이터 .tres (test_battle, boss_battle)
   entities/      # 캐릭터·적 데이터 .tres (units/)
