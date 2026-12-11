@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://ccf6fwp2edjni"]
+
+[ext_resource type="Script" uid="uid://btyb85ukda3r2" path="res://Scripts/ui/speech_bubble.gd" id="1_trcex"]
+[ext_resource type="FontFile" uid="uid://c13si8xashwfm" path="res://Art/fonts/noto_sans_kr/noto_sans_kr_medium.otf" id="2_l6pye"]
+[ext_resource type="Texture2D" uid="uid://61svr346wmd0" path="res://Art/ui/speech_bubble/tail.png" id="3_mcijf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t6ygo"]
+bg_color = Color(0, 0, 0, 0.88)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7ww13"]
+bg_color = Color(0, 0, 0, 0.62)
+
+[node name="SpeechBubble" type="Control" unique_id=1221841349]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_trcex")
+
+[node name="Plain" type="Control" parent="." unique_id=1951298224]
+unique_name_in_owner = true
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="PlainName" type="Label" parent="Plain" unique_id=378307357]
+unique_name_in_owner = true
+layout_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_l6pye")
+theme_override_font_sizes/font_size = 24
+
+[node name="PlainBox" type="PanelContainer" parent="Plain" unique_id=1231419273]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_t6ygo")
+
+[node name="PlainText" type="Label" parent="Plain/PlainBox" unique_id=694436783]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_l6pye")
+theme_override_font_sizes/font_size = 30
+autowrap_mode = 3
+
+[node name="Tail" type="TextureRect" parent="Plain" unique_id=1176189699]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+texture = ExtResource("3_mcijf")
+stretch_mode = 2
+
+[node name="Portrait" type="Control" parent="." unique_id=1674164623]
+unique_name_in_owner = true
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="PortraitBox" type="PanelContainer" parent="Portrait" unique_id=2023723979]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7ww13")
+
+[node name="PortraitText" type="Label" parent="Portrait/PortraitBox" unique_id=2001636485]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_l6pye")
+theme_override_font_sizes/font_size = 30
+autowrap_mode = 3
+
+[node name="PortraitArt" type="TextureRect" parent="Portrait" unique_id=624322440]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PortraitName" type="Label" parent="Portrait" unique_id=704185752]
+unique_name_in_owner = true
+layout_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_l6pye")
+theme_override_font_sizes/font_size = 24
+
+[node name="NextMark" type="Label" parent="." unique_id=1564330546]
+unique_name_in_owner = true
+layout_mode = 0
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_fonts/font = ExtResource("2_l6pye")
+theme_override_font_sizes/font_size = 24
+text = "▼"
