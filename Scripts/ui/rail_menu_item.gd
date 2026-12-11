@@ -109,3 +109,9 @@ func _refresh() -> void:
 		en.a = 0.8
 	%TitleEn.add_theme_color_override("font_color", en)
 	%Status.add_theme_color_override("font_color", UiPaletteV7.WAX if selected else UiPaletteV7.PARCHMENT_DIM)
+
+
+## 언어가 바뀌면 부제 표시 여부를 다시 정한다 (이름이 영어가 되면 부제를 숨김)
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED:
+		_refresh()

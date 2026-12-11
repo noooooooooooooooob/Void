@@ -114,3 +114,9 @@ func _refresh() -> void:
 	%TitleEn.visible = subtitle != "" and subtitle.to_lower() != tr(title_key).to_lower()
 	%PathLabel.text = path_label
 	%Content.get_node("Placeholder").visible = show_placeholder
+
+
+## 언어가 바뀌면 부제 표시 여부를 다시 정한다 (이름이 영어가 되면 부제를 숨김)
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED:
+		_refresh()

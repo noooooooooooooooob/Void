@@ -1,9 +1,9 @@
 extends GutTest
 # 화면 글자 표(i18n/ui.csv) 검사 — Task 6~8 이 화면을 키로 바꿀 때마다 계속 통과해야 한다.
 #
-# DONE_FILES / DONE_SCENES 에 파일을 더하는 법: 화면 스크립트(.gd)나 씬(.tscn)을 키("UI_…")로 다 바꿨으면
-# 그 경로(예: "res://Scripts/ui/title_screen.gd")를 아래 배열에 한 줄 추가한다. 그러면
-# test_no_hangul_in_player_text / _scenes 가 그 파일에서 주석·로그 줄이 아닌 한글 따옴표 글자를 실패로 본다.
+# 한글 하드코딩 검사 범위: Scripts/ui 의 .gd 와 Scenes/ui 의 .tscn 은 (하위 폴더 포함) 기본으로 전부 검사한다.
+# 검사에서 빼려면 EXEMPT_FILES / EXEMPT_SCENES 에 경로와 이유를 한 줄로 적는다.
+# 그 밖 폴더(Scripts/requests, items, instincts, stage, shop …)는 DONE_FILES / DONE_SCENES 에 올린 것만 검사한다.
 # 일부러 남기는 줄은 그 줄 끝에 `# i18n-ignore` 를 단다(.gd 만).
 
 const UI_CSV := "res://i18n/ui.csv"
@@ -12,8 +12,15 @@ const KEY_LITERAL := "\"(UI_[A-Z0-9]+(?:_[A-Z0-9]+)*)\""
 ## csv 에 적을 수 있는 키 모양
 const KEY_FORMAT := "^UI_[A-Z0-9]+(_[A-Z0-9]+)+$"
 ## 키 리터럴을 찾지 않는 최상위 폴더
+## 기본 검사 폴더 (재귀)
+const GUARD_SCRIPT_DIR := "res://Scripts/ui"
+const GUARD_SCENE_DIR := "res://Scenes/ui"
+## 기본 검사에서 빼는 스크립트 {경로: 이유}
+const EXEMPT_FILES := {}
+## 기본 검사에서 빼는 씬 {경로: 이유}
+const EXEMPT_SCENES := {}
 const SKIP_DIRS := ["addons", "tests", "docs", "i18n", "Art", "Art_src"]
-## 키로 다 바꾼 화면 스크립트 (처음엔 비어 있음)
+## 기본 검사 폴더 밖에서 키로 다 바꾼 스크립트
 const DONE_FILES: Array[String] = [
 	"res://Scripts/ui/main_menu_item.gd", "res://Scripts/ui/office_panel.gd", "res://Scripts/ui/rail_menu_item.gd",
 	"res://Scripts/ui/title_screen.gd", "res://Scripts/ui/settings_panel.gd", "res://Scripts/ui/office_screen.gd",
@@ -26,7 +33,7 @@ const DONE_FILES: Array[String] = [
 	"res://Scripts/ui/battle_screen.gd", "res://Scripts/ui/unit_status_row.gd", "res://Scripts/ui/instinct_card.gd",
 	"res://Scripts/instincts/instinct_data.gd",
 ]
-## 키로 다 바꾼 화면 씬 (처음엔 비어 있음)
+## 기본 검사 폴더 밖에서 키로 다 바꾼 씬
 const DONE_SCENES: Array[String] = [
 	"res://Scenes/ui/title_screen/title_screen.tscn", "res://Scenes/ui/title_screen/main_menu_item.tscn",
 	"res://Scenes/ui/settings_panel/settings_panel.tscn", "res://Scenes/ui/office_screen/office_screen.tscn",
@@ -239,20 +246,49 @@ func test_done_lists_exist():
 	for p in DONE_FILES + DONE_SCENES:
 		assert_true(FileAccess.file_exists(p), "DONE 목록의 파일이 없음: %s" % p)
 
-func test_no_hangul_in_player_text():
+# 검사할 스크립트: 기본 폴더 전부 (EXEMPT 제외) + DONE_FILES
+func _guarded_files() -> PackedStringArray:
+	var out := PackedStringArray()
+	for p in _files(GUARD_SCRIPT_DIR, ["gd"]):
+		if not EXEMPT_FILES.has(p):
+			out.append(p)
 	for p in DONE_FILES:
+		if not out.has(p):
+			out.append(p)
+	return out
+
+# 검사할 씬: 기본 폴더 전부 (EXEMPT 제외) + DONE_SCENES
+func _guarded_scenes() -> PackedStringArray:
+	var out := PackedStringArray()
+	for p in _files(GUARD_SCENE_DIR, ["tscn"]):
+		if not EXEMPT_SCENES.has(p):
+			out.append(p)
+	for p in DONE_SCENES:
+		if not out.has(p):
+			out.append(p)
+	return out
+
+func test_exempt_lists_exist():
+	for p in EXEMPT_FILES.keys() + EXEMPT_SCENES.keys():
+		assert_true(FileAccess.file_exists(p), "EXEMPT 목록의 파일이 없음: %s" % p)
+	pass_test("EXEMPT %d 개 확인" % (EXEMPT_FILES.size() + EXEMPT_SCENES.size()))
+
+func test_no_hangul_in_player_text():
+	var files := _guarded_files()
+	for p in files:
 		var n := 0
 		for line in _read(p).split("\n"):
 			n += 1
 			if _is_player_hangul(line):
 				fail_test("%s:%d 화면 글자가 한글로 박혀 있음 — %s" % [p, n, line.strip_edges()])
-	pass_test("DONE_FILES %d 개 검사" % DONE_FILES.size())
+	pass_test("스크립트 %d 개 검사" % files.size())
 
 func test_no_hangul_in_scenes():
-	for p in DONE_SCENES:
+	var scenes := _guarded_scenes()
+	for p in scenes:
 		var n := 0
 		for line in _read(p).split("\n"):
 			n += 1
 			if _is_scene_hangul(line):
 				fail_test("%s:%d 씬에 글자가 한글로 박혀 있음 — %s" % [p, n, line.strip_edges()])
-	pass_test("DONE_SCENES %d 개 검사" % DONE_SCENES.size())
+	pass_test("씬 %d 개 검사" % scenes.size())

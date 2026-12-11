@@ -118,7 +118,7 @@ UI_BATTLE_ROUND,전투 위 라운드 (%d = 라운드),라운드 %d,Round %d
 UI_BATTLE_TURN_ALLY,전투 차례 배너 아군 (%s = 이름),내 차례 · %s,Your turn · %s
 UI_BATTLE_TURN_ENEMY,전투 차례 배너 적,적 차례 · %s,Enemy turn · %s
 UI_BATTLE_DECK,덱 뭉치 장수,덱 %d,Deck %d
-UI_BATTLE_GRAVE,묘지 뭉치 장수,묘지 %d,Discard %d
+UI_BATTLE_GRAVE,묘지 뭉치 장수,묘지 %d,Graveyard %d
 UI_BATTLE_EXILE,제외 더미 장수,제외 %d,Exile %d
 UI_BATTLE_MOVE_LEFT,남은 이동력,이동력 %d,Move %d
 UI_BATTLE_MOVE,이동 버튼,이동,Move
@@ -140,7 +140,7 @@ UI_BATTLE_PICK_INSTINCT_LEVEL,본능 고르기 제목 (%d = 혈안 레벨),혈�
 UI_BATTLE_LOG_DAMAGE,전투 기록 피해 ({actor} {target} {amount}),{actor} → {target} 피해 {amount},{actor} → {target} damage {amount}
 UI_BATTLE_LOG_BLOCK,전투 기록 방어도 ({name} {amount}),{name} 방어도 +{amount},{name} Block +{amount}
 UI_BATTLE_LOG_HEAL,전투 기록 회복 ({name} {amount}),{name} 회복 +{amount},{name} heal +{amount}
-UI_BATTLE_LOG_MOVE,전투 기록 이동 ({name} {amount}),{name} 이동 {amount}칸,{name} moved {amount}
+UI_BATTLE_LOG_MOVE,전투 기록 이동 ({name} {amount}),{name} 이동 {amount}칸,{name} moved {amount} tiles
 UI_BATTLE_LOG_DIED,전투 기록 쓰러짐 (%s = 이름),✖ %s 쓰러짐,✖ %s fell
 UI_BATTLE_LOG_ITEM,전투 기록 아이템 ({item} {target}),아이템: {item} → {target},Item: {item} → {target}
 UI_BATTLE_LOG_WHO_STATUS,전투 기록 행위자 없는 출처,(상태),(Status)

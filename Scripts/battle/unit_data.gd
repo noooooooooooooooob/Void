@@ -73,4 +73,3 @@ extends Resource
 ## 지금 언어의 이름
 func loc_name() -> String:
 	return Loc.pick(name_loc)
-
