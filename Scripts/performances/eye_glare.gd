@@ -21,11 +21,9 @@ var _is_copy := false  # puff 가 만든 재생용 복제본인지 (복제본은
 func _ready() -> void:
 	if _is_copy:
 		return
-	# 편집 중인 씬: 자리 잡기용으로 가장 밝은 순간을 보여 줌. 게임·독: 키 전엔 숨김
+	# 편집 중인 씬: 자리 잡기용으로 씬에 저장된 모양(가장 밝은 모양) 그대로 보임 — 여기서 값을 바꾸면
+	# 놓은 연출 씬을 저장할 때 인스턴스 덮어쓰기로 남으므로 건드리지 않는다. 게임·독: 키 전엔 숨김
 	if Engine.is_editor_hint() and _in_edited_scene():
-		var a := glare_animation()
-		if a:
-			_pose(a, 0.06)
 		return
 	visible = false
 

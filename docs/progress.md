@@ -1,6 +1,6 @@
 # Project Void 개발 진행 상황
 
-마지막 갱신: 2026-12-10
+마지막 갱신: 2026-12-11
 
 코드 구조 관계도 (Figma): https://www.figma.com/design/tQfd1uNHyAqbmYuwPUHkan — 카드 데이터 흐름 / 데이터 구조 / 전투 런타임, 구현됨·예정 색 구분
 
@@ -8,6 +8,7 @@
 
 | 기능 | 내용 | 위치 |
 |---|---|---|
+| 눈빛 번쩍 이펙트 (2026-12-11) | 그림 없이 Godot 그라데이션으로 만든 **눈빛** `eye_glare.tscn` (`EyeGlare`: 둥근 빛 Glow + 가로 빛줄기 Streak, 더하기 블렌드, `glare` 0.35초). 연기와 같은 `puff` 키 규약, 연출 화면 독도 막대 시간으로 미리보기(`preview_at`). 홍연 표식 연출 0.45초(가리키기 시작)에 눈 자리 (29, −129) | `Scripts/performances/eye_glare.gd`, `Scenes/performances/eye_glare.tscn`·`hongyeon_mark.tscn`, `addons/performance_stage_view/stage_view.gd`, 설계 `docs/superpowers/specs/2026-12-11-eye-glare-design.md` |
 | 표식·충격파 이펙트, 피격 불똥 다듬기 (2026-12-10) | 피격 불똥을 흰 충격파 고리(0.2→1.0배, 0.18초) + 끝만 밝은 혜성 꼬리 불똥 35개(점점 작아짐)로. PXF 에서 다듬은 **표식 이펙트** `mark_effect.tscn`(`Art/vfx/pyosik.png`, 십자가 커짐→줄어듦→커지며 가운데부터 사라짐)과 홍연 표식 연출 `hongyeon_mark.tscn`(아직 카드에 연결 안 함). **순간이동 충격파** `shockwave_puff.tscn`(`Art/vfx/chunggyuk.png`, 흰 고리가 뒤로 밀려나며 퍼짐) — 홍연 공격에 넣어 봤다가 뺌. `SmokePuff.min_travel` = 이동 거리(`CardPerformance.stage_distance`)가 짧으면 재생 안 함. 혈갑 bloodswirl 그림 삭제 — 혈갑 데이터 테스트 9개 실패 중 (정리 필요) | `Scenes/performances/hit_burst.tscn`·`mark_effect.tscn`·`hongyeon_mark.tscn`·`shockwave_puff.tscn`, `Scripts/performances/smoke_puff.gd`, 설계 `docs/superpowers/specs/2026-12-10-shockwave-min-travel-design.md` |
 | 묘지 연출 (2026-12-10) | 쓴 카드가 놓는 즉시(공격 연출과 동시에) 손패에서 빠져 오른쪽 묘지 뭉치로 날아가고 남은 카드는 미끄러짐. 차례 끝 손패 전부도 한 장씩 묘지로, 제외(소멸) 카드는 그 자리에서 흐려짐. 묘지 뭉치(임시 뒷면, 버튼 줄 위) + "묘지 N"(도착한 장만 셈). 덱 뭉치는 왼쪽 아래 모서리에 반만 보이게 옮김 | `Scripts/ui/battle_screen.gd` (`_release_card`), 씬 `battle_screen.tscn` 의 `DiscardPile` |
 | 카드 드로우 연출 (2026-12-10) | 차례 시작·카드 효과로 뽑힌 카드가 왼쪽 아래 덱 뭉치에서 뒷면으로 한 장씩(0.07초 간격) 날아와 손패 자리에서 뒤집힘 (5장 약 0.63초). 손패를 코드가 직접 배치해 카드가 늘고 줄 때 미끄러짐, 쓴 카드 외 노드는 유지. 날아오는 카드는 마우스로 못 고르고 도착한 카드는 바로 사용 가능. 덱 뭉치(임시 뒷면) + 장수, 카드 뒷면 `CardView.set_face_down`. 값은 `BattleScreen` 인스펙터 "드로우 연출" (출발 소리 `draw_sound` 비어 있음). 사용·버리기 연출은 다음 | `Scripts/ui/battle_screen.gd`, `Scripts/ui/hand_layout.gd`, `Scripts/ui/card_view.gd`, 씬 `battle_screen.tscn`(`Hand`·`DeckPile`·`DrawSound`)·`card_view.tscn`(`Back`), 설계 `docs/superpowers/specs/2026-12-09-card-draw-animation-design.md`, 계획 `docs/superpowers/plans/2026-12-10-card-draw-animation.md` |
