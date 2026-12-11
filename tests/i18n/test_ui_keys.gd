@@ -1,18 +1,29 @@
 extends GutTest
 # 화면 글자 표(i18n/ui.csv) 검사 — Task 6~8 이 화면을 키로 바꿀 때마다 계속 통과해야 한다.
 #
-# DONE_FILES 에 파일을 더하는 법: 화면 스크립트를 키(tr("UI_…"))로 다 바꿨으면 그 .gd 경로
-# (예: "res://Scripts/ui/title_screen.gd")를 아래 배열에 한 줄 추가한다. 그러면
-# test_no_hangul_in_player_text 가 그 파일에서 주석·로그 줄이 아닌 한글 따옴표 글자를 실패로 본다.
+# DONE_FILES / DONE_SCENES 에 파일을 더하는 법: 화면 스크립트(.gd)나 씬(.tscn)을 키("UI_…")로 다 바꿨으면
+# 그 경로(예: "res://Scripts/ui/title_screen.gd")를 아래 배열에 한 줄 추가한다. 그러면
+# test_no_hangul_in_player_text / _scenes 가 그 파일에서 주석·로그 줄이 아닌 한글 따옴표 글자를 실패로 본다.
+# 일부러 남기는 줄은 그 줄 끝에 `# i18n-ignore` 를 단다(.gd 만).
 
 const UI_CSV := "res://i18n/ui.csv"
-const KEY_PATTERN := "UI_[A-Z0-9_]+"
+## 키 글자 하나(따옴표로 감싼 리터럴 전체가 이 모양이어야 함 — "UI_SORT_" + id 같은 접두어는 안 걸림)
+const KEY_LITERAL := "\"(UI_[A-Z0-9]+(?:_[A-Z0-9]+)*)\""
+## csv 에 적을 수 있는 키 모양
+const KEY_FORMAT := "^UI_[A-Z0-9]+(_[A-Z0-9]+)+$"
+## 키 리터럴을 찾지 않는 최상위 폴더
+const SKIP_DIRS := ["addons", "tests", "docs", "i18n", "Art", "Art_src"]
 ## 키로 다 바꾼 화면 스크립트 (처음엔 비어 있음)
 const DONE_FILES: Array[String] = []
+## 키로 다 바꾼 화면 씬 (처음엔 비어 있음)
+const DONE_SCENES: Array[String] = []
 
-# ui.csv 읽기 → {키: {"ko": .., "en": ..}}
+var _duplicates: PackedStringArray = []
+
+# ui.csv 읽기 → {키: {"ko": .., "en": ..}}, 겹친 키는 _duplicates 에
 func _load_table() -> Dictionary:
 	var rows := {}
+	_duplicates = PackedStringArray()
 	var file := FileAccess.open(UI_CSV, FileAccess.READ)
 	if file == null:
 		return rows
@@ -24,115 +35,184 @@ func _load_table() -> Dictionary:
 		var d := {}
 		for i in range(1, mini(header.size(), row.size())):
 			d[header[i].strip_edges()] = row[i]
-		rows[row[0].strip_edges()] = d
+		var key := row[0].strip_edges()
+		if rows.has(key):
+			_duplicates.append(key)
+		rows[key] = d
 	return rows
 
-func _files(dir_path: String, ext: String) -> PackedStringArray:
+# 폴더 아래 지정한 확장자 파일 전부 (재귀)
+func _files(dir_path: String, exts: Array) -> PackedStringArray:
 	var out := PackedStringArray()
 	var dir := DirAccess.open(dir_path)
 	if dir == null:
 		return out
 	for f in dir.get_files():
-		if f.get_extension() == ext:
+		if exts.has(f.get_extension()):
 			out.append(dir_path.path_join(f))
 	for sub in dir.get_directories():
-		out.append_array(_files(dir_path.path_join(sub), ext))
+		out.append_array(_files(dir_path.path_join(sub), exts))
 	return out
 
 func _read(path: String) -> String:
 	var f := FileAccess.open(path, FileAccess.READ)
 	return f.get_as_text() if f else ""
 
-# 스크립트에서 tr("UI_…") / tr(&"UI_…") 키 모으기 → {키: 출처}
-func _script_keys() -> Dictionary:
+# 프로젝트(res://) 전체의 .gd/.tscn/.tres 에서 키 리터럴 모으기 → {키: 출처}
+func _used_keys() -> Dictionary:
 	var re := RegEx.new()
-	re.compile("\\btr\\(\\s*&?\"(" + KEY_PATTERN + ")\"")
+	re.compile(KEY_LITERAL)
 	var found := {}
-	for p in _files("res://Scripts", "gd"):
-		for m in re.search_all(_read(p)):
-			found[m.get_string(1)] = p
+	var root := DirAccess.open("res://")
+	for d in root.get_directories():
+		if d.begins_with(".") or SKIP_DIRS.has(d):
+			continue
+		for p in _files("res://" + d, ["gd", "tscn", "tres"]):
+			for m in re.search_all(_read(p)):
+				found[m.get_string(1)] = p
 	return found
 
-# 씬에서 text/tooltip_text/placeholder_text = "UI_…" 키 모으기
-func _scene_keys() -> Dictionary:
+# 키 리터럴을 가진 씬 노드에 auto_translate_mode = 2(끔)가 있으면 그 노드 이름들
+func _autotranslate_off(text: String) -> PackedStringArray:
 	var re := RegEx.new()
-	re.compile("(?m)^(?:text|tooltip_text|placeholder_text)\\s*=\\s*\"(" + KEY_PATTERN + ")\"")
-	var found := {}
-	for p in _files("res://Scenes", "tscn"):
-		for m in re.search_all(_read(p)):
-			found[m.get_string(1)] = p
-	return found
+	re.compile(KEY_LITERAL)
+	var bad := PackedStringArray()
+	for block in text.split("\n[node "):
+		if re.search(block) != null and block.contains("auto_translate_mode = 2"):
+			bad.append(block.get_slice("\n", 0))
+	return bad
 
 func test_all_used_keys_exist():
 	var table := _load_table()
-	var used := _script_keys()
-	used.merge(_scene_keys())
+	var used := _used_keys()
 	assert_gt(table.size(), 0, "ui.csv 가 비어 있음")
 	for k in used:
 		assert_true(table.has(k), "%s 가 ui.csv 에 없음 (%s)" % [k, used[k]])
 
+func test_keys_well_formed_and_unique():
+	var table := _load_table()
+	var re := RegEx.new()
+	re.compile(KEY_FORMAT)
+	for k in table:
+		assert_not_null(re.search(k), "키 모양이 UI_<영역>_<이름> 이 아님: %s" % k)
+	assert_eq(_duplicates, PackedStringArray(), "ui.csv 에 겹친 키가 있음")
+
 func test_ko_never_blank():
 	var table := _load_table()
-	assert_gt(table.size(), 0, "ui.csv 가 비어 있음")
 	for k in table:
 		assert_ne(str(table[k].get("ko", "")).strip_edges(), "", "%s 의 ko 가 비어 있음" % k)
 
-# 자리 표시자 종류별 개수: %d %s %.2f 류, {이름}
+func test_scenes_keep_auto_translate():
+	for p in _files("res://Scenes", ["tscn"]):
+		var bad := _autotranslate_off(_read(p))
+		assert_eq(bad, PackedStringArray(), "%s: 키 글자가 있는 노드에 auto_translate_mode = 2 (번역 꺼짐)" % p)
+
+# 자리 표시자 종류별 개수: %d %s %.2f 류(공백 플래그 없음 — "50% done" 은 아님), {이름}
 func _placeholders(text: String) -> Dictionary:
 	var counts := {}
 	var re := RegEx.new()
-	re.compile("%[-+ 0#]*\\d*(?:\\.\\d+)?[dsfxXc]|\\{[^{}]+\\}")
+	re.compile("%[-+0#]*\\d*(?:\\.\\d+)?[dsfxXc]|\\{[^{}]+\\}")
 	for m in re.search_all(text.replace("%%", "")):
 		var t := m.get_string()
 		counts[t] = int(counts.get(t, 0)) + 1
 	return counts
 
+func _percent_count(text: String) -> int:
+	var n := 0
+	var ph := _placeholders(text)
+	for k in ph:
+		if k.begins_with("%"):
+			n += int(ph[k])
+	return n
+
 func test_placeholders_match():
 	var table := _load_table()
 	for k in table:
+		var ko := str(table[k].get("ko", ""))
 		var en := str(table[k].get("en", ""))
+		# 어순이 언어마다 달라 % 는 한 줄에 하나만, 둘 이상이면 {이름} 을 쓴다
+		assert_lt(_percent_count(ko), 2, "%s: ko 에 %% 자리 표시자가 둘 이상 — {이름} 을 쓸 것" % k)
+		assert_lt(_percent_count(en), 2, "%s: en 에 %% 자리 표시자가 둘 이상 — {이름} 을 쓸 것" % k)
 		if en.strip_edges() == "":
 			continue
-		var ko := str(table[k].get("ko", ""))
 		assert_eq(_placeholders(en), _placeholders(ko), "%s: ko/en 자리 표시자가 다름" % k)
 
 func test_placeholder_counter():
 	assert_eq(_placeholders("%d명 %s %.1f {name} {name} 100%%"), {"%d": 1, "%s": 1, "%.1f": 1, "{name}": 2})
+	assert_eq(_placeholders("50% done, 3% 완료"), {})
+	assert_eq(_percent_count("%d and %s"), 2)
 
-# 따옴표 안 한글이 있는 줄인지 (주석·로그·assert 줄은 제외)
-func _is_player_hangul(line: String) -> bool:
-	var t := line.strip_edges()
-	if t.begins_with("#"):
-		return false
-	for skip in ["push_warning(", "push_error(", "print(", "printerr(", "assert("]:
-		if t.contains(skip):
-			return false
-	# 줄 끝 주석 제거(문자열 안 # 은 드물어 단순 처리 대신 따옴표 밖 # 만 자름)
+# 따옴표 밖 # 주석을 자른 줄 (따옴표 안 \" 같은 이스케이프는 건너뜀)
+func _strip_comment(t: String) -> String:
 	var in_q := ""
-	var cut := t.length()
-	for i in t.length():
+	var i := 0
+	while i < t.length():
 		var c := t[i]
+		if c == "\\":
+			i += 2
+			continue
 		if in_q != "":
-			if c == "\\":
-				continue
 			if c == in_q:
 				in_q = ""
 		elif c == "\"" or c == "'":
 			in_q = c
 		elif c == "#":
-			cut = i
-			break
-	t = t.substr(0, cut)
+			return t.substr(0, i)
+		i += 1
+	return t
+
+# 따옴표 안 한글이 있는 줄인지 (주석·로그·assert·i18n-ignore 줄은 제외)
+func _is_player_hangul(line: String) -> bool:
+	if line.contains("# i18n-ignore"):
+		return false
+	var t := line.strip_edges()
+	if t.begins_with("#"):
+		return false
+	var skip := RegEx.new()
+	skip.compile("\\b(push_warning|push_error|print|printerr|assert)\\(")
+	if skip.search(t) != null:
+		return false
+	t = _strip_comment(t)
 	var re := RegEx.new()
-	re.compile("\"[^\"]*[\\x{AC00}-\\x{D7A3}][^\"]*\"|'[^']*[\\x{AC00}-\\x{D7A3}][^']*'")
+	re.compile("\"(?:[^\"\\\\]|\\\\.)*[\\x{AC00}-\\x{D7A3}](?:[^\"\\\\]|\\\\.)*\"|'(?:[^'\\\\]|\\\\.)*[\\x{AC00}-\\x{D7A3}](?:[^'\\\\]|\\\\.)*'")
 	return re.search(t) != null
 
 func test_hangul_detector():
 	assert_true(_is_player_hangul('label.text = "시작"'))
+	assert_true(_is_player_hangul('label.text = "그는 \\"왕\\" 이다" # 끝'))
 	assert_false(_is_player_hangul('## 시작 버튼 "글"'))
 	assert_false(_is_player_hangul('push_warning("실패")'))
+	assert_false(_is_player_hangul('assert(x, "실패")'))
+	assert_true(_is_player_hangul('my_print("시작")'))
 	assert_false(_is_player_hangul('var x = 1 # "한글"'))
+	assert_false(_is_player_hangul('var x = "\\"" # "한글"'))
+	assert_false(_is_player_hangul('x = "한글" # i18n-ignore'))
 	assert_false(_is_player_hangul('label.text = tr("UI_A")'))
+
+# .tscn 은 따옴표 안 한글이 있는 속성 줄([ 로 시작하는 헤더·; 주석 제외)
+func _is_scene_hangul(line: String) -> bool:
+	var t := line.strip_edges()
+	if t.begins_with("[") or t.begins_with(";"):
+		return false
+	var re := RegEx.new()
+	re.compile("\"(?:[^\"\\\\]|\\\\.)*[\\x{AC00}-\\x{D7A3}](?:[^\"\\\\]|\\\\.)*\"")
+	return re.search(t) != null
+
+func test_scene_detector():
+	assert_true(_is_scene_hangul('text = "시작"'))
+	assert_true(_is_scene_hangul('popup/item_0/text = "창"'))
+	assert_false(_is_scene_hangul('[node name="한글" type="Label"]'))
+	assert_false(_is_scene_hangul('text = "UI_A_B"'))
+
+func test_autotranslate_detector():
+	var scene := '[node name="A" type="Label"]\ntext = "UI_A_B"\nauto_translate_mode = 2\n\n[node name="B" type="Label"]\ntext = "UI_A_B"\n'
+	assert_eq(_autotranslate_off(scene), PackedStringArray(['[node name="A" type="Label"]']))
+	assert_eq(_autotranslate_off('[node name="C"]\ntext = "Hi"\nauto_translate_mode = 2\n'), PackedStringArray())
+
+func test_done_lists_exist():
+	pass_test("DONE 목록 %d 개 확인" % (DONE_FILES.size() + DONE_SCENES.size()))
+	for p in DONE_FILES + DONE_SCENES:
+		assert_true(FileAccess.file_exists(p), "DONE 목록의 파일이 없음: %s" % p)
 
 func test_no_hangul_in_player_text():
 	for p in DONE_FILES:
@@ -142,3 +222,12 @@ func test_no_hangul_in_player_text():
 			if _is_player_hangul(line):
 				fail_test("%s:%d 화면 글자가 한글로 박혀 있음 — %s" % [p, n, line.strip_edges()])
 	pass_test("DONE_FILES %d 개 검사" % DONE_FILES.size())
+
+func test_no_hangul_in_scenes():
+	for p in DONE_SCENES:
+		var n := 0
+		for line in _read(p).split("\n"):
+			n += 1
+			if _is_scene_hangul(line):
+				fail_test("%s:%d 씬에 글자가 한글로 박혀 있음 — %s" % [p, n, line.strip_edges()])
+	pass_test("DONE_SCENES %d 개 검사" % DONE_SCENES.size())
