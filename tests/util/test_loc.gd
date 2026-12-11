@@ -80,3 +80,8 @@ func test_pick_ko_region_locale() -> void:
 func test_pick_list_skips_non_dictionary() -> void:
 	TranslationServer.set_locale("en")
 	assert_eq(Loc.pick_list([{"en": "A"}, "oops", null]), PackedStringArray(["A", "", ""]))
+
+
+func test_pick_string_name_value() -> void:
+	TranslationServer.set_locale("en")
+	assert_eq(Loc.pick({"ko": &"방어"}), "방어")

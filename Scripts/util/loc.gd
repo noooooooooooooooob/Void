@@ -49,7 +49,7 @@ static func make(ko: String, en: String = "") -> Dictionary:
 ## 묶음에서 진짜 문자열만 꺼낸다 (null 등 다른 타입은 "" — str(null) 이 "<null>" 이 되는 것을 막음).
 static func _text_of(texts: Dictionary, key: String) -> String:
 	var value: Variant = texts.get(key)
-	return value if value is String else ""
+	return String(value) if value is String or value is StringName else ""
 
 
 ## 길이 `length` 의 가짜 글 "⟦...⟧" (괄호 포함 최소 4글자).
