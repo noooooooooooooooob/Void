@@ -12,7 +12,7 @@ UI_TITLE_MENU_LOAD,메인 메뉴,불러오기,Load
 UI_TITLE_MENU_CREDITS,메인 메뉴,제작진,Credits
 UI_TITLE_MENU_QUIT,메인 메뉴,종료,Quit
 UI_TITLE_SAVE_CAPTION,최근 저장 카드 머리,LAST SAVE  ·  최근 기록,LAST SAVE
-UI_TITLE_SAVE_DAY,최근 저장 카드 날짜 (자리 글),DAY 03  ·  오후,AFTERNOON
+UI_TITLE_SAVE_DAY,최근 저장 카드 날짜 (자리 글),DAY 03  ·  오후,DAY 03  ·  AFTERNOON
 UI_TITLE_SAVE_PENDING,최근 저장 카드 내용,저장 기능 준비 중,Saving is coming soon
 UI_TITLE_HINT,메뉴 아래 키 안내,ENTER  선택      ↑ ↓  이동      ESC  뒤로,ENTER  Select      ↑ ↓  Move      ESC  Back
 UI_SETTINGS_MODE_LABEL,설정 창 줄 이름,화면 모드,Display Mode

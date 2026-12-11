@@ -220,7 +220,6 @@ theme_override_fonts/font = ExtResource("9_6wkoc")
 theme_override_font_sizes/font_size = 16
 text = "PRESS ANY KEY"
 horizontal_alignment = 1
-script = ExtResource("11_g1h17")
 
 [node name="Ko" type="Label" parent="PressAnyKey" unique_id=1380901797]
 layout_mode = 0
@@ -231,6 +230,7 @@ theme_type_variation = &"StatusText"
 theme_override_colors/font_color = Color(0.65882355, 0.5686275, 0.41568628, 1)
 text = "UI_TITLE_PRESS_ANY_KEY"
 horizontal_alignment = 1
+script = ExtResource("11_g1h17")
 
 [node name="Menu" type="VBoxContainer" parent="." unique_id=618770792]
 unique_name_in_owner = true
