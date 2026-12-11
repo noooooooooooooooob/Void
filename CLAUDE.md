@@ -155,6 +155,16 @@
 - **전투 기록** (2026-12-10, 설계 `docs/superpowers/specs/2026-12-10-battle-history-design.md`): 카드 사용·피해는 `Battle.history`(`BattleHistory`, 라운드 번호 포함)에 이벤트 전에 적는다. "이번 라운드/전투에 ~했나" 조건은 유닛에 변수를 늘리지 말고 여기에 질문 함수를 더한다
 - **상태로 생긴 피해(출혈 등)는 아무도 준 것이 아님**: 건 유닛은 기억만 하고(필터용), 스태미너 회복·치명 없음 (2026-11-04)
 
+### 컷신·대사 (2026-12-11, 설계 `docs/superpowers/specs/2026-12-11-cutscene-dialogue-design.md`)
+- **대사 표** `dialogue/<이름>.csv`, 열 = `keys,_speaker,_expression,_memo,ko,en`. `_` 로 시작하는 열은 Godot 번역이 무시하고 우리 표 읽기(`DialogueTable`)가 씀 (말하는 사람 id·표정·메모). 이름은 `dialogue/names.csv` (`NAME_HERO` 등)
+- 새 CSV 는 가져오기 후 생긴 `.translation` 을 project.godot 번역 목록(`internationalization/locale/translations`)에 등록. **en 열이 비어 있으면 Godot 이 `.en.translation` 을 만들지 않음** — 영어를 채운 뒤 다시 가져오기 하고 en 파일도 등록 (씬 1 은 지금 ko 만 등록)
+- 언어: `ko`·`en` (`GameSettings.LANGUAGES`, `GameSettings.locale` 저장 `user://settings.cfg` [language]). 번역이 비면 **fallback ko**, 칸이 비면 경고(`Cutscene.last_warning`). 언어 줄은 **타이틀 설정 창에만** (`SettingsPanel.show_language`, 사무소·전투 설정엔 없음)
+- **컷신 씬 만드는 법** (`Scripts/cutscenes/`): 루트 `Cutscene`(`dialogue_csv`·`next_scene`) / 배우 `CutsceneActor`(`speaker_id`·`bubble_offset` 기본 (0, −150)) / `%AnimationPlayer` 의 애니메이션 `play` / `%BubbleLayer`(CanvasLayer) / `play` 에 Call Method 트랙 `say(키)`. 트랙 순서는 상관없음 (재생기가 멈춤을 다음 프레임으로 미루고, 같은 프레임의 say 는 줄 세움). 끝나면 `finished` → `next_scene`
+- **SpeakerData** `dialogue/speakers/<id>.tres` (`name_key`·`portraits`): portraits 가 비면 일반 말풍선, 있으면 일러스트 말풍선(표정 키로 고름)
+- **말풍선** (`Scenes/ui/speech_bubble/`): 한 글자씩 찍힘. 클릭·스페이스·엔터 = 찍는 중이면 끝까지 보임, 다 찍혔으면 다음 (▼ 표시). 배우 머리 위, 화면 밖으로 안 나가게 맞춤
+- **씬 1 고아원** `Scenes/cutscenes/scene_01_orphanage.tscn` (`dialogue/scene_01.csv`, 노션 대본 22줄 S01_001~022), 임시 그림, 끝나면 사무소. **아직 게임 흐름에 연결 안 됨** (진입 경로는 나중)
+- **내보내기 프리셋을 만들 때 include filter 에 `*.csv` 추가** (dialogue 표 읽기용 — 아직 프리셋 없음. 빠뜨리면 `_speaker` 열을 못 읽어 말하는 사람이 id 로, 일반 말풍선으로 나옴)
+
 ### 아직 미구현/미정 (구현 전 확인 필요)
 키워드(버리기·연결 등), 덱 장수 제한, 2층 이상·공허 깊이, 이벤트/휴식 효과, 엘리트 적 구성·보상, 장비 강화, 궁극기 게이지, 패시브, 흐트러짐 게이지, 친밀도·협공, 장비 숙련도·등급(노말→레어→유니크→유물)
 
@@ -169,10 +179,12 @@ res://
     shop/        #   상점 진열·거래 로직, 상점 설정
     stage/       #   의뢰 진행 (지도, StageRun, 공허 조각 지갑)
     ui/          #   화면 스크립트 (card_view, card_gallery …)
+    cutscenes/   #   컷신 재생기·배우·대사 표·화자 데이터
   cards/         # 카드 데이터 .tres (data/<덱>/, keywords/, art/) — 카드 가져오기로 생성
   statuses/      # 상태(data/)·장비(equipment/)·상태 전투 이펙트 SpriteFrames(effects/) .tres
   items/         # 소비 아이템 .tres (consumables/)
   shop/          # 상점 설정 .tres (shop_data.tres)
+  dialogue/      # 대사 CSV(+가져온 .translation)·화자 데이터(speakers/)
   battles/       # 전투 데이터 .tres (test_battle, boss_battle)
   entities/      # 캐릭터·적 데이터 .tres (units/)
   Scenes/        # 모든 씬 .tscn — 안은 Scripts/ 와 같은 기능별 폴더 (ui/battle_screen/, ui/card_view/ …)
