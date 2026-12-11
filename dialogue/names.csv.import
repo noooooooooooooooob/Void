@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dac573xokt225"
+
+[deps]
+
+files=["res://dialogue/names.ko.translation", "res://dialogue/names.en.translation"]
+
+source_file="res://dialogue/names.csv"
+dest_files=["res://dialogue/names.ko.translation", "res://dialogue/names.en.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

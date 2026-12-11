@@ -59,6 +59,11 @@ toggle_bag={
 ]
 }
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://dialogue/names.en.translation", "res://dialogue/names.ko.translation")
+locale/fallback="ko"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
