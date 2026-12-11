@@ -123,14 +123,33 @@ func test_finished_when_animation_ends() -> void:
 	await wait_for_signal(_cs.finished, 2.0)
 	assert_signal_emitted(_cs, "finished")
 
-func test_say_at_animation_end_still_finishes() -> void:
-	_build(0.05)
+# 진짜 Call Method 트랙: 0.1·0.2 초와 끝(0.3 초)에 say
+func _add_say_track(keys: Array) -> void:
+	var anim: Animation = _cs.get_node("%AnimationPlayer").get_animation(Cutscene.ANIM)
+	var t := anim.add_track(Animation.TYPE_METHOD)
+	anim.track_set_path(t, NodePath("."))
+	for k in keys:
+		anim.track_insert_key(t, k[0], {"method": "say", "args": [k[1]]})
+
+func test_method_track_say_keys_fire_once_and_finish_once() -> void:
+	_build(0.3)
+	_add_say_track([[0.1, "L1"], [0.2, "L4"], [0.3, "L1"]])
+	_cs._player.stop()
+	_cs._player.play(Cutscene.ANIM)
+	var layer: Node = _cs.get_node("%BubbleLayer")
 	watch_signals(_cs)
-	_cs.say("L1")
-	# 애니메이션이 말하는 동안 끝에 닿아도 입력 전엔 끝나지 않고, 입력 뒤에 끝난다
-	await get_tree().create_timer(0.2).timeout
-	assert_signal_not_emitted(_cs, "finished")
-	_cs.advance()
-	_cs.advance()
-	await wait_for_signal(_cs.finished, 1.0)
-	assert_signal_emitted(_cs, "finished")
+	var steps := 0
+	var spoken := 0
+	# 프레임을 돌리며 말풍선이 뜨면 한 줄씩 넘긴다 (각 say 는 한 번만)
+	while steps < 200 and get_signal_emit_count(_cs, "finished") == 0:
+		await get_tree().process_frame
+		steps += 1
+		assert_lte(layer.get_child_count(), 2, "말풍선은 한 번에 하나(닫힌 것은 지연 삭제)")
+		if _cs.is_waiting():
+			spoken += 1
+			_cs.advance()
+			_cs.advance()
+	await get_tree().process_frame
+	assert_eq(spoken, 3, "say 키 3개가 각각 한 번씩")
+	assert_signal_emit_count(_cs, "finished", 1)
+	assert_eq(layer.get_child_count(), 0, "끝나면 말풍선 없음")

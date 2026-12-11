@@ -30,12 +30,16 @@ var _bubble: SpeechBubble
 var _waiting := false
 # 말하는 동안 애니메이션이 끝에 닿았으면 재개할 때 바로 끝낸다
 var _anim_done := false
+# finished 는 컷신당 한 번만 (끝 시각의 say 와 animation_finished 순서가 어긋나도)
+var _finished_emitted := false
 
 @onready var _player: AnimationPlayer = %AnimationPlayer
 @onready var _layer: CanvasLayer = %BubbleLayer
 
 func _ready() -> void:
 	_table = DialogueTable.load_csv(dialogue_csv)
+	# Call Method 키가 끝 신호보다 늦게 도는 일이 없게, 씬 설정과 무관하게 즉시 호출로 고정
+	_player.callback_mode_method = AnimationMixer.ANIMATION_CALLBACK_MODE_METHOD_IMMEDIATE
 	_player.animation_finished.connect(_on_animation_finished)
 	_player.play(ANIM)
 
@@ -99,6 +103,9 @@ func _on_animation_finished(_anim_name: StringName) -> void:
 	_finish()
 
 func _finish() -> void:
+	if _finished_emitted:
+		return
+	_finished_emitted = true
 	_anim_done = false
 	finished.emit()
 	if next_scene != "":
