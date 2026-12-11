@@ -64,3 +64,19 @@ func test_pseudo_off_in_ko() -> void:
 	TranslationServer.set_locale("ko")
 	Loc.pseudo = true
 	assert_eq(Loc.pick({"ko": "방어"}), "방어")
+
+
+func test_pick_null_counts_as_missing() -> void:
+	TranslationServer.set_locale("en")
+	assert_eq(Loc.pick({"ko": "방어", "en": null}), "방어")
+	assert_eq(Loc.pick({"ko": null, "en": null}), "")
+
+
+func test_pick_ko_region_locale() -> void:
+	TranslationServer.set_locale("ko_KR")
+	assert_eq(Loc.pick({"ko": "방어", "en": "Defend"}), "방어")
+
+
+func test_pick_list_skips_non_dictionary() -> void:
+	TranslationServer.set_locale("en")
+	assert_eq(Loc.pick_list([{"en": "A"}, "oops", null]), PackedStringArray(["A", "", ""]))

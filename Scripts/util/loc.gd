@@ -17,10 +17,10 @@ static func pick(texts: Dictionary) -> String:
 	var locale := TranslationServer.get_locale()
 	var keys: Array[String] = [locale, locale.substr(0, 2)]
 	for key in keys:
-		var text := str(texts.get(key, ""))
+		var text := _text_of(texts, key)
 		if text != "":
 			return text
-	var ko := str(texts.get("ko", ""))
+	var ko := _text_of(texts, "ko")
 	# 한국어가 아닌 언어에서 번역이 빠졌으면 pseudo 모드에서 눈에 띄는 가짜 글로 바꾼다
 	if pseudo and ko != "" and locale.substr(0, 2) != "ko":
 		return _pseudo_text(ko.length() * 2)
@@ -31,7 +31,8 @@ static func pick(texts: Dictionary) -> String:
 static func pick_list(items: Array) -> PackedStringArray:
 	var out := PackedStringArray()
 	for item in items:
-		out.append(pick(item))
+		# 묶음(Dictionary)이 아닌 원소는 빈 글로 친다
+		out.append(pick(item) if item is Dictionary else "")
 	return out
 
 
@@ -43,6 +44,12 @@ static func make(ko: String, en: String = "") -> Dictionary:
 	if en != "":
 		out["en"] = en
 	return out
+
+
+## 묶음에서 진짜 문자열만 꺼낸다 (null 등 다른 타입은 "" — str(null) 이 "<null>" 이 되는 것을 막음).
+static func _text_of(texts: Dictionary, key: String) -> String:
+	var value: Variant = texts.get(key)
+	return value if value is String else ""
 
 
 ## 길이 `length` 의 가짜 글 "⟦...⟧" (괄호 포함 최소 4글자).
