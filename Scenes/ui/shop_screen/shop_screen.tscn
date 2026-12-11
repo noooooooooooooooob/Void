@@ -45,7 +45,7 @@ layout_mode = 2
 [node name="TitleLabel" type="Label" parent="Margin/Main/Header" unique_id=1678591908]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
-text = "상점"
+text = "UI_SHOP_TITLE"
 
 [node name="Spacer" type="Control" parent="Margin/Main/Header" unique_id=1716558221]
 layout_mode = 2
@@ -55,12 +55,12 @@ size_flags_horizontal = 3
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "공허 조각 0"
+text = "Void Shards 0"
 
 [node name="CardsLabel" type="Label" parent="Margin/Main" unique_id=912258458]
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
-text = "카드"
+text = "UI_SHOP_CARDS"
 
 [node name="CardRow" type="HBoxContainer" parent="Margin/Main" unique_id=1376962342]
 unique_name_in_owner = true
@@ -70,7 +70,7 @@ theme_override_constants/separation = 16
 [node name="ItemsLabel" type="Label" parent="Margin/Main" unique_id=92340666]
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
-text = "소비 아이템"
+text = "UI_SHOP_ITEMS"
 
 [node name="ItemRow" type="HBoxContainer" parent="Margin/Main" unique_id=1418457498]
 unique_name_in_owner = true
@@ -86,14 +86,14 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 64)
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
-text = "카드 제거"
+text = "Remove Card"
 
 [node name="UpgradeButton" type="Button" parent="Margin/Main/Services" unique_id=1515597463]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 64)
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
-text = "카드 강화"
+text = "Upgrade Card"
 
 [node name="Spacer" type="Control" parent="Margin/Main/Services" unique_id=47573815]
 layout_mode = 2
@@ -104,7 +104,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 64)
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
-text = "나가기"
+text = "UI_SHOP_LEAVE"
 
 [node name="BagPanel" parent="Margin/Main" unique_id=1869143465 instance=ExtResource("3_ww6sw")]
 unique_name_in_owner = true
@@ -134,7 +134,7 @@ theme_override_constants/separation = 16
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "제거할 카드를 고르세요"
+text = "Choose a card"
 
 [node name="UnitTabs" type="HBoxContainer" parent="DeckPanel/Margin/Box" unique_id=1041034483]
 unique_name_in_owner = true
@@ -147,7 +147,7 @@ custom_minimum_size = Vector2(180, 52)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 toggle_mode = true
-text = "파티원"
+text = "UI_SHOP_PARTY"
 
 [node name="Scroll" type="ScrollContainer" parent="DeckPanel/Margin/Box" unique_id=372421432]
 layout_mode = 2
@@ -166,7 +166,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 60)
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
-text = "취소"
+text = "UI_COMMON_CANCEL"
 
 [node name="UpgradePanel" type="PanelContainer" parent="." unique_id=1085286110]
 unique_name_in_owner = true
@@ -191,7 +191,7 @@ alignment = 1
 [node name="UpgradeTitle" type="Label" parent="UpgradePanel/Margin/Box" unique_id=1564149483]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "강화 카드를 고르세요"
+text = "UI_SHOP_PICK_UPGRADE_TO"
 horizontal_alignment = 1
 
 [node name="UpgradeRow" type="HBoxContainer" parent="UpgradePanel/Margin/Box" unique_id=1930263993]
@@ -206,4 +206,4 @@ custom_minimum_size = Vector2(240, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 26
-text = "취소"
+text = "UI_COMMON_CANCEL"

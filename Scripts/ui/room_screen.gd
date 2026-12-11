@@ -26,21 +26,20 @@ func _ready() -> void:
 	# 방 종류마다 글자와 보일 버튼을 바꾼다
 	match room:
 		StageRun.Room.EVENT:
-			_title.text = "이벤트"
-			_body.text = "무언가 일어났다. 어떻게 할까?\n(아직 선택지 효과는 없다)"
+			_title.text = tr("UI_ROOM_EVENT")
+			_body.text = tr("UI_ROOM_EVENT_BODY")
 			_show_buttons(true, false)
 			_choice_a.grab_focus()
 		StageRun.Room.REST:
-			_title.text = "휴식"
-			_body.text = "잠시 숨을 돌린다.
-(아직 휴식 효과는 없다)"
-			_next.text = "다음"
+			_title.text = tr("UI_ROOM_REST")
+			_body.text = tr("UI_ROOM_REST_BODY")
+			_next.text = tr("UI_ROOM_NEXT")
 			_show_buttons(false, true)
 			_next.grab_focus()
 		StageRun.Room.CLEAR:
-			_title.text = "의뢰 성공"
-			_body.text = "보스를 쓰러뜨렸다."
-			_next.text = "처음으로"
+			_title.text = tr("UI_ROOM_CLEAR")
+			_body.text = tr("UI_ROOM_CLEAR_BODY")
+			_next.text = tr("UI_ROOM_RESTART")
 			_show_buttons(false, true)
 			_next.grab_focus()
 

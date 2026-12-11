@@ -21,7 +21,7 @@ const CATEGORY_COLORS := {
 	"enemy": Color("111014"),    # 적 전용: 검정
 }
 ## 공격 종류(CardData.attack_type) → 배지 글자 (근접/원거리/아군/자신)
-const ATTACK_BADGES := {"melee": "근", "ranged": "원", "ally": "아", "self": "자"}
+const ATTACK_BADGE_KEYS := {"melee": "UI_CARD_BADGE_MELEE", "ranged": "UI_CARD_BADGE_RANGED", "ally": "UI_CARD_BADGE_ALLY", "self": "UI_CARD_BADGE_SELF"}
 ## 범위 미니 격자에서 범위가 아닌 칸의 색
 const CELL_OFF := Color("d3cfdc")
 ## 범위 격자의 반지름. 5×5 격자 = 기준 칸에서 −2..2.
@@ -30,7 +30,7 @@ const AREA_RADIUS := 2
 ## 키워드 데이터(KeywordData .tres)가 있는 폴더. 카드에는 키워드 id 만 있어서 여기서 이름·설명을 찾는다.
 @export var keyword_dir := "res://cards/keywords"
 
-@export_group("강화 버전 모양")
+@export_group("강화 버전 모양")  # i18n-ignore 에디터 인스펙터 묶음 이름
 ## 강화 버전 카드의 바탕색 (기본 카드는 씬의 바탕색 그대로)
 @export var upgraded_bg := Color("f6e6b4")
 ## 강화 버전 카드 둘레 광채 색
@@ -111,10 +111,10 @@ func set_card(c: CardData) -> void:
 	style.shadow_size = upgraded_glow_size if up else 0
 
 	# 2. 글자
-	name_label.text = c.loc_name() if not c.loc_name().is_empty() else "이름 없음"
+	name_label.text = c.loc_name() if not c.loc_name().is_empty() else tr("UI_COMMON_UNNAMED")
 	sp_label.text = str(c.sp)
 	description_label.text = c.loc_description()
-	attack_badge.text = ATTACK_BADGES.get(c.attack_type, "?")
+	attack_badge.text = tr(ATTACK_BADGE_KEYS[c.attack_type]) if ATTACK_BADGE_KEYS.has(c.attack_type) else "?"
 
 	# 3. 범위 미니 격자: 범위가 비어 있으면 단일 대상(기준 칸만).
 	#    칸 순서 i → 좌표 (열 i%5, 행 i/5) 에서 반지름을 빼서 −2..2 로.
@@ -201,7 +201,7 @@ func show_keyword_tooltip() -> void:
 		var entry := template.duplicate()
 		entry.visible = true
 		entry.get_node("KeywordTitle").text = kw.loc_name()
-		entry.get_node("KeywordBody").text = kw.loc_description() if not kw.loc_description().is_empty() else "설명 없음"
+		entry.get_node("KeywordBody").text = kw.loc_description() if not kw.loc_description().is_empty() else tr("UI_CARD_NO_DESC")
 		_tooltip_box.add_child(entry)
 
 	# 2. 내용에 맞게 크기를 다시 계산한다.

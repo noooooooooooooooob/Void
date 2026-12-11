@@ -32,14 +32,14 @@ alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 64
-text = "이벤트"
+text = "UI_ROOM_EVENT"
 horizontal_alignment = 1
 
 [node name="BodyLabel" type="Label" parent="Box" unique_id=204531469]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
-text = "무언가 일어났다."
+text = "UI_ROOM_EVENT_BODY"
 horizontal_alignment = 1
 
 [node name="ChoiceA" type="Button" parent="Box" unique_id=15421881]
@@ -47,18 +47,18 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(360, 64)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
-text = "A 선택지"
+text = "UI_ROOM_CHOICE_A"
 
 [node name="ChoiceB" type="Button" parent="Box" unique_id=670871155]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(360, 64)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
-text = "B 선택지"
+text = "UI_ROOM_CHOICE_B"
 
 [node name="NextButton" type="Button" parent="Box" unique_id=961561099]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(360, 64)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
-text = "다음"
+text = "UI_ROOM_NEXT"

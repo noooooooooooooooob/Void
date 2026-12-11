@@ -14,7 +14,7 @@ signal clicked(view: StageNodeView)
 enum State { LOCKED, CHOICE, SELECTED, CURRENT, CLEARED }
 
 ## 종류별 화면 이름. 순서 = StageNode.Kind (시작, 전투, 이벤트, 상점, 보스, 휴식, 엘리트)
-const KIND_NAMES := ["시작", "전투", "이벤트", "상점", "보스", "휴식", "엘리트"]
+const KIND_KEYS := ["UI_STAGE_KIND_START", "UI_STAGE_KIND_BATTLE", "UI_STAGE_KIND_EVENT", "UI_STAGE_KIND_SHOP", "UI_STAGE_KIND_BOSS", "UI_STAGE_KIND_REST", "UI_STAGE_KIND_ELITE"]
 
 ## 종류별 도장 색 (v7 잉크·밀랍 톤). 순서 = StageNode.Kind (시작, 전투, 이벤트, 상점, 보스, 휴식, 엘리트). 인스펙터에서 바꿀 수 있다
 @export var kind_colors: Array[Color] = [
@@ -50,7 +50,7 @@ func set_node(p_node: StageNode) -> void:
 	var style := (_body.get_theme_stylebox("panel") as StyleBoxFlat).duplicate() as StyleBoxFlat
 	style.bg_color = kind_colors[node.kind]
 	_body.add_theme_stylebox_override("panel", style)
-	_label.text = KIND_NAMES[node.kind]
+	_label.text = tr(KIND_KEYS[node.kind])
 
 
 ## 상태에 맞게 흐림/어둡게, 커서 테두리, "현재" 표시를 바꾼다

@@ -21,7 +21,7 @@ func _mouse(pressed: bool, button := MOUSE_BUTTON_LEFT) -> InputEventMouseButton
 func test_panel_fills_five_slots_and_title():
 	var p := _panel([_item("회복약"), _item("기력약")])
 	assert_eq(p.slots().size(), 5)
-	assert_eq(p.get_node("%Title").text, "가방 (2/5)")
+	assert_eq(p.get_node("%Title").text, tr("UI_BAG_TITLE").format({"count": 2, "max": 5}))
 	assert_eq(p.slots()[0].get_node("%Name").text, "회복약")
 	assert_eq(p.slots()[2].get_node("%Name").text, "")
 
@@ -32,8 +32,8 @@ func test_slot_shows_lines_and_tooltip():
 	l.amount = 30
 	item.lines.assign([l])
 	var p := _panel([item])
-	assert_eq(p.slots()[0].get_node("%Lines").text, "HP 회복 +30")
-	assert_eq(p.slots()[0].tooltip_text, "회복약\n상처를 낫게 한다\nHP 회복 +30")
+	assert_eq(p.slots()[0].get_node("%Lines").text, tr("UI_ITEM_HEAL_HP") + " +30")
+	assert_eq(p.slots()[0].tooltip_text, "회복약\n상처를 낫게 한다\n" + tr("UI_ITEM_HEAL_HP") + " +30")
 	assert_eq(p.slots()[1].tooltip_text, "")
 
 func test_pressing_filled_slot_reports_press_and_release():

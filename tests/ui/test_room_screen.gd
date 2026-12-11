@@ -25,7 +25,7 @@ func _room() -> RoomScreen:
 func test_event_shows_two_choices():
 	StageRun.progress.entering = _node(K.EVENT)
 	var r := _room()
-	assert_eq(r.get_node("%TitleLabel").text, "이벤트")
+	assert_eq(r.get_node("%TitleLabel").text, tr("UI_ROOM_EVENT"))
 	assert_true(r.get_node("%ChoiceA").visible)
 	assert_true(r.get_node("%ChoiceB").visible)
 	assert_false(r.get_node("%NextButton").visible)
@@ -33,17 +33,16 @@ func test_event_shows_two_choices():
 func test_rest_shows_only_next():
 	StageRun.progress.entering = _node(K.REST)
 	var r := _room()
-	assert_eq(r.get_node("%TitleLabel").text, "휴식")
-	assert_eq(r.get_node("%BodyLabel").text, "잠시 숨을 돌린다.
-(아직 휴식 효과는 없다)")
+	assert_eq(r.get_node("%TitleLabel").text, tr("UI_ROOM_REST"))
+	assert_eq(r.get_node("%BodyLabel").text, tr("UI_ROOM_REST_BODY"))
 	assert_false(r.get_node("%ChoiceA").visible)
 	assert_false(r.get_node("%ChoiceB").visible)
 	assert_true(r.get_node("%NextButton").visible)
-	assert_eq(r.get_node("%NextButton").text, "다음")
+	assert_eq(r.get_node("%NextButton").text, tr("UI_ROOM_NEXT"))
 	assert_true(r.get_node("%NextButton").pressed.is_connected(r._on_next))
 
 func test_clear_after_boss_goes_to_title():
 	StageRun.progress.current = _node(K.BOSS)
 	var r := _room()
-	assert_eq(r.get_node("%TitleLabel").text, "의뢰 성공")
-	assert_eq(r.get_node("%NextButton").text, "처음으로")
+	assert_eq(r.get_node("%TitleLabel").text, tr("UI_ROOM_CLEAR"))
+	assert_eq(r.get_node("%NextButton").text, tr("UI_ROOM_RESTART"))

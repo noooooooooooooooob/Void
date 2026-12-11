@@ -41,7 +41,7 @@ func test_texts():
 	# 2026-11-25: 덱 코스트는 없앰 — 카드에 코스트 글자가 없다
 	assert_null(v.get_node_or_null("%Cost"))
 	assert_eq(v.description_label.text, "핏방울을 전부 소모")
-	assert_eq(v.attack_badge.text, "원")
+	assert_eq(v.attack_badge.text, tr("UI_CARD_BADGE_RANGED"))
 
 func test_border_color_by_category():
 	var v := _view(_card())

@@ -64,3 +64,53 @@ UI_MAP_CAPTION,공허 지도 종이 자리 글,VOID MAP  —  DISTRICT 07   (지
 UI_MAP_EMPTY,수락한 의뢰가 없을 때 (두 줄),수락한 의뢰가 없습니다\n의뢰 게시판에서 의뢰를 수락하세요,No accepted requests\nAccept one on the Requests board.
 UI_MAP_REWARD,공허 지도 정보 칸 이름,보상,Reward
 UI_MAP_ENTER,공허 진입 버튼,공허로 진입  →,Enter the Void  →
+UI_COMMON_CANCEL,취소 버튼 (공용),취소,Cancel
+UI_STAGE_BACK,스테이지 지도 사무소 복귀 버튼,←  사무소로,←  Back to Office
+UI_STAGE_HERE,스테이지 노드 현재 위치 표시,▼ 현재,▼ Here
+UI_STAGE_KIND_START,스테이지 노드 종류 이름,시작,Start
+UI_STAGE_KIND_BATTLE,스테이지 노드 종류 이름,전투,Battle
+UI_STAGE_KIND_EVENT,스테이지 노드 종류 이름,이벤트,Event
+UI_STAGE_KIND_SHOP,스테이지 노드 종류 이름,상점,Shop
+UI_STAGE_KIND_BOSS,스테이지 노드 종류 이름,보스,Boss
+UI_STAGE_KIND_REST,스테이지 노드 종류 이름,휴식,Rest
+UI_STAGE_KIND_ELITE,스테이지 노드 종류 이름,엘리트,Elite
+UI_SHOP_TITLE,상점 화면 제목,상점,Shop
+UI_SHOP_SHARDS,상점 보유 공허 조각 (%d = 조각 수),공허 조각 %d,Void Shards %d
+UI_SHOP_CARDS,상점 카드 진열 제목,카드,Cards
+UI_SHOP_ITEMS,상점 아이템 진열 제목,소비 아이템,Consumables
+UI_SHOP_REMOVE,상점 카드 제거 버튼 (%d = 가격),카드 제거 (%d),Remove Card (%d)
+UI_SHOP_UPGRADE,상점 카드 강화 버튼 (%d = 가격),카드 강화 (%d),Upgrade Card (%d)
+UI_SHOP_LEAVE,상점 나가기 버튼,나가기,Leave
+UI_SHOP_PICK_REMOVE,제거할 카드 고르기 안내,제거할 카드를 고르세요,Choose a card to remove
+UI_SHOP_PICK_UPGRADE,강화할 카드 고르기 안내,강화할 카드를 고르세요,Choose a card to upgrade
+UI_SHOP_PICK_UPGRADE_TO,강화 결과 카드 고르기 안내 (씬 기본 글),강화 카드를 고르세요,Choose the upgrade
+UI_SHOP_PARTY,상점 덱 패널 파티원 줄 제목,파티원,Party
+UI_SHOP_BUY,상점 구매 버튼,구매,Buy
+UI_SHOP_BUY_PRICE,상점 아이템 구매 버튼 (%d = 가격),구매 %d,Buy %d
+UI_SHOP_SOLD,상점 팔린 칸 버튼,판매됨,Sold
+UI_SHOP_REMOVE_BTN,덱 패널 카드 제거 버튼,제거,Remove
+UI_SHOP_UPGRADE_BTN,덱 패널 카드 강화 버튼,강화,Upgrade
+UI_SHOP_SELECT,강화 후보 선택 버튼,선택,Select
+UI_ROOM_EVENT,이벤트 방 제목,이벤트,Event
+UI_ROOM_EVENT_BODY,이벤트 방 본문 (두 줄),무언가 일어났다. 어떻게 할까?\n(아직 선택지 효과는 없다),Something happened. What will you do?\n(Choices have no effect yet)
+UI_ROOM_CHOICE_A,이벤트 선택지 A 버튼,A 선택지,Option A
+UI_ROOM_CHOICE_B,이벤트 선택지 B 버튼,B 선택지,Option B
+UI_ROOM_REST,휴식 방 제목,휴식,Rest
+UI_ROOM_REST_BODY,휴식 방 본문 (두 줄),잠시 숨을 돌린다.\n(아직 휴식 효과는 없다),You catch your breath.\n(Resting has no effect yet)
+UI_ROOM_NEXT,방 다음 버튼,다음,Next
+UI_ROOM_CLEAR,의뢰 성공 제목,의뢰 성공,Request Complete
+UI_ROOM_CLEAR_BODY,의뢰 성공 본문,보스를 쓰러뜨렸다.,The boss is down.
+UI_ROOM_RESTART,의뢰 성공 후 버튼,처음으로,Back to Start
+UI_GALLERY_ALL,카드 갤러리 전체 탭,전체,All
+UI_GALLERY_COMMON,카드 갤러리 공용 덱 이름,공용,Common
+UI_GALLERY_EMPTY,카드 갤러리 카드 없음 안내,카드가 없어요. 프로젝트 → 도구 → 카드 가져오기... 로 먼저 가져오세요.,No cards yet. Import them first with Project → Tools → Import Cards...
+UI_CARD_BADGE_MELEE,카드 공격 종류 배지 (한 글자) 근접,근,M
+UI_CARD_BADGE_RANGED,카드 공격 종류 배지 (한 글자) 원거리,원,R
+UI_CARD_BADGE_ALLY,카드 공격 종류 배지 (한 글자) 아군,아,A
+UI_CARD_BADGE_SELF,카드 공격 종류 배지 (한 글자) 자신,자,S
+UI_CARD_NO_DESC,키워드 설명이 없을 때,설명 없음,No description
+UI_BAG_TITLE,가방 제목 ({count}/{max}),가방 ({count}/{max}),Bag ({count}/{max})
+UI_BAG_DISCARD,가방 버리기 칸,버리기,Discard
+UI_BAG_DISCARD_TIP,가방 버리기 칸 툴팁,아이템을 끌어 여기에 놓으면 버린다,Drag an item here to discard it
+UI_ITEM_HEAL_HP,소비 아이템 효과 줄 HP,HP 회복,Restore HP
+UI_ITEM_HEAL_SP,소비 아이템 효과 줄 SP,SP 회복,Restore SP

@@ -39,7 +39,7 @@ func show_items(items: Array[ConsumableData], usable: bool, selected: int) -> vo
 		all[i].set_item(item)
 		all[i].set_dimmed(item != null and not usable)
 		all[i].set_selected(item != null and i == selected)
-	_title.text = "가방 (%d/%d)" % [items.size(), all.size()]
+	_title.text = tr("UI_BAG_TITLE").format({"count": items.size(), "max": all.size()})
 
 
 ## 칸들 (왼쪽부터)

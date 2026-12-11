@@ -14,7 +14,7 @@ theme_override_constants/separation = 6
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
-text = "가방 (0/5)"
+text = "Bag (0/5)"
 horizontal_alignment = 1
 
 [node name="Slots" type="HBoxContainer" parent="Box" unique_id=1609968389]
@@ -41,7 +41,7 @@ layout_mode = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(96, 0)
 layout_mode = 2
-tooltip_text = "아이템을 끌어 여기에 놓으면 버린다"
+tooltip_text = "UI_BAG_DISCARD_TIP"
 focus_mode = 0
 theme_override_font_sizes/font_size = 20
-text = "버리기"
+text = "UI_BAG_DISCARD"

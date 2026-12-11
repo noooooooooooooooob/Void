@@ -57,7 +57,7 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.40784314, 0.39607844, 0.46666667, 1)
-text = "카드가 없어요. 프로젝트 → 도구 → 카드 가져오기... 로 먼저 가져오세요."
+text = "UI_GALLERY_EMPTY"
 
 [node name="SectionTitleTemplate" type="Label" parent="." unique_id=402037370]
 unique_name_in_owner = true
@@ -65,7 +65,7 @@ visible = false
 layout_mode = 0
 theme_override_font_sizes/font_size = 18
 theme_override_colors/font_color = Color(0.11372549, 0.105882354, 0.14117648, 1)
-text = "덱 이름 (0)"
+text = "Deck name (0)"
 
 [node name="CardRowTemplate" type="HFlowContainer" parent="." unique_id=543633597]
 unique_name_in_owner = true

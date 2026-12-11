@@ -30,8 +30,8 @@ func test_negative_amount_is_at_most_minus_one():
 	assert_eq(_line(ConsumableLine.Type.HEAL_HP, ConsumableLine.Kind.PERCENT, -1).amount_for(10), -1)
 
 func test_describe_negative():
-	assert_eq(_line(ConsumableLine.Type.HEAL_HP, ConsumableLine.Kind.FLAT, -20).describe(), "HP 회복 -20")
-	assert_eq(_line(ConsumableLine.Type.HEAL_SP, ConsumableLine.Kind.PERCENT, -10).describe(), "SP 회복 -10%")
+	assert_eq(_line(ConsumableLine.Type.HEAL_HP, ConsumableLine.Kind.FLAT, -20).describe(), tr("UI_ITEM_HEAL_HP") + " -20")
+	assert_eq(_line(ConsumableLine.Type.HEAL_SP, ConsumableLine.Kind.PERCENT, -10).describe(), tr("UI_ITEM_HEAL_SP") + " -10%")
 
 func test_new_item_targets_allies_single():
 	var item := ConsumableData.new()
@@ -50,12 +50,12 @@ func test_allows_side():
 	assert_true(item.allows_side(BattleTypes.Side.ENEMY))
 
 func test_describe():
-	assert_eq(_line(ConsumableLine.Type.HEAL_HP, ConsumableLine.Kind.FLAT, 30).describe(), "HP 회복 +30")
-	assert_eq(_line(ConsumableLine.Type.HEAL_SP, ConsumableLine.Kind.PERCENT, 20).describe(), "SP 회복 +20%")
+	assert_eq(_line(ConsumableLine.Type.HEAL_HP, ConsumableLine.Kind.FLAT, 30).describe(), tr("UI_ITEM_HEAL_HP") + " +30")
+	assert_eq(_line(ConsumableLine.Type.HEAL_SP, ConsumableLine.Kind.PERCENT, 20).describe(), tr("UI_ITEM_HEAL_SP") + " +20%")
 
 func test_item_describes_all_lines():
 	var item := ConsumableData.new()
 	item.lines.assign([
 		_line(ConsumableLine.Type.HEAL_HP, ConsumableLine.Kind.FLAT, 30),
 		_line(ConsumableLine.Type.HEAL_SP, ConsumableLine.Kind.FLAT, 2)])
-	assert_eq(item.describe_lines(), "HP 회복 +30\nSP 회복 +2")
+	assert_eq(item.describe_lines(), tr("UI_ITEM_HEAL_HP") + " +30\n" + tr("UI_ITEM_HEAL_SP") + " +2")

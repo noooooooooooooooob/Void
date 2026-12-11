@@ -14,10 +14,10 @@ extends Control
 ## 카드 한 장을 그릴 씬
 const CARD_VIEW := preload("res://Scenes/ui/card_view/card_view.tscn")
 ## "모든 덱" 선택지 이름
-const ALL := "전체"
+const ALL := "전체"  # i18n-ignore 화면 글자가 아니라 덱 선택 식별자 (탭·제목은 display_name 이 번역)
 ## 공용 카드 폴더 이름과 화면에 보일 이름
 const COMMON_FOLDER := "common"
-const COMMON_LABEL := "공용"
+const COMMON_LABEL := "공용"  # i18n-ignore 식별자 (화면에는 display_name 으로)
 
 ## 카드 데이터 폴더. 바꾸면 바로 다시 그린다. (테스트에서는 임시 폴더를 넣는다)
 @export_dir var data_dir := "res://cards/data":
@@ -31,7 +31,7 @@ const COMMON_LABEL := "공용"
 		deck = value
 		refresh()
 ## 인스펙터의 "새로고침" 버튼. 카드를 다시 가져온 뒤 누르면 폴더를 다시 읽는다.
-@export_tool_button("새로고침", "Reload") var refresh_button := refresh
+@export_tool_button("새로고침", "Reload") var refresh_button := refresh  # i18n-ignore 에디터 인스펙터 버튼
 
 # --- 씬의 노드 ---
 @onready var deck_tabs: TabBar = %DeckTabs          ## 실행 중 덱 선택 탭 (에디터에서는 비어 있음)
@@ -81,7 +81,7 @@ func refresh() -> void:
 		if deck == ALL:
 			var header := _title_template.duplicate() as Label
 			header.visible = true
-			header.text = "%s (%d)" % [label, _decks[label].size()]
+			header.text = "%s (%d)" % [display_name(label), _decks[label].size()]
 			header.set_meta("deck", label)  # section_titles() 가 덱 이름을 찾는 표시
 			_sections.add_child(header)
 		# 카드 줄 (틀 복제): 폭이 모자라면 다음 줄로 넘어간다.
@@ -110,6 +110,15 @@ func deck_options() -> PackedStringArray:
 		out.append(COMMON_LABEL)
 	out.append_array(names)
 	return out
+
+
+## 덱 식별자(전체·공용·덱 폴더 이름)를 화면에 보일 글로. 전체·공용만 번역하고 나머지는 덱 이름 그대로
+func display_name(id: String) -> String:
+	if id == ALL:
+		return tr("UI_GALLERY_ALL")
+	if id == COMMON_LABEL:
+		return tr("UI_GALLERY_COMMON")
+	return id
 
 
 ## 화면에 있는 덱 제목들 (테스트용)
@@ -142,7 +151,7 @@ func _sync_tabs() -> void:
 	var options := deck_options()
 	deck_tabs.clear_tabs()
 	for opt in options:
-		deck_tabs.add_tab(opt)
+		deck_tabs.add_tab(display_name(opt))
 	deck_tabs.current_tab = maxi(0, options.find(deck))
 	_syncing_tabs = false
 

@@ -37,7 +37,7 @@ func _upgradable() -> Array:
 
 func test_shows_shards_and_stock():
 	var s := _screen(100)
-	assert_eq(s.get_node("%ShardLabel").text, "공허 조각 100")
+	assert_eq(s.get_node("%ShardLabel").text, tr("UI_SHOP_SHARDS") % 100)
 	assert_eq(s.get_node("%CardRow").get_child_count(), 5)
 	assert_eq(s.get_node("%ItemRow").get_child_count(), mini(3, StageRun.item_pool().size()))
 	assert_false(s.get_node("%DeckPanel").visible)
@@ -60,7 +60,7 @@ func test_buy_card_updates_label_and_deck():
 	var owner: BattleUnit = s.shop.card_owners[0]
 	var before := owner.run_deck.size()
 	s.click_buy_card(0)
-	assert_eq(s.get_node("%ShardLabel").text, "공허 조각 %d" % (100 - s.shop_data.card_price))
+	assert_eq(s.get_node("%ShardLabel").text, tr("UI_SHOP_SHARDS") % (100 - s.shop_data.card_price))
 	assert_eq(owner.run_deck.size(), before + 1)
 	assert_true(_buy_buttons(s, "%CardRow")[0].disabled)
 
@@ -74,7 +74,7 @@ func test_remove_flow():
 	s.pick_deck_card(u, 0)
 	assert_eq(u.run_deck.size(), before - 1)
 	assert_false(s.get_node("%DeckPanel").visible)
-	assert_eq(s.get_node("%ShardLabel").text, "공허 조각 %d" % (100 - s.shop_data.remove_price))
+	assert_eq(s.get_node("%ShardLabel").text, tr("UI_SHOP_SHARDS") % (100 - s.shop_data.remove_price))
 
 func test_upgrade_flow():
 	var s := _screen(100)
@@ -91,7 +91,7 @@ func test_upgrade_flow():
 	assert_eq(u.run_deck[i], first)
 	assert_false(s.get_node("%UpgradePanel").visible)
 	assert_false(s.get_node("%DeckPanel").visible)
-	assert_eq(s.get_node("%ShardLabel").text, "공허 조각 %d" % (100 - s.shop_data.upgrade_price))
+	assert_eq(s.get_node("%ShardLabel").text, tr("UI_SHOP_SHARDS") % (100 - s.shop_data.upgrade_price))
 
 func test_cancel_closes_panels():
 	var s := _screen(100)

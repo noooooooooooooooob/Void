@@ -40,5 +40,5 @@ func amount_for(max_value: int) -> int:
 
 ## 화면에 보일 한 줄. 예) "HP 회복 +30", "SP 회복 +20%", "HP 회복 -20"
 func describe() -> String:
-	var what := "HP 회복" if type == Type.HEAL_HP else "SP 회복"
+	var what := tr("UI_ITEM_HEAL_HP") if type == Type.HEAL_HP else tr("UI_ITEM_HEAL_SP")
 	return "%s %s%d%s" % [what, "-" if amount < 0 else "+", absi(amount), "%" if kind == Kind.PERCENT else ""]

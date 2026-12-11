@@ -218,11 +218,11 @@ func test_back_button_is_clickable_over_the_scroll():
 
 func test_new_kinds_have_names_and_colors():
 	var m := _map()
-	assert_eq(StageNodeView.KIND_NAMES.size(), StageNode.Kind.size())
+	assert_eq(StageNodeView.KIND_KEYS.size(), StageNode.Kind.size())
 	assert_eq(m.views[0].kind_colors.size(), StageNode.Kind.size())
-	var names: Array = StageNodeView.KIND_NAMES.duplicate()
-	assert_eq(names.find("휴식"), StageNode.Kind.REST)
-	assert_eq(names.find("엘리트"), StageNode.Kind.ELITE)
+	var names: Array = StageNodeView.KIND_KEYS.duplicate()
+	assert_eq(names.find("UI_STAGE_KIND_REST"), StageNode.Kind.REST)
+	assert_eq(names.find("UI_STAGE_KIND_ELITE"), StageNode.Kind.ELITE)
 
 func test_locked_rooms_hide_the_lines_behind_them():
 	var m := _map()

@@ -115,7 +115,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.11372549, 0.105882354, 0.14117648, 1)
 theme_override_font_sizes/font_size = 17
-text = "카드 이름"
+text = "Card Name"
 horizontal_alignment = 1
 clip_text = true
 text_overrun_behavior = 3
@@ -181,7 +181,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.9843137, 0.98039216, 0.96862745, 1)
 theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("StyleBoxFlat_sfajf")
-text = "근"
+text = "M"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -366,7 +366,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6901961, 0.4, 0.101960786, 1)
 theme_override_font_sizes/font_size = 12
-text = "키워드"
+text = "Keyword"
 autowrap_mode = 3
 
 [node name="Description" type="Label" parent="Column" unique_id=1151187380]
@@ -375,7 +375,7 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.11372549, 0.105882354, 0.14117648, 1)
 theme_override_font_sizes/font_size = 12
-text = "카드 설명"
+text = "Card description"
 autowrap_mode = 3
 clip_text = true
 
@@ -421,7 +421,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6901961, 0.4, 0.101960786, 1)
 theme_override_font_sizes/font_size = 13
-text = "키워드"
+text = "Keyword"
 
 [node name="KeywordBody" type="Label" parent="Tooltip/TooltipBox/KeywordEntry" unique_id=874627100]
 unique_name_in_owner = true
@@ -429,5 +429,5 @@ custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.11372549, 0.105882354, 0.14117648, 1)
 theme_override_font_sizes/font_size = 12
-text = "키워드 설명"
+text = "Keyword description"
 autowrap_mode = 3

@@ -19,6 +19,10 @@ const DONE_FILES: Array[String] = [
 	"res://Scripts/ui/title_screen.gd", "res://Scripts/ui/settings_panel.gd", "res://Scripts/ui/office_screen.gd",
 	"res://Scripts/ui/request_card.gd", "res://Scripts/ui/requests_board.gd", "res://Scripts/ui/void_map.gd",
 	"res://Scripts/requests/request_data.gd",
+	"res://Scripts/ui/stage_map.gd", "res://Scripts/ui/stage_node_view.gd", "res://Scripts/ui/shop_screen.gd",
+	"res://Scripts/ui/room_screen.gd", "res://Scripts/ui/card_gallery.gd", "res://Scripts/ui/card_view.gd",
+	"res://Scripts/ui/bag_panel.gd", "res://Scripts/ui/item_slot.gd", "res://Scripts/ui/notice_label.gd",
+	"res://Scripts/items/consumable_line.gd", "res://Scripts/stage/stage_run.gd", "res://Scripts/shop/shop_data.gd",
 ]
 ## 키로 다 바꾼 화면 씬 (처음엔 비어 있음)
 const DONE_SCENES: Array[String] = [
@@ -27,6 +31,11 @@ const DONE_SCENES: Array[String] = [
 	"res://Scenes/ui/office_screen/office_panel.tscn", "res://Scenes/ui/office_screen/rail_menu_item.tscn",
 	"res://Scenes/ui/office_screen/requests_board.tscn", "res://Scenes/ui/office_screen/request_card.tscn",
 	"res://Scenes/ui/office_screen/void_map.tscn",
+	"res://Scenes/ui/stage_map/stage_map.tscn", "res://Scenes/ui/stage_map/stage_node_view.tscn",
+	"res://Scenes/ui/shop_screen/shop_screen.tscn", "res://Scenes/ui/shop_screen/shop_card_offer.tscn",
+	"res://Scenes/ui/shop_screen/shop_item_offer.tscn", "res://Scenes/ui/room_screen/room_screen.tscn",
+	"res://Scenes/ui/card_gallery/card_gallery.tscn", "res://Scenes/ui/card_view/card_view.tscn",
+	"res://Scenes/ui/battle_screen/bag_panel.tscn", "res://Scenes/ui/battle_screen/item_slot.tscn",
 ]
 
 var _duplicates: PackedStringArray = []

@@ -75,11 +75,11 @@ func _ready() -> void:
 ## 화면 전체를 지금 상태로 다시 그린다 (조각 수, 진열, 버튼 가능 여부, 가방, 열린 패널)
 func refresh() -> void:
 	var wallet := StageRun.wallet
-	_shard_label.text = "공허 조각 %d" % wallet.shards
+	_shard_label.text = tr("UI_SHOP_SHARDS") % wallet.shards
 	_draw_cards()
 	_draw_items()
-	_remove_button.text = "카드 제거 (%d)" % shop_data.remove_price
-	_upgrade_button.text = "카드 강화 (%d)" % shop_data.upgrade_price
+	_remove_button.text = tr("UI_SHOP_REMOVE") % shop_data.remove_price
+	_upgrade_button.text = tr("UI_SHOP_UPGRADE") % shop_data.upgrade_price
 	_remove_button.disabled = shop.party.is_empty() or not wallet.can_pay(shop_data.remove_price)
 	_upgrade_button.disabled = shop.party.is_empty() or not wallet.can_pay(shop_data.upgrade_price)
 	_bag.show_items(StageRun.inventory.items, true, -1)
@@ -161,7 +161,7 @@ func _open_deck(m: int) -> void:
 		return
 	mode = m
 	viewing = shop.party[0]
-	_deck_title.text = "제거할 카드를 고르세요" if m == Mode.REMOVE else "강화할 카드를 고르세요"
+	_deck_title.text = tr("UI_SHOP_PICK_REMOVE") if m == Mode.REMOVE else tr("UI_SHOP_PICK_UPGRADE")
 	_deck_panel.visible = true
 	_upgrade_panel.visible = false
 	_draw_deck()
@@ -178,7 +178,7 @@ func _draw_cards() -> void:
 		var button: Button = offer.get_node("%Button")
 		if card == null:
 			view.visible = false
-			button.text = "판매됨"
+			button.text = tr("UI_SHOP_SOLD")
 			button.disabled = true
 			continue
 		view.set_card(card)
@@ -198,10 +198,10 @@ func _draw_items() -> void:
 		var button: Button = offer.get_node("%Button")
 		slot.set_item(item)
 		if item == null:
-			button.text = "판매됨"
+			button.text = tr("UI_SHOP_SOLD")
 			button.disabled = true
 			continue
-		button.text = "구매 %d" % shop_data.item_price
+		button.text = tr("UI_SHOP_BUY_PRICE") % shop_data.item_price
 		button.disabled = StageRun.inventory.is_full() or not StageRun.wallet.can_pay(shop_data.item_price)
 		button.pressed.connect(click_buy_item.bind(i))
 
@@ -228,9 +228,9 @@ func _draw_deck() -> void:
 		(offer.get_node("%Card") as CardView).set_card(card)
 		var button: Button = offer.get_node("%Button")
 		if mode == Mode.REMOVE:
-			button.text = "제거"
+			button.text = tr("UI_SHOP_REMOVE_BTN")
 		else:
-			button.text = "강화"
+			button.text = tr("UI_SHOP_UPGRADE_BTN")
 			button.disabled = CardPool.upgrade_options(card, _pool).is_empty()
 		button.pressed.connect(pick_deck_card.bind(viewing, i))
 
@@ -243,7 +243,7 @@ func _draw_upgrades() -> void:
 		_upgrade_row.add_child(offer)
 		(offer.get_node("%Card") as CardView).set_card(c)
 		var button: Button = offer.get_node("%Button")
-		button.text = "선택"
+		button.text = tr("UI_SHOP_SELECT")
 		button.pressed.connect(pick_upgrade.bind(c))
 
 
