@@ -33,6 +33,12 @@ script = ExtResource("2_ji42q")
 id = "instinct_night_prowl_ready"
 display_name = "야행: 이동 직후"
 description = "이동한 뒤 첫 공격 피해 +20%"
+name_loc = Dictionary[String, String]({
+"ko": "야행: 이동 직후"
+})
+description_loc = Dictionary[String, String]({
+"ko": "이동한 뒤 첫 공격 피해 +20%"
+})
 uses_stacks = false
 triggers = Array[ExtResource("3_0gvth")]([SubResource("Resource_jxkb7"), SubResource("Resource_phi6s")])
 damage_dealt_percent = 20.0

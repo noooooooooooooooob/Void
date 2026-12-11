@@ -9,6 +9,12 @@ script = ExtResource("2_g512i")
 id = "instinct_blood_scent"
 display_name = "혈향"
 description = "출혈 걸린 적에게 주는 피해 +20%"
+name_loc = Dictionary[String, String]({
+"ko": "혈향"
+})
+description_loc = Dictionary[String, String]({
+"ko": "출혈 걸린 적에게 주는 피해 +20%"
+})
 uses_stacks = false
 bonus_vs_status_id = "bleed"
 bonus_vs_status_percent = 20.0

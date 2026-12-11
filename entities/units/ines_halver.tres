@@ -7,12 +7,16 @@
 [ext_resource type="Resource" uid="uid://8tur81lky8gg" path="res://cards/data/common/사격.tres" id="5_70odp"]
 [ext_resource type="Resource" uid="uid://s0x8g4jkg6mg" path="res://cards/data/common/치고빠지기.tres" id="6_sjbwo"]
 [ext_resource type="Script" uid="uid://c8h6cb4oavceo" path="res://Scripts/statuses/equipment_data.gd" id="7_wiwg2"]
+[ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="8_fkiba"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="8_x6bta"]
 [ext_resource type="Script" uid="uid://d1mc58d4xcsay" path="res://Scripts/battle/unit_data.gd" id="9_57g1j"]
 
 [resource]
 script = ExtResource("9_57g1j")
 display_name = "이네스 할버"
+name_loc = Dictionary[String, String]({
+"ko": "이네스 할버"
+})
 battle_frames = ExtResource("1_kyb8m")
 battle_scale = 10.0
 battle_pixel_art = true

@@ -30,6 +30,12 @@ target = 1
 script = ExtResource("4_kt0g2")
 name_ko = "돌주먹+"
 description_ko = "ATK 80%로 공격. 쉴드(방어력의 80%) 획득"
+name_loc = Dictionary[String, String]({
+"ko": "돌주먹+"
+})
+description_loc = Dictionary[String, String]({
+"ko": "ATK 80%로 공격. 쉴드(방어력의 80%) 획득"
+})
 keywords = PackedStringArray()
 effects = Array[ExtResource("3_f58qk")]([SubResource("Resource_l62vf"), SubResource("Resource_tho0j")])
 performance = ExtResource("6_kt0g2")
@@ -40,6 +46,12 @@ id = "0o2rak1vrjnvgfygwwqc"
 deck_id = "46zsw2bbgq4wyb3th9u7"
 name_ko = "돌주먹"
 description_ko = "ATK 80%로 공격. 쉴드(방어력의 50%) 획득"
+name_loc = Dictionary[String, String]({
+"ko": "돌주먹"
+})
+description_loc = Dictionary[String, String]({
+"ko": "ATK 80%로 공격. 쉴드(방어력의 50%) 획득"
+})
 keywords = PackedStringArray()
 upgrades = Array[ExtResource("4_kt0g2")]([SubResource("Resource_7qcr3")])
 effects = Array[ExtResource("3_f58qk")]([SubResource("Resource_f58qk"), SubResource("Resource_kt0g2")])

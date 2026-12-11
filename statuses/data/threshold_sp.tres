@@ -27,4 +27,10 @@ script = ExtResource("2_brcxk")
 id = "threshold_sp"
 display_name = "문턱: SP"
 description = "이번 전투 동안 내 차례 시작 시 SP +1 (수치만큼)"
+name_loc = Dictionary[String, String]({
+"ko": "문턱: SP"
+})
+description_loc = Dictionary[String, String]({
+"ko": "이번 전투 동안 내 차례 시작 시 SP +1 (수치만큼)"
+})
 triggers = Array[ExtResource("3_qln4m")]([SubResource("Resource_px3om")])

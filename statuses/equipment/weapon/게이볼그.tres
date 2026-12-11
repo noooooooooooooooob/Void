@@ -13,6 +13,12 @@ script = ExtResource("1_2f1b7")
 id = "7228on7p9pjaukui4yr9"
 display_name = "게이볼그"
 description_ko = "공격이 반드시 적중한다"
+name_loc = Dictionary[String, String]({
+"ko": "게이볼그"
+})
+description_loc = Dictionary[String, String]({
+"ko": "공격이 반드시 적중한다"
+})
 rarity = "relic"
 stats = Array[ExtResource("2_6qb3v")]([SubResource("Resource_2f1b7")])
 keywords = PackedStringArray()

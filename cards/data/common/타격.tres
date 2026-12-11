@@ -14,6 +14,12 @@ script = ExtResource("4_3d8kf")
 id = "klparn54qzko5aq3rn1l"
 name_ko = "타격"
 description_ko = "ATK 100%"
+name_loc = Dictionary[String, String]({
+"ko": "타격"
+})
+description_loc = Dictionary[String, String]({
+"ko": "ATK 100%"
+})
 keywords = PackedStringArray()
 effects = Array[ExtResource("3_vb72x")]([SubResource("Resource_3sfs5")])
 animation = &"attack"

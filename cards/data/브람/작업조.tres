@@ -18,6 +18,12 @@ percent = 120.0
 script = ExtResource("4_aoxul")
 name_ko = "작업조+"
 description_ko = "대상 아군과 상하좌우 1칸의 아군에게 쉴드(방어력의 120%)"
+name_loc = Dictionary[String, String]({
+"ko": "작업조+"
+})
+description_loc = Dictionary[String, String]({
+"ko": "대상 아군과 상하좌우 1칸의 아군에게 쉴드(방어력의 120%)"
+})
 category = "skill"
 attack_type = "ally"
 area = Array[Vector2i]([Vector2i(0, -1), Vector2i(-1, 0), Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1)])
@@ -30,6 +36,12 @@ id = "zrenun5z3jqip98q1zxo"
 deck_id = "46zsw2bbgq4wyb3th9u7"
 name_ko = "작업조"
 description_ko = "대상 아군과 상하좌우 1칸의 아군에게 쉴드(방어력의 80%)"
+name_loc = Dictionary[String, String]({
+"ko": "작업조"
+})
+description_loc = Dictionary[String, String]({
+"ko": "대상 아군과 상하좌우 1칸의 아군에게 쉴드(방어력의 80%)"
+})
 category = "skill"
 attack_type = "ally"
 area = Array[Vector2i]([Vector2i(0, -1), Vector2i(-1, 0), Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1)])

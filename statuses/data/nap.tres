@@ -21,6 +21,12 @@ script = ExtResource("2_pg6o6")
 id = "nap"
 display_name = "낮잠"
 description = "전투가 끝나면 최대 HP의 10% 회복"
+name_loc = Dictionary[String, String]({
+"ko": "낮잠"
+})
+description_loc = Dictionary[String, String]({
+"ko": "전투가 끝나면 최대 HP의 10% 회복"
+})
 tag = 2
 uses_stacks = false
 triggers = Array[ExtResource("3_o184u")]([SubResource("Resource_pcn7j")])

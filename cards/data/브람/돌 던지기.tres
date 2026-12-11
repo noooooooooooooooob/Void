@@ -41,6 +41,12 @@ can_crit = false
 script = ExtResource("4_3epm0")
 name_ko = "돌 던지기+"
 description_ko = "쉴드 전부 소모. 소모한 쉴드의 120%만큼 피해"
+name_loc = Dictionary[String, String]({
+"ko": "돌 던지기+"
+})
+description_loc = Dictionary[String, String]({
+"ko": "쉴드 전부 소모. 소모한 쉴드의 120%만큼 피해"
+})
 attack_type = "ranged"
 keywords = PackedStringArray()
 costs = Array[ExtResource("2_hd6dg")]([SubResource("Resource_g16yi")])
@@ -52,6 +58,12 @@ id = "oaedoecve6pr5n8i4p40"
 deck_id = "46zsw2bbgq4wyb3th9u7"
 name_ko = "돌 던지기"
 description_ko = "쉴드 전부 소모. 소모한 쉴드의 100%만큼 피해"
+name_loc = Dictionary[String, String]({
+"ko": "돌 던지기"
+})
+description_loc = Dictionary[String, String]({
+"ko": "쉴드 전부 소모. 소모한 쉴드의 100%만큼 피해"
+})
 attack_type = "ranged"
 keywords = PackedStringArray()
 upgrades = Array[ExtResource("4_3epm0")]([SubResource("Resource_hcnbd")])

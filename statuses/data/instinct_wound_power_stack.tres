@@ -21,6 +21,12 @@ script = ExtResource("2_44dw8")
 id = "instinct_wound_power_stack"
 display_name = "상처가 힘"
 description = "중첩당 주는 피해 +10% (최대 5). 내 차례가 끝나면 사라진다"
+name_loc = Dictionary[String, String]({
+"ko": "상처가 힘"
+})
+description_loc = Dictionary[String, String]({
+"ko": "중첩당 주는 피해 +10% (최대 5). 내 차례가 끝나면 사라진다"
+})
 max_stacks = 5
 triggers = Array[ExtResource("3_veflv")]([SubResource("Resource_ahjg2")])
 damage_dealt_percent_per_stack = 10.0

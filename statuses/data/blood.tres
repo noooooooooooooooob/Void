@@ -39,6 +39,12 @@ script = ExtResource("2_cpfvv")
 id = "bleed"
 display_name = "출혈"
 description = "드로우 턴에 수치만큼 대미지 후 반으로 감소"
+name_loc = Dictionary[String, String]({
+"ko": "출혈"
+})
+description_loc = Dictionary[String, String]({
+"ko": "드로우 턴에 수치만큼 대미지 후 반으로 감소"
+})
 tag = 1
 triggers = Array[ExtResource("3_i267i")]([SubResource("Resource_2bvjp")])
 metadata/_custom_type_script = "uid://n76kyaheekpc"

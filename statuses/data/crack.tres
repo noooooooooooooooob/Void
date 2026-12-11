@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://cuv4v14vss7h5"]
 
-[ext_resource type="Script" path="res://Scripts/statuses/stat_modifier.gd" id="1_r2cv8"]
-[ext_resource type="Script" path="res://Scripts/statuses/status_data.gd" id="2_6licf"]
-[ext_resource type="Script" path="res://Scripts/statuses/status_trigger.gd" id="3_lcur3"]
-[ext_resource type="Script" path="res://Scripts/cards/card_effect.gd" id="4_v3smy"]
-[ext_resource type="Script" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="5_5xndh"]
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_r2cv8"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_6licf"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_lcur3"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_v3smy"]
+[ext_resource type="Script" uid="uid://cqxwuf5rg0o6d" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="5_5xndh"]
 
 [sub_resource type="Resource" id="Resource_68y8b"]
 script = ExtResource("5_5xndh")
@@ -23,6 +23,12 @@ script = ExtResource("2_6licf")
 id = "crack"
 display_name = "균열"
 description = "지속 시간 동안 얻는 방어도 -50%"
+name_loc = Dictionary[String, String]({
+"ko": "균열"
+})
+description_loc = Dictionary[String, String]({
+"ko": "지속 시간 동안 얻는 방어도 -50%"
+})
 tag = 1
 triggers = Array[ExtResource("3_lcur3")]([SubResource("Resource_t60x8")])
 block_gained_percent = -50.0

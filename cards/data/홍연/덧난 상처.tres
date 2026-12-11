@@ -22,6 +22,12 @@ double = true
 script = ExtResource("4_4y1mb")
 name_ko = "곪은 상처"
 description_ko = "대상의 출혈 수치 2배"
+name_loc = Dictionary[String, String]({
+"ko": "곪은 상처"
+})
+description_loc = Dictionary[String, String]({
+"ko": "대상의 출혈 수치 2배"
+})
 sp = 0
 category = "skill"
 attack_type = "ranged"
@@ -38,6 +44,12 @@ double = true
 script = ExtResource("4_4y1mb")
 name_ko = "번지는 상처"
 description_ko = "대상과 상하좌우 1칸 적의 출혈 수치 2배"
+name_loc = Dictionary[String, String]({
+"ko": "번지는 상처"
+})
+description_loc = Dictionary[String, String]({
+"ko": "대상과 상하좌우 1칸 적의 출혈 수치 2배"
+})
 sp = 2
 category = "skill"
 attack_type = "ranged"
@@ -67,6 +79,13 @@ script = ExtResource("4_4y1mb")
 name_ko = "딱지"
 description_ko = "대상의 출혈 수치 2배
 늘어난 수치만큼 쉴드 획득"
+name_loc = Dictionary[String, String]({
+"ko": "딱지"
+})
+description_loc = Dictionary[String, String]({
+"ko": "대상의 출혈 수치 2배
+늘어난 수치만큼 쉴드 획득"
+})
 category = "skill"
 attack_type = "ranged"
 keywords = PackedStringArray()
@@ -79,6 +98,12 @@ id = "hy2-festering"
 deck_id = "tydpjpjfjg3c55m1gsr5"
 name_ko = "덧난 상처"
 description_ko = "대상의 출혈 수치 2배"
+name_loc = Dictionary[String, String]({
+"ko": "덧난 상처"
+})
+description_loc = Dictionary[String, String]({
+"ko": "대상의 출혈 수치 2배"
+})
 category = "skill"
 attack_type = "ranged"
 keywords = PackedStringArray()

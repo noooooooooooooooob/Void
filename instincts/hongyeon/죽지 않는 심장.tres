@@ -8,6 +8,12 @@ script = ExtResource("1_v3k2r")
 id = "undying_heart"
 display_name = "죽지 않는 심장"
 description = "전투당 1회, HP가 0이 되면 1로 버티고 다음 홍연의 턴이 올 때까지 HP가 1 아래로 내려가지 않음"
+name_loc = Dictionary[String, String]({
+"ko": "죽지 않는 심장"
+})
+description_loc = Dictionary[String, String]({
+"ko": "전투당 1회, HP가 0이 되면 1로 버티고 다음 홍연의 턴이 올 때까지 HP가 1 아래로 내려가지 않음"
+})
 build = "frenzy"
 status = ExtResource("2_5j56i")
 stacks = 1

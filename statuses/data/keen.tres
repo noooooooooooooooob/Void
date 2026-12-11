@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://gqcggsh4niuy"]
 
-[ext_resource type="Script" path="res://Scripts/statuses/stat_modifier.gd" id="1_sf8fa"]
-[ext_resource type="Script" path="res://Scripts/statuses/status_data.gd" id="2_gy4df"]
-[ext_resource type="Script" path="res://Scripts/statuses/status_trigger.gd" id="3_m3kvd"]
-[ext_resource type="Script" path="res://Scripts/cards/card_effect.gd" id="4_vl3cq"]
-[ext_resource type="Script" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="5_3526o"]
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_sf8fa"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_gy4df"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_m3kvd"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_vl3cq"]
+[ext_resource type="Script" uid="uid://cqxwuf5rg0o6d" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="5_3526o"]
 
 [sub_resource type="Resource" id="Resource_1h84s"]
 script = ExtResource("1_sf8fa")
@@ -28,5 +28,11 @@ script = ExtResource("2_gy4df")
 id = "keen"
 display_name = "예리함"
 description = "지속 시간 동안 치명확률 +20%p"
+name_loc = Dictionary[String, String]({
+"ko": "예리함"
+})
+description_loc = Dictionary[String, String]({
+"ko": "지속 시간 동안 치명확률 +20%p"
+})
 triggers = Array[ExtResource("3_m3kvd")]([SubResource("Resource_xtjup")])
 modifiers = Array[ExtResource("1_sf8fa")]([SubResource("Resource_1h84s")])

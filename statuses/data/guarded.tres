@@ -23,5 +23,11 @@ script = ExtResource("2_aisum")
 id = "guarded"
 display_name = "대신 맞기"
 description = "상태를 건 유닛의 다음 차례까지 받을 공격을 그 유닛이 대신 받음"
+name_loc = Dictionary[String, String]({
+"ko": "대신 맞기"
+})
+description_loc = Dictionary[String, String]({
+"ko": "상태를 건 유닛의 다음 차례까지 받을 공격을 그 유닛이 대신 받음"
+})
 guarded_by_applier = true
 triggers = Array[ExtResource("3_lsch8")]([SubResource("Resource_bnyoo")])

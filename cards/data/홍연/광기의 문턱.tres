@@ -28,6 +28,12 @@ target = 1
 script = ExtResource("4_6l057")
 name_ko = "열린 문턱"
 description_ko = "이번 전투 동안 내 턴 시작 시 SP +1"
+name_loc = Dictionary[String, String]({
+"ko": "열린 문턱"
+})
+description_loc = Dictionary[String, String]({
+"ko": "이번 전투 동안 내 턴 시작 시 SP +1"
+})
 category = "special"
 attack_type = "self"
 keywords = PackedStringArray("43vgq4le8g7ma4i9bc0u", "d22dskk3ouqo23i46ahj")
@@ -48,6 +54,13 @@ script = ExtResource("4_6l057")
 name_ko = "피의 문턱"
 description_ko = "광폭 상태일 때만 사용 가능
 이번 전투 동안 내 턴 시작 시 모든 적에게 출혈 2"
+name_loc = Dictionary[String, String]({
+"ko": "피의 문턱"
+})
+description_loc = Dictionary[String, String]({
+"ko": "광폭 상태일 때만 사용 가능
+이번 전투 동안 내 턴 시작 시 모든 적에게 출혈 2"
+})
 sp = 2
 category = "special"
 attack_type = "self"
@@ -70,6 +83,13 @@ script = ExtResource("4_6l057")
 name_ko = "버티는 문턱"
 description_ko = "광폭 상태일 때만 사용 가능
 이번 전투 동안 내 턴 시작 시 쉴드(방어력의 50%)"
+name_loc = Dictionary[String, String]({
+"ko": "버티는 문턱"
+})
+description_loc = Dictionary[String, String]({
+"ko": "광폭 상태일 때만 사용 가능
+이번 전투 동안 내 턴 시작 시 쉴드(방어력의 50%)"
+})
 category = "special"
 attack_type = "self"
 keywords = PackedStringArray("43vgq4le8g7ma4i9bc0u", "d22dskk3ouqo23i46ahj")
@@ -84,6 +104,13 @@ deck_id = "tydpjpjfjg3c55m1gsr5"
 name_ko = "광기의 문턱"
 description_ko = "광폭 상태일 때만 사용 가능
 이번 전투 동안 내 턴 시작 시 SP +1"
+name_loc = Dictionary[String, String]({
+"ko": "광기의 문턱"
+})
+description_loc = Dictionary[String, String]({
+"ko": "광폭 상태일 때만 사용 가능
+이번 전투 동안 내 턴 시작 시 SP +1"
+})
 category = "special"
 attack_type = "self"
 keywords = PackedStringArray("43vgq4le8g7ma4i9bc0u", "d22dskk3ouqo23i46ahj")

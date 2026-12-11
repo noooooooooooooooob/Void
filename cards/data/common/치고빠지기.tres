@@ -10,4 +10,10 @@ script = ExtResource("4_c5rpp")
 id = "b5ll0v6dcxe70z83n1zs"
 name_ko = "치고빠지기"
 description_ko = "공격후 후방으로 한칸 이동"
+name_loc = Dictionary[String, String]({
+"ko": "치고빠지기"
+})
+description_loc = Dictionary[String, String]({
+"ko": "공격후 후방으로 한칸 이동"
+})
 keywords = PackedStringArray()

@@ -23,5 +23,11 @@ script = ExtResource("2_6btn1")
 id = "instinct_pack"
 display_name = "무리의 본능"
 description = "다른 아군이 카드로 적을 공격하면 그 적에게 표식: 출혈 1"
+name_loc = Dictionary[String, String]({
+"ko": "무리의 본능"
+})
+description_loc = Dictionary[String, String]({
+"ko": "다른 아군이 카드로 적을 공격하면 그 적에게 표식: 출혈 1"
+})
 uses_stacks = false
 triggers = Array[ExtResource("3_q1d6s")]([SubResource("Resource_b117m")])

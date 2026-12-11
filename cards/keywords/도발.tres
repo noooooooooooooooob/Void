@@ -9,3 +9,10 @@ id = "hbrpoig8f1cbfno6b9m8"
 name_ko = "도발"
 name_en = "Taunt"
 description_ko = "지속 시간 동안 모든 적이 이 유닛만 공격"
+name_loc = Dictionary[String, String]({
+"en": "Taunt",
+"ko": "도발"
+})
+description_loc = Dictionary[String, String]({
+"ko": "지속 시간 동안 모든 적이 이 유닛만 공격"
+})

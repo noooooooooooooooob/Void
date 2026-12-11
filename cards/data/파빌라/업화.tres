@@ -11,6 +11,12 @@ id = "3dixciszzvcimti8nr2d"
 deck_id = "c60x5olk64yzdy03rwtm"
 name_ko = "업화"
 description_ko = "불씨를 모두 소모한다. 1당 공격력의 70% 피해."
+name_loc = Dictionary[String, String]({
+"ko": "업화"
+})
+description_loc = Dictionary[String, String]({
+"ko": "불씨를 모두 소모한다. 1당 공격력의 70% 피해."
+})
 sp = 2
 attack_type = "ranged"
 area = Array[Vector2i]([Vector2i(0, -1), Vector2i(-1, 0), Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1)])

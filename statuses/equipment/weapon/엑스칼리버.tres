@@ -12,6 +12,9 @@ amount = 33.0
 script = ExtResource("1_vd2v3")
 id = "wfh9k8133dce2cauvoq5"
 display_name = "엑스칼리버"
+name_loc = Dictionary[String, String]({
+"ko": "엑스칼리버"
+})
 rarity = "relic"
 stats = Array[ExtResource("2_hs53s")]([SubResource("Resource_vd2v3")])
 keywords = PackedStringArray()

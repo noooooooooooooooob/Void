@@ -110,8 +110,8 @@ const SORT_NAMES := ["기본", "난이도", "번호", "제목"]
 ## 카드 제목: 본 이야기는 "3장 · 제목", 반복 의뢰는 제목 그대로
 func card_title() -> String:
 	if kind == Kind.MAIN and chapter > 0:
-		return "%d장 · %s" % [chapter, title]
-	return title
+		return "%d장 · %s" % [chapter, loc_title()]
+	return loc_title()
 
 
 ## 자세히 보기 맨 위 줄 ("CHAPTER 03  —  MAIN STORY" / "REPEATABLE  —  SIDE REQUEST")
@@ -192,8 +192,9 @@ static func _board_less(a: RequestData, b: RequestData, accepted: PackedStringAr
 			if a.difficulty != b.difficulty:
 				return a.difficulty > b.difficulty
 		Sort.TITLE:
-			if a.title != b.title:
-				return a.title < b.title
+			# 지금 언어의 제목 기준 (en 이면 영어 제목 순)
+			if a.loc_title() != b.loc_title():
+				return a.loc_title() < b.loc_title()
 		Sort.DEFAULT:
 			if a.urgent != b.urgent:
 				return a.urgent

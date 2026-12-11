@@ -28,4 +28,10 @@ script = ExtResource("2_fpevg")
 id = "threshold_guard"
 display_name = "문턱: 쉴드"
 description = "이번 전투 동안 내 차례 시작 시 쉴드(방어력의 50%, 수치만큼)"
+name_loc = Dictionary[String, String]({
+"ko": "문턱: 쉴드"
+})
+description_loc = Dictionary[String, String]({
+"ko": "이번 전투 동안 내 차례 시작 시 쉴드(방어력의 50%, 수치만큼)"
+})
 triggers = Array[ExtResource("3_vjv2e")]([SubResource("Resource_lpvjo")])

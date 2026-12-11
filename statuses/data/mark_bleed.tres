@@ -43,6 +43,12 @@ script = ExtResource("2_oviga")
 id = "mark_bleed"
 display_name = "표식: 출혈"
 description = "누구에게든 맞을 때마다 표식 수치만큼 출혈 (라운드당 3회). 라운드가 끝나면 사라짐"
+name_loc = Dictionary[String, String]({
+"ko": "표식: 출혈"
+})
+description_loc = Dictionary[String, String]({
+"ko": "누구에게든 맞을 때마다 표식 수치만큼 출혈 (라운드당 3회). 라운드가 끝나면 사라짐"
+})
 tag = 1
 keep_higher_stacks = true
 max_triggers_per_round = 3

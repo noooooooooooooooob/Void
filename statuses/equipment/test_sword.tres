@@ -12,5 +12,8 @@ amount = 5.0
 [resource]
 script = ExtResource("1_oxuun")
 display_name = "시험용 검"
+name_loc = Dictionary[String, String]({
+"ko": "시험용 검"
+})
 stats = Array[ExtResource("3_y45ex")]([SubResource("Resource_beibj")])
 keywords = PackedStringArray()

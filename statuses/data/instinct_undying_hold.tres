@@ -22,6 +22,12 @@ script = ExtResource("2_wqf18")
 id = "instinct_undying_hold"
 display_name = "버티는 심장"
 description = "다음 내 차례가 올 때까지 HP 가 1 아래로 내려가지 않는다"
+name_loc = Dictionary[String, String]({
+"ko": "버티는 심장"
+})
+description_loc = Dictionary[String, String]({
+"ko": "다음 내 차례가 올 때까지 HP 가 1 아래로 내려가지 않는다"
+})
 uses_stacks = false
 triggers = Array[ExtResource("3_1x04h")]([SubResource("Resource_lky8x")])
 prevents_death = true

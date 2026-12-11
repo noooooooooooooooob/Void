@@ -20,6 +20,12 @@ target = 1
 script = ExtResource("4_fi3cd")
 name_ko = "바위 팔 막기+"
 description_ko = "쉴드(방어력의 200%) 획득"
+name_loc = Dictionary[String, String]({
+"ko": "바위 팔 막기+"
+})
+description_loc = Dictionary[String, String]({
+"ko": "쉴드(방어력의 200%) 획득"
+})
 category = "skill"
 attack_type = "self"
 keywords = PackedStringArray()
@@ -31,6 +37,12 @@ id = "38hyf9sxmecosfogyr3x"
 deck_id = "46zsw2bbgq4wyb3th9u7"
 name_ko = "바위 팔 막기"
 description_ko = "쉴드(방어력의 150%) 획득"
+name_loc = Dictionary[String, String]({
+"ko": "바위 팔 막기"
+})
+description_loc = Dictionary[String, String]({
+"ko": "쉴드(방어력의 150%) 획득"
+})
 category = "skill"
 attack_type = "self"
 keywords = PackedStringArray()

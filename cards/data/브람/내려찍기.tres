@@ -42,6 +42,12 @@ can_crit = false
 script = ExtResource("4_wk3br")
 name_ko = "내려찍기+"
 description_ko = "쉴드 전부 소모. 대상과 좌우 1칸에 소모한 쉴드의 200%만큼 피해"
+name_loc = Dictionary[String, String]({
+"ko": "내려찍기+"
+})
+description_loc = Dictionary[String, String]({
+"ko": "쉴드 전부 소모. 대상과 좌우 1칸에 소모한 쉴드의 200%만큼 피해"
+})
 sp = 2
 area = Array[Vector2i]([Vector2i(0, -1), Vector2i(0, 0), Vector2i(0, 1)])
 keywords = PackedStringArray()
@@ -54,6 +60,12 @@ id = "mgg1w103dgdzvgpmm82i"
 deck_id = "46zsw2bbgq4wyb3th9u7"
 name_ko = "내려찍기"
 description_ko = "쉴드 전부 소모. 대상과 좌우 1칸에 소모한 쉴드의 150%만큼 피해"
+name_loc = Dictionary[String, String]({
+"ko": "내려찍기"
+})
+description_loc = Dictionary[String, String]({
+"ko": "쉴드 전부 소모. 대상과 좌우 1칸에 소모한 쉴드의 150%만큼 피해"
+})
 sp = 2
 area = Array[Vector2i]([Vector2i(0, -1), Vector2i(0, 0), Vector2i(0, 1)])
 keywords = PackedStringArray()

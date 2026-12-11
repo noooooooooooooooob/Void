@@ -47,6 +47,12 @@ target = 1
 script = ExtResource("4_3u55t")
 name_ko = "탐식"
 description_ko = "ATK 60%. 대상 출혈 수치만큼 HP 회복"
+name_loc = Dictionary[String, String]({
+"ko": "탐식"
+})
+description_loc = Dictionary[String, String]({
+"ko": "ATK 60%. 대상 출혈 수치만큼 HP 회복"
+})
 keywords = PackedStringArray()
 build = "survival"
 effects = Array[ExtResource("3_dtcjc")]([SubResource("Resource_e3at7"), SubResource("Resource_pvdwe")])
@@ -65,6 +71,12 @@ final_bonus = SubResource("Resource_ugeoh")
 script = ExtResource("4_3u55t")
 name_ko = "피 터뜨리기"
 description_ko = "ATK 60%. 대상의 출혈 수치만큼 즉시 추가 피해. 출혈은 줄지 않음"
+name_loc = Dictionary[String, String]({
+"ko": "피 터뜨리기"
+})
+description_loc = Dictionary[String, String]({
+"ko": "ATK 60%. 대상의 출혈 수치만큼 즉시 추가 피해. 출혈은 줄지 않음"
+})
 keywords = PackedStringArray()
 build = "bleed"
 effects = Array[ExtResource("3_dtcjc")]([SubResource("Resource_u721w")])
@@ -89,6 +101,12 @@ target = 1
 script = ExtResource("4_3u55t")
 name_ko = "들끓는 피"
 description_ko = "ATK 60%. 대상 출혈 수치의 절반만큼 이번 턴 공격 피해 증가"
+name_loc = Dictionary[String, String]({
+"ko": "들끓는 피"
+})
+description_loc = Dictionary[String, String]({
+"ko": "ATK 60%. 대상 출혈 수치의 절반만큼 이번 턴 공격 피해 증가"
+})
 keywords = PackedStringArray()
 build = "frenzy"
 effects = Array[ExtResource("3_dtcjc")]([SubResource("Resource_rcgaj"), SubResource("Resource_1joo0")])
@@ -99,6 +117,12 @@ id = "hy2-drain"
 deck_id = "tydpjpjfjg3c55m1gsr5"
 name_ko = "흡혈"
 description_ko = "ATK 60%. 대상 출혈 수치의 절반만큼 HP 회복"
+name_loc = Dictionary[String, String]({
+"ko": "흡혈"
+})
+description_loc = Dictionary[String, String]({
+"ko": "ATK 60%. 대상 출혈 수치의 절반만큼 HP 회복"
+})
 keywords = PackedStringArray()
 upgrades = Array[ExtResource("4_3u55t")]([SubResource("Resource_a0a0v"), SubResource("Resource_2lrt3"), SubResource("Resource_d0es6")])
 build = "survival"

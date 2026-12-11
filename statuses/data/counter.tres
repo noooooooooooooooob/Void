@@ -1,11 +1,11 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://crdocjtkydgfj"]
 
-[ext_resource type="Script" path="res://Scripts/statuses/stat_modifier.gd" id="1_5cipb"]
-[ext_resource type="Script" path="res://Scripts/statuses/status_data.gd" id="2_rgy57"]
-[ext_resource type="Script" path="res://Scripts/statuses/status_trigger.gd" id="3_qbpyb"]
-[ext_resource type="Script" path="res://Scripts/cards/card_effect.gd" id="4_f8fv2"]
-[ext_resource type="Script" path="res://Scripts/cards/effects/damage_effect.gd" id="5_13csx"]
-[ext_resource type="Script" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="6_vlt03"]
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_5cipb"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_rgy57"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_qbpyb"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_f8fv2"]
+[ext_resource type="Script" uid="uid://bubrtaft5lcun" path="res://Scripts/cards/effects/damage_effect.gd" id="5_13csx"]
+[ext_resource type="Script" uid="uid://cqxwuf5rg0o6d" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="6_vlt03"]
 
 [sub_resource type="Resource" id="Resource_a0i7k"]
 script = ExtResource("5_13csx")
@@ -37,4 +37,10 @@ script = ExtResource("2_rgy57")
 id = "counter"
 display_name = "반격"
 description = "지속 시간 동안 근접 공격을 받으면 공격한 적에게 ATK 50%로 반격"
+name_loc = Dictionary[String, String]({
+"ko": "반격"
+})
+description_loc = Dictionary[String, String]({
+"ko": "지속 시간 동안 근접 공격을 받으면 공격한 적에게 ATK 50%로 반격"
+})
 triggers = Array[ExtResource("3_qbpyb")]([SubResource("Resource_u8cqc"), SubResource("Resource_jv5nf")])

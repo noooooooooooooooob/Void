@@ -27,6 +27,12 @@ script = ExtResource("2_qy16b")
 id = "hyeoran"
 display_name = "혈안"
 description = "라운드마다 차례 +1, 내 차례 시작마다 최대 HP 5% 잃음"
+name_loc = Dictionary[String, String]({
+"ko": "혈안"
+})
+description_loc = Dictionary[String, String]({
+"ko": "라운드마다 차례 +1, 내 차례 시작마다 최대 HP 5% 잃음"
+})
 tag = 2
 uses_stacks = false
 triggers = Array[ExtResource("3_ndxac")]([SubResource("Resource_c8wm4")])

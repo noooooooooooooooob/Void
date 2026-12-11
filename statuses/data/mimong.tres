@@ -27,6 +27,12 @@ script = ExtResource("2_m0hn1")
 id = "mimong"
 display_name = "미몽"
 description = "차례 끝에 방어도(방어 50%), 이동 −1"
+name_loc = Dictionary[String, String]({
+"ko": "미몽"
+})
+description_loc = Dictionary[String, String]({
+"ko": "차례 끝에 방어도(방어 50%), 이동 −1"
+})
 tag = 2
 uses_stacks = false
 triggers = Array[ExtResource("3_2ffy1")]([SubResource("Resource_wmjkh")])

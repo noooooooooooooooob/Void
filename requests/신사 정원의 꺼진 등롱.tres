@@ -22,15 +22,44 @@ cell = Vector2i(3, 1)
 script = ExtResource("2_v0k3f")
 code = "REQ-0315"
 title = "신사 정원의 꺼진 등롱"
+title_loc = Dictionary[String, String]({
+"ko": "신사 정원의 꺼진 등롱"
+})
 kind = 2
 client_ko = "정원지기"
 client_en = "Garden Warden"
+client_loc = Dictionary[String, String]({
+"en": "Garden Warden",
+"ko": "정원지기"
+})
 quote = "“해질 녘이면 정원 등롱이 하나씩 꺼져요. 불을 다시 켜도 뭔가 불을 먹어 버립니다.”"
+quote_loc = Dictionary[String, String]({
+"ko": "“해질 녘이면 정원 등롱이 하나씩 꺼져요. 불을 다시 켜도 뭔가 불을 먹어 버립니다.”"
+})
 rank = "5급 이상"
+rank_loc = Dictionary[String, String]({
+"ko": "5급 이상"
+})
 region = "서부 · 신사 정원"
+region_loc = Dictionary[String, String]({
+"ko": "서부 · 신사 정원"
+})
 enemies = "금 간 수호 석상 · 원령 무녀 · 종이 등롱 요괴"
+enemies_loc = Dictionary[String, String]({
+"ko": "금 간 수호 석상 · 원령 무녀 · 종이 등롱 요괴"
+})
 objectives = PackedStringArray("정원 순찰", "등롱 다시 켜기", "정원지기에게 보고")
+objectives_loc = Array[Dictionary]([{
+"ko": "정원 순찰"
+}, {
+"ko": "등롱 다시 켜기"
+}, {
+"ko": "정원지기에게 보고"
+}])
 reward_text = "자금 150"
+reward_text_loc = Dictionary[String, String]({
+"ko": "자금 150"
+})
 background = ExtResource("1_wkakj")
 battle = ExtResource("2_rk4wr")
 boss_battle = ExtResource("3_1dy2y")

@@ -8,6 +8,9 @@
 script = ExtResource("1_tgbtd")
 id = "qkkv0zhzhztviycy34tt"
 display_name = "날개 갑옷"
+name_loc = Dictionary[String, String]({
+"ko": "날개 갑옷"
+})
 slot = "armor"
 rarity = "unique"
 keywords = PackedStringArray()

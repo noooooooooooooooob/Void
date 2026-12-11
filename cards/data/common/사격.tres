@@ -16,6 +16,14 @@ name_ko = "사격"
 name_en = "shoot"
 description_ko = "ATK 100%"
 description_en = "ATK 100%"
+name_loc = Dictionary[String, String]({
+"en": "shoot",
+"ko": "사격"
+})
+description_loc = Dictionary[String, String]({
+"en": "ATK 100%",
+"ko": "ATK 100%"
+})
 attack_type = "ranged"
 keywords = PackedStringArray()
 art = "res://cards/art/12e2845ea502944c5e8dfc356b2d1cea.png"

@@ -21,6 +21,12 @@ script = ExtResource("2_kmupm")
 id = "prey_mark"
 display_name = "사냥감"
 description = "공격받는 피해 +20%. 라운드가 끝나면 사라짐"
+name_loc = Dictionary[String, String]({
+"ko": "사냥감"
+})
+description_loc = Dictionary[String, String]({
+"ko": "공격받는 피해 +20%. 라운드가 끝나면 사라짐"
+})
 tag = 1
 uses_stacks = false
 triggers = Array[ExtResource("3_4j34g")]([SubResource("Resource_0og3m")])

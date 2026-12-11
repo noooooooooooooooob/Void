@@ -8,5 +8,11 @@ script = ExtResource("1_lbxh4")
 id = "bristling"
 display_name = "털 곤두섬"
 description = "공격을 받으면 ATK 30%로 반격"
+name_loc = Dictionary[String, String]({
+"ko": "털 곤두섬"
+})
+description_loc = Dictionary[String, String]({
+"ko": "공격을 받으면 ATK 30%로 반격"
+})
 build = "survival"
 status = ExtResource("2_mrthk")

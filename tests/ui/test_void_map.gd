@@ -10,6 +10,7 @@ func _req(code: String, pos := Vector2(0.5, 0.5)) -> RequestData:
 	var r := RequestData.new()
 	r.code = code
 	r.title = "제목 " + code
+	r.title_loc = {"ko": "제목 " + code}
 	r.region = "지역 " + code
 	r.map_position = pos
 	return r

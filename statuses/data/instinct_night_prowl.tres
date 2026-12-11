@@ -29,6 +29,12 @@ script = ExtResource("2_8fffp")
 id = "instinct_night_prowl"
 display_name = "야행"
 description = "이동력 +1. 이동한 뒤 첫 공격 피해 +20%"
+name_loc = Dictionary[String, String]({
+"ko": "야행"
+})
+description_loc = Dictionary[String, String]({
+"ko": "이동력 +1. 이동한 뒤 첫 공격 피해 +20%"
+})
 uses_stacks = false
 triggers = Array[ExtResource("3_cn4tj")]([SubResource("Resource_46ag7")])
 modifiers = Array[ExtResource("1_lhjuu")]([SubResource("Resource_dsham")])

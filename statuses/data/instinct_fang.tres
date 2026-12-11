@@ -25,5 +25,11 @@ script = ExtResource("2_3xk8i")
 id = "instinct_fang"
 display_name = "송곳니"
 description = "공격 카드가 적에게 HP 피해를 주면 출혈 1"
+name_loc = Dictionary[String, String]({
+"ko": "송곳니"
+})
+description_loc = Dictionary[String, String]({
+"ko": "공격 카드가 적에게 HP 피해를 주면 출혈 1"
+})
 uses_stacks = false
 triggers = Array[ExtResource("3_x1mpe")]([SubResource("Resource_802qt")])

@@ -9,6 +9,12 @@ script = ExtResource("2_ohxb6")
 id = "chunghyeol"
 display_name = "충혈"
 description = "출혈 걸린 적에게 주는 피해 +20%"
+name_loc = Dictionary[String, String]({
+"ko": "충혈"
+})
+description_loc = Dictionary[String, String]({
+"ko": "출혈 걸린 적에게 주는 피해 +20%"
+})
 tag = 2
 uses_stacks = false
 bonus_vs_status_id = "bleed"

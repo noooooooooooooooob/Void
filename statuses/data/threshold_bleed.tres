@@ -30,4 +30,10 @@ script = ExtResource("2_wvb7r")
 id = "threshold_bleed"
 display_name = "문턱: 출혈"
 description = "이번 전투 동안 내 차례 시작 시 모든 적에게 출혈 2 (수치만큼)"
+name_loc = Dictionary[String, String]({
+"ko": "문턱: 출혈"
+})
+description_loc = Dictionary[String, String]({
+"ko": "이번 전투 동안 내 차례 시작 시 모든 적에게 출혈 2 (수치만큼)"
+})
 triggers = Array[ExtResource("3_pp7c7")]([SubResource("Resource_ucttr")])

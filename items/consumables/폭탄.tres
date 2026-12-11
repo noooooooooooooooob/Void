@@ -16,6 +16,12 @@ script = ExtResource("3_xho20")
 id = "58hrjs0oytogo1b2c0xx"
 display_name = "폭탄"
 description_ko = "10의 대미지"
+name_loc = Dictionary[String, String]({
+"ko": "폭탄"
+})
+description_loc = Dictionary[String, String]({
+"ko": "10의 대미지"
+})
 keywords = PackedStringArray()
 target = 1
 area = Array[Vector2i]([Vector2i(0, -1), Vector2i(-1, 0), Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1)])

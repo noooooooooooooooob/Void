@@ -31,6 +31,12 @@ script = ExtResource("2_mlaub")
 id = "blood_drop"
 display_name = "핏방울"
 description = "적의 출혈 스택 대미지 만큼 스택. 특정 카드에 소모"
+name_loc = Dictionary[String, String]({
+"ko": "핏방울"
+})
+description_loc = Dictionary[String, String]({
+"ko": "적의 출혈 스택 대미지 만큼 스택. 특정 카드에 소모"
+})
 tag = 2
 triggers = Array[ExtResource("3_imq88")]([SubResource("Resource_e6ncw")])
 metadata/_custom_type_script = "uid://n76kyaheekpc"

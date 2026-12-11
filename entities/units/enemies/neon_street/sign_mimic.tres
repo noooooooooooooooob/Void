@@ -7,11 +7,15 @@
 [ext_resource type="Resource" uid="uid://hgxecy5umc0r" path="res://cards/data/common/방어.tres" id="5_qbwak"]
 [ext_resource type="Script" uid="uid://c8h6cb4oavceo" path="res://Scripts/statuses/equipment_data.gd" id="6_3145t"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="7_apmp3"]
+[ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="7_ay3f1"]
 [ext_resource type="Script" uid="uid://d1mc58d4xcsay" path="res://Scripts/battle/unit_data.gd" id="8_56owr"]
 
 [resource]
 script = ExtResource("8_56owr")
 display_name = "간판 미믹"
+name_loc = Dictionary[String, String]({
+"ko": "간판 미믹"
+})
 battle_frames = ExtResource("1_2ltmj")
 battle_scale = 2.7
 max_hp = 45

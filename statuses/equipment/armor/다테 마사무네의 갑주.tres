@@ -8,6 +8,9 @@
 script = ExtResource("1_nbm1x")
 id = "zhw4ofs20t72fhckqqzd"
 display_name = "다테 마사무네의 갑주"
+name_loc = Dictionary[String, String]({
+"ko": "다테 마사무네의 갑주"
+})
 slot = "armor"
 rarity = "relic"
 keywords = PackedStringArray()

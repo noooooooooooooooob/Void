@@ -1,12 +1,18 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://b2mbavh5kju48"]
 
-[ext_resource type="Script" path="res://Scripts/statuses/stat_modifier.gd" id="1_e2fro"]
-[ext_resource type="Script" path="res://Scripts/statuses/status_data.gd" id="2_hsai8"]
-[ext_resource type="Script" path="res://Scripts/statuses/status_trigger.gd" id="3_wweyj"]
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_e2fro"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_hsai8"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_wweyj"]
 
 [resource]
 script = ExtResource("2_hsai8")
 id = "immune"
 display_name = "면역"
 description = "다음에 받는 디버프 1회를 무효 (수치만큼 횟수)"
+name_loc = Dictionary[String, String]({
+"ko": "면역"
+})
+description_loc = Dictionary[String, String]({
+"ko": "다음에 받는 디버프 1회를 무효 (수치만큼 횟수)"
+})
 blocks_debuffs = true

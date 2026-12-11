@@ -15,6 +15,12 @@ script = ExtResource("2_gpknu")
 id = "gaean"
 display_name = "개안"
 description = "이동 +1"
+name_loc = Dictionary[String, String]({
+"ko": "개안"
+})
+description_loc = Dictionary[String, String]({
+"ko": "이동 +1"
+})
 tag = 2
 uses_stacks = false
 modifiers = Array[ExtResource("1_x68bp")]([SubResource("Resource_4qdw5")])

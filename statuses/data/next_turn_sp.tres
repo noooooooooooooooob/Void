@@ -39,4 +39,10 @@ script = ExtResource("2_8vvc0")
 id = "next_turn_sp"
 display_name = "수혈"
 description = "다음 차례 시작 시 SP +수치"
+name_loc = Dictionary[String, String]({
+"ko": "수혈"
+})
+description_loc = Dictionary[String, String]({
+"ko": "다음 차례 시작 시 SP +수치"
+})
 triggers = Array[ExtResource("3_1i3o6")]([SubResource("Resource_kbmio")])

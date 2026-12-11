@@ -28,5 +28,11 @@ script = ExtResource("2_a7ytn")
 id = "boiling_blood"
 display_name = "들끓는 피"
 description = "이번 차례 동안 카드 피해 +수치"
+name_loc = Dictionary[String, String]({
+"ko": "들끓는 피"
+})
+description_loc = Dictionary[String, String]({
+"ko": "이번 차례 동안 카드 피해 +수치"
+})
 triggers = Array[ExtResource("3_45q5u")]([SubResource("Resource_1l64j")])
 card_damage_bonus_per_stack = 1.0

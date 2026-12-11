@@ -22,16 +22,47 @@ cell = Vector2i(3, 1)
 script = ExtResource("2_e2n74")
 code = "REQ-0205"
 title = "산 신사의 끊긴 종소리"
+title_loc = Dictionary[String, String]({
+"ko": "산 신사의 끊긴 종소리"
+})
 kind = 0
 chapter = 2
 client_ko = "신사 관리인"
 client_en = "Shrine Keeper"
+client_loc = Dictionary[String, String]({
+"en": "Shrine Keeper",
+"ko": "신사 관리인"
+})
 quote = "“새벽마다 울리던 산 신사 종이 사흘째 조용합니다. 올라간 수행자들도 내려오지 않아요.”"
+quote_loc = Dictionary[String, String]({
+"ko": "“새벽마다 울리던 산 신사 종이 사흘째 조용합니다. 올라간 수행자들도 내려오지 않아요.”"
+})
 rank = "4급 이상"
+rank_loc = Dictionary[String, String]({
+"ko": "4급 이상"
+})
 region = "북서부 · 산 신사"
+region_loc = Dictionary[String, String]({
+"ko": "북서부 · 산 신사"
+})
 enemies = "금 간 수호 석상 · 원령 무녀 · 종이 등롱 요괴"
+enemies_loc = Dictionary[String, String]({
+"ko": "금 간 수호 석상 · 원령 무녀 · 종이 등롱 요괴"
+})
 objectives = PackedStringArray("돌계단 오르기", "종루 조사", "원령 무녀 진정", "관리인에게 보고")
+objectives_loc = Array[Dictionary]([{
+"ko": "돌계단 오르기"
+}, {
+"ko": "종루 조사"
+}, {
+"ko": "원령 무녀 진정"
+}, {
+"ko": "관리인에게 보고"
+}])
 reward_text = "자금 320 · 카드 팩 ×1"
+reward_text_loc = Dictionary[String, String]({
+"ko": "자금 320 · 카드 팩 ×1"
+})
 difficulty = 2
 background = ExtResource("1_ukpmj")
 battle = ExtResource("2_hyphn")

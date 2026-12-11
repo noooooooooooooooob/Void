@@ -47,6 +47,12 @@ script = ExtResource("2_rq7eg")
 id = "blood_lust"
 display_name = "피의 갈망"
 description = "HP 40% 이하면 광폭: 공격 피해 +20%, 준 피해의 10% 회복. 회복해서 40%를 넘으면 광폭 해제"
+name_loc = Dictionary[String, String]({
+"ko": "피의 갈망"
+})
+description_loc = Dictionary[String, String]({
+"ko": "HP 40% 이하면 광폭: 공격 피해 +20%, 준 피해의 10% 회복. 회복해서 40%를 넘으면 광폭 해제"
+})
 tag = 2
 uses_stacks = false
 triggers = Array[ExtResource("3_4xegu")]([SubResource("Resource_jsaua"), SubResource("Resource_5ibea"), SubResource("Resource_yl7f8"), SubResource("Resource_3hftl"), SubResource("Resource_gtpu5"), SubResource("Resource_h2xno")])

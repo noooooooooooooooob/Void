@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://btj2s8k3bkfa0"]
 
-[ext_resource type="Script" path="res://Scripts/statuses/stat_modifier.gd" id="1_8mu0g"]
-[ext_resource type="Script" path="res://Scripts/statuses/status_data.gd" id="2_28efy"]
-[ext_resource type="Script" path="res://Scripts/statuses/status_trigger.gd" id="3_1ypgk"]
-[ext_resource type="Script" path="res://Scripts/cards/card_effect.gd" id="4_45glh"]
-[ext_resource type="Script" path="res://Scripts/cards/values/stack_count_value.gd" id="5_j7drx"]
-[ext_resource type="Script" path="res://Scripts/cards/effects/heal_effect.gd" id="6_2fq18"]
-[ext_resource type="Script" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="7_kpib7"]
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_8mu0g"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_28efy"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_1ypgk"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_45glh"]
+[ext_resource type="Script" uid="uid://dad2j14vp834v" path="res://Scripts/cards/values/stack_count_value.gd" id="5_j7drx"]
+[ext_resource type="Script" uid="uid://dy2thmqqbuwhh" path="res://Scripts/cards/effects/heal_effect.gd" id="6_2fq18"]
+[ext_resource type="Script" uid="uid://cqxwuf5rg0o6d" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="7_kpib7"]
 
 [sub_resource type="Resource" id="Resource_vm7sh"]
 script = ExtResource("5_j7drx")
@@ -36,4 +36,10 @@ script = ExtResource("2_28efy")
 id = "regen"
 display_name = "재생"
 description = "차례 시작 시 수치만큼 HP 회복, 그 뒤 수치 1 감소"
+name_loc = Dictionary[String, String]({
+"ko": "재생"
+})
+description_loc = Dictionary[String, String]({
+"ko": "차례 시작 시 수치만큼 HP 회복, 그 뒤 수치 1 감소"
+})
 triggers = Array[ExtResource("3_1ypgk")]([SubResource("Resource_46sd4")])

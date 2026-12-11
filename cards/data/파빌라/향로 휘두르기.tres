@@ -9,6 +9,12 @@
 script = ExtResource("4_guaxh")
 name_ko = "향로 휘두르기+"
 description_ko = "공격력의 70% 피해. 이번 차례에 태운 카드 1장당 +40%."
+name_loc = Dictionary[String, String]({
+"ko": "향로 휘두르기+"
+})
+description_loc = Dictionary[String, String]({
+"ko": "공격력의 70% 피해. 이번 차례에 태운 카드 1장당 +40%."
+})
 area = Array[Vector2i]([Vector2i(2, -1), Vector2i(2, 0), Vector2i(2, 1)])
 keywords = PackedStringArray()
 
@@ -18,6 +24,12 @@ id = "kx8vpvtebqwq0j34mlgu"
 deck_id = "c60x5olk64yzdy03rwtm"
 name_ko = "향로 휘두르기"
 description_ko = "공격력의 70% 피해. 이번 차례에 태운 카드 1장당 +20%."
+name_loc = Dictionary[String, String]({
+"ko": "향로 휘두르기"
+})
+description_loc = Dictionary[String, String]({
+"ko": "공격력의 70% 피해. 이번 차례에 태운 카드 1장당 +20%."
+})
 area = Array[Vector2i]([Vector2i(2, -1), Vector2i(2, 0), Vector2i(2, 1)])
 keywords = PackedStringArray()
 upgrades = Array[ExtResource("4_guaxh")]([SubResource("Resource_a6m11")])

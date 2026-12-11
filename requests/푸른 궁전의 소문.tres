@@ -22,13 +22,29 @@ cell = Vector2i(3, 1)
 script = ExtResource("2_iht7g")
 code = "REQ-0400"
 title = "푸른 궁전의 소문"
+title_loc = Dictionary[String, String]({
+"ko": "푸른 궁전의 소문"
+})
 kind = 0
 chapter = 4
 client_ko = "궁전 시종장"
 client_en = "Palace Chamberlain"
+client_loc = Dictionary[String, String]({
+"en": "Palace Chamberlain",
+"ko": "궁전 시종장"
+})
 rank = "3급 이상"
+rank_loc = Dictionary[String, String]({
+"ko": "3급 이상"
+})
 region = "중부 · 푸른 궁전"
+region_loc = Dictionary[String, String]({
+"ko": "중부 · 푸른 궁전"
+})
 enemies = "비친 기사 · 거울 사제 · 유령 등불"
+enemies_loc = Dictionary[String, String]({
+"ko": "비친 기사 · 거울 사제 · 유령 등불"
+})
 objectives = PackedStringArray()
 difficulty = 2
 background = ExtResource("1_jhxca")
@@ -38,3 +54,6 @@ party = Array[ExtResource("4_edbc3")]([SubResource("Resource_r5xek"), SubResourc
 map_position = Vector2(0.7, 0.44)
 locked = true
 unlock_hint = "3장 완료 후 해금"
+unlock_hint_loc = Dictionary[String, String]({
+"ko": "3장 완료 후 해금"
+})

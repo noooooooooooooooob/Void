@@ -23,6 +23,12 @@ script = ExtResource("2_3yf4b")
 id = "guarded_plus"
 display_name = "대신 맞기+"
 description = "상태를 건 유닛의 다음 차례까지 받을 공격을 그 유닛이 대신 받고, 그 피해를 30% 줄임"
+name_loc = Dictionary[String, String]({
+"ko": "대신 맞기+"
+})
+description_loc = Dictionary[String, String]({
+"ko": "상태를 건 유닛의 다음 차례까지 받을 공격을 그 유닛이 대신 받고, 그 피해를 30% 줄임"
+})
 guarded_by_applier = true
 guard_reduction = 30.0
 triggers = Array[ExtResource("3_fjj5w")]([SubResource("Resource_2fery")])

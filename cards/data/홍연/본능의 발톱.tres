@@ -49,6 +49,13 @@ script = ExtResource("4_b0urr")
 name_ko = "피 묻은 발톱"
 description_ko = "ATK 40% × (혈안 레벨 + 1)회
 회당 출혈 1"
+name_loc = Dictionary[String, String]({
+"ko": "피 묻은 발톱"
+})
+description_loc = Dictionary[String, String]({
+"ko": "ATK 40% × (혈안 레벨 + 1)회
+회당 출혈 1"
+})
 sp = 2
 keywords = PackedStringArray()
 build = "bleed"
@@ -86,6 +93,13 @@ script = ExtResource("4_b0urr")
 name_ko = "미친 발톱"
 description_ko = "ATK 40% × (혈안 레벨 + 1)회
 광폭이면 1회 추가"
+name_loc = Dictionary[String, String]({
+"ko": "미친 발톱"
+})
+description_loc = Dictionary[String, String]({
+"ko": "ATK 40% × (혈안 레벨 + 1)회
+광폭이면 1회 추가"
+})
 sp = 2
 keywords = PackedStringArray()
 build = "frenzy"
@@ -109,6 +123,12 @@ effects = Array[ExtResource("3_mwx4e")]([SubResource("Resource_72p6n")])
 script = ExtResource("4_b0urr")
 name_ko = "날 선 발톱"
 description_ko = "ATK 40% × (혈안 레벨 + 1)회"
+name_loc = Dictionary[String, String]({
+"ko": "날 선 발톱"
+})
+description_loc = Dictionary[String, String]({
+"ko": "ATK 40% × (혈안 레벨 + 1)회"
+})
 keywords = PackedStringArray()
 build = "common"
 effects = Array[ExtResource("3_mwx4e")]([SubResource("Resource_cjbsl")])
@@ -119,6 +139,12 @@ id = "hy2-claws"
 deck_id = "tydpjpjfjg3c55m1gsr5"
 name_ko = "본능의 발톱"
 description_ko = "ATK 40% × (혈안 레벨 + 1)회"
+name_loc = Dictionary[String, String]({
+"ko": "본능의 발톱"
+})
+description_loc = Dictionary[String, String]({
+"ko": "ATK 40% × (혈안 레벨 + 1)회"
+})
 sp = 2
 keywords = PackedStringArray()
 upgrades = Array[ExtResource("4_b0urr")]([SubResource("Resource_pm8wk"), SubResource("Resource_i4hgd"), SubResource("Resource_3dj2d")])

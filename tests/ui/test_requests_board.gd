@@ -7,6 +7,7 @@ func _req(code: String, kind := RequestData.Kind.REPEAT, chapter := 0, urgent :=
 	var r := RequestData.new()
 	r.code = code
 	r.title = "제목 " + code
+	r.title_loc = {"ko": "제목 " + code}
 	r.kind = kind
 	r.chapter = chapter
 	r.urgent = urgent

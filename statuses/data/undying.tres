@@ -1,12 +1,18 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://vabijudtfk63"]
 
-[ext_resource type="Script" path="res://Scripts/statuses/stat_modifier.gd" id="1_n24d0"]
-[ext_resource type="Script" path="res://Scripts/statuses/status_data.gd" id="2_yujme"]
-[ext_resource type="Script" path="res://Scripts/statuses/status_trigger.gd" id="3_m2sgh"]
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_n24d0"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_yujme"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_m2sgh"]
 
 [resource]
 script = ExtResource("2_yujme")
 id = "undying"
 display_name = "불굴"
 description = "HP가 0이 되는 피해를 받으면 HP 1로 버팀 (수치만큼 횟수)"
+name_loc = Dictionary[String, String]({
+"ko": "불굴"
+})
+description_loc = Dictionary[String, String]({
+"ko": "HP가 0이 되는 피해를 받으면 HP 1로 버팀 (수치만큼 횟수)"
+})
 prevents_death = true

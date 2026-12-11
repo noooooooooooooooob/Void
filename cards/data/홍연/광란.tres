@@ -32,6 +32,12 @@ multiplier = SubResource("Resource_15yif")
 script = ExtResource("4_wdu5i")
 name_ko = "광분"
 description_ko = "ATK 70%. 잃은 HP 10%당 피해 +15%"
+name_loc = Dictionary[String, String]({
+"ko": "광분"
+})
+description_loc = Dictionary[String, String]({
+"ko": "ATK 70%. 잃은 HP 10%당 피해 +15%"
+})
 keywords = PackedStringArray()
 build = "frenzy"
 effects = Array[ExtResource("3_d01xj")]([SubResource("Resource_ifppm")])
@@ -59,6 +65,13 @@ script = ExtResource("4_wdu5i")
 name_ko = "피의 광란"
 description_ko = "ATK 70%. 잃은 HP 10%당 피해 +10%
 잃은 HP 10%당 출혈 1"
+name_loc = Dictionary[String, String]({
+"ko": "피의 광란"
+})
+description_loc = Dictionary[String, String]({
+"ko": "ATK 70%. 잃은 HP 10%당 피해 +10%
+잃은 HP 10%당 출혈 1"
+})
 keywords = PackedStringArray()
 build = "bleed"
 effects = Array[ExtResource("3_d01xj")]([SubResource("Resource_sb20t"), SubResource("Resource_2hmds")])
@@ -88,6 +101,13 @@ script = ExtResource("4_wdu5i")
 name_ko = "굶주린 광란"
 description_ko = "ATK 70%. 잃은 HP 10%당 피해 +10%
 준 피해의 25%만큼 회복"
+name_loc = Dictionary[String, String]({
+"ko": "굶주린 광란"
+})
+description_loc = Dictionary[String, String]({
+"ko": "ATK 70%. 잃은 HP 10%당 피해 +10%
+준 피해의 25%만큼 회복"
+})
 keywords = PackedStringArray()
 build = "survival"
 effects = Array[ExtResource("3_d01xj")]([SubResource("Resource_thox4"), SubResource("Resource_jao2f")])
@@ -98,6 +118,12 @@ id = "hy2-frenzy"
 deck_id = "tydpjpjfjg3c55m1gsr5"
 name_ko = "광란"
 description_ko = "ATK 70%. 잃은 HP 10%당 피해 +10%"
+name_loc = Dictionary[String, String]({
+"ko": "광란"
+})
+description_loc = Dictionary[String, String]({
+"ko": "ATK 70%. 잃은 HP 10%당 피해 +10%"
+})
 keywords = PackedStringArray()
 upgrades = Array[ExtResource("4_wdu5i")]([SubResource("Resource_dcjjb"), SubResource("Resource_l6qaf"), SubResource("Resource_pws4a")])
 build = "frenzy"

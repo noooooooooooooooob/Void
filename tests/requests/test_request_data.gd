@@ -5,6 +5,7 @@ func _req(code: String, kind := RequestData.Kind.REPEAT, chapter := 0, urgent :=
 	var r := RequestData.new()
 	r.code = code
 	r.title = "제목 " + code
+	r.title_loc = {"ko": "제목 " + code}
 	r.kind = kind
 	r.chapter = chapter
 	r.urgent = urgent
@@ -19,10 +20,10 @@ func _codes(list: Array[RequestData]) -> Array:
 
 func test_card_title_has_chapter_only_for_main():
 	var main := _req("A", RequestData.Kind.MAIN, 3)
-	main.title = "하수도에서 올라온 검은 것"
+	main.title_loc = {"ko": "하수도에서 올라온 검은 것"}
 	assert_eq(main.card_title(), "3장 · 하수도에서 올라온 검은 것")
 	var rep := _req("B")
-	rep.title = "남부 항구 창고 청소"
+	rep.title_loc = {"ko": "남부 항구 창고 청소"}
 	assert_eq(rep.card_title(), "남부 항구 창고 청소")
 
 func test_chapter_line():
@@ -96,9 +97,9 @@ func test_default_sort_accepted_first_then_main_side_repeat():
 	assert_eq(_codes(RequestData.sort_for_board(list, PackedStringArray(["R2"]))), ["R2", "M1", "S1", "R1"])
 
 func test_sort_by_difficulty_and_title_keep_accepted_first():
-	var a := _req("A"); a.difficulty = 1; a.title = "다"
-	var b := _req("B"); b.difficulty = 3; b.title = "가"
-	var c := _req("C"); c.difficulty = 2; c.title = "나"
+	var a := _req("A"); a.difficulty = 1; a.title_loc = {"ko": "다"}
+	var b := _req("B"); b.difficulty = 3; b.title_loc = {"ko": "가"}
+	var c := _req("C"); c.difficulty = 2; c.title_loc = {"ko": "나"}
 	var list: Array[RequestData] = [a, b, c]
 	assert_eq(_codes(RequestData.sort_for_board(list, PackedStringArray(), RequestData.Sort.DIFFICULTY)), ["B", "C", "A"])
 	assert_eq(_codes(RequestData.sort_for_board(list, PackedStringArray(), RequestData.Sort.TITLE)), ["B", "C", "A"])
@@ -109,3 +110,14 @@ func test_filtered_by_accepted_view():
 	var on := PackedStringArray(["B"])
 	assert_eq(_codes(RequestData.filtered(list, RequestData.Filter.ALL, RequestData.Show.ACCEPTED, on)), ["B"])
 	assert_eq(_codes(RequestData.filtered(list, RequestData.Filter.ALL, RequestData.Show.NOT_ACCEPTED, on)), ["A", "C"])
+
+func test_title_sort_uses_locale():
+	var saved := TranslationServer.get_locale()
+	var a := _req("A"); a.title_loc = {"ko": "가", "en": "Zeta"}
+	var b := _req("B"); b.title_loc = {"ko": "나", "en": "Alpha"}
+	var list: Array[RequestData] = [a, b]
+	TranslationServer.set_locale("ko")
+	assert_eq(_codes(RequestData.sort_for_board(list, PackedStringArray(), RequestData.Sort.TITLE)), ["A", "B"])
+	TranslationServer.set_locale("en")
+	assert_eq(_codes(RequestData.sort_for_board(list, PackedStringArray(), RequestData.Sort.TITLE)), ["B", "A"])
+	TranslationServer.set_locale(saved)

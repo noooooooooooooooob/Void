@@ -30,6 +30,12 @@ target = 1
 script = ExtResource("4_5ty48")
 name_ko = "피를 쏟다"
 description_ko = "HP 5 소모. SP +1"
+name_loc = Dictionary[String, String]({
+"ko": "피를 쏟다"
+})
+description_loc = Dictionary[String, String]({
+"ko": "HP 5 소모. SP +1"
+})
 sp = 0
 category = "skill"
 attack_type = "self"
@@ -51,6 +57,12 @@ free = true
 script = ExtResource("4_5ty48")
 name_ko = "눈뜨는 피"
 description_ko = "HP 5 소모. 본능 레벨업."
+name_loc = Dictionary[String, String]({
+"ko": "눈뜨는 피"
+})
+description_loc = Dictionary[String, String]({
+"ko": "HP 5 소모. 본능 레벨업."
+})
 sp = 0
 category = "skill"
 attack_type = "self"
@@ -71,6 +83,12 @@ status = ExtResource("8_b4l5a")
 script = ExtResource("4_5ty48")
 name_ko = "수혈"
 description_ko = "HP 5 소모. 아군 1명의 다음 턴 SP +1"
+name_loc = Dictionary[String, String]({
+"ko": "수혈"
+})
+description_loc = Dictionary[String, String]({
+"ko": "HP 5 소모. 아군 1명의 다음 턴 SP +1"
+})
 sp = 0
 category = "skill"
 attack_type = "ally"
@@ -85,6 +103,12 @@ id = "hy2-bloodletting"
 deck_id = "tydpjpjfjg3c55m1gsr5"
 name_ko = "사혈"
 description_ko = "HP 10 소모. SP +1"
+name_loc = Dictionary[String, String]({
+"ko": "사혈"
+})
+description_loc = Dictionary[String, String]({
+"ko": "HP 10 소모. SP +1"
+})
 sp = 0
 category = "skill"
 attack_type = "self"

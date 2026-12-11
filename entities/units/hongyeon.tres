@@ -30,6 +30,9 @@
 [resource]
 script = ExtResource("16_8hmqd")
 display_name = "홍연"
+name_loc = Dictionary[String, String]({
+"ko": "홍연"
+})
 battle_frames = ExtResource("1_b6ncs")
 battle_scale = 10.0
 battle_pixel_art = true

@@ -8,5 +8,11 @@ script = ExtResource("1_mdsaq")
 id = "enduring_beast"
 display_name = "버티는 짐승"
 description = "광폭 상태에서 받는 피해 -20%"
+name_loc = Dictionary[String, String]({
+"ko": "버티는 짐승"
+})
+description_loc = Dictionary[String, String]({
+"ko": "광폭 상태에서 받는 피해 -20%"
+})
 build = "frenzy"
 status = ExtResource("2_6pcvo")

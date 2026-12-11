@@ -9,6 +9,12 @@
 script = ExtResource("4_0bl50")
 name_ko = "공양+"
 description_ko = "손패 1장을 태운다. 불씨 2을 얻는다"
+name_loc = Dictionary[String, String]({
+"ko": "공양+"
+})
+description_loc = Dictionary[String, String]({
+"ko": "손패 1장을 태운다. 불씨 2을 얻는다"
+})
 category = "skill"
 attack_type = "self"
 keywords = PackedStringArray()
@@ -19,6 +25,12 @@ id = "33se3nq2s7xc1hjl86as"
 deck_id = "c60x5olk64yzdy03rwtm"
 name_ko = "공양"
 description_ko = "손패 1장을 태운다. 불씨 1을 얻는다"
+name_loc = Dictionary[String, String]({
+"ko": "공양"
+})
+description_loc = Dictionary[String, String]({
+"ko": "손패 1장을 태운다. 불씨 1을 얻는다"
+})
 category = "skill"
 attack_type = "self"
 keywords = PackedStringArray()

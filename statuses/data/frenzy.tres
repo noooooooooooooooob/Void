@@ -1,14 +1,20 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://dbxal4dfk7q55"]
 
-[ext_resource type="Script" path="res://Scripts/statuses/stat_modifier.gd" id="1_h4tc7"]
-[ext_resource type="Script" path="res://Scripts/statuses/status_data.gd" id="2_sbjmt"]
-[ext_resource type="Script" path="res://Scripts/statuses/status_trigger.gd" id="3_b647t"]
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_h4tc7"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_sbjmt"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_b647t"]
 
 [resource]
 script = ExtResource("2_sbjmt")
 id = "frenzy"
 display_name = "광폭"
 description = "주는 피해 +20%, 준 피해의 10% 회복 (피의 갈망: HP 40% 이하)"
+name_loc = Dictionary[String, String]({
+"ko": "광폭"
+})
+description_loc = Dictionary[String, String]({
+"ko": "주는 피해 +20%, 준 피해의 10% 회복 (피의 갈망: HP 40% 이하)"
+})
 uses_stacks = false
 damage_dealt_percent = 20.0
 lifesteal_percent = 10.0

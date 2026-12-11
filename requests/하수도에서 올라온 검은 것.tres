@@ -28,17 +28,48 @@ cell = Vector2i(3, 2)
 script = ExtResource("2_k38jo")
 code = "REQ-0312"
 title = "하수도에서 올라온 검은 것"
+title_loc = Dictionary[String, String]({
+"ko": "하수도에서 올라온 검은 것"
+})
 kind = 0
 chapter = 3
 urgent = true
 client_ko = "하수도 감독관"
 client_en = "Sewer Overseer"
+client_loc = Dictionary[String, String]({
+"en": "Sewer Overseer",
+"ko": "하수도 감독관"
+})
 quote = "“밤마다 하수구에서 기름 같은 게 올라와요. 아랫동네 애들이 아침에 일어나질 않습니다. 부탁드립니다, 소장님.”"
+quote_loc = Dictionary[String, String]({
+"ko": "“밤마다 하수구에서 기름 같은 게 올라와요. 아랫동네 애들이 아침에 일어나질 않습니다. 부탁드립니다, 소장님.”"
+})
 rank = "3급 이상"
+rank_loc = Dictionary[String, String]({
+"ko": "3급 이상"
+})
 region = "남부 · 네온가 하수도"
+region_loc = Dictionary[String, String]({
+"ko": "남부 · 네온가 하수도"
+})
 enemies = "네온 깡패 · 우산 자객 · 간판 미믹"
+enemies_loc = Dictionary[String, String]({
+"ko": "네온 깡패 · 우산 자객 · 간판 미믹"
+})
 objectives = PackedStringArray("하수도 입구 조사", "공허 균열 발견", "핵 회수 및 정화", "탈출 후 감독관에게 보고")
+objectives_loc = Array[Dictionary]([{
+"ko": "하수도 입구 조사"
+}, {
+"ko": "공허 균열 발견"
+}, {
+"ko": "핵 회수 및 정화"
+}, {
+"ko": "탈출 후 감독관에게 보고"
+}])
 reward_text = "자금 500 · 카드 팩 ×1"
+reward_text_loc = Dictionary[String, String]({
+"ko": "자금 500 · 카드 팩 ×1"
+})
 difficulty = 3
 background = ExtResource("1_q1wd8")
 battle = ExtResource("2_mja4x")

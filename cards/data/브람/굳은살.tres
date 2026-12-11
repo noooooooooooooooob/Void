@@ -33,6 +33,12 @@ target = 1
 script = ExtResource("4_m4dfd")
 name_ko = "굳은살+"
 description_ko = "현재 쉴드의 70%만큼 쉴드 추가"
+name_loc = Dictionary[String, String]({
+"ko": "굳은살+"
+})
+description_loc = Dictionary[String, String]({
+"ko": "현재 쉴드의 70%만큼 쉴드 추가"
+})
 sp = 0
 category = "skill"
 attack_type = "self"
@@ -45,6 +51,12 @@ id = "kxwnrek8pk3yr9oudocu"
 deck_id = "46zsw2bbgq4wyb3th9u7"
 name_ko = "굳은살"
 description_ko = "현재 쉴드의 50%만큼 쉴드 추가"
+name_loc = Dictionary[String, String]({
+"ko": "굳은살"
+})
+description_loc = Dictionary[String, String]({
+"ko": "현재 쉴드의 50%만큼 쉴드 추가"
+})
 sp = 0
 category = "skill"
 attack_type = "self"

@@ -23,6 +23,12 @@ stacks = 2
 script = ExtResource("4_n6aws")
 name_ko = "짙은 표식"
 description_ko = "적 1명에게 표식. 누구에게든 맞을 때마다 출혈 2 (라운드당 3회)"
+name_loc = Dictionary[String, String]({
+"ko": "짙은 표식"
+})
+description_loc = Dictionary[String, String]({
+"ko": "적 1명에게 표식. 누구에게든 맞을 때마다 출혈 2 (라운드당 3회)"
+})
 category = "skill"
 attack_type = "ranged"
 keywords = PackedStringArray()
@@ -42,6 +48,13 @@ script = ExtResource("4_n6aws")
 name_ko = "사냥감 표식"
 description_ko = "적 1명에게 표식. 누구에게든 맞을 때마다 출혈 1 (라운드당 3회)
 표식 대상을 공격하는 모든 아군의 피해 +20%"
+name_loc = Dictionary[String, String]({
+"ko": "사냥감 표식"
+})
+description_loc = Dictionary[String, String]({
+"ko": "적 1명에게 표식. 누구에게든 맞을 때마다 출혈 1 (라운드당 3회)
+표식 대상을 공격하는 모든 아군의 피해 +20%"
+})
 category = "skill"
 attack_type = "ranged"
 keywords = PackedStringArray()
@@ -64,6 +77,13 @@ script = ExtResource("4_n6aws")
 name_ko = "피 냄새"
 description_ko = "적 1명에게 표식. 누구에게든 맞을 때마다 출혈 1 (라운드당 3회)
 대상과 같은 행으로 이동(내 진영 안). 1장 드로우"
+name_loc = Dictionary[String, String]({
+"ko": "피 냄새"
+})
+description_loc = Dictionary[String, String]({
+"ko": "적 1명에게 표식. 누구에게든 맞을 때마다 출혈 1 (라운드당 3회)
+대상과 같은 행으로 이동(내 진영 안). 1장 드로우"
+})
 category = "skill"
 attack_type = "ranged"
 keywords = PackedStringArray()
@@ -76,6 +96,12 @@ id = "hy2-mark"
 deck_id = "tydpjpjfjg3c55m1gsr5"
 name_ko = "핏빛 표식"
 description_ko = "적 1명에게 표식. 누구에게든 맞을 때마다 출혈 1 (라운드당 3회)"
+name_loc = Dictionary[String, String]({
+"ko": "핏빛 표식"
+})
+description_loc = Dictionary[String, String]({
+"ko": "적 1명에게 표식. 누구에게든 맞을 때마다 출혈 1 (라운드당 3회)"
+})
 category = "skill"
 attack_type = "ranged"
 keywords = PackedStringArray()

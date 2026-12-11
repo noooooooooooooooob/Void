@@ -28,15 +28,44 @@ cell = Vector2i(3, 2)
 script = ExtResource("2_vmj4g")
 code = "REQ-0330"
 title = "보라색 방의 초대장"
+title_loc = Dictionary[String, String]({
+"ko": "보라색 방의 초대장"
+})
 kind = 2
 client_ko = "익명의 초대인"
 client_en = "Anonymous Host"
+client_loc = Dictionary[String, String]({
+"en": "Anonymous Host",
+"ko": "익명의 초대인"
+})
 quote = "“보라색 방에서 기다리겠습니다. 문은 한 번만 열립니다.”"
+quote_loc = Dictionary[String, String]({
+"ko": "“보라색 방에서 기다리겠습니다. 문은 한 번만 열립니다.”"
+})
 rank = "3급 이상"
+rank_loc = Dictionary[String, String]({
+"ko": "3급 이상"
+})
 region = "중부 · 균열 근처 저택"
+region_loc = Dictionary[String, String]({
+"ko": "중부 · 균열 근처 저택"
+})
 enemies = "미확인"
+enemies_loc = Dictionary[String, String]({
+"ko": "미확인"
+})
 objectives = PackedStringArray("초대장의 저택 찾기", "보라색 방 들어가기", "초대인의 정체 밝히기")
+objectives_loc = Array[Dictionary]([{
+"ko": "초대장의 저택 찾기"
+}, {
+"ko": "보라색 방 들어가기"
+}, {
+"ko": "초대인의 정체 밝히기"
+}])
 reward_text = "자금 600 · 장신구 ×1"
+reward_text_loc = Dictionary[String, String]({
+"ko": "자금 600 · 장신구 ×1"
+})
 difficulty = 3
 background = ExtResource("1_is7he")
 battle = ExtResource("2_xh0s8")

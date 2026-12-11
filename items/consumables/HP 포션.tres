@@ -14,5 +14,11 @@ script = ExtResource("3_201ys")
 id = "w9vn7ncxzoueo6adwbd9"
 display_name = "HP 포션"
 description_ko = "HP를 회복"
+name_loc = Dictionary[String, String]({
+"ko": "HP 포션"
+})
+description_loc = Dictionary[String, String]({
+"ko": "HP를 회복"
+})
 keywords = PackedStringArray()
 lines = Array[ExtResource("2_kytio")]([SubResource("Resource_qdljr")])

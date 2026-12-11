@@ -9,4 +9,10 @@ script = ExtResource("2_30jw8")
 id = "instinct_taste_of_blood"
 display_name = "피의 맛"
 description = "광폭 기준이 40%에서 60%로 오른다"
+name_loc = Dictionary[String, String]({
+"ko": "피의 맛"
+})
+description_loc = Dictionary[String, String]({
+"ko": "광폭 기준이 40%에서 60%로 오른다"
+})
 uses_stacks = false
