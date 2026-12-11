@@ -12,7 +12,7 @@ UI_TITLE_MENU_LOAD,메인 메뉴,불러오기,Load
 UI_TITLE_MENU_CREDITS,메인 메뉴,제작진,Credits
 UI_TITLE_MENU_QUIT,메인 메뉴,종료,Quit
 UI_TITLE_SAVE_CAPTION,최근 저장 카드 머리,LAST SAVE  ·  최근 기록,LAST SAVE
-UI_TITLE_SAVE_DAY,최근 저장 카드 날짜 (자리 글),DAY 03  ·  오후,DAY 03  ·  Afternoon
+UI_TITLE_SAVE_DAY,최근 저장 카드 날짜 (자리 글),DAY 03  ·  오후,AFTERNOON
 UI_TITLE_SAVE_PENDING,최근 저장 카드 내용,저장 기능 준비 중,Saving is coming soon
 UI_TITLE_HINT,메뉴 아래 키 안내,ENTER  선택      ↑ ↓  이동      ESC  뒤로,ENTER  Select      ↑ ↓  Move      ESC  Back
 UI_SETTINGS_MODE_LABEL,설정 창 줄 이름,화면 모드,Display Mode
@@ -44,7 +44,7 @@ UI_REQ_ACCEPTED_TAG,수락한 카드 꼬리표,✓ 수락함,✓ Accepted
 UI_BOARD_FILTER_ALL,종류 탭 전체 (%d = 의뢰 수),전체 %d,All %d
 UI_BOARD_SHOW_ALL,수락 보기 (%d = 수),모두 %d,All %d
 UI_BOARD_SHOW_ACCEPTED,수락 보기 (%d = 수),수락함 %d,Accepted %d
-UI_BOARD_SHOW_OPEN,수락 보기 (%d = 수),미수락 %d,Open %d
+UI_BOARD_SHOW_OPEN,수락 보기 (%d = 수),미수락 %d,Unaccepted %d
 UI_BOARD_SORT,정렬 버튼 ({sort} = 정렬 이름),정렬: {sort}  ▾,Sort: {sort}  ▾
 UI_BOARD_SORT_TIP,정렬 버튼 툴팁,누를 때마다 다음 정렬 (기본 → 난이도 → 번호 → 제목),Click to cycle the sort (Default → Difficulty → Number → Title)
 UI_BOARD_SORT_DEFAULT,정렬 이름,기본,Default
@@ -59,8 +59,8 @@ UI_BOARD_OBJECTIVES,목표 머리,OBJECTIVES · 목표,OBJECTIVES
 UI_BOARD_REWARDS,보상 머리,REWARDS · 보상,REWARDS
 UI_BOARD_VIEW_MAP,지도에서 보기 버튼,지도에서 보기,View on Map
 UI_BOARD_ACCEPT,의뢰 수락 버튼,의뢰 수락,Accept Request
-UI_BOARD_UNACCEPT,수락한 의뢰의 버튼,수락 취소,Cancel Request
+UI_BOARD_UNACCEPT,수락한 의뢰의 버튼,수락 취소,Withdraw
 UI_MAP_CAPTION,공허 지도 종이 자리 글,VOID MAP  —  DISTRICT 07   (지도 그림 자리),VOID MAP  —  DISTRICT 07   (map art goes here)
-UI_MAP_EMPTY,수락한 의뢰가 없을 때 (두 줄),수락한 의뢰가 없습니다\n의뢰 게시판에서 의뢰를 수락하세요,No accepted requests\nAccept one on the Requests board
+UI_MAP_EMPTY,수락한 의뢰가 없을 때 (두 줄),수락한 의뢰가 없습니다\n의뢰 게시판에서 의뢰를 수락하세요,No accepted requests\nAccept one on the Requests board.
 UI_MAP_REWARD,공허 지도 정보 칸 이름,보상,Reward
 UI_MAP_ENTER,공허 진입 버튼,공허로 진입  →,Enter the Void  →

@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://dmenkp5famw18" path="res://Art/ui/requests/button_accept.svg" id="8_78der"]
 [ext_resource type="Texture2D" uid="uid://cxgtdndv22g3o" path="res://Art/ui/requests/stamp_outer.svg" id="9_j660m"]
 [ext_resource type="Texture2D" uid="uid://dle428o300vto" path="res://Art/ui/requests/stamp_inner.svg" id="10_4rojt"]
+[ext_resource type="Script" uid="uid://bxpo4vwv0uuj6" path="res://Scripts/ui/ko_only_label.gd" id="13_4qi86"]
 
 [node name="RequestsBoard" type="Control" unique_id=1985691114]
 custom_minimum_size = Vector2(1304, 736)
@@ -577,3 +578,4 @@ theme_type_variation = &"MonoLabel"
 theme_override_colors/font_color = Color(0.49411765, 0.16470589, 0.11764706, 0.9019608)
 text = "U R G E N T"
 horizontal_alignment = 1
+script = ExtResource("13_4qi86")

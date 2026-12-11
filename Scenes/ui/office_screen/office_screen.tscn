@@ -17,6 +17,7 @@
 [ext_resource type="FontFile" uid="uid://cc8dsa111yanu" path="res://Art/fonts/gowun_batang/gowun_batang_bold.ttf" id="9_nnimy"]
 [ext_resource type="FontFile" uid="uid://b5j2oe1q1rfql" path="res://Art/fonts/ibm_plex_mono/ibm_plex_mono_medium.ttf" id="10_d33an"]
 [ext_resource type="PackedScene" uid="uid://bv41n43ujd5h6" path="res://Scenes/ui/office_screen/rail_menu_item.tscn" id="10_q3eep"]
+[ext_resource type="Script" uid="uid://bxpo4vwv0uuj6" path="res://Scripts/ui/ko_only_label.gd" id="11_ojh3c"]
 [ext_resource type="Texture2D" uid="uid://bxod6sjo3lx3c" path="res://Art/ui/office/settings_button.svg" id="11_okekv"]
 [ext_resource type="FontFile" uid="uid://c13si8xashwfm" path="res://Art/fonts/noto_sans_kr/noto_sans_kr_medium.otf" id="12_6l8h4"]
 [ext_resource type="PackedScene" uid="uid://hnrjvqpehfxa" path="res://Scenes/ui/settings_panel/settings_panel.tscn" id="18_mraar"]
@@ -239,6 +240,7 @@ theme_type_variation = &"TitleEn"
 theme_override_colors/font_color = Color(0.65882355, 0.5686275, 0.41568628, 1)
 theme_override_font_sizes/font_size = 21
 text = "The Protagonist's Bureau"
+script = ExtResource("11_ojh3c")
 
 [node name="DayLabel" type="Label" parent="SideRail" unique_id=115718430]
 layout_mode = 0
@@ -312,6 +314,7 @@ theme_override_colors/font_color = Color(0.8627451, 0.78431374, 0.6039216, 0.701
 theme_override_fonts/font = ExtResource("7_h6aq4")
 theme_override_font_sizes/font_size = 15
 text = "End the Day"
+script = ExtResource("11_ojh3c")
 
 [node name="Arrow" type="Label" parent="SideRail/EndDayButton" unique_id=114604722]
 layout_mode = 0
@@ -480,6 +483,7 @@ theme_override_colors/font_color = Color(0.36862746, 0.2627451, 0.14901961, 1)
 theme_override_font_sizes/font_size = 9
 text = "SETTINGS"
 horizontal_alignment = 1
+script = ExtResource("11_ojh3c")
 
 [node name="EmptyHint" type="Label" parent="." unique_id=182654031]
 unique_name_in_owner = true
