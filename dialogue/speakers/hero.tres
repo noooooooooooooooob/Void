@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="SpeakerData" format=3]
+[gd_resource type="Resource" script_class="SpeakerData" format=3 uid="uid://bdce63251arw8"]
 
-[ext_resource type="Texture2D" path="res://Art/characters/protagonist/protagonist_illust.png" id="1_jw2uc"]
-[ext_resource type="Script" path="res://Scripts/cutscenes/speaker_data.gd" id="2_qlwew"]
+[ext_resource type="Texture2D" uid="uid://bdb3gnl6vyutu" path="res://Art/characters/protagonist/protagonist_illust.png" id="1_jw2uc"]
+[ext_resource type="Script" uid="uid://b1xst0thobijb" path="res://Scripts/cutscenes/speaker_data.gd" id="2_qlwew"]
 
 [resource]
 script = ExtResource("2_qlwew")
