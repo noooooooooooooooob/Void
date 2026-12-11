@@ -78,3 +78,36 @@ func test_box_stays_inside_screen():
 func test_clamp_into_screen():
 	var r := SpeechBubble.clamp_into(Rect2(1900, -20, 200, 80), Rect2(0, 0, 1920, 1080), 16.0)
 	assert_eq(r.position, Vector2(1704, 16))
+
+func test_plain_box_has_padding_and_mark_clear_of_text():
+	var b := _bubble(); b.show_line("A", "안녕하세요", null, Vector2(500, 400))
+	var sb: StyleBoxFlat = b.get_node("%PlainBox").get_theme_stylebox("panel")
+	assert_eq(sb.content_margin_left, b.box_padding.x)
+	assert_eq(sb.content_margin_top, b.box_padding.y)
+	var box: Control = b.get_node("%PlainBox"); var mark: Control = b.get_node("%NextMark")
+	var text_rect := Rect2(box.position + Vector2(sb.content_margin_left, sb.content_margin_top), b.get_node("%PlainText").size)
+	assert_false(text_rect.intersects(Rect2(mark.position, mark.size)))
+	assert_true(box.get_rect().encloses(Rect2(mark.position, mark.size)))
+
+func test_show_line_shows_hidden_bubble():
+	var b := _bubble(); b.hide()
+	b.show_line("A", "안녕", null, Vector2(500, 300))
+	assert_true(b.visible)
+
+func test_empty_line_signal_is_deferred():
+	var b := _bubble(); watch_signals(b)
+	b.show_line("A", "", null, Vector2(500, 300))
+	assert_signal_emit_count(b, "typing_finished", 0)
+	await wait_process_frames(2)
+	assert_signal_emit_count(b, "typing_finished", 1)
+
+func test_tail_flips_below_when_no_room_above():
+	var b := _bubble()
+	b.show_line("A", "안녕", null, Vector2(500, 10))
+	var tail: TextureRect = b.get_node("%Tail"); var box: Control = b.get_node("%PlainBox")
+	assert_true(tail.flip_v)
+	assert_gte(tail.position.y, 10.0)
+	assert_gte(box.position.y, tail.position.y + tail.size.y - 0.01)
+	b.show_line("A", "안녕", null, Vector2(500, 600))
+	assert_false(tail.flip_v)
+	assert_lte(tail.position.y + tail.size.y, 600.0)

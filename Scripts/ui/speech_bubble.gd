@@ -50,6 +50,7 @@ func _ready() -> void:
 
 ## 한 줄을 띄운다. anchor = 화자 머리 위 화면 좌표(말풍선 꼬리가 가리킬 곳). portrait 가 null 이면 조연형.
 func show_line(speaker_name: String, text: String, portrait: Texture2D, anchor: Vector2) -> void:
+	show()
 	var screen := get_viewport_rect()
 	position = Vector2.ZERO
 	size = screen.size
@@ -71,8 +72,9 @@ func show_line(speaker_name: String, text: String, portrait: Texture2D, anchor: 
 	_portrait_box.visible = _portrait_mode and _lead_left <= 0.0
 	_portrait_name.visible = _portrait_box.visible
 	_typing = true
+	# 빈 줄은 바로 끝내되, 재생기가 show_line 뒤에 신호를 연결하므로 emit 은 미룬다
 	if _total == 0 and _lead_left <= 0.0:
-		finish_typing()
+		finish_typing.call_deferred()
 
 ## 글자를 줄 끝까지 바로 보여 주고 ▼ 를 띄운다. 이미 끝났으면 아무 일 없음 (신호는 줄마다 한 번).
 func finish_typing() -> void:
@@ -131,22 +133,40 @@ func _layout_plain(speaker_name: String, text: String, anchor: Vector2, screen: 
 	var tsize := _measure(_plain_text, text, plain_max_width)
 	_plain_text.custom_minimum_size = tsize
 	_plain_text.size = tsize
-	var box_size := tsize + box_padding * 2.0
+	# 안쪽 여백은 상자 스타일의 content margin 으로 (글이 상자 안에서 여백을 두고 놓임). 오른쪽엔 ▼ 자리를 더 둔다
+	var mark_w := _next_mark.get_minimum_size().x
+	var sb := _plain_box.get_theme_stylebox("panel").duplicate() as StyleBoxFlat
+	sb.content_margin_left = box_padding.x
+	sb.content_margin_right = box_padding.x + mark_w
+	sb.content_margin_top = box_padding.y
+	sb.content_margin_bottom = box_padding.y
+	_plain_box.add_theme_stylebox_override("panel", sb)
+	var box_size := Vector2(tsize.x + box_padding.x * 2.0 + mark_w, tsize.y + box_padding.y * 2.0)
 	_plain_box.size = box_size
-	var name_h := _plain_name.get_minimum_size().y
 	_plain_name.size = _plain_name.get_minimum_size()
+	var name_h := _plain_name.size.y
 	var tail_size := _tail.texture.get_size() if _tail.texture else Vector2(16, 10)
 	_tail.size = tail_size
 	# 이름표 + 상자 + 꼬리를 한 덩어리로 보고, 꼬리 끝이 anchor 에 오도록 놓은 뒤 화면 안으로 민다
 	var group := Vector2(maxf(box_size.x, _plain_name.size.x), name_h + box_size.y + tail_size.y)
-	var rect := Rect2(Vector2(anchor.x - box_size.x * 0.5, anchor.y - group.y - _TAIL_GAP), group)
+	var x := anchor.x - box_size.x * 0.5
+	# 위에 자리가 없으면(화자가 화면 위쪽) 화자 아래로 내리고 꼬리를 뒤집어 위(화자)를 가리키게 한다
+	var below := anchor.y - group.y - _TAIL_GAP < screen.position.y + screen_margin
+	_tail.flip_v = below
+	var rect := Rect2(Vector2(x, anchor.y + _TAIL_GAP if below else anchor.y - group.y - _TAIL_GAP), group)
 	rect = clamp_into(rect, screen, screen_margin)
-	_plain_name.position = rect.position
-	_plain_box.position = rect.position + Vector2(0, name_h)
+	if below:
+		# 위에서부터: 꼬리 → 상자 → 이름표(상자 밖 아래 왼쪽)
+		_tail.position.y = rect.position.y
+		_plain_box.position = Vector2(rect.position.x, rect.position.y + tail_size.y)
+		_plain_name.position = Vector2(rect.position.x, _plain_box.position.y + box_size.y)
+	else:
+		_plain_name.position = rect.position
+		_plain_box.position = rect.position + Vector2(0, name_h)
+		_tail.position.y = _plain_box.position.y + box_size.y
 	# 꼬리는 상자 폭 안에서 anchor 쪽으로
-	var tail_x := clampf(anchor.x - tail_size.x * 0.5, _plain_box.position.x + 6.0, _plain_box.position.x + box_size.x - tail_size.x - 6.0)
-	_tail.position = Vector2(tail_x, _plain_box.position.y + box_size.y)
-	_place_mark(_plain_box)
+	_tail.position.x = clampf(anchor.x - tail_size.x * 0.5, _plain_box.position.x + 6.0, _plain_box.position.x + box_size.x - tail_size.x - 6.0)
+	_place_mark(_plain_box, _plain_text, sb)
 
 func _layout_portrait(speaker_name: String, text: String, portrait: Texture2D, anchor: Vector2, screen: Rect2) -> void:
 	_portrait_name.text = speaker_name
@@ -160,7 +180,8 @@ func _layout_portrait(speaker_name: String, text: String, portrait: Texture2D, a
 	var art_left := anchor.x < screen.size.x * 0.5
 	var overlap := art.x * 0.35
 	var pad_art := art.x - overlap + box_padding.x
-	var pad_far := box_padding.x
+	var mark_w := _next_mark.get_minimum_size().x
+	var pad_far := box_padding.x + mark_w if art_left else box_padding.x
 	var box_h := maxf(tsize.y + box_padding.y * 2.0, 96.0)
 	var box_size := Vector2(tsize.x + pad_art + pad_far, box_h)
 	var sb := _portrait_box.get_theme_stylebox("panel").duplicate() as StyleBoxFlat
@@ -177,7 +198,7 @@ func _layout_portrait(speaker_name: String, text: String, portrait: Texture2D, a
 	var group := Vector2(box_size.x + overlap, group_h)
 	var rect := Rect2(Vector2(anchor.x - group.x * 0.5, anchor.y - group.y - _TAIL_GAP), group)
 	rect = clamp_into(rect, screen, screen_margin)
-	var box_pos := Vector2(rect.position.x + (0.0 if not art_left else overlap * 0.0), rect.end.y - box_h)
+	var box_pos := Vector2(0.0, rect.end.y - box_h)
 	# 일러스트가 한쪽 끝에서 띠 밖으로 overlap 만큼 걸침
 	if art_left:
 		_portrait_art.position = Vector2(rect.position.x, rect.end.y - art.y)
@@ -189,8 +210,10 @@ func _layout_portrait(speaker_name: String, text: String, portrait: Texture2D, a
 		_portrait_art.position = Vector2(rect.end.x - art.x, rect.end.y - art.y)
 		_portrait_name.position = Vector2(box_pos.x, box_pos.y - name_h)
 	_portrait_box.position = box_pos
-	_place_mark(_portrait_box)
+	_place_mark(_portrait_box, _portrait_text, sb)
 
-func _place_mark(box: Control) -> void:
+# ▼ 는 글 영역 오른쪽 아래 끝 바로 옆 (여백 안이라 글과 안 겹침)
+func _place_mark(box: Control, label: Label, sb: StyleBoxFlat) -> void:
 	_next_mark.size = _next_mark.get_minimum_size()
-	_next_mark.position = box.position + box.size - _next_mark.size - Vector2(8, 4)
+	var text_pos := box.position + Vector2(sb.content_margin_left, sb.content_margin_top)
+	_next_mark.position = Vector2(text_pos.x + label.size.x + 2.0, text_pos.y + label.size.y - _next_mark.size.y)
