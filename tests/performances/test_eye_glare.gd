@@ -75,3 +75,10 @@ func test_preview_at():
 	assert_true(glare.visible)
 	glare.preview_at(glare.length())
 	assert_false(glare.visible)
+
+# 키 순간 첫 프레임부터 시작 모양 (씬에 저장된 가장 밝은 모양이 한 프레임 번쩍이지 않게)
+func test_copy_starts_at_first_pose():
+	glare.puff()
+	var c: EyeGlare = _copies()[0]
+	assert_almost_eq(c.get_node("Glow").scale, Vector2(0.2, 0.2), Vector2(0.01, 0.01))
+	assert_almost_eq(c.get_node("Streak").scale.x, 0.0, 0.01)

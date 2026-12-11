@@ -46,6 +46,8 @@ func puff() -> void:
 	layer.add_child(g)
 	layer.move_child(g, perf.get_index() + 1)  # 연출(행위자)보다 앞에
 	g.global_transform = global_transform
+	# play() 는 다음 처리 때 첫 키 값을 넣으므로, 그 전에 저장된 밝은 모양이 한 프레임 보이지 않게 시작 모양을 바로 씌움
+	g._pose(g.glare_animation(), 0.0)
 	g.visible = true
 	g._player.animation_finished.connect(func(_a: StringName) -> void: g.queue_free())
 	g._player.play(ANIM)
