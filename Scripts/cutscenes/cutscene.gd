@@ -30,6 +30,8 @@ var _bubble: SpeechBubble
 var _waiting := false
 # 말하는 동안 애니메이션이 끝에 닿았으면 재개할 때 바로 끝낸다
 var _anim_done := false
+# 말하는 중에(같은 프레임에 키가 겹쳐) 들어온 say 키는 줄 서서 차례로 말한다
+var _queue: Array[String] = []
 # finished 는 컷신당 한 번만 (끝 시각의 say 와 animation_finished 순서가 어긋나도)
 var _finished_emitted := false
 
@@ -49,6 +51,10 @@ func is_waiting() -> bool:
 
 ## 타임라인 Call Method 키가 부르는 함수. 키의 대사를 띄우고 애니메이션을 멈춘다.
 func say(key: String) -> void:
+	# 이미 말하는 중이면 (지연 pause 전에 같은 프레임의 다음 키가 불린 경우) 순서를 기다린다
+	if _waiting:
+		_queue.append(key)
+		return
 	if not _table.has_line(key):
 		_warn("대사 표에 없는 키: %s" % key)
 		return
@@ -70,7 +76,14 @@ func say(key: String) -> void:
 	_layer.add_child(_bubble)
 	_bubble.show_line(speaker_name, tr(key), portrait, last_anchor)
 	_waiting = true
-	_player.pause()
+	# 즉시 호출 콜백 안에서 pause 하면 트랙 캐시가 비워져 뒤 트랙 처리에서 엔진이 죽는다 → 콜백이 끝난 뒤에 멈춘다.
+	# 그 사이 한 프레임 더 흘러도 _waiting 이라 새 say 는 줄을 서고, 끝 신호는 _anim_done 이 받는다.
+	_pause_if_waiting.call_deferred()
+
+# 지연 호출: 그 사이 advance 로 이미 재개됐다면 멈추지 않는다
+func _pause_if_waiting() -> void:
+	if _waiting and is_instance_valid(_player):
+		_player.pause()
 
 ## 입력 하나. 찍는 중이면 끝까지 보이고, 다 찍혔으면 말풍선을 닫고 이어 재생한다.
 func advance() -> void:
@@ -81,6 +94,12 @@ func advance() -> void:
 		return
 	_close_bubble()
 	_waiting = false
+	# 줄 선 say 가 있으면 재개하지 않고 바로 다음 줄을 말한다
+	while not _queue.is_empty():
+		var next: String = _queue.pop_front()
+		say(next)
+		if _waiting:
+			return
 	var anim := _player.get_animation(ANIM)
 	# 말하는 중에 끝에 닿았거나, 끝 시각에 말한 경우 — 다시 play 하면 처음부터 돌 수 있으니 바로 끝낸다
 	if _anim_done or _player.current_animation_position >= anim.length - 0.0001:

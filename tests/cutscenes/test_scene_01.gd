@@ -31,14 +31,17 @@ func test_scene_opens() -> void:
 func test_all_keys_in_table_and_timeline_in_order() -> void:
 	var cs := (load(SCENE) as PackedScene).instantiate() as Cutscene
 	var table := DialogueTable.load_csv(cs.dialogue_csv)
+	var rows := 0
+	for line in FileAccess.get_file_as_string(cs.dialogue_csv).split("\n"):
+		if line.begins_with("S01_"):
+			rows += 1
+	assert_eq(rows, COUNT, "표의 S01_ 줄 수")
 	var anim := cs.get_node("%AnimationPlayer").get_animation(Cutscene.ANIM) as Animation
 	var said := _say_keys(anim)
 	for key in _keys():
 		assert_true(table.has_line(key), "표에 없음: %s" % key)
 		assert_true(said.has(key), "say 키 없음: %s" % key)
 	assert_eq(said.size(), COUNT, "say 키 개수")
-	var sorted := said.duplicate()
-	sorted.sort()
 	assert_eq(said, _keys(), "say 키 순서")
 	cs.free()
 
@@ -55,17 +58,7 @@ func test_every_speaker_has_actor_and_data() -> void:
 	cs.free()
 
 func test_translations_registered() -> void:
+	# en 열이 통째로 비어 있으면 Godot 이 en 번역 파일을 만들지 않는다 (한국어 fallback 으로 보임) — ko 만 등록
 	var list: PackedStringArray = ProjectSettings.get_setting("internationalization/locale/translations")
 	assert_true(list.has("res://dialogue/scene_01.ko.translation"))
-	# en 열이 통째로 비어 있으면 Godot 이 en 번역 파일을 만들지 않는다 (한국어 fallback 으로 보임)
-	assert_true(list.has("res://dialogue/names.ko.translation"))
-
-# say 키 트랙은 마지막이어야 한다: 말하는 중 pause 가 트랙 캐시를 비워, 뒤 트랙이 있으면 엔진이 죽는다 (실제 실행에서 확인)
-func test_say_track_is_last() -> void:
-	var cs := (load(SCENE) as PackedScene).instantiate() as Cutscene
-	var anim := cs.get_node("%AnimationPlayer").get_animation(Cutscene.ANIM) as Animation
-	var last := anim.get_track_count() - 1
-	assert_eq(anim.track_get_type(last), Animation.TYPE_METHOD)
-	for t in last:
-		assert_ne(anim.track_get_type(t), Animation.TYPE_METHOD, "method 트랙은 하나, 마지막에")
-	cs.free()
+	assert_true(list.has("res://dialogue/names.ko.translation"), "이름 번역도 유지")

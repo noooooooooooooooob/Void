@@ -53,8 +53,9 @@ func test_say_pauses_animation() -> void:
 	await get_tree().process_frame
 	assert_true(_cs.get_node("%AnimationPlayer").is_playing())
 	_cs.say("L1")
-	assert_false(_cs.get_node("%AnimationPlayer").is_playing())
 	assert_true(_cs.is_waiting())
+	await get_tree().process_frame  # pause 는 콜백이 끝난 뒤(지연)에 걸린다
+	assert_false(_cs.get_node("%AnimationPlayer").is_playing())
 
 func test_advance_while_typing_finishes_line() -> void:
 	_build()
@@ -153,3 +154,68 @@ func test_method_track_say_keys_fire_once_and_finish_once() -> void:
 	assert_eq(spoken, 3, "say 키 3개가 각각 한 번씩")
 	assert_signal_emit_count(_cs, "finished", 1)
 	assert_eq(layer.get_child_count(), 0, "끝나면 말풍선 없음")
+
+# 엔진이 죽던 경우: say 트랙 "뒤"에 값 트랙이 있다 (실제 Call Method 트랙)
+func test_value_track_after_say_track_does_not_crash() -> void:
+	_build(0.4)
+	_add_say_track([[0.1, "L1"], [0.2, "L4"]])
+	var anim: Animation = _cs.get_node("%AnimationPlayer").get_animation(Cutscene.ANIM)
+	var vt := anim.add_track(Animation.TYPE_VALUE)
+	anim.track_set_path(vt, NodePath("%s:position:x" % _cs.get_path_to(_actor)))
+	anim.track_insert_key(vt, 0.0, 0.0)
+	anim.track_insert_key(vt, 0.4, 100.0)
+	_cs._player.stop()
+	_cs._player.play(Cutscene.ANIM)
+	watch_signals(_cs)
+	var spoken := 0
+	var steps := 0
+	while steps < 200 and get_signal_emit_count(_cs, "finished") == 0:
+		await get_tree().process_frame
+		steps += 1
+		if _cs.is_waiting():
+			spoken += 1
+			_cs.advance()
+			_cs.advance()
+	assert_eq(spoken, 2)
+	assert_signal_emit_count(_cs, "finished", 1)
+
+# 같은 시각의 say 두 개: 둘 다 말한다 (건너뛰지 않음)
+func test_two_says_in_one_frame_are_both_spoken() -> void:
+	_build(0.3)
+	_add_say_track([[0.1, "L1"], [0.105, "L4"]])
+	_cs._player.stop()
+	_cs._player.play(Cutscene.ANIM)
+	var seen: Array[String] = []
+	var steps := 0
+	while steps < 200 and get_signal_emit_count(_cs, "finished") == 0 and not _cs.is_waiting():
+		await get_tree().process_frame
+		steps += 1
+	watch_signals(_cs)
+	while steps < 400 and get_signal_emit_count(_cs, "finished") == 0:
+		if _cs.is_waiting():
+			seen.append("line")
+			_cs.advance()
+			_cs.advance()
+		await get_tree().process_frame
+		steps += 1
+	assert_eq(seen.size(), 2, "두 줄 모두 한 번씩")
+	assert_signal_emit_count(_cs, "finished", 1)
+
+# 끝 시각의 say: 지연 pause 사이에 animation_finished 가 와도 마지막 advance 까지 기다린다
+func test_say_at_very_end_still_waits_for_advance() -> void:
+	_build(0.2)
+	_add_say_track([[0.2, "L1"]])
+	_cs._player.stop()
+	_cs._player.play(Cutscene.ANIM)
+	watch_signals(_cs)
+	var steps := 0
+	while steps < 200 and not _cs.is_waiting():
+		await get_tree().process_frame
+		steps += 1
+	for i in 5:
+		await get_tree().process_frame
+	assert_signal_emit_count(_cs, "finished", 0)
+	assert_true(_cs.is_waiting())
+	_cs.advance()
+	_cs.advance()
+	assert_signal_emit_count(_cs, "finished", 1)
