@@ -11,7 +11,7 @@ var drawn := []
 
 func _card(name: String, attack_type := "melee", percent := 10.0) -> CardData:
 	var c := CardData.new()
-	c.name_ko = name
+	c.name_loc = {"ko": name}
 	c.attack_type = attack_type
 	c.sp = 1
 	var d := DamageEffect.new()
@@ -33,7 +33,7 @@ func _setup(foe_deck: Array, boss := false, foe_row := 0, foe_stats := {}) -> vo
 
 
 func _intent_names(u: BattleUnit) -> Array:
-	return u.intents.map(func(i): return i.card.name_ko)
+	return u.intents.map(func(i): return i.card.loc_name())
 
 
 # --- Task 1: 라운드 시작 예고 ---

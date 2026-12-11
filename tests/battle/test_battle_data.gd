@@ -7,7 +7,7 @@ const E := BattleTypes.Side.ENEMY
 func _slot(cell: Vector2i, name := "") -> BattleSlot:
 	var s := BattleSlot.new()
 	s.unit = UnitData.new()
-	s.unit.display_name = name
+	s.unit.name_loc = {"ko": name}
 	s.cell = cell
 	return s
 
@@ -24,7 +24,7 @@ func test_make_units_sides_and_cells():
 	assert_eq(units[0].cell, Vector2i(3, 1))
 	assert_eq(units[1].side, E)
 	assert_eq(units[1].cell, Vector2i(3, 0))
-	assert_eq(units[2].data.display_name, "e2")
+	assert_eq(units[2].data.loc_name(), "e2")
 	assert_eq(units[2].cell, Vector2i(2, 2))
 
 func test_make_enemy_units_only_enemies():

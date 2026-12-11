@@ -45,8 +45,6 @@ effects = Array[ExtResource("4_hb4u7")]([SubResource("Resource_13cxa")])
 [resource]
 script = ExtResource("2_rq7eg")
 id = "blood_lust"
-display_name = "피의 갈망"
-description = "HP 40% 이하면 광폭: 공격 피해 +20%, 준 피해의 10% 회복. 회복해서 40%를 넘으면 광폭 해제"
 name_loc = Dictionary[String, String]({
 "ko": "피의 갈망"
 })

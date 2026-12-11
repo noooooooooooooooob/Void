@@ -3,7 +3,7 @@ extends GutTest
 
 func _item(n: String) -> ConsumableData:
 	var i := ConsumableData.new()
-	i.display_name = n
+	i.name_loc = {"ko": n}
 	return i
 
 func _card(id: String) -> CardData:

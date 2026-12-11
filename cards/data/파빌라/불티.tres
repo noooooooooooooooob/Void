@@ -7,8 +7,6 @@
 
 [sub_resource type="Resource" id="Resource_6hi3t"]
 script = ExtResource("4_xv30w")
-name_ko = "불티+"
-description_ko = "공격력의 100% 피해. 불씨 1을 소모하면 +100%."
 name_loc = Dictionary[String, String]({
 "ko": "불티+"
 })
@@ -23,8 +21,6 @@ keywords = PackedStringArray()
 script = ExtResource("4_xv30w")
 id = "zv4h0prcftwaoj8pvr1l"
 deck_id = "c60x5olk64yzdy03rwtm"
-name_ko = "불티"
-description_ko = "공격력의 100% 피해. 불씨 1을 소모하면 +50%."
 name_loc = Dictionary[String, String]({
 "ko": "불티"
 })

@@ -246,27 +246,28 @@ func _refresh_detail() -> void:
 	# 1. 의뢰인
 	%Portrait.texture = r.portrait
 	%PortraitHint.visible = r.portrait == null
-	%ClientKo.text = r.client_ko
-	%ClientEn.text = r.client_en
+	%ClientKo.text = r.loc_client()
+	# 작은 글: 한국어 이름 밑에 영문 이름 (지금 언어와 같은 글이면 중복이라 비움 — 언어별 화면은 Task 6~8)
+	%ClientEn.text = r.client_loc.get("en", "") if r.client_loc.get("en", "") != r.loc_client() else ""
 	# 2. 장 줄 · 제목 · 인용 · 정보
 	%ChapterLine.text = r.chapter_line()
-	%DetailTitle.text = r.title
-	%Quote.text = r.quote
-	%Rank.text = r.rank
-	%Region.text = r.region
-	%Enemies.text = r.enemies
+	%DetailTitle.text = r.loc_title()
+	%Quote.text = r.loc_quote()
+	%Rank.text = r.loc_rank()
+	%Region.text = r.loc_region()
+	%Enemies.text = r.loc_enemies()
 	# 3. 목표 줄: 템플릿을 복제해 목표 수만큼 (체크는 아직 없음 — 모두 빈 칸)
 	for row in _objective_rows:
 		row.queue_free()
 	_objective_rows.clear()
-	for text in r.objectives:
+	for text in r.loc_objectives():
 		var row: Control = %ObjectiveTemplate.duplicate()
 		row.visible = true
 		%ObjectiveList.add_child(row)
 		row.get_node("Text").text = text
 		_objective_rows.append(row)
 	# 4. 보상 글, 긴급 도장
-	%RewardText.text = r.reward_text
+	%RewardText.text = r.loc_reward_text()
 	%Stamp.visible = r.urgent
 	# 5. 수락 버튼 글: 수락했으면 "수락 취소"
 	%AcceptButton.get_node("Label").text = "수락 취소" if is_accepted(r) else "의뢰 수락"

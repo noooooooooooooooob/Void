@@ -5,7 +5,7 @@ const A := BattleTypes.Side.ALLY
 
 func _card(name: String, attack_type: String) -> CardData:
 	var c := CardData.new()
-	c.name_ko = name
+	c.name_loc = {"ko": name}
 	c.attack_type = attack_type
 	c.sp = 1
 	var b := BlockEffect.new()
@@ -16,7 +16,7 @@ func _card(name: String, attack_type: String) -> CardData:
 
 func _unit_data(name: String, speed: int, deck: Array) -> UnitData:
 	var d := UnitData.new()
-	d.display_name = name
+	d.name_loc = {"ko": name}
 	d.speed_min = speed
 	d.speed_max = speed
 	d.max_sp = 10
@@ -117,7 +117,7 @@ func test_new_owner_replaces_all_nodes():
 	var before := _views(s)
 	s.session.end_player_turn()  # 다음 = 브람
 	await wait_frames(1)
-	assert_eq(s.session.active.data.display_name, "브람")
+	assert_eq(s.session.active.data.loc_name(), "브람")
 	var after := _views(s)
 	for v in after:
 		assert_false(before.has(v))

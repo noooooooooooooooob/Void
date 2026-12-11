@@ -13,7 +13,6 @@ status = ExtResource("3_k33nv")
 [resource]
 script = ExtResource("3_e8n88")
 id = "q408inkdbqslt11pgqtg"
-display_name = "분노 포션"
 name_loc = Dictionary[String, String]({
 "ko": "분노 포션"
 })

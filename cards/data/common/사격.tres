@@ -12,10 +12,6 @@ script = ExtResource("4_piwkk")
 [resource]
 script = ExtResource("4_gylli")
 id = "12ti4nm7cblpn3dv610s"
-name_ko = "사격"
-name_en = "shoot"
-description_ko = "ATK 100%"
-description_en = "ATK 100%"
 name_loc = Dictionary[String, String]({
 "en": "shoot",
 "ko": "사격"

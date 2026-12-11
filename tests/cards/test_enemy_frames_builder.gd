@@ -48,7 +48,7 @@ func test_apply_creates_frames_and_units_in_setting_folders():
 	assert_true(FileAccess.file_exists(OUT + "/mountain_shrine/paper_lantern_frames.tres"))
 	var unit: UnitData = ResourceLoader.load(OUT + "/mountain_shrine/paper_lantern.tres", "", ResourceLoader.CACHE_MODE_IGNORE)
 	var tmpl: UnitData = load(TEMPLATE)
-	assert_eq(unit.display_name, "paper_lantern")
+	assert_eq(unit.loc_name(), "paper_lantern")
 	assert_eq(unit.max_hp, tmpl.max_hp)
 	assert_eq(unit.deck.size(), tmpl.deck.size())
 	assert_eq(unit.battle_scale, EnemyFramesBuilder.DEFAULT_SCALE)
@@ -61,7 +61,7 @@ func test_apply_again_keeps_edited_unit_and_frames_uid():
 	var unit_path := OUT + "/mountain_shrine/paper_lantern.tres"
 	var frames_path := OUT + "/mountain_shrine/paper_lantern_frames.tres"
 	var unit: UnitData = load(unit_path)
-	unit.display_name = "종이 등롱 요괴"
+	unit.name_loc = {"ko": "종이 등롱 요괴"}
 	unit.max_hp = 99
 	ResourceSaver.save(unit, unit_path)
 	var uid := ResourceLoader.get_resource_uid(frames_path)
@@ -69,6 +69,6 @@ func test_apply_again_keeps_edited_unit_and_frames_uid():
 	assert_eq(b.units_added.size(), 0)
 	assert_eq(b.frames_updated.size(), 21)
 	var again: UnitData = ResourceLoader.load(unit_path, "", ResourceLoader.CACHE_MODE_IGNORE)
-	assert_eq(again.display_name, "종이 등롱 요괴")
+	assert_eq(again.loc_name(), "종이 등롱 요괴")
 	assert_eq(again.max_hp, 99)
 	assert_eq(ResourceLoader.get_resource_uid(frames_path), uid)

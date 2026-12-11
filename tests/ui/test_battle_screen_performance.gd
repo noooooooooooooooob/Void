@@ -37,7 +37,7 @@ func _card(name: String, attack_type: String, perf: PackedScene = null) -> CardD
 	d.percent = 100
 	d.can_crit = false
 	var c := CardData.new()
-	c.name_ko = name
+	c.name_loc = {"ko": name}
 	c.attack_type = attack_type
 	c.sp = 1
 	c.effects.assign([d])
@@ -46,7 +46,7 @@ func _card(name: String, attack_type: String, perf: PackedScene = null) -> CardD
 
 func _unit_data(name: String, stats: Dictionary, deck: Array) -> UnitData:
 	var d := UnitData.new()
-	d.display_name = name
+	d.name_loc = {"ko": name}
 	for k in stats:
 		d.set(k, stats[k])
 	d.deck.assign(deck)
@@ -82,13 +82,13 @@ func _screen(data := _data()) -> BattleScreen:
 func _index_of(s: BattleScreen, name: String) -> int:
 	var hand := s.session.active.hand
 	for i in hand.size():
-		if hand[i].name_ko == name:
+		if hand[i].loc_name() == name:
 			return i
 	return -1
 
 func _unit(s: BattleScreen, name: String) -> BattleUnit:
 	for u in s.session.battle.units:
-		if u.data.display_name == name:
+		if u.data.loc_name() == name:
 			return u
 	return null
 
@@ -803,7 +803,7 @@ func test_self_card_keeps_editor_shape():
 	var b := BlockEffect.new()
 	b.percent = 100
 	var c := CardData.new()
-	c.name_ko = "연출방어"
+	c.name_loc = {"ko": "연출방어"}
 	c.attack_type = "self"
 	c.sp = 1
 	c.effects.assign([b])

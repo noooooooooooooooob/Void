@@ -22,16 +22,16 @@ func _remove_tree(path: String) -> void:
 		DirAccess.remove_absolute(path.path_join(f))
 	DirAccess.remove_absolute(path)
 
-func _face(name_ko: String, sp := 1, art = null) -> Dictionary:
+func _face(ko_name: String, sp := 1, art = null) -> Dictionary:
 	return {
-		"name": {"ko": name_ko, "en": name_ko + "_en"},
+		"name": {"ko": ko_name, "en": ko_name + "_en"},
 		"description": {"ko": "설명", "en": "desc"},
 		"sp": sp, "category": "skill", "attackType": "ranged",
 		"area": [[0, 0], [1, 0]], "keywords": ["k1"], "art": art,
 	}
 
-func _card(id: String, name_ko: String, deck = null, upgrades := [], art = null) -> Dictionary:
-	var c := _face(name_ko, 1, art)
+func _card(id: String, ko_name: String, deck = null, upgrades := [], art = null) -> Dictionary:
+	var c := _face(ko_name, 1, art)
 	c["id"] = id
 	c["deck"] = deck
 	c["upgrades"] = upgrades
@@ -40,8 +40,8 @@ func _card(id: String, name_ko: String, deck = null, upgrades := [], art = null)
 func _keyword() -> Dictionary:
 	return {"id": "k1", "name": {"ko": "출혈", "en": "Bleed"}, "description": {"ko": "아픔", "en": "hurts"}}
 
-func _deck(id: String, name_ko: String) -> Dictionary:
-	return {"id": id, "name": {"ko": name_ko, "en": ""}}
+func _deck(id: String, ko_name: String) -> Dictionary:
+	return {"id": id, "name": {"ko": ko_name, "en": ""}}
 
 func _import(data: Dictionary, art := {}, into := "") -> void:
 	var imp := CardImporter.new(root if into.is_empty() else into)
@@ -191,10 +191,10 @@ func test_empty_project_exports_empty_lists():
 
 # --- 장비 ---
 
-func _equip(id: String, name_ko: String, art = null) -> Dictionary:
+func _equip(id: String, ko_name: String, art = null) -> Dictionary:
 	return {
 		"id": id,
-		"name": {"ko": name_ko, "en": name_ko + "_en"},
+		"name": {"ko": ko_name, "en": ko_name + "_en"},
 		"description": {"ko": "설명", "en": "desc"},
 		"slot": "armor", "rarity": "relic",
 		"stats": [{"stat": "attack", "kind": "flat", "amount": 5}, {"stat": "crit_rate", "kind": "percent", "amount": -10}],
@@ -223,7 +223,7 @@ func test_exports_equipment_with_stats_and_art():
 func test_equipment_without_id_not_exported():
 	DirAccess.make_dir_recursive_absolute(root.path_join("equip"))
 	var old := EquipmentData.new()
-	old.display_name = "시험용 검"
+	old.name_loc = {"ko": "시험용 검"}
 	ResourceSaver.save(old, root.path_join("equip/old.tres"))
 	assert_eq(CardExporter.new(root, root.path_join("equip")).build().equipment, [])
 
@@ -238,3 +238,10 @@ func test_round_trip_equipment_through_zip():
 	imp.apply()
 	var again := CardExporter.new(out_root, out_root.path_join("equip")).build()
 	assert_eq(again.equipment, [_equip("e1", "갑옷", "art/plate.png")])
+
+
+func test_round_trip_keeps_en_for_equipment():
+	_import_equip([_equip("e1", "갑옷")])
+	var e: Dictionary = CardExporter.new(root, root.path_join("equip")).build().equipment[0]
+	assert_eq(e.name, {"ko": "갑옷", "en": "갑옷_en"})
+	assert_eq(e.description, {"ko": "설명", "en": "desc"})

@@ -13,8 +13,6 @@ amount = 1.0
 [resource]
 script = ExtResource("2_gpknu")
 id = "gaean"
-display_name = "개안"
-description = "이동 +1"
 name_loc = Dictionary[String, String]({
 "ko": "개안"
 })

@@ -35,8 +35,6 @@ effects = Array[ExtResource("4_f8fv2")]([SubResource("Resource_03dr8")])
 [resource]
 script = ExtResource("2_rgy57")
 id = "counter"
-display_name = "반격"
-description = "지속 시간 동안 근접 공격을 받으면 공격한 적에게 ATK 50%로 반격"
 name_loc = Dictionary[String, String]({
 "ko": "반격"
 })

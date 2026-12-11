@@ -6,8 +6,6 @@
 [resource]
 script = ExtResource("1_3tp4d")
 id = "blood_scent"
-display_name = "혈향"
-description = "출혈 걸린 적에게 주는 피해 +20%"
 name_loc = Dictionary[String, String]({
 "ko": "혈향"
 })

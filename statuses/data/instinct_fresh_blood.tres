@@ -21,8 +21,6 @@ effects = Array[ExtResource("4_6sdym")]([SubResource("Resource_aynfe")])
 [resource]
 script = ExtResource("2_y0cgh")
 id = "instinct_fresh_blood"
-display_name = "선혈"
-description = "엔드 페이즈 때마다 모든 적에게 출혈 1"
 name_loc = Dictionary[String, String]({
 "ko": "선혈"
 })

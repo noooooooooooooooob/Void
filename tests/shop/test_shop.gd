@@ -15,7 +15,7 @@ func _card(id: String, deck_id := "d1") -> CardData:
 
 func _item(n: String) -> ConsumableData:
 	var i := ConsumableData.new()
-	i.display_name = n
+	i.name_loc = {"ko": n}
 	return i
 
 func _unit(deck_cards: Array) -> BattleUnit:

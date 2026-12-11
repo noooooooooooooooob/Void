@@ -21,8 +21,6 @@ effects = Array[ExtResource("4_vwfue")]([SubResource("Resource_nrweu")])
 [resource]
 script = ExtResource("2_6btn1")
 id = "instinct_pack"
-display_name = "무리의 본능"
-description = "다른 아군이 카드로 적을 공격하면 그 적에게 표식: 출혈 1"
 name_loc = Dictionary[String, String]({
 "ko": "무리의 본능"
 })

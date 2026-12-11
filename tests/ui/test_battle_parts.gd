@@ -9,7 +9,7 @@ func _scene(path: String) -> Node:
 
 func _unit(side := E, hp := 45) -> BattleUnit:
 	var u := Fixture.unit(side, Vector2i(3, 0), {"max_hp": hp})
-	u.data.display_name = "시험용 적 A"
+	u.data.name_loc = {"ko": "시험용 적 A"}
 	return u
 
 
@@ -100,7 +100,7 @@ func test_status_row_shows_hp_and_statuses():
 	var r: UnitStatusRow = _scene("res://Scenes/ui/battle_screen/unit_status_row.tscn")
 	var u := _unit()
 	var st := Fixture.status("bleed")
-	st.display_name = "출혈"
+	st.name_loc = {"ko": "출혈"}
 	u.add_status(st, 3, u)
 	r.set_unit(u)
 	assert_eq(r.get_node("%Hp").text, "45/45")
@@ -113,7 +113,7 @@ func test_status_row_shows_empty_stacking_passive():
 	var r: UnitStatusRow = _scene("res://Scenes/ui/battle_screen/unit_status_row.tscn")
 	var u := _unit()
 	var st := Fixture.status("blood_drop")
-	st.display_name = "핏방울"
+	st.name_loc = {"ko": "핏방울"}
 	st.tag = BattleTypes.StatusTag.PASSIVE
 	u.add_status(st, 0, u)
 	r.set_unit(u)

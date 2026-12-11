@@ -44,7 +44,7 @@ func show_state(s: Dictionary) -> void:
 ## statuses = [[StatusData, 수치], ...]
 func _render(hp: int, block: int, stamina: int, statuses: Array, alive: bool) -> void:
 	var max_hp := unit.get_stat(BattleTypes.Stat.HP)
-	_name.text = unit.data.display_name
+	_name.text = unit.data.loc_name()
 	_hp_bar.max_value = max_hp
 	_hp_bar.value = hp
 	_hp.text = "%d/%d" % [hp, max_hp]

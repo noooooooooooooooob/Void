@@ -26,8 +26,6 @@ effects = Array[ExtResource("4_lavsg")]([SubResource("Resource_y61pw")])
 [resource]
 script = ExtResource("2_a7ytn")
 id = "boiling_blood"
-display_name = "들끓는 피"
-description = "이번 차례 동안 카드 피해 +수치"
 name_loc = Dictionary[String, String]({
 "ko": "들끓는 피"
 })

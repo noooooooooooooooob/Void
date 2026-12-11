@@ -40,8 +40,6 @@ can_crit = false
 
 [sub_resource type="Resource" id="Resource_i4ae8"]
 script = ExtResource("4_wk3br")
-name_ko = "내려찍기+"
-description_ko = "쉴드 전부 소모. 대상과 좌우 1칸에 소모한 쉴드의 200%만큼 피해"
 name_loc = Dictionary[String, String]({
 "ko": "내려찍기+"
 })
@@ -58,8 +56,6 @@ effects = Array[ExtResource("3_jkpjy")]([SubResource("Resource_x5lgf")])
 script = ExtResource("4_wk3br")
 id = "mgg1w103dgdzvgpmm82i"
 deck_id = "46zsw2bbgq4wyb3th9u7"
-name_ko = "내려찍기"
-description_ko = "쉴드 전부 소모. 대상과 좌우 1칸에 소모한 쉴드의 150%만큼 피해"
 name_loc = Dictionary[String, String]({
 "ko": "내려찍기"
 })

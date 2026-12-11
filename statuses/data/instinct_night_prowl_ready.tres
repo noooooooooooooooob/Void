@@ -31,8 +31,6 @@ effects = Array[ExtResource("4_q4ejy")]([SubResource("Resource_ywbn5")])
 [resource]
 script = ExtResource("2_ji42q")
 id = "instinct_night_prowl_ready"
-display_name = "야행: 이동 직후"
-description = "이동한 뒤 첫 공격 피해 +20%"
 name_loc = Dictionary[String, String]({
 "ko": "야행: 이동 직후"
 })

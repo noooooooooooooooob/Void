@@ -15,17 +15,9 @@ const RARITIES: Array[String] = ["normal", "rare", "unique", "relic"]
 
 ## 웹 에디터의 장비 id. 가져오기가 파일을 찾는 기준. 비어 있으면 가져오기·내보내기가 이 파일을 무시한다.
 @export var id: String
-## 화면에 보일 이름 (한국어)
-@export var display_name: String
-## 영어 이름
-@export var name_en: String
-## 설명 (한국어). 특별한 버프·특수 효과도 여기 글로 적고, 실제 동작은 statuses 에 붙인다.
-@export_multiline var description_ko: String
-## 설명 (영어)
-@export_multiline var description_en: String
-## 언어별 이름 묶음 ({"ko": ..., "en": ...}). 옛 칸 display_name·name_en 를 대신할 새 칸 (옮긴 뒤 옛 칸 삭제 예정)
+## 언어별 이름 묶음 ({"ko": ..., "en": ...}). 화면에는 loc_name() 으로 읽는다.
 @export var name_loc: Dictionary[String, String] = {}
-## 언어별 설명 묶음. 옛 칸 description_ko·description_en 를 대신할 새 칸
+## 언어별 설명 묶음. 특별한 버프·특수 효과도 여기 글로 적고, 실제 동작은 statuses 에 붙인다. loc_description() 으로 읽는다.
 @export var description_loc: Dictionary[String, String] = {}
 ## 종류: "weapon" 무기 / "armor" 방어구 / "accessory" 장신구. 지금은 분류·표시용 (착용 칸 제한 없음)
 @export_enum("weapon", "armor", "accessory") var slot: String = "weapon"

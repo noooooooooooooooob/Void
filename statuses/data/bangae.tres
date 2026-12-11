@@ -11,8 +11,6 @@ amount = 10.0
 [resource]
 script = ExtResource("2_qvh52")
 id = "bangae"
-display_name = "반개"
-description = "공격 +10%"
 name_loc = Dictionary[String, String]({
 "ko": "반개"
 })

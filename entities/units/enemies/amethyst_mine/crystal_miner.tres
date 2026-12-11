@@ -12,7 +12,6 @@
 
 [resource]
 script = ExtResource("8_nkgsc")
-display_name = "결정에 먹힌 광부"
 name_loc = Dictionary[String, String]({
 "ko": "결정에 먹힌 광부"
 })

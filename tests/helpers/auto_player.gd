@@ -49,7 +49,7 @@ func _play_request(run: Node, request: RequestData, seed_value: int) -> String:
 		run.progress.select(choices[rng.randi_range(0, choices.size() - 1)])
 		run.enter_selected()
 		var node: StageNode = run.progress.entering
-		label = "%s seed %d 노드 %d(%s)" % [request.title, seed_value, step, StageNode.Kind.keys()[node.kind]]
+		label = "%s seed %d 노드 %d(%s)" % [request.loc_title(), seed_value, step, StageNode.Kind.keys()[node.kind]]
 		if node.is_battle():
 			var data: BattleData = run.battle_data()
 			var session := BattleSession.new(data, run.living_party(), rng.randi())
@@ -141,11 +141,11 @@ func _act(session: BattleSession) -> void:
 		session.end_player_turn()
 		return
 	var o: Dictionary = options[rng.randi_range(0, options.size() - 1)]
-	var who := session.active.data.display_name
+	var who := session.active.data.loc_name()
 	match o.kind:
 		"card":
 			if not session.play(o.card, o.target, o.cell):
-				_problem("%s 의 카드 '%s' 가 된다고 했는데 거절됨" % [who, o.card.name_ko])
+				_problem("%s 의 카드 '%s' 가 된다고 했는데 거절됨" % [who, o.card.loc_name()])
 				session.end_player_turn()
 		"item":
 			if not session.use_item(o.index, o.target):

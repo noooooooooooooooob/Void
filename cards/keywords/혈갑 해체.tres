@@ -6,9 +6,6 @@
 [resource]
 script = ExtResource("2_hx6rk")
 id = "dismantle"
-name_ko = "혈갑 해체"
-name_en = "Dismantle"
-description_ko = "보유 혈갑으로 쓸 수 있는 가장 높은 단계를 자동으로 소모해 효과가 강해짐. 단계는 카드에 적힌 값(보통 10 / 20 / 30)을 따름. 첫 단계 미만이면 혈갑 소모 없이 기본 효과"
 name_loc = Dictionary[String, String]({
 "en": "Dismantle",
 "ko": "혈갑 해체"

@@ -22,10 +22,10 @@ func _remove_tree(path: String) -> void:
 		DirAccess.remove_absolute(path.path_join(f))
 	DirAccess.remove_absolute(path)
 
-func _equip(id: String, name_ko: String, slot := "weapon", art = null) -> Dictionary:
+func _equip(id: String, ko_name: String, slot := "weapon", art = null) -> Dictionary:
 	return {
 		"id": id,
-		"name": {"ko": name_ko, "en": name_ko + "_en"},
+		"name": {"ko": ko_name, "en": ko_name + "_en"},
 		"description": {"ko": "설명", "en": "desc"},
 		"slot": slot, "rarity": "rare",
 		"stats": [{"stat": "attack", "kind": "flat", "amount": 5}, {"stat": "speed", "kind": "percent", "amount": -10}],
@@ -60,10 +60,10 @@ func test_new_equipment_created_in_slot_folder():
 	var eq: EquipmentData = _load(_path("weapon", "검"))
 	assert_not_null(eq)
 	assert_eq(eq.id, "e1")
-	assert_eq(eq.display_name, "검")
-	assert_eq(eq.name_en, "검_en")
-	assert_eq(eq.description_ko, "설명")
-	assert_eq(eq.description_en, "desc")
+	assert_eq(eq.loc_name(), "검")
+	assert_eq(eq.name_loc["en"], "검_en")
+	assert_eq(eq.loc_description(), "설명")
+	assert_eq(eq.description_loc["en"], "desc")
 	assert_eq(eq.slot, "weapon")
 	assert_eq(eq.rarity, "rare")
 	assert_eq(eq.stats.size(), 2)
@@ -122,7 +122,7 @@ func test_preview_lists_added():
 func test_equipped_equipment_kept():
 	_import(_export([_equip("e1", "검")]))
 	var unit := UnitData.new()
-	unit.display_name = "홍연"
+	unit.name_loc = {"ko": "홍연"}
 	unit.equipment.assign([_load(_path("weapon", "검"))])
 	DirAccess.make_dir_recursive_absolute(units.path_join("sub"))
 	ResourceSaver.save(unit, units.path_join("sub/hong.tres"))
@@ -137,7 +137,7 @@ func test_equipped_equipment_kept():
 
 func test_file_without_id_untouched():
 	var old := EquipmentData.new()
-	old.display_name = "시험용 검"
+	old.name_loc = {"ko": "시험용 검"}
 	DirAccess.make_dir_recursive_absolute(root)
 	ResourceSaver.save(old, root.path_join("test_sword.tres"))
 	_import(_export([_equip("e1", "검")]))
@@ -175,7 +175,7 @@ func test_unknown_slot_and_rarity_fall_back():
 
 func _wear(unit_name: String, paths: Array) -> void:
 	var unit := UnitData.new()
-	unit.display_name = unit_name
+	unit.name_loc = {"ko": unit_name}
 	var gear: Array[EquipmentData] = []
 	for p in paths:
 		gear.append(_load(p))

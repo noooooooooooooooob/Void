@@ -70,8 +70,8 @@ func test_every_status_has_tag_name_and_decay():
 		if s == null:
 			continue
 		assert_eq(s.tag, row[1], row[0])
-		assert_ne(s.display_name, "", row[0])
-		assert_ne(s.description, "", row[0])
+		assert_ne(s.loc_name(), "", row[0])
+		assert_ne(s.loc_description(), "", row[0])
 		if row[2] != -1:
 			assert_true(_decrements_on(s, row[2]), "%s decays on %d" % [row[0], row[2]])
 
@@ -121,7 +121,7 @@ func test_bleed_data_halves():
 	battle.apply_status(foe, _status("bleed"), 5, r[1])
 	battle.begin_turn(foe)
 	assert_eq([foe.hp, foe.stacks_of("bleed")], [95, 2])
-	assert_eq(_status("bleed").description, "드로우 턴에 수치만큼 대미지 후 반으로 감소")
+	assert_eq(_status("bleed").loc_description(), "드로우 턴에 수치만큼 대미지 후 반으로 감소")
 
 func test_blood_lust_data_toggles_frenzy():
 	var s := _status("blood_lust")

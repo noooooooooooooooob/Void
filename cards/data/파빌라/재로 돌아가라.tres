@@ -9,8 +9,6 @@
 script = ExtResource("4_sghxy")
 id = "kdwdzdxy411rbpfrld73"
 deck_id = "c60x5olk64yzdy03rwtm"
-name_ko = "재로 돌아가라"
-description_ko = "공격력의 350% 피해. 이번 차례에 3장 이상 태웠다면 SP 0."
 name_loc = Dictionary[String, String]({
 "ko": "재로 돌아가라"
 })

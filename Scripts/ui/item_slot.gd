@@ -63,12 +63,12 @@ func is_selected() -> bool:
 func _refresh() -> void:
 	if not is_node_ready():
 		return
-	_name.text = item.display_name if item else ""
+	_name.text = item.loc_name() if item else ""
 	_lines.text = item.describe_lines() if item else ""
 	# 마우스를 올리면 뜨는 풍선: 이름 + 설명 + 효과 줄 (빈 줄은 뺀다)
 	var tip := PackedStringArray()
 	if item:
-		for t in [item.display_name, item.description_ko, item.describe_lines()]:
+		for t in [item.loc_name(), item.loc_description(), item.describe_lines()]:
 			if not t.is_empty():
 				tip.append(t)
 	tooltip_text = "\n".join(tip)

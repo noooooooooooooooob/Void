@@ -21,8 +21,6 @@ effects = Array[ExtResource("4_v3smy")]([SubResource("Resource_68y8b")])
 [resource]
 script = ExtResource("2_6licf")
 id = "crack"
-display_name = "균열"
-description = "지속 시간 동안 얻는 방어도 -50%"
 name_loc = Dictionary[String, String]({
 "ko": "균열"
 })

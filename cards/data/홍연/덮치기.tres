@@ -31,9 +31,6 @@ blocked_effects = Array[ExtResource("3_dxoqf")]([SubResource("Resource_erc57")])
 
 [sub_resource type="Resource" id="Resource_ghgox"]
 script = ExtResource("4_gjul5")
-name_ko = "몰아세우기"
-description_ko = "내 진영 안에서 최대 2칸 이동한 뒤, 그 행의 맨 앞 적에게 ATK 80%
-맞은 적을 1칸 뒤로 밀어냄. 뒤에 유닛이 있거나 끝 칸이면 출혈 4"
 name_loc = Dictionary[String, String]({
 "ko": "몰아세우기"
 })
@@ -59,9 +56,6 @@ multiplier = SubResource("Resource_e5b1v")
 
 [sub_resource type="Resource" id="Resource_2fg4b"]
 script = ExtResource("4_gjul5")
-name_ko = "달려들기"
-description_ko = "내 진영 안에서 최대 2칸 이동한 뒤, 그 행의 맨 앞 적에게 ATK 80%
-이동한 칸 1칸당 피해 +25%"
 name_loc = Dictionary[String, String]({
 "ko": "달려들기"
 })
@@ -101,9 +95,6 @@ effects = Array[ExtResource("3_dxoqf")]([SubResource("Resource_ph2ff")])
 
 [sub_resource type="Resource" id="Resource_3ojw6"]
 script = ExtResource("4_gjul5")
-name_ko = "무리 사냥"
-description_ko = "내 진영 안에서 최대 2칸 이동한 뒤, 그 행의 맨 앞 적에게 ATK 80%
-이번 라운드에 아군이 공격한 적이면 피해 +60%"
 name_loc = Dictionary[String, String]({
 "ko": "무리 사냥"
 })
@@ -120,8 +111,6 @@ effects = Array[ExtResource("3_dxoqf")]([SubResource("Resource_anagy"), SubResou
 script = ExtResource("4_gjul5")
 id = "hy2-pounce"
 deck_id = "tydpjpjfjg3c55m1gsr5"
-name_ko = "덮치기"
-description_ko = "내 진영 안에서 최대 2칸 이동한 뒤, 그 행의 맨 앞 적에게 ATK 80%"
 name_loc = Dictionary[String, String]({
 "ko": "덮치기"
 })

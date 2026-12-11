@@ -3,7 +3,7 @@ extends GutTest
 
 func _item(n: String) -> ConsumableData:
 	var i := ConsumableData.new()
-	i.display_name = n
+	i.name_loc = {"ko": n}
 	return i
 
 func _panel(items: Array[ConsumableData], usable := true, selected := -1) -> BagPanel:
@@ -27,7 +27,7 @@ func test_panel_fills_five_slots_and_title():
 
 func test_slot_shows_lines_and_tooltip():
 	var item := _item("회복약")
-	item.description_ko = "상처를 낫게 한다"
+	item.description_loc = {"ko": "상처를 낫게 한다"}
 	var l := ConsumableLine.new()
 	l.amount = 30
 	item.lines.assign([l])

@@ -46,9 +46,6 @@ effects = Array[ExtResource("3_mwx4e")]([SubResource("Resource_1eohp"), SubResou
 
 [sub_resource type="Resource" id="Resource_pm8wk"]
 script = ExtResource("4_b0urr")
-name_ko = "피 묻은 발톱"
-description_ko = "ATK 40% × (혈안 레벨 + 1)회
-회당 출혈 1"
 name_loc = Dictionary[String, String]({
 "ko": "피 묻은 발톱"
 })
@@ -90,9 +87,6 @@ effects = Array[ExtResource("3_mwx4e")]([SubResource("Resource_fl5iw")])
 
 [sub_resource type="Resource" id="Resource_i4hgd"]
 script = ExtResource("4_b0urr")
-name_ko = "미친 발톱"
-description_ko = "ATK 40% × (혈안 레벨 + 1)회
-광폭이면 1회 추가"
 name_loc = Dictionary[String, String]({
 "ko": "미친 발톱"
 })
@@ -121,8 +115,6 @@ effects = Array[ExtResource("3_mwx4e")]([SubResource("Resource_72p6n")])
 
 [sub_resource type="Resource" id="Resource_3dj2d"]
 script = ExtResource("4_b0urr")
-name_ko = "날 선 발톱"
-description_ko = "ATK 40% × (혈안 레벨 + 1)회"
 name_loc = Dictionary[String, String]({
 "ko": "날 선 발톱"
 })
@@ -137,8 +129,6 @@ effects = Array[ExtResource("3_mwx4e")]([SubResource("Resource_cjbsl")])
 script = ExtResource("4_b0urr")
 id = "hy2-claws"
 deck_id = "tydpjpjfjg3c55m1gsr5"
-name_ko = "본능의 발톱"
-description_ko = "ATK 40% × (혈안 레벨 + 1)회"
 name_loc = Dictionary[String, String]({
 "ko": "본능의 발톱"
 })

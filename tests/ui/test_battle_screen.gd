@@ -6,7 +6,7 @@ const E := BattleTypes.Side.ENEMY
 
 func _card(name: String, attack_type: String, eff: CardEffect) -> CardData:
 	var c := CardData.new()
-	c.name_ko = name
+	c.name_loc = {"ko": name}
 	c.attack_type = attack_type
 	c.sp = 1
 	c.effects.assign([eff])
@@ -25,7 +25,7 @@ func _guard() -> CardData:
 
 func _unit_data(name: String, stats: Dictionary, deck: Array) -> UnitData:
 	var d := UnitData.new()
-	d.display_name = name
+	d.name_loc = {"ko": name}
 	for k in stats:
 		d.set(k, stats[k])
 	d.deck.assign(deck)
@@ -60,13 +60,13 @@ func _screen(data := _data()) -> BattleScreen:
 func _index_of(s: BattleScreen, name: String) -> int:
 	var hand := s.session.active.hand
 	for i in hand.size():
-		if hand[i].name_ko == name:
+		if hand[i].loc_name() == name:
 			return i
 	return -1
 
 func _enemy(s: BattleScreen, name: String) -> BattleUnit:
 	for u in s.session.battle.units:
-		if u.data.display_name == name:
+		if u.data.loc_name() == name:
 			return u
 	return null
 
@@ -338,7 +338,7 @@ func test_real_test_battle_plays_through_with_hongyeon_and_bram():
 			s.session.step_enemy()
 			continue
 		var hero: BattleUnit = s.session.active
-		acted[hero.data.display_name] = true
+		acted[hero.data.loc_name()] = true
 		# 혈안 레벨업 → 본능 고르기 (홍연 3단계): 고르기 전엔 행동이 막힌다
 		while s.session.pick_pending():
 			s.session.pick_instinct(0)

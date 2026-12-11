@@ -26,8 +26,6 @@ effects = Array[ExtResource("4_wpkx7")]([SubResource("Resource_cdu3i")])
 [resource]
 script = ExtResource("2_fpevg")
 id = "threshold_guard"
-display_name = "문턱: 쉴드"
-description = "이번 전투 동안 내 차례 시작 시 쉴드(방어력의 50%, 수치만큼)"
 name_loc = Dictionary[String, String]({
 "ko": "문턱: 쉴드"
 })

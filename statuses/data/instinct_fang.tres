@@ -23,8 +23,6 @@ effects = Array[ExtResource("4_2l0e6")]([SubResource("Resource_natyr")])
 [resource]
 script = ExtResource("2_3xk8i")
 id = "instinct_fang"
-display_name = "송곳니"
-description = "공격 카드가 적에게 HP 피해를 주면 출혈 1"
 name_loc = Dictionary[String, String]({
 "ko": "송곳니"
 })

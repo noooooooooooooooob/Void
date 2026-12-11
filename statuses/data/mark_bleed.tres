@@ -41,8 +41,6 @@ effects = Array[ExtResource("4_su8t6")]([SubResource("Resource_jlfrk")])
 [resource]
 script = ExtResource("2_oviga")
 id = "mark_bleed"
-display_name = "표식: 출혈"
-description = "누구에게든 맞을 때마다 표식 수치만큼 출혈 (라운드당 3회). 라운드가 끝나면 사라짐"
 name_loc = Dictionary[String, String]({
 "ko": "표식: 출혈"
 })

@@ -6,8 +6,6 @@
 [resource]
 script = ExtResource("1_8dekw")
 id = "pack"
-display_name = "무리의 본능"
-description = "다른 아군이 카드로 적을 공격하면 그 적에게 표식: 출혈 1"
 name_loc = Dictionary[String, String]({
 "ko": "무리의 본능"
 })

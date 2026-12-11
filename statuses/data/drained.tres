@@ -27,8 +27,6 @@ effects = Array[ExtResource("4_oftxa")]([SubResource("Resource_kl0u7")])
 [resource]
 script = ExtResource("2_b0sbn")
 id = "drained"
-display_name = "쇠약"
-description = "다음 차례 SP -1"
 name_loc = Dictionary[String, String]({
 "ko": "쇠약"
 })

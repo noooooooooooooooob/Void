@@ -21,8 +21,6 @@ effects = Array[ExtResource("4_ndrue")]([SubResource("Resource_bomdt")])
 [resource]
 script = ExtResource("2_dcpwh")
 id = "vulnerable"
-display_name = "취약"
-description = "지속 시간 동안 받는 피해 +25%"
 name_loc = Dictionary[String, String]({
 "ko": "취약"
 })

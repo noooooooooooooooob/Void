@@ -25,10 +25,10 @@ func before_each():
 	battle = Battle.new(units, 3)
 	battle.start_battle()
 
-func _card(name_ko: String) -> CardData:
+func _card(ko_name: String) -> CardData:
 	for c in CardPool.load_all("res://cards/data/홍연"):
 		for card in [c] + Array(c.upgrades):
-			if card.name_ko == name_ko:
+			if card.loc_name() == ko_name:
 				return card
 	return null
 

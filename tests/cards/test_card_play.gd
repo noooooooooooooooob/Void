@@ -23,7 +23,7 @@ func before_each():
 
 func _card(attack_type := "melee", sp := 1, percent := 100.0) -> CardData:
 	var c := CardData.new()
-	c.name_ko = "테스트"
+	c.name_loc = {"ko": "테스트"}
 	c.attack_type = attack_type
 	c.sp = sp
 	var d := DamageEffect.new()

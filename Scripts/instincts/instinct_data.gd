@@ -11,13 +11,9 @@ const BUILD_NAMES := {"bleed": "출혈", "frenzy": "광폭", "survival": "생존
 
 ## 본능 id (같은 풀 안에서 겹치지 않게)
 @export var id: String
-## 화면에 보일 이름. 예) 송곳니
-@export var display_name: String
-## 설명 (고르기 카드에 그대로 보임)
-@export_multiline var description: String
-## 언어별 이름 묶음 ({"ko": ..., "en": ...}). 옛 칸 display_name 를 대신할 새 칸 (옮긴 뒤 옛 칸 삭제 예정)
+## 언어별 이름 묶음 ({"ko": ..., "en": ...}). 예) 송곳니. loc_name() 으로 읽는다.
 @export var name_loc: Dictionary[String, String] = {}
-## 언어별 설명 묶음. 옛 칸 description 를 대신할 새 칸
+## 언어별 설명 묶음 (고르기 카드에 그대로 보임). loc_description() 으로 읽는다.
 @export var description_loc: Dictionary[String, String] = {}
 ## 빌드 분류. 후보 1장은 이번 전투에서 가장 많이 쓴 카드 빌드(CardData.build)의 본능에서 뽑는다.
 @export_enum("bleed", "frenzy", "survival", "link", "common") var build: String = "common"

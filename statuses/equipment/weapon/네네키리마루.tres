@@ -12,7 +12,6 @@ amount = 999.0
 [resource]
 script = ExtResource("1_vgf6c")
 id = "mzkxag71ym9cdgi41o8m"
-display_name = "네네키리마루"
 name_loc = Dictionary[String, String]({
 "ko": "네네키리마루"
 })

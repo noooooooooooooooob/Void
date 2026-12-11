@@ -71,7 +71,7 @@ func preview() -> Dictionary:
 		if incoming.has(id):
 			continue
 		var item := _util._load(existing[id]) as ConsumableData
-		out.removed.append({"name": item.display_name if item else id, "has_effects": item != null and not item.effects.is_empty()})
+		out.removed.append({"name": item.loc_name() if item else id, "has_effects": item != null and not item.effects.is_empty()})
 	return out
 
 
@@ -160,10 +160,8 @@ func _paths(reserved: Dictionary = {}) -> Dictionary:
 
 ## 아이템 하나의 웹 담당 칸을 채운다. effects 는 건드리지 않는다.
 func _fill(item: ConsumableData, c: Dictionary, used_art: Dictionary) -> void:
-	item.display_name = _util._text(c, "name", "ko")
-	item.name_en = _util._text(c, "name", "en")
-	item.description_ko = _util._text(c, "description", "ko")
-	item.description_en = _util._text(c, "description", "en")
+	item.name_loc = _util._loc(c, "name")
+	item.description_loc = _util._loc(c, "description")
 	# 모르는 대상은 아군 (예전 아이템도 아군)
 	item.target = TARGETS.get(str(c.get("target", "")), ConsumableData.Target.ALLY)
 	item.area = _area(c.get("area"))

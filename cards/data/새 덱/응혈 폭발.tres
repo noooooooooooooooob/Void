@@ -9,8 +9,6 @@
 script = ExtResource("4_5reo5")
 id = "1yqevpt3ca74q7m2jw0h"
 deck_id = "9gqu9v1d185ayv1n77d8"
-name_ko = "응혈 폭발"
-description_ko = "핏방울을 소모하고 ATK(200 ~ 300%) 로 공격"
 name_loc = Dictionary[String, String]({
 "ko": "응혈 폭발"
 })

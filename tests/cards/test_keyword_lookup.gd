@@ -11,15 +11,15 @@ func after_each():
 		DirAccess.remove_absolute(dir.path_join(f))
 	DirAccess.remove_absolute(dir)
 
-func _save(file_name: String, id: String, name_ko: String) -> void:
+func _save(file_name: String, id: String, ko_name: String) -> void:
 	var kw := KeywordData.new()
 	kw.id = id
-	kw.name_ko = name_ko
+	kw.name_loc = {"ko": ko_name}
 	ResourceSaver.save(kw, dir.path_join(file_name))
 
 func test_find_by_id_inside_file():
 	_save("출혈.tres", "k1", "출혈")
-	assert_eq(KeywordData.find(dir, "k1").name_ko, "출혈")
+	assert_eq(KeywordData.find(dir, "k1").loc_name(), "출혈")
 
 func test_find_missing_returns_null():
 	_save("출혈.tres", "k1", "출혈")
@@ -35,4 +35,4 @@ func test_find_new_file_added_later():
 	_save("출혈.tres", "k1", "출혈")
 	KeywordData.find(dir, "k1")
 	_save("소멸.tres", "k2", "소멸")
-	assert_eq(KeywordData.find(dir, "k2").name_ko, "소멸")
+	assert_eq(KeywordData.find(dir, "k2").loc_name(), "소멸")

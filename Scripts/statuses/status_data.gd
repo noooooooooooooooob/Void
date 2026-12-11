@@ -11,13 +11,9 @@ extends Resource
 
 ## 상태 id. 같은 id 면 같은 상태로 보고 수치를 합친다. 비용·배율·트리거가 이 id 로 상태를 찾는다.
 @export var id: String
-## 화면에 보일 이름
-@export var display_name: String
-## 설명 (툴팁 등)
-@export_multiline var description: String
-## 언어별 이름 묶음 ({"ko": ..., "en": ...}). 옛 칸 display_name 를 대신할 새 칸 (옮긴 뒤 옛 칸 삭제 예정)
+## 언어별 이름 묶음 ({"ko": ..., "en": ...}). 화면에는 loc_name() 으로 읽는다.
 @export var name_loc: Dictionary[String, String] = {}
-## 언어별 설명 묶음. 옛 칸 description 를 대신할 새 칸
+## 언어별 설명 묶음 (툴팁 등). loc_description() 으로 읽는다.
 @export var description_loc: Dictionary[String, String] = {}
 ## 종류 (BUFF 버프 / DEBUFF 디버프 / PASSIVE 패시브). 규칙에는 영향 없고 분류·표시용.
 @export var tag: BattleTypes.StatusTag = BattleTypes.StatusTag.BUFF

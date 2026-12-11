@@ -15,15 +15,9 @@ extends Resource
 @export var id: String
 ## 덱 전용 카드면 웹 에디터의 덱 id, 공용 카드면 "".
 @export var deck_id: String
-## 카드 이름 (한국어 / 영어)
-@export var name_ko: String
-@export var name_en: String
-## 카드 설명 (한국어 / 영어)
-@export_multiline var description_ko: String
-@export_multiline var description_en: String
-## 언어별 이름 묶음 ({"ko": ..., "en": ...}). 옛 칸 name_ko·name_en 를 대신할 새 칸 (옮긴 뒤 옛 칸 삭제 예정)
+## 언어별 카드 이름 묶음 ({"ko": ..., "en": ...}). 화면에는 loc_name() 으로 읽는다.
 @export var name_loc: Dictionary[String, String] = {}
-## 언어별 설명 묶음. 옛 칸 description_ko·description_en 를 대신할 새 칸
+## 언어별 카드 설명 묶음. 화면에는 loc_description() 으로 읽는다.
 @export var description_loc: Dictionary[String, String] = {}
 ## 사용할 때 드는 SP. 전투에서 자동으로 SP 비용으로 처리된다 (costs 에 따로 넣지 않는다).
 @export var sp: int = 1

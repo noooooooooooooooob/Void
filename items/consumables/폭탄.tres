@@ -14,8 +14,6 @@ can_crit = false
 [resource]
 script = ExtResource("3_xho20")
 id = "58hrjs0oytogo1b2c0xx"
-display_name = "폭탄"
-description_ko = "10의 대미지"
 name_loc = Dictionary[String, String]({
 "ko": "폭탄"
 })

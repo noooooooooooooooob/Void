@@ -21,7 +21,7 @@ func _row(u: BattleUnit) -> Container:
 
 func test_enemy_token_shows_one_icon_per_intent():
 	for u in s.session.battle.units:
-		assert_eq(_row(u).get_child_count(), u.intents.size(), u.data.display_name)
+		assert_eq(_row(u).get_child_count(), u.intents.size(), u.data.loc_name())
 
 func test_icon_texture_follows_kind():
 	var u := _enemy()
@@ -36,7 +36,7 @@ func test_hover_shows_card_and_highlights_targets():
 	assert_true(card.visible)
 	assert_eq(card.card, intent.card)
 	for t in s.session.battle.intent_targets(u, intent):
-		assert_true(s._tokens[t]._highlight, t.data.display_name)
+		assert_true(s._tokens[t]._highlight, t.data.loc_name())
 	s.hide_intent()
 	assert_false(card.visible)
 	for t in s.session.battle.intent_targets(u, intent):
@@ -52,7 +52,7 @@ func test_icon_hover_signal_reaches_screen():
 
 func _ranged_card() -> CardData:
 	var c := CardData.new()
-	c.name_ko = "가시"
+	c.name_loc = {"ko": "가시"}
 	c.attack_type = "ranged"
 	c.effects.assign([DamageEffect.new()])
 	return c

@@ -9,15 +9,9 @@ extends Resource
 
 ## 웹 에디터의 키워드 id. 카드(CardData.keywords)·장비가 이 값으로 키워드를 가리킨다.
 @export var id: String
-## 키워드 이름 (한국어 / 영어)
-@export var name_ko: String
-@export var name_en: String
-## 키워드 설명 (한국어 / 영어). 툴팁에 표시된다.
-@export_multiline var description_ko: String
-@export_multiline var description_en: String
-## 언어별 이름 묶음 ({"ko": ..., "en": ...}). 옛 칸 name_ko·name_en 를 대신할 새 칸 (옮긴 뒤 옛 칸 삭제 예정)
+## 언어별 키워드 이름 묶음 ({"ko": ..., "en": ...}). 화면에는 loc_name() 으로 읽는다.
 @export var name_loc: Dictionary[String, String] = {}
-## 언어별 설명 묶음. 옛 칸 description_ko·description_en 를 대신할 새 칸
+## 언어별 키워드 설명 묶음. 툴팁에 표시된다. loc_description() 으로 읽는다.
 @export var description_loc: Dictionary[String, String] = {}
 
 @export_group("Godot")

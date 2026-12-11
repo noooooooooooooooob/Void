@@ -1046,7 +1046,7 @@ func _fill_enemy_list() -> void:
 	_enemy_list.clear()
 	for p in enemy_paths():
 		var u: UnitData = load(p)
-		_enemy_list.add_item(u.display_name if not u.display_name.is_empty() else p.get_file().get_basename())
+		_enemy_list.add_item(u.loc_name() if not u.loc_name().is_empty() else p.get_file().get_basename())
 		_enemy_list.set_item_metadata(_enemy_list.item_count - 1, p)
 	_select_enemy_item()
 

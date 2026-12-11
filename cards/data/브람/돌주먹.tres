@@ -28,8 +28,6 @@ target = 1
 
 [sub_resource type="Resource" id="Resource_7qcr3"]
 script = ExtResource("4_kt0g2")
-name_ko = "돌주먹+"
-description_ko = "ATK 80%로 공격. 쉴드(방어력의 80%) 획득"
 name_loc = Dictionary[String, String]({
 "ko": "돌주먹+"
 })
@@ -44,8 +42,6 @@ performance = ExtResource("6_kt0g2")
 script = ExtResource("4_kt0g2")
 id = "0o2rak1vrjnvgfygwwqc"
 deck_id = "46zsw2bbgq4wyb3th9u7"
-name_ko = "돌주먹"
-description_ko = "ATK 80%로 공격. 쉴드(방어력의 50%) 획득"
 name_loc = Dictionary[String, String]({
 "ko": "돌주먹"
 })

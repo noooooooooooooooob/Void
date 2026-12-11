@@ -26,8 +26,8 @@ func test_every_request_runs_to_an_end():
 			var bot := AutoPlayer.new(s)
 			var result := bot.play_request(request, s)
 			tally[result] += 1
-			assert_ne(result, "stuck", "%s seed %d 멈춤" % [request.title, s])
-			assert_eq(bot.problems, PackedStringArray(), "%s seed %d" % [request.title, s])
+			assert_ne(result, "stuck", "%s seed %d 멈춤" % [request.loc_title(), s])
+			assert_eq(bot.problems, PackedStringArray(), "%s seed %d" % [request.loc_title(), s])
 	gut.p("자동 플레이 결과: %s" % tally)
 
 

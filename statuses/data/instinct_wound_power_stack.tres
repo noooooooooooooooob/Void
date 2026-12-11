@@ -19,8 +19,6 @@ effects = Array[ExtResource("4_ep6nr")]([SubResource("Resource_1pp2g")])
 [resource]
 script = ExtResource("2_44dw8")
 id = "instinct_wound_power_stack"
-display_name = "상처가 힘"
-description = "중첩당 주는 피해 +10% (최대 5). 내 차례가 끝나면 사라진다"
 name_loc = Dictionary[String, String]({
 "ko": "상처가 힘"
 })

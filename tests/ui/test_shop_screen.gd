@@ -114,7 +114,7 @@ func test_fallen_member_not_in_tabs():
 
 func test_discard_from_bag():
 	var item := ConsumableData.new()
-	item.display_name = "버릴약"
+	item.name_loc = {"ko": "버릴약"}
 	StageRun.inventory.add(item)
 	var s := _screen(0)
 	s.get_node("%BagPanel").discard_requested.emit(0)
@@ -132,4 +132,4 @@ func test_cards_without_upgrades_cannot_be_picked_for_upgrade():
 		var grid := s.get_node("%DeckGrid")
 		for i in u.run_deck.size():
 			var b: Button = grid.get_child(i).get_node("%Button")
-			assert_eq(b.disabled, u.run_deck[i].upgrades.is_empty(), u.run_deck[i].name_ko)
+			assert_eq(b.disabled, u.run_deck[i].upgrades.is_empty(), u.run_deck[i].loc_name())

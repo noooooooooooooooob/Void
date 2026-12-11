@@ -19,7 +19,7 @@ var is_current := false
 ## u 의 행동 하나를 표시한다. speed = 이번 행동의 속도, current = 지금 차례인지.
 func set_entry(u: BattleUnit, speed: int, current: bool) -> void:
 	is_current = current
-	_name.text = u.data.display_name
+	_name.text = u.data.loc_name()
 	_speed.text = str(speed)
 	_body.color = ally_color if u.side == BattleTypes.Side.ALLY else enemy_color
 	_current_mark.visible = current

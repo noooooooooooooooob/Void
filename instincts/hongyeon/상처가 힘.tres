@@ -6,8 +6,6 @@
 [resource]
 script = ExtResource("1_oigvc")
 id = "wound_power"
-display_name = "상처가 힘"
-description = "피격될 때마다 다음 내 턴 공격 피해 +10% (최대 5중첩)"
 name_loc = Dictionary[String, String]({
 "ko": "상처가 힘"
 })

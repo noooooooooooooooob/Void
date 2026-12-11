@@ -26,8 +26,6 @@ effects = Array[ExtResource("4_w3opu")]([SubResource("Resource_ybijy")])
 [resource]
 script = ExtResource("2_lgb7v")
 id = "haste"
-display_name = "가속"
-description = "지속 시간 동안 속도 +2 (굴린 값에 적용)"
 name_loc = Dictionary[String, String]({
 "ko": "가속"
 })

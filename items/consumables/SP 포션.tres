@@ -12,8 +12,6 @@ amount = 2
 [resource]
 script = ExtResource("3_pepsw")
 id = "onhz5jy0r1gbczo6afle"
-display_name = "SP 포션"
-description_ko = "SP를 회복"
 name_loc = Dictionary[String, String]({
 "ko": "SP 포션"
 })

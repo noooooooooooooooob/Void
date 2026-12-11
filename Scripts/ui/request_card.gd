@@ -82,7 +82,7 @@ func _refresh() -> void:
 	%AcceptedTag.visible = accepted and not locked
 	if locked:
 		%LockedTitle.text = request.card_title()
-		%LockedHint.text = request.unlock_hint
+		%LockedHint.text = request.loc_unlock_hint()
 		return
 	# 3. 글
 	%Code.text = request.code
@@ -90,7 +90,7 @@ func _refresh() -> void:
 	# 종이 위라 잉크 글자, 고른 의뢰는 밀랍 빨강 (v7)
 	%Title.add_theme_color_override("font_color", UiPaletteV7.WAX if selected else UiPaletteV7.INK)
 	%Client.text = request.client_line()
-	%Reward.text = request.reward_text
+	%Reward.text = request.loc_reward_text()
 	# 4. 칩 (v7: 긴급 = 밀랍 바탕 + 양피지색 글, 반복 = 청록 잉크, 본 이야기 = 세피아)
 	var chip_text := "본편"
 	var chip_tex: Texture2D = CHIP_MAIN

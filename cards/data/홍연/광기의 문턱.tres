@@ -26,8 +26,6 @@ target = 1
 
 [sub_resource type="Resource" id="Resource_e1tl6"]
 script = ExtResource("4_6l057")
-name_ko = "열린 문턱"
-description_ko = "이번 전투 동안 내 턴 시작 시 SP +1"
 name_loc = Dictionary[String, String]({
 "ko": "열린 문턱"
 })
@@ -51,9 +49,6 @@ target = 1
 
 [sub_resource type="Resource" id="Resource_fmx2y"]
 script = ExtResource("4_6l057")
-name_ko = "피의 문턱"
-description_ko = "광폭 상태일 때만 사용 가능
-이번 전투 동안 내 턴 시작 시 모든 적에게 출혈 2"
 name_loc = Dictionary[String, String]({
 "ko": "피의 문턱"
 })
@@ -80,9 +75,6 @@ target = 1
 
 [sub_resource type="Resource" id="Resource_a87cs"]
 script = ExtResource("4_6l057")
-name_ko = "버티는 문턱"
-description_ko = "광폭 상태일 때만 사용 가능
-이번 전투 동안 내 턴 시작 시 쉴드(방어력의 50%)"
 name_loc = Dictionary[String, String]({
 "ko": "버티는 문턱"
 })
@@ -101,9 +93,6 @@ effects = Array[ExtResource("3_xih61")]([SubResource("Resource_qprkk")])
 script = ExtResource("4_6l057")
 id = "hy2-threshold"
 deck_id = "tydpjpjfjg3c55m1gsr5"
-name_ko = "광기의 문턱"
-description_ko = "광폭 상태일 때만 사용 가능
-이번 전투 동안 내 턴 시작 시 SP +1"
 name_loc = Dictionary[String, String]({
 "ko": "광기의 문턱"
 })

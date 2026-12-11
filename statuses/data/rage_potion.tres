@@ -36,8 +36,6 @@ effects = Array[ExtResource("5_xf6aa")]([SubResource("Resource_x8fna")])
 [resource]
 script = ExtResource("3_cxhht")
 id = "rage_potion"
-display_name = "분노"
-description = "공격 +10% (수치당). 자신의 엔드 페이즈에 모두 사라짐"
 name_loc = Dictionary[String, String]({
 "ko": "분노"
 })

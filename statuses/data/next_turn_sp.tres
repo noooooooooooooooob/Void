@@ -37,8 +37,6 @@ effects = Array[ExtResource("4_f0eyh")]([SubResource("Resource_08pxu"), SubResou
 [resource]
 script = ExtResource("2_8vvc0")
 id = "next_turn_sp"
-display_name = "수혈"
-description = "다음 차례 시작 시 SP +수치"
 name_loc = Dictionary[String, String]({
 "ko": "수혈"
 })

@@ -20,8 +20,6 @@ effects = Array[ExtResource("4_4dbfe")]([SubResource("Resource_breoy")])
 [resource]
 script = ExtResource("2_b2dpv")
 id = "weak"
-display_name = "약화"
-description = "지속 시간 동안 주는 피해 -25%"
 name_loc = Dictionary[String, String]({
 "ko": "약화"
 })

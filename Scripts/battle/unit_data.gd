@@ -5,9 +5,7 @@ extends Resource
 ## 전투에 들어가면 BattleUnit 이 이 데이터를 바탕으로 HP·SP 등을 들고 싸운다.
 ## 스탯 이름과 의미는 노션 "구현 확정"과 설계 문서 3.4 를 따른다.
 
-## 화면에 보일 이름
-@export var display_name: String
-## 언어별 이름 묶음 ({"ko": ..., "en": ...}). 옛 칸 display_name 을 대신할 새 칸
+## 화면에 보일 이름의 언어별 묶음 ({"ko": ..., "en": ...}). loc_name() 으로 읽는다.
 @export var name_loc: Dictionary[String, String] = {}
 
 @export_group("전투 그림")

@@ -7,8 +7,6 @@
 [resource]
 script = ExtResource("2_yujme")
 id = "undying"
-display_name = "불굴"
-description = "HP가 0이 되는 피해를 받으면 HP 1로 버팀 (수치만큼 횟수)"
 name_loc = Dictionary[String, String]({
 "ko": "불굴"
 })

@@ -20,8 +20,6 @@ effects = Array[ExtResource("4_8eunn")]([SubResource("Resource_m084i")])
 [resource]
 script = ExtResource("2_mjbwl")
 id = "seal_skill"
-display_name = "봉인(스킬)"
-description = "지속 시간 동안 스킬 카드를 사용할 수 없음"
 name_loc = Dictionary[String, String]({
 "ko": "봉인(스킬)"
 })

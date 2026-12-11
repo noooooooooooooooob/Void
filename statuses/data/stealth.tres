@@ -26,8 +26,6 @@ effects = Array[ExtResource("4_qrvxt")]([SubResource("Resource_a1jeh")])
 [resource]
 script = ExtResource("2_72siu")
 id = "stealth"
-display_name = "은신"
-description = "지속 시간 동안 어그로 0, 적의 대상이 되지 않음 (살아 있는 아군이 모두 은신이면 평소처럼 대상이 됨)"
 name_loc = Dictionary[String, String]({
 "ko": "은신"
 })

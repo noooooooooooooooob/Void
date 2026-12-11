@@ -19,8 +19,6 @@ effects = Array[ExtResource("4_y5453")]([SubResource("Resource_rnl6m")])
 [resource]
 script = ExtResource("2_pg6o6")
 id = "nap"
-display_name = "낮잠"
-description = "전투가 끝나면 최대 HP의 10% 회복"
 name_loc = Dictionary[String, String]({
 "ko": "낮잠"
 })

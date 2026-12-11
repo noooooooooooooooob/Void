@@ -11,7 +11,7 @@ var effect: LevelUpEffect
 
 func _step(line: String, coins: int, apply: Array, remove: Array = []) -> LevelStep:
 	var s := LevelStep.new()
-	s.line = line
+	s.line_loc = {"ko": line}
 	s.coins_needed = coins
 	s.apply.assign(apply)
 	s.remove_ids.assign(remove)

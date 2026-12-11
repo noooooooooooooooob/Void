@@ -37,8 +37,6 @@ metadata/_custom_type_script = "uid://ccs11dk06ac8p"
 [resource]
 script = ExtResource("2_cpfvv")
 id = "bleed"
-display_name = "출혈"
-description = "드로우 턴에 수치만큼 대미지 후 반으로 감소"
 name_loc = Dictionary[String, String]({
 "ko": "출혈"
 })

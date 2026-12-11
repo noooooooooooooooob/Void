@@ -88,14 +88,20 @@ func _card_entry(card: CardData, path: String) -> Dictionary:
 	return entry
 
 
+## 언어 묶음을 웹 에디터가 받는 모양 {"ko": ..., "en": ...} 로. 없는 언어는 "".
+## 웹 에디터는 ko·en 만 알기 때문에 ja 등 다른 언어는 내보내지 않는다 (Godot 쪽 .tres 에는 남음).
+func _loc_entry(texts: Dictionary) -> Dictionary:
+	return {"ko": str(texts.get("ko", "")), "en": str(texts.get("en", ""))}
+
+
 ## 카드 한 면(기본 또는 강화 단계)의 웹 에디터 칸. 키 이름은 웹 에디터 형식(camelCase)을 따른다.
 func _face_entry(card: CardData) -> Dictionary:
 	var area := []
 	for cell in card.area:
 		area.append([cell.x, cell.y])
 	return {
-		"name": {"ko": card.name_ko, "en": card.name_en},
-		"description": {"ko": card.description_ko, "en": card.description_en},
+		"name": _loc_entry(card.name_loc),
+		"description": _loc_entry(card.description_loc),
 		"sp": card.sp,
 		"category": card.category,
 		"attackType": card.attack_type,
@@ -145,8 +151,8 @@ func _equipment_entries() -> Array:
 			})
 		out.append({
 			"id": eq.id,
-			"name": {"ko": eq.display_name, "en": eq.name_en},
-			"description": {"ko": eq.description_ko, "en": eq.description_en},
+			"name": _loc_entry(eq.name_loc),
+			"description": _loc_entry(eq.description_loc),
 			"slot": eq.slot,
 			"rarity": eq.rarity,
 			"stats": stats,
@@ -165,8 +171,8 @@ func _keyword_entries() -> Array:
 			continue
 		out.append({
 			"id": kw.id if not kw.id.is_empty() else path.get_file().get_basename(),
-			"name": {"ko": kw.name_ko, "en": kw.name_en},
-			"description": {"ko": kw.description_ko, "en": kw.description_en},
+			"name": _loc_entry(kw.name_loc),
+			"description": _loc_entry(kw.description_loc),
 		})
 	return out
 

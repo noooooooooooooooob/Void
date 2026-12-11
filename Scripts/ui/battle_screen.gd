@@ -538,7 +538,7 @@ func open_card_pick() -> void:
 		_card_pick_row.add_child(offer)
 		(offer.get_node("%Card") as CardView).set_card(reward.cards[i])
 		var button: Button = offer.get_node("%Button")
-		button.text = reward.card_owners[i].data.display_name + " 덱에 추가"
+		button.text = reward.card_owners[i].data.loc_name() + " 덱에 추가"
 		button.pressed.connect(pick_card.bind(i))
 	_card_pick.visible = true
 	(_card_pick_row.get_child(0).get_node("%Button") as Button).grab_focus()
@@ -756,8 +756,8 @@ func _on_step_results(step: PerformanceStep) -> void:
 	var is_card := step.kind == PerformanceStep.Kind.CARD
 	# 1. 카드: 사용 기록, 연출 씬이 없으면 박스 그림의 동작만, 피해는 대상별 합계 숫자 하나
 	if is_card:
-		var to: String = (" → " + step.target.data.display_name) if step.target and step.target != step.actor else ""
-		_add_log("%s: %s%s" % [step.actor.data.display_name, step.card.name_ko, to])
+		var to: String = (" → " + step.target.data.loc_name()) if step.target and step.target != step.actor else ""
+		_add_log("%s: %s%s" % [step.actor.data.loc_name(), step.card.loc_name(), to])
 		var token: UnitToken = _tokens.get(step.actor)
 		var totals := step.damage_totals()
 		var has_perf := PerformanceQueue.scene_of(step) != null
@@ -1080,23 +1080,23 @@ func _show_event(e: BattleEvent, pop_damage: bool) -> void:
 		E.DAMAGE_TAKEN:
 			if pop_damage:
 				_pop(e.target, str(e.amount), damage_color)
-			_add_log("%s → %s 피해 %d" % [_who(e), e.target.data.display_name, e.amount])
+			_add_log("%s → %s 피해 %d" % [_who(e), e.target.data.loc_name(), e.amount])
 		E.BLOCK_GAINED:
 			_pop(e.target, str(e.amount), block_color)
-			_add_log("%s 방어도 +%d" % [e.target.data.display_name, e.amount])
+			_add_log("%s 방어도 +%d" % [e.target.data.loc_name(), e.amount])
 		E.HEALED:
 			_pop(e.target, str(e.amount), heal_color)
-			_add_log("%s 회복 +%d" % [e.target.data.display_name, e.amount])
+			_add_log("%s 회복 +%d" % [e.target.data.loc_name(), e.amount])
 		E.HP_LOST:
 			# 피해가 아닌 HP 감소 (음수 아이템). 숫자는 피해 숫자와 같은 색
 			_pop(e.target, str(e.amount), damage_color)
-			_add_log("%s HP -%d" % [e.target.data.display_name, e.amount])
+			_add_log("%s HP -%d" % [e.target.data.loc_name(), e.amount])
 		E.UNIT_MOVED:
-			_add_log("%s 이동 %d칸" % [e.actor.data.display_name, e.amount])
+			_add_log("%s 이동 %d칸" % [e.actor.data.loc_name(), e.amount])
 		E.UNIT_DIED:
-			_add_log("✖ %s 쓰러짐" % e.target.data.display_name)
+			_add_log("✖ %s 쓰러짐" % e.target.data.loc_name())
 		E.ITEM_USED:
-			_add_log("아이템: %s → %s" % [e.source.display_name, e.target.data.display_name])
+			_add_log("아이템: %s → %s" % [e.source.loc_name(), e.target.data.loc_name()])
 
 
 func _on_changed() -> void:
@@ -1193,7 +1193,7 @@ func _draw_rewards() -> void:
 	if reward.shards > 0:
 		_add_reward_row("공허 조각 %d" % reward.shards, click_shards)
 	if reward.item:
-		_add_reward_row("아이템: " + reward.item.display_name, click_item)
+		_add_reward_row("아이템: " + reward.item.loc_name(), click_item)
 	if not reward.cards.is_empty():
 		_add_reward_row("카드 추가", open_card_pick)
 
@@ -1219,7 +1219,7 @@ func _add_reward_row(text: String, action: Callable) -> void:
 
 ## 가방이 가득 찼을 때 바꿀 칸 고르기 구역을 연다 (가방 5칸을 보여 준다).
 func _show_swap() -> void:
-	_drop_label.text = "가방이 가득 찼어요 — [%s] 대신 버릴 칸을 고르세요" % reward.item.display_name
+	_drop_label.text = "가방이 가득 찼어요 — [%s] 대신 버릴 칸을 고르세요" % reward.item.loc_name()
 	var items := session.inventory.items
 	for i in _drop_slots.get_child_count():
 		(_drop_slots.get_child(i) as ItemSlot).set_item(items[i] if i < items.size() else null)
@@ -1251,9 +1251,9 @@ func refresh() -> void:
 		_move_mode = false
 	_round_label.text = "라운드 %d" % _round
 	if hero:
-		_banner.text = "내 차례 · " + hero.data.display_name
+		_banner.text = "내 차례 · " + hero.data.loc_name()
 	elif session.is_enemy_turn():
-		_banner.text = "적 차례 · " + session.pending_enemy().data.display_name
+		_banner.text = "적 차례 · " + session.pending_enemy().data.loc_name()
 	else:
 		_banner.text = ""
 	_draw_queue()
@@ -2119,9 +2119,9 @@ func _attack_type(card: CardData) -> String:
 ## 전투 기록에 쓸 "누가": 행위자 이름. 행위자가 없으면(상태·아이템으로 생긴 효과) 출처 이름을 괄호로.
 func _who(e: BattleEvent) -> String:
 	if e.actor:
-		return e.actor.data.display_name
+		return e.actor.data.loc_name()
 	if e.source is StatusData or e.source is ConsumableData:
-		return "(%s)" % e.source.display_name
+		return "(%s)" % e.source.loc_name()
 	return "(상태)"
 
 

@@ -31,8 +31,6 @@ target = 1
 
 [sub_resource type="Resource" id="Resource_q11n7"]
 script = ExtResource("4_m4dfd")
-name_ko = "굳은살+"
-description_ko = "현재 쉴드의 70%만큼 쉴드 추가"
 name_loc = Dictionary[String, String]({
 "ko": "굳은살+"
 })
@@ -49,8 +47,6 @@ effects = Array[ExtResource("3_qudgi")]([SubResource("Resource_ek3ol")])
 script = ExtResource("4_m4dfd")
 id = "kxwnrek8pk3yr9oudocu"
 deck_id = "46zsw2bbgq4wyb3th9u7"
-name_ko = "굳은살"
-description_ko = "현재 쉴드의 50%만큼 쉴드 추가"
 name_loc = Dictionary[String, String]({
 "ko": "굳은살"
 })

@@ -15,10 +15,10 @@ func after_each():
 			DirAccess.remove_absolute(d)
 	DirAccess.remove_absolute(data_dir)
 
-func _save(sub: String, id: String, name_ko: String) -> void:
+func _save(sub: String, id: String, ko_name: String) -> void:
 	var c := CardData.new()
 	c.id = id
-	c.name_ko = name_ko
+	c.name_loc = {"ko": ko_name}
 	DirAccess.make_dir_recursive_absolute(data_dir.path_join(sub))
 	ResourceSaver.save(c, data_dir.path_join("%s/%s.tres" % [sub, id]))
 
@@ -30,7 +30,7 @@ func _gallery(deck := CardGallery.ALL) -> CardGallery:
 	return g
 
 func _names(g: CardGallery) -> Array:
-	return g.card_views().map(func(v): return v.card.name_ko)
+	return g.card_views().map(func(v): return v.card.loc_name())
 
 func _three_decks() -> void:
 	_save("common", "c1", "베기")

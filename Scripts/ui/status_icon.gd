@@ -61,8 +61,8 @@ func _make_custom_tooltip(_for_text: String) -> Object:
 	title.text = "%s %d" % [_label_name(), stacks] if data.uses_stacks else _label_name()
 	# 설명: 비어 있으면 숨김
 	var body: Label = tip.get_node("%Body")
-	body.text = data.description
-	body.visible = not data.description.is_empty()
+	body.text = data.loc_description()
+	body.visible = not data.loc_description().is_empty()
 	# 추가 줄: 유닛의 지금 상태 인스턴스에서 (연출 중 이미 사라진 상태면 없음)
 	# 강조 줄(highlighted_note)은 툴팁 씬의 강조 색으로 — 혈안의 지금 단계 줄 (홍연 2단계 2026-12-05)
 	var notes := PackedStringArray()
@@ -87,4 +87,4 @@ func _make_custom_tooltip(_for_text: String) -> Object:
 
 ## 화면에 쓸 이름 (이름이 비면 id)
 func _label_name() -> String:
-	return data.display_name if not data.display_name.is_empty() else data.id
+	return data.loc_name() if not data.loc_name().is_empty() else data.id

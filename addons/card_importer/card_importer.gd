@@ -103,7 +103,7 @@ func preview() -> Dictionary:
 			continue
 		var card := _load(existing[id]) as CardData
 		removed.append({
-			"name": card.name_ko if card else id,
+			"name": card.loc_name() if card else id,
 			"has_effects": card != null and _has_godot_parts(card),
 		})
 	return {"added": added, "updated": updated, "removed": removed}
@@ -286,10 +286,8 @@ func _apply_keywords() -> void:
 		if kw == null:
 			kw = KeywordData.new()
 		kw.id = id
-		kw.name_ko = _text(k, "name", "ko")
-		kw.name_en = _text(k, "name", "en")
-		kw.description_ko = _text(k, "description", "ko")
-		kw.description_en = _text(k, "description", "en")
+		kw.name_loc = _loc(k, "name")
+		kw.description_loc = _loc(k, "description")
 		_save(kw, path)
 
 
@@ -324,10 +322,8 @@ func _existing_keywords(dir: String) -> Dictionary:
 ## costs / conditions / effects 는 건드리지 않는다.
 ## face 의 키 이름은 웹 에디터 내보내기 형식(camelCase: attackType 등)을 따른다.
 func _fill(card: CardData, face: Dictionary, used_art: Dictionary) -> void:
-	card.name_ko = _text(face, "name", "ko")
-	card.name_en = _text(face, "name", "en")
-	card.description_ko = _text(face, "description", "ko")
-	card.description_en = _text(face, "description", "en")
+	card.name_loc = _loc(face, "name")
+	card.description_loc = _loc(face, "description")
 	# JSON 숫자는 float 로 읽히므로 int 로 바꾼다.
 	card.sp = int(face.get("sp", 0))
 	card.category = str(face.get("category", "attack"))
@@ -418,6 +414,20 @@ func _list(key: String) -> Array:
 func _text(d: Dictionary, key: String, lang: String) -> String:
 	var v = d.get(key, {})
 	return str(v.get(lang, "")) if typeof(v) == TYPE_DICTIONARY else ""
+
+
+## { key: { ko: ..., en: ..., ja: ... } } 형태의 언어 묶음을 그대로 꺼낸다 (*_loc 칸용).
+## 글자가 아니거나 빈 값은 빼고, ko·en 말고 다른 언어(ja 등)도 그대로 둔다.
+func _loc(d: Dictionary, key: String) -> Dictionary[String, String]:
+	var out: Dictionary[String, String] = {}
+	var v = d.get(key, {})
+	if typeof(v) != TYPE_DICTIONARY:
+		return out
+	for lang in v:
+		var text = v[lang]
+		if typeof(text) == TYPE_STRING and not (text as String).strip_edges().is_empty():
+			out[str(lang)] = text
+	return out
 
 
 ## 리소스를 불러온다. CACHE_MODE_REPLACE: 에디터에 열려 있는 같은 리소스도

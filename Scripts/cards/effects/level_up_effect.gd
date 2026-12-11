@@ -36,7 +36,7 @@ func apply(ctx: EffectContext) -> void:
 		inst.level = 0
 		var lines := PackedStringArray()
 		for s in table:
-			lines.append(s.line if s else "")
+			lines.append(s.loc_line() if s else "")
 		inst.notes = lines
 		_enter(ctx, u, table[0])
 		inst.highlighted_note = 0

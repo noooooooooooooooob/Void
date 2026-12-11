@@ -21,8 +21,6 @@ effects = Array[ExtResource("4_qyfn1")]([SubResource("Resource_l2w2u")])
 [resource]
 script = ExtResource("2_x7n7y")
 id = "taunt"
-display_name = "도발"
-description = "다음 차례까지 모든 적이 이 유닛만 공격"
 name_loc = Dictionary[String, String]({
 "ko": "도발"
 })

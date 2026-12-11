@@ -9,8 +9,6 @@
 script = ExtResource("4_j7dnb")
 id = "23ox4ubj7dsdla6ftqmb"
 deck_id = "9gqu9v1d185ayv1n77d8"
-name_ko = "굶주림"
-description_ko = "자신의 다음 턴까지 받는 대미지를 축적. 다음 턴 시작 시 이를 핏방울로 전환"
 name_loc = Dictionary[String, String]({
 "ko": "굶주림"
 })

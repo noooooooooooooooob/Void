@@ -6,8 +6,6 @@
 [resource]
 script = ExtResource("1_5382o")
 id = "fresh_blood"
-display_name = "선혈"
-description = "엔드 페이즈 때마다 모든 적에게 출혈 1"
 name_loc = Dictionary[String, String]({
 "ko": "선혈"
 })

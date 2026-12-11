@@ -4,7 +4,7 @@ extends GutTest
 func _req(code: String, kind := RequestData.Kind.REPEAT, chapter := 0, urgent := false, locked := false) -> RequestData:
 	var r := RequestData.new()
 	r.code = code
-	r.title = "제목 " + code
+	r.title_loc = {"ko": "제목 " + code}
 	r.title_loc = {"ko": "제목 " + code}
 	r.kind = kind
 	r.chapter = chapter
@@ -32,7 +32,7 @@ func test_chapter_line():
 
 func test_client_line():
 	var r := _req("A")
-	r.client_ko = "하수도 감독관"
+	r.client_loc = {"ko": "하수도 감독관"}
 	assert_eq(r.client_line(), "의뢰인 · 하수도 감독관")
 
 func test_selectable_unless_locked():

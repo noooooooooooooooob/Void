@@ -12,7 +12,6 @@
 
 [resource]
 script = ExtResource("8_hycdr")
-display_name = "네온 깡패"
 name_loc = Dictionary[String, String]({
 "ko": "네온 깡패"
 })

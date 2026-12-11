@@ -49,16 +49,16 @@ func before_each():
 	battle = Battle.new(units, 3)
 	battle.start_battle()
 
-## 홍연 카드(기본·강화) 전부 { name_ko: CardData }
+## 홍연 카드(기본·강화) 전부 { 한국어 이름: CardData }
 func _all_cards() -> Dictionary:
 	var out := {}
 	for c in CardPool.load_all("res://cards/data/홍연"):
 		for card in [c] + Array(c.upgrades):
-			out[card.name_ko] = card
+			out[card.loc_name()] = card
 	return out
 
-func _card(name_ko: String) -> CardData:
-	return _all_cards()[name_ko]
+func _card(ko_name: String) -> CardData:
+	return _all_cards()[ko_name]
 
 func _play(c: CardData, origin: BattleUnit = null) -> bool:
 	hy.hand.append(c)
@@ -91,8 +91,8 @@ func test_hongyeon_has_eleven_instincts():
 	var got := {}
 	for d in HONGYEON.instincts:
 		assert_not_null(d.status, d.id)
-		assert_ne(d.display_name, "", d.id)
-		assert_ne(d.description, "", d.id)
+		assert_ne(d.loc_name(), "", d.id)
+		assert_ne(d.loc_description(), "", d.id)
 		got[d.id] = d.build
 	assert_eq(got, INSTINCTS)
 

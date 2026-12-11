@@ -7,8 +7,6 @@
 [resource]
 script = ExtResource("2_sbjmt")
 id = "frenzy"
-display_name = "광폭"
-description = "주는 피해 +20%, 준 피해의 10% 회복 (피의 갈망: HP 40% 이하)"
 name_loc = Dictionary[String, String]({
 "ko": "광폭"
 })

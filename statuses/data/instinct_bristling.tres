@@ -22,8 +22,6 @@ effects = Array[ExtResource("4_hja8d")]([SubResource("Resource_kv4oi")])
 [resource]
 script = ExtResource("2_55l3p")
 id = "instinct_bristling"
-display_name = "털 곤두섬"
-description = "공격을 받으면 ATK 30%로 반격"
 name_loc = Dictionary[String, String]({
 "ko": "털 곤두섬"
 })

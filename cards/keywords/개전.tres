@@ -10,8 +10,6 @@ script = ExtResource("2_bvagi")
 [resource]
 script = ExtResource("1_dy45a")
 id = "d22dskk3ouqo23i46ahj"
-name_ko = "개전"
-description_ko = "덱 셔플 or 처음 시작시 덱 맨 위에 올라가는 카드"
 name_loc = Dictionary[String, String]({
 "ko": "개전"
 })

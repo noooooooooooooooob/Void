@@ -24,7 +24,7 @@ func before_each():
 
 func _card(ko: String, upgraded := false) -> CardData:
 	for c in bram.data.deck:
-		if c.name_ko == ko:
+		if c.loc_name() == ko:
 			return c.upgrades[0] if upgraded else c
 	fail_test("카드 없음: " + ko)
 	return null
@@ -41,15 +41,15 @@ func _turn_start() -> void:
 
 func test_unit_matches_notion_and_has_full_deck():
 	var data: UnitData = load(UNIT)
-	assert_eq(data.display_name, "브람 웰번")
+	assert_eq(data.loc_name(), "브람 웰번")
 	assert_eq([data.speed_min, data.speed_max], [1, 10])
 	assert_eq([data.crit_rate, data.crit_damage, data.aggro], [1, 175, 100])
 	assert_eq(data.deck.size(), 10)
 
 func test_every_card_and_upgrade_has_effects():
 	for c in bram.data.deck:
-		assert_false(c.effects.is_empty(), c.name_ko)
-		assert_false(c.upgrades[0].effects.is_empty(), c.upgrades[0].name_ko)
+		assert_false(c.effects.is_empty(), c.loc_name())
+		assert_false(c.upgrades[0].effects.is_empty(), c.upgrades[0].loc_name())
 
 func test_dol_jumeok():
 	assert_true(_play("돌주먹"))
@@ -178,7 +178,7 @@ func _enemy_data() -> UnitData:
 	strike.sp = 1
 	strike.effects.assign([d])
 	var u := UnitData.new()
-	u.display_name = "적"
+	u.name_loc = {"ko": "적"}
 	u.deck.assign([strike, strike, strike])
 	return u
 
@@ -202,7 +202,7 @@ func _to_player_turn(s: BattleSession) -> void:
 
 func _deck_card(s: BattleSession, ko: String) -> CardData:
 	for c in s.active.data.deck:
-		if c.name_ko == ko:
+		if c.loc_name() == ko:
 			return c
 	return null
 
@@ -244,7 +244,7 @@ func test_whole_battle_finishes_playing_every_usable_card():
 			for card in s.active.hand.duplicate():
 				var targets := s.targets_for(card)
 				if not targets.is_empty() and s.play(card, targets[0]):
-					played[card.name_ko] = true
+					played[card.loc_name()] = true
 				if s.is_finished():
 					break
 			if not s.is_finished():

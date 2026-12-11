@@ -39,7 +39,7 @@ var _actor := 0                    # 행위자 아군 번호 — 고른 카드�
 static func performance_cards(dir: String, actors: Array[UnitData] = []) -> Array[CardData]:
 	var out: Array[CardData] = []
 	_collect(dir, out, actors)
-	out.sort_custom(func(a: CardData, b: CardData): return a.name_ko < b.name_ko)
+	out.sort_custom(func(a: CardData, b: CardData): return a.loc_name() < b.loc_name())
 	return out
 
 
@@ -72,7 +72,7 @@ func _ready() -> void:
 	# 1. 카드 목록
 	_cards = performance_cards(cards_dir, _ally_units())
 	for c in _cards:
-		_card_list.add_item(c.name_ko)
+		_card_list.add_item(c.loc_name())
 	var start := 0
 	if card:
 		for i in _cards.size():
@@ -82,7 +82,7 @@ func _ready() -> void:
 		_card_list.select(start)
 	# 2. 대상(적) 목록. 행위자는 카드 주인으로 자동
 	for s in _source.enemies:
-		_target_list.add_item(s.unit.display_name)
+		_target_list.add_item(s.unit.loc_name())
 	_select_owner()
 	# 3. 속도
 	for sp in SPEEDS:
@@ -139,7 +139,7 @@ func play_once() -> void:
 	var hand_card := session.active.hand[0]
 	var targets := session.targets_for(hand_card)
 	if targets.is_empty() or not _screen.select_card(0):
-		push_warning("PerformancePreview: %s 을(를) 지금 쓸 수 없어요" % c.name_ko)
+		push_warning("PerformancePreview: %s 을(를) 지금 쓸 수 없어요" % c.loc_name())
 		return
 	_waiting = true
 	if not _screen.select_card(0):

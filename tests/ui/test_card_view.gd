@@ -7,8 +7,8 @@ func before_each():
 	DirAccess.make_dir_recursive_absolute(kw_dir)
 	var kw := KeywordData.new()
 	kw.id = "k1"
-	kw.name_ko = "출혈"
-	kw.description_ko = "드로우 턴에 수치만큼 피해"
+	kw.name_loc = {"ko": "출혈"}
+	kw.description_loc = {"ko": "드로우 턴에 수치만큼 피해"}
 	ResourceSaver.save(kw, kw_dir.path_join("출혈.tres"))
 
 func after_each():
@@ -17,8 +17,8 @@ func after_each():
 
 func _card() -> CardData:
 	var c := CardData.new()
-	c.name_ko = "피의 참격"
-	c.description_ko = "핏방울을 전부 소모"
+	c.name_loc = {"ko": "피의 참격"}
+	c.description_loc = {"ko": "핏방울을 전부 소모"}
 	c.sp = 2
 	c.category = "special"
 	c.attack_type = "ranged"

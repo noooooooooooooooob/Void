@@ -29,8 +29,6 @@ target = 1
 
 [sub_resource type="Resource" id="Resource_e31t7"]
 script = ExtResource("4_mn24l")
-name_ko = "도발+"
-description_ko = "1턴간 도발. 쉴드(방어력의 100%) 획득"
 name_loc = Dictionary[String, String]({
 "ko": "도발+"
 })
@@ -46,8 +44,6 @@ effects = Array[ExtResource("3_28p0o")]([SubResource("Resource_huouo"), SubResou
 script = ExtResource("4_mn24l")
 id = "au5bhxtpdpff5e8ii49k"
 deck_id = "46zsw2bbgq4wyb3th9u7"
-name_ko = "도발"
-description_ko = "1턴간 도발. 쉴드(방어력의 50%) 획득"
 name_loc = Dictionary[String, String]({
 "ko": "도발"
 })

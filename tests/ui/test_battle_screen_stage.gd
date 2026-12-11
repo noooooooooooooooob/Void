@@ -102,7 +102,7 @@ func test_stage_loss_button_goes_to_title():
 
 func _item(n: String) -> ConsumableData:
 	var i := ConsumableData.new()
-	i.display_name = n
+	i.name_loc = {"ko": n}
 	return i
 
 # 드랍 후보가 "드랍약" 하나뿐인 임시 폴더 + 카드 후보 n_cards 장(파티 첫 캐릭터의 deck_id)인 임시 카드 폴더를 쓰는 화면.
@@ -124,7 +124,7 @@ func _screen_with_pool(chance: float, n_cards := 0) -> BattleScreen:
 		var c := CardData.new()
 		c.id = "reward_%d" % i
 		c.deck_id = deck_id
-		c.name_ko = "보상카드%d" % i
+		c.name_loc = {"ko": "보상카드%d" % i}
 		ResourceSaver.save(c, card_dir.path_join("c%d.tres" % i))
 	var s: BattleScreen = load(SCREEN).instantiate()
 	s.enemy_delay = 0.0
@@ -199,7 +199,7 @@ func test_click_item_puts_it_in_bag():
 	s._on_finished(BattleTypes.Side.ALLY)
 	_row(s, "아이템: 드랍약").pressed.emit()
 	assert_eq(StageRun.inventory.items.size(), 1)
-	assert_eq(StageRun.inventory.items[0].display_name, "드랍약")
+	assert_eq(StageRun.inventory.items[0].loc_name(), "드랍약")
 	assert_null(s.reward.item)
 	assert_false("아이템: 드랍약" in _rows(s))
 	assert_false(s.get_node("%DropBox").visible)
@@ -218,8 +218,8 @@ func test_full_bag_click_item_offers_swap():
 	s.get_node("%DropSlots").get_child(2).pressed.emit(2)   # 바꿀 칸을 누름
 	assert_null(s.reward.item)
 	assert_eq(StageRun.inventory.items.size(), 5)
-	assert_eq(StageRun.inventory.items[2].display_name, "드랍약")
-	assert_eq(StageRun.inventory.items[1].display_name, "헌약1")
+	assert_eq(StageRun.inventory.items[2].loc_name(), "드랍약")
+	assert_eq(StageRun.inventory.items[1].loc_name(), "헌약1")
 	assert_false(s.get_node("%DropBox").visible)
 	assert_false("아이템: 드랍약" in _rows(s))
 
@@ -234,7 +234,7 @@ func test_full_bag_cancel_keeps_item_row():
 	assert_false(s.get_node("%DropBox").visible)
 	assert_not_null(s.reward.item)
 	assert_true("아이템: 드랍약" in _rows(s))
-	assert_eq(StageRun.inventory.items[0].display_name, "헌약0")
+	assert_eq(StageRun.inventory.items[0].loc_name(), "헌약0")
 
 func test_stage_win_offers_three_party_cards():
 	_enter_battle_node()
@@ -267,7 +267,7 @@ func test_card_button_names_owner():
 	s._on_finished(BattleTypes.Side.ALLY)
 	s.open_card_pick()
 	var owner: BattleUnit = s.reward.card_owners[0]
-	assert_eq(s.get_node("%CardPickRow").get_child(0).get_node("%Button").text, owner.data.display_name + " 덱에 추가")
+	assert_eq(s.get_node("%CardPickRow").get_child(0).get_node("%Button").text, owner.data.loc_name() + " 덱에 추가")
 
 func test_skip_card_pick_keeps_same_offer():
 	_enter_battle_node()

@@ -34,8 +34,6 @@ effects = Array[ExtResource("4_45glh")]([SubResource("Resource_0ogrw"), SubResou
 [resource]
 script = ExtResource("2_28efy")
 id = "regen"
-display_name = "재생"
-description = "차례 시작 시 수치만큼 HP 회복, 그 뒤 수치 1 감소"
 name_loc = Dictionary[String, String]({
 "ko": "재생"
 })

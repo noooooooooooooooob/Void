@@ -19,7 +19,6 @@
 
 [sub_resource type="Resource" id="Resource_2vl3q"]
 script = ExtResource("6_8qyr3")
-line = "미몽 — 차례 끝에 방어도(방어 50%), 이동 −1"
 line_loc = Dictionary[String, String]({
 "ko": "미몽 — 차례 끝에 방어도(방어 50%), 이동 −1"
 })
@@ -27,7 +26,6 @@ apply = Array[ExtResource("2_1wqnb")]([ExtResource("7_ha6ce")])
 
 [sub_resource type="Resource" id="Resource_5o4sg"]
 script = ExtResource("6_8qyr3")
-line = "반개 — 공격 +10%"
 line_loc = Dictionary[String, String]({
 "ko": "반개 — 공격 +10%"
 })
@@ -37,7 +35,6 @@ remove_ids = Array[String](["mimong"])
 
 [sub_resource type="Resource" id="Resource_hdxgf"]
 script = ExtResource("6_8qyr3")
-line = "개안 — 이동 +1"
 line_loc = Dictionary[String, String]({
 "ko": "개안 — 이동 +1"
 })
@@ -46,7 +43,6 @@ apply = Array[ExtResource("2_1wqnb")]([ExtResource("9_hnms7")])
 
 [sub_resource type="Resource" id="Resource_pehns"]
 script = ExtResource("6_8qyr3")
-line = "충혈 — 출혈 걸린 적에게 주는 피해 +20%"
 line_loc = Dictionary[String, String]({
 "ko": "충혈 — 출혈 걸린 적에게 주는 피해 +20%"
 })
@@ -55,7 +51,6 @@ apply = Array[ExtResource("2_1wqnb")]([ExtResource("10_fjjlu")])
 
 [sub_resource type="Resource" id="Resource_1c3ko"]
 script = ExtResource("6_8qyr3")
-line = "혈안 — 라운드마다 차례 +1, 내 차례 시작마다 최대 HP 5% 잃음"
 line_loc = Dictionary[String, String]({
 "ko": "혈안 — 라운드마다 차례 +1, 내 차례 시작마다 최대 HP 5% 잃음"
 })
@@ -200,9 +195,6 @@ effects = Array[ExtResource("4_gjb5m")]([SubResource("Resource_nlarb"), SubResou
 [resource]
 script = ExtResource("2_1wqnb")
 id = "blood_eye"
-display_name = "혈안"
-description = "본능 코인(수치)이 쌓이면 내 차례 시작에 레벨업 (코인 3→4→5→6). 레벨은 전투마다 0 부터.
-코인: 카드로 HP 피해를 줌 / HP 피해를 받음 / 내가 건 출혈이 HP 피해를 줌 — 한 번마다 +1, 광폭이면 +1 더. 레벨 4 면 안 쌓임"
 name_loc = Dictionary[String, String]({
 "ko": "혈안"
 })

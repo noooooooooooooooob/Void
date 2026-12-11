@@ -27,8 +27,6 @@ effects = Array[ExtResource("4_0q45y")]([SubResource("Resource_1vx4w")])
 [resource]
 script = ExtResource("2_4b4tc")
 id = "focus"
-display_name = "집중"
-description = "다음 차례 SP +1"
 name_loc = Dictionary[String, String]({
 "ko": "집중"
 })

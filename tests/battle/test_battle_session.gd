@@ -7,7 +7,7 @@ const Ev := BattleTypes.Event
 
 func _card(name: String, attack_type: String, eff: CardEffect, sp := 1) -> CardData:
 	var c := CardData.new()
-	c.name_ko = name
+	c.name_loc = {"ko": name}
 	c.attack_type = attack_type
 	c.sp = sp
 	c.effects.assign([eff])
@@ -31,7 +31,7 @@ func _guard() -> CardData:
 
 func _unit_data(name: String, stats: Dictionary, deck: Array) -> UnitData:
 	var d := UnitData.new()
-	d.display_name = name
+	d.name_loc = {"ko": name}
 	for k in stats:
 		d.set(k, stats[k])
 	d.deck.assign(deck)
@@ -61,7 +61,7 @@ func _started(data := _data()) -> BattleSession:
 
 func _hand_card(s: BattleSession, name: String) -> CardData:
 	for c in s.active.hand:
-		if c.name_ko == name:
+		if c.loc_name() == name:
 			return c
 	return null
 
@@ -69,7 +69,7 @@ func _hand_card(s: BattleSession, name: String) -> CardData:
 func test_start_stops_at_first_player_turn():
 	var s := _started()
 	assert_not_null(s.active)
-	assert_eq(s.active.data.display_name, "홍연")
+	assert_eq(s.active.data.loc_name(), "홍연")
 	assert_false(s.is_enemy_turn())
 	assert_eq(s.active.hand.size(), 5)
 
@@ -105,7 +105,7 @@ func test_end_player_turn_moves_to_enemy_turn():
 	s.end_player_turn()
 	assert_null(s.active)
 	assert_true(s.is_enemy_turn())
-	assert_eq(s.pending_enemy().data.display_name, "적A")
+	assert_eq(s.pending_enemy().data.loc_name(), "적A")
 
 func test_step_enemy_runs_enemy_and_advances():
 	var s := _started()
@@ -113,7 +113,7 @@ func test_step_enemy_runs_enemy_and_advances():
 	s.end_player_turn()
 	s.step_enemy()  # 적A: 타격 9
 	assert_eq(hero.hp, hero.data.max_hp - 9)
-	assert_eq(s.pending_enemy().data.display_name, "적B")
+	assert_eq(s.pending_enemy().data.loc_name(), "적B")
 	s.step_enemy()  # 적B: 사격 → 새 라운드 → 홍연 차례
 	assert_same(s.active, hero)
 
@@ -173,7 +173,7 @@ func test_targets_for_melee_is_front_enemy():
 	var s := _started()
 	var t := s.targets_for(_hand_card(s, "타격"))
 	assert_eq(t.size(), 1)
-	assert_eq(t[0].data.display_name, "적A")
+	assert_eq(t[0].data.loc_name(), "적A")
 
 func test_targets_for_self_is_active():
 	var s := _started()
@@ -241,13 +241,13 @@ func test_ally_dying_on_own_turn_passes_the_turn():
 	d.enemies.assign([_slot(e1, Vector2i(3, 1))])
 	var s := _started(d)
 	var dying := s.active
-	assert_eq(dying.data.display_name, "선봉")
+	assert_eq(dying.data.loc_name(), "선봉")
 	assert_true(s.play(_hand_card(s, "자폭")))
 	assert_false(dying.alive)
 	assert_false(s.is_finished())
 	assert_not_null(s.active)
 	if s.active:
-		assert_eq(s.active.data.display_name, "후위")
+		assert_eq(s.active.data.loc_name(), "후위")
 
 # --- 본능 고르기 대기 (홍연 3단계 2026-12-05) ---
 
@@ -268,7 +268,7 @@ func _heal_item() -> ConsumableData:
 	var l := ConsumableLine.new()
 	l.amount = 5
 	var item := ConsumableData.new()
-	item.display_name = "시험약"
+	item.name_loc = {"ko": "시험약"}
 	item.lines.assign([l])
 	return item
 
@@ -326,7 +326,7 @@ func test_session_dash_cells_and_target():
 	assert_has(cells, Vector2i(3, 1))
 	assert_has(cells, Vector2i(3, 2))
 	assert_true(s.targets_for(c).is_empty())
-	assert_eq(s.dash_target(c, Vector2i(3, 2)).data.display_name, "적B")
+	assert_eq(s.dash_target(c, Vector2i(3, 2)).data.loc_name(), "적B")
 	assert_eq(s.dash_target(c, Vector2i(3, 0)), null)
 	assert_true(s.play(c, null, Vector2i(3, 2)))
 	assert_eq(s.active.cell if s.active else Vector2i(3, 2), Vector2i(3, 2))

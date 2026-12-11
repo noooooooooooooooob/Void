@@ -13,7 +13,7 @@ var eye: StatusData
 func _instinct(id: String, build: String) -> InstinctData:
 	var d := InstinctData.new()
 	d.id = id
-	d.display_name = id
+	d.name_loc = {"ko": id}
 	d.build = build
 	d.status = Fixture.status("instinct_" + id, false)
 	return d

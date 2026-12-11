@@ -13,8 +13,6 @@ flat = 10
 [resource]
 script = ExtResource("3_nsdp4")
 id = "g6t0muojr2p1qt7ns4hk"
-display_name = "쉴드 포션"
-description_ko = "쉴드 추가"
 name_loc = Dictionary[String, String]({
 "ko": "쉴드 포션"
 })

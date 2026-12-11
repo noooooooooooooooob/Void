@@ -21,31 +21,24 @@ cell = Vector2i(3, 1)
 [resource]
 script = ExtResource("2_wm12i")
 code = "REQ-0510"
-title = "무너진 성벽의 수호자"
 title_loc = Dictionary[String, String]({
 "ko": "무너진 성벽의 수호자"
 })
 kind = 0
 chapter = 5
-client_ko = "성주 대리"
-client_en = "Castellan"
 client_loc = Dictionary[String, String]({
 "en": "Castellan",
 "ko": "성주 대리"
 })
-rank = "2급 이상"
 rank_loc = Dictionary[String, String]({
 "ko": "2급 이상"
 })
-region = "북동부 · 고성"
 region_loc = Dictionary[String, String]({
 "ko": "북동부 · 고성"
 })
-enemies = "빈 근위병 · 분수 가고일 · 시든 장미 덩굴"
 enemies_loc = Dictionary[String, String]({
 "ko": "빈 근위병 · 분수 가고일 · 시든 장미 덩굴"
 })
-objectives = PackedStringArray()
 difficulty = 3
 background = ExtResource("1_nuxj1")
 battle = ExtResource("2_52toe")
@@ -53,7 +46,6 @@ boss_battle = ExtResource("3_31qib")
 party = Array[ExtResource("4_3kp4x")]([SubResource("Resource_mgnn1"), SubResource("Resource_kt1eq")])
 map_position = Vector2(0.72, 0.24)
 locked = true
-unlock_hint = "4장 완료 후 해금"
 unlock_hint_loc = Dictionary[String, String]({
 "ko": "4장 완료 후 해금"
 })

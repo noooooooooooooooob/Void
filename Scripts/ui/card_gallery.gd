@@ -170,6 +170,6 @@ func _load_decks(dir_path: String) -> Dictionary:
 				cards.append(card)
 		if cards.is_empty():
 			continue
-		cards.sort_custom(func(a: CardData, b: CardData) -> bool: return a.name_ko < b.name_ko)
+		cards.sort_custom(func(a: CardData, b: CardData) -> bool: return a.loc_name() < b.loc_name())
 		out[COMMON_LABEL if sub == COMMON_FOLDER else sub] = cards
 	return out

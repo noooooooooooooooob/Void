@@ -21,8 +21,6 @@ effects = Array[ExtResource("4_mhcdl")]([SubResource("Resource_xmbgr")])
 [resource]
 script = ExtResource("2_myk70")
 id = "hinder"
-display_name = "방해"
-description = "다음 차례 드로우 -1장"
 name_loc = Dictionary[String, String]({
 "ko": "방해"
 })

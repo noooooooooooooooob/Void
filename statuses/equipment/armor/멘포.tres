@@ -7,7 +7,6 @@
 [resource]
 script = ExtResource("1_r7eju")
 id = "h51cbfjcjq0ynrf452wl"
-display_name = "멘포"
 name_loc = Dictionary[String, String]({
 "ko": "멘포"
 })

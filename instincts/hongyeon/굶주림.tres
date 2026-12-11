@@ -6,8 +6,6 @@
 [resource]
 script = ExtResource("1_pbka5")
 id = "hunger"
-display_name = "굶주림"
-description = "적을 쓰러뜨리면 SP +2, 1장 드로우"
 name_loc = Dictionary[String, String]({
 "ko": "굶주림"
 })

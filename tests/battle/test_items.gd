@@ -24,7 +24,7 @@ func _item(type: int, kind: int, amount: int) -> ConsumableData:
 	l.kind = kind
 	l.amount = amount
 	var item := ConsumableData.new()
-	item.display_name = "시험약"
+	item.name_loc = {"ko": "시험약"}
 	item.lines.assign([l])
 	return item
 
@@ -32,7 +32,7 @@ func _strike() -> CardData:
 	var d := DamageEffect.new()
 	d.percent = 100
 	var c := CardData.new()
-	c.name_ko = "타격"
+	c.name_loc = {"ko": "타격"}
 	c.attack_type = "melee"
 	c.sp = 1
 	c.effects.assign([d])
@@ -40,7 +40,7 @@ func _strike() -> CardData:
 
 func _unit_data(name: String, stats: Dictionary, deck: Array) -> UnitData:
 	var d := UnitData.new()
-	d.display_name = name
+	d.name_loc = {"ko": name}
 	for k in stats:
 		d.set(k, stats[k])
 	d.deck.assign(deck)

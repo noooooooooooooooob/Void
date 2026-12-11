@@ -8,7 +8,7 @@ var battle: Battle
 
 func _plain(n: String) -> CardData:
 	var c := CardData.new()
-	c.name_ko = n
+	c.name_loc = {"ko": n}
 	return c
 
 func _opening(n: String) -> CardData:

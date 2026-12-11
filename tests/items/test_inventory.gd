@@ -2,7 +2,7 @@ extends GutTest
 
 func _item(n: String) -> ConsumableData:
 	var i := ConsumableData.new()
-	i.display_name = n
+	i.name_loc = {"ko": n}
 	return i
 
 func test_add_until_full():

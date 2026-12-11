@@ -6,8 +6,6 @@
 [resource]
 script = ExtResource("1_6ypg5")
 id = "night_prowl"
-display_name = "야행"
-description = "이동력 +1. 이동한 뒤 첫 공격 피해 +20%"
 name_loc = Dictionary[String, String]({
 "ko": "야행"
 })

@@ -8,7 +8,7 @@ var s: BattleScreen
 
 func _card(name: String, attack_type: String, eff: CardEffect) -> CardData:
 	var c := CardData.new()
-	c.name_ko = name
+	c.name_loc = {"ko": name}
 	c.attack_type = attack_type
 	c.sp = 1
 	c.effects.assign([eff])
@@ -21,7 +21,7 @@ func _dmg() -> DamageEffect:
 
 func _unit_data(name: String, stats: Dictionary, deck: Array) -> UnitData:
 	var d := UnitData.new()
-	d.display_name = name
+	d.name_loc = {"ko": name}
 	for k in stats:
 		d.set(k, stats[k])
 	d.deck.assign(deck)
@@ -50,7 +50,7 @@ func _item(name: String, type: int, amount: int) -> ConsumableData:
 	l.type = type
 	l.amount = amount
 	var item := ConsumableData.new()
-	item.display_name = name
+	item.name_loc = {"ko": name}
 	item.lines.assign([l])
 	return item
 
@@ -65,7 +65,7 @@ func before_each():
 
 func _unit(name: String) -> BattleUnit:
 	for u in s.session.battle.units:
-		if u.data.display_name == name:
+		if u.data.loc_name() == name:
 			return u
 	return null
 
@@ -309,7 +309,7 @@ func test_drag_item_to_discard_removes_it():
 	s.get_node("%BagPanel").item_pressed.emit(0)
 	s.get_node("%BagPanel").discard_requested.emit(0)
 	assert_eq(s.session.inventory.items.size(), 1)
-	assert_eq(s.session.inventory.items[0].display_name, "기력약")
+	assert_eq(s.session.inventory.items[0].loc_name(), "기력약")
 	assert_eq(hero.hp, 50)
 	assert_eq(s.selected_item, -1)
 	assert_false(s._dragging_item)

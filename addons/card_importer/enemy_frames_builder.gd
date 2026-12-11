@@ -131,7 +131,7 @@ func apply(art_dir: String, out_dir: String, template: UnitData) -> PackedString
 				ResourceSaver.save(unit, unit_path)
 			continue
 		var made: UnitData = template.duplicate() if template else UnitData.new()
-		made.display_name = enemy
+		made.name_loc = {"ko": enemy}
 		made.battle_frames = frames
 		made.battle_scale = DEFAULT_SCALE
 		made.battle_pixel_art = false

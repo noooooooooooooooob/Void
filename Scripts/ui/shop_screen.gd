@@ -182,7 +182,7 @@ func _draw_cards() -> void:
 			button.disabled = true
 			continue
 		view.set_card(card)
-		button.text = "%s · %d" % [shop.card_owners[i].data.display_name, shop_data.card_price]
+		button.text = "%s · %d" % [shop.card_owners[i].data.loc_name(), shop_data.card_price]
 		button.disabled = not StageRun.wallet.can_pay(shop_data.card_price)
 		button.pressed.connect(click_buy_card.bind(i))
 
@@ -213,7 +213,7 @@ func _draw_deck() -> void:
 	for u in shop.party:
 		var tab := _unit_tab_template.duplicate() as Button
 		tab.visible = true
-		tab.text = u.data.display_name
+		tab.text = u.data.loc_name()
 		tab.button_pressed = u == viewing
 		tab.pressed.connect(select_unit.bind(u))
 		_unit_tabs.add_child(tab)

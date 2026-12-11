@@ -23,8 +23,6 @@ script = ExtResource("5_qtbsq")
 
 [sub_resource type="Resource" id="Resource_aikvw"]
 script = ExtResource("4_qtbsq")
-name_ko = "갈고리 걸기+"
-description_ko = "ATK 90%로 공격. 대상을 브람 앞 칸으로 끌어옴"
 name_loc = Dictionary[String, String]({
 "ko": "갈고리 걸기+"
 })
@@ -39,8 +37,6 @@ effects = Array[ExtResource("3_pwm3k")]([SubResource("Resource_b8gsr"), SubResou
 script = ExtResource("4_qtbsq")
 id = "i65fdhjk1eyy37q9ah8r"
 deck_id = "46zsw2bbgq4wyb3th9u7"
-name_ko = "갈고리 걸기"
-description_ko = "ATK 60%로 공격. 대상을 브람 앞 칸으로 끌어옴"
 name_loc = Dictionary[String, String]({
 "ko": "갈고리 걸기"
 })

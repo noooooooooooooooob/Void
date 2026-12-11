@@ -12,7 +12,7 @@ var turn_ends := []
 
 func _card(name: String, attack_type := "melee", percent := 10.0) -> CardData:
 	var c := CardData.new()
-	c.name_ko = name
+	c.name_loc = {"ko": name}
 	c.attack_type = attack_type
 	c.sp = 1
 	var d := DamageEffect.new()
@@ -28,7 +28,7 @@ func _setup(foe_deck: Array, boss := false, foe_row := 0) -> void:
 	battle = Battle.new(units, 5)
 	played = []
 	turn_ends = []
-	battle.events.subscribe(Ev.AFTER_CARD_PLAYED, func(e): played.append(e.card.name_ko))
+	battle.events.subscribe(Ev.AFTER_CARD_PLAYED, func(e): played.append(e.card.loc_name()))
 	battle.events.subscribe(Ev.TURN_END, func(e): turn_ends.append(e.actor))
 	battle.start_battle()
 
@@ -40,7 +40,7 @@ func test_enemy_plays_drawn_card():
 	assert_eq(foe.hand.size(), 0)
 	assert_eq(played, ["할퀴기"])
 	assert_eq(turn_ends, [foe])
-	assert_eq(foe.discard.map(func(c): return c.name_ko), ["할퀴기"])
+	assert_eq(foe.discard.map(func(c): return c.loc_name()), ["할퀴기"])
 
 func test_enemy_cancels_when_no_target():
 	# 예고한 근접 카드의 대상이 없으면 행동 취소 — 다른 카드를 더 뽑지 않는다 (2026-12-08 예고 규칙)
@@ -66,7 +66,7 @@ func test_ranged_hits_repicked_target():
 	var other := Fixture.unit(A, Vector2i(3, 1))
 	var units: Array[BattleUnit] = [hero, other, foe]
 	battle = Battle.new(units, 5)
-	battle.events.subscribe(Ev.AFTER_CARD_PLAYED, func(e): played.append(e.card.name_ko))
+	battle.events.subscribe(Ev.AFTER_CARD_PLAYED, func(e): played.append(e.card.loc_name()))
 	battle.start_battle()
 	foe.intents[0].target = hero
 	battle.apply_damage(null, hero, 9999)
@@ -90,7 +90,7 @@ func test_enemy_ranged_targets_a_living_hero():
 
 func test_enemy_self_card_targets_itself():
 	var c := CardData.new()
-	c.name_ko = "웅크리기"
+	c.name_loc = {"ko": "웅크리기"}
 	c.attack_type = "self"
 	var b := BlockEffect.new()
 	b.use_flat = true
@@ -120,7 +120,7 @@ func test_boss_unplayable_cancels_and_keeps_order():
 func test_boss_deck_not_shuffled_or_drawn():
 	_setup([_card("A"), _card("B"), _card("C")], true)
 	battle.begin_turn(foe)
-	assert_eq(foe.hand.map(func(c): return c.name_ko), ["A"])
+	assert_eq(foe.hand.map(func(c): return c.loc_name()), ["A"])
 
 func test_enemy_killed_by_bleed_does_nothing():
 	_setup([_card("할퀴기")])

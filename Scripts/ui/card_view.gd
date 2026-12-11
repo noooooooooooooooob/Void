@@ -111,9 +111,9 @@ func set_card(c: CardData) -> void:
 	style.shadow_size = upgraded_glow_size if up else 0
 
 	# 2. 글자
-	name_label.text = c.name_ko if not c.name_ko.is_empty() else "이름 없음"
+	name_label.text = c.loc_name() if not c.loc_name().is_empty() else "이름 없음"
 	sp_label.text = str(c.sp)
-	description_label.text = c.description_ko
+	description_label.text = c.loc_description()
 	attack_badge.text = ATTACK_BADGES.get(c.attack_type, "?")
 
 	# 3. 범위 미니 격자: 범위가 비어 있으면 단일 대상(기준 칸만).
@@ -136,7 +136,7 @@ func set_card(c: CardData) -> void:
 			_keywords.append(kw)
 	var names := PackedStringArray()
 	for kw in _keywords:
-		names.append(kw.name_ko)
+		names.append(kw.loc_name())
 	keywords_label.text = "  ".join(names)
 	keywords_label.visible = not _keywords.is_empty()
 	hide_keyword_tooltip()
@@ -200,8 +200,8 @@ func show_keyword_tooltip() -> void:
 	for kw in _keywords:
 		var entry := template.duplicate()
 		entry.visible = true
-		entry.get_node("KeywordTitle").text = kw.name_ko
-		entry.get_node("KeywordBody").text = kw.description_ko if not kw.description_ko.is_empty() else "설명 없음"
+		entry.get_node("KeywordTitle").text = kw.loc_name()
+		entry.get_node("KeywordBody").text = kw.loc_description() if not kw.loc_description().is_empty() else "설명 없음"
 		_tooltip_box.add_child(entry)
 
 	# 2. 내용에 맞게 크기를 다시 계산한다.

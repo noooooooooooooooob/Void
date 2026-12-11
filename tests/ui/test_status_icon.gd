@@ -10,8 +10,8 @@ func _icon() -> StatusIcon:
 
 func _data(id: String, name: String, desc := "설명", tag := Tag.BUFF, uses := true) -> StatusData:
 	var s := Fixture.status(id, uses)
-	s.display_name = name
-	s.description = desc
+	s.name_loc = {"ko": name}
+	s.description_loc = {"ko": desc}
 	s.tag = tag
 	return s
 

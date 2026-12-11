@@ -143,7 +143,7 @@ func test_item_pool_reads_folder_and_missing_folder_is_empty():
 	DirAccess.make_dir_recursive_absolute(_tmp_dir)
 	for n in ["a", "b"]:
 		var item := ConsumableData.new()
-		item.display_name = n
+		item.name_loc = {"ko": n}
 		ResourceSaver.save(item, _tmp_dir.path_join(n + ".tres"))
 	ResourceSaver.save(StatusData.new(), _tmp_dir.path_join("status.tres"))
 	assert_eq(r.item_pool(_tmp_dir).size(), 2)
@@ -263,7 +263,7 @@ func test_request_party_replaces_default_party():
 	autofree(r)
 	var req := RequestData.new()
 	var u := UnitData.new()
-	u.display_name = "의뢰 파티"
+	u.name_loc = {"ko": "의뢰 파티"}
 	req.party = [_slot(u, Vector2i(3, 2))]
 	r.start_request(req, 3)
 	assert_eq(r.party.size(), 1)

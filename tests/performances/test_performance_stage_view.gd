@@ -212,7 +212,7 @@ func test_actor_cell_kept_when_actor_changes():
 func test_default_actor_is_card_owner():
 	var data: BattleData = load(BATTLE)
 	var i := PerformanceStageView.default_actor(data, FIST, "res://cards/data/")
-	assert_eq(data.allies[i].unit.display_name, "브람 웰번")
+	assert_eq(data.allies[i].unit.loc_name(), "브람 웰번")
 
 func test_actor_on_home_sits_on_actor_sprite():
 	var v := _view()
@@ -339,7 +339,7 @@ func test_actor_frames_follow_selected_ally():
 	var data: BattleData = load(BATTLE).duplicate()
 	var slot := BattleSlot.new()
 	slot.unit = UnitData.new()
-	slot.unit.display_name = "그림있는아군"
+	slot.unit.name_loc = {"ko": "그림있는아군"}
 	var frames := SpriteFrames.new()  # 실제 유닛 묶음처럼 연출에 나오는 동작을 갖춤
 	for anim in [&"idle", &"punch"]:
 		frames.add_animation(anim)

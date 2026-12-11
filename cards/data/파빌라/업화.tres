@@ -9,8 +9,6 @@
 script = ExtResource("4_gktsv")
 id = "3dixciszzvcimti8nr2d"
 deck_id = "c60x5olk64yzdy03rwtm"
-name_ko = "업화"
-description_ko = "불씨를 모두 소모한다. 1당 공격력의 70% 피해."
 name_loc = Dictionary[String, String]({
 "ko": "업화"
 })

@@ -6,8 +6,6 @@
 [resource]
 script = ExtResource("1_1gqjq")
 id = "taste_of_blood"
-display_name = "피의 맛"
-description = "광폭 기준이 40%에서 60%로 오른다"
 name_loc = Dictionary[String, String]({
 "ko": "피의 맛"
 })

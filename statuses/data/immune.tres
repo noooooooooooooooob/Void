@@ -7,8 +7,6 @@
 [resource]
 script = ExtResource("2_hsai8")
 id = "immune"
-display_name = "면역"
-description = "다음에 받는 디버프 1회를 무효 (수치만큼 횟수)"
 name_loc = Dictionary[String, String]({
 "ko": "면역"
 })

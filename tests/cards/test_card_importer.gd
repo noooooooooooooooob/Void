@@ -18,16 +18,16 @@ func _remove_tree(path: String) -> void:
 		DirAccess.remove_absolute(path.path_join(f))
 	DirAccess.remove_absolute(path)
 
-func _face(name_ko: String, sp := 1, art = null) -> Dictionary:
+func _face(ko_name: String, sp := 1, art = null) -> Dictionary:
 	return {
-		"name": {"ko": name_ko, "en": name_ko + "_en"},
+		"name": {"ko": ko_name, "en": ko_name + "_en"},
 		"description": {"ko": "설명", "en": "desc"},
 		"sp": sp, "cost": 2, "category": "skill", "attackType": "ranged",
 		"area": [[0, 0], [1, 0]], "keywords": ["k1"], "art": art,
 	}
 
-func _card(id: String, name_ko: String, deck = null, sp := 1, upgrades := [], art = null) -> Dictionary:
-	var c := _face(name_ko, sp, art)
+func _card(id: String, ko_name: String, deck = null, sp := 1, upgrades := [], art = null) -> Dictionary:
+	var c := _face(ko_name, sp, art)
 	c["id"] = id
 	c["deck"] = deck
 	c["upgrades"] = upgrades
@@ -61,10 +61,10 @@ func test_new_common_card_created_with_fields():
 	assert_not_null(card)
 	assert_eq(card.id, "c1")
 	assert_eq(card.deck_id, "")
-	assert_eq(card.name_ko, "베기")
-	assert_eq(card.name_en, "베기_en")
-	assert_eq(card.description_ko, "설명")
-	assert_eq(card.description_en, "desc")
+	assert_eq(card.loc_name(), "베기")
+	assert_eq(card.name_loc["en"], "베기_en")
+	assert_eq(card.loc_description(), "설명")
+	assert_eq(card.description_loc["en"], "desc")
 	assert_eq(card.sp, 2)
 	# 2026-11-25: 덱 코스트는 없앰 — 예전 zip 에 cost 가 있어도 무시
 	assert_false("cost" in card)
@@ -79,8 +79,8 @@ func test_deck_card_goes_to_deck_folder():
 	assert_not_null(card)
 	assert_eq(card.deck_id, "deckA")
 
-func _deck(id: String, name_ko: String) -> Dictionary:
-	return {"id": id, "name": {"ko": name_ko, "en": ""}}
+func _deck(id: String, ko_name: String) -> Dictionary:
+	return {"id": id, "name": {"ko": ko_name, "en": ""}}
 
 func test_deck_folder_uses_deck_name():
 	_import(_export([_card("c1", "베기", "d1")], [], [_deck("d1", "홍연")]))
@@ -109,7 +109,7 @@ func test_reimport_keeps_effects():
 	_import(_export([_card("c1", "강타", null, 3)]))
 	assert_false(FileAccess.file_exists(_common("베기")))
 	var card: CardData = _load(_common("강타"))
-	assert_eq(card.name_ko, "강타")
+	assert_eq(card.loc_name(), "강타")
 	assert_eq(card.sp, 3)
 	assert_eq(card.effects.size(), 1)
 
@@ -176,8 +176,8 @@ func test_keywords_written_and_removed():
 	_import(_export([], [kw]))
 	var data: KeywordData = _load(root.path_join("keywords/출혈.tres"))
 	assert_eq(data.id, "k1")
-	assert_eq(data.name_ko, "출혈")
-	assert_eq(data.description_en, "hurts")
+	assert_eq(data.loc_name(), "출혈")
+	assert_eq(data.description_loc["en"], "hurts")
 	_import(_export([], []))
 	assert_false(FileAccess.file_exists(root.path_join("keywords/출혈.tres")))
 
@@ -193,7 +193,7 @@ func test_reimport_keeps_keyword_godot_fields():
 	data = _load(path)
 	assert_eq(data.rules.size(), 1)
 	assert_true(data.rules[0] is ExileAfterUseRule)
-	assert_eq(data.description_ko, "사용하면 이번 전투에서 제외")
+	assert_eq(data.loc_description(), "사용하면 이번 전투에서 제외")
 
 func test_read_zip():
 	var zip_path := root.path_join("in.zip")
@@ -263,8 +263,8 @@ func test_cached_resource_follows_renamed_file():
 	assert_false(FileAccess.file_exists(_common("베기")))
 
 
-func _kw(id: String, name_ko: String) -> Dictionary:
-	return {"id": id, "name": {"ko": name_ko, "en": ""}, "description": {"ko": "", "en": ""}}
+func _kw(id: String, ko_name: String) -> Dictionary:
+	return {"id": id, "name": {"ko": ko_name, "en": ""}, "description": {"ko": "", "en": ""}}
 
 func test_keyword_rename_moves_file_keeps_uid_and_rules():
 	_import(_export([], [_kw("k1", "출혈")]))
@@ -290,7 +290,7 @@ func test_old_id_named_keyword_file_is_renamed():
 	DirAccess.make_dir_recursive_absolute(root.path_join("keywords"))
 	var data := KeywordData.new()
 	data.id = "k1"
-	data.name_ko = "출혈"
+	data.name_loc = {"ko": "출혈"}
 	data.rules.assign([ExileAfterUseRule.new()])
 	ResourceSaver.save(data, root.path_join("keywords/k1.tres"))
 	_import(_export([], [_kw("k1", "출혈")]))
@@ -337,3 +337,46 @@ func test_import_keeps_dash_range():
 	card = _load(_common("베기"))
 	assert_eq(card.dash_range, 2)
 	assert_eq(card.upgrades[0].dash_range, 2)
+
+
+# --- 언어 묶음 (Task 4) ---
+
+func test_import_fills_loc():
+	var c := _card("c1", "방어")
+	c["name"] = {"ko": "방어", "en": "Defend"}
+	_import(_export([c]))
+	var card: CardData = _load(_common("방어"))
+	assert_eq(card.name_loc, {"ko": "방어", "en": "Defend"})
+
+func test_import_keeps_extra_locale():
+	var c := _card("c1", "방어")
+	c["name"] = {"ko": "방어", "en": "Defend", "ja": "防御"}
+	_import(_export([c]))
+	var card: CardData = _load(_common("방어"))
+	assert_eq(card.name_loc.get("ja"), "防御")
+
+func test_import_missing_en():
+	var c := _card("c1", "방어")
+	c["name"] = {"ko": "방어"}
+	c["description"] = {"ko": "막는다", "en": "  ", "ja": 5}
+	_import(_export([c]))
+	var card: CardData = _load(_common("방어"))
+	assert_false(card.name_loc.has("en"))
+	# 공백뿐인 값·글자가 아닌 값은 뺀다
+	assert_eq(card.description_loc, {"ko": "막는다"})
+
+func test_round_trip_keeps_en_for_cards_and_keywords():
+	var kw := {"id": "k1", "name": {"ko": "출혈", "en": "Bleed"}, "description": {"ko": "아픔", "en": "hurts"}}
+	_import(_export([_card("c1", "베기")], [kw]))
+	var out := CardExporter.new(root).build()
+	assert_eq(out.cards[0].name, {"ko": "베기", "en": "베기_en"})
+	assert_eq(out.cards[0].description, {"ko": "설명", "en": "desc"})
+	assert_eq(out.keywords[0].name, {"ko": "출혈", "en": "Bleed"})
+	assert_eq(out.keywords[0].description, {"ko": "아픔", "en": "hurts"})
+
+func test_export_missing_language_is_blank_and_extra_locale_dropped():
+	var c := _card("c1", "방어")
+	c["name"] = {"ko": "방어", "ja": "防御"}
+	_import(_export([c]))
+	var out := CardExporter.new(root).build()
+	assert_eq(out.cards[0].name, {"ko": "방어", "en": ""})

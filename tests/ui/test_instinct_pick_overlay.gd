@@ -6,7 +6,7 @@ const E := BattleTypes.Side.ENEMY
 
 func _unit_data(name: String, stats: Dictionary, deck: Array) -> UnitData:
 	var d := UnitData.new()
-	d.display_name = name
+	d.name_loc = {"ko": name}
 	for k in stats:
 		d.set(k, stats[k])
 	d.deck.assign(deck)
@@ -23,7 +23,7 @@ func _guard() -> CardData:
 	b.percent = 100
 	b.target = BattleTypes.Target.SELF
 	var c := CardData.new()
-	c.name_ko = "방어"
+	c.name_loc = {"ko": "방어"}
 	c.attack_type = "self"
 	c.effects.assign([b])
 	return c
@@ -31,8 +31,8 @@ func _guard() -> CardData:
 func _instinct(id: String) -> InstinctData:
 	var d := InstinctData.new()
 	d.id = id
-	d.display_name = id
-	d.description = "설명 " + id
+	d.name_loc = {"ko": id}
+	d.description_loc = {"ko": "설명 " + id}
 	d.build = "bleed"
 	d.status = Fixture.status("instinct_" + id, false)
 	return d
@@ -71,7 +71,7 @@ func test_overlay_opens_when_pick_pending():
 	assert_true(_overlay(s).visible)
 	assert_eq(_row(s).get_child_count(), 3)
 	var card: InstinctCard = _row(s).get_child(0)
-	assert_eq(card.get_node("%Name").text, s.session.instinct_offers()[0].display_name)
+	assert_eq(card.get_node("%Name").text, s.session.instinct_offers()[0].loc_name())
 
 func test_clicking_card_picks_and_closes():
 	var s := _screen()

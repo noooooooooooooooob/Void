@@ -21,33 +21,25 @@ cell = Vector2i(3, 1)
 [resource]
 script = ExtResource("2_1r4a8")
 code = "REQ-0298"
-title = "남부 항구 창고 청소"
 title_loc = Dictionary[String, String]({
 "ko": "남부 항구 창고 청소"
 })
-client_ko = "항만 조합"
-client_en = "Harbor Union"
 client_loc = Dictionary[String, String]({
 "en": "Harbor Union",
 "ko": "항만 조합"
 })
-quote = "“창고 안쪽에서 밤마다 문 긁는 소리가 나요. 짐꾼들이 들어가길 꺼립니다. 한번 싹 정리해 주십시오.”"
 quote_loc = Dictionary[String, String]({
 "ko": "“창고 안쪽에서 밤마다 문 긁는 소리가 나요. 짐꾼들이 들어가길 꺼립니다. 한번 싹 정리해 주십시오.”"
 })
-rank = "5급 이상"
 rank_loc = Dictionary[String, String]({
 "ko": "5급 이상"
 })
-region = "남부 · 공장 항구"
 region_loc = Dictionary[String, String]({
 "ko": "남부 · 공장 항구"
 })
-enemies = "증기 거한 · 공장 망령 · 매연 덩어리"
 enemies_loc = Dictionary[String, String]({
 "ko": "증기 거한 · 공장 망령 · 매연 덩어리"
 })
-objectives = PackedStringArray("창고 구역 진입", "공허 잔재 정리", "조합장에게 보고")
 objectives_loc = Array[Dictionary]([{
 "ko": "창고 구역 진입"
 }, {
@@ -55,7 +47,6 @@ objectives_loc = Array[Dictionary]([{
 }, {
 "ko": "조합장에게 보고"
 }])
-reward_text = "자금 180"
 reward_text_loc = Dictionary[String, String]({
 "ko": "자금 180"
 })

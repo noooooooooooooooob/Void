@@ -19,8 +19,6 @@ effects = Array[ExtResource("4_aysh0")]([SubResource("Resource_jskaj")])
 [resource]
 script = ExtResource("2_kmupm")
 id = "prey_mark"
-display_name = "사냥감"
-description = "공격받는 피해 +20%. 라운드가 끝나면 사라짐"
 name_loc = Dictionary[String, String]({
 "ko": "사냥감"
 })

@@ -18,10 +18,10 @@ func _remove_tree(path: String) -> void:
 		DirAccess.remove_absolute(path.path_join(f))
 	DirAccess.remove_absolute(path)
 
-func _item(id: String, name_ko: String, extra := {}) -> Dictionary:
+func _item(id: String, ko_name: String, extra := {}) -> Dictionary:
 	var d := {
 		"id": id,
-		"name": {"ko": name_ko, "en": name_ko + "_en"},
+		"name": {"ko": ko_name, "en": ko_name + "_en"},
 		"description": {"ko": "설명", "en": "desc"},
 		"target": "enemy", "area": [[0, 0], [0, 1]],
 		"effects": [{"type": "heal_hp", "kind": "flat", "amount": -20}, {"type": "heal_sp", "kind": "percent", "amount": 10}],
@@ -58,9 +58,9 @@ func test_new_item_created():
 	var item: ConsumableData = _load(_path("폭탄"))
 	assert_not_null(item)
 	assert_eq(item.id, "c1")
-	assert_eq(item.display_name, "폭탄")
-	assert_eq(item.name_en, "폭탄_en")
-	assert_eq(item.description_ko, "설명")
+	assert_eq(item.loc_name(), "폭탄")
+	assert_eq(item.name_loc["en"], "폭탄_en")
+	assert_eq(item.loc_description(), "설명")
 	assert_eq(item.target, ConsumableData.Target.ENEMY)
 	assert_eq(item.area, [Vector2i(0, 0), Vector2i(0, 1)] as Array[Vector2i])
 	assert_eq(item.lines.size(), 2)
@@ -112,7 +112,7 @@ func test_reimport_keeps_godot_effects():
 	ResourceSaver.save(item, _path("폭탄"))
 	_import(_export([_item("c1", "폭탄", {"description": {"ko": "바뀐 설명", "en": ""}})]))
 	var again: ConsumableData = _load(_path("폭탄"))
-	assert_eq(again.description_ko, "바뀐 설명")
+	assert_eq(again.loc_description(), "바뀐 설명")
 	assert_eq(again.effects.size(), 1)
 
 func test_rename_moves_file_keeps_uid():
@@ -143,7 +143,7 @@ func test_preview_lists_added_and_updated():
 func test_file_without_id_untouched():
 	DirAccess.make_dir_recursive_absolute(root)
 	var own := ConsumableData.new()
-	own.display_name = "회복약"
+	own.name_loc = {"ko": "회복약"}
 	ResourceSaver.save(own, _path("회복약"))
 	_import(_export([_item("c1", "회복약")]))
 	var kept: ConsumableData = _load(_path("회복약"))

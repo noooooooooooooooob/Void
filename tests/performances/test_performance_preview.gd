@@ -18,23 +18,23 @@ func after_each():
 
 func test_lists_only_cards_with_performance():
 	var cs := PerformancePreview.performance_cards("res://cards/data/")
-	assert_true(cs.any(func(c): return c.name_ko == "돌주먹"))
+	assert_true(cs.any(func(c): return c.loc_name() == "돌주먹"))
 	assert_true(cs.all(func(c): return c.performance != null))
 
 # 카드 전용 연출이 없어도, 그 카드를 가진 유닛의 분류별 기본 연출이 있으면 목록에 든다 (2026-12-07)
 func test_lists_cards_with_owner_default_performance():
 	var hong: UnitData = load(HONGYEON)
 	var cs := PerformancePreview.performance_cards("res://cards/data/", [hong])
-	assert_true(cs.any(func(c): return c.name_ko == "할퀴기"))
-	assert_true(cs.any(func(c): return c.name_ko == "타격"))
-	assert_false(cs.any(func(c): return c.name_ko == "방어"), "방어(스킬)는 홍연 기본 연출 없음")
-	assert_true(cs.any(func(c): return c.name_ko == "돌주먹"), "카드 전용 연출은 그대로")
+	assert_true(cs.any(func(c): return c.loc_name() == "할퀴기"))
+	assert_true(cs.any(func(c): return c.loc_name() == "타격"))
+	assert_false(cs.any(func(c): return c.loc_name() == "방어"), "방어(스킬)는 홍연 기본 연출 없음")
+	assert_true(cs.any(func(c): return c.loc_name() == "돌주먹"), "카드 전용 연출은 그대로")
 
 func test_default_performance_card_in_preview_list():
 	var p := _preview(SCRATCH)
 	var list: OptionButton = p.get_node("%CardList")
 	assert_eq(list.get_item_text(list.selected), "할퀴기")
-	assert_eq(p.actor_unit().display_name, "홍연")
+	assert_eq(p.actor_unit().loc_name(), "홍연")
 
 func test_default_performance_card_plays():
 	var p := _preview(SCRATCH)
@@ -64,7 +64,7 @@ func test_play_once_runs_performance_and_finishes():
 
 func test_actor_is_card_owner():
 	var p := _preview()
-	assert_eq(p.actor_unit().display_name, "브람 웰번")
+	assert_eq(p.actor_unit().loc_name(), "브람 웰번")
 
 func test_source_unit_data_untouched():
 	var bram: UnitData = load("res://entities/units/bram_welburn.tres")
@@ -102,7 +102,7 @@ func test_actor_lands_on_target_row_even_right_after_start():
 	var perf: CardPerformance = s.get_node("%PerformanceLayer").get_child(0)
 	var foe: BattleUnit = null
 	for u in s.session.battle.units:
-		if u.data.display_name == "빈 근위병":  # 시험 전투의 첫 적 (2026-12-05, 성)
+		if u.data.loc_name() == "빈 근위병":  # 시험 전투의 첫 적 (2026-12-05, 성)
 			foe = u
 	assert_almost_eq(perf.get_node("%Actor").global_position.y, s._tokens[foe].sprite().global_position.y, 10.0)
 

@@ -31,9 +31,7 @@ const SORT_NAMES := ["기본", "난이도", "번호", "제목"]
 
 ## 의뢰 번호. 카드 오른쪽 위에 보인다 ("REQ-0312"). 같은 번호는 정렬 마지막 기준
 @export var code := "REQ-0000"
-## 의뢰 제목 ("하수도에서 올라온 검은 것"). 본 이야기면 카드에서 앞에 "3장 · " 이 자동으로 붙는다
-@export var title := "의뢰"
-## 언어별 제목 묶음. 옛 칸 title 을 대신할 새 칸
+## 언어별 의뢰 제목 묶음 ("하수도에서 올라온 검은 것"). 본 이야기면 카드에서 앞에 "3장 · " 이 자동으로 붙는다
 @export var title_loc: Dictionary[String, String] = {}
 ## 본 이야기 / 반복 의뢰
 @export var kind := Kind.REPEAT
@@ -43,39 +41,23 @@ const SORT_NAMES := ["기본", "난이도", "번호", "제목"]
 @export var urgent := false
 
 @export_group("의뢰인")
-## 의뢰인 이름 (카드 "의뢰인 · 하수도 감독관", 초상 밑)
-@export var client_ko := "의뢰인"
-## 의뢰인 영문 이름 (초상 밑 작은 글, "Sewer Overseer")
-@export var client_en := "Client"
-## 언어별 의뢰인 이름 묶음. 옛 칸 client_ko·client_en 을 대신할 새 칸
+## 언어별 의뢰인 이름 묶음 (카드 "의뢰인 · 하수도 감독관", 초상 밑)
 @export var client_loc: Dictionary[String, String] = {}
 ## 의뢰인 초상 그림. 비어 있으면 "의뢰인 초상" 글이 보인다
 @export var portrait: Texture2D
-## 의뢰인이 하는 말 (자세히 보기의 인용, 따옴표까지 넣어서)
-@export_multiline var quote := ""
-## 언어별 의뢰인 대사 묶음. 옛 칸 quote 를 대신할 새 칸
+## 언어별 의뢰인 대사 묶음 (자세히 보기의 인용, 따옴표까지 넣어서)
 @export var quote_loc: Dictionary[String, String] = {}
 
 @export_group("정보")
-## 권장 등급 글 ("3급 이상"). 사원 등급 시스템이 생기기 전까지 글일 뿐
-@export var rank := ""
-## 언어별 권장 등급 글 묶음. 옛 칸 rank 를 대신할 새 칸
+## 언어별 권장 등급 글 묶음 ("3급 이상"). 사원 등급 시스템이 생기기 전까지 글일 뿐
 @export var rank_loc: Dictionary[String, String] = {}
-## 지역 글 ("남부 · 하수도")
-@export var region := ""
-## 언어별 지역 글 묶음. 옛 칸 region 을 대신할 새 칸
+## 언어별 지역 글 묶음 ("남부 · 하수도")
 @export var region_loc: Dictionary[String, String] = {}
-## 적 정보 글 ("괴한 ×1 · 잡졸 ×2")
-@export var enemies := ""
-## 언어별 적 정보 글 묶음. 옛 칸 enemies 를 대신할 새 칸
+## 언어별 적 정보 글 묶음 ("괴한 ×1 · 잡졸 ×2")
 @export var enemies_loc: Dictionary[String, String] = {}
-## 목표 목록 (위에서부터). 지금은 체크 없이 글만 보인다
-@export var objectives := PackedStringArray()
-## 언어별 목표 목록 (원소 하나 = 목표 하나의 언어 묶음, 위에서부터). 옛 칸 objectives 를 대신할 새 칸
+## 언어별 목표 목록 (원소 하나 = 목표 하나의 언어 묶음, 위에서부터). 지금은 체크 없이 글만 보인다
 @export var objectives_loc: Array[Dictionary] = []
-## 보상 글 ("자금 500 · 카드 팩 ×1"). 카드 아래와 보상 칸 밑에 보인다
-@export var reward_text := ""
-## 언어별 보상 글 묶음. 옛 칸 reward_text 를 대신할 새 칸
+## 언어별 보상 글 묶음 ("자금 500 · 카드 팩 ×1"). 카드 아래와 보상 칸 밑에 보인다
 @export var reward_text_loc: Dictionary[String, String] = {}
 ## 난이도 (1~3). 카드 오른쪽 아래 ◆ 3개 중 이만큼 밝게
 @export_range(1, 3) var difficulty := 1:
@@ -101,9 +83,7 @@ const SORT_NAMES := ["기본", "난이도", "번호", "제목"]
 @export_group("잠금")
 ## 잠긴 의뢰 (스토리 진행 전). 목록 맨 뒤에 흐리게 보이고 고를 수 없다
 @export var locked := false
-## 잠긴 카드에 보이는 해금 조건 글 ("3장 완료 후 해금")
-@export var unlock_hint := ""
-## 언어별 해금 조건 글 묶음. 옛 칸 unlock_hint 를 대신할 새 칸
+## 언어별 해금 조건 글 묶음 (잠긴 카드에 보임, "3장 완료 후 해금")
 @export var unlock_hint_loc: Dictionary[String, String] = {}
 
 
@@ -126,7 +106,7 @@ func chapter_line() -> String:
 
 ## 카드의 의뢰인 줄 ("의뢰인 · 하수도 감독관")
 func client_line() -> String:
-	return "의뢰인 · " + client_ko
+	return "의뢰인 · " + loc_client()
 
 
 ## 게시판에서 고를 수 있는지 (잠기지 않았으면)

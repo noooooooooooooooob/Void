@@ -22,8 +22,6 @@ effects = Array[ExtResource("4_a8t25")]([SubResource("Resource_53cst")])
 [resource]
 script = ExtResource("2_kgwuv")
 id = "instinct_undying_heart"
-display_name = "죽지 않는 심장"
-description = "전투당 1회, HP가 0이 되면 1로 버티고 다음 홍연의 턴이 올 때까지 HP가 1 아래로 내려가지 않음"
 name_loc = Dictionary[String, String]({
 "ko": "죽지 않는 심장"
 })

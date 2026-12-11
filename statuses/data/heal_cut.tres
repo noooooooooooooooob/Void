@@ -21,8 +21,6 @@ effects = Array[ExtResource("4_wu3c7")]([SubResource("Resource_wmwuo")])
 [resource]
 script = ExtResource("2_tn3b7")
 id = "heal_cut"
-display_name = "치유 감소"
-description = "지속 시간 동안 받는 회복 -50%"
 name_loc = Dictionary[String, String]({
 "ko": "치유 감소"
 })

@@ -68,7 +68,7 @@ func preview() -> Dictionary:
 		if incoming.has(id):
 			continue
 		var eq := _util._load(existing[id]) as EquipmentData
-		var name: String = eq.display_name if eq else id
+		var name: String = eq.loc_name() if eq else id
 		if wearers.has(existing[id]):
 			out.kept.append({"name": name, "units": wearers[existing[id]]})
 		else:
@@ -171,10 +171,8 @@ func _paths(reserved: Dictionary = {}) -> Dictionary:
 
 ## 장비 하나의 웹 담당 칸을 채운다. statuses 는 건드리지 않는다.
 func _fill(eq: EquipmentData, e: Dictionary, used_art: Dictionary) -> void:
-	eq.display_name = _util._text(e, "name", "ko")
-	eq.name_en = _util._text(e, "name", "en")
-	eq.description_ko = _util._text(e, "description", "ko")
-	eq.description_en = _util._text(e, "description", "en")
+	eq.name_loc = _util._loc(e, "name")
+	eq.description_loc = _util._loc(e, "description")
 	# 모르는 종류·등급은 첫 값(무기·노말)으로
 	eq.slot = _pick(e.get("slot"), EquipmentData.SLOTS)
 	eq.rarity = _pick(e.get("rarity"), EquipmentData.RARITIES)
@@ -264,7 +262,7 @@ func _wearers() -> Dictionary:
 		var unit := ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE) as UnitData
 		if unit == null:
 			continue
-		var name := unit.display_name if not unit.display_name.is_empty() else path.get_file().get_basename()
+		var name := unit.loc_name() if not unit.loc_name().is_empty() else path.get_file().get_basename()
 		for eq in unit.equipment:
 			if eq == null or eq.resource_path.is_empty():
 				continue

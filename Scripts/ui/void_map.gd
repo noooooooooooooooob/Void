@@ -143,10 +143,10 @@ func _refresh_selection() -> void:
 	var r := selected
 	%InfoChapter.text = r.chapter_line()
 	%InfoTitle.text = r.card_title()
-	%InfoRegion.text = r.region
-	%InfoRank.text = r.rank
-	%InfoEnemies.text = r.enemies
-	%InfoReward.text = r.reward_text
+	%InfoRegion.text = r.loc_region()
+	%InfoRank.text = r.loc_rank()
+	%InfoEnemies.text = r.loc_enemies()
+	%InfoReward.text = r.loc_reward_text()
 
 
 ## event 가 keycode 키를 누른 순간인지 (W/S/E — ui_* 액션에 없는 키)

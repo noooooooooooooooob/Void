@@ -30,8 +30,6 @@ multiplier = SubResource("Resource_15yif")
 
 [sub_resource type="Resource" id="Resource_dcjjb"]
 script = ExtResource("4_wdu5i")
-name_ko = "광분"
-description_ko = "ATK 70%. 잃은 HP 10%당 피해 +15%"
 name_loc = Dictionary[String, String]({
 "ko": "광분"
 })
@@ -62,9 +60,6 @@ multiplier = SubResource("Resource_t2upd")
 
 [sub_resource type="Resource" id="Resource_l6qaf"]
 script = ExtResource("4_wdu5i")
-name_ko = "피의 광란"
-description_ko = "ATK 70%. 잃은 HP 10%당 피해 +10%
-잃은 HP 10%당 출혈 1"
 name_loc = Dictionary[String, String]({
 "ko": "피의 광란"
 })
@@ -98,9 +93,6 @@ target = 1
 
 [sub_resource type="Resource" id="Resource_pws4a"]
 script = ExtResource("4_wdu5i")
-name_ko = "굶주린 광란"
-description_ko = "ATK 70%. 잃은 HP 10%당 피해 +10%
-준 피해의 25%만큼 회복"
 name_loc = Dictionary[String, String]({
 "ko": "굶주린 광란"
 })
@@ -116,8 +108,6 @@ effects = Array[ExtResource("3_d01xj")]([SubResource("Resource_thox4"), SubResou
 script = ExtResource("4_wdu5i")
 id = "hy2-frenzy"
 deck_id = "tydpjpjfjg3c55m1gsr5"
-name_ko = "광란"
-description_ko = "ATK 70%. 잃은 HP 10%당 피해 +10%"
 name_loc = Dictionary[String, String]({
 "ko": "광란"
 })

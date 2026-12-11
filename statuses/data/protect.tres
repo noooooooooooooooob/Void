@@ -21,8 +21,6 @@ effects = Array[ExtResource("4_j4cul")]([SubResource("Resource_jiqfr")])
 [resource]
 script = ExtResource("2_x85ke")
 id = "protect"
-display_name = "보호"
-description = "지속 시간 동안 받는 피해 -25%"
 name_loc = Dictionary[String, String]({
 "ko": "보호"
 })

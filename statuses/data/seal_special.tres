@@ -20,8 +20,6 @@ effects = Array[ExtResource("4_smh0t")]([SubResource("Resource_8gwig")])
 [resource]
 script = ExtResource("2_33l4a")
 id = "seal_special"
-display_name = "봉인(특수)"
-description = "지속 시간 동안 특수 카드를 사용할 수 없음"
 name_loc = Dictionary[String, String]({
 "ko": "봉인(특수)"
 })

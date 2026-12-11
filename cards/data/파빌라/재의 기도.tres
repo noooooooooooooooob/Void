@@ -9,8 +9,6 @@
 script = ExtResource("4_vjfn7")
 id = "q1alcd7da9kafak6hvld"
 deck_id = "c60x5olk64yzdy03rwtm"
-name_ko = "재의 기도"
-description_ko = "이번 차례 종료 시 남은 손패를 모두 태우고, 1장당 불씨 1을 얻는다."
 name_loc = Dictionary[String, String]({
 "ko": "재의 기도"
 })

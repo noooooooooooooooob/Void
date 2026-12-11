@@ -6,14 +6,14 @@ const SCENE := "res://Scenes/ui/office_screen/requests_board.tscn"
 func _req(code: String, kind := RequestData.Kind.REPEAT, chapter := 0, urgent := false, locked := false) -> RequestData:
 	var r := RequestData.new()
 	r.code = code
-	r.title = "제목 " + code
+	r.title_loc = {"ko": "제목 " + code}
 	r.title_loc = {"ko": "제목 " + code}
 	r.kind = kind
 	r.chapter = chapter
 	r.urgent = urgent
 	r.locked = locked
-	r.client_ko = "의뢰인 " + code
-	r.objectives = PackedStringArray(["목표 1", "목표 2"])
+	r.client_loc = {"ko": "의뢰인 " + code}
+	r.objectives_loc = [{"ko": "목표 1"}, {"ko": "목표 2"}]
 	return r
 
 # 긴급 본편 A, 반복 B·C, 잠긴 본편 D
