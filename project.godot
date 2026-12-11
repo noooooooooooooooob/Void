@@ -61,7 +61,7 @@ toggle_bag={
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://dialogue/names.en.translation", "res://dialogue/names.ko.translation", "res://dialogue/scene_01.ko.translation")
+locale/translations=PackedStringArray("res://dialogue/names.en.translation", "res://dialogue/names.ko.translation", "res://dialogue/scene_01.ko.translation", "res://i18n/ui.en.translation", "res://i18n/ui.ko.translation")
 locale/fallback="ko"
 
 [physics]
