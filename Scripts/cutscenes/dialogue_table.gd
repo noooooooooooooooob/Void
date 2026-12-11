@@ -18,6 +18,9 @@ static func load_csv(path: String) -> DialogueTable:
 		return table
 	# get_csv_line 이 따옴표 안 쉼표·줄바꿈을 한 칸으로 묶어 준다
 	var header := f.get_csv_line()
+	# 엑셀이 저장한 UTF-8 BOM 이 첫 머리글에 붙어 있으면 뗀다
+	if header.size() > 0:
+		header[0] = header[0].trim_prefix("\ufeff")
 	table._headers = header
 	var key_col := header.find("keys")
 	if key_col < 0:
@@ -26,6 +29,8 @@ static func load_csv(path: String) -> DialogueTable:
 		var cells := f.get_csv_line()
 		if cells.size() <= key_col or cells[key_col] == "":
 			continue  # 빈 줄·키 없는 줄
+		if table._rows.has(cells[key_col]):
+			push_warning("대사 표에 같은 키가 두 번 나옴 (뒤의 줄이 이김): %s" % cells[key_col])
 		var row := {}
 		for i in header.size():
 			row[header[i]] = cells[i] if i < cells.size() else ""
@@ -38,11 +43,11 @@ func has_line(key: String) -> bool:
 
 ## 화자 id (`_speaker` 칸). 없으면 "".
 func speaker_of(key: String) -> String:
-	return _cell(key, "_speaker")
+	return cell_of(key, "_speaker")
 
 ## 표정 id (`_expression` 칸). 없으면 "".
 func expression_of(key: String) -> String:
-	return _cell(key, "_expression")
+	return cell_of(key, "_expression")
 
 ## 그 언어 칸이 없거나 비었는가. locale 은 "en_US" 처럼 와도 앞 2글자("en")로 열을 찾는다.
 func is_blank(key: String, locale: String) -> bool:
@@ -51,9 +56,10 @@ func is_blank(key: String, locale: String) -> bool:
 		col = locale.substr(0, 2)
 	if not _headers.has(col):
 		return true
-	return _cell(key, col) == ""
+	return cell_of(key, col) == ""
 
-func _cell(key: String, column: String) -> String:
+## 키 줄의 한 칸 글자 (열 이름은 머리글 그대로). 줄이나 열이 없으면 "".
+func cell_of(key: String, column: String) -> String:
 	if not _rows.has(key):
 		return ""
 	return _rows[key].get(column, "")

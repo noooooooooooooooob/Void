@@ -23,6 +23,8 @@ func test_reads_speaker_and_expression() -> void:
 func test_quoted_comma_and_newline() -> void:
 	var t := _table(CSV)
 	assert_true(t.has_line("S01_003"))
+	assert_eq(t.cell_of("S01_002", "ko"), "그래, \"좋아\"\n둘째 줄")
+	assert_false(t.has_line("둘째 줄\""))
 
 func test_is_blank() -> void:
 	var t := _table(CSV)
@@ -50,3 +52,12 @@ func test_names_translation() -> void:
 	TranslationServer.set_locale("ja")
 	assert_eq(tr("NAME_HERO"), "주인공")
 	TranslationServer.set_locale(old)
+
+func test_bom_with_keys_not_first_column() -> void:
+	var t := _table("\ufeffko,keys,_speaker\n가,K1,hero\n")
+	assert_true(t.has_line("K1"))
+	assert_eq(t.speaker_of("K1"), "hero")
+
+func test_duplicate_key_later_row_wins() -> void:
+	var t := _table("keys,ko\nK1,첫째\nK1,둘째\n")
+	assert_eq(t.cell_of("K1", "ko"), "둘째")
