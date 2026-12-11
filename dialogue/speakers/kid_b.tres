@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="SpeakerData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/cutscenes/speaker_data.gd" id="1_m52e6"]
+
+[resource]
+script = ExtResource("1_m52e6")
+id = "kid_b"
+name_key = "NAME_KID_B"
