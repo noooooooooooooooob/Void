@@ -4,6 +4,7 @@ extends Control
 ## 타이틀·사무소는 "설정" 버튼이, 전투는 취소할 게 없을 때의 ESC 가 open() 을 부른다 (전투에선 pause_game 켬).
 ## - 화면 모드(창 / 전체화면)와 창 크기를 고르면 GameSettings 가 바로 적용하고 바로 저장한다
 ## - 창 크기 목록은 지금 모니터에 들어가는 것만. 전체화면일 때는 창 크기를 못 고른다
+## - 언어 줄(%LanguageRow)은 show_language 가 켜진 화면(타이틀)에서만 보인다. 고르면 GameSettings.set_locale 로 바로 적용·저장
 ## - 닫기 버튼·ESC 로 닫힘. 열려 있는 동안 뒤 화면은 키 입력을 받지 않는다
 ## 계획 docs/superpowers/plans/2026-11-28-display-settings.md
 
@@ -14,11 +15,15 @@ signal closed
 ## 창 자체는 씬 루트의 process_mode = ALWAYS 라 멈춘 동안에도 입력을 받는다
 @export var pause_game := false
 
+## 켜면 언어 고르는 줄을 보인다 (타이틀 화면만. 사무소·전투에서는 중간에 언어가 바뀌지 않게 숨김)
+@export var show_language := false
+
 ## %ModeOption 의 줄 순서 = DisplaySettings.Mode 값 (0 창, 1 전체화면)
 const MODE_TEXTS := ["창", "전체화면"]
 
 @onready var _mode_option: OptionButton = %ModeOption
 @onready var _size_option: OptionButton = %SizeOption
+@onready var _language_option: OptionButton = %LanguageOption
 
 
 func _ready() -> void:
@@ -27,6 +32,7 @@ func _ready() -> void:
 		_mode_option.add_item(t)
 	_mode_option.item_selected.connect(_on_mode_selected)
 	_size_option.item_selected.connect(_on_size_selected)
+	_language_option.item_selected.connect(_on_language_selected)
 	%CloseButton.pressed.connect(close)
 	hide()
 
@@ -70,6 +76,15 @@ func _refresh() -> void:
 		if s == d.window_size:
 			_size_option.select(_size_option.item_count - 1)
 	_size_option.disabled = d.mode == DisplaySettings.Mode.FULLSCREEN
+	# 언어 줄: 타이틀에서만 보임. 이름은 각 언어 자기 이름 그대로, 지금 locale 앞 2글자와 같은 줄을 고른다
+	%LanguageRow.visible = show_language
+	_language_option.clear()
+	var current := (GameSettings.locale if GameSettings.locale != "" else TranslationServer.get_locale()).substr(0, 2)
+	for lang in GameSettings.LANGUAGES:
+		_language_option.add_item(lang[1])
+		_language_option.set_item_metadata(_language_option.item_count - 1, lang[0])
+		if lang[0] == current:
+			_language_option.select(_language_option.item_count - 1)
 
 
 func _on_mode_selected(index: int) -> void:
@@ -79,3 +94,7 @@ func _on_mode_selected(index: int) -> void:
 
 func _on_size_selected(index: int) -> void:
 	GameSettings.set_window_size(_size_option.get_item_metadata(index))
+
+
+func _on_language_selected(index: int) -> void:
+	GameSettings.set_locale(_language_option.get_item_metadata(index))

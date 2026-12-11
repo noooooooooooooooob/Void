@@ -1,7 +1,7 @@
 extends Node
-## 게임 설정 autoload (`GameSettings`). 지금은 화면 설정(DisplaySettings)만 다룬다.
+## 게임 설정 autoload (`GameSettings`). 화면 설정(DisplaySettings)과 언어(locale)를 다룬다.
 ## - 시작할 때 `user://settings.cfg` 를 읽어 창에 적용한다. 파일이 없으면 아무것도 적용하지 않는다 (프로젝트 설정 그대로)
-## - 설정 창(SettingsPanel)이 set_mode / set_window_size 를 부르면 바로 적용하고 바로 저장한다
+## - 설정 창(SettingsPanel)이 set_mode / set_window_size / set_locale 을 부르면 바로 적용하고 바로 저장한다
 ## 계획 docs/superpowers/plans/2026-11-28-display-settings.md
 
 ## 화면 설정이 바뀌고 적용된 뒤

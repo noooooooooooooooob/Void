@@ -6,16 +6,20 @@ const PATH := "user://test_settings.cfg"
 
 var _old_path: String
 var _old_display: DisplaySettings
+var _old_locale: String
 
 func before_each():
 	_old_path = GameSettings.save_path
 	_old_display = GameSettings.display
+	_old_locale = GameSettings.locale
 	GameSettings.save_path = PATH
 	GameSettings.display = DisplaySettings.new()
 
 func after_each():
 	GameSettings.save_path = _old_path
 	GameSettings.display = _old_display
+	GameSettings.locale = _old_locale
+	TranslationServer.set_locale("ko")
 	if FileAccess.file_exists(PATH):
 		DirAccess.remove_absolute(PATH)
 
@@ -95,3 +99,32 @@ func test_no_pause_by_default():
 
 func test_panel_runs_while_paused():
 	assert_eq(_panel().process_mode, Node.PROCESS_MODE_ALWAYS)
+
+func test_language_row_hidden_by_default():
+	var p := _panel()
+	p.open()
+	assert_false(p.get_node("%LanguageRow").visible)
+
+func test_language_row_lists_languages_when_enabled():
+	var p := _panel()
+	p.show_language = true
+	p.open()
+	var opt: OptionButton = p.get_node("%LanguageOption")
+	assert_true(p.get_node("%LanguageRow").visible)
+	assert_eq(opt.item_count, 2)
+	assert_eq(opt.get_item_text(1), "English")
+
+func test_pick_language_calls_settings():
+	var p := _panel()
+	p.show_language = true
+	p.open()
+	p.get_node("%LanguageOption").item_selected.emit(1)
+	assert_eq(GameSettings.locale, "en")
+
+func test_language_row_selects_current_locale():
+	GameSettings.locale = "en"
+	TranslationServer.set_locale("en")
+	var p := _panel()
+	p.show_language = true
+	p.open()
+	assert_eq(p.get_node("%LanguageOption").selected, 1)
