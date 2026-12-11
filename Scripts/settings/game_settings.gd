@@ -6,16 +6,26 @@ extends Node
 
 ## 화면 설정이 바뀌고 적용된 뒤
 signal display_changed
+## 언어가 바뀌고 적용·저장된 뒤
+signal locale_changed
+
+## 고를 수 있는 언어 [코드, 표시 이름]. 설정 창 언어 줄이 쓴다
+const LANGUAGES := [["ko", "한국어"], ["en", "English"]]
 
 ## 설정 파일 경로 (테스트가 다른 경로로 바꿔 쓴다)
 var save_path := "user://settings.cfg"
 ## 지금 화면 설정 값
 var display := DisplaySettings.new()
+## 저장된 언어 코드. 빈 문자열 = 저장된 값 없음 (프로젝트 기본 언어 사용)
+var locale := ""
 
 
 func _ready() -> void:
 	if load_settings():
 		apply()
+	# 언어는 창 적용(에디터·헤드리스 건너뜀)과 무관하게 항상 적용
+	if locale != "":
+		TranslationServer.set_locale(locale)
 
 
 ## save_path 에서 설정을 읽는다. 파일이 있어서 읽었으면 true (없거나 못 읽으면 기본값 그대로 false)
@@ -24,6 +34,7 @@ func load_settings() -> bool:
 	if cfg.load(save_path) != OK:
 		return false
 	display = DisplaySettings.load_from(cfg)
+	locale = str(cfg.get_value("language", "locale", ""))
 	return true
 
 
@@ -32,6 +43,8 @@ func save_settings() -> void:
 	var cfg := ConfigFile.new()
 	cfg.load(save_path)  # 없으면 빈 파일로 시작
 	display.save_to(cfg)
+	if locale != "":
+		cfg.set_value("language", "locale", locale)
 	var err := cfg.save(save_path)
 	if err != OK:
 		push_warning("GameSettings: 설정을 저장하지 못했어요 (%s)" % error_string(err))
@@ -64,6 +77,14 @@ func set_mode(mode: DisplaySettings.Mode) -> void:
 func set_window_size(size: Vector2i) -> void:
 	display.window_size = size
 	_commit()
+
+
+## 언어를 바꾼다 → TranslationServer 적용 → 저장 → locale_changed
+func set_locale(code: String) -> void:
+	locale = code
+	TranslationServer.set_locale(code)
+	save_settings()
+	locale_changed.emit()
 
 
 func _commit() -> void:

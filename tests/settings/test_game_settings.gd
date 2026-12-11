@@ -46,3 +46,34 @@ func test_display_changed_emitted():
 	watch_signals(g)
 	g.set_mode(DisplaySettings.Mode.FULLSCREEN)
 	assert_signal_emitted(g, "display_changed")
+
+func test_set_locale_saves_and_applies():
+	var g := _settings()
+	g.set_locale("en")
+	var cfg := ConfigFile.new()
+	assert_eq(cfg.load(PATH), OK)
+	assert_eq(cfg.get_value("language", "locale"), "en")
+	assert_eq(TranslationServer.get_locale().substr(0, 2), "en")
+	TranslationServer.set_locale("ko")
+
+func test_load_settings_reads_locale():
+	_settings().set_locale("en")
+	var g := _settings()
+	assert_true(g.load_settings())
+	assert_eq(g.locale, "en")
+	TranslationServer.set_locale("ko")
+
+func test_locale_kept_when_display_saved():
+	var g := _settings()
+	g.set_locale("en")
+	g.set_mode(DisplaySettings.Mode.FULLSCREEN)
+	var cfg := ConfigFile.new(); cfg.load(PATH)
+	assert_eq(cfg.get_value("language", "locale"), "en")
+	TranslationServer.set_locale("ko")
+
+func test_locale_changed_emitted():
+	var g := _settings()
+	watch_signals(g)
+	g.set_locale("en")
+	assert_signal_emitted(g, "locale_changed")
+	TranslationServer.set_locale("ko")
