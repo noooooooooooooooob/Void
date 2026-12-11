@@ -98,6 +98,8 @@ func test_request_loc_fields() -> void:
 	_check(r.loc_region, "남부", "South")
 	_check(r.loc_enemies, "괴한", "Thug")
 	_check(r.loc_reward_text, "자금", "Funds")
+	r.unlock_hint_loc = {"ko": "3장 완료 후 해금", "en": "Unlocks after Ch. 3"}
+	_check(r.loc_unlock_hint, "3장 완료 후 해금", "Unlocks after Ch. 3")
 
 
 func test_request_loc_objectives() -> void:

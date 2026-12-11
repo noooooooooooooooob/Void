@@ -103,6 +103,8 @@ const SORT_NAMES := ["기본", "난이도", "번호", "제목"]
 @export var locked := false
 ## 잠긴 카드에 보이는 해금 조건 글 ("3장 완료 후 해금")
 @export var unlock_hint := ""
+## 언어별 해금 조건 글 묶음. 옛 칸 unlock_hint 를 대신할 새 칸
+@export var unlock_hint_loc: Dictionary[String, String] = {}
 
 
 ## 카드 제목: 본 이야기는 "3장 · 제목", 반복 의뢰는 제목 그대로
@@ -251,3 +253,8 @@ func loc_reward_text() -> String:
 ## 지금 언어의 목표 목록
 func loc_objectives() -> PackedStringArray:
 	return Loc.pick_list(objectives_loc)
+
+
+## 지금 언어의 해금 조건 글
+func loc_unlock_hint() -> String:
+	return Loc.pick(unlock_hint_loc)
