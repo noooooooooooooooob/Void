@@ -46,3 +46,29 @@ func test_attack_frames_use_lit_canvas_texture():
 		assert_true(canvas.diffuse_texture.resource_path.ends_with("hongyeon_attack.png"))
 		assert_true(canvas.normal_texture.resource_path.ends_with("hongyeon_attack_normal.png"))
 		assert_true(canvas.specular_texture.resource_path.ends_with("hongyeon_attack_specular.png"))
+
+
+## 표식 10프레임: Aseprite hongyeon_pyosik (100,70×5,60,60,80,1000ms). 한 번만 재생, 마지막 프레임 1초 유지
+func test_mark_frames_use_lit_canvas_texture():
+	var frames: SpriteFrames = load(FRAMES)
+	assert_true(frames.has_animation(&"mark"))
+	if not frames.has_animation(&"mark"):
+		return
+	assert_eq(frames.get_frame_count(&"mark"), 10)
+	assert_false(frames.get_animation_loop(&"mark"), "표식은 한 번만 재생 (끝나면 idle 로)")
+	assert_eq(frames.get_animation_speed(&"mark"), 10.0)
+	var durations := [1.0, 0.7, 0.7, 0.7, 0.7, 0.7, 0.6, 0.6, 0.8, 10.0]
+	for i in 10:
+		assert_almost_eq(frames.get_frame_duration(&"mark", i), durations[i], 0.001)
+		var tex := frames.get_frame_texture(&"mark", i) as AtlasTexture
+		assert_not_null(tex, "프레임 %d 은 AtlasTexture" % i)
+		if tex == null:
+			continue
+		assert_eq(tex.region, Rect2(i * 128, 0, 128, 128))
+		var canvas := tex.atlas as CanvasTexture
+		assert_not_null(canvas, "프레임 %d 의 atlas 는 CanvasTexture" % i)
+		if canvas == null:
+			continue
+		assert_true(canvas.diffuse_texture.resource_path.ends_with("hongyeon_mark.png"))
+		assert_true(canvas.normal_texture.resource_path.ends_with("hongyeon_mark_normal.png"))
+		assert_true(canvas.specular_texture.resource_path.ends_with("hongyeon_mark_specular.png"))

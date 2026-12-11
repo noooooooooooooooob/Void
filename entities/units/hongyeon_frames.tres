@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cuh46q166wrwo" path="res://Art/characters/hongyeon/idle/hongyeon_idle_canvas.tres" id="1_4xhur"]
 [ext_resource type="Texture2D" path="res://Art/characters/hongyeon/attack/hongyeon_attack_canvas.tres" id="2_atk"]
+[ext_resource type="Texture2D" path="res://Art/characters/hongyeon/mark/hongyeon_mark_canvas.tres" id="3_mrk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_atk0"]
 atlas = ExtResource("2_atk")
@@ -75,6 +76,46 @@ region = Rect2(768, 0, 128, 128)
 atlas = ExtResource("1_4xhur")
 region = Rect2(896, 0, 128, 128)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_mrk0"]
+atlas = ExtResource("3_mrk")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mrk1"]
+atlas = ExtResource("3_mrk")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mrk2"]
+atlas = ExtResource("3_mrk")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mrk3"]
+atlas = ExtResource("3_mrk")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mrk4"]
+atlas = ExtResource("3_mrk")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mrk5"]
+atlas = ExtResource("3_mrk")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mrk6"]
+atlas = ExtResource("3_mrk")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mrk7"]
+atlas = ExtResource("3_mrk")
+region = Rect2(896, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mrk8"]
+atlas = ExtResource("3_mrk")
+region = Rect2(1024, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mrk9"]
+atlas = ExtResource("3_mrk")
+region = Rect2(1152, 0, 128, 128)
+
 [resource]
 animations = [{
 "frames": [{
@@ -139,5 +180,40 @@ animations = [{
 }],
 "loop": 1,
 "name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mrk0")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_mrk1")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_mrk2")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_mrk3")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_mrk4")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_mrk5")
+}, {
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_mrk6")
+}, {
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_mrk7")
+}, {
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_mrk8")
+}, {
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_mrk9")
+}],
+"loop": 0,
+"name": &"mark",
 "speed": 10.0
 }]

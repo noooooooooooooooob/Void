@@ -4,13 +4,14 @@
 [ext_resource type="PackedScene" uid="uid://bt60pqm0i05am" path="res://Scenes/performances/mark_effect.tscn" id="2_ylinm"]
 [ext_resource type="Texture2D" uid="uid://cuh46q166wrwo" path="res://Art/characters/hongyeon/idle/hongyeon_idle_canvas.tres" id="3_3hjoo"]
 [ext_resource type="SpriteFrames" uid="uid://clsjvjhaikvkc" path="res://entities/units/hongyeon_frames.tres" id="4_jlde4"]
+[ext_resource type="PackedScene" uid="uid://c0bs60prf3nl" path="res://Scenes/performances/eye_glare.tscn" id="5_ylinm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ncuat"]
 atlas = ExtResource("3_3hjoo")
 region = Rect2(0, 0, 128, 128)
 
 [sub_resource type="Animation" id="Animation_3vfpe"]
-length = 1.1
+length = 1.46
 tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -18,7 +19,7 @@ tracks/0/path = NodePath("MarkEffect")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.15),
+"times": PackedFloat32Array(0.51),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
@@ -32,11 +33,37 @@ tracks/1/path = NodePath(".")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.15),
+"times": PackedFloat32Array(0.51),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
 "method": &"show_results"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Actor:animation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.36),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"mark", &"idle"]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EyeGlare")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.45),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"puff"
 }]
 }
 
@@ -72,6 +99,9 @@ scale = Vector2(1.4, 1.4)
 sprite_frames = ExtResource("4_jlde4")
 animation = &"idle"
 offset = Vector2(0, -64)
+
+[node name="EyeGlare" parent="." unique_id=990894162 instance=ExtResource("5_ylinm")]
+position = Vector2(18, -124)
 
 [node name="Camera" type="Camera2D" parent="." unique_id=114868931]
 position = Vector2(130, -60)
