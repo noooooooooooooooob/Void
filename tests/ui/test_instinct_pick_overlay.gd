@@ -102,6 +102,6 @@ func test_instinct_card_shows_build_and_description():
 	var d := _instinct("x")
 	d.build = "frenzy"
 	c.set_instinct(d)
-	assert_eq(c.get_node("%Build").text, "광폭")
+	assert_eq(c.get_node("%Build").text, tr("UI_BUILD_FRENZY"))
 	assert_eq(c.get_node("%Description").text, "설명 x")
 	assert_true(c.get_node("%ArtFallback").visible, "그림 없음 → 빌드 색 판")

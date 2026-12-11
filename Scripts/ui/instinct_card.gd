@@ -31,7 +31,7 @@ func set_instinct(data: InstinctData) -> void:
 	instinct = data
 	var color: Color = build_colors.get(data.build, Color.GRAY)
 	_name.text = data.loc_name()
-	_build.text = InstinctData.BUILD_NAMES.get(data.build, data.build)
+	_build.text = tr(InstinctData.BUILD_KEYS[data.build]) if InstinctData.BUILD_KEYS.has(data.build) else data.build
 	_build.add_theme_color_override("font_color", color)
 	_description.text = data.loc_description()
 	_art.texture = data.art

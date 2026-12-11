@@ -34,7 +34,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6901961, 0.4, 0.101960786, 1)
 theme_override_font_sizes/font_size = 13
-text = "상태"
+text = "Status"
 
 [node name="Body" type="Label" parent="Box" unique_id=1003487298]
 unique_name_in_owner = true
@@ -42,7 +42,7 @@ custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.11372549, 0.105882354, 0.14117648, 1)
 theme_override_font_sizes/font_size = 12
-text = "설명"
+text = "Description"
 autowrap_mode = 3
 
 [node name="Notes" type="RichTextLabel" parent="Box" unique_id=1255428790]
@@ -53,6 +53,6 @@ mouse_filter = 2
 theme_override_colors/default_color = Color(0.6901961, 0.4, 0.101960786, 1)
 theme_override_font_sizes/normal_font_size = 12
 bbcode_enabled = true
-text = "추가 설명"
+text = "Notes"
 fit_content = true
 scroll_active = false

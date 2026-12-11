@@ -6,8 +6,8 @@ extends Resource
 ## 본능은 카드가 아니다 — 덱·보상·상점에 나오지 않고, 고르기 화면(instinct_card.tscn)에서만 카드 모양으로 보인다.
 ## 유닛의 본능 풀 = UnitData.instincts. 파일은 instincts/<캐릭터>/<이름>.tres
 
-## 빌드 값 → 화면에 보일 이름
-const BUILD_NAMES := {"bleed": "출혈", "frenzy": "광폭", "survival": "생존", "link": "연계", "common": "공용"}
+## 빌드 값 → 화면에 보일 이름의 번역 키
+const BUILD_KEYS := {"bleed": "UI_BUILD_BLEED", "frenzy": "UI_BUILD_FRENZY", "survival": "UI_BUILD_SURVIVAL", "link": "UI_BUILD_LINK", "common": "UI_BUILD_COMMON"}
 
 ## 본능 id (같은 풀 안에서 겹치지 않게)
 @export var id: String

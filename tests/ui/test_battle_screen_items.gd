@@ -77,7 +77,7 @@ func _slot_view(i: int) -> ItemSlot:
 
 
 func test_bag_button_shows_count_and_toggles_panel():
-	assert_eq(s.get_node("%BagButton").text, "가방 2/5")
+	assert_eq(s.get_node("%BagButton").text, tr("UI_BAG_BUTTON").format({"count": 2, "max": 5}))
 	assert_false(s.is_bag_open())
 	assert_false(s.get_node("%BagPanel").visible)
 	s.toggle_bag()
@@ -106,8 +106,8 @@ func test_use_hp_item_on_ally():
 	assert_eq(hero.hp, 80)
 	assert_eq(s.session.inventory.items.size(), 1)
 	assert_eq(s.selected_item, -1)
-	assert_string_contains(s.get_node("%Log").text, "아이템: 회복약 → 홍연")
-	assert_eq(s.get_node("%BagButton").text, "가방 1/5")
+	assert_string_contains(s.get_node("%Log").text, tr("UI_BATTLE_LOG_ITEM").format({"item": "회복약", "target": "홍연"}))
+	assert_eq(s.get_node("%BagButton").text, tr("UI_BAG_BUTTON").format({"count": 1, "max": 5}))
 
 func test_use_sp_item_goes_over_max_and_shows_it():
 	var hero := s.session.active
@@ -247,7 +247,7 @@ func test_restart_refills_test_bag():
 	s.click_unit(s.session.active)
 	s.restart()
 	assert_eq(s.session.inventory.items.size(), 2)
-	assert_eq(s.get_node("%BagButton").text, "가방 2/5")
+	assert_eq(s.get_node("%BagButton").text, tr("UI_BAG_BUTTON").format({"count": 2, "max": 5}))
 
 
 # --- 적에게 쓰는 아이템·범위·HP 감소 (2026-11-17 consumable-targets) ---
@@ -296,7 +296,7 @@ func test_item_damage_logged_with_item_name():
 	# 폭탄 같은 아이템 특수 효과의 피해는 "(상태)" 가 아니라 아이템 이름으로 남는다
 	var foe := _unit("적A")
 	s._show_event(BattleEvent.make(BattleTypes.Event.DAMAGE_TAKEN, null, foe, 10, _bomb()), true)
-	assert_string_contains(s.get_node("%Log").text, "(폭탄) → 적A 피해 10")
+	assert_string_contains(s.get_node("%Log").text, tr("UI_BATTLE_LOG_DAMAGE").format({"actor": "(폭탄)", "target": "적A", "amount": 10}))
 
 
 # --- 버리기 ---
@@ -313,7 +313,7 @@ func test_drag_item_to_discard_removes_it():
 	assert_eq(hero.hp, 50)
 	assert_eq(s.selected_item, -1)
 	assert_false(s._dragging_item)
-	assert_eq(s.get_node("%BagButton").text, "가방 1/5")
+	assert_eq(s.get_node("%BagButton").text, tr("UI_BAG_BUTTON").format({"count": 1, "max": 5}))
 
 func test_discard_ignored_when_not_dragging():
 	await wait_process_frames(2)

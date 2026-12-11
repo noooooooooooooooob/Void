@@ -139,7 +139,7 @@ func test_deck_pile_keeps_showing_on_enemy_turn():
 	s.session.end_player_turn()  # 적 차례 (enemy_delay 0 = 대기)
 	await wait_frames(1)
 	assert_true(s.session.is_enemy_turn())
-	assert_eq(s.get_node("%DeckLabel").text, "덱 %d" % hero.deck.size())
+	assert_eq(s.get_node("%DeckLabel").text, tr("UI_BATTLE_DECK") % hero.deck.size())
 	assert_gt(hero.deck.size(), 0)
 	assert_true(s.get_node("%DeckPile").get_child(0).visible)
 
@@ -179,10 +179,10 @@ func test_played_card_flies_to_discard_pile():
 	assert_eq(_views(s).size(), n - 1, "손패에서 바로 빠짐")
 	assert_eq(s.cards_flying_to_pile(), 1)
 	assert_eq(hero.discard.size(), 1)
-	assert_eq(s.get_node("%DiscardLabel").text, "묘지 0", "도착 전엔 안 셈")
+	assert_eq(s.get_node("%DiscardLabel").text, tr("UI_BATTLE_GRAVE") % 0, "도착 전엔 안 셈")
 	await wait_seconds(1.0)
 	assert_eq(s.cards_flying_to_pile(), 0)
-	assert_eq(s.get_node("%DiscardLabel").text, "묘지 1")
+	assert_eq(s.get_node("%DiscardLabel").text, tr("UI_BATTLE_GRAVE") % 1)
 
 func test_turn_end_hand_flies_to_discard():
 	var s := _landed_screen()

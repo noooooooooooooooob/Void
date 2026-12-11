@@ -158,7 +158,7 @@ offset_top = 24.0
 offset_right = 600.0
 offset_bottom = 64.0
 theme_override_font_sizes/font_size = 28
-text = "라운드 1"
+text = "Round 1"
 
 [node name="TurnQueue" type="HBoxContainer" parent="UiLayer" unique_id=1621226067]
 unique_name_in_owner = true
@@ -178,7 +178,7 @@ offset_right = 1360.0
 offset_bottom = 148.0
 theme_override_colors/font_color = Color(0.7882353, 0.654902, 1, 1)
 theme_override_font_sizes/font_size = 22
-text = "내 차례"
+text = "Your turn"
 horizontal_alignment = 1
 
 [node name="AllyPanel" type="VBoxContainer" parent="UiLayer" unique_id=2036162735]
@@ -290,7 +290,7 @@ offset_top = 20.0
 offset_right = 120.0
 offset_bottom = 50.0
 theme_override_font_sizes/font_size = 22
-text = "덱 5"
+text = "Deck 5"
 horizontal_alignment = 1
 
 [node name="BottomLeft" type="VBoxContainer" parent="UiLayer" unique_id=1594822253]
@@ -309,7 +309,7 @@ text = "SP 3 / 3"
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
-text = "이동력 2"
+text = "Move 2"
 
 [node name="DiscardPile" type="Control" parent="UiLayer" unique_id=812834928]
 unique_name_in_owner = true
@@ -383,7 +383,7 @@ offset_top = 20.0
 offset_right = 108.0
 offset_bottom = 50.0
 theme_override_font_sizes/font_size = 22
-text = "묘지 0"
+text = "Discard 0"
 horizontal_alignment = 1
 
 [node name="BottomRight" type="VBoxContainer" parent="UiLayer" unique_id=324942099]
@@ -396,7 +396,7 @@ offset_bottom = 1040.0
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
-text = "제외 0"
+text = "Exile 0"
 horizontal_alignment = 2
 
 [node name="MoveButton" type="Button" parent="UiLayer/BottomRight" unique_id=251225310]
@@ -405,21 +405,21 @@ custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 toggle_mode = true
-text = "이동"
+text = "UI_BATTLE_MOVE"
 
 [node name="BagButton" type="Button" parent="UiLayer/BottomRight" unique_id=1742137371]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
-text = "가방 0/5"
+text = "Bag 0/5"
 
 [node name="EndTurnButton" type="Button" parent="UiLayer/BottomRight" unique_id=892697868]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
-text = "차례 종료"
+text = "UI_BATTLE_END_TURN"
 
 [node name="FrontLayer" type="CanvasLayer" parent="." unique_id=1689466342]
 layer = 3
@@ -487,7 +487,7 @@ alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 96
-text = "승리"
+text = "Victory"
 horizontal_alignment = 1
 
 [node name="RewardList" type="VBoxContainer" parent="OverlayLayer/ResultOverlay/Box" unique_id=540267460]
@@ -501,7 +501,7 @@ visible = false
 custom_minimum_size = Vector2(480, 64)
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
-text = "보상"
+text = "Reward"
 
 [node name="DropBox" type="VBoxContainer" parent="OverlayLayer/ResultOverlay/Box" unique_id=1719494287]
 unique_name_in_owner = true
@@ -513,7 +513,7 @@ theme_override_constants/separation = 12
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
-text = "가방이 가득 찼어요 — 바꿀 칸을 고르세요"
+text = "Your bag is full - pick a slot to swap"
 horizontal_alignment = 1
 
 [node name="DropSlots" type="HBoxContainer" parent="OverlayLayer/ResultOverlay/Box/DropBox" unique_id=1625059042]
@@ -547,14 +547,14 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 60)
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
-text = "취소"
+text = "UI_COMMON_CANCEL"
 
 [node name="RestartButton" type="Button" parent="OverlayLayer/ResultOverlay/Box" unique_id=696030292]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(280, 72)
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
-text = "다시 하기"
+text = "UI_BATTLE_RETRY"
 
 [node name="CardPick" type="PanelContainer" parent="OverlayLayer/ResultOverlay" unique_id=1356348610]
 unique_name_in_owner = true
@@ -581,7 +581,7 @@ theme_override_constants/separation = 16
 [node name="CardPickTitle" type="Label" parent="OverlayLayer/ResultOverlay/CardPick/Margin/Box" unique_id=620870539]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
-text = "카드 1장을 고르세요"
+text = "UI_BATTLE_PICK_CARD"
 horizontal_alignment = 1
 
 [node name="CardPickRow" type="HBoxContainer" parent="OverlayLayer/ResultOverlay/CardPick/Margin/Box" unique_id=1531057949]
@@ -596,7 +596,7 @@ custom_minimum_size = Vector2(200, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 26
-text = "넘어가기"
+text = "UI_BATTLE_SKIP"
 
 [node name="BackButton" type="Button" parent="OverlayLayer" unique_id=1324800908]
 unique_name_in_owner = true
@@ -606,7 +606,7 @@ offset_right = 184.0
 offset_bottom = 68.0
 focus_mode = 0
 theme_type_variation = &"GhostButton"
-text = "←  사무소로"
+text = "UI_STAGE_BACK"
 
 [node name="InstinctPick" type="Control" parent="OverlayLayer" unique_id=1229473799]
 unique_name_in_owner = true
@@ -639,7 +639,7 @@ alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
-text = "본능을 고르세요"
+text = "UI_BATTLE_PICK_INSTINCT"
 horizontal_alignment = 1
 
 [node name="InstinctRow" type="HBoxContainer" parent="OverlayLayer/InstinctPick/Box" unique_id=1893066142]

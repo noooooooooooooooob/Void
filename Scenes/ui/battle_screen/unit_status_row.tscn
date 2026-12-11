@@ -27,7 +27,7 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
-text = "이름"
+text = "Name"
 vertical_alignment = 1
 
 [node name="HpBar" type="ProgressBar" parent="Box" unique_id=772034664]
@@ -52,14 +52,14 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
-text = "방어도 0"
+text = "Block 0"
 vertical_alignment = 1
 
 [node name="Stamina" type="Label" parent="Box/Line" unique_id=395490428]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
-text = "스태미너 0"
+text = "Stamina 0"
 vertical_alignment = 1
 
 [node name="StatusIcons" type="HFlowContainer" parent="Box" unique_id=423443071]

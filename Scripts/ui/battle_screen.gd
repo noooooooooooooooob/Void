@@ -42,7 +42,7 @@ extends Control
 @export var hand_sink := 150.0
 ## 손패 카드가 떠오르고 내려가는 빠르기 (클수록 빠름, 1초에 남은 거리의 대략 이 배수만큼)
 @export var hand_rise_speed := 14.0
-@export_group("드로우 연출")
+@export_group("드로우 연출")  # i18n-ignore (인스펙터 묶음 이름)
 ## 뽑힌 카드가 덱 뭉치에서 한 장씩 출발하는 간격 (초)
 @export var draw_interval := 0.07
 ## 덱 뭉치 → 손패 자리까지 날아가는 시간 (초, 감속). 0 이하면 연출 없이 바로 제자리·앞면
@@ -55,7 +55,7 @@ extends Control
 @export var draw_start_rotation := -15.0
 ## 카드가 출발할 때마다 낼 소리 (비우면 소리 없음)
 @export var draw_sound: AudioStream
-@export_group("묘지 연출")
+@export_group("묘지 연출")  # i18n-ignore (인스펙터 묶음 이름)
 ## 쓴·버린 카드가 손패에서 묘지 뭉치까지 날아가는 시간 (초). 제외(소멸) 카드는 이 시간 동안 흐려지며 사라진다. 0 이하면 바로 사라짐
 @export var discard_fly_time := 0.3
 ## 차례 끝에 손패 여러 장이 묘지로 갈 때 한 장씩 출발하는 간격 (초)
@@ -72,7 +72,7 @@ extends Control
 ## 의뢰의 일반 전투에서 이겼을 때 카드 보상으로 보여 줄 후보 장수 (그중 1장을 고른다). 보스·시험 전투는 카드 보상 없음
 @export var card_reward_count := 3
 
-@export_group("피격 반응 (공통값)")
+@export_group("피격 반응 (공통값)")  # i18n-ignore (인스펙터 묶음 이름)
 ## hit 때 대상 위치에 띄우는 이펙트 씬 (한 번 재생하고 스스로 지워지는 씬). 비우면 이펙트 없음. 카드 연출 씬의 hit_effect 가 있으면 그것
 @export var hit_effect: PackedScene
 ## hit 때 효과음. 비우면 소리 없음. 카드 연출 씬의 hit_sound 가 있으면 그것
@@ -108,7 +108,7 @@ extends Control
 ## 찌그러진 그림이 원래 크기로 돌아오는 시간 (초). 카드 연출 씬의 squash_return 이 0 이상이면 그것
 @export var squash_return := 0.25
 
-@export_group("숫자 색")
+@export_group("숫자 색")  # i18n-ignore (인스펙터 묶음 이름)
 ## 피해 숫자 색 (부호 없이 색으로 구분)
 @export var damage_color := Color("ff5a5a")
 ## 회복 숫자 색
@@ -116,7 +116,7 @@ extends Control
 ## 방어도 숫자 색
 @export var block_color := Color("7fb8ff")
 
-@export_group("강조 (공통값)")
+@export_group("강조 (공통값)")  # i18n-ignore (인스펙터 묶음 이름)
 ## 피해 숫자 크기: 1 + (피해 / 대상 최대 HP, 최대 1) × 이 값. 최대 HP 를 한 번에 깎으면 1 + 이 값 배
 @export var big_number_boost := 0.6
 ## 치명타 피해 숫자 크기 배율
@@ -538,7 +538,7 @@ func open_card_pick() -> void:
 		_card_pick_row.add_child(offer)
 		(offer.get_node("%Card") as CardView).set_card(reward.cards[i])
 		var button: Button = offer.get_node("%Button")
-		button.text = reward.card_owners[i].data.loc_name() + " 덱에 추가"
+		button.text = tr("UI_BATTLE_ADD_TO_DECK") % reward.card_owners[i].data.loc_name()
 		button.pressed.connect(pick_card.bind(i))
 	_card_pick.visible = true
 	(_card_pick_row.get_child(0).get_node("%Button") as Button).grab_focus()
@@ -582,7 +582,7 @@ func _open_instinct_pick() -> void:
 		card.set_instinct(offers[i])
 		card.picked.connect(_on_instinct_picked.bind(i))
 	var eye := session.active.get_status("blood_eye")
-	_instinct_title.text = ("혈안 레벨 %d — 본능을 고르세요" % eye.level) if eye else "본능을 고르세요"
+	_instinct_title.text = (tr("UI_BATTLE_PICK_INSTINCT_LEVEL") % eye.level) if eye else tr("UI_BATTLE_PICK_INSTINCT")
 	_instinct_pick.visible = true
 
 
@@ -1080,23 +1080,23 @@ func _show_event(e: BattleEvent, pop_damage: bool) -> void:
 		E.DAMAGE_TAKEN:
 			if pop_damage:
 				_pop(e.target, str(e.amount), damage_color)
-			_add_log("%s → %s 피해 %d" % [_who(e), e.target.data.loc_name(), e.amount])
+			_add_log(tr("UI_BATTLE_LOG_DAMAGE").format({"actor": _who(e), "target": e.target.data.loc_name(), "amount": e.amount}))
 		E.BLOCK_GAINED:
 			_pop(e.target, str(e.amount), block_color)
-			_add_log("%s 방어도 +%d" % [e.target.data.loc_name(), e.amount])
+			_add_log(tr("UI_BATTLE_LOG_BLOCK").format({"name": e.target.data.loc_name(), "amount": e.amount}))
 		E.HEALED:
 			_pop(e.target, str(e.amount), heal_color)
-			_add_log("%s 회복 +%d" % [e.target.data.loc_name(), e.amount])
+			_add_log(tr("UI_BATTLE_LOG_HEAL").format({"name": e.target.data.loc_name(), "amount": e.amount}))
 		E.HP_LOST:
 			# 피해가 아닌 HP 감소 (음수 아이템). 숫자는 피해 숫자와 같은 색
 			_pop(e.target, str(e.amount), damage_color)
 			_add_log("%s HP -%d" % [e.target.data.loc_name(), e.amount])
 		E.UNIT_MOVED:
-			_add_log("%s 이동 %d칸" % [e.actor.data.loc_name(), e.amount])
+			_add_log(tr("UI_BATTLE_LOG_MOVE").format({"name": e.actor.data.loc_name(), "amount": e.amount}))
 		E.UNIT_DIED:
-			_add_log("✖ %s 쓰러짐" % e.target.data.loc_name())
+			_add_log(tr("UI_BATTLE_LOG_DIED") % e.target.data.loc_name())
 		E.ITEM_USED:
-			_add_log("아이템: %s → %s" % [e.source.loc_name(), e.target.data.loc_name()])
+			_add_log(tr("UI_BATTLE_LOG_ITEM").format({"item": e.source.loc_name(), "target": e.target.data.loc_name()}))
 
 
 func _on_changed() -> void:
@@ -1146,10 +1146,10 @@ func _on_finished(winner: int) -> void:
 func _show_result(winner: int) -> void:
 	_pending_winner = -1
 	_won = winner == BattleTypes.Side.ALLY
-	_result_label.text = "승리" if _won else "패배"
+	_result_label.text = tr("UI_BATTLE_VICTORY") if _won else tr("UI_BATTLE_DEFEAT")
 	# 의뢰 전투: 이기면 지도로 계속, 지면 의뢰 실패 → 시작 화면 (CLAUDE.md 의뢰 스테이지 규칙)
 	if _stage_mode:
-		_restart_button.text = "계속" if _won else "처음으로"
+		_restart_button.text = tr("UI_BATTLE_CONTINUE") if _won else tr("UI_ROOM_RESTART")
 	# 보상: 의뢰 전투에서 이겼을 때만. 결과 창의 보상 줄을 눌러야 챙겨지고, "계속"을 누르면 안 챙긴 건 사라진다
 	reward = _roll_reward() if _stage_mode and _won else null
 	_drop_box.visible = false
@@ -1191,11 +1191,11 @@ func _draw_rewards() -> void:
 	if not _reward_list.visible:
 		return
 	if reward.shards > 0:
-		_add_reward_row("공허 조각 %d" % reward.shards, click_shards)
+		_add_reward_row(tr("UI_SHOP_SHARDS") % reward.shards, click_shards)
 	if reward.item:
-		_add_reward_row("아이템: " + reward.item.loc_name(), click_item)
+		_add_reward_row(tr("UI_BATTLE_REWARD_ITEM") % reward.item.loc_name(), click_item)
 	if not reward.cards.is_empty():
-		_add_reward_row("카드 추가", open_card_pick)
+		_add_reward_row(tr("UI_BATTLE_REWARD_CARD"), open_card_pick)
 
 
 ## 결과 창의 키보드 포커스: 남은 보상 줄이 있으면 첫 줄, 없으면 "계속" 버튼.
@@ -1219,7 +1219,7 @@ func _add_reward_row(text: String, action: Callable) -> void:
 
 ## 가방이 가득 찼을 때 바꿀 칸 고르기 구역을 연다 (가방 5칸을 보여 준다).
 func _show_swap() -> void:
-	_drop_label.text = "가방이 가득 찼어요 — [%s] 대신 버릴 칸을 고르세요" % reward.item.loc_name()
+	_drop_label.text = tr("UI_BATTLE_DROP_FULL") % reward.item.loc_name()
 	var items := session.inventory.items
 	for i in _drop_slots.get_child_count():
 		(_drop_slots.get_child(i) as ItemSlot).set_item(items[i] if i < items.size() else null)
@@ -1249,11 +1249,11 @@ func refresh() -> void:
 	# 이동 모드는 이동할 수 없게 되면(적 차례·전투 끝·이동력 0) 저절로 꺼진다
 	if _move_mode and not _can_move():
 		_move_mode = false
-	_round_label.text = "라운드 %d" % _round
+	_round_label.text = tr("UI_BATTLE_ROUND") % _round
 	if hero:
-		_banner.text = "내 차례 · " + hero.data.loc_name()
+		_banner.text = tr("UI_BATTLE_TURN_ALLY") % hero.data.loc_name()
 	elif session.is_enemy_turn():
-		_banner.text = "적 차례 · " + session.pending_enemy().data.loc_name()
+		_banner.text = tr("UI_BATTLE_TURN_ENEMY") % session.pending_enemy().data.loc_name()
 	else:
 		_banner.text = ""
 	_draw_queue()
@@ -1283,10 +1283,10 @@ func refresh() -> void:
 	var who := hero if hero else (bt.living(BattleTypes.Side.ALLY)[0] if not bt.living(BattleTypes.Side.ALLY).is_empty() else null)
 	if who:
 		_sp_label.text = "SP %d / %d" % [who.sp, who.get_stat(BattleTypes.Stat.SP)]
-		_move_label.text = "이동력 %d" % who.move_left
+		_move_label.text = tr("UI_BATTLE_MOVE_LEFT") % who.move_left
 		_update_deck_pile(who)
 		_update_discard_pile(who)
-		_exile_label.text = "제외 %d" % who.exiled.size()
+		_exile_label.text = tr("UI_BATTLE_EXILE") % who.exiled.size()
 	_end_turn.disabled = not _input_ok()
 	_move_button.disabled = not _can_move()
 	_move_button.set_pressed_no_signal(_move_mode)
@@ -1297,7 +1297,7 @@ func refresh() -> void:
 ## 가방 버튼의 개수와 가방 패널의 칸들을 다시 그린다. 쓸 수 없는 때(적 차례·연출 중·전투 끝)는 아이템이 어둡다.
 func _draw_bag() -> void:
 	var items := session.inventory.items
-	_bag_button.text = "가방 %d/%d" % [items.size(), Inventory.CAPACITY]
+	_bag_button.text = tr("UI_BAG_BUTTON").format({"count": items.size(), "max": Inventory.CAPACITY})
 	_bag_panel.show_items(items, _input_ok(), selected_item)
 
 
@@ -1544,7 +1544,7 @@ func _update_discard_pile(who: BattleUnit) -> void:
 			if owner == who:
 				n -= 1
 	n = maxi(0, n)
-	_discard_label.text = "묘지 %d" % n
+	_discard_label.text = tr("UI_BATTLE_GRAVE") % n
 	for c in _discard_pile.get_children():
 		if c is Panel:
 			c.visible = n > 0
@@ -1607,7 +1607,7 @@ func deck_count_shown(fallback: BattleUnit = null) -> int:
 ## 덱 뭉치 표시: 장수 글자, 0 장이면 뒷면을 숨긴다. who = 손패 주인이 없을 때 보여 줄 유닛
 func _update_deck_pile(who: BattleUnit) -> void:
 	var n := deck_count_shown(who)
-	_deck_label.text = "덱 %d" % n
+	_deck_label.text = tr("UI_BATTLE_DECK") % n
 	for c in _deck_pile.get_children():
 		if c is Panel:
 			c.visible = n > 0
@@ -2122,7 +2122,7 @@ func _who(e: BattleEvent) -> String:
 		return e.actor.data.loc_name()
 	if e.source is StatusData or e.source is ConsumableData:
 		return "(%s)" % e.source.loc_name()
-	return "(상태)"
+	return tr("UI_BATTLE_LOG_WHO_STATUS")
 
 
 func _pop(u: BattleUnit, text: String, color: Color, size_scale := 1.0) -> void:

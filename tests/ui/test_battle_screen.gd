@@ -209,7 +209,7 @@ func test_result_overlay_on_win():
 	s.select_card(_index_of(s, "사격"))
 	s.click_unit(_enemy(s, "적B"))
 	assert_true(s.get_node("%ResultOverlay").visible)
-	assert_eq(s.get_node("%ResultLabel").text, "승리")
+	assert_eq(s.get_node("%ResultLabel").text, tr("UI_BATTLE_VICTORY"))
 
 func test_restart_resets_screen():
 	var s := _screen(_data(1))

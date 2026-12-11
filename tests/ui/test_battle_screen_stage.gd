@@ -42,8 +42,8 @@ func test_stage_battle_uses_request_background():
 func test_outside_a_run_keeps_restart_button():
 	var s := _screen()
 	s._on_finished(BattleTypes.Side.ALLY)
-	assert_eq(s.get_node("%ResultLabel").text, "승리")
-	assert_ne(s.get_node("%RestartButton").text, "계속")
+	assert_eq(s.get_node("%ResultLabel").text, tr("UI_BATTLE_VICTORY"))
+	assert_ne(s.get_node("%RestartButton").text, tr("UI_BATTLE_CONTINUE"))
 
 func test_stage_battle_uses_the_run_party():
 	_enter_battle_node()
@@ -88,13 +88,13 @@ func test_stage_win_button_continues():
 	_enter_battle_node()
 	var s := _screen()
 	s._on_finished(BattleTypes.Side.ALLY)
-	assert_eq(s.get_node("%RestartButton").text, "계속")
+	assert_eq(s.get_node("%RestartButton").text, tr("UI_BATTLE_CONTINUE"))
 
 func test_stage_loss_button_goes_to_title():
 	_enter_battle_node()
 	var s := _screen()
 	s._on_finished(BattleTypes.Side.ENEMY)
-	assert_eq(s.get_node("%RestartButton").text, "처음으로")
+	assert_eq(s.get_node("%RestartButton").text, tr("UI_ROOM_RESTART"))
 
 
 
@@ -177,9 +177,9 @@ func test_stage_win_lists_rewards_and_continue_is_visible():
 	s._on_finished(BattleTypes.Side.ALLY)
 	assert_eq(_rows(s), ["공허 조각 20", "아이템: 드랍약", "카드 추가"])
 	assert_eq(StageRun.wallet.shards, 0)   # 누르기 전에는 안 들어감
-	assert_eq(s.get_node("%ResultLabel").text, "승리")
+	assert_eq(s.get_node("%ResultLabel").text, tr("UI_BATTLE_VICTORY"))
 	assert_true(s.get_node("%RestartButton").visible)
-	assert_eq(s.get_node("%RestartButton").text, "계속")
+	assert_eq(s.get_node("%RestartButton").text, tr("UI_BATTLE_CONTINUE"))
 	assert_false(s.get_node("%DropBox").visible)
 	assert_false(s.get_node("%CardPick").visible)
 
@@ -267,7 +267,7 @@ func test_card_button_names_owner():
 	s._on_finished(BattleTypes.Side.ALLY)
 	s.open_card_pick()
 	var owner: BattleUnit = s.reward.card_owners[0]
-	assert_eq(s.get_node("%CardPickRow").get_child(0).get_node("%Button").text, owner.data.loc_name() + " 덱에 추가")
+	assert_eq(s.get_node("%CardPickRow").get_child(0).get_node("%Button").text, tr("UI_BATTLE_ADD_TO_DECK") % owner.data.loc_name())
 
 func test_skip_card_pick_keeps_same_offer():
 	_enter_battle_node()
@@ -333,7 +333,7 @@ func test_defeat_gives_no_reward():
 	assert_null(s.reward)
 	assert_eq(_rows(s), [])
 	assert_eq(StageRun.wallet.shards, 0)
-	assert_eq(s.get_node("%RestartButton").text, "처음으로")
+	assert_eq(s.get_node("%RestartButton").text, tr("UI_ROOM_RESTART"))
 	assert_true(s.get_node("%RestartButton").visible)
 
 func test_test_battle_outside_run_gives_no_reward():
@@ -343,7 +343,7 @@ func test_test_battle_outside_run_gives_no_reward():
 	assert_null(s.reward)
 	assert_eq(_rows(s), [])
 	assert_eq(StageRun.wallet.shards, 0)
-	assert_eq(s.get_node("%ResultLabel").text, "승리")
+	assert_eq(s.get_node("%ResultLabel").text, tr("UI_BATTLE_VICTORY"))
 	assert_true(s.get_node("%RestartButton").visible)
 
 func test_stage_battle_uses_the_run_bag():
@@ -351,7 +351,7 @@ func test_stage_battle_uses_the_run_bag():
 	StageRun.inventory.add(_item("가진약"))
 	var s := _screen()
 	assert_same(s.session.inventory, StageRun.inventory)
-	assert_eq(s.get_node("%BagButton").text, "가방 1/5")
+	assert_eq(s.get_node("%BagButton").text, tr("UI_BAG_BUTTON").format({"count": 1, "max": 5}))
 
 func test_card_pick_blocks_result_box_and_focuses_first_card():
 	_enter_battle_node()
@@ -427,7 +427,7 @@ func test_swap_label_names_incoming_item():
 	var s := _screen_with_pool(1.0)
 	s._on_finished(BattleTypes.Side.ALLY)
 	s.click_item()
-	assert_eq(s.get_node("%DropLabel").text, "가방이 가득 찼어요 — [드랍약] 대신 버릴 칸을 고르세요")
+	assert_eq(s.get_node("%DropLabel").text, tr("UI_BATTLE_DROP_FULL") % "드랍약")
 
 # 하루 순환 (2026-11-28): 의뢰 전투는 시작 시각이 무작위, 그 밖은 배경에 정한 시각
 # 시험 전투 배경이 하루 순환 없는 배경일 수 있어서, 이 테스트들은 신사 정원(BattleMood 있음)으로 바꿔 두고 끝나면 되돌린다

@@ -48,8 +48,8 @@ func _render(hp: int, block: int, stamina: int, statuses: Array, alive: bool) ->
 	_hp_bar.max_value = max_hp
 	_hp_bar.value = hp
 	_hp.text = "%d/%d" % [hp, max_hp]
-	_block.text = "방어도 %d" % block
-	_stamina.text = "스태미너 %d" % stamina
+	_block.text = tr("UI_STATUS_BLOCK") % block
+	_stamina.text = tr("UI_STATUS_STAMINA") % stamina
 	# 상태 아이콘: 있던 칸을 다시 쓰고 모자라면 만들고 남으면 뺀다.
 	# 갱신마다 새로 만들면 마우스 아래 칸이 바뀌어 열린 툴팁이 닫히므로 (코드 리뷰 2026-12-02)
 	# 패시브는 수치가 0 이어도 늘 보인다 (사용자 결정 2026-12-05). 다른 상태는 0 이면 이미 떨어져 있다.

@@ -114,3 +114,40 @@ UI_BAG_DISCARD,가방 버리기 칸,버리기,Discard
 UI_BAG_DISCARD_TIP,가방 버리기 칸 툴팁,아이템을 끌어 여기에 놓으면 버린다,Drag an item here to discard it
 UI_ITEM_HEAL_HP,소비 아이템 효과 줄 HP,HP 회복,Restore HP
 UI_ITEM_HEAL_SP,소비 아이템 효과 줄 SP,SP 회복,Restore SP
+UI_BATTLE_ROUND,전투 위 라운드 (%d = 라운드),라운드 %d,Round %d
+UI_BATTLE_TURN_ALLY,전투 차례 배너 아군 (%s = 이름),내 차례 · %s,Your turn · %s
+UI_BATTLE_TURN_ENEMY,전투 차례 배너 적,적 차례 · %s,Enemy turn · %s
+UI_BATTLE_DECK,덱 뭉치 장수,덱 %d,Deck %d
+UI_BATTLE_GRAVE,묘지 뭉치 장수,묘지 %d,Discard %d
+UI_BATTLE_EXILE,제외 더미 장수,제외 %d,Exile %d
+UI_BATTLE_MOVE_LEFT,남은 이동력,이동력 %d,Move %d
+UI_BATTLE_MOVE,이동 버튼,이동,Move
+UI_BATTLE_END_TURN,차례 종료 버튼,차례 종료,End Turn
+UI_BAG_BUTTON,전투 가방 버튼 ({count}/{max}),가방 {count}/{max},Bag {count}/{max}
+UI_BATTLE_VICTORY,결과 창 승리,승리,Victory
+UI_BATTLE_DEFEAT,결과 창 패배,패배,Defeat
+UI_BATTLE_CONTINUE,결과 창 계속 버튼 (의뢰 승리),계속,Continue
+UI_BATTLE_RETRY,결과 창 다시 하기 버튼 (시험 전투),다시 하기,Retry
+UI_BATTLE_REWARDS,결과 창 보상 제목,보상,Rewards
+UI_BATTLE_REWARD_ITEM,보상 줄 아이템 (%s = 아이템 이름),아이템: %s,Item: %s
+UI_BATTLE_REWARD_CARD,보상 줄 카드 추가,카드 추가,Add a Card
+UI_BATTLE_DROP_FULL,가방이 가득 찼을 때 안내 (%s = 받을 아이템 이름),가방이 가득 찼어요 — [%s] 대신 버릴 칸을 고르세요,Your bag is full - pick a slot to discard in place of [%s]
+UI_BATTLE_PICK_CARD,카드 보상 고르기 안내,카드 1장을 고르세요,Choose 1 card
+UI_BATTLE_ADD_TO_DECK,카드 보상 버튼 (%s = 카드 주인 이름),%s 덱에 추가,Add to %s's deck
+UI_BATTLE_SKIP,카드 보상 넘어가기 버튼,넘어가기,Skip
+UI_BATTLE_PICK_INSTINCT,본능 고르기 제목,본능을 고르세요,Choose an instinct
+UI_BATTLE_PICK_INSTINCT_LEVEL,본능 고르기 제목 (%d = 혈안 레벨),혈안 레벨 %d — 본능을 고르세요,Blood Eye Lv. %d - choose an instinct
+UI_BATTLE_LOG_DAMAGE,전투 기록 피해 ({actor} {target} {amount}),{actor} → {target} 피해 {amount},{actor} → {target} damage {amount}
+UI_BATTLE_LOG_BLOCK,전투 기록 방어도 ({name} {amount}),{name} 방어도 +{amount},{name} Block +{amount}
+UI_BATTLE_LOG_HEAL,전투 기록 회복 ({name} {amount}),{name} 회복 +{amount},{name} heal +{amount}
+UI_BATTLE_LOG_MOVE,전투 기록 이동 ({name} {amount}),{name} 이동 {amount}칸,{name} moved {amount}
+UI_BATTLE_LOG_DIED,전투 기록 쓰러짐 (%s = 이름),✖ %s 쓰러짐,✖ %s fell
+UI_BATTLE_LOG_ITEM,전투 기록 아이템 ({item} {target}),아이템: {item} → {target},Item: {item} → {target}
+UI_BATTLE_LOG_WHO_STATUS,전투 기록 행위자 없는 출처,(상태),(Status)
+UI_STATUS_BLOCK,유닛 줄 방어도,방어도 %d,Block %d
+UI_STATUS_STAMINA,유닛 줄 스태미너,스태미너 %d,Stamina %d
+UI_BUILD_BLEED,본능 카드 빌드 출혈,출혈,Bleed
+UI_BUILD_FRENZY,본능 카드 빌드 광폭,광폭,Frenzy
+UI_BUILD_SURVIVAL,본능 카드 빌드 생존,생존,Survival
+UI_BUILD_LINK,본능 카드 빌드 연계,연계,Link
+UI_BUILD_COMMON,본능 카드 빌드 공용,공용,Common

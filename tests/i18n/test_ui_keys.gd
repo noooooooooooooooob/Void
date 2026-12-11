@@ -23,6 +23,8 @@ const DONE_FILES: Array[String] = [
 	"res://Scripts/ui/room_screen.gd", "res://Scripts/ui/card_gallery.gd", "res://Scripts/ui/card_view.gd",
 	"res://Scripts/ui/bag_panel.gd", "res://Scripts/ui/item_slot.gd", "res://Scripts/ui/notice_label.gd",
 	"res://Scripts/items/consumable_line.gd", "res://Scripts/stage/stage_run.gd", "res://Scripts/shop/shop_data.gd",
+	"res://Scripts/ui/battle_screen.gd", "res://Scripts/ui/unit_status_row.gd", "res://Scripts/ui/instinct_card.gd",
+	"res://Scripts/instincts/instinct_data.gd",
 ]
 ## 키로 다 바꾼 화면 씬 (처음엔 비어 있음)
 const DONE_SCENES: Array[String] = [
@@ -36,6 +38,9 @@ const DONE_SCENES: Array[String] = [
 	"res://Scenes/ui/shop_screen/shop_item_offer.tscn", "res://Scenes/ui/room_screen/room_screen.tscn",
 	"res://Scenes/ui/card_gallery/card_gallery.tscn", "res://Scenes/ui/card_view/card_view.tscn",
 	"res://Scenes/ui/battle_screen/bag_panel.tscn", "res://Scenes/ui/battle_screen/item_slot.tscn",
+	"res://Scenes/ui/battle_screen/battle_screen.tscn", "res://Scenes/ui/battle_screen/status_icon.tscn",
+	"res://Scenes/ui/battle_screen/status_tooltip.tscn", "res://Scenes/ui/battle_screen/turn_portrait.tscn",
+	"res://Scenes/ui/battle_screen/unit_status_row.tscn",
 ]
 
 var _duplicates: PackedStringArray = []
