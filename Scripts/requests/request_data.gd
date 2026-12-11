@@ -26,8 +26,8 @@ enum Sort {
 	CODE,        ## 번호 순
 	TITLE,       ## 제목 가나다 순
 }
-## 정렬 버튼에 보이는 이름 (Sort 순서)
-const SORT_NAMES := ["기본", "난이도", "번호", "제목"]
+## 정렬 버튼에 보이는 이름의 번역 키 (Sort 순서)
+const SORT_KEYS := ["UI_BOARD_SORT_DEFAULT", "UI_BOARD_SORT_DIFFICULTY", "UI_BOARD_SORT_CODE", "UI_BOARD_SORT_TITLE"]
 
 ## 의뢰 번호. 카드 오른쪽 위에 보인다 ("REQ-0312"). 같은 번호는 정렬 마지막 기준
 @export var code := "REQ-0000"
@@ -40,7 +40,7 @@ const SORT_NAMES := ["기본", "난이도", "번호", "제목"]
 ## 긴급 의뢰. 카드 칩이 "긴급"(빨강)이 되고 자세히 보기에 도장이 찍힌다. 목록 맨 앞으로 간다
 @export var urgent := false
 
-@export_group("의뢰인")
+@export_group("의뢰인")  # i18n-ignore (인스펙터 묶음 이름)
 ## 언어별 의뢰인 이름 묶음 (카드 "의뢰인 · 하수도 감독관", 초상 밑)
 @export var client_loc: Dictionary[String, String] = {}
 ## 의뢰인 초상 그림. 비어 있으면 "의뢰인 초상" 글이 보인다
@@ -48,7 +48,7 @@ const SORT_NAMES := ["기본", "난이도", "번호", "제목"]
 ## 언어별 의뢰인 대사 묶음 (자세히 보기의 인용, 따옴표까지 넣어서)
 @export var quote_loc: Dictionary[String, String] = {}
 
-@export_group("정보")
+@export_group("정보")  # i18n-ignore (인스펙터 묶음 이름)
 ## 언어별 권장 등급 글 묶음 ("3급 이상"). 사원 등급 시스템이 생기기 전까지 글일 뿐
 @export var rank_loc: Dictionary[String, String] = {}
 ## 언어별 지역 글 묶음 ("남부 · 하수도")
@@ -64,7 +64,7 @@ const SORT_NAMES := ["기본", "난이도", "번호", "제목"]
 	set(v):
 		difficulty = clampi(v, 1, 3)
 
-@export_group("전투")
+@export_group("전투")  # i18n-ignore (인스펙터 묶음 이름)
 ## 이 의뢰 전투(일반·엘리트·보스)의 배경 씬 (Scenes/backgrounds/*.tscn, 2026-12-04).
 ## 비어 있으면 전투 데이터(BattleData.background)의 배경을 쓴다
 @export var background: PackedScene
@@ -76,11 +76,11 @@ const SORT_NAMES := ["기본", "난이도", "번호", "제목"]
 ## 이 의뢰에 나가는 파티 (유닛과 아군 격자 칸, 2026-12-05). 비어 있으면 기본 시험 전투의 아군(홍연·브람)
 @export var party: Array[BattleSlot] = []
 
-@export_group("공허 지도")
+@export_group("공허 지도")  # i18n-ignore (인스펙터 묶음 이름)
 ## 공허 지도 위 핀 자리 (0~1, 지도 왼쪽 위 = (0,0), 오른쪽 아래 = (1,1)). 수락한 의뢰만 지도에 핀으로 보인다
 @export var map_position := Vector2(0.5, 0.5)
 
-@export_group("잠금")
+@export_group("잠금")  # i18n-ignore (인스펙터 묶음 이름)
 ## 잠긴 의뢰 (스토리 진행 전). 목록 맨 뒤에 흐리게 보이고 고를 수 없다
 @export var locked := false
 ## 언어별 해금 조건 글 묶음 (잠긴 카드에 보임, "3장 완료 후 해금")
@@ -90,7 +90,7 @@ const SORT_NAMES := ["기본", "난이도", "번호", "제목"]
 ## 카드 제목: 본 이야기는 "3장 · 제목", 반복 의뢰는 제목 그대로
 func card_title() -> String:
 	if kind == Kind.MAIN and chapter > 0:
-		return "%d장 · %s" % [chapter, loc_title()]
+		return tr("UI_REQ_CARD_TITLE").format({"chapter": chapter, "title": loc_title()})
 	return loc_title()
 
 
@@ -104,9 +104,9 @@ func chapter_line() -> String:
 	return "REPEATABLE  —  SIDE REQUEST"
 
 
-## 카드의 의뢰인 줄 ("의뢰인 · 하수도 감독관")
+## 카드의 의뢰인 줄 ("의뢰인 · 하수도 감독관" / "Client · Sewer Inspector")
 func client_line() -> String:
-	return "의뢰인 · " + loc_client()
+	return tr("UI_REQ_CLIENT_LINE").format({"client": loc_client()})
 
 
 ## 게시판에서 고를 수 있는지 (잠기지 않았으면)

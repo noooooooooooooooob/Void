@@ -48,7 +48,7 @@ offset_top = 7.0
 offset_right = 51.0
 offset_bottom = 36.0
 theme_override_font_sizes/font_size = 19
-text = "전체 4"
+text = "UI_BOARD_FILTER_ALL"
 
 [node name="FilterMain" type="NinePatchRect" parent="Filters" unique_id=1693949281]
 custom_minimum_size = Vector2(80, 40)
@@ -68,7 +68,7 @@ offset_top = 7.0
 offset_right = 66.0
 offset_bottom = 36.0
 theme_override_font_sizes/font_size = 19
-text = "본 이야기"
+text = "UI_REQ_KIND_MAIN"
 
 [node name="FilterSide" type="NinePatchRect" parent="Filters" unique_id=1725511768]
 custom_minimum_size = Vector2(80, 40)
@@ -88,7 +88,7 @@ offset_top = 7.0
 offset_right = 66.0
 offset_bottom = 36.0
 theme_override_font_sizes/font_size = 19
-text = "사이드"
+text = "UI_REQ_KIND_SIDE"
 
 [node name="FilterRepeat" type="NinePatchRect" parent="Filters" unique_id=984047647]
 custom_minimum_size = Vector2(80, 40)
@@ -108,7 +108,7 @@ offset_top = 7.0
 offset_right = 66.0
 offset_bottom = 36.0
 theme_override_font_sizes/font_size = 19
-text = "반복 의뢰"
+text = "UI_REQ_KIND_REPEAT"
 
 [node name="ShowButtons" type="HBoxContainer" parent="." unique_id=2050803370]
 unique_name_in_owner = true
@@ -125,7 +125,7 @@ focus_mode = 0
 theme_type_variation = &"GhostButton"
 theme_override_font_sizes/font_size = 16
 toggle_mode = true
-text = "모두"
+text = "UI_BOARD_SHOW_ALL"
 
 [node name="ShowAccepted" type="Button" parent="ShowButtons" unique_id=1898613984]
 custom_minimum_size = Vector2(100, 36)
@@ -134,7 +134,7 @@ focus_mode = 0
 theme_type_variation = &"GhostButton"
 theme_override_font_sizes/font_size = 16
 toggle_mode = true
-text = "수락함"
+text = "UI_BOARD_SHOW_ACCEPTED"
 
 [node name="ShowOpen" type="Button" parent="ShowButtons" unique_id=1062808512]
 custom_minimum_size = Vector2(100, 36)
@@ -143,7 +143,7 @@ focus_mode = 0
 theme_type_variation = &"GhostButton"
 theme_override_font_sizes/font_size = 16
 toggle_mode = true
-text = "미수락"
+text = "UI_BOARD_SHOW_OPEN"
 
 [node name="SortButton" type="Button" parent="." unique_id=865761385]
 unique_name_in_owner = true
@@ -152,11 +152,11 @@ offset_left = 370.0
 offset_top = 54.0
 offset_right = 520.0
 offset_bottom = 90.0
-tooltip_text = "누를 때마다 다음 정렬 (기본 → 난이도 → 번호 → 제목)"
+tooltip_text = "UI_BOARD_SORT_TIP"
 focus_mode = 0
 theme_type_variation = &"GhostButton"
 theme_override_font_sizes/font_size = 16
-text = "정렬: 기본  ▾"
+text = "UI_BOARD_SORT"
 
 [node name="CardScroll" type="ScrollContainer" parent="." unique_id=614472653]
 unique_name_in_owner = true
@@ -234,7 +234,7 @@ offset_right = 250.0
 offset_bottom = 183.0
 theme_override_colors/font_color = Color(0.36862746, 0.2627451, 0.14901961, 1)
 theme_override_font_sizes/font_size = 12
-text = "의뢰인 초상"
+text = "UI_BOARD_PORTRAIT_HINT"
 horizontal_alignment = 1
 
 [node name="ClientKo" type="Label" parent="Detail" unique_id=780294833]
@@ -246,7 +246,7 @@ offset_bottom = 380.0
 theme_type_variation = &"TitleKo"
 theme_override_colors/font_color = Color(0.18431373, 0.36078432, 0.33333334, 1)
 theme_override_font_sizes/font_size = 18
-text = "하수도 감독관"
+text = "Client name"
 horizontal_alignment = 1
 
 [node name="ClientEn" type="Label" parent="Detail" unique_id=630144094]
@@ -281,7 +281,7 @@ offset_right = 582.0
 offset_bottom = 118.0
 theme_type_variation = &"TitleKo"
 theme_override_font_sizes/font_size = 34
-text = "하수도에서 올라온 검은 것"
+text = "Request title"
 autowrap_mode = 3
 
 [node name="QuoteBar" type="ColorRect" parent="Detail" unique_id=224722057]
@@ -303,7 +303,7 @@ offset_bottom = 214.0
 theme_override_colors/font_color = Color(0.13725491, 0.101960786, 0.07058824, 0.8509804)
 theme_override_constants/line_spacing = 8
 theme_override_font_sizes/font_size = 15
-text = "“밤마다 하수구에서 기름 같은 게 올라와요.”"
+text = "“Quote.”"
 autowrap_mode = 3
 
 [node name="RankKey" type="Label" parent="Detail" unique_id=1342871615]
@@ -314,7 +314,7 @@ offset_right = 282.0
 offset_bottom = 262.0
 theme_type_variation = &"MonoLabel"
 theme_override_font_sizes/font_size = 12
-text = "권장 등급"
+text = "UI_BOARD_RANK"
 
 [node name="Rank" type="Label" parent="Detail" unique_id=1451525790]
 unique_name_in_owner = true
@@ -324,7 +324,7 @@ offset_top = 260.0
 offset_right = 380.0
 offset_bottom = 260.0
 theme_override_font_sizes/font_size = 14
-text = "3급 이상"
+text = "Rank"
 
 [node name="RankLine" type="ColorRect" parent="Detail" unique_id=142011917]
 layout_mode = 0
@@ -343,7 +343,7 @@ offset_right = 282.0
 offset_bottom = 292.0
 theme_type_variation = &"MonoLabel"
 theme_override_font_sizes/font_size = 12
-text = "지역"
+text = "UI_BOARD_REGION"
 
 [node name="Region" type="Label" parent="Detail" unique_id=1290800609]
 unique_name_in_owner = true
@@ -353,7 +353,7 @@ offset_top = 290.0
 offset_right = 380.0
 offset_bottom = 290.0
 theme_override_font_sizes/font_size = 14
-text = "남부 · 하수도"
+text = "Region"
 
 [node name="RegionLine" type="ColorRect" parent="Detail" unique_id=1294425370]
 layout_mode = 0
@@ -372,7 +372,7 @@ offset_right = 282.0
 offset_bottom = 322.0
 theme_type_variation = &"MonoLabel"
 theme_override_font_sizes/font_size = 12
-text = "적 정보"
+text = "UI_BOARD_ENEMIES"
 
 [node name="Enemies" type="Label" parent="Detail" unique_id=54240618]
 unique_name_in_owner = true
@@ -382,7 +382,7 @@ offset_top = 320.0
 offset_right = 380.0
 offset_bottom = 320.0
 theme_override_font_sizes/font_size = 14
-text = "괴한 ×1 · 잡졸 ×2"
+text = "Enemies"
 
 [node name="EnemiesLine" type="ColorRect" parent="Detail" unique_id=1127318522]
 layout_mode = 0
@@ -400,7 +400,7 @@ offset_bottom = 440.0
 theme_type_variation = &"MonoLabel"
 theme_override_colors/font_color = Color(0.49411765, 0.16470589, 0.11764706, 1)
 theme_override_font_sizes/font_size = 12
-text = "OBJECTIVES · 목표"
+text = "UI_BOARD_OBJECTIVES"
 
 [node name="ObjectiveList" type="VBoxContainer" parent="Detail" unique_id=96228727]
 unique_name_in_owner = true
@@ -427,7 +427,7 @@ stretch_mode = 5
 [node name="Text" type="Label" parent="Detail/ObjectiveList/ObjectiveTemplate" unique_id=460680030]
 layout_mode = 2
 theme_override_font_sizes/font_size = 15
-text = "목표"
+text = "Objective"
 
 [node name="RewardsHead" type="Label" parent="Detail" unique_id=869018244]
 layout_mode = 0
@@ -438,7 +438,7 @@ offset_bottom = 440.0
 theme_type_variation = &"MonoLabel"
 theme_override_colors/font_color = Color(0.49411765, 0.16470589, 0.11764706, 1)
 theme_override_font_sizes/font_size = 12
-text = "REWARDS · 보상"
+text = "UI_BOARD_REWARDS"
 
 [node name="RewardSlots" type="HBoxContainer" parent="Detail" unique_id=1539795328]
 layout_mode = 0
@@ -482,7 +482,7 @@ offset_right = 380.0
 offset_bottom = 556.0
 theme_type_variation = &"StatusText"
 theme_override_font_sizes/font_size = 12
-text = "자금 500 · 카드 팩 ×1"
+text = "Reward"
 
 [node name="MapButton" type="TextureButton" parent="Detail" unique_id=1430845463]
 unique_name_in_owner = true
@@ -503,7 +503,7 @@ offset_bottom = 44.0
 theme_type_variation = &"TitleKo"
 theme_override_colors/font_color = Color(0.13725491, 0.101960786, 0.07058824, 1)
 theme_override_font_sizes/font_size = 17
-text = "지도에서 보기"
+text = "UI_BOARD_VIEW_MAP"
 horizontal_alignment = 1
 
 [node name="AcceptButton" type="TextureButton" parent="Detail" unique_id=291437316]
@@ -526,7 +526,7 @@ offset_bottom = 66.0
 theme_type_variation = &"TitleKo"
 theme_override_colors/font_color = Color(0.8627451, 0.78431374, 0.6039216, 1)
 theme_override_font_sizes/font_size = 18
-text = "의뢰 수락"
+text = "UI_BOARD_ACCEPT"
 horizontal_alignment = 1
 
 [node name="Stamp" type="Control" parent="Detail" unique_id=1939187725]
@@ -565,7 +565,7 @@ offset_bottom = 76.0
 theme_type_variation = &"TitleKo"
 theme_override_colors/font_color = Color(0.49411765, 0.16470589, 0.11764706, 0.9019608)
 theme_override_font_sizes/font_size = 26
-text = "긴급"
+text = "UI_REQ_KIND_URGENT"
 horizontal_alignment = 1
 
 [node name="En" type="Label" parent="Detail/Stamp" unique_id=284730971]

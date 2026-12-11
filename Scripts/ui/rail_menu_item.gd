@@ -17,15 +17,15 @@ enum BadgeKind { ROSE, AMBER }
 	set(v):
 		number = v
 		_refresh()
-## 한글 이름 ("의뢰 게시판")
-@export var title_ko := "메뉴":
+## 이름의 번역 키 ("UI_OFFICE_MENU_REQUESTS")
+@export var title_key := "":
 	set(v):
-		title_ko = v
+		title_key = v
 		_refresh()
-## 영문 부제 ("Requests")
-@export var title_en := "Menu":
+## 장식용 영문 부제 ("Requests", 번역하지 않음). 비우거나, 번역된 이름과 같은 글이면 숨김
+@export var subtitle := "":
 	set(v):
-		title_en = v
+		subtitle = v
 		_refresh()
 ## 오른쪽 상태 글 ("새 의뢰 2건"). 비우면 안 보임 (시스템이 생기기 전까지 비워 둔다)
 @export var status_text := "":
@@ -84,8 +84,9 @@ func _refresh() -> void:
 	if not is_node_ready():
 		return
 	%Number.text = number
-	%TitleKo.text = title_ko
-	%TitleEn.text = title_en
+	%TitleKo.text = title_key
+	%TitleEn.text = subtitle
+	%TitleEn.visible = subtitle != "" and subtitle.to_lower() != tr(title_key).to_lower()
 	# 1. 상태 글·배지 (비었으면 숨김)
 	%Status.text = status_text
 	%Status.visible = not status_text.is_empty()

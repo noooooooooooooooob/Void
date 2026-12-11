@@ -31,8 +31,8 @@ func test_menu_has_six_items_in_order():
 	var t := _title()
 	var names := []
 	for c in t.get_node("%Menu").get_children():
-		names.append(c.title_ko)
-	assert_eq(names, ["이어하기", "새 게임", "불러오기", "설정", "제작진", "종료"])
+		names.append(c.title_key)
+	assert_eq(names, ["UI_TITLE_MENU_CONTINUE", "UI_TITLE_MENU_NEW_GAME", "UI_TITLE_MENU_LOAD", "UI_COMMON_SETTINGS", "UI_TITLE_MENU_CREDITS", "UI_TITLE_MENU_QUIT"])
 
 func test_without_save_continue_and_load_disabled_and_cursor_on_new_game():
 	var t := _title()

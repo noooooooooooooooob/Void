@@ -65,7 +65,7 @@ offset_right = 10.0
 offset_bottom = 3.0
 theme_override_colors/font_color = Color(0.13725491, 0.101960786, 0.07058824, 1)
 theme_override_font_sizes/font_size = 12
-text = "긴급"
+text = "UI_REQ_KIND_URGENT"
 
 [node name="Code" type="Label" parent="." unique_id=1547066606]
 unique_name_in_owner = true
@@ -87,7 +87,7 @@ offset_right = 20.0
 offset_bottom = 50.0
 theme_type_variation = &"TitleKo"
 theme_override_font_sizes/font_size = 22
-text = "3장 · 하수도에서 올라온 검은 것"
+text = "Request title"
 
 [node name="Client" type="Label" parent="." unique_id=833352642]
 unique_name_in_owner = true
@@ -97,7 +97,7 @@ offset_top = 86.0
 offset_right = 20.0
 offset_bottom = 86.0
 theme_type_variation = &"StatusText"
-text = "의뢰인 · 하수도 감독관"
+text = "Client · Name"
 
 [node name="Reward" type="Label" parent="." unique_id=1454833438]
 unique_name_in_owner = true
@@ -108,7 +108,7 @@ offset_right = 20.0
 offset_bottom = 112.0
 theme_override_colors/font_color = Color(0.13725491, 0.101960786, 0.07058824, 0.8509804)
 theme_override_font_sizes/font_size = 13
-text = "자금 500 · 카드 팩 ×1"
+text = "Reward"
 
 [node name="Difficulty" type="HBoxContainer" parent="." unique_id=1648463136]
 unique_name_in_owner = true
@@ -152,7 +152,7 @@ offset_bottom = 20.0
 theme_type_variation = &"TitleKo"
 theme_override_colors/font_color = Color(0.36862746, 0.2627451, 0.14901961, 1)
 theme_override_font_sizes/font_size = 20
-text = "4장 · 동부 장터의 소문"
+text = "Locked request"
 
 [node name="LockedHint" type="Label" parent="." unique_id=901784451]
 unique_name_in_owner = true
@@ -164,7 +164,7 @@ offset_right = 20.0
 offset_bottom = 56.0
 theme_type_variation = &"MonoLabel"
 theme_override_font_sizes/font_size = 12
-text = "3장 완료 후 해금"
+text = "Unlocks later"
 
 [node name="LockedLabel" type="Label" parent="." unique_id=894100300]
 unique_name_in_owner = true
@@ -199,5 +199,5 @@ offset_bottom = 44.0
 theme_type_variation = &"MonoLabel"
 theme_override_colors/font_color = Color(0.18431373, 0.36078432, 0.33333334, 1)
 theme_override_font_sizes/font_size = 14
-text = "✓ 수락함"
+text = "UI_REQ_ACCEPTED_TAG"
 horizontal_alignment = 2

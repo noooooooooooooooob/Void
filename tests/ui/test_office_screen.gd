@@ -31,11 +31,11 @@ func test_seven_rail_items_and_panels_in_order():
 	var o := _office()
 	var names := []
 	for r in _rail(o):
-		names.append(r.title_ko)
-	assert_eq(names, ["의뢰 게시판", "공허 지도", "사원 명부", "승급장", "스파", "창고", "일지"])
+		names.append(r.title_key)
+	assert_eq(names, ["UI_OFFICE_MENU_REQUESTS", "UI_OFFICE_MENU_VOID_MAP", "UI_OFFICE_MENU_PERSONNEL", "UI_OFFICE_MENU_PROMOTION", "UI_OFFICE_MENU_SPA", "UI_OFFICE_MENU_STORAGE", "UI_OFFICE_MENU_JOURNAL"])
 	assert_eq(_panels(o).size(), 7)
 	for i in 7:
-		assert_eq(_panels(o)[i].title_ko, names[i], "패널 %d 제목" % i)
+		assert_eq(_panels(o)[i].title_key, names[i], "패널 %d 제목" % i)
 		assert_eq(_panels(o)[i].number, i + 1)
 
 func test_starts_with_no_panel_and_hint():

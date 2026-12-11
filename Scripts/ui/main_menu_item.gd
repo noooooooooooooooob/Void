@@ -2,7 +2,7 @@
 class_name MainMenuItem
 extends Control
 ## 메인 메뉴 한 줄 (Figma v6 T-B "Menu / 이어하기" 등). 씬: `Scenes/ui/title_screen/main_menu_item.tscn`.
-## 번호(01) · 한글 이름(이어하기) · 영문(Continue) 을 보여 주고, 커서가 오면 선택 모양(왼쪽 막대 · 옅어지는 바탕 · 화살표 · 연보라 글자),
+## 번호(01) · 이름(번역 키, 이어하기/Continue) · 장식 영문 부제(Continue) 를 보여 주고, 커서가 오면 선택 모양(왼쪽 막대 · 옅어지는 바탕 · 화살표 · 연보라 글자),
 ## 고를 수 없으면 흐리게 한다. 키보드 커서는 TitleScreen 이 정하고, 이 줄은 마우스 올림·클릭만 알린다.
 ## @tool 이라 인스펙터에서 글을 바꾸면 에디터 화면에도 바로 보인다.
 
@@ -16,15 +16,15 @@ signal pressed
 	set(v):
 		number = v
 		_refresh()
-## 한글 이름 ("이어하기")
-@export var title_ko := "메뉴":
+## 이름의 번역 키 ("UI_TITLE_MENU_CONTINUE"). 지금 언어로 번역되어 보인다
+@export var title_key := "":
 	set(v):
-		title_ko = v
+		title_key = v
 		_refresh()
-## 영문 부제 ("Continue")
-@export var title_en := "Menu":
+## 장식용 영문 부제 ("Continue", 번역하지 않음). 비우면 안 보이고, 번역된 이름과 같은 글(영어일 때)이면 겹쳐 보이지 않게 숨긴다
+@export var subtitle := "":
 	set(v):
-		title_en = v
+		subtitle = v
 		_refresh()
 ## 고를 수 없는 줄 (저장이 없을 때의 이어하기·불러오기). 흐리게 보이고 커서가 건너뛴다
 @export var disabled := false:
@@ -65,8 +65,10 @@ func _refresh() -> void:
 	if not is_node_ready():
 		return
 	%Number.text = number
-	%TitleKo.text = title_ko
-	%TitleEn.text = title_en
+	# 키 그대로 넣어 두면 언어가 바뀔 때 Label 이 알아서 다시 번역한다
+	%TitleKo.text = title_key
+	%TitleEn.text = subtitle
+	%TitleEn.visible = subtitle != "" and subtitle.to_lower() != tr(title_key).to_lower()
 	# 1. 선택 모양: 막대·바탕·화살표는 선택일 때만
 	var sel := selected and not disabled
 	%SelBg.visible = sel
@@ -81,3 +83,9 @@ func _refresh() -> void:
 	%TitleEn.add_theme_color_override("font_color", en)
 	# 3. 비활성은 줄 전체를 흐리게
 	modulate.a = disabled_alpha if disabled else 1.0
+
+
+## 언어가 바뀌면 부제 표시 여부를 다시 정한다 (이름이 영어가 되면 부제를 숨김)
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED:
+		_refresh()

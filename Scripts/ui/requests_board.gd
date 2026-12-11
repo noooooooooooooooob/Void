@@ -214,18 +214,18 @@ func _refresh_toolbar() -> void:
 	for r in requests:
 		if r.code in codes:
 			on += 1
-	var texts := ["모두 %d" % requests.size(), "수락함 %d" % on, "미수락 %d" % (requests.size() - on)]
+	var texts := [tr("UI_BOARD_SHOW_ALL") % requests.size(), tr("UI_BOARD_SHOW_ACCEPTED") % on, tr("UI_BOARD_SHOW_OPEN") % (requests.size() - on)]
 	var shows := _show_buttons()
 	for i in shows.size():
 		shows[i].text = texts[i]
 		shows[i].set_pressed_no_signal(i == view)
-	%SortButton.text = "정렬: %s  ▾" % RequestData.SORT_NAMES[sort]
+	%SortButton.text = tr("UI_BOARD_SORT").format({"sort": tr(RequestData.SORT_KEYS[sort])})
 
 
 ## 필터 칩 글·그림 (v7: 고른 칩 = 밀랍 빨강 꼬리표 + 양피지색 글, 나머지 = 종이 꼬리표 + 잉크 글)
 func _refresh_chips() -> void:
 	var chips := _chips()
-	var texts := ["전체 %d" % requests.size(), "본편", "사이드", "반복"]
+	var texts := [tr("UI_BOARD_FILTER_ALL") % requests.size(), tr("UI_REQ_KIND_MAIN"), tr("UI_REQ_KIND_SIDE"), tr("UI_REQ_KIND_REPEAT")]
 	var idle_tex: Array[Texture2D] = [CHIP_MAIN, CHIP_MAIN, CHIP_MAIN, CHIP_REPEAT]
 	var idle_color: Array[Color] = [UiPaletteV7.SEPIA, UiPaletteV7.SEPIA, UiPaletteV7.SEPIA, UiPaletteV7.TEAL]
 	for i in chips.size():
@@ -270,7 +270,7 @@ func _refresh_detail() -> void:
 	%RewardText.text = r.loc_reward_text()
 	%Stamp.visible = r.urgent
 	# 5. 수락 버튼 글: 수락했으면 "수락 취소"
-	%AcceptButton.get_node("Label").text = "수락 취소" if is_accepted(r) else "의뢰 수락"
+	%AcceptButton.get_node("Label").text = tr("UI_BOARD_UNACCEPT") if is_accepted(r) else tr("UI_BOARD_ACCEPT")
 
 
 ## 수락 보기 버튼 3개 (Show 순서)

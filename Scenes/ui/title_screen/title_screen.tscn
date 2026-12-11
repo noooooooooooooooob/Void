@@ -143,7 +143,7 @@ horizontal_alignment = 1
 [node name="TitleKo" type="Label" parent="Logo" unique_id=1652136997]
 layout_mode = 2
 theme_type_variation = &"LogoKo"
-text = "공허 정화자"
+text = "UI_TITLE_NAME"
 horizontal_alignment = 1
 
 [node name="TitleEn" type="Label" parent="Logo" unique_id=1592065651]
@@ -157,7 +157,7 @@ layout_mode = 2
 theme_type_variation = &"MonoLabel"
 theme_override_colors/font_color = Color(0.8627451, 0.78431374, 0.6039216, 0.54901963)
 theme_override_font_sizes/font_size = 12
-text = "가제  ·  WORKING TITLE"
+text = "UI_TITLE_WORKING"
 horizontal_alignment = 1
 
 [node name="RuleRow" type="HBoxContainer" parent="Logo" unique_id=743588085]
@@ -226,7 +226,7 @@ offset_right = 800.0
 offset_bottom = 63.0
 theme_type_variation = &"StatusText"
 theme_override_colors/font_color = Color(0.65882355, 0.5686275, 0.41568628, 1)
-text = "아무 키나 누르세요"
+text = "UI_TITLE_PRESS_ANY_KEY"
 horizontal_alignment = 1
 
 [node name="Menu" type="VBoxContainer" parent="." unique_id=618770792]
@@ -240,38 +240,38 @@ theme_override_constants/separation = 8
 
 [node name="Continue" parent="Menu" unique_id=1540801926 instance=ExtResource("10_yukm4")]
 layout_mode = 2
-title_ko = "이어하기"
-title_en = "Continue"
+title_key = "UI_TITLE_MENU_CONTINUE"
+subtitle = "Continue"
 
 [node name="NewGame" parent="Menu" unique_id=1185472046 instance=ExtResource("10_yukm4")]
 layout_mode = 2
 number = "02"
-title_ko = "새 게임"
-title_en = "New Game"
+title_key = "UI_TITLE_MENU_NEW_GAME"
+subtitle = "New Game"
 
 [node name="Load" parent="Menu" unique_id=1330866965 instance=ExtResource("10_yukm4")]
 layout_mode = 2
 number = "03"
-title_ko = "불러오기"
-title_en = "Load"
+title_key = "UI_TITLE_MENU_LOAD"
+subtitle = "Load"
 
 [node name="Settings" parent="Menu" unique_id=1275052362 instance=ExtResource("10_yukm4")]
 layout_mode = 2
 number = "04"
-title_ko = "설정"
-title_en = "Settings"
+title_key = "UI_COMMON_SETTINGS"
+subtitle = "Settings"
 
 [node name="Credits" parent="Menu" unique_id=192942510 instance=ExtResource("10_yukm4")]
 layout_mode = 2
 number = "05"
-title_ko = "제작진"
-title_en = "Credits"
+title_key = "UI_TITLE_MENU_CREDITS"
+subtitle = "Credits"
 
 [node name="Quit" parent="Menu" unique_id=1723972456 instance=ExtResource("10_yukm4")]
 layout_mode = 2
 number = "06"
-title_ko = "종료"
-title_en = "Quit"
+title_key = "UI_TITLE_MENU_QUIT"
+subtitle = "Quit"
 
 [node name="SaveCard" type="Control" parent="." unique_id=1978737907]
 unique_name_in_owner = true
@@ -307,7 +307,7 @@ offset_top = 20.0
 offset_right = 24.0
 offset_bottom = 20.0
 theme_type_variation = &"MonoLabel"
-text = "LAST SAVE  ·  최근 기록"
+text = "UI_TITLE_SAVE_CAPTION"
 
 [node name="Day" type="Label" parent="SaveCard" unique_id=1926411196]
 layout_mode = 0
@@ -316,7 +316,7 @@ offset_top = 44.0
 offset_right = 24.0
 offset_bottom = 44.0
 theme_type_variation = &"TitleKo"
-text = "DAY 03  ·  오후"
+text = "UI_TITLE_SAVE_DAY"
 
 [node name="Detail" type="Label" parent="SaveCard" unique_id=665720569]
 layout_mode = 0
@@ -325,7 +325,7 @@ offset_top = 90.0
 offset_right = 24.0
 offset_bottom = 90.0
 theme_type_variation = &"StatusText"
-text = "저장 기능 준비 중"
+text = "UI_TITLE_SAVE_PENDING"
 
 [node name="Hint" type="Label" parent="." unique_id=811367733]
 unique_name_in_owner = true
@@ -338,7 +338,7 @@ offset_bottom = 1043.0
 theme_type_variation = &"MonoLabel"
 theme_override_colors/font_color = Color(0.65882355, 0.5686275, 0.41568628, 1)
 theme_override_font_sizes/font_size = 12
-text = "ENTER  선택      ↑ ↓  이동      ESC  뒤로"
+text = "UI_TITLE_HINT"
 horizontal_alignment = 2
 
 [node name="Version" type="Label" parent="." unique_id=1937246130]

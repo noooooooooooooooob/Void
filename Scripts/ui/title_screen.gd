@@ -124,7 +124,7 @@ func activate(index: int) -> void:
 			%SettingsPanel.open()
 		Item.CREDITS:
 			# 아직 화면이 없다 (설계 비목표)
-			%Notice.show_text("준비 중입니다")
+			%Notice.show_text(tr("UI_COMMON_PREPARING_NOTICE"))
 		Item.QUIT:
 			get_tree().quit()
 		_:

@@ -37,7 +37,7 @@ offset_top = 24.0
 offset_right = 32.0
 offset_bottom = 24.0
 theme_type_variation = &"MonoLabel"
-text = "VOID MAP  —  DISTRICT 07   (지도 그림 자리)"
+text = "UI_MAP_CAPTION"
 
 [node name="EmptyHint" type="Label" parent="MapArea" unique_id=267069620]
 unique_name_in_owner = true
@@ -46,8 +46,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 theme_override_colors/font_color = Color(0.36862746, 0.2627451, 0.14901961, 1)
 theme_override_font_sizes/font_size = 22
-text = "수락한 의뢰가 없습니다
-의뢰 게시판에서 의뢰를 수락하세요"
+text = "UI_MAP_EMPTY"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -62,7 +61,7 @@ focus_mode = 0
 theme_type_variation = &"GhostButton"
 theme_override_font_sizes/font_size = 17
 toggle_mode = true
-text = "의뢰 핀"
+text = "Pin"
 icon = ExtResource("4_eui2v")
 
 [node name="Info" type="Control" parent="." unique_id=58245391]
@@ -103,7 +102,7 @@ offset_right = 406.0
 offset_bottom = 134.0
 theme_type_variation = &"TitleKo"
 theme_override_font_sizes/font_size = 32
-text = "의뢰 제목"
+text = "Request title"
 autowrap_mode = 3
 
 [node name="Facts" type="GridContainer" parent="Info" unique_id=736555085]
@@ -119,7 +118,7 @@ columns = 2
 [node name="RegionKey" type="Label" parent="Info/Facts" unique_id=1680355695]
 layout_mode = 2
 theme_type_variation = &"MonoLabel"
-text = "지역"
+text = "UI_BOARD_REGION"
 
 [node name="InfoRegion" type="Label" parent="Info/Facts" unique_id=91876177]
 unique_name_in_owner = true
@@ -130,7 +129,7 @@ text = "-"
 [node name="RankKey" type="Label" parent="Info/Facts" unique_id=1311276305]
 layout_mode = 2
 theme_type_variation = &"MonoLabel"
-text = "권장 등급"
+text = "UI_BOARD_RANK"
 
 [node name="InfoRank" type="Label" parent="Info/Facts" unique_id=1699923011]
 unique_name_in_owner = true
@@ -141,7 +140,7 @@ text = "-"
 [node name="EnemiesKey" type="Label" parent="Info/Facts" unique_id=490114314]
 layout_mode = 2
 theme_type_variation = &"MonoLabel"
-text = "적 정보"
+text = "UI_BOARD_ENEMIES"
 
 [node name="InfoEnemies" type="Label" parent="Info/Facts" unique_id=1877218246]
 unique_name_in_owner = true
@@ -152,7 +151,7 @@ text = "-"
 [node name="RewardKey" type="Label" parent="Info/Facts" unique_id=1007444940]
 layout_mode = 2
 theme_type_variation = &"MonoLabel"
-text = "보상"
+text = "UI_MAP_REWARD"
 
 [node name="InfoReward" type="Label" parent="Info/Facts" unique_id=1149287421]
 unique_name_in_owner = true
@@ -169,7 +168,7 @@ offset_bottom = 712.0
 focus_mode = 0
 theme_type_variation = &"PrimaryButton"
 theme_override_font_sizes/font_size = 24
-text = "공허로 진입  →"
+text = "UI_MAP_ENTER"
 
 [node name="Divider" type="ColorRect" parent="." unique_id=578880440]
 layout_mode = 0

@@ -66,7 +66,6 @@ theme_override_constants/separation = 18
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"PanelTitle"
-text = "패널"
 
 [node name="TitleEn" type="Label" parent="Titles" unique_id=319576946]
 unique_name_in_owner = true
@@ -94,7 +93,7 @@ offset_top = 36.0
 offset_right = 1356.0
 offset_bottom = 72.0
 theme_type_variation = &"GhostButton"
-text = "ESC  닫기"
+text = "UI_OFFICE_PANEL_CLOSE"
 
 [node name="HeadRule" type="ColorRect" parent="." unique_id=831805734]
 layout_mode = 0
@@ -116,6 +115,6 @@ offset_bottom = 904.0
 [node name="Placeholder" type="Label" parent="Content" unique_id=1673389800]
 layout_mode = 2
 theme_type_variation = &"StatusText"
-text = "준비 중"
+text = "UI_COMMON_PREPARING"
 horizontal_alignment = 1
 vertical_alignment = 1

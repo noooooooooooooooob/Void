@@ -19,15 +19,15 @@ signal close_requested
 	set(v):
 		total = v
 		_refresh()
-## 한글 제목 ("의뢰 게시판")
-@export var title_ko := "패널":
+## 제목의 번역 키 ("UI_OFFICE_MENU_REQUESTS")
+@export var title_key := "":
 	set(v):
-		title_ko = v
+		title_key = v
 		_refresh()
-## 영문 제목 ("Requests")
-@export var title_en := "Panel":
+## 장식용 영문 부제 ("Requests", 번역하지 않음). 비우거나, 번역된 제목과 같은 글이면 숨김
+@export var subtitle := "":
 	set(v):
-		title_en = v
+		subtitle = v
 		_refresh()
 ## 오른쪽 위 경로 글 ("BUREAU   /   REQUESTS")
 @export var path_label := "BUREAU":
@@ -109,7 +109,8 @@ func _refresh() -> void:
 		return
 	%Number.text = "No.%02d" % number
 	%Total.text = "/ %02d" % total
-	%TitleKo.text = title_ko
-	%TitleEn.text = title_en
+	%TitleKo.text = title_key
+	%TitleEn.text = subtitle
+	%TitleEn.visible = subtitle != "" and subtitle.to_lower() != tr(title_key).to_lower()
 	%PathLabel.text = path_label
 	%Content.get_node("Placeholder").visible = show_placeholder

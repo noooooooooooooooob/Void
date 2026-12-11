@@ -86,8 +86,8 @@ offset_left = 480.0
 offset_top = 96.0
 offset_right = 1880.0
 offset_bottom = 1040.0
-title_ko = "의뢰 게시판"
-title_en = "Requests"
+title_key = "UI_OFFICE_MENU_REQUESTS"
+subtitle = "Requests"
 path_label = "BUREAU   /   REQUESTS"
 show_placeholder = false
 
@@ -106,8 +106,8 @@ offset_top = 96.0
 offset_right = 1880.0
 offset_bottom = 1040.0
 number = 2
-title_ko = "공허 지도"
-title_en = "Void Map"
+title_key = "UI_OFFICE_MENU_VOID_MAP"
+subtitle = "Void Map"
 path_label = "BUREAU   /   VOID MAP"
 show_placeholder = false
 
@@ -126,8 +126,8 @@ offset_top = 96.0
 offset_right = 1880.0
 offset_bottom = 1040.0
 number = 3
-title_ko = "사원 명부"
-title_en = "Personnel"
+title_key = "UI_OFFICE_MENU_PERSONNEL"
+subtitle = "Personnel"
 path_label = "BUREAU   /   PERSONNEL"
 
 [node name="Promotion" parent="Panels" unique_id=96298419 instance=ExtResource("5_4hiev")]
@@ -137,8 +137,8 @@ offset_top = 96.0
 offset_right = 1880.0
 offset_bottom = 1040.0
 number = 4
-title_ko = "승급장"
-title_en = "Promotion Hall"
+title_key = "UI_OFFICE_MENU_PROMOTION"
+subtitle = "Promotion Hall"
 path_label = "BUREAU   /   PROMOTION"
 
 [node name="Spa" parent="Panels" unique_id=1024215093 instance=ExtResource("5_4hiev")]
@@ -148,8 +148,8 @@ offset_top = 96.0
 offset_right = 1880.0
 offset_bottom = 1040.0
 number = 5
-title_ko = "스파"
-title_en = "Spa"
+title_key = "UI_OFFICE_MENU_SPA"
+subtitle = "Spa"
 path_label = "BUREAU   /   SPA"
 
 [node name="Storage" parent="Panels" unique_id=1999564642 instance=ExtResource("5_4hiev")]
@@ -159,8 +159,8 @@ offset_top = 96.0
 offset_right = 1880.0
 offset_bottom = 1040.0
 number = 6
-title_ko = "창고"
-title_en = "Storage"
+title_key = "UI_OFFICE_MENU_STORAGE"
+subtitle = "Storage"
 path_label = "BUREAU   /   STORAGE"
 
 [node name="Journal" parent="Panels" unique_id=3283959 instance=ExtResource("5_4hiev")]
@@ -170,8 +170,8 @@ offset_top = 96.0
 offset_right = 1880.0
 offset_bottom = 1040.0
 number = 7
-title_ko = "일지"
-title_en = "Journal"
+title_key = "UI_OFFICE_MENU_JOURNAL"
+subtitle = "Journal"
 path_label = "BUREAU   /   JOURNAL"
 
 [node name="SideRail" type="Control" parent="." unique_id=811740938]
@@ -227,7 +227,7 @@ offset_bottom = 40.0
 theme_override_colors/font_color = Color(0.8627451, 0.78431374, 0.6039216, 1)
 theme_override_fonts/font = ExtResource("9_nnimy")
 theme_override_font_sizes/font_size = 30
-text = "주인공 사무소"
+text = "UI_OFFICE_NAME"
 
 [node name="NameEn" type="Label" parent="SideRail" unique_id=551797893]
 layout_mode = 0
@@ -300,7 +300,7 @@ offset_bottom = 8.0
 theme_override_colors/font_color = Color(0.8627451, 0.78431374, 0.6039216, 1)
 theme_override_fonts/font = ExtResource("9_nnimy")
 theme_override_font_sizes/font_size = 24
-text = "하루 마치기"
+text = "UI_OFFICE_END_DAY"
 
 [node name="En" type="Label" parent="SideRail/EndDayButton" unique_id=1626300552]
 layout_mode = 0
@@ -341,44 +341,44 @@ theme_override_constants/separation = 8
 
 [node name="Requests" parent="SideRail/RailScroll/RailMenu" unique_id=1575773434 instance=ExtResource("10_q3eep")]
 layout_mode = 2
-title_ko = "의뢰 게시판"
-title_en = "Requests"
+title_key = "UI_OFFICE_MENU_REQUESTS"
+subtitle = "Requests"
 
 [node name="VoidMap" parent="SideRail/RailScroll/RailMenu" unique_id=1805814967 instance=ExtResource("10_q3eep")]
 layout_mode = 2
 number = "02"
-title_ko = "공허 지도"
-title_en = "Void Map"
+title_key = "UI_OFFICE_MENU_VOID_MAP"
+subtitle = "Void Map"
 
 [node name="Personnel" parent="SideRail/RailScroll/RailMenu" unique_id=103529511 instance=ExtResource("10_q3eep")]
 layout_mode = 2
 number = "03"
-title_ko = "사원 명부"
-title_en = "Personnel"
+title_key = "UI_OFFICE_MENU_PERSONNEL"
+subtitle = "Personnel"
 
 [node name="Promotion" parent="SideRail/RailScroll/RailMenu" unique_id=1198403643 instance=ExtResource("10_q3eep")]
 layout_mode = 2
 number = "04"
-title_ko = "승급장"
-title_en = "Promotion Hall"
+title_key = "UI_OFFICE_MENU_PROMOTION"
+subtitle = "Promotion Hall"
 
 [node name="Spa" parent="SideRail/RailScroll/RailMenu" unique_id=1400337923 instance=ExtResource("10_q3eep")]
 layout_mode = 2
 number = "05"
-title_ko = "스파"
-title_en = "Spa"
+title_key = "UI_OFFICE_MENU_SPA"
+subtitle = "Spa"
 
 [node name="Storage" parent="SideRail/RailScroll/RailMenu" unique_id=1838352742 instance=ExtResource("10_q3eep")]
 layout_mode = 2
 number = "06"
-title_ko = "창고"
-title_en = "Storage"
+title_key = "UI_OFFICE_MENU_STORAGE"
+subtitle = "Storage"
 
 [node name="Journal" parent="SideRail/RailScroll/RailMenu" unique_id=1956255748 instance=ExtResource("10_q3eep")]
 layout_mode = 2
 number = "07"
-title_ko = "일지"
-title_en = "Journal"
+title_key = "UI_OFFICE_MENU_JOURNAL"
+subtitle = "Journal"
 
 [node name="Hud" type="Control" parent="." unique_id=1112978838]
 anchors_preset = 0
@@ -413,7 +413,7 @@ offset_bottom = 6.0
 theme_type_variation = &"MonoLabel"
 theme_override_colors/font_color = Color(0.65882355, 0.5686275, 0.41568628, 1)
 theme_override_font_sizes/font_size = 10
-text = "FUNDS · 자금"
+text = "UI_OFFICE_FUNDS"
 
 [node name="FundsRow" type="HBoxContainer" parent="Hud" unique_id=119195765]
 layout_mode = 0
@@ -467,7 +467,7 @@ offset_bottom = 31.0
 theme_override_colors/font_color = Color(0.13725491, 0.101960786, 0.07058824, 1)
 theme_override_fonts/font = ExtResource("12_6l8h4")
 theme_override_font_sizes/font_size = 15
-text = "설정"
+text = "UI_COMMON_SETTINGS"
 horizontal_alignment = 1
 
 [node name="En" type="Label" parent="Hud/SettingsButton" unique_id=1154865510]
@@ -490,7 +490,7 @@ offset_right = 1860.0
 offset_bottom = 1023.0
 theme_override_colors/font_color = Color(0.8627451, 0.78431374, 0.6039216, 0.7019608)
 theme_override_font_sizes/font_size = 14
-text = "메뉴를 고르면 오른쪽에 창이 열립니다"
+text = "UI_OFFICE_EMPTY_HINT"
 horizontal_alignment = 2
 
 [node name="Notice" type="Label" parent="." unique_id=1362764189]

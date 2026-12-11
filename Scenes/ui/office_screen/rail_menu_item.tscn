@@ -88,7 +88,6 @@ offset_right = 66.0
 offset_bottom = 10.0
 theme_type_variation = &"TitleKo"
 theme_override_colors/font_color = Color(0.8627451, 0.78431374, 0.6039216, 1)
-text = "메뉴"
 
 [node name="TitleEn" type="Label" parent="." unique_id=97006311]
 unique_name_in_owner = true

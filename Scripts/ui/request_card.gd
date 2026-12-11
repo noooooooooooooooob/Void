@@ -92,21 +92,21 @@ func _refresh() -> void:
 	%Client.text = request.client_line()
 	%Reward.text = request.loc_reward_text()
 	# 4. 칩 (v7: 긴급 = 밀랍 바탕 + 양피지색 글, 반복 = 청록 잉크, 본 이야기 = 세피아)
-	var chip_text := "본편"
+	var chip_text := "UI_REQ_KIND_MAIN"
 	var chip_tex: Texture2D = CHIP_MAIN
 	var chip_color := UiPaletteV7.SEPIA
 	if request.urgent:
-		chip_text = "긴급"
+		chip_text = "UI_REQ_KIND_URGENT"
 		chip_tex = CHIP_URGENT
 		chip_color = UiPaletteV7.PARCHMENT
 	elif request.kind == RequestData.Kind.REPEAT:
-		chip_text = "반복"
+		chip_text = "UI_REQ_KIND_REPEAT"
 		chip_tex = CHIP_REPEAT
 		chip_color = UiPaletteV7.TEAL
 	elif request.kind == RequestData.Kind.SIDE:
-		chip_text = "사이드"
+		chip_text = "UI_REQ_KIND_SIDE"
 	%Chip.texture = chip_tex
-	%ChipLabel.text = chip_text
+	%ChipLabel.text = tr(chip_text)
 	%ChipLabel.add_theme_color_override("font_color", chip_color)
 	# 칩 폭 = 글 폭 + 양옆 여백
 	%Chip.size.x = %ChipLabel.get_minimum_size().x + chip_padding * 2

@@ -18,8 +18,8 @@ signal closed
 ## 켜면 언어 고르는 줄을 보인다 (타이틀 화면만. 사무소·전투에서는 중간에 언어가 바뀌지 않게 숨김)
 @export var show_language := false
 
-## %ModeOption 의 줄 순서 = DisplaySettings.Mode 값 (0 창, 1 전체화면)
-const MODE_TEXTS := ["창", "전체화면"]
+## %ModeOption 의 줄 번역 키 순서 = DisplaySettings.Mode 값 (0 창, 1 전체화면). 항목은 키 그대로 넣어 언어가 바뀌면 같이 번역된다
+const MODE_TEXTS := ["UI_SETTINGS_MODE_WINDOW", "UI_SETTINGS_MODE_FULLSCREEN"]
 
 @onready var _mode_option: OptionButton = %ModeOption
 @onready var _size_option: OptionButton = %SizeOption

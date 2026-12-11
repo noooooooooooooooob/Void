@@ -46,7 +46,7 @@ func _ready() -> void:
 		_panels[i].close(false)
 	# 2. 버튼들
 	%SettingsButton.pressed.connect(%SettingsPanel.open)
-	%EndDayButton.pressed.connect(func(): %Notice.show_text("하루 마치기는 준비 중입니다"))
+	%EndDayButton.pressed.connect(func(): %Notice.show_text(tr("UI_OFFICE_END_DAY_SOON")))
 	# 의뢰 게시판 (씬에 아직 안 넣었으면 건너뜀)
 	var board := get_node_or_null("%RequestsBoard") as RequestsBoard
 	if board:

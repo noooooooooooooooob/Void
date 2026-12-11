@@ -21,7 +21,7 @@ func _codes(list: Array[RequestData]) -> Array:
 func test_card_title_has_chapter_only_for_main():
 	var main := _req("A", RequestData.Kind.MAIN, 3)
 	main.title_loc = {"ko": "하수도에서 올라온 검은 것"}
-	assert_eq(main.card_title(), "3장 · 하수도에서 올라온 검은 것")
+	assert_eq(main.card_title(), tr("UI_REQ_CARD_TITLE").format({"chapter": 3, "title": "하수도에서 올라온 검은 것"}))
 	var rep := _req("B")
 	rep.title_loc = {"ko": "남부 항구 창고 청소"}
 	assert_eq(rep.card_title(), "남부 항구 창고 청소")
@@ -33,7 +33,7 @@ func test_chapter_line():
 func test_client_line():
 	var r := _req("A")
 	r.client_loc = {"ko": "하수도 감독관"}
-	assert_eq(r.client_line(), "의뢰인 · 하수도 감독관")
+	assert_eq(r.client_line(), tr("UI_REQ_CLIENT_LINE").format({"client": "하수도 감독관"}))
 
 func test_selectable_unless_locked():
 	assert_true(_req("A").is_selectable())

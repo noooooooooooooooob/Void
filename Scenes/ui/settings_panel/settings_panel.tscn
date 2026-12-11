@@ -41,7 +41,7 @@ theme_override_constants/separation = 28
 [node name="Title" type="Label" parent="Dim/Box/Margin/Rows" unique_id=555050271]
 layout_mode = 2
 theme_type_variation = &"PanelTitle"
-text = "설정"
+text = "UI_COMMON_SETTINGS"
 
 [node name="Grid" type="GridContainer" parent="Dim/Box/Margin/Rows" unique_id=1677270798]
 layout_mode = 2
@@ -52,7 +52,7 @@ columns = 2
 
 [node name="ModeLabel" type="Label" parent="Dim/Box/Margin/Rows/Grid" unique_id=1878494398]
 layout_mode = 2
-text = "화면 모드"
+text = "UI_SETTINGS_MODE_LABEL"
 
 [node name="ModeOption" type="OptionButton" parent="Dim/Box/Margin/Rows/Grid" unique_id=933247429]
 unique_name_in_owner = true
@@ -67,7 +67,7 @@ focus_previous = NodePath("../../CloseButton")
 
 [node name="SizeLabel" type="Label" parent="Dim/Box/Margin/Rows/Grid" unique_id=783764910]
 layout_mode = 2
-text = "창 크기"
+text = "UI_SETTINGS_SIZE_LABEL"
 
 [node name="SizeOption" type="OptionButton" parent="Dim/Box/Margin/Rows/Grid" unique_id=1176631443]
 unique_name_in_owner = true
@@ -87,7 +87,7 @@ theme_override_constants/separation = 32
 
 [node name="LanguageLabel" type="Label" parent="Dim/Box/Margin/Rows/LanguageRow" unique_id=1077122689]
 layout_mode = 2
-text = "언어"
+text = "UI_SETTINGS_LANGUAGE_LABEL"
 
 [node name="LanguageOption" type="OptionButton" parent="Dim/Box/Margin/Rows/LanguageRow" unique_id=2029343188]
 unique_name_in_owner = true
@@ -111,4 +111,4 @@ focus_neighbor_bottom = NodePath("../Grid/ModeOption")
 focus_next = NodePath("../Grid/ModeOption")
 focus_previous = NodePath("../LanguageRow/LanguageOption")
 theme_type_variation = &"GhostButton"
-text = "닫기  ESC"
+text = "UI_SETTINGS_CLOSE"
