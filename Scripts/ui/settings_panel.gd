@@ -78,6 +78,9 @@ func _refresh() -> void:
 	_size_option.disabled = d.mode == DisplaySettings.Mode.FULLSCREEN
 	# 언어 줄: 타이틀에서만 보임. 이름은 각 언어 자기 이름 그대로, 지금 locale 앞 2글자와 같은 줄을 고른다
 	%LanguageRow.visible = show_language
+	# 줄 라벨 폭을 위 격자의 라벨 열 폭에 맞춰 드롭다운 시작 x 를 정렬한다 (폭은 테마 글꼴에 따라 달라서 실행 때 잼)
+	var label_w := maxf($Dim/Box/Margin/Rows/Grid/ModeLabel.get_combined_minimum_size().x, $Dim/Box/Margin/Rows/Grid/SizeLabel.get_combined_minimum_size().x)
+	%LanguageRow/LanguageLabel.custom_minimum_size.x = label_w
 	# 숨은 줄은 키보드 포커스 순서에서 건너뛴다 (창 크기 ↔ 닫기 버튼 직결)
 	var after_size: Control = _language_option if show_language else %CloseButton
 	var before_close: Control = _language_option if show_language else _size_option

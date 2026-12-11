@@ -140,6 +140,9 @@ func test_focus_chain_includes_language_when_shown():
 	assert_eq(so.get_node(so.focus_neighbor_bottom), lo)
 	assert_eq(lo.get_node(lo.focus_next), cb)
 	assert_eq(lo.get_node(lo.focus_previous), so)
+	assert_eq(lo.get_node(lo.focus_neighbor_top), so)
+	assert_eq(lo.get_node(lo.focus_neighbor_bottom), cb)
+	assert_eq(cb.get_node(cb.focus_neighbor_top), lo)
 	assert_eq(cb.get_node(cb.focus_previous), lo)
 
 func test_focus_chain_skips_hidden_language_row():
@@ -152,7 +155,11 @@ func test_focus_chain_skips_hidden_language_row():
 	assert_eq(cb.get_node(cb.focus_previous), so)
 	assert_eq(cb.get_node(cb.focus_neighbor_top), so)
 
-func test_language_label_matches_grid_label_width():
+func test_language_option_aligns_with_mode_option():
 	var p := _panel()
-	var lbl: Label = p.get_node("%LanguageRow/LanguageLabel")
-	assert_gt(lbl.custom_minimum_size.x, 0.0)
+	p.show_language = true
+	p.open()
+	await wait_frames(3)
+	var lo: Control = p.get_node("%LanguageOption")
+	var mo: Control = p.get_node("%ModeOption")
+	assert_almost_eq(lo.global_position.x, mo.global_position.x, 1.0)

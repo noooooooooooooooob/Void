@@ -86,7 +86,6 @@ layout_mode = 2
 theme_override_constants/separation = 32
 
 [node name="LanguageLabel" type="Label" parent="Dim/Box/Margin/Rows/LanguageRow" unique_id=1077122689]
-custom_minimum_size = Vector2(79, 0)
 layout_mode = 2
 text = "언어"
 
