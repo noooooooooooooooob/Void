@@ -76,8 +76,8 @@ size_flags_horizontal = 3
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../ModeOption")
 focus_neighbor_right = NodePath(".")
-focus_neighbor_bottom = NodePath("../../CloseButton")
-focus_next = NodePath("../../CloseButton")
+focus_neighbor_bottom = NodePath("../../LanguageRow/LanguageOption")
+focus_next = NodePath("../../LanguageRow/LanguageOption")
 focus_previous = NodePath("../ModeOption")
 
 [node name="LanguageRow" type="HBoxContainer" parent="Dim/Box/Margin/Rows" unique_id=1014479072]
@@ -86,6 +86,7 @@ layout_mode = 2
 theme_override_constants/separation = 32
 
 [node name="LanguageLabel" type="Label" parent="Dim/Box/Margin/Rows/LanguageRow" unique_id=1077122689]
+custom_minimum_size = Vector2(79, 0)
 layout_mode = 2
 text = "언어"
 
@@ -93,16 +94,22 @@ text = "언어"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../../Grid/SizeOption")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../../CloseButton")
+focus_next = NodePath("../../CloseButton")
+focus_previous = NodePath("../../Grid/SizeOption")
 
 [node name="CloseButton" type="Button" parent="Dim/Box/Margin/Rows" unique_id=280848528]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8
 focus_neighbor_left = NodePath(".")
-focus_neighbor_top = NodePath("../Grid/SizeOption")
+focus_neighbor_top = NodePath("../LanguageRow/LanguageOption")
 focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath("../Grid/ModeOption")
 focus_next = NodePath("../Grid/ModeOption")
-focus_previous = NodePath("../Grid/SizeOption")
+focus_previous = NodePath("../LanguageRow/LanguageOption")
 theme_type_variation = &"GhostButton"
 text = "닫기  ESC"

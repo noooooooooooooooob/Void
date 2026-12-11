@@ -78,6 +78,13 @@ func _refresh() -> void:
 	_size_option.disabled = d.mode == DisplaySettings.Mode.FULLSCREEN
 	# 언어 줄: 타이틀에서만 보임. 이름은 각 언어 자기 이름 그대로, 지금 locale 앞 2글자와 같은 줄을 고른다
 	%LanguageRow.visible = show_language
+	# 숨은 줄은 키보드 포커스 순서에서 건너뛴다 (창 크기 ↔ 닫기 버튼 직결)
+	var after_size: Control = _language_option if show_language else %CloseButton
+	var before_close: Control = _language_option if show_language else _size_option
+	_size_option.focus_neighbor_bottom = _size_option.get_path_to(after_size)
+	_size_option.focus_next = _size_option.get_path_to(after_size)
+	%CloseButton.focus_neighbor_top = %CloseButton.get_path_to(before_close)
+	%CloseButton.focus_previous = %CloseButton.get_path_to(before_close)
 	_language_option.clear()
 	var current := (GameSettings.locale if GameSettings.locale != "" else TranslationServer.get_locale()).substr(0, 2)
 	for lang in GameSettings.LANGUAGES:

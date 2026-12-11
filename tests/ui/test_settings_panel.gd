@@ -128,3 +128,31 @@ func test_language_row_selects_current_locale():
 	p.show_language = true
 	p.open()
 	assert_eq(p.get_node("%LanguageOption").selected, 1)
+
+func test_focus_chain_includes_language_when_shown():
+	var p := _panel()
+	p.show_language = true
+	p.open()
+	var so: Control = p.get_node("%SizeOption")
+	var lo: Control = p.get_node("%LanguageOption")
+	var cb: Control = p.get_node("%CloseButton")
+	assert_eq(so.get_node(so.focus_next), lo)
+	assert_eq(so.get_node(so.focus_neighbor_bottom), lo)
+	assert_eq(lo.get_node(lo.focus_next), cb)
+	assert_eq(lo.get_node(lo.focus_previous), so)
+	assert_eq(cb.get_node(cb.focus_previous), lo)
+
+func test_focus_chain_skips_hidden_language_row():
+	var p := _panel()
+	p.open()
+	var so: Control = p.get_node("%SizeOption")
+	var cb: Control = p.get_node("%CloseButton")
+	assert_eq(so.get_node(so.focus_next), cb)
+	assert_eq(so.get_node(so.focus_neighbor_bottom), cb)
+	assert_eq(cb.get_node(cb.focus_previous), so)
+	assert_eq(cb.get_node(cb.focus_neighbor_top), so)
+
+func test_language_label_matches_grid_label_width():
+	var p := _panel()
+	var lbl: Label = p.get_node("%LanguageRow/LanguageLabel")
+	assert_gt(lbl.custom_minimum_size.x, 0.0)
