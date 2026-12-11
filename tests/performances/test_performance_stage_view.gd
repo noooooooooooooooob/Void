@@ -752,9 +752,9 @@ func test_unit_sprites_use_battle_scale_like_game():
 	assert_almost_eq(v.enemy_sprite().scale.x, base.x * enemy.battle_scale, 0.0001)
 
 # 연기(SmokePuff, 2026-12-09): 독에선 Call Method 키가 안 불리므로 puff 키에서 지난 시간으로 보이기·장
-func _puff_source(v: PerformanceStageView) -> Node:
+func _puff_source(v: PerformanceStageView, scene := "res://Scenes/performances/smoke_puff.tscn") -> Node:
 	var src: Node = load(HONG_ATTACK).instantiate()
-	var p: Node = load("res://Scenes/performances/smoke_puff.tscn").instantiate()
+	var p: Node = load(scene).instantiate()
 	p.name = "PuffTest"
 	src.add_child(p)
 	var a: Animation = src.get_node("AnimationPlayer").get_animation(&"perform").duplicate()
@@ -780,6 +780,20 @@ func test_puff_shown_only_after_key_for_its_length():
 	assert_true(m.visible)
 	assert_eq(m.frame, 2)
 	_scrub(v, src, 0.2 + 9.5 / 25.0)
+	assert_false(m.visible, "재생 끝")
+
+# 눈빛(EyeGlare, 2026-12-11): 연기와 같은 puff 키, 독에선 지난 시간으로 preview_at
+func test_eye_glare_shown_only_after_key_for_its_length():
+	var v := _view()
+	var src := _puff_source(v, "res://Scenes/performances/eye_glare.tscn")
+	var m: EyeGlare = v.mirror().get_node("PuffTest")
+	_scrub(v, src, 0.1)
+	assert_false(m.visible, "키 전")
+	_scrub(v, src, 0.3)
+	assert_true(m.visible)
+	var length: float = src.get_node("PuffTest").length()  # 복제본엔 AnimationPlayer 가 없어 원본에서
+	assert_gt(length, 0.0)
+	_scrub(v, src, 0.2 + length + 0.05)
 	assert_false(m.visible, "재생 끝")
 
 # 피격 이펙트 (2026-12-09): hit 키 시각부터 이펙트 재생 길이 동안 적 자리에 지난 시간의 장 (hit_spark 8장)

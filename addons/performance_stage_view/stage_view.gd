@@ -514,6 +514,14 @@ func _apply_puffs(anim: Animation, t: float) -> void:
 		puff.visible = shown
 		if shown:
 			puff.frame = frame_after(frames, puff.animation, t - kt)
+	# 눈빛(EyeGlare, 2026-12-11): 복제본엔 AnimationPlayer 가 없으므로 원본 노드의 glare 애니메이션으로 지난 시간 모양
+	for n in _mirror.find_children("*", "Node2D", true, false):
+		if not n is EyeGlare:
+			continue
+		var path := String(_mirror.get_path_to(n))
+		var src := _source.get_node_or_null(path) as EyeGlare
+		var kt := _last_puff_key(anim, path, t)
+		(n as EyeGlare).preview_at(t - kt if kt >= 0.0 else -1.0, src.glare_animation() if src else null)
 
 
 ## anim 에서 path 노드를 가리키는 puff 키 중 t 이하인 가장 늦은 시각. 없거나 t 를 모르면 -1

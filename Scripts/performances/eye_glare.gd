@@ -12,7 +12,8 @@ extends Node2D
 ## 씬 AnimationPlayer 의 애니메이션 이름
 const ANIM := &"glare"
 
-@onready var _player: AnimationPlayer = $AnimationPlayer
+# 연출 화면 독의 복제본에서는 AnimationPlayer 가 빠지므로 없을 수 있다
+@onready var _player: AnimationPlayer = get_node_or_null(^"AnimationPlayer")
 
 var _is_copy := false  # puff 가 만든 재생용 복제본인지 (복제본은 숨기지 않음)
 
@@ -22,9 +23,9 @@ func _ready() -> void:
 		return
 	# 편집 중인 씬: 자리 잡기용으로 가장 밝은 순간을 보여 줌. 게임·독: 키 전엔 숨김
 	if Engine.is_editor_hint() and _in_edited_scene():
-		_player.play(ANIM)
-		_player.seek(0.06, true)
-		_player.pause()
+		var a := glare_animation()
+		if a:
+			_pose(a, 0.06)
 		return
 	visible = false
 
@@ -52,20 +53,38 @@ func puff() -> void:
 	g._player.play(ANIM)
 
 
-## 연출 화면 독용: 키에서 elapsed 초 지난 모양으로 보인다. elapsed 가 0 미만이거나 재생 길이 이상이면 숨김
-func preview_at(elapsed: float) -> void:
-	var shown := elapsed >= 0.0 and elapsed < length()
+## 연출 화면 독용: 키에서 elapsed 초 지난 모양으로 보인다. elapsed 가 0 미만이거나 재생 길이 이상이면 숨김.
+## anim = 쓸 glare 애니메이션 (독 복제본엔 AnimationPlayer 가 없어 원본 노드의 것을 넘겨받음). null 이면 자기 것
+func preview_at(elapsed: float, anim: Animation = null) -> void:
+	if anim == null:
+		anim = glare_animation()
+	var shown := anim != null and elapsed >= 0.0 and elapsed < anim.length
 	visible = shown
 	if shown:
-		_player.play(ANIM)
-		_player.seek(elapsed, true)
-		_player.pause()
+		_pose(anim, elapsed)
 
 
-## 한 번 재생 길이 (초)
+## 한 번 재생 길이 (초). 애니메이션이 없으면 0
 func length() -> float:
-	var p: AnimationPlayer = _player if _player else get_node("AnimationPlayer")
-	return p.get_animation(ANIM).length
+	var a := glare_animation()
+	return a.length if a else 0.0
+
+
+## 이 노드의 glare 애니메이션 (AnimationPlayer 가 없으면 null)
+func glare_animation() -> Animation:
+	var p: AnimationPlayer = _player if is_node_ready() else get_node_or_null(^"AnimationPlayer")
+	return p.get_animation(ANIM) if p and p.has_animation(ANIM) else null
+
+
+## anim 의 값 트랙들을 t 초 시점 값으로 직접 적용한다 (AnimationPlayer 없이도 같은 모양)
+func _pose(anim: Animation, t: float) -> void:
+	for i in anim.get_track_count():
+		if anim.track_get_type(i) != Animation.TYPE_VALUE:
+			continue
+		var path := anim.track_get_path(i)
+		var node := get_node_or_null(NodePath(path.get_concatenated_names()))
+		if node:
+			node.set_indexed(NodePath(path.get_concatenated_subnames()), anim.value_track_interpolate(i, t))
 
 
 ## 에디터에서 지금 편집 중인 씬 안의 노드인지 (연출 화면 독의 복제본은 아님)
