@@ -89,7 +89,7 @@ func _refresh() -> void:
 	%CloseButton.focus_neighbor_top = %CloseButton.get_path_to(before_close)
 	%CloseButton.focus_previous = %CloseButton.get_path_to(before_close)
 	_language_option.clear()
-	var current := (GameSettings.locale if GameSettings.locale != "" else TranslationServer.get_locale()).substr(0, 2)
+	var current := (GameSettings.locale if GameSettings.locale != "" else GameSettings.DEFAULT_LOCALE).substr(0, 2)
 	for lang in GameSettings.LANGUAGES:
 		_language_option.add_item(lang[1])
 		_language_option.set_item_metadata(_language_option.item_count - 1, lang[0])

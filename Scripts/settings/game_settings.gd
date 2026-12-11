@@ -12,20 +12,23 @@ signal locale_changed
 ## 고를 수 있는 언어 [코드, 표시 이름]. 설정 창 언어 줄이 쓴다
 const LANGUAGES := [["ko", "한국어"], ["en", "English"]]
 
+## 저장된 언어가 없을 때 쓰는 기본 언어 (프로젝트 기본 = 한국어)
+const DEFAULT_LOCALE := "ko"
+
 ## 설정 파일 경로 (테스트가 다른 경로로 바꿔 쓴다)
 var save_path := "user://settings.cfg"
 ## 지금 화면 설정 값
 var display := DisplaySettings.new()
-## 저장된 언어 코드. 빈 문자열 = 저장된 값 없음 (프로젝트 기본 언어 사용)
+## 저장된 언어 코드. 빈 문자열 = 저장된 값 없음 (시작할 때 프로젝트 기본 언어 ko 를 적용하고 파일엔 쓰지 않음)
 var locale := ""
 
 
 func _ready() -> void:
 	if load_settings():
 		apply()
-	# 언어는 창 적용(에디터·헤드리스 건너뜀)과 무관하게 항상 적용
-	if locale != "":
-		TranslationServer.set_locale(locale)
+	# 언어는 창 적용(에디터·헤드리스 건너뜀)과 무관하게 항상 적용.
+	# 저장된 값이 없으면 OS 언어 대신 프로젝트 기본(ko) — 대사 표·이름표가 한 언어로 맞게 (기획)
+	TranslationServer.set_locale(locale if locale != "" else DEFAULT_LOCALE)
 
 
 ## save_path 에서 설정을 읽는다. 파일이 있어서 읽었으면 true (없거나 못 읽으면 기본값 그대로 false)

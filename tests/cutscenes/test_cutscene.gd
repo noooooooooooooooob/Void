@@ -179,26 +179,36 @@ func test_value_track_after_say_track_does_not_crash() -> void:
 	assert_eq(spoken, 2)
 	assert_signal_emit_count(_cs, "finished", 1)
 
-# 같은 시각의 say 두 개: 둘 다 말한다 (건너뛰지 않음)
+# 같은 시각의 say 두 개: 트랙 둘이 정확히 0.1 에 키를 가져 같은 프레임에 불린다. 둘 다 순서대로, 한 번에 말풍선 하나
 func test_two_says_in_one_frame_are_both_spoken() -> void:
 	_build(0.3)
-	_add_say_track([[0.1, "L1"], [0.105, "L4"]])
+	_add_say_track([[0.1, "L1"]])
+	_add_say_track([[0.1, "L4"]])
 	_cs._player.stop()
 	_cs._player.play(Cutscene.ANIM)
+	var layer: Node = _cs.get_node("%BubbleLayer")
 	var seen: Array[String] = []
 	var steps := 0
-	while steps < 200 and get_signal_emit_count(_cs, "finished") == 0 and not _cs.is_waiting():
+	while steps < 200 and not _cs.is_waiting():
 		await get_tree().process_frame
 		steps += 1
 	watch_signals(_cs)
 	while steps < 400 and get_signal_emit_count(_cs, "finished") == 0:
 		if _cs.is_waiting():
-			seen.append("line")
-			_cs.advance()
+			seen.append(_cs._bubble._text_label.text)
+			_cs._bubble.finish_typing()
 			_cs.advance()
 		await get_tree().process_frame
 		steps += 1
+		var open := 0
+		for c in layer.get_children():
+			if not c.is_queued_for_deletion():
+				open += 1
+		assert_lte(open, 1, "말풍선은 한 번에 하나")
 	assert_eq(seen.size(), 2, "두 줄 모두 한 번씩")
+	if seen.size() == 2:
+		assert_eq(seen[0], "L1")
+		assert_eq(seen[1], "L4")
 	assert_signal_emit_count(_cs, "finished", 1)
 
 # 끝 시각의 say: 지연 pause 사이에 animation_finished 가 와도 마지막 advance 까지 기다린다

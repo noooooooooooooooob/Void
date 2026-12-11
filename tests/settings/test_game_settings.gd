@@ -10,7 +10,13 @@ func _settings() -> Node:
 	autofree(g)
 	return g
 
+var _old_locale := ""
+
+func before_each():
+	_old_locale = TranslationServer.get_locale()
+
 func after_each():
+	TranslationServer.set_locale(_old_locale)
 	if FileAccess.file_exists(PATH):
 		DirAccess.remove_absolute(PATH)
 
@@ -54,14 +60,12 @@ func test_set_locale_saves_and_applies():
 	assert_eq(cfg.load(PATH), OK)
 	assert_eq(cfg.get_value("language", "locale"), "en")
 	assert_eq(TranslationServer.get_locale().substr(0, 2), "en")
-	TranslationServer.set_locale("ko")
 
 func test_load_settings_reads_locale():
 	_settings().set_locale("en")
 	var g := _settings()
 	assert_true(g.load_settings())
 	assert_eq(g.locale, "en")
-	TranslationServer.set_locale("ko")
 
 func test_locale_kept_when_display_saved():
 	var g := _settings()
@@ -69,11 +73,25 @@ func test_locale_kept_when_display_saved():
 	g.set_mode(DisplaySettings.Mode.FULLSCREEN)
 	var cfg := ConfigFile.new(); cfg.load(PATH)
 	assert_eq(cfg.get_value("language", "locale"), "en")
-	TranslationServer.set_locale("ko")
 
 func test_locale_changed_emitted():
 	var g := _settings()
 	watch_signals(g)
 	g.set_locale("en")
 	assert_signal_emitted(g, "locale_changed")
+
+# 저장된 언어가 없으면 OS 언어(en_US 등)가 아니라 프로젝트 기본 ko
+func test_ready_without_saved_locale_applies_ko():
+	TranslationServer.set_locale("en_US")
+	var g := _settings()
+	g._ready()
+	assert_eq(TranslationServer.get_locale().substr(0, 2), "ko")
+	assert_eq(g.locale, "", "파일엔 쓰지 않음")
+	assert_false(FileAccess.file_exists(PATH))
+
+func test_ready_with_saved_locale_applies_it():
+	_settings().set_locale("en")
 	TranslationServer.set_locale("ko")
+	var g := _settings()
+	g._ready()
+	assert_eq(TranslationServer.get_locale().substr(0, 2), "en")
