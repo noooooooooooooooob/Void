@@ -9,6 +9,7 @@
 [ext_resource type="SpriteFrames" uid="uid://buujt2oh7xoy1" path="res://entities/units/ines_halver_frames.tres" id="7_w7paj"]
 [ext_resource type="SpriteFrames" uid="uid://bx6g0f6d0byko" path="res://entities/units/protagonist_frames.tres" id="8_qvr4e"]
 [ext_resource type="FontFile" uid="uid://c13si8xashwfm" path="res://Art/fonts/noto_sans_kr/noto_sans_kr_medium.otf" id="9_4osll"]
+[ext_resource type="PackedScene" uid="uid://dkpo6odapetvu" path="res://Scenes/ui/cutscene_controls/cutscene_controls.tscn" id="10_xi771"]
 
 [sub_resource type="Animation" id="Animation_nqr8p"]
 length = 20.0
@@ -425,3 +426,6 @@ vertical_alignment = 1
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1024655363]
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_xi771")
+
+[node name="Controls" parent="." unique_id=1200010226 instance=ExtResource("10_xi771")]
+unique_name_in_owner = true

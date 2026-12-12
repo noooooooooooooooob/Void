@@ -155,3 +155,8 @@ UI_BUILD_SURVIVAL,본능 카드 빌드 생존,생존,Survival
 UI_BUILD_LINK,본능 카드 빌드 연계,연계,Link
 UI_BUILD_COMMON,본능 카드 빌드 공용,공용,Common
 UI_CUTSCENE_FOUR_YEARS_LATER,튜토리얼 씬 2 도입 시간 자막,4년 후,Four years later
+UI_CUTSCENE_HIDE,컷신 버튼 (말풍선·버튼 감추기),숨기기,Hide
+UI_CUTSCENE_AUTO,컷신 버튼 (대사 자동 진행),자동,Auto
+UI_CUTSCENE_LOG,컷신 버튼·기록 창 제목 (지난 대사),기록,Log
+UI_CUTSCENE_SKIP,컷신 버튼 (끝까지 건너뛰기),건너뛰기,Skip
+UI_CUTSCENE_LOG_CLOSE,컷신 기록 창 닫기 버튼,닫기  ESC,Close  ESC

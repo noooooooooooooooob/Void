@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://dkpo6odapetvu"]
+
+[ext_resource type="Script" uid="uid://b1mqg12cnktp3" path="res://Scripts/ui/cutscene_controls.gd" id="1_5myew"]
+[ext_resource type="PackedScene" uid="uid://cpf4aaa6d2m8d" path="res://Scenes/ui/cutscene_controls/cutscene_log_row.tscn" id="2_lff7v"]
+[ext_resource type="Theme" uid="uid://dfocroh84x52h" path="res://Scenes/ui/cutscene_controls/cutscene_theme.tres" id="3_ycb5s"]
+
+[node name="CutsceneControls" type="CanvasLayer" unique_id=1200010226]
+process_mode = 3
+layer = 12
+script = ExtResource("1_5myew")
+row_scene = ExtResource("2_lff7v")
+
+[node name="Bar" type="HBoxContainer" parent="." unique_id=204927533]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -528.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 72.0
+grow_horizontal = 0
+theme = ExtResource("3_ycb5s")
+theme_override_constants/separation = 8
+
+[node name="HideButton" type="Button" parent="Bar" unique_id=697935982]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 48)
+layout_mode = 2
+focus_mode = 0
+text = "UI_CUTSCENE_HIDE"
+
+[node name="AutoButton" type="Button" parent="Bar" unique_id=1421966754]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 48)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "UI_CUTSCENE_AUTO"
+
+[node name="LogButton" type="Button" parent="Bar" unique_id=2052046090]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 48)
+layout_mode = 2
+focus_mode = 0
+text = "UI_CUTSCENE_LOG"
+
+[node name="SkipButton" type="Button" parent="Bar" unique_id=1289159612]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 48)
+layout_mode = 2
+focus_mode = 0
+text = "UI_CUTSCENE_SKIP"
+
+[node name="LogPanel" type="ColorRect" parent="." unique_id=2128866370]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("3_ycb5s")
+color = Color(0, 0, 0, 0.93)
+
+[node name="Margin" type="MarginContainer" parent="LogPanel" unique_id=1514871767]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 360
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 360
+theme_override_constants/margin_bottom = 64
+
+[node name="Rows" type="VBoxContainer" parent="LogPanel/Margin" unique_id=1943434714]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="Head" type="HBoxContainer" parent="LogPanel/Margin/Rows" unique_id=457460530]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="LogPanel/Margin/Rows/Head" unique_id=1800784542]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "UI_CUTSCENE_LOG"
+
+[node name="LogCloseButton" type="Button" parent="LogPanel/Margin/Rows/Head" unique_id=1438246930]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 48)
+layout_mode = 2
+focus_mode = 0
+text = "UI_CUTSCENE_LOG_CLOSE"
+
+[node name="LogScroll" type="ScrollContainer" parent="LogPanel/Margin/Rows" unique_id=1020144501]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="LogList" type="VBoxContainer" parent="LogPanel/Margin/Rows/LogScroll" unique_id=723170139]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 24

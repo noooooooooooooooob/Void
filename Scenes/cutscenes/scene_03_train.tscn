@@ -6,6 +6,7 @@
 [ext_resource type="SpriteFrames" uid="uid://buujt2oh7xoy1" path="res://entities/units/ines_halver_frames.tres" id="4_aqvrs"]
 [ext_resource type="SpriteFrames" uid="uid://nkvpw0pr645q" path="res://entities/units/kasper_holt_frames.tres" id="5_fyugq"]
 [ext_resource type="SpriteFrames" uid="uid://vspoagxgjoob" path="res://entities/units/wes_brandt_frames.tres" id="6_4bay3"]
+[ext_resource type="PackedScene" uid="uid://dkpo6odapetvu" path="res://Scenes/ui/cutscene_controls/cutscene_controls.tscn" id="7_l4ugk"]
 
 [sub_resource type="Animation" id="Animation_6fsky"]
 length = 11.6
@@ -285,3 +286,6 @@ color = Color(0, 0, 0, 1)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=128079199]
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_pm7pu")
+
+[node name="Controls" parent="." unique_id=1200010226 instance=ExtResource("7_l4ugk")]
+unique_name_in_owner = true

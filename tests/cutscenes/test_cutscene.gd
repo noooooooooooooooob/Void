@@ -247,3 +247,67 @@ func test_resume_exactly_on_key_does_not_repeat_line() -> void:
 	assert_false(_cs.is_waiting(), "같은 줄이 다시 뜨지 않음")
 	await wait_for_signal(_cs.finished, 2.0)
 	assert_true(_cs._finished_emitted)
+
+# --- 숨기기·자동·기록·건너뛰기 ---
+
+func test_auto_advances_after_line_is_shown() -> void:
+	_build()
+	_cs.auto_delay = 0.5
+	_cs.auto_delay_per_char = 0.0
+	_cs.set_auto(true)
+	_cs.say("L1")
+	_cs._process(1.0)
+	assert_true(_cs.is_waiting(), "찍는 중에는 넘기지 않음")
+	_bubble().finish_typing()
+	_cs._process(0.3)
+	assert_true(_cs.is_waiting())
+	_cs._process(0.3)
+	assert_false(_cs.is_waiting())
+
+func test_auto_off_never_advances() -> void:
+	_build()
+	_cs.say("L1")
+	_bubble().finish_typing()
+	_cs._process(100.0)
+	assert_true(_cs.is_waiting())
+
+func test_hidden_ui_stops_auto_and_first_click_only_restores() -> void:
+	_build()
+	_cs.set_auto(true)
+	_cs.say("L1")
+	_bubble().finish_typing()
+	_cs.set_ui_hidden(true)
+	assert_false(_cs.get_node("%BubbleLayer").visible)
+	_cs._process(100.0)
+	assert_true(_cs.is_waiting(), "숨긴 동안은 넘기지 않음")
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	_cs._unhandled_input(click)
+	assert_false(_cs.is_ui_hidden())
+	assert_true(_cs.get_node("%BubbleLayer").visible)
+	assert_true(_cs.is_waiting(), "되돌리는 클릭은 대사를 넘기지 않음")
+
+func test_history_keeps_spoken_lines_in_order() -> void:
+	_build()
+	_cs.say("L3")
+	_cs.advance()
+	_cs.advance()
+	_cs.say("NOPE")
+	_cs.say("L4")
+	assert_eq(_cs.history().size(), 2)
+	assert_eq(_cs.history()[0], {"name": "ghost", "text": "L3"})
+	assert_eq(_cs.history()[1]["text"], "L4")
+
+func test_skip_finishes_once_and_drops_queued_lines() -> void:
+	_build()
+	watch_signals(_cs)
+	_cs.say("L1")
+	_cs.say("L4")
+	_cs.skip()
+	_cs.skip()
+	await get_tree().process_frame
+	assert_signal_emit_count(_cs, "finished", 1)
+	assert_false(_cs.is_waiting())
+	assert_null(_bubble())
+	assert_false(_cs.get_node("%AnimationPlayer").is_playing())

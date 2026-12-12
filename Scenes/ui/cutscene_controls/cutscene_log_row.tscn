@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cpf4aaa6d2m8d"]
+
+[ext_resource type="Script" uid="uid://6cblja556jof" path="res://Scripts/ui/cutscene_log_row.gd" id="1_efddi"]
+[ext_resource type="FontFile" uid="uid://c13si8xashwfm" path="res://Art/fonts/noto_sans_kr/noto_sans_kr_medium.otf" id="2_iljgv"]
+
+[node name="CutsceneLogRow" type="VBoxContainer" unique_id=1331834329]
+size_flags_horizontal = 3
+script = ExtResource("1_efddi")
+
+[node name="SpeakerName" type="Label" parent="." unique_id=1438029608]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_fonts/font = ExtResource("2_iljgv")
+theme_override_font_sizes/font_size = 22
+
+[node name="LineText" type="Label" parent="." unique_id=387082829]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_iljgv")
+theme_override_font_sizes/font_size = 28
+autowrap_mode = 3

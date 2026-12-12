@@ -4,6 +4,7 @@ extends Node2D
 ## 대사 표(CSV)에서 화자를 찾아 그 배우(CutsceneActor) 머리 위에 말풍선을 띄운다.
 ## 입력(ui_accept·마우스 왼쪽): 글을 찍는 중이면 한 번에 다 보이고, 다 찍혔으면 말풍선을 닫고 애니메이션을 이어 간다.
 ## 애니메이션이 끝나면 finished 를 내고, next_scene 이 있으면 그 씬으로 간다. 말풍선은 씬의 %BubbleLayer(CanvasLayer) 아래에 둔다.
+## 씬에 %Controls(CutsceneControls)가 있으면 숨기기·자동·기록·건너뛰기 버튼도 쓴다 (없어도 재생은 된다).
 
 ## 애니메이션이 끝나 컷신이 끝났을 때
 signal finished
@@ -23,6 +24,10 @@ const PLAYER_NAME_KEY := "NAME_HERO"
 @export var bubble_scene: PackedScene = preload("res://Scenes/ui/speech_bubble/speech_bubble.tscn")
 ## 화자 SpeakerData(.tres) 폴더
 @export var speakers_dir: String = SpeakerData.DIR
+## 자동 진행: 글이 다 찍힌 뒤 다음 줄로 넘어가기까지 기본 초
+@export var auto_delay := 1.0
+## 자동 진행: 글자 하나마다 더 기다리는 초 (긴 줄일수록 오래 보여 준다)
+@export var auto_delay_per_char := 0.04
 
 ## 가장 최근 경고 글 (테스트가 확인할 수 있게 push_warning 과 같이 남김)
 var last_warning := ""
@@ -42,16 +47,38 @@ var _finished_emitted := false
 # 정확히 키 시각에서 멈췄다가 재개하면 엔진이 같은 키를 다시 부르므로, 같은 시각의 같은 키는 한 번만 말한다
 var _said_at := -1.0
 var _said_keys: Array[String] = []
+# 자동 진행이 켜져 있는지, 다 찍힌 줄을 보여 준 지 몇 초인지
+var _auto := false
+var _auto_shown := 0.0
+# 숨기기로 말풍선과 버튼을 감춘 상태인지
+var _ui_hidden := false
+# 지금까지 나온 대사 (기록 창용). {"name": 이름, "text": 대사}
+var _history: Array[Dictionary] = []
 
 @onready var _player: AnimationPlayer = %AnimationPlayer
 @onready var _layer: CanvasLayer = %BubbleLayer
+@onready var _controls: CutsceneControls = get_node_or_null("%Controls")
 
 func _ready() -> void:
 	_table = DialogueTable.load_csv(dialogue_csv)
 	# Call Method 키가 끝 신호보다 늦게 도는 일이 없게, 씬 설정과 무관하게 즉시 호출로 고정
 	_player.callback_mode_method = AnimationMixer.ANIMATION_CALLBACK_MODE_METHOD_IMMEDIATE
 	_player.animation_finished.connect(_on_animation_finished)
+	if _controls:
+		_controls.hide_pressed.connect(set_ui_hidden.bind(true))
+		_controls.auto_toggled.connect(set_auto)
+		_controls.log_pressed.connect(_on_log_pressed)
+		_controls.skip_pressed.connect(skip)
 	_player.play(ANIM)
+
+# 자동 진행: 다 찍힌 줄을 글 길이만큼 보여 준 뒤 넘긴다. 숨긴 동안은 못 읽으므로 기다린다
+# (기록 창이 열린 동안은 게임이 멈춰 이 함수도 돌지 않는다)
+func _process(delta: float) -> void:
+	if not _auto or _ui_hidden or _bubble == null or _bubble.is_typing():
+		return
+	_auto_shown += delta
+	if _auto_shown >= auto_delay + auto_delay_per_char * _history[-1]["text"].length():
+		advance()
 
 ## 말풍선이 떠 있으면 true (입력 대기 중)
 func is_waiting() -> bool:
@@ -93,7 +120,10 @@ func _speak(key: String) -> void:
 	last_anchor = _anchor_of(speaker_id)
 	_bubble = bubble_scene.instantiate() as SpeechBubble
 	_layer.add_child(_bubble)
-	_bubble.show_line(speaker_name, line_text(key), portrait, last_anchor)
+	var text := line_text(key)
+	_bubble.show_line(speaker_name, text, portrait, last_anchor)
+	_history.append({"name": speaker_name, "text": text})
+	_auto_shown = 0.0
 	_waiting = true
 	# 즉시 호출 콜백 안에서 pause 하면 트랙 캐시가 비워져 뒤 트랙 처리에서 엔진이 죽는다 → 콜백이 끝난 뒤에 멈춘다.
 	# 그 사이 한 프레임 더 흘러도 _waiting 이라 새 say 는 줄을 서고, 끝 신호는 _anim_done 이 받는다.
@@ -130,10 +160,52 @@ func advance() -> void:
 	else:
 		_player.play()
 
+## 자동 진행을 켜거나 끈다. 켜면 지금 줄부터 시간을 새로 잰다.
+func set_auto(on: bool) -> void:
+	_auto = on
+	_auto_shown = 0.0
+
+## 자동 진행이 켜져 있으면 true.
+func is_auto() -> bool:
+	return _auto
+
+## 말풍선과 버튼을 감추거나(그림만 보기) 다시 보인다.
+func set_ui_hidden(on: bool) -> void:
+	_ui_hidden = on
+	_layer.visible = not on
+	_auto_shown = 0.0
+	if _controls:
+		_controls.set_bar_visible(not on)
+
+## 말풍선과 버튼을 감춘 상태면 true.
+func is_ui_hidden() -> bool:
+	return _ui_hidden
+
+## 지금까지 나온 대사 (말한 순서, {"name": 이름, "text": 대사}).
+func history() -> Array[Dictionary]:
+	return _history
+
+## 남은 대사와 움직임을 건너뛰고 컷신을 바로 끝낸다.
+func skip() -> void:
+	_queue.clear()
+	_close_bubble()
+	_waiting = false
+	_player.pause()
+	_finish()
+
+func _on_log_pressed() -> void:
+	_controls.open_log(_history)
+
 func _unhandled_input(event: InputEvent) -> void:
+	var click: bool = event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
+	# 숨긴 상태의 첫 입력은 화면을 되돌리기만 하고 대사는 넘기지 않는다
+	if _ui_hidden:
+		if click or (event is InputEventKey and event.pressed):
+			set_ui_hidden(false)
+			get_viewport().set_input_as_handled()
+		return
 	if _bubble == null:
 		return
-	var click: bool = event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
 	if click or event.is_action_pressed("ui_accept"):
 		advance()
 		get_viewport().set_input_as_handled()
