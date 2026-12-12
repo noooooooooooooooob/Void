@@ -230,11 +230,20 @@ func _close_bubble() -> void:
 		_bubble.queue_free()
 		_bubble = null
 
-# 화자 배우의 머리 위. 배우가 없으면 경고 + 화면 위 가운데
+# 화자 배우의 머리 위. 같은 화자가 여럿이면 보이는 배우가 먼저 (배경 그림에 그려진 인물용 배우가 따로 있을 수 있음).
+# 배우가 없으면 경고 + 화면 위 가운데
 func _anchor_of(speaker_id: String) -> Vector2:
+	var hidden: CutsceneActor = null
 	for node in find_children("*", "CutsceneActor", true, false):
-		if (node as CutsceneActor).speaker_id == speaker_id:
-			return (node as CutsceneActor).head_screen_position()
+		var actor := node as CutsceneActor
+		if actor.speaker_id != speaker_id:
+			continue
+		if actor.is_visible_in_tree():
+			return actor.head_screen_position()
+		if hidden == null:
+			hidden = actor
+	if hidden:
+		return hidden.head_screen_position()
 	_warn("화자 %s 의 배우(CutsceneActor)가 없음" % speaker_id)
 	return Vector2(get_viewport_rect().size.x * 0.5, 120.0)
 

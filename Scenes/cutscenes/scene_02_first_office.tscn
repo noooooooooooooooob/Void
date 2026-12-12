@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://c78ka4xbich7h"]
 
 [ext_resource type="Script" uid="uid://einv3dskxp4y" path="res://Scripts/cutscenes/cutscene.gd" id="1_nqr8p"]
-[ext_resource type="Texture2D" uid="uid://b1umjcil7ibb0" path="res://Art/backgrounds/battle/twilight_industrial_rift.png" id="2_xi771"]
-[ext_resource type="Texture2D" uid="uid://pqj77s5s1fqm" path="res://Art/backgrounds/screens/office.png" id="3_n401t"]
+[ext_resource type="Texture2D" uid="uid://bo62yw6lg2req" path="res://Art/backgrounds/cutscenes/first_office_street.png" id="2_n401t"]
+[ext_resource type="Texture2D" uid="uid://cv5u5vsn2pdop" path="res://Art/backgrounds/cutscenes/first_office_inside.png" id="4_26sla"]
 [ext_resource type="Script" uid="uid://dj6ahpsm1daac" path="res://Scripts/cutscenes/cutscene_actor.gd" id="4_p4qjf"]
+[ext_resource type="Texture2D" uid="uid://bfgwug6ujfl6c" path="res://Art/backgrounds/cutscenes/first_office_attic.png" id="5_05uxm"]
 [ext_resource type="SpriteFrames" uid="uid://nkvpw0pr645q" path="res://entities/units/kasper_holt_frames.tres" id="5_26sla"]
 [ext_resource type="SpriteFrames" uid="uid://vspoagxgjoob" path="res://entities/units/wes_brandt_frames.tres" id="6_05uxm"]
 [ext_resource type="SpriteFrames" uid="uid://buujt2oh7xoy1" path="res://entities/units/ines_halver_frames.tres" id="7_w7paj"]
@@ -249,6 +250,18 @@ tracks/14/keys = {
 "method": &"say"
 }]
 }
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Actors/Hero:visible")
+tracks/15/interp = 0
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 5.02),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [false, true]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_xi771"]
 _data = {
@@ -264,80 +277,32 @@ next_scene = "res://Scenes/ui/office_screen/office_screen.tscn"
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
-texture = ExtResource("2_xi771")
+texture = ExtResource("2_n401t")
 expand_mode = 1
+
+[node name="PaintedHero" type="Node2D" parent="Outside" unique_id=1428628092]
+position = Vector2(627, 1008)
+script = ExtResource("4_p4qjf")
+speaker_id = "hero"
+bubble_offset = Vector2(0, -290)
 
 [node name="Office" type="TextureRect" parent="." unique_id=1049960393]
 visible = false
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
-texture = ExtResource("3_n401t")
+texture = ExtResource("4_26sla")
 expand_mode = 1
 
 [node name="Room" type="Node2D" parent="." unique_id=1832468124]
 visible = false
 
-[node name="Wall" type="ColorRect" parent="Room" unique_id=222206087]
-offset_right = 1920.0
-offset_bottom = 700.0
-mouse_filter = 2
-color = Color(0.23137255, 0.1882353, 0.16078432, 1)
-
-[node name="Floor" type="ColorRect" parent="Room" unique_id=173295967]
-offset_top = 700.0
+[node name="Attic" type="TextureRect" parent="Room" unique_id=470164090]
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
-color = Color(0.3019608, 0.21960784, 0.14901961, 1)
-
-[node name="WindowFrame" type="ColorRect" parent="Room" unique_id=2119374396]
-offset_left = 1180.0
-offset_top = 170.0
-offset_right = 1440.0
-offset_bottom = 450.0
-mouse_filter = 2
-color = Color(0.14117648, 0.105882354, 0.08627451, 1)
-
-[node name="WindowGlass" type="ColorRect" parent="Room" unique_id=741333596]
-offset_left = 1196.0
-offset_top = 186.0
-offset_right = 1424.0
-offset_bottom = 434.0
-mouse_filter = 2
-color = Color(0.70980394, 0.4627451, 0.2901961, 1)
-
-[node name="BedFrame" type="ColorRect" parent="Room" unique_id=1512874313]
-offset_left = 1400.0
-offset_top = 640.0
-offset_right = 1820.0
-offset_bottom = 790.0
-mouse_filter = 2
-color = Color(0.16862746, 0.11372549, 0.078431375, 1)
-
-[node name="Mattress" type="ColorRect" parent="Room" unique_id=790471002]
-offset_left = 1410.0
-offset_top = 600.0
-offset_right = 1810.0
-offset_bottom = 680.0
-mouse_filter = 2
-color = Color(0.56078434, 0.5411765, 0.5019608, 1)
-
-[node name="Pillow" type="ColorRect" parent="Room" unique_id=1491778709]
-offset_left = 1690.0
-offset_top = 580.0
-offset_right = 1800.0
-offset_bottom = 620.0
-mouse_filter = 2
-color = Color(0.7882353, 0.76862746, 0.72156864, 1)
-
-[node name="Crate" type="ColorRect" parent="Room" unique_id=1520991912]
-offset_left = 110.0
-offset_top = 610.0
-offset_right = 300.0
-offset_bottom = 780.0
-mouse_filter = 2
-color = Color(0.41960785, 0.2901961, 0.17254902, 1)
+texture = ExtResource("5_05uxm")
+expand_mode = 1
 
 [node name="Actors" type="Node2D" parent="." unique_id=2117698791]
 

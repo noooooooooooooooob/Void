@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cejqmpnjj5vjm"]
 
 [ext_resource type="Script" uid="uid://einv3dskxp4y" path="res://Scripts/cutscenes/cutscene.gd" id="1_tv27g"]
+[ext_resource type="Texture2D" uid="uid://vg61ygfft604" path="res://Art/backgrounds/cutscenes/train_carriage.png" id="2_7ifk2"]
 [ext_resource type="Script" uid="uid://dj6ahpsm1daac" path="res://Scripts/cutscenes/cutscene_actor.gd" id="2_l4ugk"]
 [ext_resource type="SpriteFrames" uid="uid://bx6g0f6d0byko" path="res://entities/units/protagonist_frames.tres" id="3_7ifk2"]
 [ext_resource type="SpriteFrames" uid="uid://buujt2oh7xoy1" path="res://entities/units/ines_halver_frames.tres" id="4_aqvrs"]
@@ -112,82 +113,12 @@ next_scene = "res://Scenes/ui/office_screen/office_screen.tscn"
 
 [node name="Train" type="Node2D" parent="." unique_id=1914848364]
 
-[node name="Wall" type="ColorRect" parent="Train" unique_id=1637268521]
-offset_right = 1920.0
-offset_bottom = 760.0
-mouse_filter = 2
-color = Color(0.2901961, 0.18431373, 0.13333334, 1)
-
-[node name="Floor" type="ColorRect" parent="Train" unique_id=1716015207]
-offset_top = 760.0
+[node name="Carriage" type="TextureRect" parent="Train" unique_id=448641232]
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
-color = Color(0.18039216, 0.12156863, 0.09803922, 1)
-
-[node name="Window1" type="ColorRect" parent="Train" unique_id=121466744]
-offset_left = 140.0
-offset_top = 180.0
-offset_right = 600.0
-offset_bottom = 480.0
-mouse_filter = 2
-color = Color(0.56078434, 0.6392157, 0.6784314, 1)
-
-[node name="Hills" type="ColorRect" parent="Train/Window1" unique_id=757166386]
-layout_mode = 0
-offset_top = 200.0
-offset_right = 460.0
-offset_bottom = 300.0
-mouse_filter = 2
-color = Color(0.3372549, 0.4, 0.30980393, 1)
-
-[node name="SeatLeft" type="ColorRect" parent="Train" unique_id=271544013]
-offset_left = 330.0
-offset_top = 580.0
-offset_right = 890.0
-offset_bottom = 810.0
-mouse_filter = 2
-color = Color(0.41960785, 0.16862746, 0.16862746, 1)
-
-[node name="SeatRight" type="ColorRect" parent="Train" unique_id=1636233033]
-offset_left = 1030.0
-offset_top = 580.0
-offset_right = 1590.0
-offset_bottom = 810.0
-mouse_filter = 2
-color = Color(0.41960785, 0.16862746, 0.16862746, 1)
-
-[node name="Window2" type="ColorRect" parent="Train" unique_id=1631779687]
-offset_left = 730.0
-offset_top = 180.0
-offset_right = 1190.0
-offset_bottom = 480.0
-mouse_filter = 2
-color = Color(0.56078434, 0.6392157, 0.6784314, 1)
-
-[node name="Hills" type="ColorRect" parent="Train/Window2" unique_id=1704639038]
-layout_mode = 0
-offset_top = 200.0
-offset_right = 460.0
-offset_bottom = 300.0
-mouse_filter = 2
-color = Color(0.3372549, 0.4, 0.30980393, 1)
-
-[node name="Window3" type="ColorRect" parent="Train" unique_id=1131812262]
-offset_left = 1320.0
-offset_top = 180.0
-offset_right = 1780.0
-offset_bottom = 480.0
-mouse_filter = 2
-color = Color(0.56078434, 0.6392157, 0.6784314, 1)
-
-[node name="Hills" type="ColorRect" parent="Train/Window3" unique_id=657576020]
-layout_mode = 0
-offset_top = 200.0
-offset_right = 460.0
-offset_bottom = 300.0
-mouse_filter = 2
-color = Color(0.3372549, 0.4, 0.30980393, 1)
+texture = ExtResource("2_7ifk2")
+expand_mode = 1
 
 [node name="Trolley" type="Node2D" parent="." unique_id=1313369711]
 position = Vector2(2100, 840)

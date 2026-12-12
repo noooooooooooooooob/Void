@@ -2,10 +2,17 @@
 
 [ext_resource type="Script" uid="uid://einv3dskxp4y" path="res://Scripts/cutscenes/cutscene.gd" id="1_56b81"]
 [ext_resource type="Script" uid="uid://dj6ahpsm1daac" path="res://Scripts/cutscenes/cutscene_actor.gd" id="2_32tag"]
+[ext_resource type="Texture2D" uid="uid://cq4j58u53e86u" path="res://Art/backgrounds/cutscenes/orphanage_dormitory.png" id="2_y2x2o"]
 [ext_resource type="SpriteFrames" uid="uid://beit5ksqp3gn1" path="res://entities/units/serian_frames.tres" id="3_wv8nq"]
 [ext_resource type="SpriteFrames" uid="uid://bx6g0f6d0byko" path="res://entities/units/protagonist_frames.tres" id="4_pr5ua"]
 [ext_resource type="SpriteFrames" uid="uid://vspoagxgjoob" path="res://entities/units/wes_brandt_frames.tres" id="5_y2x2o"]
 [ext_resource type="PackedScene" uid="uid://dkpo6odapetvu" path="res://Scenes/ui/cutscene_controls/cutscene_controls.tscn" id="6_32tag"]
+[ext_resource type="Texture2D" uid="uid://buklwqlmrniqq" path="res://Art/backgrounds/cutscenes/orphanage_night.png" id="7_rs2r7"]
+[ext_resource type="Shader" uid="uid://bkpku5k35h1d0" path="res://Scripts/cutscenes/window_light.gdshader" id="8_34wiy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ujxin"]
+shader = ExtResource("8_34wiy")
+shader_parameter/art = ExtResource("7_rs2r7")
 
 [sub_resource type="Animation" id="Animation_rs2r7"]
 length = 19.5
@@ -207,112 +214,12 @@ next_scene = "res://Scenes/ui/office_screen/office_screen.tscn"
 
 [node name="Room" type="Node2D" parent="." unique_id=1135378881]
 
-[node name="Wall" type="ColorRect" parent="Room" unique_id=23291556]
-offset_right = 1920.0
-offset_bottom = 700.0
-mouse_filter = 2
-color = Color(0.13, 0.12, 0.2, 1)
-
-[node name="Floor" type="ColorRect" parent="Room" unique_id=371838577]
-offset_top = 700.0
+[node name="Dormitory" type="TextureRect" parent="Room" unique_id=1681575603]
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
-color = Color(0.22, 0.16, 0.14, 1)
-
-[node name="WindowFrame" type="ColorRect" parent="Room" unique_id=1854090789]
-offset_left = 810.0
-offset_top = 150.0
-offset_right = 1110.0
-offset_bottom = 470.0
-mouse_filter = 2
-color = Color(0.07, 0.07, 0.11, 1)
-
-[node name="WindowGlass" type="ColorRect" parent="Room" unique_id=2140544804]
-offset_left = 826.0
-offset_top = 166.0
-offset_right = 1094.0
-offset_bottom = 454.0
-mouse_filter = 2
-color = Color(0.1, 0.14, 0.28, 1)
-
-[node name="Bed1" type="Node2D" parent="Room" unique_id=758186947]
-position = Vector2(100, 560)
-
-[node name="Frame" type="ColorRect" parent="Room/Bed1" unique_id=834448812]
-offset_top = 80.0
-offset_right = 400.0
-offset_bottom = 230.0
-mouse_filter = 2
-color = Color(0.3, 0.2, 0.14, 1)
-
-[node name="Mattress" type="ColorRect" parent="Room/Bed1" unique_id=1420797951]
-offset_left = 10.0
-offset_top = 40.0
-offset_right = 390.0
-offset_bottom = 120.0
-mouse_filter = 2
-color = Color(0.45, 0.45, 0.55, 1)
-
-[node name="Pillow" type="ColorRect" parent="Room/Bed1" unique_id=737923368]
-offset_left = 20.0
-offset_top = 20.0
-offset_right = 130.0
-offset_bottom = 60.0
-mouse_filter = 2
-color = Color(0.75, 0.75, 0.8, 1)
-
-[node name="Bed2" type="Node2D" parent="Room" unique_id=99602589]
-position = Vector2(760, 560)
-
-[node name="Frame" type="ColorRect" parent="Room/Bed2" unique_id=1539193565]
-offset_top = 80.0
-offset_right = 400.0
-offset_bottom = 230.0
-mouse_filter = 2
-color = Color(0.3, 0.2, 0.14, 1)
-
-[node name="Mattress" type="ColorRect" parent="Room/Bed2" unique_id=1560437266]
-offset_left = 10.0
-offset_top = 40.0
-offset_right = 390.0
-offset_bottom = 120.0
-mouse_filter = 2
-color = Color(0.45, 0.45, 0.55, 1)
-
-[node name="Pillow" type="ColorRect" parent="Room/Bed2" unique_id=1702662682]
-offset_left = 20.0
-offset_top = 20.0
-offset_right = 130.0
-offset_bottom = 60.0
-mouse_filter = 2
-color = Color(0.75, 0.75, 0.8, 1)
-
-[node name="Bed3" type="Node2D" parent="Room" unique_id=1780556522]
-position = Vector2(1420, 560)
-
-[node name="Frame" type="ColorRect" parent="Room/Bed3" unique_id=1187677254]
-offset_top = 80.0
-offset_right = 400.0
-offset_bottom = 230.0
-mouse_filter = 2
-color = Color(0.3, 0.2, 0.14, 1)
-
-[node name="Mattress" type="ColorRect" parent="Room/Bed3" unique_id=757653201]
-offset_left = 10.0
-offset_top = 40.0
-offset_right = 390.0
-offset_bottom = 120.0
-mouse_filter = 2
-color = Color(0.45, 0.45, 0.55, 1)
-
-[node name="Pillow" type="ColorRect" parent="Room/Bed3" unique_id=1222376322]
-offset_left = 20.0
-offset_top = 20.0
-offset_right = 130.0
-offset_bottom = 60.0
-mouse_filter = 2
-color = Color(0.75, 0.75, 0.8, 1)
+texture = ExtResource("2_y2x2o")
+expand_mode = 1
 
 [node name="Actors" type="Node2D" parent="." unique_id=1868101143]
 
@@ -378,120 +285,21 @@ anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.05, 0.07, 0.16, 1)
 
-[node name="Building" type="ColorRect" parent="Illustration/Canvas" unique_id=1000429413]
+[node name="Night" type="TextureRect" parent="Illustration/Canvas" unique_id=691150752]
 layout_mode = 0
-offset_left = 420.0
-offset_top = 220.0
-offset_right = 1500.0
+offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
-color = Color(0.15, 0.13, 0.19, 1)
-
-[node name="Dark_0_0" type="ColorRect" parent="Illustration/Canvas" unique_id=1826654153]
-layout_mode = 0
-offset_left = 520.0
-offset_top = 320.0
-offset_right = 670.0
-offset_bottom = 470.0
-mouse_filter = 2
-color = Color(0.07, 0.07, 0.11, 1)
-
-[node name="Dark_0_1" type="ColorRect" parent="Illustration/Canvas" unique_id=1147052900]
-layout_mode = 0
-offset_left = 770.0
-offset_top = 320.0
-offset_right = 920.0
-offset_bottom = 470.0
-mouse_filter = 2
-color = Color(0.07, 0.07, 0.11, 1)
-
-[node name="Dark_0_2" type="ColorRect" parent="Illustration/Canvas" unique_id=670104467]
-layout_mode = 0
-offset_left = 1020.0
-offset_top = 320.0
-offset_right = 1170.0
-offset_bottom = 470.0
-mouse_filter = 2
-color = Color(0.07, 0.07, 0.11, 1)
-
-[node name="Dark_0_3" type="ColorRect" parent="Illustration/Canvas" unique_id=1452757612]
-layout_mode = 0
-offset_left = 1270.0
-offset_top = 320.0
-offset_right = 1420.0
-offset_bottom = 470.0
-mouse_filter = 2
-color = Color(0.07, 0.07, 0.11, 1)
-
-[node name="Dark_1_0" type="ColorRect" parent="Illustration/Canvas" unique_id=31913415]
-layout_mode = 0
-offset_left = 520.0
-offset_top = 550.0
-offset_right = 670.0
-offset_bottom = 700.0
-mouse_filter = 2
-color = Color(0.07, 0.07, 0.11, 1)
-
-[node name="Dark_1_1" type="ColorRect" parent="Illustration/Canvas" unique_id=377032870]
-layout_mode = 0
-offset_left = 770.0
-offset_top = 550.0
-offset_right = 920.0
-offset_bottom = 700.0
-mouse_filter = 2
-color = Color(0.07, 0.07, 0.11, 1)
-
-[node name="Dark_1_3" type="ColorRect" parent="Illustration/Canvas" unique_id=529434177]
-layout_mode = 0
-offset_left = 1270.0
-offset_top = 550.0
-offset_right = 1420.0
-offset_bottom = 700.0
-mouse_filter = 2
-color = Color(0.07, 0.07, 0.11, 1)
-
-[node name="Dark_2_0" type="ColorRect" parent="Illustration/Canvas" unique_id=1407782219]
-layout_mode = 0
-offset_left = 520.0
-offset_top = 780.0
-offset_right = 670.0
-offset_bottom = 930.0
-mouse_filter = 2
-color = Color(0.07, 0.07, 0.11, 1)
-
-[node name="Dark_2_1" type="ColorRect" parent="Illustration/Canvas" unique_id=2122537997]
-layout_mode = 0
-offset_left = 770.0
-offset_top = 780.0
-offset_right = 920.0
-offset_bottom = 930.0
-mouse_filter = 2
-color = Color(0.07, 0.07, 0.11, 1)
-
-[node name="Dark_2_2" type="ColorRect" parent="Illustration/Canvas" unique_id=1922471263]
-layout_mode = 0
-offset_left = 1020.0
-offset_top = 780.0
-offset_right = 1170.0
-offset_bottom = 930.0
-mouse_filter = 2
-color = Color(0.07, 0.07, 0.11, 1)
-
-[node name="Dark_2_3" type="ColorRect" parent="Illustration/Canvas" unique_id=188975785]
-layout_mode = 0
-offset_left = 1270.0
-offset_top = 780.0
-offset_right = 1420.0
-offset_bottom = 930.0
-mouse_filter = 2
-color = Color(0.07, 0.07, 0.11, 1)
+texture = ExtResource("7_rs2r7")
+expand_mode = 1
 
 [node name="LitWindow" type="ColorRect" parent="Illustration/Canvas" unique_id=1806280494]
+material = SubResource("ShaderMaterial_ujxin")
 layout_mode = 0
-offset_left = 1020.0
-offset_top = 550.0
-offset_right = 1170.0
-offset_bottom = 700.0
+offset_left = 1427.4
+offset_top = 496.9
+offset_right = 1583.6
+offset_bottom = 708.1
 mouse_filter = 2
 color = Color(1, 0.85, 0.45, 1)
 

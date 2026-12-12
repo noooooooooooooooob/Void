@@ -311,3 +311,14 @@ func test_skip_finishes_once_and_drops_queued_lines() -> void:
 	assert_false(_cs.is_waiting())
 	assert_null(_bubble())
 	assert_false(_cs.get_node("%AnimationPlayer").is_playing())
+
+# 같은 화자의 배우가 둘이면 보이는 쪽 머리 위에 (배경에 그려진 인물용 배우)
+func test_visible_actor_wins_over_hidden_one() -> void:
+	_build()
+	var other := CutsceneActor.new()
+	other.speaker_id = "kid_a"
+	other.position = Vector2(800, 600)
+	_cs.add_child(other)
+	_actor.hide()
+	_cs.say("L1")
+	assert_almost_eq(_cs.last_anchor, other.head_screen_position(), Vector2(0.5, 0.5))
