@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://2kkqd2ox6q7q"]
+
+[ext_resource type="Texture2D" uid="uid://sj057f41ryue" path="res://Art/ui/requests/card_plate.svg" id="1_3mjvv"]
+[ext_resource type="Script" uid="uid://ce1meys5d3cyk" path="res://Scripts/ui/story_row.gd" id="1_pj2q2"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aldcm"]
+texture = ExtResource("1_3mjvv")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gkcji"]
+texture = ExtResource("1_3mjvv")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+modulate_color = Color(0.88, 0.86, 0.82, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jd7dx"]
+texture = ExtResource("1_3mjvv")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+modulate_color = Color(1.12, 1.1, 1.02, 1)
+
+[node name="StoryRow" type="Button" unique_id=2119926156]
+custom_minimum_size = Vector2(521, 84)
+size_flags_horizontal = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"GhostButton"
+theme_override_styles/normal = SubResource("StyleBoxTexture_aldcm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_gkcji")
+theme_override_styles/hover = SubResource("StyleBoxTexture_jd7dx")
+script = ExtResource("1_pj2q2")
+
+[node name="Number" type="Label" parent="." unique_id=694744539]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_right = 88.0
+offset_bottom = 84.0
+theme_type_variation = &"MonoNumber"
+theme_override_colors/font_color = Color(0.494, 0.165, 0.118, 1)
+theme_override_font_sizes/font_size = 18
+text = "01"
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="." unique_id=1558909663]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 96.0
+offset_right = 496.0
+offset_bottom = 84.0
+theme_type_variation = &"TitleKo"
+theme_override_font_sizes/font_size = 24
+vertical_alignment = 1

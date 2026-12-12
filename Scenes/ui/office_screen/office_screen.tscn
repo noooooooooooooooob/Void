@@ -12,6 +12,7 @@
 [ext_resource type="FontFile" uid="uid://c4325xmxdye0y" path="res://Art/fonts/ibm_plex_mono/ibm_plex_mono_semibold.ttf" id="6_mpcxj"]
 [ext_resource type="FontVariation" uid="uid://csicnbyuchdyq" path="res://Art/fonts/cormorant_garamond/cormorant_garamond_semibold_italic.tres" id="7_h6aq4"]
 [ext_resource type="PackedScene" uid="uid://3infvfg4a5l6" path="res://Scenes/ui/office_screen/void_map.tscn" id="7_ldpts"]
+[ext_resource type="PackedScene" uid="uid://cw5i1ejrw2l0e" path="res://Scenes/ui/office_screen/story_list.tscn" id="8_ggube"]
 [ext_resource type="Texture2D" uid="uid://cupijw6mpvqpn" path="res://Art/ui/office/funds_plate.svg" id="8_ndi68"]
 [ext_resource type="Texture2D" uid="uid://b86fgsd2k1mqk" path="res://Art/ui/office/funds_diamond.svg" id="9_fm2cq"]
 [ext_resource type="FontFile" uid="uid://cc8dsa111yanu" path="res://Art/fonts/gowun_batang/gowun_batang_bold.ttf" id="9_nnimy"]
@@ -174,6 +175,15 @@ number = 7
 title_key = "UI_OFFICE_MENU_JOURNAL"
 subtitle = "Journal"
 path_label = "BUREAU   /   JOURNAL"
+show_placeholder = false
+
+[node name="StoryList" parent="Panels/Journal" unique_id=340290682 instance=ExtResource("8_ggube")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 48.0
+offset_top = 168.0
+offset_right = 1352.0
+offset_bottom = 452.0
 
 [node name="SideRail" type="Control" parent="." unique_id=811740938]
 anchors_preset = 0

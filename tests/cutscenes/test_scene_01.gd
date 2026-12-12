@@ -24,7 +24,7 @@ func test_scene_opens() -> void:
 	var cs := (load(SCENE) as PackedScene).instantiate() as Cutscene
 	assert_not_null(cs)
 	assert_eq(cs.dialogue_csv, "res://dialogue/scene_01.csv")
-	assert_eq(cs.next_scene, "res://Scenes/cutscenes/scene_02_first_office.tscn")
+	assert_eq(cs.next_scene, "res://Scenes/ui/office_screen/office_screen.tscn")
 	assert_true(FileAccess.file_exists(cs.next_scene))
 	cs.free()
 

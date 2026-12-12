@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cw5i1ejrw2l0e"]
+
+[ext_resource type="Script" uid="uid://c62e6m5c5sjb5" path="res://Scripts/ui/story_list.gd" id="1_ei7b3"]
+[ext_resource type="PackedScene" uid="uid://2kkqd2ox6q7q" path="res://Scenes/ui/office_screen/story_row.tscn" id="2_3sqmc"]
+
+[node name="StoryList" type="VBoxContainer" unique_id=340290682]
+custom_minimum_size = Vector2(1304, 0)
+theme_override_constants/separation = 16
+script = ExtResource("1_ei7b3")
+
+[node name="Story01" parent="." unique_id=2119926156 instance=ExtResource("2_3sqmc")]
+layout_mode = 2
+title_key = "UI_STORY_01"
+cutscene = "res://Scenes/cutscenes/scene_01_orphanage.tscn"
+
+[node name="Story02" parent="." unique_id=1829262906 instance=ExtResource("2_3sqmc")]
+layout_mode = 2
+number = 2
+title_key = "UI_STORY_02"
+cutscene = "res://Scenes/cutscenes/scene_02_first_office.tscn"
+
+[node name="Story03" parent="." unique_id=520320395 instance=ExtResource("2_3sqmc")]
+layout_mode = 2
+number = 3
+title_key = "UI_STORY_03"
+cutscene = "res://Scenes/cutscenes/scene_03_train.tscn"

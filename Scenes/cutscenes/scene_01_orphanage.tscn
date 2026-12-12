@@ -202,7 +202,7 @@ _data = {
 [node name="Scene01Orphanage" type="Node2D" unique_id=790127816]
 script = ExtResource("1_56b81")
 dialogue_csv = "res://dialogue/scene_01.csv"
-next_scene = "res://Scenes/cutscenes/scene_02_first_office.tscn"
+next_scene = "res://Scenes/ui/office_screen/office_screen.tscn"
 
 [node name="Room" type="Node2D" parent="." unique_id=1135378881]
 

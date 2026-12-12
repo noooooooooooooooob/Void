@@ -257,7 +257,7 @@ _data = {
 [node name="Scene02FirstOffice" type="Node2D" unique_id=714338420]
 script = ExtResource("1_nqr8p")
 dialogue_csv = "res://dialogue/scene_02.csv"
-next_scene = "res://Scenes/cutscenes/scene_03_train.tscn"
+next_scene = "res://Scenes/ui/office_screen/office_screen.tscn"
 
 [node name="Outside" type="TextureRect" parent="." unique_id=390076308]
 offset_right = 1920.0

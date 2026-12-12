@@ -1,9 +1,9 @@
 extends GutTest
 # 튜토리얼 씬 2(첫 사무소)·씬 3(기차): 대사가 표·타임라인에 순서대로 다 있고, 화자마다 배우·SpeakerData 가 있고,
-# 씬 1 → 2 → 3 → 사무소로 이어지고, {player_name} 이 이름으로 바뀐다.
+# 끝나면 (다음 씬이 아니라) 사무소로 돌아가고, {player_name} 이 이름으로 바뀐다.
 
 const SCENES := [
-	["res://Scenes/cutscenes/scene_02_first_office.tscn", "S02", 19, "res://Scenes/cutscenes/scene_03_train.tscn"],
+	["res://Scenes/cutscenes/scene_02_first_office.tscn", "S02", 19, "res://Scenes/ui/office_screen/office_screen.tscn"],
 	["res://Scenes/cutscenes/scene_03_train.tscn", "S03", 14, "res://Scenes/ui/office_screen/office_screen.tscn"],
 ]
 
