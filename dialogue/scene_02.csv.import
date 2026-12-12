@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://caee73uaggper"
+
+[deps]
+
+files=["res://dialogue/scene_02.ko.translation", "res://dialogue/scene_02.en.translation"]
+
+source_file="res://dialogue/scene_02.csv"
+dest_files=["res://dialogue/scene_02.ko.translation", "res://dialogue/scene_02.en.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

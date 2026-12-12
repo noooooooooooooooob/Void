@@ -1,0 +1,20 @@
+keys,_speaker,_expression,_memo,ko,en
+S02_001,hero,neutral,독백,"홀트와 브랜트 사무소. 교육원의 사무소 연계 프로그램을 통해 배정받은 곳이다. 장학금 덕분에 교육원에 들어갔지만, 어렸을 때부터 교육을 받아온 아이들을 따라잡기 쉽지 않았다. 결국 졸업 성적도 그저 그랬고..","Holt and Brandt. The academy placed me here. I got in on a scholarship, but some of the others had been studying since they were little. I had a hard time keeping up. My final marks were nothing special, either…"
+S02_002,hero,worried,,"...생각했던 것과는 좀 다르네. 뭐, 일단 들어가 볼까?","…It’s a bit different from what I pictured. Well, might as well go in."
+S02_003,hero,smile,,안녕하세요? 이번에 새로 들어오게 된 {player_name}입니다.,Hello? I’m {player_name}. I’m starting here today.
+S02_004,brandt,happy,,"오, 왔구나! 웨스 브랜트다. 여긴 홀트, 그리고 이네스야.","Oh, there you are! Wes Brandt. That’s Holt, and this is Ines."
+S02_005,holt,worried,,캐스퍼 홀트다. 보다시피 우리 사정이 별로 좋지 않아서 말이야. 환영회는 다음으로 미뤄야겠어.,"Casper Holt. As you can see, money’s a little tight. I’m afraid the welcome party will have to wait."
+S02_006,brandt,smile,,그건 내일 의뢰만 잘 끝내면 되지!,Only till tomorrow if the job goes well!
+S02_007,hero,surprised,,내일이요? 저도 같이 가는 건가요?,Tomorrow? Am I going too?
+S02_008,brandt,neutral,,당연하지! 너도 이제 정화자잖아.,Of course! You’re a Purifier now.
+S02_009,brandt,smile,,돈만 받고 놀고 먹을 생각은 아니겠지?,"You didn’t think we’d pay you to sit around all day, did you?"
+S02_010,ines,neutral,,"소장님, 그럼 제가 사무소 좀 안내해 줄게요.","I’ll show him around, sir."
+S02_011,holt,smile,,"그래, 부탁한다.","Thanks, Ines."
+S02_012,ines,smile,,난 이네스야. 일단 짐부터 내려놓고 오자.,"I’m Ines. Come on, let’s get rid of that bag first."
+S02_013,ines,neutral,,여기서 지내면 돼. 어제 창고에 있던 물건들은 다 치워 놨어.,You’ll be up here. We cleared out all the stuff we had in storage yesterday.
+S02_014,hero,surprised,,저 혼자 쓰는 방이에요?,I get a room to myself?
+S02_015,ines,worried,,응. 좀 좁지?,"Yeah. A bit cramped, isn’t it?"
+S02_016,hero,happy,,아니요! 충분해요.,No! It’s plenty big.
+S02_017,ines,smile,,그래? 그럼 짐 풀고 내려와. 사무소도 둘러보고 내일 가져갈 장비도 챙겨야 하니까.,Good. Come down when you’ve unpacked. I’ll show you the rest of the place and we’ll get our gear ready for tomorrow.
+S02_018,hero,happy,,내일 가는 공허는 어떤 곳이에요?,What’s it like? The Void we’re going to tomorrow?
+S02_019,ines,smile,,어차피 내일 기차타고 가면서 충분히 시간이 있을거야. 그때 알려 줄게.,We’ll have plenty of time on the train. I’ll tell you then.

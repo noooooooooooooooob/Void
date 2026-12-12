@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="SpeakerData" format=3 uid="uid://bpcuoqrmlr6km"]
+
+[ext_resource type="Script" uid="uid://b1xst0thobijb" path="res://Scripts/cutscenes/speaker_data.gd" id="1_34n2m"]
+
+[resource]
+script = ExtResource("1_34n2m")
+id = "holt"
+name_key = "NAME_HOLT"

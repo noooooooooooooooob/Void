@@ -157,12 +157,15 @@
 
 ### 컷신·대사 (2026-12-11, 설계 `docs/superpowers/specs/2026-12-11-cutscene-dialogue-design.md`)
 - **대사 표** `dialogue/<이름>.csv`, 열 = `keys,_speaker,_expression,_memo,ko,en`. `_` 로 시작하는 열은 Godot 번역이 무시하고 우리 표 읽기(`DialogueTable`)가 씀 (말하는 사람 id·표정·메모). 이름은 `dialogue/names.csv` (`NAME_HERO` 등)
-- 새 CSV 는 가져오기 후 생긴 `.translation` 을 project.godot 번역 목록(`internationalization/locale/translations`)에 등록. **en 열이 비어 있으면 Godot 이 `.en.translation` 을 만들지 않음** — 영어를 채운 뒤 다시 가져오기 하고 en 파일도 등록 (씬 1 은 지금 ko 만 등록)
+- 새 CSV 는 가져오기 후 생긴 `.translation` 을 project.godot 번역 목록(`internationalization/locale/translations`)에 등록. **en 열이 비어 있으면 Godot 이 `.en.translation` 을 만들지 않음** — 영어를 채운 뒤 다시 가져오기 하고 en 파일도 등록
 - 언어: `ko`·`en` (`GameSettings.LANGUAGES`, `GameSettings.locale` 저장 `user://settings.cfg` [language]). 번역이 비면 **fallback ko**, 칸이 비면 경고(`Cutscene.last_warning`). 언어 줄은 **타이틀 설정 창에만** (`SettingsPanel.show_language`, 사무소·전투 설정엔 없음)
 - **컷신 씬 만드는 법** (`Scripts/cutscenes/`): 루트 `Cutscene`(`dialogue_csv`·`next_scene`) / 배우 `CutsceneActor`(`speaker_id`·`bubble_offset` 기본 (0, −150)) / `%AnimationPlayer` 의 애니메이션 `play` / `%BubbleLayer`(CanvasLayer) / `play` 에 Call Method 트랙 `say(키)`. 트랙 순서는 상관없음 (재생기가 멈춤을 다음 프레임으로 미루고, 같은 프레임의 say 는 줄 세움). 끝나면 `finished` → `next_scene`
 - **SpeakerData** `dialogue/speakers/<id>.tres` (`name_key`·`portraits`): portraits 가 비면 일반 말풍선, 있으면 일러스트 말풍선(표정 키로 고름)
 - **말풍선** (`Scenes/ui/speech_bubble/`): 한 글자씩 찍힘. 클릭·스페이스·엔터 = 찍는 중이면 끝까지 보임, 다 찍혔으면 다음 (▼ 표시). 배우 머리 위, 화면 밖으로 안 나가게 맞춤
-- **씬 1 고아원** `Scenes/cutscenes/scene_01_orphanage.tscn` (`dialogue/scene_01.csv`, 노션 대본 22줄 S01_001~022), 임시 그림, 끝나면 사무소. **아직 게임 흐름에 연결 안 됨** (진입 경로는 나중)
+- **튜토리얼 씬 1~3** (2026-12-12, 대사 확정본): `scene_01_orphanage`(22줄) → `scene_02_first_office`(19줄, 앞에 "4년 후" 자막 `UI_CUTSCENE_FOUR_YEARS_LATER`, 거리 → 사무소 → 방) → `scene_03_train`(14줄) → 사무소 화면. 씬 2 거리·사무소는 있던 배경을 임시로 쓰고 방·기차·아이 그림은 임시. **아직 게임 흐름에 연결 안 됨** (새 게임은 바로 사무소로). 화자 id: `hero`·`kid_a`(네드)·`kid_b`(토비)·`holt`·`brandt`·`ines`
+- 대사 안의 `{player_name}` 은 주인공 이름으로 바뀐다 (`Cutscene.line_text`). 이름 입력이 아직 없어 지금은 `NAME_HERO`
+- 표정 이름(`_expression`): neutral·smile·happy·embarrassed·worried·angry·sad·surprised. 그 표정 그림이 없으면 기본(`""`) 그림
+- 컷신 배경 판(ColorRect·TextureRect)은 Mouse Filter 를 Ignore 로 (아니면 클릭으로 대사가 안 넘어감)
 - **내보내기 프리셋을 만들 때 include filter 에 `*.csv` 추가** (dialogue 표 읽기용 — 아직 프리셋 없음. 빠뜨리면 `_speaker` 열을 못 읽어 말하는 사람이 id 로, 일반 말풍선으로 나옴)
 
 ### 다국어 (2026-12-11~12, 설계 `docs/superpowers/specs/2026-12-11-localization-design.md`)

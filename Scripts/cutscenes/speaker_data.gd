@@ -1,3 +1,4 @@
+@tool
 class_name SpeakerData
 extends Resource
 ## 컷신 대사의 화자 한 명. dialogue/speakers/<id>.tres 로 저장된다.

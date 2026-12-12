@@ -229,3 +229,21 @@ func test_say_at_very_end_still_waits_for_advance() -> void:
 	_cs.advance()
 	_cs.advance()
 	assert_signal_emit_count(_cs, "finished", 1)
+
+# 프레임이 say 키 시각에 정확히 멈추면 재개할 때 같은 키가 다시 불린다 → 같은 줄이 끝없이 반복되면 안 된다
+func test_resume_exactly_on_key_does_not_repeat_line() -> void:
+	_build(0.5)
+	_add_say_track([[0.25, "L1"]])
+	_cs._player.stop()
+	_cs._player.play(Cutscene.ANIM)
+	_cs._player.seek(0.0, true)
+	_cs._player.advance(0.25)
+	assert_true(_cs.is_waiting())
+	await get_tree().process_frame
+	assert_eq(_cs._player.current_animation_position, 0.25)
+	_cs.advance()
+	_cs.advance()
+	_cs._player.advance(0.0)
+	assert_false(_cs.is_waiting(), "같은 줄이 다시 뜨지 않음")
+	await wait_for_signal(_cs.finished, 2.0)
+	assert_true(_cs._finished_emitted)

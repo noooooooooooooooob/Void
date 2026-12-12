@@ -1,0 +1,427 @@
+[gd_scene format=3 uid="uid://c78ka4xbich7h"]
+
+[ext_resource type="Script" uid="uid://einv3dskxp4y" path="res://Scripts/cutscenes/cutscene.gd" id="1_nqr8p"]
+[ext_resource type="Texture2D" uid="uid://b1umjcil7ibb0" path="res://Art/backgrounds/battle/twilight_industrial_rift.png" id="2_xi771"]
+[ext_resource type="Texture2D" uid="uid://pqj77s5s1fqm" path="res://Art/backgrounds/screens/office.png" id="3_n401t"]
+[ext_resource type="Script" uid="uid://dj6ahpsm1daac" path="res://Scripts/cutscenes/cutscene_actor.gd" id="4_p4qjf"]
+[ext_resource type="SpriteFrames" uid="uid://nkvpw0pr645q" path="res://entities/units/kasper_holt_frames.tres" id="5_26sla"]
+[ext_resource type="SpriteFrames" uid="uid://vspoagxgjoob" path="res://entities/units/wes_brandt_frames.tres" id="6_05uxm"]
+[ext_resource type="SpriteFrames" uid="uid://buujt2oh7xoy1" path="res://entities/units/ines_halver_frames.tres" id="7_w7paj"]
+[ext_resource type="SpriteFrames" uid="uid://bx6g0f6d0byko" path="res://entities/units/protagonist_frames.tres" id="8_qvr4e"]
+[ext_resource type="FontFile" uid="uid://c13si8xashwfm" path="res://Art/fonts/noto_sans_kr/noto_sans_kr_medium.otf" id="9_4osll"]
+
+[sub_resource type="Animation" id="Animation_nqr8p"]
+length = 20.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fade/FadeRect:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.4, 3, 4.5, 5, 5.1, 5.5, 13.2, 13.7, 13.8, 14.3, 19, 19.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Fade/TitleCard:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.8, 2.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Outside:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 5.02),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Office:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 5.02, 13.72),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [false, true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Room:visible")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 13.72),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Actors/Holt:visible")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 5.02, 13.72),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [false, true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Actors/Brandt:visible")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 5.02, 13.72),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [false, true, false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Actors/Ines:visible")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 5.02),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [false, true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Actors/Ines/Sprite:flip_h")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 13.72, 17.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [true, false, true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Actors/Ines:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 11.9, 13.6, 13.71, 13.72, 17.7, 19.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1580, 960), Vector2(1580, 960), Vector2(-100, 960), Vector2(-100, 960), Vector2(680, 900), Vector2(680, 900), Vector2(-200, 900)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Actors/Hero:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 4, 5, 5.02, 5.5, 7, 12.9, 13.7, 13.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(900, 960), Vector2(900, 960), Vector2(460, 820), Vector2(-100, 960), Vector2(-100, 960), Vector2(600, 960), Vector2(600, 960), Vector2(100, 960), Vector2(1080, 900)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Actors/Hero/Sprite:flip_h")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 5.02, 12.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [true, false, true]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Actors/Holt/Sprite:flip_h")
+tracks/12/interp = 0
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [true]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Actors/Brandt/Sprite:flip_h")
+tracks/13/interp = 0
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [true]
+}
+tracks/14/type = "method"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath(".")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(3.3, 3.8, 7.2, 7.7, 8.2, 8.7, 9.2, 9.7, 10.2, 10.7, 11.2, 11.7, 14.5, 15, 15.5, 16, 16.5, 17, 17.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"values": [{
+"args": ["S02_001"],
+"method": &"say"
+}, {
+"args": ["S02_002"],
+"method": &"say"
+}, {
+"args": ["S02_003"],
+"method": &"say"
+}, {
+"args": ["S02_004"],
+"method": &"say"
+}, {
+"args": ["S02_005"],
+"method": &"say"
+}, {
+"args": ["S02_006"],
+"method": &"say"
+}, {
+"args": ["S02_007"],
+"method": &"say"
+}, {
+"args": ["S02_008"],
+"method": &"say"
+}, {
+"args": ["S02_009"],
+"method": &"say"
+}, {
+"args": ["S02_010"],
+"method": &"say"
+}, {
+"args": ["S02_011"],
+"method": &"say"
+}, {
+"args": ["S02_012"],
+"method": &"say"
+}, {
+"args": ["S02_013"],
+"method": &"say"
+}, {
+"args": ["S02_014"],
+"method": &"say"
+}, {
+"args": ["S02_015"],
+"method": &"say"
+}, {
+"args": ["S02_016"],
+"method": &"say"
+}, {
+"args": ["S02_017"],
+"method": &"say"
+}, {
+"args": ["S02_018"],
+"method": &"say"
+}, {
+"args": ["S02_019"],
+"method": &"say"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xi771"]
+_data = {
+&"play": SubResource("Animation_nqr8p")
+}
+
+[node name="Scene02FirstOffice" type="Node2D" unique_id=714338420]
+script = ExtResource("1_nqr8p")
+dialogue_csv = "res://dialogue/scene_02.csv"
+next_scene = "res://Scenes/cutscenes/scene_03_train.tscn"
+
+[node name="Outside" type="TextureRect" parent="." unique_id=390076308]
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+texture = ExtResource("2_xi771")
+expand_mode = 1
+
+[node name="Office" type="TextureRect" parent="." unique_id=1049960393]
+visible = false
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+texture = ExtResource("3_n401t")
+expand_mode = 1
+
+[node name="Room" type="Node2D" parent="." unique_id=1832468124]
+visible = false
+
+[node name="Wall" type="ColorRect" parent="Room" unique_id=222206087]
+offset_right = 1920.0
+offset_bottom = 700.0
+mouse_filter = 2
+color = Color(0.23137255, 0.1882353, 0.16078432, 1)
+
+[node name="Floor" type="ColorRect" parent="Room" unique_id=173295967]
+offset_top = 700.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+color = Color(0.3019608, 0.21960784, 0.14901961, 1)
+
+[node name="WindowFrame" type="ColorRect" parent="Room" unique_id=2119374396]
+offset_left = 1180.0
+offset_top = 170.0
+offset_right = 1440.0
+offset_bottom = 450.0
+mouse_filter = 2
+color = Color(0.14117648, 0.105882354, 0.08627451, 1)
+
+[node name="WindowGlass" type="ColorRect" parent="Room" unique_id=741333596]
+offset_left = 1196.0
+offset_top = 186.0
+offset_right = 1424.0
+offset_bottom = 434.0
+mouse_filter = 2
+color = Color(0.70980394, 0.4627451, 0.2901961, 1)
+
+[node name="BedFrame" type="ColorRect" parent="Room" unique_id=1512874313]
+offset_left = 1400.0
+offset_top = 640.0
+offset_right = 1820.0
+offset_bottom = 790.0
+mouse_filter = 2
+color = Color(0.16862746, 0.11372549, 0.078431375, 1)
+
+[node name="Mattress" type="ColorRect" parent="Room" unique_id=790471002]
+offset_left = 1410.0
+offset_top = 600.0
+offset_right = 1810.0
+offset_bottom = 680.0
+mouse_filter = 2
+color = Color(0.56078434, 0.5411765, 0.5019608, 1)
+
+[node name="Pillow" type="ColorRect" parent="Room" unique_id=1491778709]
+offset_left = 1690.0
+offset_top = 580.0
+offset_right = 1800.0
+offset_bottom = 620.0
+mouse_filter = 2
+color = Color(0.7882353, 0.76862746, 0.72156864, 1)
+
+[node name="Crate" type="ColorRect" parent="Room" unique_id=1520991912]
+offset_left = 110.0
+offset_top = 610.0
+offset_right = 300.0
+offset_bottom = 780.0
+mouse_filter = 2
+color = Color(0.41960785, 0.2901961, 0.17254902, 1)
+
+[node name="Actors" type="Node2D" parent="." unique_id=2117698791]
+
+[node name="Holt" type="Node2D" parent="Actors" unique_id=546408025]
+position = Vector2(1020, 960)
+script = ExtResource("4_p4qjf")
+speaker_id = "holt"
+bubble_offset = Vector2(0, -340)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Actors/Holt" unique_id=95841821]
+texture_filter = 1
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("5_26sla")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -64)
+
+[node name="Brandt" type="Node2D" parent="Actors" unique_id=1146328967]
+position = Vector2(1300, 960)
+script = ExtResource("4_p4qjf")
+speaker_id = "brandt"
+bubble_offset = Vector2(0, -330)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Actors/Brandt" unique_id=1722851537]
+texture_filter = 1
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("6_05uxm")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -64)
+
+[node name="Ines" type="Node2D" parent="Actors" unique_id=1628734830]
+position = Vector2(1580, 960)
+script = ExtResource("4_p4qjf")
+speaker_id = "ines"
+bubble_offset = Vector2(0, -330)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Actors/Ines" unique_id=1382788192]
+texture_filter = 1
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("7_w7paj")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -64)
+
+[node name="Hero" type="Node2D" parent="Actors" unique_id=1101882289]
+position = Vector2(900, 960)
+script = ExtResource("4_p4qjf")
+speaker_id = "hero"
+bubble_offset = Vector2(0, -340)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Actors/Hero" unique_id=1871405064]
+texture_filter = 1
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("8_qvr4e")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -64)
+
+[node name="BubbleLayer" type="CanvasLayer" parent="." unique_id=1728922667]
+unique_name_in_owner = true
+layer = 8
+
+[node name="Fade" type="CanvasLayer" parent="." unique_id=2059614554]
+layer = 10
+
+[node name="FadeRect" type="ColorRect" parent="Fade" unique_id=1927946860]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TitleCard" type="Label" parent="Fade" unique_id=174961863]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_fonts/font = ExtResource("9_4osll")
+theme_override_font_sizes/font_size = 56
+text = "UI_CUTSCENE_FOUR_YEARS_LATER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1024655363]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_xi771")

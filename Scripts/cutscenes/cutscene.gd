@@ -10,6 +10,10 @@ signal finished
 
 ## 재생할 애니메이션 이름
 const ANIM := &"play"
+## 대사 글 안에서 주인공 이름으로 바뀌는 자리표시자
+const PLAYER_NAME_TAG := "{player_name}"
+## 주인공 이름 번역 키. 이름 입력 기능이 아직 없어서 모든 저장에서 이 이름을 쓴다
+const PLAYER_NAME_KEY := "NAME_HERO"
 
 ## 대사 표 CSV 경로 (keys·_speaker·_expression·언어 열)
 @export_file("*.csv") var dialogue_csv: String = ""
@@ -34,6 +38,10 @@ var _anim_done := false
 var _queue: Array[String] = []
 # finished 는 컷신당 한 번만 (끝 시각의 say 와 animation_finished 순서가 어긋나도)
 var _finished_emitted := false
+# 마지막으로 say 가 불린 애니메이션 시각과 그 시각에 말한 키들.
+# 정확히 키 시각에서 멈췄다가 재개하면 엔진이 같은 키를 다시 부르므로, 같은 시각의 같은 키는 한 번만 말한다
+var _said_at := -1.0
+var _said_keys: Array[String] = []
 
 @onready var _player: AnimationPlayer = %AnimationPlayer
 @onready var _layer: CanvasLayer = %BubbleLayer
@@ -51,6 +59,17 @@ func is_waiting() -> bool:
 
 ## 타임라인 Call Method 키가 부르는 함수. 키의 대사를 띄우고 애니메이션을 멈춘다.
 func say(key: String) -> void:
+	var now := _player.current_animation_position
+	if not is_equal_approx(now, _said_at):
+		_said_at = now
+		_said_keys.clear()
+	elif _said_keys.has(key):
+		return  # 재개하면서 다시 불린 키
+	_said_keys.append(key)
+	_speak(key)
+
+# 대사 한 줄을 띄우고 멈춘다 (say 와 줄 선 대사가 함께 쓴다)
+func _speak(key: String) -> void:
 	# 이미 말하는 중이면 (지연 pause 전에 같은 프레임의 다음 키가 불린 경우) 순서를 기다린다
 	if _waiting:
 		_queue.append(key)
@@ -74,11 +93,15 @@ func say(key: String) -> void:
 	last_anchor = _anchor_of(speaker_id)
 	_bubble = bubble_scene.instantiate() as SpeechBubble
 	_layer.add_child(_bubble)
-	_bubble.show_line(speaker_name, tr(key), portrait, last_anchor)
+	_bubble.show_line(speaker_name, line_text(key), portrait, last_anchor)
 	_waiting = true
 	# 즉시 호출 콜백 안에서 pause 하면 트랙 캐시가 비워져 뒤 트랙 처리에서 엔진이 죽는다 → 콜백이 끝난 뒤에 멈춘다.
 	# 그 사이 한 프레임 더 흘러도 _waiting 이라 새 say 는 줄을 서고, 끝 신호는 _anim_done 이 받는다.
 	_pause_if_waiting.call_deferred()
+
+## 키의 대사 글 (지금 언어). `{player_name}` 은 주인공 이름으로 바꾼다.
+func line_text(key: String) -> String:
+	return tr(key).replace(PLAYER_NAME_TAG, tr(PLAYER_NAME_KEY))
 
 # 지연 호출: 그 사이 advance 로 이미 재개됐다면 멈추지 않는다
 func _pause_if_waiting() -> void:
@@ -97,7 +120,7 @@ func advance() -> void:
 	# 줄 선 say 가 있으면 재개하지 않고 바로 다음 줄을 말한다
 	while not _queue.is_empty():
 		var next: String = _queue.pop_front()
-		say(next)
+		_speak(next)
 		if _waiting:
 			return
 	var anim := _player.get_animation(ANIM)

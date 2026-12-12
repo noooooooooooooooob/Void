@@ -24,7 +24,7 @@ func test_scene_opens() -> void:
 	var cs := (load(SCENE) as PackedScene).instantiate() as Cutscene
 	assert_not_null(cs)
 	assert_eq(cs.dialogue_csv, "res://dialogue/scene_01.csv")
-	assert_eq(cs.next_scene, "res://Scenes/ui/office_screen/office_screen.tscn")
+	assert_eq(cs.next_scene, "res://Scenes/cutscenes/scene_02_first_office.tscn")
 	assert_true(FileAccess.file_exists(cs.next_scene))
 	cs.free()
 
@@ -58,7 +58,6 @@ func test_every_speaker_has_actor_and_data() -> void:
 	cs.free()
 
 func test_translations_registered() -> void:
-	# en 열이 통째로 비어 있으면 Godot 이 en 번역 파일을 만들지 않는다 (한국어 fallback 으로 보임) — ko 만 등록
 	var list: PackedStringArray = ProjectSettings.get_setting("internationalization/locale/translations")
-	assert_true(list.has("res://dialogue/scene_01.ko.translation"))
-	assert_true(list.has("res://dialogue/names.ko.translation"), "이름 번역도 유지")
+	for path in ["scene_01.ko", "scene_01.en", "names.ko", "names.en"]:
+		assert_true(list.has("res://dialogue/%s.translation" % path), path)

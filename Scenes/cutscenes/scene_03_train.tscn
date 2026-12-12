@@ -1,0 +1,287 @@
+[gd_scene format=3 uid="uid://cejqmpnjj5vjm"]
+
+[ext_resource type="Script" uid="uid://einv3dskxp4y" path="res://Scripts/cutscenes/cutscene.gd" id="1_tv27g"]
+[ext_resource type="Script" uid="uid://dj6ahpsm1daac" path="res://Scripts/cutscenes/cutscene_actor.gd" id="2_l4ugk"]
+[ext_resource type="SpriteFrames" uid="uid://bx6g0f6d0byko" path="res://entities/units/protagonist_frames.tres" id="3_7ifk2"]
+[ext_resource type="SpriteFrames" uid="uid://buujt2oh7xoy1" path="res://entities/units/ines_halver_frames.tres" id="4_aqvrs"]
+[ext_resource type="SpriteFrames" uid="uid://nkvpw0pr645q" path="res://entities/units/kasper_holt_frames.tres" id="5_fyugq"]
+[ext_resource type="SpriteFrames" uid="uid://vspoagxgjoob" path="res://entities/units/wes_brandt_frames.tres" id="6_4bay3"]
+
+[sub_resource type="Animation" id="Animation_6fsky"]
+length = 11.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fade/FadeRect:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 10.4, 11.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 0.0, 0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Trolley:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 4.5, 5.6, 8.9, 11.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(2100, 840), Vector2(2100, 840), Vector2(1740, 840), Vector2(1740, 840), Vector2(-150, 840)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Actors/Brandt/Sprite:flip_h")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 4.9, 6.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [true, false, true]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1.3, 1.8, 2.3, 2.8, 3.3, 3.8, 4.3, 5.7, 6.2, 6.7, 7.2, 7.7, 8.2, 8.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"values": [{
+"args": ["S03_001"],
+"method": &"say"
+}, {
+"args": ["S03_002"],
+"method": &"say"
+}, {
+"args": ["S03_003"],
+"method": &"say"
+}, {
+"args": ["S03_004"],
+"method": &"say"
+}, {
+"args": ["S03_005"],
+"method": &"say"
+}, {
+"args": ["S03_006"],
+"method": &"say"
+}, {
+"args": ["S03_007"],
+"method": &"say"
+}, {
+"args": ["S03_008"],
+"method": &"say"
+}, {
+"args": ["S03_009"],
+"method": &"say"
+}, {
+"args": ["S03_010"],
+"method": &"say"
+}, {
+"args": ["S03_011"],
+"method": &"say"
+}, {
+"args": ["S03_012"],
+"method": &"say"
+}, {
+"args": ["S03_013"],
+"method": &"say"
+}, {
+"args": ["S03_014"],
+"method": &"say"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pm7pu"]
+_data = {
+&"play": SubResource("Animation_6fsky")
+}
+
+[node name="Scene03Train" type="Node2D" unique_id=856628944]
+script = ExtResource("1_tv27g")
+dialogue_csv = "res://dialogue/scene_03.csv"
+next_scene = "res://Scenes/ui/office_screen/office_screen.tscn"
+
+[node name="Train" type="Node2D" parent="." unique_id=1914848364]
+
+[node name="Wall" type="ColorRect" parent="Train" unique_id=1637268521]
+offset_right = 1920.0
+offset_bottom = 760.0
+mouse_filter = 2
+color = Color(0.2901961, 0.18431373, 0.13333334, 1)
+
+[node name="Floor" type="ColorRect" parent="Train" unique_id=1716015207]
+offset_top = 760.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+color = Color(0.18039216, 0.12156863, 0.09803922, 1)
+
+[node name="Window1" type="ColorRect" parent="Train" unique_id=121466744]
+offset_left = 140.0
+offset_top = 180.0
+offset_right = 600.0
+offset_bottom = 480.0
+mouse_filter = 2
+color = Color(0.56078434, 0.6392157, 0.6784314, 1)
+
+[node name="Hills" type="ColorRect" parent="Train/Window1" unique_id=757166386]
+layout_mode = 0
+offset_top = 200.0
+offset_right = 460.0
+offset_bottom = 300.0
+mouse_filter = 2
+color = Color(0.3372549, 0.4, 0.30980393, 1)
+
+[node name="SeatLeft" type="ColorRect" parent="Train" unique_id=271544013]
+offset_left = 330.0
+offset_top = 580.0
+offset_right = 890.0
+offset_bottom = 810.0
+mouse_filter = 2
+color = Color(0.41960785, 0.16862746, 0.16862746, 1)
+
+[node name="SeatRight" type="ColorRect" parent="Train" unique_id=1636233033]
+offset_left = 1030.0
+offset_top = 580.0
+offset_right = 1590.0
+offset_bottom = 810.0
+mouse_filter = 2
+color = Color(0.41960785, 0.16862746, 0.16862746, 1)
+
+[node name="Window2" type="ColorRect" parent="Train" unique_id=1631779687]
+offset_left = 730.0
+offset_top = 180.0
+offset_right = 1190.0
+offset_bottom = 480.0
+mouse_filter = 2
+color = Color(0.56078434, 0.6392157, 0.6784314, 1)
+
+[node name="Hills" type="ColorRect" parent="Train/Window2" unique_id=1704639038]
+layout_mode = 0
+offset_top = 200.0
+offset_right = 460.0
+offset_bottom = 300.0
+mouse_filter = 2
+color = Color(0.3372549, 0.4, 0.30980393, 1)
+
+[node name="Window3" type="ColorRect" parent="Train" unique_id=1131812262]
+offset_left = 1320.0
+offset_top = 180.0
+offset_right = 1780.0
+offset_bottom = 480.0
+mouse_filter = 2
+color = Color(0.56078434, 0.6392157, 0.6784314, 1)
+
+[node name="Hills" type="ColorRect" parent="Train/Window3" unique_id=657576020]
+layout_mode = 0
+offset_top = 200.0
+offset_right = 460.0
+offset_bottom = 300.0
+mouse_filter = 2
+color = Color(0.3372549, 0.4, 0.30980393, 1)
+
+[node name="Trolley" type="Node2D" parent="." unique_id=1313369711]
+position = Vector2(2100, 840)
+
+[node name="Cart" type="ColorRect" parent="Trolley" unique_id=375735748]
+offset_left = -90.0
+offset_top = -190.0
+offset_right = 90.0
+offset_bottom = -20.0
+mouse_filter = 2
+color = Color(0.6901961, 0.5529412, 0.34117648, 1)
+
+[node name="Pie" type="ColorRect" parent="Trolley" unique_id=409203450]
+offset_left = -60.0
+offset_top = -220.0
+offset_right = 20.0
+offset_bottom = -190.0
+mouse_filter = 2
+color = Color(0.8509804, 0.6431373, 0.25490198, 1)
+
+[node name="Actors" type="Node2D" parent="." unique_id=1152292383]
+
+[node name="Hero" type="Node2D" parent="Actors" unique_id=1850933044]
+position = Vector2(480, 920)
+script = ExtResource("2_l4ugk")
+speaker_id = "hero"
+bubble_offset = Vector2(0, -340)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Actors/Hero" unique_id=1883065411]
+texture_filter = 1
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("3_7ifk2")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -64)
+
+[node name="Ines" type="Node2D" parent="Actors" unique_id=652991286]
+position = Vector2(740, 920)
+script = ExtResource("2_l4ugk")
+speaker_id = "ines"
+bubble_offset = Vector2(0, -330)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Actors/Ines" unique_id=1541822595]
+texture_filter = 1
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("4_aqvrs")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -64)
+
+[node name="Holt" type="Node2D" parent="Actors" unique_id=1374956191]
+position = Vector2(1180, 920)
+script = ExtResource("2_l4ugk")
+speaker_id = "holt"
+bubble_offset = Vector2(0, -340)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Actors/Holt" unique_id=1066124228]
+texture_filter = 1
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("5_fyugq")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -64)
+flip_h = true
+
+[node name="Brandt" type="Node2D" parent="Actors" unique_id=1895142240]
+position = Vector2(1440, 920)
+script = ExtResource("2_l4ugk")
+speaker_id = "brandt"
+bubble_offset = Vector2(0, -330)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Actors/Brandt" unique_id=92175862]
+texture_filter = 1
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("6_4bay3")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -64)
+flip_h = true
+
+[node name="BubbleLayer" type="CanvasLayer" parent="." unique_id=556375658]
+unique_name_in_owner = true
+layer = 8
+
+[node name="Fade" type="CanvasLayer" parent="." unique_id=1904659951]
+layer = 10
+
+[node name="FadeRect" type="ColorRect" parent="Fade" unique_id=2074297619]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=128079199]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_pm7pu")
