@@ -72,3 +72,29 @@ func test_mark_frames_use_lit_canvas_texture():
 		assert_true(canvas.diffuse_texture.resource_path.ends_with("hongyeon_mark.png"))
 		assert_true(canvas.normal_texture.resource_path.ends_with("hongyeon_mark_normal.png"))
 		assert_true(canvas.specular_texture.resource_path.ends_with("hongyeon_mark_specular.png"))
+
+
+## 할퀴기 7프레임: Aseprite hongyeon_harqui 의 harqui 태그(2~8장, 90,90,110,50,50,60,90ms). 한 번만 재생
+func test_harqui_frames_use_lit_canvas_texture():
+	var frames: SpriteFrames = load(FRAMES)
+	assert_true(frames.has_animation(&"harqui"))
+	if not frames.has_animation(&"harqui"):
+		return
+	assert_eq(frames.get_frame_count(&"harqui"), 7)
+	assert_false(frames.get_animation_loop(&"harqui"), "할퀴기는 한 번만 재생 (끝나면 idle 로)")
+	assert_eq(frames.get_animation_speed(&"harqui"), 10.0)
+	var durations := [0.9, 0.9, 1.1, 0.5, 0.5, 0.6, 0.9]
+	for i in 7:
+		assert_almost_eq(frames.get_frame_duration(&"harqui", i), durations[i], 0.001)
+		var tex := frames.get_frame_texture(&"harqui", i) as AtlasTexture
+		assert_not_null(tex, "프레임 %d 은 AtlasTexture" % i)
+		if tex == null:
+			continue
+		assert_eq(tex.region, Rect2(i * 128, 0, 128, 128))
+		var canvas := tex.atlas as CanvasTexture
+		assert_not_null(canvas, "프레임 %d 의 atlas 는 CanvasTexture" % i)
+		if canvas == null:
+			continue
+		assert_true(canvas.diffuse_texture.resource_path.ends_with("hongyeon_harqui.png"))
+		assert_true(canvas.normal_texture.resource_path.ends_with("hongyeon_harqui_normal.png"))
+		assert_true(canvas.specular_texture.resource_path.ends_with("hongyeon_harqui_specular.png"))

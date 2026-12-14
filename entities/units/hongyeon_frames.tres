@@ -1,6 +1,7 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://clsjvjhaikvkc"]
 
 [ext_resource type="Texture2D" uid="uid://cuh46q166wrwo" path="res://Art/characters/hongyeon/idle/hongyeon_idle_canvas.tres" id="1_4xhur"]
+[ext_resource type="Texture2D" uid="uid://chi1wkofdargu" path="res://Art/characters/hongyeon/harqui/hongyeon_harqui_canvas.tres" id="2_6cc3g"]
 [ext_resource type="Texture2D" path="res://Art/characters/hongyeon/attack/hongyeon_attack_canvas.tres" id="2_atk"]
 [ext_resource type="Texture2D" path="res://Art/characters/hongyeon/mark/hongyeon_mark_canvas.tres" id="3_mrk"]
 
@@ -43,6 +44,34 @@ region = Rect2(1024, 0, 128, 128)
 [sub_resource type="AtlasTexture" id="AtlasTexture_atk9"]
 atlas = ExtResource("2_atk")
 region = Rect2(1152, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bn4wt"]
+atlas = ExtResource("2_6cc3g")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qjvh5"]
+atlas = ExtResource("2_6cc3g")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ryqc6"]
+atlas = ExtResource("2_6cc3g")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uhli7"]
+atlas = ExtResource("2_6cc3g")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jav3i"]
+atlas = ExtResource("2_6cc3g")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sixkj"]
+atlas = ExtResource("2_6cc3g")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jom3v"]
+atlas = ExtResource("2_6cc3g")
+region = Rect2(768, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ncuat"]
 atlas = ExtResource("1_4xhur")
@@ -151,6 +180,32 @@ animations = [{
 }],
 "loop": 0,
 "name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 0.9,
+"texture": SubResource("AtlasTexture_bn4wt")
+}, {
+"duration": 0.9,
+"texture": SubResource("AtlasTexture_qjvh5")
+}, {
+"duration": 1.1,
+"texture": SubResource("AtlasTexture_ryqc6")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_uhli7")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_jav3i")
+}, {
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_sixkj")
+}, {
+"duration": 0.9,
+"texture": SubResource("AtlasTexture_jom3v")
+}],
+"loop": 0,
+"name": &"harqui",
 "speed": 10.0
 }, {
 "frames": [{
