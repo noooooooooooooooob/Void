@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://bubrtaft5lcun" path="res://Scripts/cards/effects/damage_effect.gd" id="4_yd3oy"]
 [ext_resource type="Script" uid="uid://c5rd1rublc5ed" path="res://Scripts/cards/effects/apply_status_effect.gd" id="5_ixc4c"]
 [ext_resource type="Resource" uid="uid://cyk6ri76lk4mm" path="res://statuses/data/blood.tres" id="6_3sc4f"]
+[ext_resource type="PackedScene" uid="uid://bfif2gqijoh2f" path="res://Scenes/performances/hongyeon_harqui.tscn" id="7_ixc4c"]
 [ext_resource type="Script" uid="uid://bnh0ympppx7jt" path="res://Scripts/cards/conditions/has_status_condition.gd" id="8_fnykp"]
 [ext_resource type="Script" uid="uid://qpoi5nbu362n" path="res://Scripts/cards/effects/conditional_effect.gd" id="9_nmmxu"]
 
@@ -39,6 +40,7 @@ description_loc = Dictionary[String, String]({
 keywords = PackedStringArray()
 build = "bleed"
 effects = Array[ExtResource("3_m0non")]([SubResource("Resource_5705i"), SubResource("Resource_yxip6")])
+performance = ExtResource("7_ixc4c")
 
 [sub_resource type="Resource" id="Resource_g6s4d"]
 script = ExtResource("4_yd3oy")
@@ -61,6 +63,7 @@ area = Array[Vector2i]([Vector2i(0, -1), Vector2i(-1, 0), Vector2i(0, 0), Vector
 keywords = PackedStringArray()
 build = "bleed"
 effects = Array[ExtResource("3_m0non")]([SubResource("Resource_g6s4d"), SubResource("Resource_fxglj")])
+performance = ExtResource("7_ixc4c")
 
 [sub_resource type="Resource" id="Resource_nblml"]
 script = ExtResource("4_yd3oy")
@@ -102,6 +105,7 @@ area = Array[Vector2i]([Vector2i(0, 0), Vector2i(1, 0)])
 keywords = PackedStringArray()
 build = "frenzy"
 effects = Array[ExtResource("3_m0non")]([SubResource("Resource_nblml"), SubResource("Resource_hj5oe"), SubResource("Resource_dmiuu")])
+performance = ExtResource("7_ixc4c")
 
 [resource]
 script = ExtResource("4_1v828")
@@ -118,3 +122,4 @@ keywords = PackedStringArray()
 upgrades = Array[ExtResource("4_1v828")]([SubResource("Resource_1dkv1"), SubResource("Resource_0naf0"), SubResource("Resource_snk4q")])
 build = "bleed"
 effects = Array[ExtResource("3_m0non")]([SubResource("Resource_1oarr"), SubResource("Resource_wfgma")])
+performance = ExtResource("7_ixc4c")
