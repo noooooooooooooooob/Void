@@ -1,3 +1,6 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Godot AI 연결 설정 — 컴퓨터마다 경로가 달라서 각자 독의 Configure 로 만든다
+/.mcp.json
