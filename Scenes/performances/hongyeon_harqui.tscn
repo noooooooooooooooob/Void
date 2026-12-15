@@ -205,7 +205,7 @@ unique_name_in_owner = true
 texture_filter = 1
 scale = Vector2(1.4, 1.4)
 sprite_frames = ExtResource("5_fkpif")
-animation = &"idle"
+animation = &"harqui"
 offset = Vector2(0, -64)
 
 [node name="Smear" parent="Actor" unique_id=1086841631 instance=ExtResource("6_3a011")]
