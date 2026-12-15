@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://dl5clqb5d2lv2"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_4ivyn"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_frpnu"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_ss04i"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_2m0k3"]
+[ext_resource type="Script" uid="uid://c7o0uvntceaq8" path="res://Scripts/cards/effects/block_effect.gd" id="5_o1tpt"]
+
+[sub_resource type="Resource" id="Resource_4ivyn"]
+script = ExtResource("5_o1tpt")
+use_flat = true
+flat = 5
+target = 2
+
+[sub_resource type="Resource" id="Resource_frpnu"]
+script = ExtResource("3_ss04i")
+event = 2
+effects = Array[ExtResource("4_2m0k3")]([SubResource("Resource_4ivyn")])
+
+[resource]
+script = ExtResource("2_frpnu")
+id = "crystal_wall"
+name_loc = Dictionary[String, String]({
+"en": "Crystal of Iron",
+"ko": "철벽의 결정"
+})
+description_loc = Dictionary[String, String]({
+"en": "Enemies gain 5 Block each round",
+"ko": "적이 라운드마다 방어도 5를 얻는다"
+})
+tag = 2
+uses_stacks = false
+triggers = Array[ExtResource("3_ss04i")]([SubResource("Resource_frpnu")])

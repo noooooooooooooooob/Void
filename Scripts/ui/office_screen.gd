@@ -1,19 +1,18 @@
 class_name OfficeScreen
 extends Control
-## 사무소(로비) 화면. Figma v6 00-A 기본 상태 + 01~07 패널. 씬: `Scenes/ui/office_screen/office_screen.tscn`.
-## 설계 docs/superpowers/specs/2026-11-21-ui-frame-design.md 5-2.
+## 사무소(로비) 화면. 위에서 본 방(%Room)을 걸어 다니며 물건을 써서 01~07 패널을 연다 (2026-12-15). 씬: `Scenes/ui/office_screen/office_screen.tscn`.
+## 설계 docs/superpowers/specs/2026-12-15-topdown-office-big-cell-map-design.md (패널은 2026-11-21-ui-frame-design.md 5-2).
 ##
-## - 왼쪽 레일 메뉴(%RailMenu 의 RailMenuItem 7개)를 누르면 같은 순서의 패널(%Panels 의 OfficePanel 7개)이 열린다
-## - 한 번에 패널 하나. 같은 메뉴를 다시 누르거나 ESC·닫기 → 닫힘, 다른 메뉴 → 바로 바뀜
-## - 숫자키 1~7 로도 연다
+## - 방의 물건(OfficeProp.panel_index)을 쓰면 그 번호의 패널(%Panels 의 OfficePanel 7개)이 열린다
+## - 한 번에 패널 하나. ESC·닫기 → 닫힘. 패널이나 설정 창이 열려 있는 동안은 걷지 못한다
+## - 숫자키 1~7 로도 열고 닫는다
 ## - 오른쪽 위 자금 HUD, 설정 버튼(설정 창 %SettingsPanel 열기), 하루 마치기 버튼(아직 "준비 중")
 ## - 의뢰 게시판 패널 안의 게시판(%RequestsBoard, requests_board.tscn): "의뢰 수락" = 수락 표시만,
 ##   "지도에서 보기" → 공허 지도 패널을 열고 그 의뢰 핀을 고름 (2026-12-03)
 ## - 공허 지도 패널 안의 지도(%VoidMapView, void_map.tscn): 수락한 의뢰 핀 → "공허로 진입" → StageRun.start_request
 ## - 일지 패널 안의 이야기 목록(%StoryList, story_list.tscn): 고른 컷신 하나만 재생하고, 끝나면 일지가 열린 채로 돌아온다 (2026-12-12)
-## - 화면 크기가 1920×1080 보다 크면(다른 비율) 레일은 위아래로 늘고 패널은 오른쪽 빈 곳 가운데에 남는다 (씬의 앵커)
 
-## 공허 지도 패널 번호 (0 부터, 레일 02). "지도에서 보기" 가 연다
+## 공허 지도 패널 번호 (0 부터). "지도에서 보기" 가 연다
 const VOID_MAP_INDEX := 1
 
 ## 사무소가 다음에 열릴 때 바로 열 패널 번호 (없으면 -1). 컷신을 보고 일지로 돌아올 때 쓰고, 한 번 쓰면 지워진다
@@ -32,22 +31,16 @@ var open_index := -1
 ## 씬을 바꾸는 함수 (테스트에서는 바꿔 끼운다)
 var change_scene: Callable = func(path: String): get_tree().change_scene_to_file(path)
 
-var _rail: Array[RailMenuItem] = []
 var _panels: Array[OfficePanel] = []
 
 
 func _ready() -> void:
-	# 1. 레일 메뉴와 패널을 순서대로 모으고 서로 잇는다
-	for c in %RailMenu.get_children():
-		if c is RailMenuItem:
-			_rail.append(c)
+	# 1. 패널을 순서대로 모으고 방의 물건과 잇는다
 	for c in %Panels.get_children():
 		if c is OfficePanel:
 			_panels.append(c)
-	if _rail.size() != _panels.size():
-		push_warning("OfficeScreen: 레일 메뉴(%d)와 패널(%d) 수가 달라요" % [_rail.size(), _panels.size()])
-	for i in _rail.size():
-		_rail[i].pressed.connect(toggle.bind(i))
+	%Room.prop_used.connect(open_panel)
+	%SettingsPanel.visibility_changed.connect(_update_room)
 	for i in _panels.size():
 		_panels[i].close_requested.connect(close_panel)
 		_panels[i].close(false)
@@ -62,9 +55,9 @@ func _ready() -> void:
 	var stories := get_node_or_null("%StoryList") as StoryList
 	if stories:
 		stories.story_picked.connect(_on_story_picked)
-	# 3. 처음 모양: 패널 없음, 안내 글 보임, 자금 표시
+	# 3. 처음 모양: 패널 없음, 조작 안내 보임, 자금 표시
 	%FundsLabel.text = format_funds(funds)
-	_update_rail()
+	_update_room()
 	# 4. 컷신을 보고 돌아왔으면 보던 패널을 다시 연다
 	var back := reopen_index
 	reopen_index = -1
@@ -102,7 +95,7 @@ func open_panel(index: int) -> void:
 		_panels[open_index].close(false)
 	open_index = index
 	_panels[index].open()
-	_update_rail()
+	_update_room()
 
 
 ## 열린 패널을 닫는다
@@ -111,13 +104,12 @@ func close_panel() -> void:
 		return
 	_panels[open_index].close()
 	open_index = -1
-	_update_rail()
+	_update_room()
 
 
-## 레일의 선택 모양과 "메뉴를 고르면…" 안내 글을 지금 열린 패널에 맞춘다
-func _update_rail() -> void:
-	for i in _rail.size():
-		_rail[i].set_selected(i == open_index)
+## 패널·설정 창이 없을 때만 걸을 수 있게 하고, 조작 안내 글을 맞춘다
+func _update_room() -> void:
+	%Room.enabled = open_index < 0 and not %SettingsPanel.visible
 	%EmptyHint.visible = open_index < 0
 
 

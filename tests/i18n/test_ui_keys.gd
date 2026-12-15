@@ -22,7 +22,7 @@ const EXEMPT_SCENES := {}
 const SKIP_DIRS := ["addons", "tests", "docs", "i18n", "Art", "Art_src"]
 ## 기본 검사 폴더 밖에서 키로 다 바꾼 스크립트
 const DONE_FILES: Array[String] = [
-	"res://Scripts/ui/main_menu_item.gd", "res://Scripts/ui/office_panel.gd", "res://Scripts/ui/rail_menu_item.gd",
+	"res://Scripts/ui/main_menu_item.gd", "res://Scripts/ui/office_panel.gd",
 	"res://Scripts/ui/title_screen.gd", "res://Scripts/ui/settings_panel.gd", "res://Scripts/ui/office_screen.gd",
 	"res://Scripts/ui/request_card.gd", "res://Scripts/ui/requests_board.gd", "res://Scripts/ui/void_map.gd",
 	"res://Scripts/requests/request_data.gd",
@@ -37,10 +37,10 @@ const DONE_FILES: Array[String] = [
 const DONE_SCENES: Array[String] = [
 	"res://Scenes/ui/title_screen/title_screen.tscn", "res://Scenes/ui/title_screen/main_menu_item.tscn",
 	"res://Scenes/ui/settings_panel/settings_panel.tscn", "res://Scenes/ui/office_screen/office_screen.tscn",
-	"res://Scenes/ui/office_screen/office_panel.tscn", "res://Scenes/ui/office_screen/rail_menu_item.tscn",
+	"res://Scenes/ui/office_screen/office_panel.tscn",
 	"res://Scenes/ui/office_screen/requests_board.tscn", "res://Scenes/ui/office_screen/request_card.tscn",
 	"res://Scenes/ui/office_screen/void_map.tscn",
-	"res://Scenes/ui/stage_map/stage_map.tscn", "res://Scenes/ui/stage_map/stage_node_view.tscn",
+	"res://Scenes/ui/office_screen/office_room.tscn", "res://Scenes/ui/stage_map/stage_map.tscn", "res://Scenes/ui/stage_map/stage_node_view.tscn",
 	"res://Scenes/ui/shop_screen/shop_screen.tscn", "res://Scenes/ui/shop_screen/shop_card_offer.tscn",
 	"res://Scenes/ui/shop_screen/shop_item_offer.tscn", "res://Scenes/ui/room_screen/room_screen.tscn",
 	"res://Scenes/ui/card_gallery/card_gallery.tscn", "res://Scenes/ui/card_view/card_view.tscn",

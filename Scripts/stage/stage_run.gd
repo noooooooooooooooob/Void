@@ -4,11 +4,12 @@ extends Node
 ##
 ## 흐름:
 ##   사무소 의뢰 게시판 "의뢰 수락" → accept_request() (수락 표시만, 2026-12-03)
-##   공허 지도에서 수락한 의뢰 핀 → "공허로 진입" → start_request() → 지도(StageMap) → 노드 고르고 enter_selected()
+##   공허 지도에서 수락한 의뢰 핀 → "공허로 진입" → start_request() → 지도(StageMap) → 걸어가서 enter_current()
 ##     (지도 씬을 F6 으로 바로 열면 StageMap 이 start_run() 한다)
 ##     전투·엘리트·보스 → 전투 화면(stage 모드) → 승리 complete_node() / 패배 fail_run()
 ##     이벤트·휴식 → 방 화면(RoomScreen) → 선택지·다음 complete_node()
 ##     상점 → 상점 화면(ShopScreen) → 나가기 complete_node()
+##     결정 → 수호자 전투 → 지도에서 purify() / 버려진 짐 → 지도에서 바로 pick_loot()
 ##   complete_node() 후 보스까지 끝났으면 방 화면(의뢰 성공) → "처음으로" end_run() → 사무소
 ## 규칙 (CLAUDE.md 의뢰 스테이지): 의뢰 안에서는 체력 유지, HP 0 파티원은 남은 전투 제외,
 ##   의뢰가 끝나면 전원 회복(다음 start_run 에서 파티를 새로 만든다)
@@ -32,6 +33,8 @@ const SHOP_SCENE := "res://Scenes/ui/shop_screen/shop_screen.tscn"
 const DEFAULT_BATTLE := preload("res://battles/test_battle.tres")
 ## 보스 노드가 쓰는 전투 데이터 (2026-11-17: 보스 보상 공허 조각 50 을 따로 두려고 분리)
 const BOSS_BATTLE := preload("res://battles/boss_battle.tres")
+## 공허 지도 규칙의 숫자·결정 (2026-12-15)
+const EXPLORE: ExploreData = preload("res://stage/explore_data.tres")
 ## 드랍 후보가 되는 소비 아이템 폴더 (이 폴더의 .tres 전부. 하위 폴더는 보지 않는다)
 const ITEM_DIR := "res://items/consumables"
 
@@ -59,7 +62,7 @@ func is_active() -> bool:
 ## 새 의뢰를 시작한다: 지도를 새로 만들고 파티를 가득 찬 체력으로 새로 만든다.
 ## seed_value: 0 이면 매번 다른 지도
 func start_run(seed_value: int = 0) -> void:
-	progress = StageProgress.new(StageGenerator.new(seed_value).generate())
+	progress = StageProgress.new(StageGenerator.new(seed_value).generate(), EXPLORE.start_lamp)
 	current_request = null
 	party.clear()
 	inventory = Inventory.new()
@@ -112,9 +115,9 @@ func end_run() -> void:
 	wallet = Wallet.new()
 
 
-## 커서가 가리키는 노드를 실행한다 (지도에서 스페이스·엔터·고른 노드 다시 클릭).
-## 열 화면은 scene_for 가 정한다
-func enter_selected() -> void:
+## 지금 서 있는 칸을 실행한다 (지도에서 도착했을 때, 전투는 "싸운다"를 눌렀을 때).
+## 열 화면은 scene_for 가 정한다. 이미 끝낸 칸이면 아무 일 없음
+func enter_current() -> void:
 	if not is_active():
 		return
 	var node := progress.enter()
@@ -123,7 +126,54 @@ func enter_selected() -> void:
 	_go(scene_for(node))
 
 
-## 노드 종류마다 여는 화면: 전투·엘리트·보스 → 전투 화면, 상점 → 상점 화면, 이벤트·휴식 → 방 화면
+## 지금 칸의 버려진 짐을 줍는다. 등불이었으면 true, 공허 조각이었으면 false
+func pick_loot() -> bool:
+	var node := progress.enter()
+	progress.complete()
+	if node.gives_lamp:
+		progress.lamp += EXPLORE.loot_lamp
+	else:
+		wallet.add(EXPLORE.loot_shards)
+	return node.gives_lamp
+
+
+## 지금 칸의 결정을 정화한다 (수호자를 이긴 뒤에만)
+func purify() -> void:
+	progress.purify(EXPLORE.purify_lamp)
+
+
+## 이벤트 첫째 선택지: 살아 있는 전원이 HP 를 잃고(1 은 남는다) 공허 조각을 얻는다
+func event_take_shards() -> void:
+	for u in living_party():
+		u.hp = maxi(1, u.hp - EXPLORE.event_hp_loss)
+	wallet.add(EXPLORE.event_shards)
+
+
+## 이벤트 둘째 선택지: 등불을 얻는다
+func event_take_lamp() -> void:
+	progress.lamp += EXPLORE.event_lamp
+
+
+## 휴식: 살아 있는 전원이 최대 HP 의 일부를 회복한다 (내림, 최소 1)
+func rest_party() -> void:
+	for u in living_party():
+		u.hp += maxi(1, floori(u.get_stat(BattleTypes.Stat.HP) * EXPLORE.rest_heal_percent / 100.0))
+
+
+## 이번 전투에 걸 공허의 효과: 정화하지 않은 결정들 + 잠식
+func field_statuses() -> Array[FieldStatus]:
+	var out: Array[FieldStatus] = []
+	if not is_active():
+		return out
+	for crystal in EXPLORE.crystals:
+		if not progress.is_purified(crystal.zone):
+			out.append(FieldStatus.new(crystal.status, crystal.side))
+	if progress.erosion > 0:
+		out.append(FieldStatus.new(EXPLORE.erosion_status, BattleTypes.Side.ENEMY, progress.erosion))
+	return out
+
+
+## 노드 종류마다 여는 화면: 전투·엘리트·보스·결정(수호자) → 전투 화면, 상점 → 상점 화면, 이벤트·휴식 → 방 화면
 func scene_for(node: StageNode) -> String:
 	if node.is_battle():
 		return BATTLE_SCENE

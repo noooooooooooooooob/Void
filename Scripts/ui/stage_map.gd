@@ -1,185 +1,307 @@
 class_name StageMap
 extends Control
-## 스테이지 지도 화면. stage_map.tscn 의 스크립트.
-## StageRun(자동 로드)의 지도를 그리고, 다음 노드 고르기·실행 입력을 받는다.
-## 의뢰 중이 아니면(시작 화면에서 막 들어왔거나 이 씬을 F6 으로 열었을 때) 새 의뢰를 시작한다.
-##
-## 지도는 위(시작)에서 아래(보스)로 내려가고 세로로 스크롤된다 (2026-12-03).
+## 공허 지도 화면 (큰 육각 칸). stage_map.tscn 의 스크립트.
+## StageRun(자동 로드)의 지도를 그리고, 칸을 고르면 주인공이 걸어가 그 칸의 일을 연다.
+## 의뢰 중이 아니면(이 씬을 F6 으로 열었을 때) 새 의뢰를 시작한다.
+## 설계 docs/superpowers/specs/2026-12-15-topdown-office-big-cell-map-design.md
 ##
 ## 조작:
-##   - A / ←, D / → : 갈 수 있는 다음 노드 사이에서 커서를 왼쪽·오른쪽으로 옮긴다
-##   - 마우스 클릭   : 갈 수 있는 노드를 누르면 커서가 그리로. 커서가 있는 노드를 한 번 더 누르면 실행
-##   - 스페이스 / 엔터 : 커서가 있는 노드를 실행
-##   - 마우스 휠, 빈 곳을 누른 채 끌기 : 지도를 위·아래로 훑어본다
-## 노드 모양은 stage_node_view.tscn, 선 모양(두께·기본 색)은 link_line.tscn 에서 고친다.
-## v7 양피지 (2026-12-03): 어두운 사무소 그림 위에 지도 종이(%MapSheet, 스크롤과 같이 움직임)를 깔고 그 위에 잉크 선·도장 노드.
+##   - 마우스 클릭 : 갈 수 있는 칸(밝은 테두리)으로 걷는다. 올리면 길과 드는 등불이 보인다
+##   - A / ←, D / → : 갈 수 있는 칸을 차례로 고른다 → 스페이스 / 엔터 : 고른 칸으로 걷는다
+##   - 오른쪽 안내 칸에 버튼이 있으면 그중 하나를 골라야 다시 걸을 수 있다
+## 칸 모양은 stage_node_view.tscn 에서 고친다.
 
-## 노드 하나를 그리는 틀 씬
+const K := StageNode.Kind
+## 칸 하나를 그리는 틀 씬
 const NODE_VIEW := preload("res://Scenes/ui/stage_map/stage_node_view.tscn")
-## 길 하나를 그리는 틀 씬 (Line2D)
-const LINK_LINE := preload("res://Scenes/ui/stage_map/link_line.tscn")
 
-## 열 사이 간격 (px, 노드 중심 기준)
-@export var column_gap := 260.0
-## 층 사이 간격 (px, 노드 중심 기준)
-@export var row_gap := 220.0
-## 맨 위(시작 노드 중심)와 맨 아래(보스 노드 중심)에 두는 여백 (px)
-@export var edge_margin := 160.0
+## 육각형 한 변 (px)
+@export var cell_size := 104.0
+## 한 칸 걷는 시간 (초)
+@export var step_time := 0.22
+## 정화 물결이 퍼지는 빠르기 (px/초)
+@export var wave_speed := 520.0
 ## 새 의뢰를 시작할 때의 지도 seed. 0 이면 매번 다른 지도, 숫자를 넣으면 항상 같은 지도 (확인용)
 @export var map_seed := 0
-## 지나온 길의 선 색 (v7: 진한 잉크)
-@export var passed_link_color := Color("231a12")
-## 지금 갈 수 있는 길의 선 색 (v7: 밀랍 빨강)
-@export var choice_link_color := Color("7e2a1e")
 
-## 지금 지도의 노드들 ([0] = 시작, 마지막 = 보스)
-var nodes: Array[StageNode] = []
-## 노드마다 하나씩 만든 화면 부품 (nodes 와 같은 순서)
+## 칸마다 하나씩 만든 화면 부품 (StageRun.progress.nodes 와 같은 순서)
 var views: Array[StageNodeView] = []
+## 마우스나 키보드로 고른 칸 번호 (없으면 -1)
+var hovered := -1
 
-var _link_lines := {}  # [출발 노드, 도착 노드] → Line2D
-var _link_color := Color.WHITE  # link_line.tscn 의 기본 선 색 (다시 칠할 때 되돌릴 색)
+var _walking := false  # 걷는 중이면 입력을 받지 않는다
+var _actions: Array[Callable] = []  # 안내 칸 버튼마다 할 일. 비어 있으면 걸을 수 있다
 
-# 빈 곳을 끄는 중인지, 끌기 시작한 마우스 높이와 그때의 스크롤 값
-# (움직인 만큼씩 더하지 않고 시작점에서 다시 계산한다 — 소수 px 이동이 버려지지 않게)
-var _dragging := false
-var _drag_from_y := 0.0
-var _drag_from_scroll := 0
-
-@onready var _scroll: ScrollContainer = %Scroll
-@onready var _content: Control = %Content  # 스크롤되는 전체 영역. 높이가 지도 길이
-@onready var _map: Control = %Map  # 지도의 원점 (Content 의 위 가운데)
-@onready var _links: Control = %Links  # 선들을 담는 곳. 노드 네모보다 먼저 있어서 선이 네모 밑에 깔린다
+@onready var _map: Control = %Map  # 공허핵 칸의 가운데 = (0, 0)
+@onready var _token: AnimatedSprite2D = %Token
 
 
 func _ready() -> void:
 	# 1. 의뢰 중이 아니면 새 의뢰(새 지도 + 새 파티)를 시작한다
 	if not StageRun.is_active():
 		StageRun.start_run(map_seed)
-	nodes = StageRun.progress.nodes
-	_content.custom_minimum_size.y = edge_margin * 2 + (StageGenerator.FLOORS + 1) * row_gap
-	_content.gui_input.connect(_on_content_gui_input)
-	# 2. 길(선)을 먼저 긋는다 → 나중에 놓는 노드 네모가 선 위에 덮여서, 선이 네모 밑에 깔린다
-	_draw_links()
-	# 3. 노드마다 틀 씬을 복제해서 Map 안에 놓는다
-	for node in nodes:
+	# 2. 칸마다 틀 씬을 복제해서 놓는다
+	for node in StageRun.progress.nodes:
 		var view: StageNodeView = NODE_VIEW.instantiate()
-		_map.add_child(view)
-		view.set_node(node)
-		# 위치는 노드 "중심" 기준이라 크기의 절반만큼 당긴다
-		view.position = cell_position(node) - view.size / 2
-		view.clicked.connect(_on_view_clicked)
+		%Cells.add_child(view)
+		view.position = cell_position(node)
+		view.set_node(node, cell_size, _label_of(node))
 		views.append(view)
-	# 4. 현재 위치·커서·지나온 길 표시
-	refresh()
-	# 5. "← 사무소로": 확인 없이 의뢰를 끝내고 사무소로
+	_token.position = cell_position(StageRun.progress.current())
+	_token.play(&"idle")
+	# 3. 입력과 버튼
+	%MapArea.gui_input.connect(_on_map_input)
+	%MapArea.mouse_exited.connect(hover.bind(-1))
 	%BackButton.pressed.connect(StageRun.leave_run)
-	# 6. 현재 위치가 보이게. 스크롤 범위는 컨테이너 배치가 끝나야 정해지므로 한 프레임 기다린다
-	await get_tree().process_frame
-	scroll_to_current()
+	for i in %Choices.get_child_count():
+		(%Choices.get_child(i) as Button).pressed.connect(choose.bind(i))
+	var request := StageRun.current_request
+	%Title.text = request.loc_title() if request else tr("UI_STAGE_TITLE")
+	# 4. 처음 모양. 수호자를 이기고 돌아온 결정이면 바로 정화할지 묻는다
+	var here := StageRun.progress.current()
+	_show_panel(_kind_name(here), tr("UI_STAGE_INTRO") if here.kind == K.START else "")
+	refresh()
+	if StageRun.progress.can_purify():
+		_ask_purify()
 
 
-## 노드의 위치 (Map 기준, 노드 중심). Map 이 화면 가운데라서 가로는 가운데에서 떨어진 만큼
+## 칸 가운데의 위치 (Map 기준)
 func cell_position(node: StageNode) -> Vector2:
-	return Vector2(node.x_offset() * column_gap, edge_margin + node.row * row_gap)
+	return node.unit_position() * cell_size
 
 
-## 현재 노드가 화면 위에서 35% 높이에 오게 스크롤한다 (아래쪽 다음 층들이 더 많이 보이게). 끝에서는 멈춘다
-func scroll_to_current() -> void:
-	_scroll.scroll_vertical = roundi(cell_position(StageRun.progress.current).y - _scroll.size.y * 0.35)
+## 지금 걸을 수 있는지 (걷는 중이 아니고, 골라야 할 버튼이 없음)
+func can_walk() -> bool:
+	return not _walking and _actions.is_empty()
 
 
-## 진행 상태대로 노드 상태(현재·고름·갈 수 있음·지나옴·잠김)와 선 색을 다시 칠한다
-func refresh() -> void:
+## 진행 상태대로 칸과 오른쪽 숫자를 다시 그린다.
+## wave_from 이 0 이상이면 정화한 칸들이 그 칸에서부터 물결처럼 바뀐다
+func refresh(wave_from := -1) -> void:
 	var progress := StageRun.progress
-	var choices := progress.choices()
-	var selected := progress.selected()
-	# 1. 노드 상태
-	for view in views:
-		var node := view.node
-		if node == progress.current:
-			view.set_state(StageNodeView.State.CURRENT)
-		elif node == selected:
-			view.set_state(StageNodeView.State.SELECTED)
-		elif node in choices:
-			view.set_state(StageNodeView.State.CHOICE)
-		elif node.cleared:
-			view.set_state(StageNodeView.State.CLEARED)
-		else:
-			view.set_state(StageNodeView.State.LOCKED)
-	# 2. 선 색: 지금 갈 수 있는 길 / 지나온 길 / 나머지(틀 색 그대로)
-	for key in _link_lines:
-		var line: Line2D = _link_lines[key]
-		var from: StageNode = key[0]
-		var to: StageNode = key[1]
-		if from == progress.current and to in choices:
-			line.default_color = choice_link_color
-		elif from.cleared and to.cleared:
-			line.default_color = passed_link_color
-		else:
-			line.default_color = _link_color
-
-
-## 커서가 있는 노드가 화면 밖이면(멀리 훑어보던 중) 현재 위치로 스크롤하고 true. 보이면 그대로 두고 false
-func scroll_back_if_hidden() -> bool:
-	var selected := StageRun.progress.selected()
-	for view in views:
-		if view.node == selected and not _scroll.get_global_rect().encloses(view.get_global_rect()):
-			scroll_to_current()
-			return true
-	return false
+	var reachable := progress.reachable()
+	for i in views.size():
+		var pure := progress.is_purified(progress.nodes[i].zone)
+		var delay := 0.0
+		if wave_from >= 0 and pure:
+			delay = views[i].position.distance_to(views[wave_from].position) / wave_speed
+			views[i].pop(delay)
+		views[i].show_state(progress.is_known(i), pure, i in reachable, delay)
+	%LampValue.text = str(progress.lamp)
+	%ErosionValue.text = str(progress.erosion)
+	%ShardValue.text = str(StageRun.wallet.shards)
+	# 파티 체력과 결정 효과
+	var members: PackedStringArray = []
+	for u in StageRun.party:
+		members.append(tr("UI_STAGE_MEMBER").format(
+			{"name": u.data.loc_name(), "hp": u.hp, "max": u.get_stat(BattleTypes.Stat.HP)}))
+	%Party.text = "\n".join(members)
+	var effects: PackedStringArray = []
+	for crystal in StageRun.EXPLORE.crystals:
+		var key := "UI_STAGE_CRYSTAL_PURE" if progress.is_purified(crystal.zone) else "UI_STAGE_CRYSTAL_ON"
+		effects.append(tr(key).format({"name": crystal.loc_name(), "effect": crystal.loc_effect()}))
+	%Effects.text = "\n".join(effects)
 
 
 # --- 입력 ---
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("map_left"):
-		StageRun.progress.move_cursor(-1)
-		refresh()
-		scroll_back_if_hidden()
-		get_viewport().set_input_as_handled()
+		_cycle(-1)
 	elif event.is_action_pressed("map_right"):
-		StageRun.progress.move_cursor(1)
-		refresh()
-		scroll_back_if_hidden()
-		get_viewport().set_input_as_handled()
+		_cycle(1)
 	elif event.is_action_pressed("ui_accept"):
-		get_viewport().set_input_as_handled()
-		# 안 보이는 방에 모르고 들어가지 않게, 화면 밖이면 이번에는 돌아오기만 한다
-		if not scroll_back_if_hidden():
-			StageRun.enter_selected()
+		walk_to(hovered)
+	else:
+		return
+	get_viewport().set_input_as_handled()
 
 
-## 노드 클릭: 커서가 있는 노드면 실행, 갈 수 있는 다른 노드면 커서만 옮긴다
-func _on_view_clicked(view: StageNodeView) -> void:
+func _on_map_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		hover(cell_at(event.global_position))
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		walk_to(cell_at(event.global_position))
+
+
+## 화면 좌표에 있는 칸 번호 (없으면 -1). 육각 칸은 "가장 가까운 가운데"가 곧 그 칸이다
+func cell_at(screen_position: Vector2) -> int:
+	var mouse := screen_position - _map.global_position
+	var best := -1
+	var best_distance := cell_size
+	for i in views.size():
+		var distance := mouse.distance_to(views[i].position)
+		if distance < best_distance:
+			best = i
+			best_distance = distance
+	return best
+
+
+## 칸을 고른다: 그 칸까지의 길과 드는 등불을 미리 보여 준다 (갈 수 없으면 표시 없음)
+func hover(index: int) -> void:
+	if index == hovered:
+		return
+	hovered = index
+	%Hint.text = ""
+	for view in views:
+		view.show_path(false)
+	if index < 0 or not can_walk():
+		return
 	var progress := StageRun.progress
-	if view.node == progress.selected():
-		StageRun.enter_selected()
-	elif progress.select(view.node):
+	var path := progress.route_to(index)
+	if path.is_empty():
+		return
+	var cost := 0
+	for i in path:
+		views[i].show_path(true)
+		cost += progress.lamp_cost(i)
+	%Hint.text = tr("UI_STAGE_HINT").format({"name": _kind_name(progress.nodes[index]),
+		"steps": path.size(), "lamp": mini(cost, progress.lamp)})
+	if cost > progress.lamp:
+		%Hint.text += tr("UI_STAGE_HINT_EROSION").format({"erosion": cost - progress.lamp})
+
+
+## 갈 수 있는 칸을 왼쪽 → 오른쪽 순서로 하나씩 고른다 (끝에서 반대쪽으로 돈다)
+func _cycle(delta: int) -> void:
+	if not can_walk():
+		return
+	var list := StageRun.progress.reachable()
+	if list.is_empty():
+		return
+	list.sort_custom(func(a: int, b: int) -> bool:
+		var pa := views[a].position
+		var pb := views[b].position
+		return pa.y < pb.y if is_equal_approx(pa.x, pb.x) else pa.x < pb.x)
+	var now := list.find(hovered)
+	if now < 0:
+		hover(list[0] if delta > 0 else list[-1])
+	else:
+		hover(list[wrapi(now + delta, 0, list.size())])
+
+
+## 그 칸으로 한 칸씩 걸어가서 그 칸의 일을 연다. 지금 칸을 고르면 남겨 둔 결정을 다시 연다
+func walk_to(index: int) -> void:
+	if index < 0 or not can_walk():
+		return
+	var progress := StageRun.progress
+	if index == progress.at:
+		_arrive()
+		return
+	var path := progress.route_to(index)
+	if path.is_empty():
+		return
+	hover(-1)
+	_walking = true
+	for i in path:
+		progress.step(i)
 		refresh()
+		var to := views[i].position
+		if not is_equal_approx(to.x, _token.position.x):
+			_token.flip_h = to.x < _token.position.x
+		var tween := create_tween()
+		tween.tween_property(_token, "position", to, step_time)
+		await tween.finished
+	_walking = false
+	var lamp_out := progress.lamp == 0 and progress.lamp_cost(progress.at) > 0
+	_show_panel(_kind_name(progress.current()), tr("UI_STAGE_LAMP_OUT") if lamp_out else "")
+	_arrive()
 
 
-## 지도의 빈 곳을 왼쪽 버튼으로 누른 채 끌면 스크롤한다 (노드 위 클릭은 노드가 먼저 받는다)
-func _on_content_gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		_dragging = event.pressed
-		_drag_from_y = event.global_position.y
-		_drag_from_scroll = _scroll.scroll_vertical
-	elif event is InputEventMouseMotion and _dragging:
-		_scroll.scroll_vertical = roundi(_drag_from_scroll + _drag_from_y - event.global_position.y)
+# --- 칸에서 생기는 일 ---
+
+func _arrive() -> void:
+	var progress := StageRun.progress
+	var node := progress.current()
+	if progress.can_purify():
+		_ask_purify()
+	elif node.is_open():
+		return
+	elif node.is_battle():
+		_ask_battle()
+	elif node.kind == K.LOOT:
+		var data := StageRun.EXPLORE
+		var body := tr("UI_STAGE_LOOT_LAMP").format({"lamp": data.loot_lamp}) if StageRun.pick_loot() \
+			else tr("UI_STAGE_LOOT_SHARDS").format({"shards": data.loot_shards})
+		_show_panel(_kind_name(node), body)
+		refresh()
+	else:
+		# 이벤트·휴식·상점은 바로 그 화면으로
+		StageRun.enter_current()
 
 
-# --- 선 ---
+func _ask_battle() -> void:
+	var node := StageRun.progress.current()
+	var title := _kind_name(node)
+	if node.kind == K.CRYSTAL:
+		title = tr("UI_STAGE_GUARDIAN").format({"name": title})
+	_show_panel(title, tr("UI_STAGE_BOSS_BODY" if node.kind == K.BOSS else "UI_STAGE_BATTLE_BODY"), [
+		[tr("UI_STAGE_FIGHT"), StageRun.enter_current],
+		[tr("UI_STAGE_RETREAT"), _retreat]])
 
-## 노드 사이 길을 선으로 긋는다. 길 하나마다 link_line.tscn 을 instantiate 해서 Links 안에 놓는다.
-## 선은 출발 노드 중심 → 도착 노드 중심. 양 끝은 노드 네모에 가려져서 네모 사이만 보인다
-## (이름이 _draw 가 아닌 이유: _draw 는 Godot 이 직접 그리기용으로 쓰는 이름이라 겹친다)
-func _draw_links() -> void:
-	for node in nodes:
-		for to in node.next:
-			var line: Line2D = LINK_LINE.instantiate()
-			line.add_point(cell_position(node))
-			line.add_point(cell_position(to))
-			_links.add_child(line)
-			_link_color = line.default_color
-			_link_lines[[node, to]] = line
+
+func _retreat() -> void:
+	StageRun.progress.retreat()
+	_token.position = views[StageRun.progress.at].position
+	_show_panel(_kind_name(StageRun.progress.current()), tr("UI_STAGE_RETREATED"))
+	refresh()
+
+
+func _ask_purify() -> void:
+	var node := StageRun.progress.current()
+	var crystal := StageRun.EXPLORE.crystal_of(node.zone)
+	var body := tr("UI_STAGE_PURIFY_BODY").format(
+		{"lamp": StageRun.EXPLORE.purify_lamp, "effect": crystal.loc_effect()})
+	var left := StageRun.progress.battles_left(node.zone)
+	if left > 0:
+		body += "\n" + tr("UI_STAGE_PURIFY_BATTLES").format({"count": left})
+	_show_panel(crystal.loc_name(), body, [
+		[tr("UI_STAGE_PURIFY"), _purify],
+		[tr("UI_STAGE_PURIFY_LATER"), _show_panel.bind(crystal.loc_name(), tr("UI_STAGE_LEFT_CRYSTAL"))]])
+
+
+# 정화: 이 칸에서부터 색이 퍼져 나간다
+func _purify() -> void:
+	StageRun.purify()
+	_show_panel(_kind_name(StageRun.progress.current()), tr("UI_STAGE_PURIFIED"))
+	refresh(StageRun.progress.at)
+
+
+# --- 안내 칸 ---
+
+## 안내 칸의 글과 버튼을 바꾼다. choices = [[버튼 글, 할 일], ...] (버튼은 씬의 %Choices 만큼)
+func _show_panel(title: String, body: String, choices: Array = []) -> void:
+	hover(-1)
+	%PanelTitle.text = title
+	%PanelBody.text = body
+	_actions.clear()
+	for i in %Choices.get_child_count():
+		var button: Button = %Choices.get_child(i)
+		button.visible = i < choices.size()
+		if button.visible:
+			button.text = choices[i][0]
+			_actions.append(choices[i][1])
+	if not choices.is_empty():
+		(%Choices.get_child(0) as Button).grab_focus()
+
+
+## 안내 칸의 index 번째 버튼을 누른다
+func choose(index: int) -> void:
+	if _walking or index >= _actions.size():
+		return
+	var action := _actions[index]
+	_actions.clear()
+	action.call()
+
+
+# 화면에 보일 칸 이름. 결정은 그 결정의 이름, 보스는 공허핵
+func _kind_name(node: StageNode) -> String:
+	if node.kind == K.CRYSTAL:
+		return StageRun.EXPLORE.crystal_of(node.zone).loc_name()
+	if node.kind == K.BOSS:
+		return tr("UI_STAGE_CORE")
+	return tr(StageNodeView.KIND_KEYS[node.kind])
+
+
+# 칸 아래 이름표는 결정과 공허핵에만
+func _label_of(node: StageNode) -> String:
+	return _kind_name(node) if node.kind in [K.CRYSTAL, K.BOSS] else ""

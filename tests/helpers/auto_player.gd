@@ -6,7 +6,7 @@ extends RefCounted
 
 const MAX_BATTLE_ACTIONS := 2000
 const MAX_TURN_ACTIONS := 30
-const MAX_NODES := 50
+const MAX_NODES := 60
 const ITEM_DROP_CHANCE := 0.4
 const CARD_REWARD_COUNT := 3
 const SHOP_DATA := "res://shop/shop_data.tres"
@@ -42,18 +42,28 @@ func _play_request(run: Node, request: RequestData, seed_value: int) -> String:
 	for step in MAX_NODES:
 		if run.progress.is_finished():
 			return "clear"
-		var choices: Array[StageNode] = run.progress.choices()
+		var progress: StageProgress = run.progress
+		if progress.can_purify():
+			run.purify()
+			continue
+		# 아직 안 끝낸 칸 중 하나로 걸어간다
+		var choices := progress.reachable().filter(func(i: int): return not progress.nodes[i].cleared)
 		if choices.is_empty():
-			_problem("갈 노드가 없는데 보스를 안 깸")
+			_problem("갈 칸이 없는데 보스를 안 깸")
 			return "stuck"
-		run.progress.select(choices[rng.randi_range(0, choices.size() - 1)])
-		run.enter_selected()
-		var node: StageNode = run.progress.entering
+		for i in progress.route_to(choices[rng.randi_range(0, choices.size() - 1)]):
+			progress.step(i)
+		if progress.current().kind == StageNode.Kind.LOOT:
+			run.pick_loot()
+			continue
+		run.enter_current()
+		var node: StageNode = progress.entering
 		label = "%s seed %d 노드 %d(%s)" % [request.loc_title(), seed_value, step, StageNode.Kind.keys()[node.kind]]
 		if node.is_battle():
 			var data: BattleData = run.battle_data()
 			var session := BattleSession.new(data, run.living_party(), rng.randi())
 			session.inventory = run.inventory
+			session.battle.field_statuses = run.field_statuses()
 			var winner := play_battle(session)
 			if winner == -1:
 				return "stuck"
@@ -65,8 +75,14 @@ func _play_request(run: Node, request: RequestData, seed_value: int) -> String:
 				run.wallet.add(data.shard_reward)
 		elif node.kind == StageNode.Kind.SHOP:
 			_shop(run)
+		elif node.kind == StageNode.Kind.REST:
+			run.rest_party()
+		elif rng.randf() < 0.5:
+			run.event_take_shards()
+		else:
+			run.event_take_lamp()
 		run.complete_node()
-	_problem("노드 %d개 안에 의뢰가 안 끝남" % MAX_NODES)
+	_problem("칸 %d번 안에 의뢰가 안 끝남" % MAX_NODES)
 	return "stuck"
 
 

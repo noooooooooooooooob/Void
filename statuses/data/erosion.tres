@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://c18a5phocwhs1"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_513vq"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_v0mal"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_at5qe"]
+
+[resource]
+script = ExtResource("2_v0mal")
+id = "erosion"
+name_loc = Dictionary[String, String]({
+"en": "Erosion",
+"ko": "잠식"
+})
+description_loc = Dictionary[String, String]({
+"en": "Deals 5% more damage per stack",
+"ko": "수치당 주는 피해 +5%"
+})
+tag = 2
+damage_dealt_percent_per_stack = 5.0

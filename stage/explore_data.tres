@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ExploreData" format=3 uid="uid://dxjfu434kpxn6"]
+
+[ext_resource type="Script" uid="uid://bvjnp6ix75vme" path="res://Scripts/stage/crystal_data.gd" id="1_majci"]
+[ext_resource type="Resource" uid="uid://bwrtilfoek2xo" path="res://stage/crystals/wall.tres" id="2_6lmxb"]
+[ext_resource type="Resource" uid="uid://c702t8rjnx3cg" path="res://stage/crystals/silence.tres" id="3_je5q8"]
+[ext_resource type="Resource" uid="uid://ql7cvqj83us3" path="res://stage/crystals/rage.tres" id="4_q268b"]
+[ext_resource type="Resource" uid="uid://c18a5phocwhs1" path="res://statuses/data/erosion.tres" id="5_5jn2e"]
+[ext_resource type="Script" uid="uid://cgvll1spla5pf" path="res://Scripts/stage/explore_data.gd" id="6_w3fux"]
+
+[resource]
+script = ExtResource("6_w3fux")
+erosion_status = ExtResource("5_5jn2e")
+crystals = Array[ExtResource("1_majci")]([ExtResource("2_6lmxb"), ExtResource("3_je5q8"), ExtResource("4_q268b")])

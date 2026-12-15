@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CrystalData" format=3 uid="uid://c702t8rjnx3cg"]
+
+[ext_resource type="Script" uid="uid://bvjnp6ix75vme" path="res://Scripts/stage/crystal_data.gd" id="1_rdaeh"]
+[ext_resource type="Resource" uid="uid://dieu8nr5a6hgt" path="res://statuses/data/crystal_silence.tres" id="2_rk4sr"]
+
+[resource]
+script = ExtResource("1_rdaeh")
+zone = "north"
+name_loc = Dictionary[String, String]({
+"en": "Crystal of Silence",
+"ko": "침묵의 결정"
+})
+status = ExtResource("2_rk4sr")
+side = 0

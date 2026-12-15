@@ -1,6 +1,6 @@
 # Project Void 개발 진행 상황
 
-마지막 갱신: 2026-12-12
+마지막 갱신: 2026-12-15
 
 코드 구조 관계도 (Figma): https://www.figma.com/design/tQfd1uNHyAqbmYuwPUHkan — 카드 데이터 흐름 / 데이터 구조 / 전투 런타임, 구현됨·예정 색 구분
 
@@ -10,6 +10,8 @@
 | 홍연 할퀴기 동작 + 노말·발광 맵 (2026-12-13) | Aseprite `hongyeon_harqui` 에 기존 공격과 같은 맵 레이어(`Normal`·`Emission{Hair,Tie,Cuffs,Gold}`·`Maps{Specular,AO,PartMask}`)를 만들고, 스미어용 `Emit_Smear`·`SmearMask` 를 더함(스미어 노말은 평평하게). 스미어는 스미어에만 쓰인 색(#f9c5c8·#fdfcfb)으로 가르고 바깥선에 둘러싸인 허벅지는 몸으로 남김, 팔 든 장은 가장 큰 머리색 덩어리를 머리로. Godot: `harqui` 태그(2~8장) 7장을 그림·노말·스페큘러 시트 + `CanvasTexture` 로 `hongyeon_frames` 의 `harqui` 애니메이션(10fps, 장 길이 0.9·0.9·1.1·0.5·0.5·0.6·0.9, 반복 없음)에. 연출 `Scenes/performances/hongyeon_harqui.tscn`(공격 연출 바탕: 웅크린 장에서 멈춤 + 눈빛 0.18초, 0.44초 순간이동 + 대상 발밑 할퀴기 적중 이펙트, 0.49초 타격, 1.05초 복귀)을 할퀴기 카드와 강화 3종에 연결. 맵 스크립트는 Aseprite 폴더 `hongyeon/attack/backup/gen_harqui_maps.py`·`build_harqui.lua`. `test_hongyeon_mark.gd` 2개 실패는 이전부터(표식 연출 씬이 테스트와 다름) | `Art/characters/hongyeon/harqui/`, `entities/units/hongyeon_frames.tres`, `Scenes/performances/hongyeon_harqui.tscn`, `cards/data/홍연/할퀴기.tres`, `tests/data/test_hongyeon_lit_frames.gd`, `tests/performances/test_hongyeon_harqui.gd` |
 | 할퀴기 적중 이펙트 (2026-12-13) | PXF 에서 만든 **대상 자리** 이펙트(홍연 모션 궤적이 아니라 맞는 적 위치에 뜸): 혈조 색 발톱 3줄이 적 왼쪽 무릎 높이에서 발목을 얕은 U자로 스치고 오른쪽 위로 찢어 올라가며, 줄 간격이 6px → 20px 로 벌어짐. 섬광·불똥 없음. 256×128 11장 40fps(0.275초), 원점 = 대상 발밑 가운데. `SmokePuff` 라 연출 씬에 놓고 `puff` 키. 홍연 할퀴기 연출에서 씀 | `Scenes/performances/claw_hit.tscn`, `Art/vfx/claw_hit.png`, PXF 그래프 `Art_src/vfx/claw_hit.pxf.json` |
 |---|---|---|
+| 탑다운 사무소 (2026-12-15) | 왼쪽 메뉴 대신 위에서 본 방을 걸어 다니며 물건을 써서 패널을 연다. 시험판(옆으로 걷기 포함)은 버리고 정식 코드로 새로 만듦. 방·가구 그림과 4방향 걷기 그림은 아직 (색 상자·콩 뛰기) | `Scenes/ui/office_screen/office_room.tscn`, `Scripts/ui/office_room.gd`·`office_prop.gd`·`office_floor.gd` |
+| 큰 칸 공허 지도 (2026-12-15) | 슬더스식 지도를 육각 25칸 탐사로 바꿈: 등불·잠식, 결정 3개 정화(효과가 실제 전투 상태로 걸림), 전투 전 물러나기, 버려진 짐, 이벤트·휴식 효과. 숫자는 전부 시험값이라 밸런스 조정 필요 | `Scripts/stage/`, `Scripts/ui/stage_map.gd`, `stage/explore_data.tres`, 설계 `docs/superpowers/specs/2026-12-15-topdown-office-big-cell-map-design.md` |
 | 컷신 숨기기·자동·기록·건너뛰기 (2026-12-12) | 컷신 오른쪽 위 버튼 4개. 숨기기(말풍선·버튼 감춤, 클릭·키로 되돌림), 자동(글 길이만큼 보여 주고 넘김), 기록(지난 대사 창, 열린 동안 일시정지), 건너뛰기(바로 끝). 튜토리얼 씬 1~3 에 들어감 | `Scenes/ui/cutscene_controls/`, `Scripts/ui/cutscene_controls.gd`, `Scripts/cutscenes/cutscene.gd` |
 | 튜토리얼 씬 1~3 대사 (2026-12-12) | 확정 대사(한/영 55줄)를 넣고 씬 2 첫 사무소·씬 3 기차 컷신을 만듦. 사무소 **일지**에서 하나씩 골라 보고, 끝나면 일지로 돌아옴. 화자 홀트·브랜트·이네스 추가, 아이 A/B 이름은 네드·토비. `{player_name}` 은 이름 입력이 생기기 전까지 "주인공". 배경은 튜토리얼 그림 6장(`Art/backgrounds/cutscenes/`), 아이·간식 카트 그림은 임시, 새 게임에서는 저절로 나오지 않음 | `dialogue/scene_0*.csv`, `Scenes/cutscenes/`, `tests/cutscenes/test_scene_02_03.gd` |
 | 다국어 2부 (2026-12-12) | 데이터 글을 `*_loc` 언어 묶음 + `loc_*()`(`Loc.pick`: 언어 → 2글자 → ko)로 바꾸고(옛 `*_ko/_en` 필드 삭제, 카드 가져오기는 zip 언어를 그대로 담고 내보내기는 ko+en), 화면 글자는 `i18n/ui.csv` 키(`UI_<화면>_<무엇>`, 약 150개)로. `tests/i18n/test_ui_keys.gd` 가 키·자리표시자·한글 하드코딩(끝낸 파일만) 검사, `KoOnlyLabel` 로 꾸밈 영어 중복 숨김, `--loc-pseudo` 로 긴 글 넘침 확인. 영어 데이터는 아직 거의 없음(ko fallback). 미룬 것: 가방 버리기 칸이 오른쪽 밖으로 나감(기존 레이아웃 버그), 가짜 글에서 의뢰 게시판 탭 폭·묘지 라벨 잘림 | `Scripts/util/loc.gd`, `i18n/ui.csv`, `tests/i18n/`, 설계 `docs/superpowers/specs/2026-12-11-localization-design.md` |
@@ -199,6 +201,7 @@ Figma `Project Void UI Wireframes` › **v6 · 연보라 사이드 패널** 기�
 - 2026-11-04: Godot 에디터가 두 번 꺼진 원인 — 에디터가 켜진 동안 바깥에서 리소스 파일을 바꾸거나 옮김, 같은 프로젝트로 두 번째 Godot 을 띄워 테스트. 테스트는 이제 프로젝트 복사본에서 실행
 
 ## 나중에 할 일
+- 탑다운 사무소·큰 칸 지도 다음 단계 (2026-12-15): 방·가구·칸 그림, 주인공 4방향 걷기 그림, 결정·잠식 상태 아이콘, 밸런스(결정 하나만 정화해도 이득이 되는지), 휴식에서 카드 강화, 엘리트·수호자 전용 적
 - 소비 아이템 다음 단계: 스탯 버프 아이템, 의뢰 밖(사무소) 인벤토리, 아이템 그림·전용 연출
 - 상점 다음 단계: 장비 강화, 이벤트에서 얻는 공허 조각, 상점 그림·연출.
 

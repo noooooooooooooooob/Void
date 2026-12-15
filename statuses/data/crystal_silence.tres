@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://dieu8nr5a6hgt"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_q1adc"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_nduk0"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_u6jvr"]
+
+[resource]
+script = ExtResource("2_nduk0")
+id = "crystal_silence"
+name_loc = Dictionary[String, String]({
+"en": "Crystal of Silence",
+"ko": "침묵의 결정"
+})
+description_loc = Dictionary[String, String]({
+"en": "Allies draw 1 fewer card each turn",
+"ko": "아군의 차례 시작 드로우 −1장"
+})
+tag = 2
+uses_stacks = false
+draw_change = -1

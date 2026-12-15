@@ -1,25 +1,30 @@
 class_name StageGenerator
 extends RefCounted
-## 슬레이 더 스파이어 방식으로 스테이지 지도를 만든다. 의뢰를 시작할 때마다 StageRun 이 부른다.
-## 슬더스와 반대로 위(시작)에서 아래(보스)로 내려간다.
+## 큰 칸 공허 지도(육각 25칸)를 만든다. 의뢰를 시작할 때마다 StageRun 이 부른다.
 ##
-## 규칙 (설계 docs/superpowers/specs/2026-12-03-sts-map-design.md):
-##   - 5열 × 8층 격자에 길을 5번 긋고, 길이 지나간 칸에만 방이 있다. 층마다 방 2개 이상
-##   - 한 층 내려갈 때 왼쪽 아래·바로 아래·오른쪽 아래 중 하나. 길끼리 X 자로 엇갈리지 않는다
-##   - 시작은 1층의 모든 방과, 8층의 모든 방은 보스와 이어진다
-##   - 1층 전투, 5층 상점, 8층 휴식. 나머지 층은 비율대로 전투·이벤트·엘리트·휴식 (상점은 5층에만)
+## 규칙 (설계 docs/superpowers/specs/2026-12-15-topdown-office-big-cell-map-design.md):
+##   - 칸 모양과 입구·결정 3개·공허핵 자리는 항상 같고, 나머지 칸의 종류는 판마다 섞는다
+##   - 공허핵 둘레 6칸은 전투·엘리트끼리만 섞어서 항상 핵을 막는다
+##   - 칸마다 가장 가까운 결정의 구역에 든다 (공허핵은 구역 없음)
 
-const COLUMNS := 5                ## 열 수
-const FLOORS := 8                 ## 층 수 (시작·보스 빼고)
-const PATHS := 5                  ## 길을 긋는 횟수
-const SHOP_FLOOR := 5             ## 모두 상점인 층
-const REST_FLOOR := 8             ## 모두 휴식인 층 (바로 위층에는 휴식이 안 나온다)
-const SPECIAL_MIN_FLOOR := 4      ## 엘리트·휴식이 나오기 시작하는 층
-const EVENT_RATIO := 0.22         ## 무작위 층의 이벤트 비율
-const ELITE_RATIO := 0.12         ## 무작위 층의 엘리트 비율
-const REST_RATIO := 0.10          ## 무작위 층의 휴식 비율 (남는 방은 전투)
-const MIN_ROOMS_PER_FLOOR := 2    ## 층마다 있어야 하는 최소 방 수 (외길 방지)
-const MAX_TRIES := 100            ## 길을 다시 긋는 최대 횟수 (사실상 몇 번 안에 통과)
+const K := StageNode.Kind
+
+## 섞기 전 배치 {육각 좌표: 종류}. 여기 적힌 칸이 지도 전부
+const LAYOUT := {
+	Vector2i(0, -2): K.EVENT, Vector2i(1, -2): K.CRYSTAL, Vector2i(2, -2): K.LOOT,
+	Vector2i(-1, -1): K.REST, Vector2i(0, -1): K.BATTLE, Vector2i(1, -1): K.ELITE, Vector2i(2, -1): K.SHOP,
+	Vector2i(-2, 0): K.LOOT, Vector2i(-1, 0): K.ELITE, Vector2i(0, 0): K.BOSS, Vector2i(1, 0): K.BATTLE, Vector2i(2, 0): K.REST,
+	Vector2i(-3, 1): K.CRYSTAL, Vector2i(-2, 1): K.SHOP, Vector2i(-1, 1): K.BATTLE, Vector2i(0, 1): K.BATTLE,
+	Vector2i(1, 1): K.EVENT, Vector2i(2, 1): K.CRYSTAL,
+	Vector2i(-3, 2): K.EVENT, Vector2i(-2, 2): K.BATTLE, Vector2i(-1, 2): K.LOOT, Vector2i(0, 2): K.BATTLE, Vector2i(1, 2): K.LOOT,
+	Vector2i(-2, 3): K.START, Vector2i(-1, 3): K.REST,
+}
+## 결정이 있는 칸과 그 구역 이름 (CrystalData.zone 과 같은 이름)
+const CRYSTAL_CELLS := {Vector2i(1, -2): "north", Vector2i(-3, 1): "west", Vector2i(2, 1): "east"}
+## 육각형의 이웃 여섯 방향
+const DIRS: Array[Vector2i] = [Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 1), Vector2i(-1, 0), Vector2i(0, -1), Vector2i(1, -1)]
+## 자리가 고정된 종류 (섞지 않는다)
+const FIXED_KINDS := [K.START, K.CRYSTAL, K.BOSS]
 
 var _rng := RandomNumberGenerator.new()
 
@@ -32,143 +37,51 @@ func _init(seed_value: int = 0) -> void:
 		_rng.seed = seed_value
 
 
-## 지도 한 장을 만든다.
-## 돌려주는 배열: [0] = 시작, 그다음 1층부터 층 순서(같은 층은 왼쪽부터), 마지막 = 보스
+## 지도 한 장을 만든다. 순서는 LAYOUT 에 적힌 순서
 func generate() -> Array[StageNode]:
-	# 1. 길을 긋고, 길이 지나간 칸마다 방을 만든다 (종류는 일단 전투)
-	var edges := _roll_edges()
-	var rooms: Array[StageNode] = []
-	var by_cell := {}
-	for row in range(1, FLOORS + 1):
-		for column in COLUMNS:
-			var cell := Vector2i(column, row)
-			if _is_used(cell, edges):
-				var node := StageNode.new(StageNode.Kind.BATTLE, column, row)
-				rooms.append(node)
-				by_cell[cell] = node
-	# 2. 방끼리 잇는다
-	for edge in edges:
-		by_cell[edge[0]].link_to(by_cell[edge[1]])
-	# 3. 시작 → 1층 전부, 마지막 층 전부 → 보스
-	var start := StageNode.new(StageNode.Kind.START, 0, 0)
-	var boss := StageNode.new(StageNode.Kind.BOSS, 0, FLOORS + 1)
-	for node in rooms:
-		if node.row == 1:
-			start.link_to(node)
-		elif node.row == FLOORS:
-			node.link_to(boss)
-	# 4. 방 종류를 정하고 한 배열로 모은다
-	_assign_kinds(rooms)
-	var all: Array[StageNode] = [start]
-	all.append_array(rooms)
-	all.append(boss)
-	return all
+	# 1. 칸을 만들고 이웃끼리 잇는다
+	var nodes: Array[StageNode] = []
+	var index := {}
+	for cell: Vector2i in LAYOUT:
+		index[cell] = nodes.size()
+		nodes.append(StageNode.new(LAYOUT[cell], cell))
+	for node in nodes:
+		node.zone = _zone_of(node)
+		node.guard = node.cell in DIRS
+		for dir in DIRS:
+			if index.has(node.cell + dir):
+				node.links.append(index[node.cell + dir])
+	# 2. 종류를 섞는다: 핵 둘레끼리, 나머지끼리
+	_shuffle_kinds(nodes.filter(func(n: StageNode): return n.guard))
+	_shuffle_kinds(nodes.filter(func(n: StageNode): return not n.guard and n.kind not in FIXED_KINDS))
+	# 3. 버려진 짐의 절반은 등불, 절반은 공허 조각
+	var lamp := _rng.randi_range(0, 1) == 0
+	for node in nodes:
+		if node.kind == K.LOOT:
+			node.gives_lamp = lamp
+			lamp = not lamp
+	return nodes
 
 
-# --- 길 긋기 ---
-
-## 모든 층에 방이 MIN_ROOMS_PER_FLOOR 개 이상이 될 때까지 길을 다시 긋는다.
-## 돌려주는 사전의 키 = [출발 칸, 도착 칸] (겹치는 길은 하나로 합쳐진다). 칸은 Vector2i(열, 층)
-func _roll_edges() -> Dictionary:
-	for t in MAX_TRIES:
-		var edges := {}
-		var first_column := -1
-		for i in PATHS:
-			var column := _rng.randi_range(0, COLUMNS - 1)
-			# 처음 두 길은 서로 다른 방에서 시작한다 (슬더스 규칙)
-			while i == 1 and column == first_column:
-				column = _rng.randi_range(0, COLUMNS - 1)
-			if i == 0:
-				first_column = column
-			_draw_path(column, edges)
-		if _enough_rooms(edges):
-			return edges
-	# 끝내 못 찾으면 열마다 곧은 길
-	var straight := {}
-	for column in COLUMNS:
-		for row in range(1, FLOORS):
-			straight[[Vector2i(column, row), Vector2i(column, row + 1)]] = true
-	return straight
+## 가장 가까운 결정의 구역. 거리가 같으면 CRYSTAL_CELLS 에 먼저 적힌 쪽
+func _zone_of(node: StageNode) -> String:
+	if node.kind == K.BOSS:
+		return ""
+	var best := ""
+	var best_distance := INF
+	for cell: Vector2i in CRYSTAL_CELLS:
+		var distance := node.unit_position().distance_to(StageNode.new(K.CRYSTAL, cell).unit_position())
+		# 소수 오차로 같은 거리가 뒤집히지 않게 조금 여유를 둔다
+		if distance < best_distance - 0.0001:
+			best = CRYSTAL_CELLS[cell]
+			best_distance = distance
+	return best
 
 
-## 1층 column 열에서 마지막 층까지 길 하나를 그어 edges 에 넣는다
-func _draw_path(column: int, edges: Dictionary) -> void:
-	for row in range(1, FLOORS):
-		var options: Array[int] = []
-		for d in [-1, 0, 1]:
-			var to: int = column + d
-			if to < 0 or to >= COLUMNS:
-				continue
-			# 대각선은 반대 대각선이 이미 있으면 X 자가 되므로 뺀다. 바로 아래는 언제나 된다
-			if d != 0 and edges.has([Vector2i(to, row), Vector2i(column, row + 1)]):
-				continue
-			options.append(to)
-		var target: int = options[_rng.randi_range(0, options.size() - 1)]
-		edges[[Vector2i(column, row), Vector2i(target, row + 1)]] = true
-		column = target
-
-
-## 길이 지나간 칸인지
-func _is_used(cell: Vector2i, edges: Dictionary) -> bool:
-	for edge in edges:
-		if edge[0] == cell or edge[1] == cell:
-			return true
-	return false
-
-
-## 모든 층에 방이 충분한지
-func _enough_rooms(edges: Dictionary) -> bool:
-	for row in range(1, FLOORS + 1):
-		var count := 0
-		for column in COLUMNS:
-			if _is_used(Vector2i(column, row), edges):
-				count += 1
-		if count < MIN_ROOMS_PER_FLOOR:
-			return false
-	return true
-
-
-# --- 종류 정하기 ---
-
-## 고정 층은 정해진 종류로, 나머지 층은 비율만큼 휴식·엘리트·이벤트를 무작위 방에 놓는다.
-## 슬더스처럼 위층부터 나눠 주면 엘리트·휴식이 처음 나올 수 있는 4층에 몰려서 바꿨다 (2026-12-03 사용자 결정)
-func _assign_kinds(rooms: Array[StageNode]) -> void:
-	# 1. 고정 층 (1층은 처음부터 전투). 나머지는 random 에 모은다
-	var random: Array[StageNode] = []
-	for node in rooms:
-		if node.row == SHOP_FLOOR:
-			node.kind = StageNode.Kind.SHOP
-		elif node.row == REST_FLOOR:
-			node.kind = StageNode.Kind.REST
-		elif node.row > 1:
-			random.append(node)
-	# 2. 놓을 수 있는 층이 적은 종류부터, 규칙에 맞는 방 중 하나를 같은 확률로 골라 놓는다. 남은 방은 전투.
-	#    휴식은 REST_FLOOR 바로 위층에 못 오므로 그 층에 엘리트 자리가 남아 엘리트는 항상 1개 이상이다
-	for pair in [[StageNode.Kind.REST, REST_RATIO], [StageNode.Kind.ELITE, ELITE_RATIO], [StageNode.Kind.EVENT, EVENT_RATIO]]:
-		for i in roundi(random.size() * pair[1]):
-			var options := random.filter(func(n: StageNode): return n.kind == StageNode.Kind.BATTLE and _fits(n, pair[0], rooms))
-			if options.is_empty():
-				break
-			options[_rng.randi_range(0, options.size() - 1)].kind = pair[0]
-
-
-## node 를 kind(휴식·엘리트·이벤트)로 해도 되는지. 아직 안 정한 방은 전투라 걸리지 않는다
-func _fits(node: StageNode, kind: StageNode.Kind, rooms: Array[StageNode]) -> bool:
-	# 1. 층 제한: 엘리트·휴식은 SPECIAL_MIN_FLOOR 부터, 휴식 층 바로 위에는 휴식 없음
-	if kind != StageNode.Kind.EVENT and node.row < SPECIAL_MIN_FLOOR:
-		return false
-	if kind == StageNode.Kind.REST and node.row == REST_FLOOR - 1:
-		return false
-	# 2. 엘리트·휴식은 연달아 나오지 않는다 (이벤트는 된다). 놓는 순서가 섞여 있어 위·아래층을 모두 본다
-	if kind != StageNode.Kind.EVENT and node.next.any(func(n: StageNode): return n.kind == kind):
-		return false
-	for parent in rooms:
-		if node not in parent.next:
-			continue
-		if kind != StageNode.Kind.EVENT and parent.kind == kind:
-			return false
-		# 3. 한 방에서 갈라지는 방끼리 같은 종류가 아니다
-		for sibling in parent.next:
-			if sibling != node and sibling.kind == kind:
-				return false
-	return true
+## 주어진 칸들끼리 종류를 섞는다 (Array.shuffle 은 시드를 못 써서 직접 섞음)
+func _shuffle_kinds(list: Array) -> void:
+	for i in range(list.size() - 1, 0, -1):
+		var j := _rng.randi_range(0, i)
+		var kind: StageNode.Kind = list[i].kind
+		list[i].kind = list[j].kind
+		list[j].kind = kind

@@ -63,14 +63,77 @@ func test_rest_node_opens_room():
 	assert_eq(r.scene_for(rest), r.ROOM_SCENE)
 	assert_eq(r.room(), r.Room.get("REST"))
 
-func test_rest_has_no_effect_and_moves_on():
+func test_rest_heals_living_members_up_to_max():
 	var r := _run()
-	var rest := _node_of(r, K.REST)
+	var max_hp: int = r.party[0].get_stat(BattleTypes.Stat.HP)
 	r.party[0].hp = 7
-	r.progress.entering = rest
+	r.party[1].hp = 0
+	r.rest_party()
+	assert_eq(r.party[0].hp, 7 + floori(max_hp * r.EXPLORE.rest_heal_percent / 100.0))
+	assert_eq(r.party[1].hp, 0, "쓰러진 파티원은 회복하지 않는다")
+	r.party[0].hp = max_hp
+	r.rest_party()
+	assert_eq(r.party[0].hp, max_hp)
+
+func test_event_choices():
+	var r := _run()
+	r.party[0].hp = 20
+	r.party[1].hp = 3
+	r.event_take_shards()
+	assert_eq(r.party[0].hp, 20 - r.EXPLORE.event_hp_loss)
+	assert_eq(r.party[1].hp, 1, "1 은 남는다")
+	assert_eq(r.wallet.shards, r.EXPLORE.event_shards)
+	var lamp: int = r.progress.lamp
+	r.event_take_lamp()
+	assert_eq(r.progress.lamp, lamp + r.EXPLORE.event_lamp)
+
+func _stand_on(r: Node, node: StageNode) -> void:
+	r.progress.at = r.progress.nodes.find(node)
+
+func test_loot_gives_lamp_or_shards():
+	var r := _run()
+	var seen := {}
+	for n in r.progress.nodes:
+		if n.kind != K.LOOT:
+			continue
+		var lamp: int = r.progress.lamp
+		var shards: int = r.wallet.shards
+		_stand_on(r, n)
+		var was_lamp: bool = r.pick_loot()
+		seen[was_lamp] = true
+		assert_true(n.cleared)
+		assert_eq(r.progress.lamp - lamp, r.EXPLORE.loot_lamp if was_lamp else 0)
+		assert_eq(r.wallet.shards - shards, 0 if was_lamp else r.EXPLORE.loot_shards)
+	assert_eq(seen.size(), 2, "등불 짐과 조각 짐이 다 있다")
+
+func _field_ids(r: Node) -> Array:
+	var out: Array = r.field_statuses().map(func(f): return f.status.id)
+	out.sort()
+	return out
+
+func test_field_statuses_follow_crystals_and_erosion():
+	var r: Node = StageRunScript.new()
+	autofree(r)
+	assert_eq(r.field_statuses().size(), 0, "의뢰 밖에서는 없음")
+	r.start_run(3)
+	assert_eq(_field_ids(r), ["crystal_rage", "crystal_silence", "crystal_wall"])
+	r.progress.erosion = 2
+	assert_eq(r.field_statuses()[-1].stacks, 2)
+	for n in r.progress.nodes:
+		if n.kind == K.CRYSTAL and n.zone == "west":
+			_stand_on(r, n)
+	r.enter_current()
+	assert_true(r.in_battle(), "결정은 수호자 전투부터")
+	assert_eq(r.battle_data(), r.DEFAULT_BATTLE)
 	r.complete_node()
-	assert_eq(r.progress.current, rest)
-	assert_eq(r.party[0].hp, 7)
+	var lamp: int = r.progress.lamp
+	r.purify()
+	assert_eq(r.progress.lamp, lamp + r.EXPLORE.purify_lamp)
+	assert_eq(_field_ids(r), ["crystal_rage", "crystal_silence", "erosion"])
+
+func test_every_crystal_zone_has_data():
+	for zone in StageGenerator.CRYSTAL_CELLS.values():
+		assert_not_null(StageRunScript.EXPLORE.crystal_of(zone), zone)
 
 func test_elite_is_a_normal_battle():
 	var r := _run()
@@ -87,7 +150,7 @@ func test_room_has_no_shop_kind():
 
 func test_room_is_clear_after_boss():
 	var r := _run()
-	r.progress.current = _node_of(r, K.BOSS)
+	_node_of(r, K.BOSS).cleared = true
 	assert_eq(r.room(), r.Room.CLEAR)
 
 func test_end_run_clears_state_and_new_run_heals():
@@ -152,7 +215,7 @@ func test_item_pool_reads_folder_and_missing_folder_is_empty():
 func test_is_boss_battle_only_on_boss_node():
 	var r := _run()
 	assert_false(r.is_boss_battle())
-	r.progress.enter()
+	r.progress.entering = _node_of(r, K.BATTLE)
 	assert_false(r.is_boss_battle())
 	r.progress.entering = _node_of(r, K.BOSS)
 	assert_true(r.is_boss_battle())

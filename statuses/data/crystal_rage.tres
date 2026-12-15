@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://dqtfwpqqer0yo"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_2lrg5"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_j4dvd"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_1btcn"]
+
+[resource]
+script = ExtResource("2_j4dvd")
+id = "crystal_rage"
+name_loc = Dictionary[String, String]({
+"en": "Crystal of Wrath",
+"ko": "분노의 결정"
+})
+description_loc = Dictionary[String, String]({
+"en": "Enemies deal 30% more damage",
+"ko": "적이 주는 피해 +30%"
+})
+tag = 2
+uses_stacks = false
+damage_dealt_percent = 30.0

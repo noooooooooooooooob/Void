@@ -23,6 +23,8 @@ var history := BattleHistory.new()
 var rng := RandomNumberGenerator.new()
 ## 스태미너가 0이 됐을 때 붙일 상태 (기절·탈진 등, 기획 미정이라 비워 둘 수 있음)
 var stamina_break_status: StatusData = null
+## 전투 밖에서 온 상태들 (공허 지도의 결정·잠식). start_battle 전에 넣으면 전투 시작 때 그 편 전원에게 걸린다
+var field_statuses: Array[FieldStatus] = []
 ## 격자 행 수 (양쪽 편 공통)
 var grid_rows: int = BattleTypes.DEFAULT_GRID_ROWS
 ## 이번 라운드의 행동 순서 (속도 순, 행동 단위)
@@ -88,7 +90,8 @@ func _init(battle_units: Array[BattleUnit], battle_seed: int = 0,
 ## 3. 장비가 아닌 상태(지난 전투의 출혈·패시브 등)를 뗀다. 장비 상태는 항상 붙어 있으므로 남긴다.
 ## 4. 남은 장비 상태의 트리거를 이 전투의 이벤트에 새로 연결한다 (지난 전투의 구독 id 는 버린다).
 ## 5. 패시브 상태를 새로 붙인다 (건 유닛 = 자신, 수치 0 — 쌓는 패시브가 0 부터 세도록).
-## 6. BATTLE_START → 첫 라운드
+## 6. 공허 지도에서 온 상태(field_statuses: 결정·잠식)를 그 편 전원에게 건다.
+## 7. BATTLE_START → 첫 라운드
 func start_battle() -> void:
 	history.clear()
 	for u in units:
@@ -109,6 +112,9 @@ func start_battle() -> void:
 		for status in u.data.passives:
 			if status:
 				apply_status(u, status, 0, u)
+		for field in field_statuses:
+			if field.side == u.side:
+				apply_status(u, field.status, field.stacks, u)
 	events.emit(BattleEvent.make(BattleTypes.Event.BATTLE_START))
 	start_round()
 

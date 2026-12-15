@@ -1,7 +1,7 @@
 class_name VoidMap
 extends Control
 ## 사무소 공허 지도 패널의 내용 (2026-12-03). 씬: `Scenes/ui/office_screen/void_map.tscn`.
-## 공허 지도 패널(office_panel.tscn, 레일 02)에 넣는다.
+## 공허 지도 패널(office_panel.tscn, 02)에 넣는다.
 ##
 ## - 왼쪽: 지도 종이(%MapArea) 위에 **수락한 의뢰**마다 핀 하나 (RequestData.map_position 자리, %PinTemplate 복제)
 ## - 오른쪽: 고른 핀의 의뢰 제목·종류·지역·난이도 + "공허로 진입" 버튼 → StageRun.start_request (스테이지 지도로)

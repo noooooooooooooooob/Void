@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CrystalData" format=3 uid="uid://bwrtilfoek2xo"]
+
+[ext_resource type="Script" uid="uid://bvjnp6ix75vme" path="res://Scripts/stage/crystal_data.gd" id="1_gmaiq"]
+[ext_resource type="Resource" uid="uid://dl5clqb5d2lv2" path="res://statuses/data/crystal_wall.tres" id="2_stgjf"]
+
+[resource]
+script = ExtResource("1_gmaiq")
+zone = "west"
+name_loc = Dictionary[String, String]({
+"en": "Crystal of Iron",
+"ko": "철벽의 결정"
+})
+status = ExtResource("2_stgjf")

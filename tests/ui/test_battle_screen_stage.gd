@@ -28,16 +28,34 @@ func _screen() -> BattleScreen:
 
 func _enter_battle_node() -> void:
 	StageRun.start_run(3)
-	StageRun.progress.enter()  # 1층은 모두 전투
+	_enter_battle_kind()
+
+func _enter_battle_kind() -> void:
+	for n in StageRun.progress.nodes:
+		if n.kind == StageNode.Kind.BATTLE:
+			StageRun.progress.entering = n
 
 func test_stage_battle_uses_request_background():
 	var req := RequestData.new()
 	req.background = load("res://Scenes/backgrounds/mines.tscn")
 	StageRun.start_request(req, 3)
-	StageRun.progress.enter()
+	_enter_battle_kind()
 	var s := _screen()
 	var layer: Control = s.get_node("%BackgroundLayer")
 	assert_eq(layer.get_child(layer.get_child_count() - 1).scene_file_path, "res://Scenes/backgrounds/mines.tscn")
+
+func test_stage_battle_gets_crystal_and_erosion_statuses():
+	_enter_battle_node()
+	StageRun.progress.erosion = 2
+	var s := _screen()
+	for u in s.session.battle.units:
+		if u.side == BattleTypes.Side.ENEMY:
+			assert_not_null(u.get_status("crystal_rage"))
+			assert_eq(u.stacks_of("erosion"), 2)
+			assert_null(u.get_status("crystal_silence"))
+		else:
+			assert_not_null(u.get_status("crystal_silence"))
+			assert_null(u.get_status("crystal_rage"))
 
 func test_outside_a_run_keeps_restart_button():
 	var s := _screen()

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CrystalData" format=3 uid="uid://ql7cvqj83us3"]
+
+[ext_resource type="Script" uid="uid://bvjnp6ix75vme" path="res://Scripts/stage/crystal_data.gd" id="1_21k61"]
+[ext_resource type="Resource" uid="uid://dqtfwpqqer0yo" path="res://statuses/data/crystal_rage.tres" id="2_pddsk"]
+
+[resource]
+script = ExtResource("1_21k61")
+zone = "east"
+name_loc = Dictionary[String, String]({
+"en": "Crystal of Wrath",
+"ko": "분노의 결정"
+})
+status = ExtResource("2_pddsk")

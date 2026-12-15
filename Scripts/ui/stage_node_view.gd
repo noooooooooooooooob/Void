@@ -1,74 +1,76 @@
 class_name StageNodeView
-extends Control
-## 스테이지 지도의 노드 하나를 그리는 화면 부품. stage_node_view.tscn 의 스크립트.
-## StageMap 이 노드 수만큼 instantiate 해서 set_node() 로 데이터를 넣고, 진행에 따라 set_state() 로 상태를 바꾼다.
-## 모양(크기, 글자 크기, 커서 테두리, "현재" 표시 등)은 stage_node_view.tscn 에서 에디터로 고친다.
-## v7 양피지 (2026-12-03): 노드 = 잉크 테두리의 둥근 밀랍 도장(%Body 의 StyleBoxFlat 을 복제해 종류 색으로 칠함),
-## 커서 = 밀랍 빨강 동그라미, 지나온 노드는 바래고 못 가는 노드는 옅어진다.
+extends Node2D
+## 공허 지도의 육각 칸 하나를 그리는 화면 부품. stage_node_view.tscn 의 스크립트.
+## StageMap 이 칸 수만큼 instantiate 해서 set_node() 로 데이터를 넣고, 진행에 따라 show_state() 로 상태를 바꾼다.
+## 그림은 전부 씬의 노드이고(%Icons 아래 = 종류 이름과 같은 노드), 이 스크립트는 켜고 끄고 색만 바꾼다.
 
-## 노드를 클릭했을 때 (StageMap 이 커서 이동·실행을 정한다)
-signal clicked(view: StageNodeView)
+## 종류별 화면 이름. 순서 = StageNode.Kind
+const KIND_KEYS := ["UI_STAGE_KIND_START", "UI_STAGE_KIND_BATTLE", "UI_STAGE_KIND_EVENT", "UI_STAGE_KIND_SHOP", "UI_STAGE_KIND_BOSS", "UI_STAGE_KIND_REST", "UI_STAGE_KIND_ELITE", "UI_STAGE_KIND_CRYSTAL", "UI_STAGE_KIND_LOOT"]
+## 씬에 그린 육각형의 한 변 (px). 화면의 칸 크기에 맞춰 이 비율로 키운다
+const DRAWN_SIZE := 66.0
 
-## 지도 위에서의 상태
-## LOCKED 아직 못 감 / CHOICE 지금 갈 수 있음 / SELECTED 커서가 있음 / CURRENT 지금 서 있는 곳 / CLEARED 지나옴
-enum State { LOCKED, CHOICE, SELECTED, CURRENT, CLEARED }
+## 공허에 잠긴 땅 / 정화한 땅 / 무엇인지 모르는 땅 색
+@export var void_color := Color("4a3f78")
+@export var pure_color := Color("74a352")
+@export var fog_color := Color("2a2447")
+## 갈 수 있는 칸 테두리 / 평소 테두리 / 고른 길 테두리 색
+@export var reach_color := Color("d9c48f")
+@export var edge_color := Color("15132a")
+@export var path_color := Color("ffffff")
+## 색이 바뀌는 시간 (초)
+@export var fade_time := 0.45
 
-## 종류별 화면 이름. 순서 = StageNode.Kind (시작, 전투, 이벤트, 상점, 보스, 휴식, 엘리트)
-const KIND_KEYS := ["UI_STAGE_KIND_START", "UI_STAGE_KIND_BATTLE", "UI_STAGE_KIND_EVENT", "UI_STAGE_KIND_SHOP", "UI_STAGE_KIND_BOSS", "UI_STAGE_KIND_REST", "UI_STAGE_KIND_ELITE"]
-
-## 종류별 도장 색 (v7 잉크·밀랍 톤). 순서 = StageNode.Kind (시작, 전투, 이벤트, 상점, 보스, 휴식, 엘리트). 인스펙터에서 바꿀 수 있다
-@export var kind_colors: Array[Color] = [
-	Color("5e4326"),  # 시작: 세피아
-	Color("7e2a1e"),  # 전투: 밀랍 빨강
-	Color("2f5c55"),  # 이벤트: 청록 잉크
-	Color("9a7434"),  # 상점: 놋쇠
-	Color("3d1f38"),  # 보스: 검붉은 자주
-	Color("4f6332"),  # 휴식: 올리브
-	Color("a2481c"),  # 엘리트: 녹 주황
-]
-## 아직 못 가는 노드의 색 배율 (조금 옅게). 반투명으로 하면 밑의 선이 글자 위로 비치므로 알파는 1
-@export var locked_modulate := Color(0.82, 0.8, 0.76, 1)
-## 지나온 노드의 색 배율 (못 가는 노드보다 더 바래게)
-@export var cleared_modulate := Color(0.6, 0.57, 0.52, 1)
-
-## 이 화면이 보여주는 노드 데이터
+## 이 화면이 보여주는 칸 데이터
 var node: StageNode
-## 지금 상태
-var state: State = State.LOCKED
+## 갈 수 있는 칸으로 표시 중인지 (테스트에서도 읽는다)
+var reachable := false
 
-@onready var _body: Panel = %Body  # 둥근 도장 (StyleBoxFlat)
-@onready var _label: Label = %KindLabel
-@onready var _ring: Control = %Ring          # 커서 테두리 (SELECTED 일 때만 보임)
-@onready var _here: Control = %HereMark      # "현재" 표시 (CURRENT 일 때만 보임)
+var _base_scale := Vector2.ONE
+var _fade: Tween
 
 
-## 노드 데이터를 넣고 색·글자를 바꾼다.
-## ※ add_child 한 뒤에 불러야 한다 (그 전에는 %Body 등을 아직 못 찾는다)
-func set_node(p_node: StageNode) -> void:
+## 칸 데이터를 넣고 모양을 정한다. size = 육각형 한 변 (px), label = 칸 아래 이름표 (비우면 없음).
+## ※ add_child 한 뒤에 불러야 한다
+func set_node(p_node: StageNode, size: float, label: String) -> void:
 	node = p_node
-	# 씬의 도장 모양을 복제해서 이 노드 종류 색으로 (다른 노드와 공유하지 않게)
-	var style := (_body.get_theme_stylebox("panel") as StyleBoxFlat).duplicate() as StyleBoxFlat
-	style.bg_color = kind_colors[node.kind]
-	_body.add_theme_stylebox_override("panel", style)
-	_label.text = tr(KIND_KEYS[node.kind])
+	_base_scale = Vector2.ONE * size / DRAWN_SIZE
+	scale = _base_scale
+	%NameLabel.text = label
+	# 종류 이름과 같은 그림 하나만 켠다
+	var kind_name: String = StageNode.Kind.keys()[node.kind]
+	for icon: CanvasItem in %Icons.get_children():
+		icon.visible = icon.name.to_upper() == kind_name
+	for sprite: AnimatedSprite2D in [%Battle, %Elite]:
+		sprite.play(&"idle")
 
 
-## 상태에 맞게 흐림/어둡게, 커서 테두리, "현재" 표시를 바꾼다
-func set_state(p_state: State) -> void:
-	state = p_state
-	match state:
-		State.LOCKED:
-			modulate = locked_modulate
-		State.CLEARED:
-			modulate = cleared_modulate
-		_:
-			modulate = Color.WHITE
-	_ring.visible = state == State.SELECTED
-	_here.visible = state == State.CURRENT
+## 지금 상태로 보이게 한다. known = 무엇인지 앎, pure = 정화한 땅, can_reach = 갈 수 있음.
+## delay 는 정화 물결이 이 칸에 닿기까지의 시간 (초)
+func show_state(known: bool, pure: bool, can_reach: bool, delay := 0.0) -> void:
+	reachable = can_reach
+	%Edge.default_color = reach_color if can_reach else edge_color
+	%Edge.z_index = 1 if can_reach else 0
+	if _fade:
+		_fade.kill()
+	_fade = create_tween().set_parallel()
+	_fade.tween_property(%Tile, "color", pure_color if pure else (void_color if known else fog_color), fade_time).set_delay(delay)
+	# 끝낸 칸은 그림이 사라진다 (입구는 남는다)
+	var gone := node.cleared and node.kind != StageNode.Kind.START
+	_fade.tween_property(%Icons, "modulate:a", 0.0 if gone else 1.0, fade_time).set_delay(delay)
+	_fade.tween_callback(func() -> void:
+		%Fog.visible = not known
+		%Icons.visible = known).set_delay(delay)
 
 
-## 왼쪽 클릭을 clicked 시그널로 알린다 (자식 노드들은 마우스를 무시하게 해 둬서 여기로 온다)
-func _gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		clicked.emit(self)
-		accept_event()
+## 마우스를 올린 길에 든 칸을 밝힌다
+func show_path(on: bool) -> void:
+	%Edge.modulate = path_color if on else Color.WHITE
+	%Edge.width = 7.0 if on else 4.0
+
+
+## 정화 물결이 지나갈 때 한 번 튀어 오른다
+func pop(delay: float) -> void:
+	var tween := create_tween()
+	tween.tween_interval(delay)
+	tween.tween_property(self, "scale", _base_scale * 1.12, 0.12).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "scale", _base_scale, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)

@@ -1,5 +1,5 @@
 extends GutTest
-# 사무소 (v6 00-A): 레일 메뉴 7개 ↔ 패널 7개 열고 닫기, ESC, 숫자키, 자금 표시.
+# 사무소 (v6 00-A): 방의 물건 7개 ↔ 패널 7개 열고 닫기, ESC, 숫자키, 자금 표시.
 
 const SCENE := "res://Scenes/ui/office_screen/office_screen.tscn"
 
@@ -8,8 +8,8 @@ func _office() -> OfficeScreen:
 	add_child_autofree(o)
 	return o
 
-func _rail(o: OfficeScreen) -> Array:
-	return o.get_node("%RailMenu").get_children()
+func _room(o: OfficeScreen) -> OfficeRoom:
+	return o.get_node("%Room")
 
 func _panels(o: OfficeScreen) -> Array:
 	return o.get_node("%Panels").get_children()
@@ -27,16 +27,17 @@ func test_format_funds():
 	assert_eq(OfficeScreen.format_funds(1234567), "1,234,567")
 	assert_eq(OfficeScreen.format_funds(-1250), "-1,250")
 
-func test_seven_rail_items_and_panels_in_order():
+func test_seven_panels_each_have_a_prop_in_the_room():
 	var o := _office()
-	var names := []
-	for r in _rail(o):
-		names.append(r.title_key)
-	assert_eq(names, ["UI_OFFICE_MENU_REQUESTS", "UI_OFFICE_MENU_VOID_MAP", "UI_OFFICE_MENU_PERSONNEL", "UI_OFFICE_MENU_PROMOTION", "UI_OFFICE_MENU_SPA", "UI_OFFICE_MENU_STORAGE", "UI_OFFICE_MENU_JOURNAL"])
+	var names := ["UI_OFFICE_MENU_REQUESTS", "UI_OFFICE_MENU_VOID_MAP", "UI_OFFICE_MENU_PERSONNEL", "UI_OFFICE_MENU_PROMOTION", "UI_OFFICE_MENU_SPA", "UI_OFFICE_MENU_STORAGE", "UI_OFFICE_MENU_JOURNAL"]
 	assert_eq(_panels(o).size(), 7)
 	for i in 7:
 		assert_eq(_panels(o)[i].title_key, names[i], "패널 %d 제목" % i)
 		assert_eq(_panels(o)[i].number, i + 1)
+		var props := _room(o).props().filter(func(p): return p.panel_index == i)
+		assert_eq(props.size(), 1, names[i])
+		if props.size() == 1:
+			assert_eq(props[0].name_key, names[i])
 
 func test_starts_with_no_panel_and_hint():
 	var o := _office()
@@ -44,31 +45,44 @@ func test_starts_with_no_panel_and_hint():
 	for p in _panels(o):
 		assert_false(p.visible)
 	assert_true(o.get_node("%EmptyHint").visible)
+	assert_true(_room(o).enabled)
 
-func test_rail_press_opens_panel():
+func test_using_a_prop_opens_panel_and_stops_walking():
 	var o := _office()
-	_rail(o)[2].pressed.emit()
+	_room(o).prop_used.emit(2)
 	assert_eq(o.open_index, 2)
 	assert_true(_panels(o)[2].visible)
-	assert_true(_rail(o)[2].selected)
 	assert_false(o.get_node("%EmptyHint").visible)
+	assert_false(_room(o).enabled)
+	o.close_panel()
+	assert_true(_room(o).enabled)
 
-func test_same_rail_again_closes():
+func test_toggle_same_closes():
 	var o := _office()
 	o.toggle(1)
 	o.toggle(1)
 	assert_eq(o.open_index, -1)
-	assert_false(_rail(o)[1].selected)
 	assert_true(o.get_node("%EmptyHint").visible)
 
-func test_other_rail_switches_immediately():
+func test_other_panel_switches_immediately():
 	var o := _office()
 	o.toggle(0)
 	o.toggle(4)
 	assert_eq(o.open_index, 4)
 	assert_false(_panels(o)[0].visible, "앞 패널은 연출 없이 바로 숨김")
 	assert_true(_panels(o)[4].visible)
-	assert_false(_rail(o)[0].selected)
+
+func test_settings_stops_walking():
+	var o := _office()
+	o.get_node("%SettingsPanel").open()
+	assert_false(_room(o).enabled)
+	o.get_node("%SettingsPanel").close()
+	assert_true(_room(o).enabled)
+
+func test_room_draws_below_panels():
+	var o := _office()
+	assert_eq(_room(o).get_index(), 0)
+	assert_lt(_room(o).z_index + 20, 0, "방 안의 z_index 가 패널 위로 올라오지 않는다")
 
 func test_esc_closes_panel():
 	var o := _office()
@@ -135,12 +149,6 @@ func test_settings_panel_keeps_keyboard_focus_inside():
 		for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
 			var nb := c.find_valid_focus_neighbor(side)
 			assert_true(nb == null or p.is_ancestor_of(nb), "%s side %d" % [n, side])
-
-func test_rail_menu_scrolls_and_rail_fills_height():
-	var o := _office()
-	assert_true(o.get_node("%RailScroll") is ScrollContainer)
-	assert_true(o.get_node("%RailScroll").is_ancestor_of(o.get_node("%RailMenu")))
-	assert_eq(o.get_node("SideRail").anchor_bottom, 1.0, "레일은 화면 높이를 채운다")
 
 func test_journal_lists_stories_and_plays_only_the_picked_one():
 	var o := _office()

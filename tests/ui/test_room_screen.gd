@@ -29,12 +29,15 @@ func test_event_shows_two_choices():
 	assert_true(r.get_node("%ChoiceA").visible)
 	assert_true(r.get_node("%ChoiceB").visible)
 	assert_false(r.get_node("%NextButton").visible)
+	assert_string_contains(r.get_node("%ChoiceA").text, "6")
+	assert_string_contains(r.get_node("%ChoiceA").text, "30")
+	assert_false(r.get_node("%ChoiceB").text.contains("{"))
 
 func test_rest_shows_only_next():
 	StageRun.progress.entering = _node(K.REST)
 	var r := _room()
 	assert_eq(r.get_node("%TitleLabel").text, tr("UI_ROOM_REST"))
-	assert_eq(r.get_node("%BodyLabel").text, tr("UI_ROOM_REST_BODY"))
+	assert_string_contains(r.get_node("%BodyLabel").text, "30%")
 	assert_false(r.get_node("%ChoiceA").visible)
 	assert_false(r.get_node("%ChoiceB").visible)
 	assert_true(r.get_node("%NextButton").visible)
@@ -42,7 +45,7 @@ func test_rest_shows_only_next():
 	assert_true(r.get_node("%NextButton").pressed.is_connected(r._on_next))
 
 func test_clear_after_boss_goes_to_title():
-	StageRun.progress.current = _node(K.BOSS)
+	_node(K.BOSS).cleared = true
 	var r := _room()
 	assert_eq(r.get_node("%TitleLabel").text, tr("UI_ROOM_CLEAR"))
 	assert_eq(r.get_node("%NextButton").text, tr("UI_ROOM_RESTART"))

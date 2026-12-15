@@ -625,6 +625,7 @@ func _start(s: BattleSession) -> void:
 	# 가방: 의뢰 전투면 의뢰의 가방(전투가 끝나도 남음), 시험 전투면 test_items 로 채운 임시 가방
 	if _stage_mode:
 		session.inventory = StageRun.inventory
+		session.battle.field_statuses = StageRun.field_statuses()
 	else:
 		session.inventory = Inventory.new()
 		for item in test_items:

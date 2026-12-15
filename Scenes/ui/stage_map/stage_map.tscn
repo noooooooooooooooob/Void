@@ -2,8 +2,140 @@
 
 [ext_resource type="Theme" uid="uid://bg60h8oud1q" path="res://Scenes/ui/office_theme.tres" id="1_3kqdc"]
 [ext_resource type="Script" uid="uid://cjpok1xaq1hbm" path="res://Scripts/ui/stage_map.gd" id="1_8a64l"]
-[ext_resource type="Texture2D" uid="uid://pqj77s5s1fqm" path="res://Art/backgrounds/screens/office.png" id="3_xyg7w"]
-[ext_resource type="Texture2D" uid="uid://cp1hq1ur80rsi" path="res://Art/ui/requests/dossier_paper.svg" id="4_f4ptl"]
+[ext_resource type="SpriteFrames" uid="uid://bx6g0f6d0byko" path="res://entities/units/protagonist_frames.tres" id="3_xyg7w"]
+[ext_resource type="FontFile" uid="uid://c13si8xashwfm" path="res://Art/fonts/noto_sans_kr/noto_sans_kr_medium.otf" id="4_f4ptl"]
+[ext_resource type="FontFile" uid="uid://cc8dsa111yanu" path="res://Art/fonts/gowun_batang/gowun_batang_bold.ttf" id="5_13yb3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wb4jt"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.12941177, 0.11372549, 0.22745098, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.18431373, 0.16470589, 0.32941177, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y0vme"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.23921569, 0.21568628, 0.4117647, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.56078434, 0.50980395, 0.7411765, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4mufd"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0.8862745, 0.627451, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.8862745, 0.627451, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qw8is"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.18431373, 0.16470589, 0.32941177, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2901961, 0.25882354, 0.46666667, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fsyh1"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0.8862745, 0.627451, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.8862745, 0.627451, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0fdwn"]
+content_margin_left = 18.0
+content_margin_top = 18.0
+content_margin_right = 18.0
+content_margin_bottom = 18.0
+bg_color = Color(0.14901961, 0.13333334, 0.26666668, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.41568628, 0.3647059, 0.6392157, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="Theme" id="Theme_kxc6a"]
+default_font = ExtResource("4_f4ptl")
+default_font_size = 20
+Button/colors/font_color = Color(0.94509804, 0.9254902, 0.9843137, 1)
+Button/colors/font_disabled_color = Color(0.49019608, 0.45490196, 0.6, 1)
+Button/colors/font_focus_color = Color(0.94509804, 0.9254902, 0.9843137, 1)
+Button/colors/font_hover_color = Color(0.94509804, 0.9254902, 0.9843137, 1)
+Button/colors/font_hover_pressed_color = Color(0.16470589, 0.12941177, 0.2509804, 1)
+Button/colors/font_pressed_color = Color(0.16470589, 0.12941177, 0.2509804, 1)
+Button/styles/disabled = SubResource("StyleBoxFlat_wb4jt")
+Button/styles/focus = SubResource("StyleBoxFlat_y0vme")
+Button/styles/hover = SubResource("StyleBoxFlat_y0vme")
+Button/styles/hover_pressed = SubResource("StyleBoxFlat_4mufd")
+Button/styles/normal = SubResource("StyleBoxFlat_qw8is")
+Button/styles/pressed = SubResource("StyleBoxFlat_fsyh1")
+Label/colors/font_color = Color(0.94509804, 0.9254902, 0.9843137, 1)
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_0fdwn")
+RichTextLabel/colors/default_color = Color(0.94509804, 0.9254902, 0.9843137, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ckrwt"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.105882354, 0.09411765, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.105882354, 0.09411765, 0.2, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [node name="StageMap" type="Control" unique_id=73011930]
 layout_mode = 3
@@ -16,66 +148,167 @@ theme = ExtResource("1_3kqdc")
 script = ExtResource("1_8a64l")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1203651013]
+z_index = -20
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.101960786, 0.07450981, 0.047058824, 1)
-
-[node name="OfficeArt" type="TextureRect" parent="." unique_id=2071226370]
-modulate = Color(0.3529412, 0.2901961, 0.22745098, 1)
-layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
 mouse_filter = 2
-texture = ExtResource("3_xyg7w")
-expand_mode = 1
-stretch_mode = 6
+color = Color(0.05882353, 0.050980393, 0.1254902, 1)
 
-[node name="Scroll" type="ScrollContainer" parent="." unique_id=1975023599]
+[node name="MapArea" type="Control" parent="." unique_id=46601153]
 unique_name_in_owner = true
-layout_mode = 0
+anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-horizontal_scroll_mode = 0
+offset_right = -480.0
 
-[node name="Content" type="Control" parent="Scroll" unique_id=558625177]
+[node name="Map" type="Control" parent="MapArea" unique_id=644421590]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = -78.0
+offset_bottom = -78.0
+mouse_filter = 2
+
+[node name="Cells" type="Node2D" parent="MapArea/Map" unique_id=1515637374]
+unique_name_in_owner = true
+
+[node name="Token" type="AnimatedSprite2D" parent="MapArea/Map" unique_id=712671174]
+unique_name_in_owner = true
+z_index = 3
+texture_filter = 1
+scale = Vector2(1.5, 1.5)
+sprite_frames = ExtResource("3_xyg7w")
+animation = &"idle"
+offset = Vector2(0, -42)
+
+[node name="Side" type="PanelContainer" parent="." unique_id=584814401]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -480.0
+theme = SubResource("Theme_kxc6a")
+theme_override_styles/panel = SubResource("StyleBoxFlat_ckrwt")
+
+[node name="List" type="VBoxContainer" parent="Side" unique_id=1932910923]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Side/List" unique_id=1016140538]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 1
+theme_override_colors/font_color = Color(0.94509804, 0.9254902, 0.9843137, 1)
+theme_override_fonts/font = ExtResource("5_13yb3")
+theme_override_font_sizes/font_size = 34
+text = "UI_STAGE_TITLE"
+autowrap_mode = 3
 
-[node name="MapSheet" type="NinePatchRect" parent="Scroll/Content" unique_id=1591970742]
-unique_name_in_owner = true
-layout_mode = 0
-anchor_left = 0.5
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -700.0
-offset_top = 40.0
-offset_right = 700.0
-offset_bottom = -40.0
-texture = ExtResource("4_f4ptl")
-patch_margin_left = 90
-patch_margin_top = 90
-patch_margin_right = 90
-patch_margin_bottom = 90
+[node name="Stats" type="GridContainer" parent="Side/List" unique_id=622451718]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+columns = 6
 
-[node name="Map" type="Control" parent="Scroll/Content" unique_id=1326271321]
-unique_name_in_owner = true
-anchors_preset = 0
-anchor_left = 0.5
-anchor_right = 0.5
-mouse_filter = 2
+[node name="LampName" type="Label" parent="Side/List/Stats" unique_id=565255366]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7411765, 0.7058824, 0.84705883, 1)
+theme_override_font_sizes/font_size = 20
+text = "UI_STAGE_LAMP"
 
-[node name="Links" type="Control" parent="Scroll/Content/Map" unique_id=419485905]
+[node name="LampValue" type="Label" parent="Side/List/Stats" unique_id=1645583625]
 unique_name_in_owner = true
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-mouse_filter = 2
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8862745, 0.627451, 1)
+theme_override_font_sizes/font_size = 28
+text = "0"
+
+[node name="ErosionName" type="Label" parent="Side/List/Stats" unique_id=2128951532]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7411765, 0.7058824, 0.84705883, 1)
+theme_override_font_sizes/font_size = 20
+text = "UI_STAGE_EROSION"
+
+[node name="ErosionValue" type="Label" parent="Side/List/Stats" unique_id=1776183865]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7882353, 0.6509804, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "0"
+
+[node name="ShardName" type="Label" parent="Side/List/Stats" unique_id=922931463]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7411765, 0.7058824, 0.84705883, 1)
+theme_override_font_sizes/font_size = 20
+text = "UI_STAGE_SHARDS"
+
+[node name="ShardValue" type="Label" parent="Side/List/Stats" unique_id=114069313]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94509804, 0.9254902, 0.9843137, 1)
+theme_override_font_sizes/font_size = 28
+text = "0"
+
+[node name="Party" type="Label" parent="Side/List" unique_id=1690649192]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94509804, 0.9254902, 0.9843137, 1)
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="Effects" type="Label" parent="Side/List" unique_id=646257304]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7411765, 0.7058824, 0.84705883, 1)
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="Panel" type="PanelContainer" parent="Side/List" unique_id=1480219310]
+custom_minimum_size = Vector2(0, 360)
+layout_mode = 2
+
+[node name="PanelList" type="VBoxContainer" parent="Side/List/Panel" unique_id=946334422]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PanelTitle" type="Label" parent="Side/List/Panel/PanelList" unique_id=1480275418]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94509804, 0.9254902, 0.9843137, 1)
+theme_override_fonts/font = ExtResource("5_13yb3")
+theme_override_font_sizes/font_size = 28
+
+[node name="PanelBody" type="Label" parent="Side/List/Panel/PanelList" unique_id=1739452335]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94509804, 0.9254902, 0.9843137, 1)
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="Hint" type="Label" parent="Side/List/Panel/PanelList" unique_id=1289412246]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8862745, 0.627451, 1)
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="Choices" type="VBoxContainer" parent="Side/List/Panel/PanelList" unique_id=579878260]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Choice1" type="Button" parent="Side/List/Panel/PanelList/Choices" unique_id=239110561]
+layout_mode = 2
+
+[node name="Choice2" type="Button" parent="Side/List/Panel/PanelList/Choices" unique_id=1743912792]
+layout_mode = 2
 
 [node name="BackButton" type="Button" parent="." unique_id=193150182]
 unique_name_in_owner = true
