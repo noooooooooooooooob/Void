@@ -156,7 +156,8 @@ func test_looping_perform_still_finishes():
 	_listen(p)
 	p.play(null)
 	await wait_for_signal(p.done, 1.0)
-	assert_eq(log.back(), ["done"])
+	# 프레임이 길면 hit 과 끝이 한 프레임에 겹쳐 순서가 바뀔 수 있어, 끝났는지만 본다
+	assert_has(log, ["done"])
 
 func test_actor_stretches_to_real_target():
 	var p := build([], 0.4, [[0.0, 0.0], [0.1, 200.0]])

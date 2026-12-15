@@ -31,7 +31,7 @@ func test_eye_glare_at_eye_before_mark():
 	var g := p.get_node_or_null("EyeGlare") as EyeGlare
 	assert_not_null(g, "루트 직계 자식")
 	if g:
-		assert_almost_eq(g.position, Vector2(29, -129), Vector2(2, 2))
+		assert_almost_eq(g.position, Vector2(18, -124), Vector2(2, 2))
 	var anim: Animation = p.get_node("AnimationPlayer").get_animation(&"perform")
 	var found := -1.0
 	for i in anim.get_track_count():

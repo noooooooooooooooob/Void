@@ -53,9 +53,9 @@ func test_claw_hit_at_target_before_hit():
 	var fx := p.get_node_or_null("ClawHit") as SmokePuff
 	assert_not_null(fx, "루트 직계 자식 (대상 자리에 맞춰 옮겨짐)")
 	if fx:
-		# 자리는 사용자가 에디터에서 정함 (2026-12-13: 대상에서 오른쪽 128). Target 자식이면 미리보기로 숨겨지므로 루트 직계
+		# 자리는 사용자가 에디터에서 정함 (대상에서 오른쪽 128, 위로 30). Target 자식이면 미리보기로 숨겨지므로 루트 직계
 		assert_eq(fx.get_parent(), p, "Target 아래면 숨겨짐")
-		assert_eq(fx.position, p.get_node("Target").position + Vector2(128, 0))
+		assert_eq(fx.position, p.get_node("Target").position + Vector2(128, -30))
 		assert_eq(fx.scale, Vector2(1.4, 1.4), "행위자와 같은 픽셀 크기")
 	var anim: Animation = p.get_node("AnimationPlayer").get_animation(&"perform")
 	assert_almost_eq(_method_times(anim, "ClawHit").get(&"puff", -1.0), 0.44, 0.001)

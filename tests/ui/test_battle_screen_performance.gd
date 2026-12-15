@@ -392,12 +392,17 @@ func test_impact_shows_back_and_silhouettes():
 	var s := _screen(_data(45, null, _impact_perf()))
 	var foe_b: AnimatedSprite2D = s._tokens[_unit(s, "적B")].sprite()
 	_use(s, "연출타격")
+	# 신호가 온 순간에 본다 — 기다린 뒤에 보면 긴 프레임에서 임팩트가 이미 끝나 있다
+	var seen := []
+	_queue(s).impact.connect(func(_step, _time):
+		seen.append(true)
+		assert_true(s.get_node("%ImpactBack").visible)
+		assert_true(s.is_impact_active())
+		assert_true(_is_silhouette(_queue(s).current_performance().get_node("%Actor")), "행위자 실루엣")
+		assert_true(_is_silhouette(s._tokens[_unit(s, "적A")].sprite()), "맞은 대상 실루엣")
+		assert_eq(foe_b.modulate, Color.BLACK, "다른 유닛은 검게"))
 	await wait_for_signal(_queue(s).impact, 1.0)
-	assert_true(s.get_node("%ImpactBack").visible)
-	assert_true(s.is_impact_active())
-	assert_true(_is_silhouette(_queue(s).current_performance().get_node("%Actor")), "행위자 실루엣")
-	assert_true(_is_silhouette(s._tokens[_unit(s, "적A")].sprite()), "맞은 대상 실루엣")
-	assert_eq(foe_b.modulate, Color.BLACK, "다른 유닛은 검게")
+	assert_eq(seen.size(), 1, "임팩트 신호가 왔다")
 
 func test_impact_restores_after_time():
 	var s := _screen(_data(45, null, _impact_perf()))
@@ -559,9 +564,14 @@ func test_hit_squashes_target():
 	var sprite: AnimatedSprite2D = s._tokens[_unit(s, "적A")].sprite()
 	var home := sprite.scale
 	_use(s, "연출타격")
+	# 맞은 순간의 크기를 본다 — 곡선이 0.02초 만에 반대로 튕겨서 기다린 뒤에 보면 늦다
+	var at_hit := []
+	_queue(s).hit.connect(func(_step, _perf): at_hit.append(sprite.scale))
 	await wait_for_signal(_queue(s).hit, 1.0)
-	assert_gt(sprite.scale.x, home.x)
-	assert_lt(sprite.scale.y, home.y)
+	assert_eq(at_hit.size(), 1)
+	if at_hit.size() == 1:
+		assert_gt(at_hit[0].x, home.x)
+		assert_lt(at_hit[0].y, home.y)
 	await wait_seconds(0.5)
 	assert_eq(sprite.scale, home)
 

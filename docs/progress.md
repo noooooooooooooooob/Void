@@ -1,6 +1,6 @@
 # Project Void 개발 진행 상황
 
-마지막 갱신: 2026-12-15
+마지막 갱신: 2026-12-16
 
 코드 구조 관계도 (Figma): https://www.figma.com/design/tQfd1uNHyAqbmYuwPUHkan — 카드 데이터 흐름 / 데이터 구조 / 전투 런타임, 구현됨·예정 색 구분
 
@@ -187,6 +187,7 @@ Figma `Project Void UI Wireframes` › **v6 · 연보라 사이드 패널** 기�
 
 ## 구조 변경
 
+- 2026-12-16: 실패하던 테스트 7개 정리 (게임 동작은 그대로). 늘 실패하던 3개는 씬 값에 맞춤(할퀴기 적중 자리 = 대상에서 (128, −30), 표식 눈빛 자리 (18, −124), 표식 씬 기본 자세 = `mark`). 가끔 실패하던 4개(피격 불똥·임팩트·찌그러짐·반복 연출)는 프레임이 길면 확인할 순간이 지나가던 것 — 기다린 뒤가 아니라 신호가 온 순간에 확인
 - 2026-11-24: `feat/ui-frame`(테마·타이틀·메인 메뉴·사무소)을 PR 없이 `main` 에 머지 (`main` 의 문서 커밋 2개를 먼저 합치고 fast-forward). 메인 씬은 그대로 `title_screen.tscn`, 의뢰가 끝나면 시작 화면 대신 사무소로. 팀원의 `hongyeon` 브랜치(홍연 그림 교체)는 `feat/ui-frame` 위에서 만든 것이라 머지해도 충돌 없음
 - 2026-11-21: 브랜치 정리 — `feat/shop`(카드 연출·소비 아이템·상점·전투 보상·연출 타임라인·피격 반응)을 `main` 에 fast-forward 머지. 그 안에 다 들어 있던 `feat/bram-sprites`·`feat/card-performance` 와 `feat/shop` 은 로컬·원격 모두 삭제. 지금 브랜치는 `main` 하나
 - 2026-11-19: 전투 화면 씬에 월드 묶음 `World`(Background·AllyGrid·EnemyGrid)·`WorldFront`(PerformanceLayer·FloatLayer) 추가 — 연출 카메라가 UI 를 빼고 움직이게. 노드는 모두 `%이름` 으로 찾으므로 경로 영향 없음. 헤드리스로 씬을 고칠 때는 원래 PackedScene 에 `pack` 하고 `--editor` 모드로 저장해야 uid 가 유지됨

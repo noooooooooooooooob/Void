@@ -34,6 +34,9 @@ func test_zero_direction_keeps_scene_direction():
 func test_freed_when_sparks_and_ring_both_finished():
 	var b: HitBurst = load(BURST).instantiate()
 	add_child(b)
+	# 긴 프레임에 진짜 끝남 신호가 끼어들지 않게 멈추고, 끝남 신호는 손으로만 보낸다
+	_sparks(b).set_process_internal(false)
+	(b.get_node("AnimationPlayer") as AnimationPlayer).pause()
 	_sparks(b).finished.emit()
 	await wait_physics_frames(2)
 	assert_true(is_instance_valid(b), "고리가 아직 재생 중")
