@@ -12,7 +12,7 @@
 - Language: GDScript
 - Platform: Windows (d3d12)
 - 실행 파일: `C:\Users\User\Desktop\Godot_v4.7.2-stable_win64.exe`
-- MCP: **Godot AI v4.4.2** (`addons/godot_ai`, 2026-11-26 GoPeak 대신, uv 필요) — 서버 127.0.0.1:8000/9500, 클라이언트는 독의 Configure 가 만든 `godot-ai attach` (stdio). 씬·노드 편집은 에디터 undo 로 들어가고 인스턴스 override·여러 번 나눈 호출도 안전(복사본에서 확인). **스크립트 리소스(`CardData`·`UnitData` 등 .tres) 수정은 못 함**(`set_properties` 는 엔진 기본 리소스만). GoPeak 애드온(`godot_mcp_editor`·`godot_mcp_runtime`)은 폴더만 남기고 꺼 둠
+- MCP: **Godot AI v4.6.1** (`addons/godot_ai`, 2026-11-26 GoPeak 대신, uv 필요) — 서버 127.0.0.1:8000/9500, 클라이언트는 독의 Configure 가 만든 `godot-ai attach` (stdio). 씬·노드 편집은 에디터 undo 로 들어가고 인스턴스 override·여러 번 나눈 호출도 안전(복사본에서 확인). **스크립트 리소스(`CardData`·`UnitData` 등 .tres) 수정은 못 함**(`set_properties` 는 엔진 기본 리소스만). GoPeak 애드온(`godot_mcp_editor`·`godot_mcp_runtime`)은 폴더만 남기고 꺼 둠
 - 테스트: GUT 9.7.1 (`addons/gut`). 실행:
   `Godot_v4.7.2-stable_win64_console.exe --headless --path . --import` 후
   `... --headless --path . -s res://addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit`
