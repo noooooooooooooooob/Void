@@ -73,6 +73,7 @@ position = Vector2(839.86316, -11.983785)
 
 [node name="FarLayer" type="TextureRect" parent="." unique_id=1759906676]
 light_mask = 0
+texture_filter = 1
 material = SubResource("ShaderMaterial_net6b")
 layout_mode = 0
 anchor_right = 1.0
@@ -85,6 +86,7 @@ script = ExtResource("11_net6b")
 strength = 16.0
 
 [node name="NearLayer" type="TextureRect" parent="." unique_id=1069128218]
+texture_filter = 1
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0

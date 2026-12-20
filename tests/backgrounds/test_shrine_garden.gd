@@ -73,3 +73,10 @@ func test_fog_uses_part_material():
 	var part: Sprite2D = load("res://Scenes/backgrounds/parts/ground_fog.tscn").instantiate()
 	autofree(part)
 	assert_eq(bg.get_node("GroundFog").material, part.material)
+
+# 640×360 픽셀 그림으로 교체 (2026-12-21, 픽셀 기준 640×360 결정): 1080p 에서 3배 정수 배율, Nearest
+func test_layers_are_640_pixel_art():
+	for n in ["FarLayer", "NearLayer"]:
+		var r := bg.get_node(n) as TextureRect
+		assert_eq(r.texture.get_size(), Vector2(640, 360), n)
+		assert_eq(r.texture_filter, CanvasItem.TEXTURE_FILTER_NEAREST, n)
