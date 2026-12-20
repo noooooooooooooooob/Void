@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bxh1u5ux775ra"]
+
+[ext_resource type="Script" uid="uid://cxsh08cpys13u" path="res://Scripts/ui/emission_overlay.gd" id="1_grm1a"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_fcflj"]
+light_mode = 1
+
+[node name="Emission" type="AnimatedSprite2D" unique_id=1215798384]
+material = SubResource("CanvasItemMaterial_fcflj")
+script = ExtResource("1_grm1a")

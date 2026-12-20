@@ -81,6 +81,7 @@ var _impact_saved: Array = []  # 임팩트 프레임 동안 바꾼 material: [�
 
 var _ally_sprites: Array[Node2D] = []  # 아군 그림(틀의 Sprite) (시험 전투 아군 순서)
 var _ally_frames: Array[SpriteFrames] = []  # 아군 그림 묶음 (없으면 null)
+var _ally_emission: Array[SpriteFrames] = []  # 아군 발광 그림 묶음 (없으면 null, 2026-12-21)
 var _enemy_sprite: Node2D              # 적 하나(대상)의 그림
 var _ally_cells: Array[GridCell] = []  # 아군마다 선 칸 (판이 없는 배경이면 null)
 var _enemy_cell: GridCell              # 적 하나가 선 칸
@@ -220,6 +221,7 @@ func set_battle(data: BattleData) -> void:
 			c.queue_free()
 	_ally_sprites.clear()
 	_ally_frames.clear()
+	_ally_emission.clear()
 	_ally_cells.clear()
 	_enemy_sprite = null
 	_enemy_cell = null
@@ -246,6 +248,7 @@ func set_battle(data: BattleData) -> void:
 			s.cell = _actor_cell_pick
 		_ally_sprites.append(_add_unit(s, BattleTypes.Side.ALLY, data, boards))
 		_ally_frames.append(s.unit.battle_frames if s.unit else null)
+		_ally_emission.append(s.unit.battle_emission_frames if s.unit else null)
 		_ally_cells.append(_cell_of(BattleTypes.Side.ALLY, s.cell, data, boards))
 	if not data.enemies.is_empty():
 		# 고른 적이 있으면 첫 적 칸에 그 유닛을 세운다 (전투 데이터는 건드리지 않게 복제)
@@ -327,6 +330,10 @@ func sync() -> void:
 		if frames.has_animation(anim_name):
 			m_actor.animation = anim_name
 			m_actor.frame = fr
+	# 행위자의 발광 그림 (실제 게임은 play(battle_frames, battle_emission_frames)). 원본에서 옮겨 받은 값을 덮어쓴다
+	var m_emission := _mirror.get_node_or_null(^"Actor/Emission") as EmissionOverlay
+	if m_emission:
+		m_emission.set_frames(_ally_emission[_actor] if _actor < _ally_emission.size() else null)
 	# 1-1. 행위자 동작 장: 에디터에선 원본 Actor 가 재생되지 않아 frame 이 0 에 머문다.
 	#      게임처럼 Actor:animation 키에서 지난 시간으로 장을 정한다 (2026-12-07)
 	if m_actor is AnimatedSprite2D:
@@ -910,6 +917,10 @@ func _add_unit(slot: BattleSlot, side: int, data: BattleData, boards: Dictionary
 		var k := slot.unit.battle_scale if slot.unit.battle_scale > 0.0 else 1.0
 		s.scale = token_sprite_scale() * k
 		s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if slot.unit.battle_pixel_art 				else CanvasItem.TEXTURE_FILTER_PARENT_NODE
+	# 발광 그림 (게임 UnitToken 과 같게: 본체 그림이 있을 때만)
+	var em := s.get_node_or_null(^"Emission") as EmissionOverlay
+	if em:
+		em.set_frames(slot.unit.battle_emission_frames if slot.unit and slot.unit.battle_frames else null)
 	return s
 
 

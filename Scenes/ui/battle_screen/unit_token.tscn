@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://budhdb1xcvkfq" path="res://Scripts/ui/unit_token.gd" id="1_0og7g"]
 [ext_resource type="PackedScene" uid="uid://de8s3vudw7x71" path="res://Scenes/backgrounds/parts/ground_shadow.tscn" id="2_o6ofm"]
+[ext_resource type="PackedScene" uid="uid://bxh1u5ux775ra" path="res://Scenes/ui/battle_screen/emission_overlay.tscn" id="3_0u6lj"]
 
 [node name="UnitToken" type="Control" unique_id=89544387]
 z_index = 1
@@ -39,6 +40,8 @@ offset = Vector2(0, -200)
 visible = false
 show_behind_parent = true
 texture_filter = 1
+
+[node name="Emission" parent="Sprite" unique_id=1215798384 instance=ExtResource("3_0u6lj")]
 
 [node name="EffectFront" type="AnimatedSprite2D" parent="Sprite" unique_id=1339158298]
 visible = false

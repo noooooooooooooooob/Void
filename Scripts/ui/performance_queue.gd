@@ -111,7 +111,9 @@ func _start(step: PerformanceStep) -> void:
 	_perf.zoom_requested.connect(func(s, t): zoom.emit(_step, s, t))
 	_perf.impact_requested.connect(func(t): impact.emit(_step, t))
 	_perf.done.connect(_on_done)
-	_perf.play(step.actor.data.battle_frames if step.actor else null)
+	# 행위자의 그림 묶음과 발광 그림 묶음 (발광은 연출 씬 Actor 아래 Emission 이 있을 때만 쓰임)
+	_perf.play(step.actor.data.battle_frames if step.actor else null,
+			step.actor.data.battle_emission_frames if step.actor else null)
 
 
 ## show_results 키: 처음 한 번만 결과를 보여 준다

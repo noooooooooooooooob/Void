@@ -32,6 +32,7 @@ var unit: BattleUnit
 @onready var _sprite: AnimatedSprite2D = %Sprite  # 전투 그림 (유닛의 battle_frames)
 @onready var _effect_behind: AnimatedSprite2D = $Sprite/EffectBehind  # 상태 이펙트 (그림 뒤)
 @onready var _effect_front: AnimatedSprite2D = $Sprite/EffectFront    # 상태 이펙트 (그림 앞)
+@onready var _emission: EmissionOverlay = $Sprite/Emission  # 발광 겹침 그림 (유닛의 battle_emission_frames, 조명 무시)
 @onready var _intent_row: HBoxContainer = %IntentRow  # 머리 위 행동 예고 아이콘 줄 (적만)
 @onready var _base_scale := _sprite.scale    # 씬에 정한 기본 그림 크기 (battle_scale 1 일 때)
 var _highlight := false
@@ -156,6 +157,8 @@ func _setup_sprite() -> void:
 	_sprite.scale = _base_scale * k
 	_sprite.offset = SpritePivot.foot_offset(frames, _sprite.offset)
 	_sprite.texture_filter = TEXTURE_FILTER_NEAREST if unit.data.battle_pixel_art else TEXTURE_FILTER_PARENT_NODE
+	# 발광 그림은 본체 그림이 있을 때만 (없는 유닛은 숨김). 동작·장은 EmissionOverlay 가 본체를 따라간다
+	_emission.set_frames(unit.data.battle_emission_frames if frames else null)
 	# 이펙트는 그림의 자식이라 그림 배율이 곱해진다 → 나눠서 effect_scale 크기로. 바닥 가운데는 발밑(그림 노드 원점)에 (_show_effect)
 	var e := effect_scale / k
 	for fx in [_effect_behind, _effect_front]:

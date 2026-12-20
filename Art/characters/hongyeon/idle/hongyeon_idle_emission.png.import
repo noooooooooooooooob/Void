@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwb7kfta4wl62"
-path="res://.godot/imported/hongyeon_mark_normal.png-4ec9d41432bc043ba56b81319f141b59.ctex"
+uid="uid://clddq1d7jay83"
+path="res://.godot/imported/hongyeon_idle_emission.png-50811c00bb82fb1b618a69d06eb16648.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/characters/hongyeon/mark/hongyeon_mark_normal.png"
-dest_files=["res://.godot/imported/hongyeon_mark_normal.png-4ec9d41432bc043ba56b81319f141b59.ctex"]
+source_file="res://Art/characters/hongyeon/idle/hongyeon_idle_emission.png"
+dest_files=["res://.godot/imported/hongyeon_idle_emission.png-50811c00bb82fb1b618a69d06eb16648.ctex"]
 
 [params]
 

@@ -1,100 +1,107 @@
 extends GutTest
+# 홍연 전투 그림 (2026-12-21 교체): 64px 새 그림을 2배(nearest)로 키운 128 캔버스 4장 시트.
+# 예전 128px attack·harqui·mark 그림은 지웠고, 그 동작들은 새 그림이 나올 때까지 idle 첫 장으로 자리만 지킨다
+# (장 수·길이는 연출 타이밍 때문에 그대로).
 
 const FRAMES := "res://entities/units/hongyeon_frames.tres"
 
+
+func _assert_idle_canvas(tex: AtlasTexture, label: String) -> void:
+	assert_not_null(tex, label + " 은 AtlasTexture")
+	if tex == null:
+		return
+	var canvas := tex.atlas as CanvasTexture
+	assert_not_null(canvas, label + " 의 atlas 는 CanvasTexture")
+	if canvas == null:
+		return
+	assert_not_null(canvas.diffuse_texture)
+	assert_not_null(canvas.normal_texture)
+	assert_not_null(canvas.specular_texture)
+	assert_true(canvas.diffuse_texture.resource_path.ends_with("hongyeon_idle.png"))
+	assert_true(canvas.normal_texture.resource_path.ends_with("hongyeon_idle_normal.png"))
+	assert_true(canvas.specular_texture.resource_path.ends_with("hongyeon_idle_specular.png"))
+
+
+## idle: 시트 4장(각 0.2초)을 장마다 두 번씩 8장·10fps (다른 캐릭터와 같은 규약)
 func test_idle_frames_use_lit_canvas_texture():
 	var frames: SpriteFrames = load(FRAMES)
 	assert_eq(frames.get_frame_count(&"idle"), 8)
+	assert_eq(frames.get_animation_speed(&"idle"), 10.0)
 	for i in 8:
 		var tex := frames.get_frame_texture(&"idle", i) as AtlasTexture
-		assert_not_null(tex, "프레임 %d 은 AtlasTexture" % i)
-		if tex == null:
-			continue
-		assert_eq(tex.region, Rect2(i * 128, 0, 128, 128))
-		var canvas := tex.atlas as CanvasTexture
-		assert_not_null(canvas, "프레임 %d 의 atlas 는 CanvasTexture" % i)
-		if canvas == null:
-			continue
-		assert_not_null(canvas.diffuse_texture)
-		assert_not_null(canvas.normal_texture)
-		assert_not_null(canvas.specular_texture)
-		assert_true(canvas.diffuse_texture.resource_path.ends_with("hongyeon_idle.png"))
-		assert_true(canvas.normal_texture.resource_path.ends_with("hongyeon_idle_normal.png"))
-		assert_true(canvas.specular_texture.resource_path.ends_with("hongyeon_idle_specular.png"))
+		_assert_idle_canvas(tex, "idle %d" % i)
+		if tex:
+			assert_eq(tex.region, Rect2((i / 2) * 128, 0, 128, 128))
+		assert_eq(frames.get_frame_duration(&"idle", i), 1.0)
 
 
-## 공격(스트레이트) 10프레임: 타격 카드의 animation 이 "attack". 한 번만 재생, 마지막 프레임은 1초 유지
-func test_attack_frames_use_lit_canvas_texture():
+## 시트는 128×128 4장 (512×128)
+func test_idle_sheet_size():
 	var frames: SpriteFrames = load(FRAMES)
-	assert_true(frames.has_animation(&"attack"))
-	if not frames.has_animation(&"attack"):
-		return
-	assert_eq(frames.get_frame_count(&"attack"), 10)
-	assert_false(frames.get_animation_loop(&"attack"), "공격은 한 번만 재생 (끝나면 idle 로)")
-	assert_eq(frames.get_animation_speed(&"attack"), 10.0)
-	for i in 10:
-		assert_eq(frames.get_frame_duration(&"attack", i), 10.0 if i == 9 else 1.0)
-		var tex := frames.get_frame_texture(&"attack", i) as AtlasTexture
-		assert_not_null(tex, "프레임 %d 은 AtlasTexture" % i)
-		if tex == null:
-			continue
-		assert_eq(tex.region, Rect2(i * 128, 0, 128, 128))
-		var canvas := tex.atlas as CanvasTexture
-		assert_not_null(canvas, "프레임 %d 의 atlas 는 CanvasTexture" % i)
-		if canvas == null:
-			continue
-		assert_true(canvas.diffuse_texture.resource_path.ends_with("hongyeon_attack.png"))
-		assert_true(canvas.normal_texture.resource_path.ends_with("hongyeon_attack_normal.png"))
-		assert_true(canvas.specular_texture.resource_path.ends_with("hongyeon_attack_specular.png"))
+	var canvas := (frames.get_frame_texture(&"idle", 0) as AtlasTexture).atlas as CanvasTexture
+	assert_eq(canvas.diffuse_texture.get_size(), Vector2(512, 128))
+	assert_eq(canvas.normal_texture.get_size(), Vector2(512, 128))
+	assert_eq(canvas.specular_texture.get_size(), Vector2(512, 128))
 
 
-## 표식 10프레임: Aseprite hongyeon_pyosik (100,70×5,60,60,80,1000ms). 한 번만 재생, 마지막 프레임 1초 유지
-func test_mark_frames_use_lit_canvas_texture():
+## 연출 동작은 장 수·길이를 지키고 그림은 idle 첫 장
+func _assert_placeholder(anim: StringName, durations: Array) -> void:
 	var frames: SpriteFrames = load(FRAMES)
-	assert_true(frames.has_animation(&"mark"))
-	if not frames.has_animation(&"mark"):
+	assert_true(frames.has_animation(anim))
+	if not frames.has_animation(anim):
 		return
-	assert_eq(frames.get_frame_count(&"mark"), 10)
-	assert_false(frames.get_animation_loop(&"mark"), "표식은 한 번만 재생 (끝나면 idle 로)")
-	assert_eq(frames.get_animation_speed(&"mark"), 10.0)
-	var durations := [1.0, 0.7, 0.7, 0.7, 0.7, 0.7, 0.6, 0.6, 0.8, 10.0]
-	for i in 10:
-		assert_almost_eq(frames.get_frame_duration(&"mark", i), durations[i], 0.001)
-		var tex := frames.get_frame_texture(&"mark", i) as AtlasTexture
-		assert_not_null(tex, "프레임 %d 은 AtlasTexture" % i)
-		if tex == null:
-			continue
-		assert_eq(tex.region, Rect2(i * 128, 0, 128, 128))
-		var canvas := tex.atlas as CanvasTexture
-		assert_not_null(canvas, "프레임 %d 의 atlas 는 CanvasTexture" % i)
-		if canvas == null:
-			continue
-		assert_true(canvas.diffuse_texture.resource_path.ends_with("hongyeon_mark.png"))
-		assert_true(canvas.normal_texture.resource_path.ends_with("hongyeon_mark_normal.png"))
-		assert_true(canvas.specular_texture.resource_path.ends_with("hongyeon_mark_specular.png"))
+	assert_eq(frames.get_frame_count(anim), durations.size())
+	assert_false(frames.get_animation_loop(anim), "%s 은 한 번만 재생 (끝나면 idle 로)" % anim)
+	assert_eq(frames.get_animation_speed(anim), 10.0)
+	for i in durations.size():
+		assert_almost_eq(frames.get_frame_duration(anim, i), durations[i], 0.001)
+		var tex := frames.get_frame_texture(anim, i) as AtlasTexture
+		_assert_idle_canvas(tex, "%s %d" % [anim, i])
+		if tex:
+			assert_eq(tex.region, Rect2(0, 0, 128, 128))
 
 
-## 할퀴기 7프레임: Aseprite hongyeon_harqui 의 harqui 태그(2~8장, 90,90,110,50,50,60,90ms). 한 번만 재생
-func test_harqui_frames_use_lit_canvas_texture():
-	var frames: SpriteFrames = load(FRAMES)
-	assert_true(frames.has_animation(&"harqui"))
-	if not frames.has_animation(&"harqui"):
+func test_attack_placeholder():
+	_assert_placeholder(&"attack", [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 10.0])
+
+
+func test_mark_placeholder():
+	_assert_placeholder(&"mark", [1.0, 0.7, 0.7, 0.7, 0.7, 0.7, 0.6, 0.6, 0.8, 10.0])
+
+
+func test_harqui_placeholder():
+	_assert_placeholder(&"harqui", [0.9, 0.9, 1.1, 0.5, 0.5, 0.6, 0.9])
+
+
+## 예전 128px 그림 폴더는 지웠다
+func test_old_art_removed():
+	for d in ["attack", "harqui", "mark"]:
+		assert_false(DirAccess.dir_exists_absolute("res://Art/characters/hongyeon/" + d), d + " 폴더 없음")
+
+
+## 발광 그림 (2026-12-21): 본체와 동작 이름·장 수·속도·반복·장 길이가 같고, 그림만 발광 시트
+func test_emission_frames_match_body():
+	var unit: UnitData = load("res://entities/units/hongyeon.tres")
+	var body := unit.battle_frames
+	var emi := unit.battle_emission_frames
+	assert_not_null(emi)
+	if emi == null:
 		return
-	assert_eq(frames.get_frame_count(&"harqui"), 7)
-	assert_false(frames.get_animation_loop(&"harqui"), "할퀴기는 한 번만 재생 (끝나면 idle 로)")
-	assert_eq(frames.get_animation_speed(&"harqui"), 10.0)
-	var durations := [0.9, 0.9, 1.1, 0.5, 0.5, 0.6, 0.9]
-	for i in 7:
-		assert_almost_eq(frames.get_frame_duration(&"harqui", i), durations[i], 0.001)
-		var tex := frames.get_frame_texture(&"harqui", i) as AtlasTexture
-		assert_not_null(tex, "프레임 %d 은 AtlasTexture" % i)
-		if tex == null:
+	var a := Array(body.get_animation_names()); a.sort()
+	var b := Array(emi.get_animation_names()); b.sort()
+	assert_eq(b, a)
+	for anim in body.get_animation_names():
+		if not emi.has_animation(anim):
 			continue
-		assert_eq(tex.region, Rect2(i * 128, 0, 128, 128))
-		var canvas := tex.atlas as CanvasTexture
-		assert_not_null(canvas, "프레임 %d 의 atlas 는 CanvasTexture" % i)
-		if canvas == null:
-			continue
-		assert_true(canvas.diffuse_texture.resource_path.ends_with("hongyeon_harqui.png"))
-		assert_true(canvas.normal_texture.resource_path.ends_with("hongyeon_harqui_normal.png"))
-		assert_true(canvas.specular_texture.resource_path.ends_with("hongyeon_harqui_specular.png"))
+		assert_eq(emi.get_frame_count(anim), body.get_frame_count(anim), anim)
+		assert_eq(emi.get_animation_speed(anim), body.get_animation_speed(anim), anim)
+		assert_eq(emi.get_animation_loop(anim), body.get_animation_loop(anim), anim)
+		for i in body.get_frame_count(anim):
+			assert_almost_eq(emi.get_frame_duration(anim, i), body.get_frame_duration(anim, i), 0.001)
+			var et := emi.get_frame_texture(anim, i) as AtlasTexture
+			var bt := body.get_frame_texture(anim, i) as AtlasTexture
+			assert_not_null(et)
+			if et and bt:
+				assert_eq(et.region, bt.region, "%s %d" % [anim, i])
+				assert_true(et.atlas.resource_path.ends_with("hongyeon_idle_emission.png"))
+				assert_eq(et.atlas.get_size(), Vector2(512, 128))

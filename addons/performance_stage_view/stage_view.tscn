@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cvk8mvlvsgl5i"]
 
 [ext_resource type="Script" uid="uid://dj23yrtmp2oh3" path="res://addons/performance_stage_view/stage_view.gd" id="1_61h52"]
+[ext_resource type="PackedScene" uid="uid://bxh1u5ux775ra" path="res://Scenes/ui/battle_screen/emission_overlay.tscn" id="2_7dnun"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_61h52"]
 light_mode = 1
@@ -128,6 +129,8 @@ mouse_filter = 2
 [node name="Sprite" type="AnimatedSprite2D" parent="Frame/Screen/Viewport/World/Units/UnitTemplate" unique_id=985018331]
 scale = Vector2(0.2, 0.2)
 offset = Vector2(0, -200)
+
+[node name="Emission" parent="Frame/Screen/Viewport/World/Units/UnitTemplate/Sprite" unique_id=1215798384 instance=ExtResource("2_7dnun")]
 
 [node name="PerfLayer" type="Node2D" parent="Frame/Screen/Viewport/World" unique_id=1396467944]
 unique_name_in_owner = true

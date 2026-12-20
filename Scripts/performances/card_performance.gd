@@ -162,12 +162,17 @@ func set_actor_authored(p: Vector2) -> void:
 
 
 ## 연출을 시작한다. frames 가 있으면 Actor 의 그림 묶음을 그것으로 바꾼다.
+## emission_frames = 행위자의 발광 그림 (UnitData.battle_emission_frames). Actor 아래 Emission(EmissionOverlay)이
+## 있으면 넣는다 — 없으면(null) 발광을 숨긴다. Emission 노드가 없는 씬은 무시.
 ## perform 이 끝나면 done 을 낸다. perform 이 없으면 다음 프레임에 바로 done.
-func play(frames: SpriteFrames) -> void:
+func play(frames: SpriteFrames, emission_frames: SpriteFrames = null) -> void:
 	if frames:
 		_actor.sprite_frames = frames
 		# 기준점은 발밑 — 유닛 박스 그림과 같은 규약 (SpritePivot). Home 에 행위자의 두 발 가운데가 선다
 		_actor.offset = SpritePivot.foot_offset(frames, _actor.offset)
+	var emission := _actor.get_node_or_null(^"Emission") as EmissionOverlay
+	if emission:
+		emission.set_frames(emission_frames)
 	# Target 의 미리보기 그림은 에디터용
 	var target := get_node_or_null(^"Target")
 	if target:

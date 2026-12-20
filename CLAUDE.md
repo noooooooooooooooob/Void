@@ -227,6 +227,8 @@ res://
 - 예외: 플러그인 스크립트(`addons/`), 테스트(`tests/`), 카드 그림(`cards/art/` — 카드 가져오기가 관리)
 - 그림은 `Art/`, 원본은 `Art_src/`. 파일 이름 snake_case (`hongyeon_portrait.png`)
 - 캐릭터 전투 그림 (2026-12-02 결정, 2026-12-05 적용): 128×128 캔버스, 두 발 가운데가 캔버스 아래 가운데. 브람이 가장 커서 캔버스를 채우고 다른 캐릭터는 비율대로 작게. 한 줄 7칸 시트 `Art/characters/<이름>/<이름>_sheet.png` = idle 4 · hit 1 · attack 2 → `entities/units/<이름>_frames.tres` (idle 은 장마다 두 번씩 8장·10fps, 홍연과 같게), 유닛은 `battle_scale` 10·`battle_pixel_art` 켬. **2026-12-18 에 64×64 캔버스(640×360 기준 3배)로 바꾸기로 결정 — 위 "화면·해상도" 참고, 아직 적용 안 함**
+- **홍연 그림 교체** (2026-12-21): 64px 새 그림을 nearest 2배로 키워 128 캔버스 규격 그대로 `Art/characters/hongyeon/idle/` (기본·노말·스페큘러·발광, 4장 시트 512×128, 원본 `C:\Users\User\Desktop\Art\Aseprite\Project Void\hongyeon\hongyeon_idle.aseprite`). 예전 128px attack·harqui·mark 그림은 지움 — 그 동작들은 새 그림이 나올 때까지 idle 첫 장으로 자리만 지킴 (장 수·길이는 연출 타이밍 때문에 유지). 연출 씬의 눈빛 등 좌표는 예전 그림 기준
+- **발광 그림** (2026-12-21, 설계 `docs/superpowers/specs/2026-12-21-emission-overlay-design.md`): `UnitData.battle_emission_frames` (동작 이름·장 수·길이는 battle_frames 와 같게) → 본체 그림 자식 `EmissionOverlay`(`Scenes/ui/battle_screen/emission_overlay.tscn`, 조명 무시 UNSHADED·MIX)가 본체 동작·장·반전을 따라 그린다. 유닛 박스 Sprite·홍연 연출 씬 3개의 Actor·연출 미리보기 틀에 붙어 있음. 새 연출 씬에서 발광을 쓰려면 Actor 아래에 `Emission` 인스턴스를 넣는다 (`CardPerformance.play(frames, emission_frames)`)
 - 픽셀 아트는 쓰는 노드의 Texture Filter 를 Nearest 로 (프로젝트 기본은 일러스트용 Linear 유지)
 - 폴더는 필요할 때 만든다. 미리 다 만들지 않는다
 

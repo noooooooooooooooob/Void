@@ -858,3 +858,34 @@ func _sprite_center_in_world(v: PerformanceStageView, s: AnimatedSprite2D) -> Ve
 	# 찌그러짐 전 원래 배율 기준 (게임 UnitToken.center_of 와 같게, 2026-12-09)
 	var g: Vector2 = (s.get_parent() as Node2D).get_global_transform() * (Transform2D(0.0, v._enemy_rest_scale(), 0.0, Vector2.ZERO) * base)
 	return v.world().get_global_transform().affine_inverse() * g
+
+
+## 발광 겹침 그림 (2026-12-21): 미리보기 유닛 그림과 행위자 미러에도 발광 묶음이 들어간다
+func _hong_index(data: BattleData) -> int:
+	for i in data.allies.size():
+		if data.allies[i].unit and data.allies[i].unit.resource_path.ends_with("hongyeon.tres"):
+			return i
+	return -1
+
+
+func test_ally_sprite_gets_emission_frames():
+	var v := _view()
+	var i := _hong_index(load(BATTLE))
+	assert_ne(i, -1)
+	var e := v.ally_sprite(i).get_node_or_null(^"Emission") as EmissionOverlay
+	assert_not_null(e)
+	if e:
+		assert_eq(e.sprite_frames, (load("res://entities/units/hongyeon.tres") as UnitData).battle_emission_frames)
+
+
+func test_mirror_actor_gets_emission_frames():
+	var v := _view()
+	var src: Node2D = load("res://Scenes/performances/hongyeon_attack.tscn").instantiate()
+	add_child_autofree(src)
+	v.set_source(src)
+	v.set_actor(_hong_index(load(BATTLE)))
+	v.sync()
+	var e := v.mirror().get_node_or_null(^"Actor/Emission") as EmissionOverlay
+	assert_not_null(e)
+	if e:
+		assert_eq(e.sprite_frames, (load("res://entities/units/hongyeon.tres") as UnitData).battle_emission_frames)

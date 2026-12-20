@@ -5,6 +5,7 @@
 [ext_resource type="SpriteFrames" uid="uid://clsjvjhaikvkc" path="res://entities/units/hongyeon_frames.tres" id="3_cmnp7"]
 [ext_resource type="PackedScene" uid="uid://dvi6gn50js0fm" path="res://Scenes/performances/smear.tscn" id="4_cmnp7"]
 [ext_resource type="PackedScene" uid="uid://dnx00e1bacyfj" path="res://Scenes/performances/smoke_puff.tscn" id="4_ommku"]
+[ext_resource type="PackedScene" uid="uid://bxh1u5ux775ra" path="res://Scenes/ui/battle_screen/emission_overlay.tscn" id="5_28h6g"]
 [ext_resource type="PackedScene" uid="uid://b8gmsjvyjttal" path="res://Scenes/performances/afterimage.tscn" id="5_cmnp7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ncuat"]
@@ -173,6 +174,8 @@ scale = Vector2(1.4, 1.4)
 sprite_frames = ExtResource("3_cmnp7")
 animation = &"idle"
 offset = Vector2(0, -64)
+
+[node name="Emission" parent="Actor" unique_id=1215798384 instance=ExtResource("5_28h6g")]
 
 [node name="Smear" parent="Actor" unique_id=1086841631 instance=ExtResource("4_cmnp7")]
 
