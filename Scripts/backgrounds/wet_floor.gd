@@ -13,10 +13,16 @@ extends TextureRect
 ## UnitReflection 이 젖은 바닥을 찾는 그룹
 const GROUP := &"wet_floor"
 
-## 돌바닥이 젖은 정도 (0 = 마름, 웅덩이만 비침 / 1 = 흠뻑 젖음). 비가 이 값을 올린다
+## 돌바닥이 젖은 정도 (0 = 마름, 웅덩이만 비침 / 1 = 흠뻑 젖음). 비가 오면 여기서 1 까지 더 젖는다
 @export_range(0.0, 1.0, 0.01) var wetness := 0.0:
 	set(v):
 		wetness = v
+		_apply()
+
+## 비가 적신 정도 (0 = 비 없음 ~ 1). Rain 이 넣는다. 저장되는 wetness 는 그대로 두고 그 위에 더한다
+var rain := 0.0:
+	set(v):
+		rain = v
 		_apply()
 
 @export_group("배경 반사")
@@ -54,8 +60,13 @@ func _apply() -> void:
 		return
 	m.set_shader_parameter(&"mask", texture)
 	m.set_shader_parameter(&"puddle_strength", puddle_strength)
-	m.set_shader_parameter(&"stone_strength", stone_strength * wetness)
-	m.set_shader_parameter(&"stone_darken", stone_darken * wetness)
+	m.set_shader_parameter(&"stone_strength", stone_strength * current_wetness())
+	m.set_shader_parameter(&"stone_darken", stone_darken * current_wetness())
+
+
+## 지금 실제 젖음 (평소 젖음 + 비)
+func current_wetness() -> float:
+	return lerpf(wetness, 1.0, rain)
 
 
 ## 마스크 전체가 놓인 전역 자리 (화면 비율 때문에 잘린 부분 포함). 전투 화면의 줌·이동을 따라간다

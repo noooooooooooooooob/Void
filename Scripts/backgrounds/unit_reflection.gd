@@ -49,7 +49,7 @@ func sync() -> void:
 	m.set_shader_parameter(&"mask_pos", r.position)
 	m.set_shader_parameter(&"mask_size", r.size)
 	m.set_shader_parameter(&"puddle_strength", _floor.unit_puddle_strength)
-	m.set_shader_parameter(&"stone_strength", _floor.unit_stone_strength * _floor.wetness)
+	m.set_shader_parameter(&"stone_strength", _floor.unit_stone_strength * _floor.current_wetness())
 
 
 ## 본체가 지금 보여 주는 장. 그림이 없으면 null
