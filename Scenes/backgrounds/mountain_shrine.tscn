@@ -105,7 +105,7 @@ body_color = Color(1, 0.875, 0.7166667, 1)
 
 [node name="Moon" parent="." unique_id=1393407924 instance=ExtResource("11_ifebh")]
 visible = false
-position = Vector2(701.18097, 1.4321419)
+position = Vector2(460, 44.722324)
 
 [node name="Peaks" type="TextureRect" parent="." unique_id=2097159209]
 light_mask = 0
@@ -189,157 +189,157 @@ offset_left = 186.0
 offset_top = 124.0
 offset_right = 826.0
 offset_bottom = 764.0
-corners = PackedVector2Array(229.01309, 276.15, 763.8352, 276.15, 700.06134, 806.5649, -190.96425, 806.5649)
+corners = PackedVector2Array(246.4751, 467.21207, 736.92834, 467.21207, 715.7068, 790.251, -55.342346, 790.251)
 
 [node name="Cell_0_0" parent="Ally Board" index="0" unique_id=1422608363]
-offset_left = 180.95477
-offset_top = 278.60657
-offset_right = 330.23566
-offset_bottom = 342.4743
+offset_left = 210.83397
+offset_top = 468.79712
+offset_right = 339.57687
+offset_bottom = 509.70105
 
 [node name="Cell_1_0" parent="Ally Board" index="1" unique_id=1583818456]
-offset_left = 296.8273
-offset_top = 278.60657
-offset_right = 437.53003
-offset_bottom = 342.4743
+offset_left = 316.3059
+offset_top = 468.79712
+offset_right = 437.94287
+offset_bottom = 509.70105
 
 [node name="Cell_2_0" parent="Ally Board" index="2" unique_id=1920681267]
-offset_left = 412.69983
-offset_top = 278.60657
-offset_right = 544.82446
-offset_bottom = 342.4743
+offset_left = 421.7779
+offset_top = 468.79712
+offset_right = 536.3089
+offset_bottom = 509.70105
 
 [node name="Cell_3_0" parent="Ally Board" index="3" unique_id=86098122]
-offset_left = 528.5724
-offset_top = 278.60657
-offset_right = 652.1188
-offset_bottom = 342.4743
+offset_left = 527.2498
+offset_top = 468.79712
+offset_right = 634.67487
+offset_bottom = 509.70105
 
 [node name="Cell_4_0" parent="Ally Board" index="4" unique_id=1206357306]
-offset_left = 644.4449
-offset_top = 278.60657
-offset_right = 759.41315
-offset_bottom = 342.4743
+offset_left = 632.72174
+offset_top = 468.79712
+offset_right = 733.0409
+offset_bottom = 509.70105
 
 [node name="Cell_0_1" parent="Ally Board" index="5" unique_id=698158134]
-offset_left = 116.603165
-offset_top = 348.26068
-offset_right = 284.07974
-offset_bottom = 424.28162
+offset_left = 163.01688
+offset_top = 513.3781
+offset_right = 305.37143
+offset_bottom = 561.2489
 
 [node name="Cell_1_1" parent="Ally Board" index="6" unique_id=183946993]
-offset_left = 243.46333
-offset_top = 348.26068
-offset_right = 400.72946
-offset_bottom = 424.28162
+offset_left = 277.44388
+offset_top = 513.3781
+offset_right = 411.48215
+offset_bottom = 561.2489
 
 [node name="Cell_2_1" parent="Ally Board" index="7" unique_id=1920265350]
-offset_left = 370.32352
-offset_top = 348.26068
-offset_right = 517.37915
-offset_bottom = 424.28162
+offset_left = 391.87085
+offset_top = 513.3781
+offset_right = 517.5929
+offset_bottom = 561.2489
 
 [node name="Cell_3_1" parent="Ally Board" index="8" unique_id=1248492271]
-offset_left = 497.1837
-offset_top = 348.26068
-offset_right = 634.0289
-offset_bottom = 424.28162
+offset_left = 506.2978
+offset_top = 513.3781
+offset_right = 623.7036
+offset_bottom = 561.2489
 
 [node name="Cell_4_1" parent="Ally Board" index="9" unique_id=348609545]
-offset_left = 624.04376
-offset_top = 348.26068
-offset_right = 750.6786
-offset_bottom = 424.28162
+offset_left = 620.7248
+offset_top = 513.3781
+offset_right = 729.8143
+offset_bottom = 561.2489
 
 [node name="Cell_0_2" parent="Ally Board" index="10" unique_id=1115534468]
-offset_left = 38.76875
-offset_top = 431.2218
-offset_right = 229.10596
-offset_bottom = 523.22894
+offset_left = 106.326675
+offset_top = 565.57904
+offset_right = 265.3194
+offset_bottom = 622.3622
 
 [node name="Cell_1_2" parent="Ally Board" index="11" unique_id=1682475230]
-offset_left = 178.91866
-offset_top = 431.2218
-offset_right = 356.8983
-offset_bottom = 523.22894
+offset_left = 231.37042
+offset_top = 565.57904
+offset_right = 380.4986
+offset_bottom = 622.3622
 
 [node name="Cell_2_2" parent="Ally Board" index="12" unique_id=1717770801]
-offset_left = 319.06857
-offset_top = 431.2218
-offset_right = 484.69058
-offset_bottom = 523.22894
+offset_left = 356.41418
+offset_top = 565.57904
+offset_right = 495.67786
+offset_bottom = 622.3622
 
 [node name="Cell_3_2" parent="Ally Board" index="13" unique_id=1254986019]
-offset_left = 459.21848
-offset_top = 431.2218
-offset_right = 612.4829
-offset_bottom = 523.22894
+offset_left = 481.45786
+offset_top = 565.57904
+offset_right = 610.857
+offset_bottom = 622.3622
 
 [node name="Cell_4_2" parent="Ally Board" index="14" unique_id=973128736]
-offset_left = 599.36835
-offset_top = 431.2218
-offset_right = 740.2752
-offset_bottom = 523.22894
+offset_left = 606.50165
+offset_top = 565.57904
+offset_right = 726.0363
+offset_bottom = 622.3622
 
 [node name="Cell_0_3" parent="Ally Board" index="15" unique_id=731408408]
-offset_left = -57.281693
-offset_top = 531.706
-offset_right = 162.52068
-offset_bottom = 645.3335
+offset_left = 38.040955
+offset_top = 627.5363
+offset_right = 217.78174
+offset_bottom = 695.97565
 
 [node name="Cell_1_3" parent="Ally Board" index="16" unique_id=1671735369]
-offset_left = 99.268234
-offset_top = 531.706
-offset_right = 303.80914
-offset_bottom = 645.3335
+offset_left = 175.87302
+offset_top = 627.5363
+offset_right = 343.7243
+offset_bottom = 695.97565
 
 [node name="Cell_2_3" parent="Ally Board" index="17" unique_id=1501931615]
-offset_left = 255.81818
-offset_top = 531.706
-offset_right = 445.0976
-offset_bottom = 645.3335
+offset_left = 313.7051
+offset_top = 627.5363
+offset_right = 469.66693
+offset_bottom = 695.97565
 
 [node name="Cell_3_3" parent="Ally Board" index="18" unique_id=977986087]
-offset_left = 412.36807
-offset_top = 531.706
-offset_right = 586.38605
-offset_bottom = 645.3335
+offset_left = 451.53714
+offset_top = 627.5363
+offset_right = 595.6095
+offset_bottom = 695.97565
 
 [node name="Cell_4_3" parent="Ally Board" index="19" unique_id=1076426760]
-offset_left = 568.91797
-offset_top = 531.706
-offset_right = 727.6745
-offset_bottom = 645.3335
+offset_left = 589.3692
+offset_top = 627.5363
+offset_right = 721.55206
+offset_bottom = 695.97565
 
 [node name="Cell_0_4" parent="Ally Board" index="20" unique_id=276321728]
-offset_left = -178.79034
-offset_top = 655.9206
-offset_right = 80.21051
-offset_bottom = 799.802
+offset_left = -45.803238
+offset_top = 702.2669
+offset_right = 160.44356
+offset_bottom = 786.3615
 
 [node name="Cell_1_4" parent="Ally Board" index="21" unique_id=1474646799]
-offset_left = -1.4935628
-offset_top = 655.9206
-offset_right = 238.1824
-offset_bottom = 799.802
+offset_left = 107.73093
+offset_top = 702.2669
+offset_right = 299.36856
+offset_bottom = 786.3615
 
 [node name="Cell_2_4" parent="Ally Board" index="22" unique_id=816532153]
-offset_left = 175.80322
-offset_top = 655.9206
-offset_right = 396.15427
-offset_bottom = 799.802
+offset_left = 261.26508
+offset_top = 702.2669
+offset_right = 438.29355
+offset_bottom = 786.3615
 
 [node name="Cell_3_4" parent="Ally Board" index="23" unique_id=1434402784]
-offset_left = 353.09998
-offset_top = 655.9206
-offset_right = 554.12616
-offset_bottom = 799.802
+offset_left = 414.79916
+offset_top = 702.2669
+offset_right = 577.21857
+offset_bottom = 786.3615
 
 [node name="Cell_4_4" parent="Ally Board" index="24" unique_id=1211074837]
-offset_left = 530.3967
-offset_top = 655.9206
-offset_right = 712.098
-offset_bottom = 799.802
+offset_left = 568.3333
+offset_top = 702.2669
+offset_right = 716.1435
+offset_bottom = 786.3615
 
 [node name="Enemy Board" parent="." unique_id=426616299 instance=ExtResource("2_u8l2e")]
 layout_mode = 0
@@ -348,157 +348,157 @@ offset_top = 122.0
 offset_right = 1641.0
 offset_bottom = 762.0
 side = 1
-corners = PackedVector2Array(-30.835, 278.15, 503.987, 278.15, 923.964, 808.565, 32.939, 808.565)
+corners = PackedVector2Array(-3.9283, 469.2121, 486.5249, 469.2121, 788.3423, 792.251, 17.2932, 792.251)
 
 [node name="Cell_0_0" parent="Enemy Board" index="0" unique_id=1422608363]
-offset_left = -26.41293
-offset_top = 280.60654
-offset_right = 88.55531
-offset_bottom = 344.47433
+offset_left = -0.040864658
+offset_top = 470.79715
+offset_right = 100.278275
+offset_bottom = 511.7011
 
 [node name="Cell_1_0" parent="Enemy Board" index="1" unique_id=1583818456]
-offset_left = 80.88142
-offset_top = 280.60654
-offset_right = 204.42783
-offset_bottom = 344.47433
+offset_left = 98.32514
+offset_top = 470.79715
+offset_right = 205.75021
+offset_bottom = 511.7011
 
 [node name="Cell_2_0" parent="Enemy Board" index="2" unique_id=1920681267]
-offset_left = 188.17577
-offset_top = 280.60654
-offset_right = 320.30032
-offset_bottom = 344.47433
+offset_left = 196.69115
+offset_top = 470.79715
+offset_right = 311.22214
+offset_bottom = 511.7011
 
 [node name="Cell_3_0" parent="Enemy Board" index="3" unique_id=86098122]
-offset_left = 295.47012
-offset_top = 280.60654
-offset_right = 436.17282
-offset_bottom = 344.47433
+offset_left = 295.05713
+offset_top = 470.79715
+offset_right = 416.69406
+offset_bottom = 511.7011
 
 [node name="Cell_4_0" parent="Enemy Board" index="4" unique_id=1206357306]
-offset_left = 402.76447
-offset_top = 280.60654
-offset_right = 552.04535
-offset_bottom = 344.47433
+offset_left = 393.42313
+offset_top = 470.79715
+offset_right = 522.166
+offset_bottom = 511.7011
 
 [node name="Cell_0_1" parent="Enemy Board" index="5" unique_id=698158134]
-offset_left = -17.6783
-offset_top = 350.26074
-offset_right = 108.95637
-offset_bottom = 426.28162
+offset_left = 3.1856818
+offset_top = 515.3781
+offset_right = 112.27522
+offset_bottom = 563.24896
 
 [node name="Cell_1_1" parent="Enemy Board" index="6" unique_id=183946993]
-offset_left = 98.971375
-offset_top = 350.26074
-offset_right = 235.8165
-offset_bottom = 426.28162
+offset_left = 109.29642
+offset_top = 515.3781
+offset_right = 226.70221
+offset_bottom = 563.24896
 
 [node name="Cell_2_1" parent="Enemy Board" index="7" unique_id=1920265350]
-offset_left = 215.62105
-offset_top = 350.26074
-offset_right = 362.67664
-offset_bottom = 426.28162
+offset_left = 215.40714
+offset_top = 515.3781
+offset_right = 341.12915
+offset_bottom = 563.24896
 
 [node name="Cell_3_1" parent="Enemy Board" index="8" unique_id=1248492271]
-offset_left = 332.27075
-offset_top = 350.26074
-offset_right = 489.53674
-offset_bottom = 426.28162
+offset_left = 321.51785
+offset_top = 515.3781
+offset_right = 455.55612
+offset_bottom = 563.24896
 
 [node name="Cell_4_1" parent="Enemy Board" index="9" unique_id=348609545]
-offset_left = 448.92038
-offset_top = 350.26074
-offset_right = 616.39685
-offset_bottom = 426.28162
+offset_left = 427.62857
+offset_top = 515.3781
+offset_right = 569.9831
+offset_bottom = 563.24896
 
 [node name="Cell_0_2" parent="Enemy Board" index="10" unique_id=1115534468]
-offset_left = -7.2749767
-offset_top = 433.22186
-offset_right = 133.6318
-offset_bottom = 525.22906
+offset_left = 6.9637265
+offset_top = 567.57904
+offset_right = 126.49839
+offset_bottom = 624.3622
 
 [node name="Cell_1_2" parent="Enemy Board" index="11" unique_id=1682475230]
-offset_left = 120.51729
-offset_top = 433.22186
-offset_right = 273.78168
-offset_bottom = 525.22906
+offset_left = 122.14295
+offset_top = 567.57904
+offset_right = 251.54211
+offset_bottom = 624.3622
 
 [node name="Cell_2_2" parent="Enemy Board" index="12" unique_id=1717770801]
-offset_left = 248.30959
-offset_top = 433.22186
-offset_right = 413.93155
-offset_bottom = 525.22906
+offset_left = 237.32217
+offset_top = 567.57904
+offset_right = 376.58585
+offset_bottom = 624.3622
 
 [node name="Cell_3_2" parent="Enemy Board" index="13" unique_id=1254986019]
-offset_left = 376.10184
-offset_top = 433.22186
-offset_right = 554.08136
-offset_bottom = 525.22906
+offset_left = 352.50134
+offset_top = 567.57904
+offset_right = 501.62955
+offset_bottom = 624.3622
 
 [node name="Cell_4_2" parent="Enemy Board" index="14" unique_id=973128736]
-offset_left = 503.89413
-offset_top = 433.22186
-offset_right = 694.2312
-offset_bottom = 525.22906
+offset_left = 467.68054
+offset_top = 567.57904
+offset_right = 626.6733
+offset_bottom = 624.3622
 
 [node name="Cell_0_3" parent="Enemy Board" index="15" unique_id=731408408]
-offset_left = 5.325737
-offset_top = 533.70605
-offset_right = 164.08218
-offset_bottom = 647.3336
+offset_left = 11.447879
+offset_top = 629.53625
+offset_right = 143.63077
+offset_bottom = 697.97565
 
 [node name="Cell_1_3" parent="Enemy Board" index="16" unique_id=1671735369]
-offset_left = 146.61414
-offset_top = 533.70605
-offset_right = 320.63205
-offset_bottom = 647.3336
+offset_left = 137.39047
+offset_top = 629.53625
+offset_right = 281.46283
+offset_bottom = 697.97565
 
 [node name="Cell_2_3" parent="Enemy Board" index="17" unique_id=1501931615]
-offset_left = 287.90256
-offset_top = 533.70605
-offset_right = 477.18185
-offset_bottom = 647.3336
+offset_left = 263.33307
+offset_top = 629.53625
+offset_right = 419.29483
+offset_bottom = 697.97565
 
 [node name="Cell_3_3" parent="Enemy Board" index="18" unique_id=977986087]
-offset_left = 429.19095
-offset_top = 533.70605
-offset_right = 633.7317
-offset_bottom = 647.3336
+offset_left = 389.2756
+offset_top = 629.53625
+offset_right = 557.1269
+offset_bottom = 697.97565
 
 [node name="Cell_4_3" parent="Enemy Board" index="19" unique_id=1076426760]
-offset_left = 570.4793
-offset_top = 533.70605
-offset_right = 790.2815
-offset_bottom = 647.3336
+offset_left = 515.2182
+offset_top = 629.53625
+offset_right = 694.9589
+offset_bottom = 697.97565
 
 [node name="Cell_0_4" parent="Enemy Board" index="20" unique_id=276321728]
-offset_left = 20.902248
-offset_top = 657.9207
-offset_right = 202.60344
-offset_bottom = 801.8021
+offset_left = 16.856499
+offset_top = 704.2668
+offset_right = 164.66666
+offset_bottom = 788.3615
 
 [node name="Cell_1_4" parent="Enemy Board" index="21" unique_id=1474646799]
-offset_left = 178.87405
-offset_top = 657.9207
-offset_right = 379.90015
-offset_bottom = 801.8021
+offset_left = 155.78148
+offset_top = 704.2668
+offset_right = 318.20078
+offset_bottom = 788.3615
 
 [node name="Cell_2_4" parent="Enemy Board" index="22" unique_id=816532153]
-offset_left = 336.8459
-offset_top = 657.9207
-offset_right = 557.1968
-offset_bottom = 801.8021
+offset_left = 294.70645
+offset_top = 704.2668
+offset_right = 471.73486
+offset_bottom = 788.3615
 
 [node name="Cell_3_4" parent="Enemy Board" index="23" unique_id=1434402784]
-offset_left = 494.81766
-offset_top = 657.9207
-offset_right = 734.4934
-offset_bottom = 801.8021
+offset_left = 433.6314
+offset_top = 704.2668
+offset_right = 625.269
+offset_bottom = 788.3615
 
 [node name="Cell_4_4" parent="Enemy Board" index="24" unique_id=1211074837]
-offset_left = 652.7894
-offset_top = 657.9207
-offset_right = 911.7901
-offset_bottom = 801.8021
+offset_left = 572.5564
+offset_top = 704.2668
+offset_right = 778.8031
+offset_bottom = 788.3615
 
 [node name="Frame" type="TextureRect" parent="." unique_id=1594549977]
 texture_filter = 1
