@@ -110,3 +110,20 @@ func test_shrine_leaves_thin_out_in_rain():
 		rain.amount = pair[0]
 		part._process(0.0)
 		assert_almost_eq(_param(part, "Far", &"density"), pair[1], 0.001, "비 %s" % pair[0])
+
+
+# 산 신사 반딧불 (정원 의뢰도 이 배경을 쓴다): 맑은 밤에만. 산 신사 의뢰의 비(0.3)에서는 안 나온다
+func test_shrine_fireflies_only_on_clear_nights():
+	var shrine: Control = load("res://Scenes/backgrounds/mountain_shrine.tscn").instantiate()
+	add_child_autofree(shrine)
+	var m: BattleMood = shrine.get_node("BattleMood")
+	m.time_flows = false
+	var part: AirParticles = shrine.get_node("Fireflies")
+	var rain: Rain = shrine.get_node("Rain")
+	assert_eq(part.color, Color.WHITE)
+	for c in [[23.0, 0.0, true], [23.0, 0.3, false], [23.0, 1.0, false], [10.0, 0.0, false]]:
+		m.time_of_day = c[0]
+		rain.amount = c[1]
+		part._process(0.0)
+		assert_eq(part.visible, c[2], "%s시, 비 %s" % [c[0], c[1]])
+		assert_gte(_param(part, "Far", &"density"), 0.0)

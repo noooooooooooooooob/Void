@@ -24,8 +24,8 @@ extends Control
 		shade_color = v
 		_apply()
 
-## 비가 올 때 줄어드는 비율 (0 = 비와 상관없음, 1 = 비가 세면 없어짐). 같은 배경의 Rain 세기에 비례한다
-@export_range(0.0, 1.0, 0.01) var rain_cut := 0.0:
+## 비가 올 때 줄어드는 비율 (0 = 비와 상관없음, 1 = 비가 세면 없어짐, 1 보다 크면 더 약한 비에도 없어짐). 같은 배경의 Rain 세기에 비례한다
+@export_range(0.0, 2.0, 0.01) var rain_cut := 0.0:
 	set(v):
 		rain_cut = v
 		_apply()
@@ -76,7 +76,7 @@ func _apply() -> void:
 		strength = hour_strength(_hour, start_hour, end_hour, fade_hours)
 	# 2. 비: 바닥이 다 젖는 세기(Rain.FULL_WET_AT)에서 rain_cut 만큼 다 줄어든다
 	_rain = _rain_amount()
-	strength *= 1.0 - rain_cut * minf(_rain / Rain.FULL_WET_AT, 1.0)
+	strength *= maxf(1.0 - rain_cut * minf(_rain / Rain.FULL_WET_AT, 1.0), 0.0)
 	# 3. 두 층에 반영
 	var density := amount * strength
 	visible = density > 0.0

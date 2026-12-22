@@ -424,6 +424,18 @@ func test_battle_rain_comes_from_request():
 	assert_almost_eq(r.battle_rain(), 0.3, 0.0001)
 
 
+# 신사 정원 의뢰는 산 신사 배경을 맑은 날씨로 쓴다 (그림이 같아 하나로 합침, 2026-12-23)
+func test_garden_request_uses_clear_mountain_shrine():
+	const SHRINE := "res://Scenes/backgrounds/mountain_shrine.tscn"
+	var found := false
+	for req in RequestData.load_all("res://requests"):
+		if req.code == "REQ-0315":
+			found = true
+			assert_eq(req.background.resource_path, SHRINE)
+			assert_eq(req.rain, 0.0)
+	assert_true(found)
+	assert_eq((load("res://battles/boss_battle.tres") as BattleData).background.resource_path, SHRINE)
+
 # 비가 오는 의뢰는 배경에 비 부품(Rain)이 있어야 한다. 지금은 산 신사만
 func test_rainy_requests_have_rain_part():
 	var rainy := []

@@ -60,7 +60,6 @@ func test_day_cycle_setup():
 	assert_eq(mood.presets[1].resource_path, "res://moods/time_of_day/shrine_garden/dusk.tres")
 	assert_almost_eq(mood.time_of_day, 17.5, 0.001)
 	assert_true((bg.get_node("Moon") as SkyBody).is_moon)
-	assert_eq((load("res://battles/boss_battle.tres") as BattleData).background.resource_path, "res://Scenes/backgrounds/shrine_garden.tscn")
 
 func test_sun_is_behind_far_layer():
 	var sun := bg.get_node("Sun") as SkyBody
