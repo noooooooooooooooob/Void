@@ -210,6 +210,7 @@ const GLOOM_SHADOW := 0.2
 var _sky_body: SkyBody      # 기억해 둔 보이는 해·달 (sky_body)
 var _sky_dirty := true      # true 면 다음 sky_body() 에서 다시 찾는다
 var _sky_factor := 1.0     # 지금 해·달 세기 (sky_factor)
+var _flash := Color(0, 0, 0, 0)  # 잠깐 더하는 빛 (set_flash)
 var _gloom := 0.0          # 흐린 정도 (set_gloom)
 var _gloom_color := Color.WHITE  # 흐려질 때 섞이는 색
 var _batch := false        # true 동안은 값 setter 가 _apply 를 부르지 않음 (시간대 값을 한꺼번에 넣을 때)
@@ -345,7 +346,7 @@ func _apply() -> void:
 	if not is_node_ready() or _batch:
 		return
 	# 1. 어둠
-	($Darkness as CanvasModulate).color = _overcast(darkness)
+	($Darkness as CanvasModulate).color = _overcast(darkness) + _flash
 	# 2. 하늘: 그라데이션 첫 점 = 위, 마지막 점 = 아래
 	var g := ($Sky.texture as GradientTexture2D).gradient
 	g.set_color(0, _overcast(sky_top))
@@ -385,6 +386,13 @@ func set_gloom(amount: float, color: Color) -> void:
 	_gloom = clampf(amount, 0.0, 1.0)
 	_gloom_color = color
 	_apply()
+
+
+## 번개처럼 잠깐 장면 전체에 더하는 빛 (Lightning). 검정·알파 0 = 없음. 시간대 색은 그대로 두고 위에 더한다
+func set_flash(add: Color) -> void:
+	_flash = add
+	if is_node_ready():
+		($Darkness as CanvasModulate).color = _overcast(darkness) + _flash
 
 
 ## 지금 그림자 색. 흐리면 옅어진다 (GroundShadow 가 씀)

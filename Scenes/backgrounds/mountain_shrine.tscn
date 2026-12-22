@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://y10r80lkvkbe" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_5_frame.png" id="7_3n85n"]
 [ext_resource type="PackedScene" uid="uid://ieoms802e1ll" path="res://Scenes/backgrounds/parts/sun.tscn" id="10_e4phg"]
 [ext_resource type="PackedScene" uid="uid://c6ukbhguuqu65" path="res://Scenes/backgrounds/parts/moon.tscn" id="11_ifebh"]
+[ext_resource type="PackedScene" uid="uid://d0c06lwmncbhw" path="res://Scenes/backgrounds/parts/lightning.tscn" id="12_e4phg"]
 [ext_resource type="Texture2D" uid="uid://27otljiof8v6" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_n.png" id="15_ihiqf"]
 [ext_resource type="PackedScene" uid="uid://tcjg0q1pr2y1" path="res://Scenes/backgrounds/parts/ground_fog.tscn" id="16_4p7ep"]
 [ext_resource type="PackedScene" uid="uid://cg1enfaofbv44" path="res://Scenes/backgrounds/parts/lantern_light.tscn" id="16_pfkmm"]
@@ -111,6 +112,10 @@ body_color = Color(1, 0.875, 0.7166667, 1)
 visible = false
 position = Vector2(460, 44.722324)
 
+[node name="Lightning" parent="." unique_id=914404677 instance=ExtResource("12_e4phg")]
+layout_mode = 1
+anchors_preset = 15
+
 [node name="Peaks" type="TextureRect" parent="." unique_id=2097159209]
 light_mask = 0
 texture_filter = 1
@@ -200,6 +205,8 @@ amount = 0.3
 [node name="FallingLeaves" parent="." unique_id=1139232805 instance=ExtResource("21_3h437")]
 layout_mode = 1
 anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2
 rain_cut = 0.5
 
 [node name="GroundFog" parent="." unique_id=886416631 instance=ExtResource("16_4p7ep")]

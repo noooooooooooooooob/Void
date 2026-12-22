@@ -97,6 +97,22 @@ func test_ready_with_saved_locale_applies_it():
 	assert_eq(TranslationServer.get_locale().substr(0, 2), "en")
 
 
+func test_screen_flash_saved_and_loaded():
+	var g := _settings()
+	assert_true(g.screen_flash, "기본 = 켜짐")
+	g.set_screen_flash(false)
+	var h := _settings()
+	assert_true(h.load_settings())
+	assert_false(h.screen_flash)
+
+func test_screen_flash_bad_value_falls_back_to_on():
+	var cfg := ConfigFile.new()
+	cfg.set_value("effects", "screen_flash", "abc")
+	cfg.save(PATH)
+	var g := _settings()
+	g.load_settings()
+	assert_true(g.screen_flash)
+
 func test_has_pseudo_arg():
 	var g: Node = _settings()
 	assert_true(g.has_pseudo_arg(PackedStringArray(["en", "--loc-pseudo"])))

@@ -1,7 +1,7 @@
 extends Node
-## 게임 설정 autoload (`GameSettings`). 화면 설정(DisplaySettings)과 언어(locale)를 다룬다.
+## 게임 설정 autoload (`GameSettings`). 화면 설정(DisplaySettings)·언어(locale)·화면 번쩍임(screen_flash)을 다룬다.
 ## - 시작할 때 `user://settings.cfg` 를 읽어 창에 적용한다. 파일이 없으면 아무것도 적용하지 않는다 (프로젝트 설정 그대로)
-## - 설정 창(SettingsPanel)이 set_mode / set_window_size / set_locale 을 부르면 바로 적용하고 바로 저장한다
+## - 설정 창(SettingsPanel)이 set_mode / set_window_size / set_locale / set_screen_flash 를 부르면 바로 적용하고 바로 저장한다
 ## 계획 docs/superpowers/plans/2026-11-28-display-settings.md
 
 ## 화면 설정이 바뀌고 적용된 뒤
@@ -26,6 +26,8 @@ var save_path := "user://settings.cfg"
 var display := DisplaySettings.new()
 ## 저장된 언어 코드. 빈 문자열 = 저장된 값 없음 (시작할 때 프로젝트 기본 언어 ko 를 적용하고 파일엔 쓰지 않음)
 var locale := ""
+## 화면 번쩍임(번개)을 보일지. 빛에 민감한 사람을 위해 끌 수 있다
+var screen_flash := true
 
 
 func _ready() -> void:
@@ -54,6 +56,9 @@ func load_settings() -> bool:
 		return false
 	display = DisplaySettings.load_from(cfg)
 	locale = str(cfg.get_value("language", "locale", ""))
+	# 참/거짓이 아닌 값(깨진 파일)은 기본값(켜짐)으로
+	var f = cfg.get_value("effects", "screen_flash", true)
+	screen_flash = f if f is bool else true
 	return true
 
 
@@ -64,6 +69,7 @@ func save_settings() -> void:
 	display.save_to(cfg)
 	if locale != "":
 		cfg.set_value("language", "locale", locale)
+	cfg.set_value("effects", "screen_flash", screen_flash)
 	var err := cfg.save(save_path)
 	if err != OK:
 		push_warning("GameSettings: 설정을 저장하지 못했어요 (%s)" % error_string(err))
@@ -104,6 +110,12 @@ func set_locale(code: String) -> void:
 	TranslationServer.set_locale(code)
 	save_settings()
 	locale_changed.emit()
+
+
+## 화면 번쩍임을 켜거나 끈다 → 저장. 번개(Lightning)가 매 프레임 이 값을 보므로 바로 적용된다
+func set_screen_flash(on: bool) -> void:
+	screen_flash = on
+	save_settings()
 
 
 func _commit() -> void:

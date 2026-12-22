@@ -232,6 +232,7 @@ res://
 - **젖은 바닥 반사** (2026-12-22, 설계 `docs/superpowers/specs/2026-12-22-wet-floor-reflection-design.md`): 배경 씬의 바닥 그림 바로 다음에 `Scenes/backgrounds/parts/wet_floor.tscn`(`WetFloor`) + 마스크(R 웅덩이·G 돌·B 기준선 y). 웅덩이는 늘, **돌바닥은 `wetness` 만큼 (사용자 결정: 평소엔 살짝 — 산 신사 0.35, 비가 오면 1)**. 유닛 반사 `UnitReflection` 은 유닛 박스 Sprite 와 연출 Actor(연출 큐가 붙임)에 있고 `WetFloor` 없는 배경에선 숨음. 지금은 산 신사만
 - **비** (2026-12-22, 설계 `docs/superpowers/specs/2026-12-22-rain-design.md`): 배경 씬의 `WetFloor` 바로 다음에 `Scenes/backgrounds/parts/rain.tscn`(`Rain`) — `amount` 세기(0 = 없음, 기본)·`rain_color`·`gloom`·`gloom_color`. 바닥 젖음은 `WetFloor.rain`, 하늘은 `BattleMood.set_gloom` 으로 덧씌움(저장 값은 안 바꿈). **비는 의뢰마다** `RequestData.rain`(0 = 맑음, 산 신사 의뢰 0.3 — 2026-12-23 사용자 결정), 의뢰가 아닌 시험 전투는 배경 씬 값. 비 부품은 지금 산 신사에만
 - **공중 입자** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-air-particles-design.md`): 배경 씬에 `Scenes/backgrounds/parts/falling_leaves.tscn`(낮 단풍잎)·`fireflies.tscn`(밤 반딧불, 하얀색) — 루트 `AirParticles`: `amount` 양·색 2개·나타나는 시각(`BattleMood.time_of_day` 기준, 1.5시간 동안 서서히). `rain_cut` = 비 올 때 줄어드는 비율. 신사 정원(단풍잎·반딧불)·산 신사(단풍잎, `rain_cut` 0.5), 양은 0.4 (사용자 결정)
+- **번개** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-lightning-design.md`): `Scenes/backgrounds/parts/lightning.tscn`(`Lightning`) — 비가 올 때만 20~40초마다, 세기 0.3 (사용자 결정). 산 신사만. 설정 창 **"화면 번쩍임"**(`GameSettings.screen_flash`)을 끄면 안 침 — 새로 번쩍이는 효과를 만들면 이 값을 볼 것
 - 픽셀 아트는 쓰는 노드의 Texture Filter 를 Nearest 로 (프로젝트 기본은 일러스트용 Linear 유지)
 - 폴더는 필요할 때 만든다. 미리 다 만들지 않는다
 
