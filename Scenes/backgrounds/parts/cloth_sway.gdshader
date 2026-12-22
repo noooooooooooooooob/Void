@@ -18,15 +18,6 @@ void vertex() {
 	tint = COLOR;
 }
 
-// 천 칸 안의 픽셀 하나 (알파를 곱한 색 — 투명한 이웃과 섞여도 가장자리가 어두워지지 않게). 칸 밖은 없음
-vec4 cloth_pixel(sampler2D art, vec2 at, vec4 rect) {
-	if (any(lessThan(at, rect.xy)) || any(greaterThanEqual(at, rect.xy + rect.zw))) {
-		return vec4(0.0);
-	}
-	vec4 c = texelFetch(art, ivec2(at), 0);
-	return vec4(c.rgb * c.a, c.a);
-}
-
 void fragment() {
 	vec2 p = UV / TEXTURE_PIXEL_SIZE;
 	vec2 px = floor(p);
@@ -43,9 +34,18 @@ void fragment() {
 		vec2 from = p + cloth_offset(px, rect, motion, winds[i]);
 		vec2 seam = floor(from + 0.5);
 		vec2 f = clamp((from - seam) / screen_px + 0.5, 0.0, 1.0);
-		c = mix(
-				mix(cloth_pixel(TEXTURE, seam - 1.0, rect), cloth_pixel(TEXTURE, seam + vec2(0.0, -1.0), rect), f.x),
-				mix(cloth_pixel(TEXTURE, seam + vec2(-1.0, 0.0), rect), cloth_pixel(TEXTURE, seam, rect), f.x), f.y);
+		// 알파를 곱해 섞는다 (투명한 이웃과 섞여도 가장자리가 어두워지지 않게). 칸 밖은 없음
+		// TEXTURE 를 함수로 넘기면 엔진이 오류를 찍어서 여기서 바로 읽는다
+		c = vec4(0.0);
+		for (int k = 0; k < 4; k++) {
+			vec2 side = vec2(float(k & 1), float(k >> 1)); // 0 = 금의 왼쪽·위, 1 = 오른쪽·아래
+			vec2 at = seam - 1.0 + side;
+			if (all(greaterThanEqual(at, rect.xy)) && all(lessThan(at, rect.xy + rect.zw))) {
+				vec4 t = texelFetch(TEXTURE, ivec2(at), 0);
+				vec2 share = mix(1.0 - f, f, side);
+				c += vec4(t.rgb * t.a, t.a) * share.x * share.y;
+			}
+		}
 		NORMAL_MAP = texelFetch(NORMAL_TEXTURE, ivec2(from), 0).rgb;
 		// 3. 주름: 물결을 따라 흘러내리는 밝고 어두운 띠
 		c.rgb *= 1.0 + cos(cloth_phase(px, rect, motion)) * fold * cloth_gust(motion) * smoothstep(0.0, 0.35, (px.y - rect.y) / rect.w);
