@@ -315,6 +315,11 @@ func _ready() -> void:
 		if _stage_mode:
 			for m in bg.find_children("*", "BattleMood", true, false):
 				(m as BattleMood).time_of_day = randf() * 24.0
+			# 날씨: 의뢰가 정한 비 세기 (시험 전투는 배경에 저장된 값 그대로)
+			var rain := StageRun.battle_rain()
+			if rain >= 0.0:
+				for r in bg.find_children("*", "Rain", true, false):
+					(r as Rain).amount = rain
 	if battle_data == null:
 		push_warning("BattleScreen: battle_data 가 비어 있어요")
 		return

@@ -56,6 +56,7 @@ reward_text_loc = Dictionary[String, String]({
 })
 difficulty = 2
 background = ExtResource("1_ukpmj")
+rain = 0.3
 battle = ExtResource("2_hyphn")
 boss_battle = ExtResource("3_yi4v7")
 party = Array[ExtResource("4_f6kg1")]([SubResource("Resource_00rjo"), SubResource("Resource_mawgo")])
