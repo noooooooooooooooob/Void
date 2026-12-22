@@ -5,6 +5,7 @@
 [ext_resource type="Shader" uid="uid://pjodwky47h6j" path="res://Scenes/backgrounds/parts/mood_haze.gdshader" id="2_ihiqf"]
 [ext_resource type="PackedScene" uid="uid://c5yxjecsyp5ug" path="res://Scenes/ui/battle_screen/battle_board.tscn" id="2_u8l2e"]
 [ext_resource type="Script" uid="uid://c88tc5qecberv" path="res://Scripts/backgrounds/parallax_depth.gd" id="2_xvwo6"]
+[ext_resource type="Texture2D" uid="uid://bwr5sfuf6xksh" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_2_peaks_depth.png" id="3_4p7ep"]
 [ext_resource type="Texture2D" uid="uid://ctcmme4k5l76" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_2_peaks.png" id="3_d85ih"]
 [ext_resource type="Script" uid="uid://kfqlce5jc3r8" path="res://Scripts/backgrounds/time_of_day_preset.gd" id="3_pfkmm"]
 [ext_resource type="Resource" uid="uid://ctl4mgc8bn6ew" path="res://moods/time_of_day/day.tres" id="4_ef7sl"]
@@ -34,6 +35,11 @@ shader = ExtResource("2_ihiqf")
 shader_parameter/haze = Color(0.67499995, 0.74333334, 0.8666667, 1)
 shader_parameter/amount = 0.275
 shader_parameter/blur = 1.5
+shader_parameter/far_mix = 0.0
+shader_parameter/far_color = Color(0.84, 0.759, 0.818, 1)
+shader_parameter/depth_map = ExtResource("3_4p7ep")
+shader_parameter/far_depth = 0.16
+shader_parameter/near_depth = 0.85
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ndu38"]
 resource_local_to_scene = true
@@ -94,6 +100,7 @@ bloom_threshold = 1.05
 haze_targets = Array[NodePath]([NodePath("../Peaks")])
 haze_color = Color(0.67499995, 0.74333334, 0.8666667, 1)
 haze_amount = 0.275
+rain_far_haze = 0.7
 haze_material = SubResource("ShaderMaterial_ef7sl")
 depth_targets = Array[NodePath]([NodePath("../Terrace")])
 depth_fog = 0.25

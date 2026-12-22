@@ -234,6 +234,7 @@ res://
 - **공중 입자** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-air-particles-design.md`): 배경 씬에 `Scenes/backgrounds/parts/falling_leaves.tscn`(낮 단풍잎)·`fireflies.tscn`(밤 반딧불, 하얀색) — 루트 `AirParticles`: `amount` 양·색 2개·나타나는 시각(`BattleMood.time_of_day` 기준, 1.5시간 동안 서서히). `rain_cut` = 비 올 때 줄어드는 비율. 신사 정원(단풍잎·반딧불)·산 신사(단풍잎, `rain_cut` 0.5), 양은 0.4 (사용자 결정)
 - **번개** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-lightning-design.md`): `Scenes/backgrounds/parts/lightning.tscn`(`Lightning`) — 비가 올 때만 20~40초마다, 세기 0.3 (사용자 결정). 산 신사만. 설정 창 **"화면 번쩍임"**(`GameSettings.screen_flash`)을 끄면 안 침 — 새로 번쩍이는 효과를 만들면 이 값을 볼 것
 - **깊이 안개** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-depth-fog-design.md`): `BattleMood.depth_fog`·`depth_targets` — 바닥 그림(재질 `depth_fog.gdshader`)을 화면 위쪽일수록 시간대 공기 색으로 섞음. 두 신사 0.25 + 뎁스맵(재질 `use_depth_map`, `shrine_garden_near_depth.png` 한 장 공유, 밝을수록 가까움), 뎁스맵이 없는 배경은 세로 줄 기준(0.12 정도). **유닛에는 안 검** (사용자 결정)
+- **비 올 때 먼 산 묻힘** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-rain-far-haze-design.md`): `BattleMood.rain_far_haze` × 비로 흐린 정도 — 먼 산 재질의 뎁스맵에서 먼 곳부터 `far_color`(뒤 하늘 그림의 평균색, 하늘 그림을 바꾸면 같이 바꿀 것)로 섞음. 산 신사만 0.7
 - 픽셀 아트는 쓰는 노드의 Texture Filter 를 Nearest 로 (프로젝트 기본은 일러스트용 Linear 유지)
 - 폴더는 필요할 때 만든다. 미리 다 만들지 않는다
 

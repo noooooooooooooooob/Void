@@ -150,6 +150,12 @@ const FILL_DISTANCE := 4000.0
 	set(v):
 		haze_blur = v
 		_apply()
+## 비가 가장 셀 때 가장 먼 곳이 뒤 하늘 색에 묻히는 비율 (0 = 없음). 비 세기를 따라 줄고, 비가 없으면 0 과 같다.
+## 재질(haze_material)의 depth_map(밝을수록 가까움)·far_color(하늘 그림 색)를 채워야 거리대로 묻힌다
+@export_range(0.0, 1.0, 0.01) var rain_far_haze := 0.0:
+	set(v):
+		rain_far_haze = v
+		_apply()
 ## 공기원근 셰이더 재질 (mood_haze.gdshader). 대상들이 이 하나를 같이 쓴다. 씬마다 따로(local to scene)
 @export var haze_material: ShaderMaterial
 
@@ -387,6 +393,7 @@ func _apply() -> void:
 		haze_material.set_shader_parameter("haze", _overcast(haze_color))
 		haze_material.set_shader_parameter("amount", lerpf(haze_amount, maxf(haze_amount, GLOOM_HAZE), _gloom))
 		haze_material.set_shader_parameter("blur", haze_blur)
+		haze_material.set_shader_parameter("far_mix", rain_far_haze * _gloom)
 		for p in haze_targets:
 			var t := get_node_or_null(p) as CanvasItem if not p.is_empty() else null
 			if t and t.material != haze_material:
