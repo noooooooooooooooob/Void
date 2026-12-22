@@ -1,7 +1,6 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://dst3h74a34jsb"]
 
 [ext_resource type="Texture2D" uid="uid://clddq1d7jay83" path="res://Art/characters/hongyeon/idle/hongyeon_idle_emission.png" id="1_bthvb"]
-
 [ext_resource type="Texture2D" uid="uid://dgoekcbq5m3g6" path="res://Art/characters/hongyeon/mark/hongyeon_mark_emission.png" id="2_mke"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t1oub"]

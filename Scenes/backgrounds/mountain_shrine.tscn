@@ -16,10 +16,9 @@
 [ext_resource type="Texture2D" uid="uid://y10r80lkvkbe" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_5_frame.png" id="7_3n85n"]
 [ext_resource type="PackedScene" uid="uid://ieoms802e1ll" path="res://Scenes/backgrounds/parts/sun.tscn" id="10_e4phg"]
 [ext_resource type="PackedScene" uid="uid://c6ukbhguuqu65" path="res://Scenes/backgrounds/parts/moon.tscn" id="11_ifebh"]
-[ext_resource type="PackedScene" uid="uid://d0iydf5748bff" path="res://Scenes/backgrounds/parts/light_rays.tscn" id="15_ndu38"]
 [ext_resource type="PackedScene" uid="uid://tcjg0q1pr2y1" path="res://Scenes/backgrounds/parts/ground_fog.tscn" id="16_4p7ep"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_h3uon"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5x2vv"]
 resource_local_to_scene = true
 shader = ExtResource("2_ihiqf")
 shader_parameter/haze = Color(0.67499995, 0.74333334, 0.8666667, 1)
@@ -65,7 +64,7 @@ bloom_threshold = 1.05
 haze_targets = Array[NodePath]([NodePath("../Peaks")])
 haze_color = Color(0.67499995, 0.74333334, 0.8666667, 1)
 haze_amount = 0.275
-haze_material = SubResource("ShaderMaterial_h3uon")
+haze_material = SubResource("ShaderMaterial_5x2vv")
 shadow_color = Color(0.045, 0.046666667, 0.1, 0.5833333)
 shadow_length = 0.4666666666666667
 shadow_fade = 0.45
@@ -97,7 +96,7 @@ position = Vector2(701.18097, 1.4321419)
 
 [node name="Peaks" type="TextureRect" parent="." unique_id=2097159209]
 light_mask = 0
-material = SubResource("ShaderMaterial_h3uon")
+material = SubResource("ShaderMaterial_5x2vv")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -137,9 +136,6 @@ texture = ExtResource("5_q3ops")
 expand_mode = 1
 stretch_mode = 6
 script = ExtResource("2_xvwo6")
-
-[node name="LightRays" parent="." unique_id=956297431 instance=ExtResource("15_ndu38")]
-modulate = Color(0.9583333, 0.93333334, 0.8333334, 0.16666667)
 
 [node name="GroundFog" parent="." unique_id=886416631 instance=ExtResource("16_4p7ep")]
 modulate = Color(0.7833333, 0.82, 0.89166665, 0.15)
