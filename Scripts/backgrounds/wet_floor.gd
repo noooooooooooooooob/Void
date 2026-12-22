@@ -25,6 +25,12 @@ var rain := 0.0:
 		rain = v
 		_apply()
 
+## 비친 상이 번지는 폭 (그림 픽셀, 세로 기준. 0 = 거울처럼 또렷, 3 = 조금 번짐, 6 = 색만 남음). 배경과 유닛 반사에 같이 걸린다
+@export_range(0.0, 8.0, 0.1) var blur := 0.0:
+	set(v):
+		blur = v
+		_apply()
+
 @export_group("배경 반사")
 ## 웅덩이에 배경이 비치는 세기 (0 = 끔)
 @export_range(0.0, 1.0, 0.01) var puddle_strength := 0.8:
@@ -59,6 +65,7 @@ func _apply() -> void:
 	if m == null:
 		return
 	m.set_shader_parameter(&"mask", texture)
+	m.set_shader_parameter(&"blur", blur)
 	m.set_shader_parameter(&"puddle_strength", puddle_strength)
 	m.set_shader_parameter(&"stone_strength", stone_strength * current_wetness())
 	m.set_shader_parameter(&"stone_darken", stone_darken * current_wetness())

@@ -8,6 +8,7 @@ render_mode unshaded;
 uniform sampler2D screen_tex : hint_screen_texture, filter_nearest;
 uniform sampler2D mask : filter_nearest;
 uniform float puddle_strength = 0.8;
+uniform float blur = 0.0; // 비친 상이 번지는 폭 (마스크 픽셀, 세로 기준. 가로는 절반)
 uniform float stone_strength = 0.0; // 젖음이 곱해진 값
 uniform float stone_darken = 0.0; // 젖음이 곱해진 값
 // 물에 비친 색에 곱하는 색 (하늘보다 조금 어둡고 푸르게)
@@ -22,7 +23,18 @@ void fragment() {
 	// 2. 그 칸이 화면 어디인지: 마스크 UV 1 만큼이 화면 UV 로 얼마인지 곱한다 (줌·흔들림·화면 비율과 상관없이 맞음)
 	vec2 per_uv = vec2(dFdx(SCREEN_UV.x) / dFdx(UV.x), dFdy(SCREEN_UV.y) / dFdy(UV.y));
 	vec2 at = SCREEN_UV + ((mirrored + 0.5) / size - UV) * per_uv;
-	vec3 seen = texture(screen_tex, at).rgb;
+	//    잔물결에 번진 것처럼 둘레 25칸을 가운데가 진하게 섞는다. 칸 단위로 읽어 픽셀 그림 느낌은 남는다
+	vec3 seen = vec3(0.0);
+	float total = 0.0;
+	for (int i = -2; i <= 2; i++) {
+		for (int j = -2; j <= 2; j++) {
+			vec2 step_px = vec2(float(i) * 0.25, float(j) * 0.5) * blur;
+			float w = (3.0 - abs(float(i))) * (3.0 - abs(float(j)));
+			seen += texture(screen_tex, at + step_px / size * per_uv).rgb * w;
+			total += w;
+		}
+	}
+	seen /= total;
 	// 3. 웅덩이는 늘, 돌은 젖은 만큼. 돌은 젖으면 어두워지기도 한다
 	//    원하는 색 = 바닥 × keep + 반사 × s → 알파 섞기에 맞게 나눠 넣는다
 	float s = m.r * puddle_strength + m.g * stone_strength;

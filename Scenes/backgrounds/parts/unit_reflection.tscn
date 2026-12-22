@@ -9,6 +9,7 @@ shader_parameter/mask_pos = Vector2(0, 0)
 shader_parameter/mask_size = Vector2(1920, 1080)
 shader_parameter/puddle_strength = 0.6
 shader_parameter/stone_strength = 0.0
+shader_parameter/blur = 0.0
 shader_parameter/fade = 0.6
 
 [node name="UnitReflection" type="Sprite2D" unique_id=904680189]

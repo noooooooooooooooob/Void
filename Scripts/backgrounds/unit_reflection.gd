@@ -48,6 +48,7 @@ func sync() -> void:
 	m.set_shader_parameter(&"mask", _floor.texture)
 	m.set_shader_parameter(&"mask_pos", r.position)
 	m.set_shader_parameter(&"mask_size", r.size)
+	m.set_shader_parameter(&"blur", _floor.blur * r.size.y / _floor.texture.get_height() if _floor.texture else 0.0)
 	m.set_shader_parameter(&"puddle_strength", _floor.unit_puddle_strength)
 	m.set_shader_parameter(&"stone_strength", _floor.unit_stone_strength * _floor.current_wetness())
 

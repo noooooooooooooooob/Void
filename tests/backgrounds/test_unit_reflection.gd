@@ -66,6 +66,17 @@ func test_floor_values_reach_shader():
 	assert_almost_eq(float(m.get_shader_parameter(&"stone_strength")), 0.125, 0.001)
 
 
+# 배경 반사와 같은 폭으로 번진다: 마스크 픽셀 → 화면에 놓인 크기
+func test_blur_matches_the_floor():
+	var f := _floor()
+	f.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	f.size = Vector2(40, 80)  # 마스크 4×8 의 10배
+	f.blur = 3.0
+	var r := _with_reflection(_unit())
+	r.sync()
+	assert_almost_eq(float((r.material as ShaderMaterial).get_shader_parameter(&"blur")), 30.0, 0.01)
+
+
 func test_hidden_without_wet_floor():
 	var r := _with_reflection(_unit())
 	r.sync()

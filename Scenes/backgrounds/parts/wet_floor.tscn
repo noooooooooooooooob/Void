@@ -6,6 +6,7 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sav48"]
 shader = ExtResource("1_sav48")
 shader_parameter/puddle_strength = 0.8
+shader_parameter/blur = 0.0
 shader_parameter/stone_strength = 0.0
 shader_parameter/stone_darken = 0.0
 shader_parameter/water_tint = Vector3(0.8, 0.85, 0.95)

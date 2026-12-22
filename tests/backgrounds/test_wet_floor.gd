@@ -58,6 +58,9 @@ func test_dry_by_default_and_values_reach_shader():
 	var m := f.material as ShaderMaterial
 	assert_almost_eq(float(m.get_shader_parameter(&"puddle_strength")), 0.8, 0.001)
 	assert_almost_eq(float(m.get_shader_parameter(&"stone_strength")), 0.0, 0.001, "마르면 돌은 안 비침")
+	assert_almost_eq(float(m.get_shader_parameter(&"blur")), 0.0, 0.001, "기본은 또렷하게")
+	f.blur = 2.5
+	assert_almost_eq(float(m.get_shader_parameter(&"blur")), 2.5, 0.001)
 	f.wetness = 0.5
 	assert_almost_eq(float(m.get_shader_parameter(&"stone_strength")), 0.09, 0.001)
 	assert_almost_eq(float(m.get_shader_parameter(&"stone_darken")), 0.09, 0.001)
@@ -74,4 +77,6 @@ func test_mountain_shrine_has_wet_floor_after_terrace():
 	assert_eq(f.get_index(), bg.get_node("Terrace").get_index() + 1)
 	assert_eq(f.texture, load(MASK))
 	assert_almost_eq(f.wetness, 0.35, 0.001, "평소에도 돌바닥이 살짝 비침 (사용자 결정)")
+	assert_almost_eq(f.blur, 3.0, 0.001, "물에 번진 것처럼 조금 흐리게 (사용자 결정)")
+	assert_almost_eq(f.puddle_strength, 0.8, 0.001, "세기는 그대로 (사용자 결정)")
 	assert_eq((f.material as ShaderMaterial).get_shader_parameter(&"mask"), load(MASK))
