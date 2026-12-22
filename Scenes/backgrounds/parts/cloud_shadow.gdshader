@@ -39,15 +39,32 @@ void fragment() {
 	vec2 art = vec2(textureSize(depth_map, 0));
 	vec2 px = floor(((UV - 0.5) * visible_part + 0.5) * art);
 	float depth = texture(depth_map, (px + 0.5) / art).r;
+	// 뎁스맵의 자잘한 얼룩이 그늘 경계에서 점으로 튀지 않게, 거리가 비슷한 둘레와 고르게 섞는다
+	float sum = depth;
+	float count = 1.0;
+	for (int i = 0; i < 8; i++) {
+		float a = float(i) * 0.7854;
+		float d = texture(depth_map, (px + 0.5 + round(vec2(cos(a), sin(a)) * 3.0)) / art).r;
+		float near = step(abs(d - depth), 0.03);
+		sum += d * near;
+		count += near;
+	}
+	float smooth_depth = sum / count;
 	// 2. 이 픽셀이 딛고 선 바닥 줄: 바닥은 자기 줄, 서 있는 물체는 뎁스맵에서
-	float row = px.y > back_y + 10.0 ? px.y : clamp(back_y + (depth - back_depth) * rows_per_depth, back_y - 5.0, art.y);
+	float row = px.y > back_y + 10.0 ? px.y : clamp(back_y + (smooth_depth - back_depth) * rows_per_depth, back_y - 5.0, art.y);
 	// 3. 바닥 위 자리로 바꿔 구름 무늬를 읽는다
 	float far = 160.0 / (row - horizon_y);
 	vec2 g = vec2((px.x - art.x * 0.5) / 160.0 * far, far * 2.6) * scale;
+	// 서 있는 물체는 높은 곳일수록 햇빛이 비스듬히 지나온 다른 구름에 가린다 (없으면 큰 나무에 세로 줄이 선다)
+	g += vec2(0.45, -0.8) * max(row - px.y, 0.0) / 160.0 * far * scale;
 	g += vec2(1.0, 0.25) * TIME * speed;
 	float cloud = noise(g) * 0.6 + noise(g * 2.1 + 7.3) * 0.27 + noise(g * 4.3 + 3.1) * 0.13;
 	// 4. 가장자리는 다섯 단계 (픽셀 그림에 맞게)
-	float shade = smoothstep(0.965 - cover, 1.035 - cover, cloud);
-	shade = floor(shade * 5.0 + 0.5) / 5.0;
+	// 높은 곳은 경계가 넓게 번지고 옅다 (단계도 잘게)
+	float high = smoothstep(20.0, 110.0, row - px.y);
+	float soft = mix(0.035, 0.16, high);
+	float steps = mix(5.0, 16.0, high);
+	float shade = smoothstep(1.0 - soft - cover, 1.0 + soft - cover, cloud);
+	shade = floor(shade * steps + 0.5) / steps * mix(1.0, 0.7, high);
 	COLOR = vec4(0.0, 0.0, 0.0, shade * strength * step(0.004, depth) * tint.a);
 }
