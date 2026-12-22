@@ -19,7 +19,7 @@
 - 카드 데이터: 웹 카드 에디터 → 내보내기 zip → Godot **프로젝트 → 도구 → 카드 가져오기...** (`addons/card_importer`). `cards/data/` 의 `.tres` 는 웹 에디터 칸만(이름·설명은 `name_loc`·`description_loc` 언어 묶음 — zip 의 언어를 그대로 담음, 아래 "다국어") 덮어쓰고 effects/costs/conditions 는 유지. 파일 이름 = 카드 이름(겹치면 `_<id>`), 찾을 때는 파일 안의 id 기준
 - 장비 데이터 (2026-11-10): 웹 에디터 **장비** 탭(이름·설명·그림·종류 무기/방어구/장신구·등급 노말/레어/유니크/유물·스탯 줄·키워드) → 같은 zip → **카드 가져오기**가 `statuses/equipment/<종류>/<이름>.tres` 로 만든다. 웹 칸만 덮어쓰고 `statuses`(특별한 버프·특수 효과)는 Godot 담당이라 유지. id 없는 장비 파일은 건드리지 않고, 유닛이 착용 중인 장비는 웹에서 지워도 남김. 장비 스탯(`EquipmentData.stats`)은 착용 중 항상 적용, 빼면 바로 빠짐
 - 소비 아이템 데이터 (2026-11-16, 2026-11-17 갱신): 웹 에디터 **소비 아이템** 탭(이름·설명·그림·키워드·**사용 대상** 아군/적/둘 다·**범위** 5×5·효과 줄 `heal_hp`/`heal_sp`/`buff`, 수치 음수 가능) → zip `cards.json` 의 `consumables` → **카드 가져오기**가 `items/consumables/<이름>.tres`(`ConsumableData`, 그림 `items/consumables/art/`)로 만든다 (`addons/card_importer/consumable_importer.gd`). 웹 칸만 덮어쓰고 `effects`(특수 효과)는 Godot 담당이라 유지, id 없는 파일은 건드리지 않음. **스탯 버프(`buff`) 줄은 Godot 에 아직 없어 빼고 가져오고** 확인 창에 경고 (설계 `docs/superpowers/specs/2026-11-17-consumable-targets-design.md`)
-- 적 그림 (2026-11-25): `Art/enemies/<배경>/<이름>/<이름>_<동작>.png` (idle 반복, hit·attack 등은 한 번, 여러 장이면 `_<번호>`) → **프로젝트 → 도구 → 적 그림 가져오기...** 가 `entities/units/enemies/<배경>/` 에 `<이름>_frames.tres`(매번 다시 채움, uid 유지)와 `<이름>.tres`(없을 때만, 시험용 적 A 의 스탯·덱 복사)를 만든다 (`addons/card_importer/enemy_frames_builder.gd`). 이미 있는 유닛의 이름·스탯·덱은 건드리지 않음
+- 적 그림 (2026-11-25): `Art/enemies/<배경>/<이름>/<이름>_<동작>.png` (idle 반복, hit·attack 등은 한 번, 여러 장이면 `_<번호>`) → **프로젝트 → 도구 → 적 그림 가져오기...** 가 `entities/units/enemies/<배경>/<이름>/` 에 `<이름>_frames.tres`(매번 다시 채움, uid 유지)와 `<이름>.tres`(없을 때만, 시험용 적 A 의 스탯·덱 복사)를 만든다 (`addons/card_importer/enemy_frames_builder.gd`). 이미 있는 유닛의 이름·스탯·덱은 건드리지 않음
 - 반대 방향: Godot **프로젝트 → 도구 → 카드 내보내기...** → 같은 형식의 zip → 웹 카드 에디터의 **가져오기** 버튼. 추가·변경만 하고 삭제하지 않음. effects/costs/conditions 는 웹 에디터에 없어서 나가지 않음
 
 ## 확정된 게임 규칙 (Notion "구현 확정", 2026-10-11)
@@ -212,7 +212,7 @@ res://
   i18n/          # 화면 글자 번역 표 (`ui.csv` + 가져온 .translation)
   dialogue/      # 대사 CSV(+가져온 .translation)·화자 데이터(speakers/)
   battles/       # 전투 데이터 .tres (test_battle, boss_battle)
-  entities/      # 캐릭터·적 데이터 .tres (units/)
+  entities/      # 캐릭터·적 데이터 .tres — 유닛마다 폴더 (units/<이름>/, units/enemies/<배경>/<이름>/, 2026-12-22). 시험 유닛은 units/test/
   Scenes/        # 모든 씬 .tscn — 안은 Scripts/ 와 같은 기능별 폴더 (ui/battle_screen/, ui/card_view/ …)
     backgrounds/ #   전투 배경 씬 (루트 Control, 겹·패럴랙스는 씬 안에서). BattleData.background 가 가리킴. 격자판(battle_board.tscn)을 아군·적용으로 넣으면 그 칸을 씀. 칸 모양은 에디터 2D 화면 핸들로 맞춤: 보드를 고르면 네 모서리(원근 자동 분할), 칸을 고르면 그 칸의 꼭짓점(`addons/board_shape_editor`)
   Art/           # 게임에 들어가는 그림 (.png) — 종류별 폴더, 캐릭터·적은 이름별로
@@ -226,7 +226,7 @@ res://
 - 게임 스크립트는 반드시 `Scripts/` 아래, 씬(.tscn)은 `Scenes/` 아래에 둔다. 데이터(.tres)는 기능 폴더(cards/, statuses/ …)에 둔다
 - 예외: 플러그인 스크립트(`addons/`), 테스트(`tests/`), 카드 그림(`cards/art/` — 카드 가져오기가 관리)
 - 그림은 `Art/`, 원본은 `Art_src/`. 파일 이름 snake_case (`hongyeon_portrait.png`)
-- 캐릭터 전투 그림 (2026-12-02 결정, 2026-12-05 적용): 128×128 캔버스, 두 발 가운데가 캔버스 아래 가운데. 브람이 가장 커서 캔버스를 채우고 다른 캐릭터는 비율대로 작게. 한 줄 7칸 시트 `Art/characters/<이름>/<이름>_sheet.png` = idle 4 · hit 1 · attack 2 → `entities/units/<이름>_frames.tres` (idle 은 장마다 두 번씩 8장·10fps, 홍연과 같게), 유닛은 `battle_scale` 10·`battle_pixel_art` 켬. **2026-12-18 에 64×64 캔버스(640×360 기준 3배)로 바꾸기로 결정 — 위 "화면·해상도" 참고, 아직 적용 안 함**
+- 캐릭터 전투 그림 (2026-12-02 결정, 2026-12-05 적용): 128×128 캔버스, 두 발 가운데가 캔버스 아래 가운데. 브람이 가장 커서 캔버스를 채우고 다른 캐릭터는 비율대로 작게. 한 줄 7칸 시트 `Art/characters/<이름>/<이름>_sheet.png` = idle 4 · hit 1 · attack 2 → `entities/units/<이름>/<이름>_frames.tres` (idle 은 장마다 두 번씩 8장·10fps, 홍연과 같게), 유닛은 `battle_scale` 10·`battle_pixel_art` 켬. **2026-12-18 에 64×64 캔버스(640×360 기준 3배)로 바꾸기로 결정 — 위 "화면·해상도" 참고, 아직 적용 안 함**
 - **홍연 그림 교체** (2026-12-21): 64px 새 그림을 nearest 2배로 키워 128 캔버스 규격 그대로 `Art/characters/hongyeon/idle/` (기본·노말·스페큘러·발광, 4장 시트 512×128, 원본 `C:\Users\User\Desktop\Art\Aseprite\Project Void\hongyeon\hongyeon_idle.aseprite`). 예전 128px attack·harqui·mark 그림은 지움 — 그 동작들은 새 그림이 나올 때까지 idle 첫 장으로 자리만 지킴 (장 수·길이는 연출 타이밍 때문에 유지). 연출 씬의 눈빛 등 좌표는 예전 그림 기준
 - **발광 그림** (2026-12-21, 설계 `docs/superpowers/specs/2026-12-21-emission-overlay-design.md`): `UnitData.battle_emission_frames` (동작 이름·장 수·길이는 battle_frames 와 같게) → 본체 그림 자식 `EmissionOverlay`(`Scenes/ui/battle_screen/emission_overlay.tscn`, 조명 무시 UNSHADED·MIX)가 본체 동작·장·반전을 따라 그린다. 유닛 박스 Sprite·홍연 연출 씬 3개의 Actor·연출 미리보기 틀에 붙어 있음. 새 연출 씬에서 발광을 쓰려면 Actor 아래에 `Emission` 인스턴스를 넣는다 (`CardPerformance.play(frames, emission_frames)`)
 - 픽셀 아트는 쓰는 노드의 Texture Filter 를 Nearest 로 (프로젝트 기본은 일러스트용 Linear 유지)

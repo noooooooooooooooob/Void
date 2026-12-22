@@ -29,7 +29,7 @@ func test_plays_hit_results_in_order():
 	p.hit_reached.connect(func(): log.append("hit"))
 	p.results_requested.connect(func(): log.append("results"))
 	p.done.connect(func(): log.append("done"))
-	p.play(load("res://entities/units/bram_frames.tres"))
+	p.play(load("res://entities/units/bram_welburn/bram_frames.tres"))
 	await wait_for_signal(p.done, 2.0)
 	assert_eq(log, ["hit", "results", "done"])
 
@@ -72,7 +72,7 @@ func test_punch_sound_on_audio_track_at_hit():
 func test_punch_sound_plays_during_game_playback():
 	var p: CardPerformance = load(SCENE).instantiate()
 	add_child_autofree(p)
-	p.play(load("res://entities/units/bram_frames.tres"))
+	p.play(load("res://entities/units/bram_welburn/bram_frames.tres"))
 	await wait_seconds(0.35)
 	assert_true(p.get_node("PunchSound").playing)
 

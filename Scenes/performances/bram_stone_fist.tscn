@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://clb1d1vvcj2jy"]
 
 [ext_resource type="Script" uid="uid://b60ttgo8hxj7t" path="res://Scripts/performances/card_performance.gd" id="1_2h47h"]
-[ext_resource type="SpriteFrames" uid="uid://ciiv4k826tf1k" path="res://entities/units/bram_frames.tres" id="2_gmvyg"]
+[ext_resource type="SpriteFrames" uid="uid://ciiv4k826tf1k" path="res://entities/units/bram_welburn/bram_frames.tres" id="2_gmvyg"]
 [ext_resource type="Texture2D" uid="uid://bb0r5siyvne7d" path="res://Art/characters/bram_welburn/bram_idle.png" id="2_j2uut"]
 [ext_resource type="AudioStream" uid="uid://cmxwffl8x7uoo" path="res://Audio/test.mp3" id="4_j2uut"]
 [ext_resource type="PackedScene" uid="uid://dvi6gn50js0fm" path="res://Scenes/performances/smear.tscn" id="4_u6wrg"]

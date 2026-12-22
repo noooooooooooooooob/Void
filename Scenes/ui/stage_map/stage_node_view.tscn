@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bpnmtu6aovw6a"]
 
 [ext_resource type="Script" uid="uid://b3upgdn2pg7rl" path="res://Scripts/ui/stage_node_view.gd" id="1_ahcln"]
-[ext_resource type="SpriteFrames" uid="uid://2hu63x2qu2gp" path="res://entities/units/enemies/void_mirror/void_hound_frames.tres" id="2_dy60r"]
-[ext_resource type="SpriteFrames" uid="uid://r6cgfq17mssy" path="res://entities/units/enemies/void_mirror/rift_watcher_frames.tres" id="3_10fxr"]
+[ext_resource type="SpriteFrames" uid="uid://2hu63x2qu2gp" path="res://entities/units/enemies/void_mirror/void_hound/void_hound_frames.tres" id="2_dy60r"]
+[ext_resource type="SpriteFrames" uid="uid://r6cgfq17mssy" path="res://entities/units/enemies/void_mirror/rift_watcher/rift_watcher_frames.tres" id="3_10fxr"]
 
 [node name="StageNodeView" type="Node2D" unique_id=1005420538]
 script = ExtResource("1_ahcln")

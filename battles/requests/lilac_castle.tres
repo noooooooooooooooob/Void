@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bdkb4lvbm8n5j" path="res://Scripts/battle/battle_slot.gd" id="1_tgqkn"]
 [ext_resource type="PackedScene" uid="uid://dwmsrr4rsvwr" path="res://Scenes/backgrounds/castle.tscn" id="2_nhi8n"]
-[ext_resource type="Resource" uid="uid://rv7yh4kbu3n8" path="res://entities/units/enemies/lilac_castle/hollow_guard.tres" id="3_nx2ru"]
-[ext_resource type="Resource" uid="uid://yn4exysoh0ly" path="res://entities/units/enemies/lilac_castle/fountain_gargoyle.tres" id="4_w0ebc"]
-[ext_resource type="Resource" uid="uid://duts5olflc5n8" path="res://entities/units/enemies/lilac_castle/withered_rose.tres" id="5_x117d"]
+[ext_resource type="Resource" uid="uid://rv7yh4kbu3n8" path="res://entities/units/enemies/lilac_castle/hollow_guard/hollow_guard.tres" id="3_nx2ru"]
+[ext_resource type="Resource" uid="uid://yn4exysoh0ly" path="res://entities/units/enemies/lilac_castle/fountain_gargoyle/fountain_gargoyle.tres" id="4_w0ebc"]
+[ext_resource type="Resource" uid="uid://duts5olflc5n8" path="res://entities/units/enemies/lilac_castle/withered_rose/withered_rose.tres" id="5_x117d"]
 [ext_resource type="Script" uid="uid://eybl28yfjnt7" path="res://Scripts/battle/battle_data.gd" id="6_u3hnw"]
 
 [sub_resource type="Resource" id="Resource_plbit"]

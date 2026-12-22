@@ -8,6 +8,7 @@
 
 [node name="IntentIcon" type="TextureRect" unique_id=882148928]
 texture_filter = 1
+use_parent_material = true
 custom_minimum_size = Vector2(32, 32)
 mouse_filter = 0
 expand_mode = 1

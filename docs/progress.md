@@ -1,6 +1,6 @@
 # Project Void 개발 진행 상황
 
-마지막 갱신: 2026-12-18
+마지막 갱신: 2026-12-22
 
 코드 구조 관계도 (Figma): https://www.figma.com/design/tQfd1uNHyAqbmYuwPUHkan — 카드 데이터 흐름 / 데이터 구조 / 전투 런타임, 구현됨·예정 색 구분
 
@@ -9,6 +9,7 @@
 | 기능 | 내용 | 위치 |
 | 배경 흔들림 시험 후 뺌 — 산 신사 (2026-12-22) | 마스크(깃발·잎·웅덩이) + 셰이더로 640×360 칸 단위 정수 칸만 가로로 옮겨 봤으나, 줄 단위로 미는 방식이라 천은 찢어지듯·잎은 떨리듯·웅덩이는 깨지듯 보여 전부 뺌 (사용자 결정). 움직임은 나중에 손그림 애니메이션으로. 기록: 설계 `docs/superpowers/specs/2026-12-22-background-sway-design.md` | — |
 | 배경 노멀맵 시험 — 산 신사 테라스 (2026-12-22) | Gemini(나노바나나 3)로 테라스 그림의 노멀맵을 만들어(2688×1512) 640×360 으로 줄이고 원본 알파로 자름. 위치 어긋남 0px, 오른쪽 아래 Gemini 워터마크 자리는 원본 밝기에서 노멀을 계산해 다시 그림. Terrace 텍스처를 `CanvasTexture`(diffuse + normal, Nearest)로, 석등 두 곳에 `lantern_light.tscn`(높이 100·범위 3) 추가. 석등 빛이 뒤 하늘·구름을 밝히지 않게 Sky·Clouds 의 light_mask 0 (봉우리는 원래 0). 발광: 석등 불창 색(#fff0c4·#ffffff·#e2b875·#f6c772)만 뽑은 `_e.png` 를 Terrace 자식 `Emission`(UNSHADED, self_modulate 1.5 — 1 이면 석등 빛 받은 것보다 오히려 어두워지고 2 면 창 모양이 번져 뭉개짐)으로 겹침 | `Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_n.png`, `Scenes/backgrounds/mountain_shrine.tscn` |
+| 배경 픽셀화·유닛 폴더 정리 (2026-12-22) | 산 신사 배경 5층을 640×360 픽셀 그림으로(테라스·봉우리는 신사 정원 그림과 같아 그대로, 하늘·구름·공허 테두리는 줄이고 색 줄임), Nearest. 산 신사·신사 정원 빛줄기 뺌. 산 신사 격자판 수평·좌우 대칭. 적 행동 예고 아이콘이 배경 어둠을 안 받게(UNSHADED). 유닛 데이터를 유닛마다 폴더로(`entities/units/<이름>/`, `enemies/<배경>/<이름>/`), 적 그림 가져오기도 같은 모양으로 만듦 | `Art/backgrounds/battle/mountain_shrine/`, `Scenes/backgrounds/mountain_shrine.tscn`, `Scenes/ui/battle_screen/unit_token.tscn`, `entities/units/`, `addons/card_importer/enemy_frames_builder.gd` |
 | 홍연 할퀴기 동작 + 노말·발광 맵 (2026-12-13) | Aseprite `hongyeon_harqui` 에 기존 공격과 같은 맵 레이어(`Normal`·`Emission{Hair,Tie,Cuffs,Gold}`·`Maps{Specular,AO,PartMask}`)를 만들고, 스미어용 `Emit_Smear`·`SmearMask` 를 더함(스미어 노말은 평평하게). 스미어는 스미어에만 쓰인 색(#f9c5c8·#fdfcfb)으로 가르고 바깥선에 둘러싸인 허벅지는 몸으로 남김, 팔 든 장은 가장 큰 머리색 덩어리를 머리로. Godot: `harqui` 태그(2~8장) 7장을 그림·노말·스페큘러 시트 + `CanvasTexture` 로 `hongyeon_frames` 의 `harqui` 애니메이션(10fps, 장 길이 0.9·0.9·1.1·0.5·0.5·0.6·0.9, 반복 없음)에. 연출 `Scenes/performances/hongyeon_harqui.tscn`(공격 연출 바탕: 웅크린 장에서 멈춤 + 눈빛 0.18초, 0.44초 순간이동 + 대상 발밑 할퀴기 적중 이펙트, 0.49초 타격, 1.05초 복귀)을 할퀴기 카드와 강화 3종에 연결. 맵 스크립트는 Aseprite 폴더 `hongyeon/attack/backup/gen_harqui_maps.py`·`build_harqui.lua`. `test_hongyeon_mark.gd` 2개 실패는 이전부터(표식 연출 씬이 테스트와 다름) | `Art/characters/hongyeon/harqui/`, `entities/units/hongyeon_frames.tres`, `Scenes/performances/hongyeon_harqui.tscn`, `cards/data/홍연/할퀴기.tres`, `tests/data/test_hongyeon_lit_frames.gd`, `tests/performances/test_hongyeon_harqui.gd` |
 | 할퀴기 적중 이펙트 (2026-12-13) | PXF 에서 만든 **대상 자리** 이펙트(홍연 모션 궤적이 아니라 맞는 적 위치에 뜸): 혈조 색 발톱 3줄이 적 왼쪽 무릎 높이에서 발목을 얕은 U자로 스치고 오른쪽 위로 찢어 올라가며, 줄 간격이 6px → 20px 로 벌어짐. 섬광·불똥 없음. 256×128 11장 40fps(0.275초), 원점 = 대상 발밑 가운데. `SmokePuff` 라 연출 씬에 놓고 `puff` 키. 홍연 할퀴기 연출에서 씀 | `Scenes/performances/claw_hit.tscn`, `Art/vfx/claw_hit.png`, PXF 그래프 `Art_src/vfx/claw_hit.pxf.json` |
 |---|---|---|

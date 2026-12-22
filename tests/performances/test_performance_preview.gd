@@ -4,7 +4,7 @@ extends GutTest
 const SCENE := "res://Scenes/performances/performance_preview.tscn"
 const STONE_FIST := "res://cards/data/브람/돌주먹.tres"
 const SCRATCH := "res://cards/data/홍연/할퀴기.tres"
-const HONGYEON := "res://entities/units/hongyeon.tres"
+const HONGYEON := "res://entities/units/hongyeon/hongyeon.tres"
 
 func _preview(card_path := STONE_FIST) -> PerformancePreview:
 	var p: PerformancePreview = load(SCENE).instantiate()
@@ -67,7 +67,7 @@ func test_actor_is_card_owner():
 	assert_eq(p.actor_unit().loc_name(), "브람 웰번")
 
 func test_source_unit_data_untouched():
-	var bram: UnitData = load("res://entities/units/bram_welburn.tres")
+	var bram: UnitData = load("res://entities/units/bram_welburn/bram_welburn.tres")
 	var before := [bram.deck.size(), bram.speed_max, bram.max_sp]
 	var p := _preview()
 	await wait_process_frames(2)

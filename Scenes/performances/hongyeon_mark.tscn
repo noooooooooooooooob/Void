@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b60ttgo8hxj7t" path="res://Scripts/performances/card_performance.gd" id="1_vt6or"]
 [ext_resource type="PackedScene" uid="uid://bt60pqm0i05am" path="res://Scenes/performances/mark_effect.tscn" id="2_ylinm"]
 [ext_resource type="Texture2D" uid="uid://cuh46q166wrwo" path="res://Art/characters/hongyeon/idle/hongyeon_idle_canvas.tres" id="3_3hjoo"]
-[ext_resource type="SpriteFrames" uid="uid://clsjvjhaikvkc" path="res://entities/units/hongyeon_frames.tres" id="4_jlde4"]
+[ext_resource type="SpriteFrames" uid="uid://clsjvjhaikvkc" path="res://entities/units/hongyeon/hongyeon_frames.tres" id="4_jlde4"]
 [ext_resource type="PackedScene" uid="uid://bxh1u5ux775ra" path="res://Scenes/ui/battle_screen/emission_overlay.tscn" id="5_3hjoo"]
 [ext_resource type="PackedScene" uid="uid://c0bs60prf3nl" path="res://Scenes/performances/eye_glare.tscn" id="5_ylinm"]
 

@@ -3,7 +3,7 @@ extends GutTest
 # 예전 128px attack·harqui 그림은 지웠고, 그 동작들은 새 그림이 나올 때까지 idle 첫 장으로 자리만 지킨다
 # (장 수·길이는 연출 타이밍 때문에 그대로). mark(표식)는 2026-12-21 새 64px 그림 10장 시트.
 
-const FRAMES := "res://entities/units/hongyeon_frames.tres"
+const FRAMES := "res://entities/units/hongyeon/hongyeon_frames.tres"
 
 
 func _assert_idle_canvas(tex: AtlasTexture, label: String) -> void:
@@ -103,7 +103,7 @@ func test_old_art_removed():
 
 ## 발광 그림 (2026-12-21): 본체와 동작 이름·장 수·속도·반복·장 길이가 같고, 그림만 발광 시트
 func test_emission_frames_match_body():
-	var unit: UnitData = load("res://entities/units/hongyeon.tres")
+	var unit: UnitData = load("res://entities/units/hongyeon/hongyeon.tres")
 	var body := unit.battle_frames
 	var emi := unit.battle_emission_frames
 	assert_not_null(emi)

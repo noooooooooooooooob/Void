@@ -26,7 +26,7 @@ const BUILDS := {
 	"광기의 문턱": "frenzy", "열린 문턱": "frenzy", "피의 문턱": "bleed", "버티는 문턱": "survival",
 }
 
-var HONGYEON: UnitData = load("res://entities/units/hongyeon.tres")
+var HONGYEON: UnitData = load("res://entities/units/hongyeon/hongyeon.tres")
 var EYE: StatusData = load("res://statuses/data/blood_eye.tres")
 var LUST: StatusData = load("res://statuses/data/blood_lust.tres")
 var BLEED: StatusData = load("res://statuses/data/blood.tres")

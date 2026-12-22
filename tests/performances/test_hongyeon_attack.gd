@@ -2,10 +2,10 @@ extends GutTest
 # 홍연 기본 공격 연출 (2026-12-06): 타임라인 규약을 지키고, attack 동작 → 0.9초(주먹 뻗는 장) hit·결과 → 끝.
 
 const SCENE := "res://Scenes/performances/hongyeon_attack.tscn"
-const FRAMES := "res://entities/units/hongyeon_frames.tres"
+const FRAMES := "res://entities/units/hongyeon/hongyeon_frames.tres"
 
 func test_hongyeon_uses_attack_performance():
-	var u: UnitData = load("res://entities/units/hongyeon.tres")
+	var u: UnitData = load("res://entities/units/hongyeon/hongyeon.tres")
 	assert_not_null(u.attack_performance)
 	if u.attack_performance:
 		assert_eq(u.attack_performance.resource_path, SCENE)

@@ -5,8 +5,8 @@
 [ext_resource type="Resource" uid="uid://bbm1xghoerkcx" path="res://battles/requests/industrial_rift.tres" id="2_c7ae1"]
 [ext_resource type="Resource" uid="uid://c1oynjl0ry1rw" path="res://battles/requests/industrial_rift_boss.tres" id="3_xnmuy"]
 [ext_resource type="Script" uid="uid://bdkb4lvbm8n5j" path="res://Scripts/battle/battle_slot.gd" id="4_t7jxw"]
-[ext_resource type="Resource" uid="uid://bwlfpjsus5qu" path="res://entities/units/serian.tres" id="5_47k2a"]
-[ext_resource type="Resource" uid="uid://bwufsyync5wwf" path="res://entities/units/protagonist.tres" id="6_nbg82"]
+[ext_resource type="Resource" uid="uid://bwlfpjsus5qu" path="res://entities/units/serian/serian.tres" id="5_47k2a"]
+[ext_resource type="Resource" uid="uid://bwufsyync5wwf" path="res://entities/units/protagonist/protagonist.tres" id="6_nbg82"]
 
 [sub_resource type="Resource" id="Resource_givm7"]
 script = ExtResource("4_t7jxw")

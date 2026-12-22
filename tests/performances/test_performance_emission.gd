@@ -9,7 +9,7 @@ const SCENES := [
 
 
 func _hong() -> UnitData:
-	return load("res://entities/units/hongyeon.tres")
+	return load("res://entities/units/hongyeon/hongyeon.tres")
 
 
 func _emission(p: CardPerformance) -> EmissionOverlay:
@@ -48,5 +48,5 @@ func test_play_without_emission_hides_it():
 ## 발광 노드가 없는 연출 씬(다른 캐릭터)에 발광 묶음을 넘겨도 문제없다
 func test_scene_without_emission_node_ignores_it():
 	var p: CardPerformance = add_child_autofree(load("res://Scenes/performances/bram_stone_fist.tscn").instantiate())
-	p.play(load("res://entities/units/bram_frames.tres"), _hong().battle_emission_frames)
+	p.play(load("res://entities/units/bram_welburn/bram_frames.tres"), _hong().battle_emission_frames)
 	assert_null(_emission(p))

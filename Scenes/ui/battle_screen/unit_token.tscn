@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://de8s3vudw7x71" path="res://Scenes/backgrounds/parts/ground_shadow.tscn" id="2_o6ofm"]
 [ext_resource type="PackedScene" uid="uid://bxh1u5ux775ra" path="res://Scenes/ui/battle_screen/emission_overlay.tscn" id="3_0u6lj"]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_0u6lj"]
+light_mode = 1
+
 [node name="UnitToken" type="Control" unique_id=89544387]
 z_index = 1
 custom_minimum_size = Vector2(100, 100)
@@ -29,11 +32,12 @@ scale = Vector2(0.14, 0.14)
 offset = Vector2(0, -200)
 
 [node name="Shadow" parent="Sprite" unique_id=340994710 instance=ExtResource("2_o6ofm")]
-instance_shader_parameters/fade = 0.6
+instance_shader_parameters/fade = 0.4916666666666667
 instance_shader_parameters/foot_y = 0.0
-instance_shader_parameters/shadow_color = Color(0, 0, 0, 0.5)
+instance_shader_parameters/shadow_color = Color(0.0775, 0.031666666, 0.06333333, 0.6041667)
 instance_shader_parameters/top_y = -1.0
-scale = Vector2(1, -0.2)
+scale = Vector2(1, 0.51338726)
+skew = -1.491869
 offset = Vector2(0, -200)
 
 [node name="EffectBehind" type="AnimatedSprite2D" parent="Sprite" unique_id=1026875407]
@@ -49,6 +53,7 @@ texture_filter = 1
 
 [node name="IntentRow" type="HBoxContainer" parent="." unique_id=1161022702]
 unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_0u6lj")
 layout_mode = 0
 mouse_filter = 2
 theme_override_constants/separation = 2

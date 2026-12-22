@@ -5,8 +5,8 @@
 [ext_resource type="Script" uid="uid://bqyw7ng7acpwr" path="res://Scripts/requests/request_data.gd" id="2_v0k3f"]
 [ext_resource type="Resource" uid="uid://xa4gjp2b8xj5" path="res://battles/requests/mountain_shrine_boss.tres" id="3_1dy2y"]
 [ext_resource type="Script" uid="uid://bdkb4lvbm8n5j" path="res://Scripts/battle/battle_slot.gd" id="4_ep1ot"]
-[ext_resource type="Resource" uid="uid://b0dqweeokxjet" path="res://entities/units/hongyeon.tres" id="5_2byw1"]
-[ext_resource type="Resource" uid="uid://bwlfpjsus5qu" path="res://entities/units/serian.tres" id="6_txo0q"]
+[ext_resource type="Resource" uid="uid://b0dqweeokxjet" path="res://entities/units/hongyeon/hongyeon.tres" id="5_2byw1"]
+[ext_resource type="Resource" uid="uid://bwlfpjsus5qu" path="res://entities/units/serian/serian.tres" id="6_txo0q"]
 
 [sub_resource type="Resource" id="Resource_n72p1"]
 script = ExtResource("4_ep1ot")

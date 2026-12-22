@@ -6,7 +6,7 @@ const A := BattleTypes.Side.ALLY
 const E := BattleTypes.Side.ENEMY
 const Ev := BattleTypes.Event
 
-var HONGYEON: UnitData = load("res://entities/units/hongyeon.tres")
+var HONGYEON: UnitData = load("res://entities/units/hongyeon/hongyeon.tres")
 
 var hy: BattleUnit
 var bram: BattleUnit      # 아군 (3,0)
