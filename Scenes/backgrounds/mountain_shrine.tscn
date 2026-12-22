@@ -29,14 +29,16 @@
 [ext_resource type="PackedScene" uid="uid://drfyca538cfkn" path="res://Scenes/backgrounds/parts/rain.tscn" id="20_1g82b"]
 [ext_resource type="PackedScene" uid="uid://ijxldiuwenws" path="res://Scenes/backgrounds/parts/falling_leaves.tscn" id="21_3h437"]
 [ext_resource type="PackedScene" uid="uid://bvk5251a1fqc5" path="res://Scenes/backgrounds/parts/fireflies.tscn" id="26_h3uon"]
+[ext_resource type="PackedScene" uid="uid://chmxvg8wtjq0g" path="res://Scenes/backgrounds/parts/cloud_shadow.tscn" id="27_n3mnc"]
+[ext_resource type="Shader" uid="uid://b0nx4xit5bsiw" path="res://Scenes/backgrounds/parts/cloud_shadow.gdshader" id="28_8qr25"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ef7sl"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n3mnc"]
 resource_local_to_scene = true
 shader = ExtResource("2_ihiqf")
-shader_parameter/haze = Color(0.67499995, 0.74333334, 0.8666667, 1)
-shader_parameter/amount = 0.275
+shader_parameter/haze = Color(0.56452376, 0.6142734, 0.70823777, 1)
+shader_parameter/amount = 0.44000000000000006
 shader_parameter/blur = 1.5
-shader_parameter/far_mix = 0.0
+shader_parameter/far_mix = 0.42
 shader_parameter/far_color = Color(0.84, 0.759, 0.818, 1)
 shader_parameter/depth_map = ExtResource("3_4p7ep")
 shader_parameter/far_depth = 0.16
@@ -45,7 +47,7 @@ shader_parameter/near_depth = 0.85
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ndu38"]
 resource_local_to_scene = true
 shader = ExtResource("15_ifebh")
-shader_parameter/haze = Color(0.67499995, 0.74333334, 0.8666667, 1)
+shader_parameter/haze = Color(0.56452376, 0.6142734, 0.70823777, 1)
 shader_parameter/amount = 0.25
 shader_parameter/use_depth_map = true
 shader_parameter/depth_map = ExtResource("16_ndu38")
@@ -61,6 +63,20 @@ texture_filter = 1
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_r6v7d"]
 light_mode = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8qr25"]
+resource_local_to_scene = true
+shader = ExtResource("28_8qr25")
+shader_parameter/strength = 0.0
+shader_parameter/speed = 0.05
+shader_parameter/cover = 0.47
+shader_parameter/depth_map = ExtResource("16_ndu38")
+shader_parameter/visible_part = Vector2(1, 1)
+shader_parameter/horizon_y = 110.0
+shader_parameter/back_y = 195.0
+shader_parameter/back_depth = 0.64
+shader_parameter/rows_per_depth = 434.0
+shader_parameter/scale = 1.15
 
 [sub_resource type="Gradient" id="Gradient_u8l2e"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -102,7 +118,7 @@ haze_targets = Array[NodePath]([NodePath("../Peaks")])
 haze_color = Color(0.67499995, 0.74333334, 0.8666667, 1)
 haze_amount = 0.275
 rain_far_haze = 0.7
-haze_material = SubResource("ShaderMaterial_ef7sl")
+haze_material = SubResource("ShaderMaterial_n3mnc")
 depth_targets = Array[NodePath]([NodePath("../Terrace")])
 depth_fog = 0.25
 shadow_color = Color(0.045, 0.046666667, 0.1, 0.5833333)
@@ -129,11 +145,13 @@ script = ExtResource("2_xvwo6")
 strength = 28.0
 
 [node name="Sun" parent="." unique_id=662062533 instance=ExtResource("10_e4phg")]
+modulate = Color(1, 1, 1, 0.4)
 position = Vector2(450, 38.948822)
 body_color = Color(1, 0.875, 0.7166667, 1)
 
 [node name="Moon" parent="." unique_id=1393407924 instance=ExtResource("11_ifebh")]
 visible = false
+modulate = Color(1, 1, 1, 0.4)
 position = Vector2(460, 44.722324)
 
 [node name="Lightning" parent="." unique_id=914404677 instance=ExtResource("12_e4phg")]
@@ -145,7 +163,7 @@ grow_vertical = 2
 [node name="Peaks" type="TextureRect" parent="." unique_id=2097159209]
 light_mask = 0
 texture_filter = 1
-material = SubResource("ShaderMaterial_ef7sl")
+material = SubResource("ShaderMaterial_n3mnc")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -192,13 +210,13 @@ script = ExtResource("2_xvwo6")
 
 [node name="LanternLightLeft" parent="Terrace" unique_id=2021930565 instance=ExtResource("16_pfkmm")]
 position = Vector2(144, 450)
-energy = 1.1
+energy = 1.628
 texture_scale = 3.0
 height = 100.0
 
 [node name="LanternLightRight" parent="Terrace" unique_id=746098261 instance=ExtResource("16_pfkmm")]
 position = Vector2(1800, 456)
-energy = 1.1
+energy = 1.628
 texture_scale = 3.0
 height = 100.0
 
@@ -237,13 +255,20 @@ grow_vertical = 2
 rain_cut = 0.5
 
 [node name="Fireflies" parent="." unique_id=1223783792 instance=ExtResource("26_h3uon")]
+visible = false
 layout_mode = 1
 grow_horizontal = 2
 grow_vertical = 2
 rain_cut = 2.0
 
+[node name="CloudShadow" parent="." unique_id=1248408037 instance=ExtResource("27_n3mnc")]
+visible = false
+material = SubResource("ShaderMaterial_8qr25")
+layout_mode = 1
+depth_map = ExtResource("16_ndu38")
+
 [node name="GroundFog" parent="." unique_id=886416631 instance=ExtResource("16_4p7ep")]
-modulate = Color(0.7833333, 0.82, 0.89166665, 0.15)
+modulate = Color(0.7833333, 0.82, 0.89166665, 0.24)
 instance_shader_parameters/speed = 0.01
 position = Vector2(0, 700)
 

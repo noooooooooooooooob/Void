@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://chmxvg8wtjq0g"]
+
+[ext_resource type="Shader" uid="uid://b0nx4xit5bsiw" path="res://Scenes/backgrounds/parts/cloud_shadow.gdshader" id="1_qalqq"]
+[ext_resource type="Script" uid="uid://b2b0fnrbnb1bn" path="res://Scripts/backgrounds/cloud_shadow.gd" id="2_7815d"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7v3lr"]
+resource_local_to_scene = true
+shader = ExtResource("1_qalqq")
+shader_parameter/strength = 0.0
+shader_parameter/speed = 0.05
+shader_parameter/cover = 0.47
+shader_parameter/visible_part = Vector2(1, 1)
+shader_parameter/horizon_y = 110.0
+shader_parameter/back_y = 195.0
+shader_parameter/back_depth = 0.64
+shader_parameter/rows_per_depth = 434.0
+shader_parameter/scale = 1.15
+
+[node name="CloudShadow" type="ColorRect" unique_id=1248408037 groups=["impact_hidden"]]
+light_mask = 0
+z_index = 3
+material = SubResource("ShaderMaterial_7v3lr")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_7815d")

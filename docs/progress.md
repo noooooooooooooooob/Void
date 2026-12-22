@@ -7,6 +7,7 @@
 ## 완료된 기능
 
 | 기능 | 내용 | 위치 |
+| 구름 그림자 — 산 신사 (2026-12-23) | 낮에 구름 그늘이 바닥·유닛 위로 천천히 지나감 (비가 와도 보임, 밤엔 없음). 진하기 0.48·빠르기 0.05·구름 양 0.44 — 사용자 결정, 인스펙터에서 조절 | `Scripts/backgrounds/cloud_shadow.gd`, `Scenes/backgrounds/parts/cloud_shadow.tscn`, 설계 `docs/superpowers/specs/2026-12-23-cloud-shadow-design.md` |
 | 신사 배경 하나로 합침 (2026-12-23) | 신사 정원 의뢰·기본 보스 전투도 산 신사 배경을 씀(그림이 똑같음). 정원 의뢰는 맑음, 맑은 밤엔 반딧불 — 사용자 결정 | `requests/신사 정원의 꺼진 등롱.tres`, `battles/boss_battle.tres`, `Scenes/backgrounds/mountain_shrine.tscn` |
 | 비 올 때 먼 산 묻힘 — 산 신사 (2026-12-23) | 비가 셀수록 뒤쪽 산부터 하늘에 묻힘. 비가 없으면 그대로 | `Scripts/backgrounds/battle_mood.gd`, `Scenes/backgrounds/parts/mood_haze.gdshader`, 설계 `docs/superpowers/specs/2026-12-23-rain-far-haze-design.md` |
 | 깊이 안개 — 신사 정원·산 신사 (2026-12-23) | 먼 바닥·난간·도리이에 공기 색을 살짝 섞어 유닛이 앞으로 떨어져 보임. 뎁스맵으로 나무·석등은 또렷하게, 난간·깃발은 멀게. 배경만 0.25, 유닛엔 안 검 — 사용자 결정 | `Scripts/backgrounds/battle_mood.gd`, `Scenes/backgrounds/parts/depth_fog.gdshader`, 설계 `docs/superpowers/specs/2026-12-23-depth-fog-design.md` |

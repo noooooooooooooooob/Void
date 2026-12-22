@@ -1022,6 +1022,11 @@ func _start_impact(step: PerformanceStep) -> void:
 		if not lit.has(sp):
 			_impact_saved.append([sp, &"modulate", sp.modulate])
 			sp.modulate = Color.BLACK
+	# 3. 유닛 앞을 덮는 배경 부품(구름 그림자 등, 그룹 impact_hidden)은 투명하게
+	for n: CanvasItem in get_tree().get_nodes_in_group(&"impact_hidden"):
+		if is_ancestor_of(n):
+			_impact_saved.append([n, &"modulate", n.modulate])
+			n.modulate = Color.TRANSPARENT
 	_impact_back.visible = true
 
 

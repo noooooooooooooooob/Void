@@ -418,6 +418,21 @@ func test_impact_restores_after_time():
 	assert_eq(foe_a.material, mat_before)
 	assert_eq(foe_b.modulate, mod_before)
 
+# 유닛 앞을 덮는 배경 부품(구름 그림자)은 실루엣을 가리지 않게 그동안 안 보인다
+func test_impact_hides_marked_overlays():
+	var s := _screen(_data(45, null, _impact_perf()))
+	var overlay := ColorRect.new()
+	overlay.modulate = Color(1, 1, 1, 0.8)
+	overlay.add_to_group(&"impact_hidden")
+	s.get_node("%BackgroundLayer").add_child(overlay)
+	var seen := []
+	_queue(s).impact.connect(func(_step, _time): seen.append(overlay.modulate.a))
+	_use(s, "연출타격")
+	await wait_for_signal(_queue(s).impact, 1.0)
+	assert_eq(seen, [0.0])
+	await wait_seconds(0.4)
+	assert_almost_eq(overlay.modulate.a, 0.8, 0.001)
+
 func test_impact_overlap_restores_once():
 	var s := _screen(_data(45, null, _impact_perf(0.2, true)))
 	var foe_a: AnimatedSprite2D = s._tokens[_unit(s, "적A")].sprite()
