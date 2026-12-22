@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://vc672mea4oyp"]
+
+[ext_resource type="Shader" uid="uid://cyf8137xfciny" path="res://Scenes/backgrounds/parts/cloth_sway.gdshader" id="1_1c3nb"]
+[ext_resource type="Script" uid="uid://bma5kd3v8520i" path="res://Scripts/backgrounds/cloth_sway.gd" id="2_vhn24"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tap15"]
+resource_local_to_scene = true
+shader = ExtResource("1_1c3nb")
+shader_parameter/count = 0
+shader_parameter/rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/fold = 0.0
+shader_parameter/haze = Color(0, 0, 0, 0)
+shader_parameter/haze_amount = 0.0
+
+[node name="ClothSway" type="TextureRect" unique_id=1988109476]
+texture_filter = 1
+material = SubResource("ShaderMaterial_tap15")
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+script = ExtResource("2_vhn24")

@@ -1,0 +1,90 @@
+// 배경 그림 속 물체(나무·토리이·석등)의 바닥 그림자 (PropShadow).
+// 바닥 픽셀마다 "이 자리에 그림자를 드리우는 물체의 높이"를 거꾸로 찾아 모양 그림을 읽는다.
+// 눕히는 법은 유닛 그림자(GroundShadow.shadow_basis)와 같다. 바닥이 아닌 곳(계단·석등 몸통)에는 안 그린다.
+shader_type canvas_item;
+
+#include "res://Scenes/backgrounds/parts/cloth_sway.gdshaderinc"
+
+uniform sampler2D casters : filter_nearest, hint_default_black; // R 나무, G 토리이, B 석등, 흰색 = 바닥
+uniform sampler2D cloth_art : filter_nearest, hint_default_transparent; // 천만 있는 그림
+
+// PropShadow 가 넣는 값 (자리는 모두 그림 픽셀)
+uniform vec4 shadow_color : source_color = vec4(0.0);
+uniform float fade = 0.6;
+uniform float tilt = 0.5;
+uniform float shadow_length = 1.0;
+uniform bool has_sun = false;
+uniform vec2 sun = vec2(0.0);
+uniform vec2 tree_foot = vec2(85.0, 190.0);
+uniform vec2 torii_foot = vec2(530.0, 192.0);
+uniform vec2 lantern_left_foot = vec2(47.0, 198.0);
+uniform vec2 lantern_right_foot = vec2(600.0, 198.0);
+uniform int cloth_count = 0;
+uniform vec4 cloth_rects[20];
+uniform vec4 cloth_motions[20];
+
+// 바닥 자리 px 에 그림자를 드리우는 물체 픽셀과 그 높이 비율 (x, y, 비율). 없으면 비율 -1
+vec3 source_of(vec2 px, vec2 foot) {
+	vec2 d = vec2(0.0, 1.0);
+	if (has_sun) {
+		d = normalize(foot - sun);
+		d.y *= tilt;
+	}
+	float h = (px.y - foot.y) / max(shadow_length * d.y, 0.001);
+	vec2 from = vec2(px.x - h * shadow_length * d.x, foot.y - h);
+	bool ok = h >= 0.0 && h < foot.y && from.x >= 0.0 && from.x < float(textureSize(casters, 0).x);
+	return vec3(from, ok ? h / foot.y : -1.0);
+}
+
+// 끝으로 갈수록 옅게. 그림 위에서 잘린 물체는 끝이 뚝 끊기지 않게 다 사라진다
+float strength_at(float t) {
+	return (1.0 - fade * t) * (1.0 - smoothstep(0.75, 1.0, t));
+}
+
+float shape(vec2 at, vec3 channel) {
+	vec3 m = texelFetch(casters, ivec2(at), 0).rgb;
+	return dot(m, channel) * (1.0 - step(2.5, m.r + m.g + m.b));
+}
+
+float cloth_shape(vec2 at) {
+	vec2 px = floor(at);
+	float a = 0.0;
+	for (int i = 0; i < cloth_count; i++) {
+		vec4 r = cloth_rects[i];
+		if (px.x < r.x - 5.0 || px.x >= r.x + r.z + 5.0 || px.y < r.y || px.y >= r.y + r.w + 3.0) {
+			continue;
+		}
+		vec2 from = floor(px + 0.5 + cloth_offset(px, r, cloth_motions[i]));
+		if (all(greaterThanEqual(from, r.xy)) && all(lessThan(from, r.xy + r.zw))) {
+			a = max(a, texelFetch(cloth_art, ivec2(from), 0).a);
+		}
+	}
+	return a;
+}
+
+void fragment() {
+	vec2 size = vec2(textureSize(casters, 0));
+	vec2 px = floor(UV * size) + 0.5;
+	vec3 here = texelFetch(casters, ivec2(px), 0).rgb;
+	float s = 0.0;
+	// 겹친 그림자는 더 어두워지지 않게 가장 진한 것 하나만
+	if (here.r + here.g + here.b > 2.5) {
+		vec3 q = source_of(px, tree_foot);
+		if (q.z >= 0.0) {
+			s = max(s, max(shape(q.xy, vec3(1.0, 0.0, 0.0)), q.x < size.x * 0.5 ? cloth_shape(q.xy) : 0.0) * strength_at(q.z));
+		}
+		q = source_of(px, torii_foot);
+		if (q.z >= 0.0) {
+			s = max(s, max(shape(q.xy, vec3(0.0, 1.0, 0.0)), q.x >= size.x * 0.5 ? cloth_shape(q.xy) : 0.0) * strength_at(q.z));
+		}
+		q = source_of(px, lantern_left_foot);
+		if (q.z >= 0.0 && q.x < size.x * 0.5) {
+			s = max(s, shape(q.xy, vec3(0.0, 0.0, 1.0)) * strength_at(q.z));
+		}
+		q = source_of(px, lantern_right_foot);
+		if (q.z >= 0.0 && q.x >= size.x * 0.5) {
+			s = max(s, shape(q.xy, vec3(0.0, 0.0, 1.0)) * strength_at(q.z));
+		}
+	}
+	COLOR = vec4(shadow_color.rgb, shadow_color.a * s);
+}

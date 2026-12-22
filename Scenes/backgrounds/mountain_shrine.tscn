@@ -10,7 +10,6 @@
 [ext_resource type="Script" uid="uid://kfqlce5jc3r8" path="res://Scripts/backgrounds/time_of_day_preset.gd" id="3_pfkmm"]
 [ext_resource type="Resource" uid="uid://ctl4mgc8bn6ew" path="res://moods/time_of_day/day.tres" id="4_ef7sl"]
 [ext_resource type="Texture2D" uid="uid://beh2u81ehbf47" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_3_clouds.png" id="4_u3v1s"]
-[ext_resource type="Texture2D" uid="uid://bsdd1fa5t66uf" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace.png" id="5_q3ops"]
 [ext_resource type="Resource" uid="uid://cgtt2vfi7r010" path="res://moods/time_of_day/dusk.tres" id="5_r6v7d"]
 [ext_resource type="Resource" uid="uid://fnfyf28x6bu4" path="res://moods/time_of_day/evening.tres" id="6_1g82b"]
 [ext_resource type="Resource" uid="uid://bx345r02fd37q" path="res://moods/time_of_day/night.tres" id="7_3h437"]
@@ -24,10 +23,17 @@
 [ext_resource type="Texture2D" uid="uid://brnpkfodlru26" path="res://Art/backgrounds/battle/shrine_garden_near_depth.png" id="16_ndu38"]
 [ext_resource type="PackedScene" uid="uid://cg1enfaofbv44" path="res://Scenes/backgrounds/parts/lantern_light.tscn" id="16_pfkmm"]
 [ext_resource type="Texture2D" uid="uid://dnx1arobvlhno" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_e.png" id="17_pfkmm"]
+[ext_resource type="Texture2D" uid="uid://bh8xjee2vf3ul" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_no_cloth.png" id="18_cj3tl"]
 [ext_resource type="PackedScene" uid="uid://c0isr8lj8ah6y" path="res://Scenes/backgrounds/parts/wet_floor.tscn" id="18_r6v7d"]
 [ext_resource type="Texture2D" uid="uid://bd8hh8dtwj2fm" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_wet.png" id="19_1g82b"]
 [ext_resource type="PackedScene" uid="uid://drfyca538cfkn" path="res://Scenes/backgrounds/parts/rain.tscn" id="20_1g82b"]
+[ext_resource type="PackedScene" uid="uid://cry0b2bqnpqa1" path="res://Scenes/backgrounds/parts/prop_shadow.tscn" id="20_mum4u"]
 [ext_resource type="PackedScene" uid="uid://ijxldiuwenws" path="res://Scenes/backgrounds/parts/falling_leaves.tscn" id="21_3h437"]
+[ext_resource type="Shader" uid="uid://cmimjn5gjuerw" path="res://Scenes/backgrounds/parts/prop_shadow.gdshader" id="21_3wbq2"]
+[ext_resource type="Texture2D" uid="uid://cfjxv7bnirt4y" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_casters.png" id="22_rtl5s"]
+[ext_resource type="Texture2D" uid="uid://v1435kt3g06y" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_cloth.png" id="23_0tl2g"]
+[ext_resource type="PackedScene" uid="uid://vc672mea4oyp" path="res://Scenes/backgrounds/parts/cloth_sway.tscn" id="24_2vw16"]
+[ext_resource type="Shader" uid="uid://cyf8137xfciny" path="res://Scenes/backgrounds/parts/cloth_sway.gdshader" id="25_5xo0n"]
 [ext_resource type="PackedScene" uid="uid://bvk5251a1fqc5" path="res://Scenes/backgrounds/parts/fireflies.tscn" id="26_h3uon"]
 [ext_resource type="PackedScene" uid="uid://chmxvg8wtjq0g" path="res://Scenes/backgrounds/parts/cloud_shadow.tscn" id="27_n3mnc"]
 [ext_resource type="Shader" uid="uid://b0nx4xit5bsiw" path="res://Scenes/backgrounds/parts/cloud_shadow.gdshader" id="28_8qr25"]
@@ -57,19 +63,101 @@ shader_parameter/far_y = 190.0
 shader_parameter/near_y = 280.0
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_ef7sl"]
-diffuse_texture = ExtResource("5_q3ops")
+diffuse_texture = ExtResource("18_cj3tl")
 normal_texture = ExtResource("15_ihiqf")
 texture_filter = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cj3tl"]
+resource_local_to_scene = true
+shader = ExtResource("21_3wbq2")
+shader_parameter/shadow_color = Color(0, 0, 0, 0)
+shader_parameter/fade = 0.6
+shader_parameter/tilt = 0.5
+shader_parameter/shadow_length = 1.0
+shader_parameter/has_sun = false
+shader_parameter/sun = Vector2(0, 0)
+shader_parameter/tree_foot = Vector2(85, 190)
+shader_parameter/torii_foot = Vector2(530, 192)
+shader_parameter/lantern_left_foot = Vector2(47, 198)
+shader_parameter/lantern_right_foot = Vector2(600, 198)
+shader_parameter/cloth_count = 0
+shader_parameter/cloth_rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/cloth_motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mum4u"]
+resource_local_to_scene = true
+shader = ExtResource("25_5xo0n")
+shader_parameter/count = 0
+shader_parameter/rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/fold = 0.0
+shader_parameter/haze = Color(0, 0, 0, 0)
+shader_parameter/haze_amount = 0.0
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_scov0"]
+diffuse_texture = ExtResource("23_0tl2g")
+normal_texture = ExtResource("15_ihiqf")
+texture_filter = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3wbq2"]
+resource_local_to_scene = true
+shader = ExtResource("25_5xo0n")
+shader_parameter/count = 0
+shader_parameter/rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/fold = 0.0
+shader_parameter/haze = Color(0, 0, 0, 0)
+shader_parameter/haze_amount = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rtl5s"]
+resource_local_to_scene = true
+shader = ExtResource("25_5xo0n")
+shader_parameter/count = 0
+shader_parameter/rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/fold = 0.0
+shader_parameter/haze = Color(0, 0, 0, 0)
+shader_parameter/haze_amount = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0tl2g"]
+resource_local_to_scene = true
+shader = ExtResource("25_5xo0n")
+shader_parameter/count = 0
+shader_parameter/rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/fold = 0.0
+shader_parameter/haze = Color(0, 0, 0, 0)
+shader_parameter/haze_amount = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2vw16"]
+resource_local_to_scene = true
+shader = ExtResource("25_5xo0n")
+shader_parameter/count = 0
+shader_parameter/rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/fold = 0.0
+shader_parameter/haze = Color(0, 0, 0, 0)
+shader_parameter/haze_amount = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5xo0n"]
+resource_local_to_scene = true
+shader = ExtResource("25_5xo0n")
+shader_parameter/count = 0
+shader_parameter/rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/fold = 0.0
+shader_parameter/haze = Color(0, 0, 0, 0)
+shader_parameter/haze_amount = 0.0
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_r6v7d"]
 light_mode = 1
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_8qr25"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qtjf5"]
 resource_local_to_scene = true
 shader = ExtResource("28_8qr25")
-shader_parameter/strength = 0.0
+shader_parameter/strength = 0.48
 shader_parameter/speed = 0.05
-shader_parameter/cover = 0.47
+shader_parameter/cover = 0.44
 shader_parameter/depth_map = ExtResource("16_ndu38")
 shader_parameter/visible_part = Vector2(1, 1)
 shader_parameter/horizon_y = 110.0
@@ -208,6 +296,74 @@ expand_mode = 1
 stretch_mode = 6
 script = ExtResource("2_xvwo6")
 
+[node name="PropShadow" parent="Terrace" unique_id=52111635 instance=ExtResource("20_mum4u")]
+material = SubResource("ShaderMaterial_cj3tl")
+layout_mode = 1
+anchors_preset = 15
+casters = ExtResource("22_rtl5s")
+cloth_art = ExtResource("23_0tl2g")
+cloths = Array[NodePath]([NodePath("../FlagLeft"), NodePath("../FlagRight"), NodePath("../ToriiCloth"), NodePath("../TreeRopes"), NodePath("../ToriiTassels")])
+
+[node name="FlagLeft" parent="Terrace" unique_id=1988109476 instance=ExtResource("24_2vw16")]
+material = SubResource("ShaderMaterial_mum4u")
+layout_mode = 1
+anchors_preset = 15
+texture = SubResource("CanvasTexture_scov0")
+cloth_rects = Array[Rect2i]([Rect2i(105, 85, 16, 72)])
+style = 1
+amount = 1.8
+speed = 2.4
+
+[node name="FlagMiddle" parent="Terrace" unique_id=913385155 instance=ExtResource("24_2vw16")]
+material = SubResource("ShaderMaterial_3wbq2")
+layout_mode = 1
+anchors_preset = 15
+texture = SubResource("CanvasTexture_scov0")
+cloth_rects = Array[Rect2i]([Rect2i(385, 134, 16, 46)])
+phase = 1.7
+
+[node name="FlagRight" parent="Terrace" unique_id=2064576836 instance=ExtResource("24_2vw16")]
+material = SubResource("ShaderMaterial_rtl5s")
+layout_mode = 1
+anchors_preset = 15
+texture = SubResource("CanvasTexture_scov0")
+cloth_rects = Array[Rect2i]([Rect2i(611, 38, 21, 105)])
+style = 1
+amount = 1.8
+speed = 2.4
+phase = 3.4
+
+[node name="ToriiCloth" parent="Terrace" unique_id=108414174 instance=ExtResource("24_2vw16")]
+material = SubResource("ShaderMaterial_0tl2g")
+layout_mode = 1
+anchors_preset = 15
+texture = SubResource("CanvasTexture_scov0")
+cloth_rects = Array[Rect2i]([Rect2i(507, 81, 10, 39)])
+phase = 5.1
+distance = 0.56
+
+[node name="TreeRopes" parent="Terrace" unique_id=290713530 instance=ExtResource("24_2vw16")]
+material = SubResource("ShaderMaterial_2vw16")
+layout_mode = 1
+anchors_preset = 15
+texture = SubResource("CanvasTexture_scov0")
+cloth_rects = Array[Rect2i]([Rect2i(10, 56, 5, 23), Rect2i(29, 52, 7, 21), Rect2i(57, 18, 8, 23), Rect2i(107, 58, 4, 10), Rect2i(119, 53, 4, 14), Rect2i(129, 53, 42, 46), Rect2i(174, 66, 7, 21), Rect2i(186, 66, 4, 11), Rect2i(201, 72, 4, 12), Rect2i(233, 56, 4, 17), Rect2i(244, 54, 5, 24)])
+amount = 1.2
+speed = 1.6
+phase = 0.6
+distance = 0.28
+
+[node name="ToriiTassels" parent="Terrace" unique_id=2127840231 instance=ExtResource("24_2vw16")]
+material = SubResource("ShaderMaterial_5xo0n")
+layout_mode = 1
+anchors_preset = 15
+texture = SubResource("CanvasTexture_scov0")
+cloth_rects = Array[Rect2i]([Rect2i(503, 84, 2, 9), Rect2i(519, 90, 4, 12), Rect2i(530, 96, 6, 15), Rect2i(547, 92, 4, 14), Rect2i(558, 82, 5, 20)])
+amount = 1.0
+speed = 1.5
+phase = 2.2
+distance = 0.56
+
 [node name="LanternLightLeft" parent="Terrace" unique_id=2021930565 instance=ExtResource("16_pfkmm")]
 position = Vector2(144, 450)
 energy = 1.628
@@ -262,8 +418,7 @@ grow_vertical = 2
 rain_cut = 2.0
 
 [node name="CloudShadow" parent="." unique_id=1248408037 instance=ExtResource("27_n3mnc")]
-visible = false
-material = SubResource("ShaderMaterial_8qr25")
+material = SubResource("ShaderMaterial_qtjf5")
 layout_mode = 1
 depth_map = ExtResource("16_ndu38")
 

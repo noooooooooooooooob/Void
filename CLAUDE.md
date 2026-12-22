@@ -237,6 +237,7 @@ res://
 - **비 올 때 먼 산 묻힘** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-rain-far-haze-design.md`): `BattleMood.rain_far_haze` × 비로 흐린 정도 — 먼 산 재질의 뎁스맵에서 먼 곳부터 `far_color`(뒤 하늘 그림의 평균색, 하늘 그림을 바꾸면 같이 바꿀 것)로 섞음. 산 신사만 0.7
 - **신사는 산 신사 하나로** (2026-12-23 사용자 결정): 신사 정원과 산 신사는 앞마당·먼 산 그림이 픽셀까지 같아서, 신사 정원 의뢰(REQ-0315)와 기본 보스 전투도 `mountain_shrine.tscn` 을 씀 (정원 의뢰는 비 0). 새 신사 효과는 산 신사에만 넣는다. `shrine_garden.tscn` 은 쓰는 곳 없음(테스트만). 산 신사 반딧불은 맑은 밤에만 (`rain_cut` 2)
 - **구름 그림자** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-cloud-shadow-design.md`): `Scenes/backgrounds/parts/cloud_shadow.tscn`(`CloudShadow`) — 낮에만, 비가 와도 보임. 진하기 0.48·빠르기 0.05·구름 양 0.44 (사용자 결정), 비 올 때 줄이려면 `rain_cut`. 유닛 앞을 덮는 배경 부품은 그룹 `impact_hidden` 에 넣어 임팩트 프레임 때 숨긴다. 산 신사만
+- **흔들리는 천·배경 물체 그림자** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-cloth-and-prop-shadow-design.md`): 산 신사 `Terrace` 의 자식 `ClothSway`(깃발·나무 줄·토리이 술, 노드마다 방식·폭·빠르기)와 `PropShadow`(나무·토리이·석등 바닥 그림자, 길이 2.6배 — 사용자 결정). 앞마당 그림을 바꾸면 `Art_src/backgrounds/mountain_shrine/make_cloth_and_shadow.py` 를 다시 돌릴 것 (씬은 천을 뗀 `_no_cloth` 그림을 씀)
 - 픽셀 아트는 쓰는 노드의 Texture Filter 를 Nearest 로 (프로젝트 기본은 일러스트용 Linear 유지)
 - 폴더는 필요할 때 만든다. 미리 다 만들지 않는다
 
