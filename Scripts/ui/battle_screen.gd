@@ -156,6 +156,8 @@ const IMPACT_SILHOUETTE := preload("res://Scripts/performances/impact_silhouette
 
 ## 지금 진행 중인 세션
 var session: BattleSession
+## 이 배경에서만 쓸 전투 그림과 UI가 있으면 연결한다. 없으면 공용 화면을 그대로 쓴다.
+var _presentation: Node
 ## 지금 고른 카드 (없으면 null)
 var selected: CardData = null
 ## 고른 카드의 손패 번호 (없으면 -1). 같은 카드 리소스가 여러 장 있어도(타격 4장 등) 한 장만 고르기 위해 번호로 기억한다.
@@ -310,6 +312,9 @@ func _ready() -> void:
 	if bg_scene:
 		var bg := bg_scene.instantiate()
 		_bg_layer.add_child(bg)
+		_presentation = bg.get_node_or_null("Presentation")
+		if _presentation:
+			_presentation.setup(self)
 		# 하루 순환: 의뢰 전투는 시작 시각이 무작위 (순수 그래픽 — 전역 randf 라 전투 시드와 무관).
 		# 그 밖(F6 시험 전투)은 배경에 정한 시각 그대로
 		if _stage_mode:
@@ -678,6 +683,8 @@ func _build_board() -> void:
 	# 3. 유닛 박스·상태 줄
 	for u in bt.units:
 		var t: UnitToken = UNIT_TOKEN.instantiate()
+		if _presentation:
+			_presentation.configure_token(t, u)
 		t.set_unit(u)
 		t.pressed.connect(func(unit): click_unit(unit))
 		t.intent_hovered.connect(show_intent)
@@ -686,6 +693,8 @@ func _build_board() -> void:
 		var row: UnitStatusRow = STATUS_ROW.instantiate()
 		(_ally_panel if u.side == BattleTypes.Side.ALLY else _enemy_panel).add_child(row)
 		row.set_unit(u)
+		if _presentation:
+			_presentation.configure_row(row)
 		_rows[u] = row
 
 
@@ -1323,6 +1332,8 @@ func _draw_queue() -> void:
 		var p: TurnPortrait = TURN_PORTRAIT.instantiate()
 		_turn_queue.add_child(p)
 		p.set_entry(q[i].unit, q[i].speed, i == 0)
+		if _presentation:
+			_presentation.configure_portrait(p, q[i].unit)
 
 
 # --- 적 행동 예고 호버 (2026-12-08, 설계 docs/superpowers/specs/2026-12-08-enemy-intent-design.md) ---
@@ -1473,6 +1484,8 @@ func _draw_hand() -> void:
 		v.set_card(session.battle.effective_card(hero, card))
 		v.show_amount(session.card_preview(card))
 		v.set_dimmed(not _can_aim(card))
+		if _presentation:
+			_presentation.configure_card(v)
 	# 5. 연출 없는 새 카드는 바로 제자리에 (연출 중인 카드는 _update_hand_lift 가 옮긴다)
 	var xs := _hand_xs()
 	for i in views.size():

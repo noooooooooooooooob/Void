@@ -27,6 +27,10 @@ const INTENT_ICON := preload("res://Scenes/ui/battle_screen/intent_icon.tscn")
 
 ## 이 박스가 보여 주는 유닛
 var unit: BattleUnit
+## 이 전투에서만 쓰는 그림 묶음. 비어 있으면 유닛 데이터의 그림을 쓴다.
+var stage_frames: SpriteFrames
+## 이 전투의 그림 한 칸 너비(화면 px). 0이면 유닛의 battle_scale을 따른다.
+var stage_frame_size := 0.0
 
 @onready var _body: ColorRect = %Body     # 배경 (편 색)
 @onready var _sprite: AnimatedSprite2D = %Sprite  # 전투 그림 (유닛의 battle_frames)
@@ -147,16 +151,19 @@ static func is_embedded_upgrade(card: CardData) -> bool:
 func _setup_sprite() -> void:
 	if unit == null or not is_node_ready():
 		return
-	var frames := unit.data.battle_frames
+	var frames := stage_frames if stage_frames else unit.data.battle_frames
 	_sprite.visible = frames != null
 	_sprite.sprite_frames = frames
 	# 편 색 박스는 그림이 없는 유닛의 자리 표시 — 그림이 있으면 숨긴다 (대상 표시는 격자 칸이 한다)
 	_body.visible = frames == null
 	# 유닛 배율은 크기에만 곱한다. 기준점은 발밑 — Sprite 노드 위치(씬에서 정함)에 두 발 가운데가 선다
 	var k := unit.data.battle_scale if unit.data.battle_scale > 0.0 else 1.0
+	if stage_frame_size > 0.0 and frames and frames.has_animation(&"idle"):
+		var width := frames.get_frame_texture(&"idle", 0).get_width()
+		k = stage_frame_size / (width * _base_scale.x)
 	_sprite.scale = _base_scale * k
 	_sprite.offset = SpritePivot.foot_offset(frames, _sprite.offset)
-	_sprite.texture_filter = TEXTURE_FILTER_NEAREST if unit.data.battle_pixel_art else TEXTURE_FILTER_PARENT_NODE
+	_sprite.texture_filter = TEXTURE_FILTER_NEAREST if stage_frames or unit.data.battle_pixel_art else TEXTURE_FILTER_PARENT_NODE
 	# 발광 그림은 본체 그림이 있을 때만 (없는 유닛은 숨김). 동작·장은 EmissionOverlay 가 본체를 따라간다
 	_emission.set_frames(unit.data.battle_emission_frames if frames else null)
 	# 이펙트는 그림의 자식이라 그림 배율이 곱해진다 → 나눠서 effect_scale 크기로. 바닥 가운데는 발밑(그림 노드 원점)에 (_show_effect)

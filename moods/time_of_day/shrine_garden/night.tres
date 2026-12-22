@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="TimeOfDayPreset" format=3]
+
+[ext_resource type="Script" path="res://Scripts/backgrounds/time_of_day_preset.gd" id="1_time"]
+
+[resource]
+script = ExtResource("1_time")
+hour = 0.0
+darkness = Color(0.49, 0.56, 0.8, 1)
+sky_top = Color(0.02, 0.03, 0.08, 1)
+sky_bottom = Color(0.1, 0.13, 0.25, 1)
+fill_color = Color(0.85, 0.93, 1, 1)
+fill_energy = 0.56
+light_scale = 1.68
+halo_scale = 1.6
+rays_color = Color(0.75, 0.85, 1, 1)
+rays_strength = 0.25
+fog_color = Color(0.45, 0.52, 0.85, 1)
+fog_density = 0.4
+vignette = 0.58
+split_tone = 0.4
+bloom = 1.0
+bloom_threshold = 0.85
+haze_color = Color(0.3, 0.36, 0.6, 1)
+haze_amount = 0.22
+shadow_color = Color(0.02, 0.03, 0.1, 0.5)
+shadow_length = 0.8

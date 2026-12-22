@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/ui/battle_screen/battle_screen.tscn" id="1_screen"]
+[ext_resource type="Script" path="res://Scripts/ui/shrine_garden_preview.gd" id="2_script"]
+[ext_resource type="Resource" uid="uid://blwdtpgpp3b1y" path="res://requests/신사 정원의 꺼진 등롱.tres" id="3_request"]
+
+[node name="ShrineGardenBattle" instance=ExtResource("1_screen")]
+script = ExtResource("2_script")
+battle_seed = 3
+request = ExtResource("3_request")
