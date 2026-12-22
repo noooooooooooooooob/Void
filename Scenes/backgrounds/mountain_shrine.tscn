@@ -20,6 +20,7 @@
 [ext_resource type="Shader" uid="uid://dwafxyamuamj0" path="res://Scenes/backgrounds/parts/depth_fog.gdshader" id="15_ifebh"]
 [ext_resource type="Texture2D" uid="uid://27otljiof8v6" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_n.png" id="15_ihiqf"]
 [ext_resource type="PackedScene" uid="uid://tcjg0q1pr2y1" path="res://Scenes/backgrounds/parts/ground_fog.tscn" id="16_4p7ep"]
+[ext_resource type="Texture2D" uid="uid://brnpkfodlru26" path="res://Art/backgrounds/battle/shrine_garden_near_depth.png" id="16_ndu38"]
 [ext_resource type="PackedScene" uid="uid://cg1enfaofbv44" path="res://Scenes/backgrounds/parts/lantern_light.tscn" id="16_pfkmm"]
 [ext_resource type="Texture2D" uid="uid://dnx1arobvlhno" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_e.png" id="17_pfkmm"]
 [ext_resource type="PackedScene" uid="uid://c0isr8lj8ah6y" path="res://Scenes/backgrounds/parts/wet_floor.tscn" id="18_r6v7d"]
@@ -38,7 +39,11 @@ shader_parameter/blur = 1.5
 resource_local_to_scene = true
 shader = ExtResource("15_ifebh")
 shader_parameter/haze = Color(0.67499995, 0.74333334, 0.8666667, 1)
-shader_parameter/amount = 0.12
+shader_parameter/amount = 0.25
+shader_parameter/use_depth_map = true
+shader_parameter/depth_map = ExtResource("16_ndu38")
+shader_parameter/far_depth = 0.27
+shader_parameter/near_depth = 0.85
 shader_parameter/far_y = 190.0
 shader_parameter/near_y = 280.0
 
@@ -91,7 +96,7 @@ haze_color = Color(0.67499995, 0.74333334, 0.8666667, 1)
 haze_amount = 0.275
 haze_material = SubResource("ShaderMaterial_ef7sl")
 depth_targets = Array[NodePath]([NodePath("../Terrace")])
-depth_fog = 0.12
+depth_fog = 0.25
 shadow_color = Color(0.045, 0.046666667, 0.1, 0.5833333)
 shadow_length = 0.4666666666666667
 shadow_fade = 0.45

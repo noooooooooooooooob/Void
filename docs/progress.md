@@ -7,7 +7,7 @@
 ## 완료된 기능
 
 | 기능 | 내용 | 위치 |
-| 깊이 안개 — 신사 정원·산 신사 (2026-12-23) | 먼 바닥·난간·도리이에 공기 색을 살짝 섞어 유닛이 앞으로 떨어져 보임. 배경만 0.12, 유닛엔 안 검 — 사용자 결정 | `Scripts/backgrounds/battle_mood.gd`, `Scenes/backgrounds/parts/depth_fog.gdshader`, 설계 `docs/superpowers/specs/2026-12-23-depth-fog-design.md` |
+| 깊이 안개 — 신사 정원·산 신사 (2026-12-23) | 먼 바닥·난간·도리이에 공기 색을 살짝 섞어 유닛이 앞으로 떨어져 보임. 뎁스맵으로 나무·석등은 또렷하게, 난간·깃발은 멀게. 배경만 0.25, 유닛엔 안 검 — 사용자 결정 | `Scripts/backgrounds/battle_mood.gd`, `Scenes/backgrounds/parts/depth_fog.gdshader`, 설계 `docs/superpowers/specs/2026-12-23-depth-fog-design.md` |
 | 번개 — 산 신사, 화면 번쩍임 설정 (2026-12-23) | 비가 올 때만 20~40초마다 침, 세기 0.3 — 사용자 결정. 설정 창 "화면 번쩍임" 으로 끌 수 있음. 언어를 바꾸면 설정 창 언어 줄이 어긋나던 것도 고침. 천둥소리는 아직 | `Scripts/backgrounds/lightning.gd`, `Scripts/settings/game_settings.gd`, 설계 `docs/superpowers/specs/2026-12-23-lightning-design.md` |
 | 공중 입자 — 신사 정원·산 신사 (2026-12-23) | 낮엔 단풍잎, 밤엔 하얀 반딧불 (해 질 녘에 서서히 바뀜). 양은 둘 다 0.4 — 사용자 결정. 산 신사는 단풍잎만, 비가 오면 줄어듦. 인스펙터에서 양·색·시각 조절 | `Scripts/backgrounds/air_particles.gd`, `Scenes/backgrounds/parts/falling_leaves.tscn`·`fireflies.tscn`, 설계 `docs/superpowers/specs/2026-12-23-air-particles-design.md` |
 | 비 부품 — 산 신사 (2026-12-22, 사용자 확인 대기) | `Rain` 노드 인스펙터에서 세기(`amount`, 기본 0 = 비 없음, 산 신사 0.3). 비는 의뢰마다 `RequestData.rain` 으로 정함(산 신사 의뢰 0.3, 나머지 맑음)·비 색·흐린 정도·흐린 색 조절. 빗줄기 두 겹·튀는 물방울·웅덩이 물결, 바닥이 젖고 하늘이 흐려짐. 센 비(0.6~)의 밤에 격자선이 어두운 문제 남음 | `Scenes/backgrounds/parts/rain.tscn`, `Scripts/backgrounds/rain.gd`, 설계 `docs/superpowers/specs/2026-12-22-rain-design.md` |

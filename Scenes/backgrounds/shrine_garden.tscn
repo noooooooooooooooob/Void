@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://c5yxjecsyp5ug" path="res://Scenes/ui/battle_screen/battle_board.tscn" id="7_20d21"]
 [ext_resource type="Script" uid="uid://c88tc5qecberv" path="res://Scripts/backgrounds/parallax_depth.gd" id="11_net6b"]
 [ext_resource type="Shader" uid="uid://dwafxyamuamj0" path="res://Scenes/backgrounds/parts/depth_fog.gdshader" id="12_2sa14"]
+[ext_resource type="Texture2D" uid="uid://brnpkfodlru26" path="res://Art/backgrounds/battle/shrine_garden_near_depth.png" id="13_y5vpo"]
 [ext_resource type="PackedScene" uid="uid://ijxldiuwenws" path="res://Scenes/backgrounds/parts/falling_leaves.tscn" id="14_hnsgl"]
 [ext_resource type="PackedScene" uid="uid://bvk5251a1fqc5" path="res://Scenes/backgrounds/parts/fireflies.tscn" id="15_2sa14"]
 
@@ -30,7 +31,11 @@ shader_parameter/blur = 1.5
 resource_local_to_scene = true
 shader = ExtResource("12_2sa14")
 shader_parameter/haze = Color(0.9791667, 0.63666666, 0.44333336, 1)
-shader_parameter/amount = 0.12
+shader_parameter/amount = 0.25
+shader_parameter/use_depth_map = true
+shader_parameter/depth_map = ExtResource("13_y5vpo")
+shader_parameter/far_depth = 0.27
+shader_parameter/near_depth = 0.85
 shader_parameter/far_y = 190.0
 shader_parameter/near_y = 280.0
 
@@ -64,7 +69,7 @@ haze_color = Color(0.9791667, 0.63666666, 0.44333336, 1)
 haze_amount = 0.3416666666666667
 haze_material = SubResource("ShaderMaterial_2gk7c")
 depth_targets = Array[NodePath]([NodePath("../NearLayer")])
-depth_fog = 0.12
+depth_fog = 0.25
 shadow_color = Color(0.0775, 0.031666666, 0.06333333, 0.6041667)
 shadow_length = 0.95
 shadow_fade = 0.4916666666666667
