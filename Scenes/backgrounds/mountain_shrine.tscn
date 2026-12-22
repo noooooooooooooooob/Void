@@ -23,6 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://c0isr8lj8ah6y" path="res://Scenes/backgrounds/parts/wet_floor.tscn" id="18_r6v7d"]
 [ext_resource type="Texture2D" uid="uid://bd8hh8dtwj2fm" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_wet.png" id="19_1g82b"]
 [ext_resource type="PackedScene" uid="uid://drfyca538cfkn" path="res://Scenes/backgrounds/parts/rain.tscn" id="20_1g82b"]
+[ext_resource type="PackedScene" uid="uid://ijxldiuwenws" path="res://Scenes/backgrounds/parts/falling_leaves.tscn" id="21_3h437"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ef7sl"]
 resource_local_to_scene = true
@@ -195,6 +196,11 @@ anchors_preset = 15
 grow_horizontal = 2
 grow_vertical = 2
 amount = 0.3
+
+[node name="FallingLeaves" parent="." unique_id=1139232805 instance=ExtResource("21_3h437")]
+layout_mode = 1
+anchors_preset = 15
+rain_cut = 0.5
 
 [node name="GroundFog" parent="." unique_id=886416631 instance=ExtResource("16_4p7ep")]
 modulate = Color(0.7833333, 0.82, 0.89166665, 0.15)

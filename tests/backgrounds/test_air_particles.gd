@@ -93,3 +93,20 @@ func test_layers_sit_behind_and_in_front_of_units_and_ignore_mouse():
 		assert_eq((p.get_node("Near") as CanvasItem).z_index, 3)
 		for c in [p, p.get_node("Far"), p.get_node("Near")]:
 			assert_eq((c as Control).mouse_filter, Control.MOUSE_FILTER_IGNORE)
+
+
+# 산 신사: 단풍잎은 비가 셀수록 준다 (젖은 잎은 덜 날린다)
+func test_shrine_leaves_thin_out_in_rain():
+	var shrine: Control = load("res://Scenes/backgrounds/mountain_shrine.tscn").instantiate()
+	add_child_autofree(shrine)
+	var m: BattleMood = shrine.get_node("BattleMood")
+	m.time_flows = false
+	m.time_of_day = 10.0
+	var part: AirParticles = shrine.get_node("FallingLeaves")
+	var rain: Rain = shrine.get_node("Rain")
+	assert_almost_eq(part.amount, 0.4, 0.001)
+	assert_almost_eq(part.rain_cut, 0.5, 0.001)
+	for pair in [[0.0, 0.4], [0.25, 0.3], [0.5, 0.2], [1.0, 0.2]]:
+		rain.amount = pair[0]
+		part._process(0.0)
+		assert_almost_eq(_param(part, "Far", &"density"), pair[1], 0.001, "비 %s" % pair[0])
