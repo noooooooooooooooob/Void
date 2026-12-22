@@ -66,6 +66,31 @@ func test_dry_by_default_and_values_reach_shader():
 	assert_almost_eq(float(m.get_shader_parameter(&"stone_darken")), 0.09, 0.001)
 
 
+# 밤에만 밝은 빛을 누른다. 낮에는 하늘이 그대로 비쳐야 한다
+func test_glare_cut_only_at_night():
+	var bg: Node = load(SHRINE).instantiate()
+	add_child_autofree(bg)
+	var f := bg.get_node("WetFloor") as WetFloor
+	var mood := bg.get_node("BattleMood") as BattleMood
+	var m := f.material as ShaderMaterial
+	assert_almost_eq(f.glare_cut, 0.88, 0.001, "많이 약하게 (사용자 결정)")
+	assert_almost_eq(f.glare_from, 0.15, 0.001)
+	for pair in [[12.0, 0.0], [17.0, 0.0], [18.5, 0.44], [22.0, 0.88], [2.0, 0.88], [7.0, 0.0]]:
+		mood.time_of_day = pair[0]
+		f._process(0.0)
+		assert_almost_eq(float(m.get_shader_parameter(&"glare_cut")), pair[1], 0.001, "%.1f시" % pair[0])
+
+
+# 바닥 안개는 16:9 보다 옆으로 넓은 화면(21:9 까지)에서도 끊기지 않는다
+func test_ground_fog_covers_wide_screens():
+	var bg: Node = load(SHRINE).instantiate()
+	add_child_autofree(bg)
+	var fog := bg.get_node("GroundFog") as Sprite2D
+	var area := fog.transform * fog.get_rect()
+	assert_almost_eq(area.position.x, 0.0, 0.01)
+	assert_gt(area.end.x, 1080.0 * 64.0 / 27.0)
+
+
 # 테라스 바로 다음에 그려야 격자·안개가 반사에 안 섞인다
 func test_mountain_shrine_has_wet_floor_after_terrace():
 	var bg: Node = load(SHRINE).instantiate()

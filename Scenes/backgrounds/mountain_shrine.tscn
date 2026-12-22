@@ -457,6 +457,7 @@ grow_vertical = 2
 texture = ExtResource("19_1g82b")
 wetness = 0.35
 blur = 3.0
+glare_cut = 0.88
 
 [node name="Rain" parent="." unique_id=397610659 instance=ExtResource("20_1g82b")]
 layout_mode = 1

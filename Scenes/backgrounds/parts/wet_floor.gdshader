@@ -9,6 +9,8 @@ uniform sampler2D screen_tex : hint_screen_texture, filter_nearest;
 uniform sampler2D mask : filter_nearest;
 uniform float puddle_strength = 0.8;
 uniform float blur = 0.0; // 비친 상이 번지는 폭 (마스크 픽셀, 세로 기준. 가로는 절반)
+uniform float glare_from = 0.15; // 비친 색이 이보다 밝으면 (선형 밝기)
+uniform float glare_cut = 0.0;   // 넘친 만큼을 이 비율로 깎는다 (밤에만, 시각이 곱해진 값)
 uniform float stone_strength = 0.0; // 젖음이 곱해진 값
 uniform float stone_darken = 0.0; // 젖음이 곱해진 값
 // 물에 비친 색에 곱하는 색 (하늘보다 조금 어둡고 푸르게)
@@ -35,6 +37,11 @@ void fragment() {
 		}
 	}
 	seen /= total;
+	//    밤의 석등처럼 밝은 것은 눌러서, 웅덩이가 스스로 빛나는 것처럼 보이지 않게 한다 (색은 그대로)
+	float top = max(seen.r, max(seen.g, seen.b));
+	if (top > glare_from) {
+		seen *= (glare_from + (top - glare_from) * (1.0 - glare_cut)) / top;
+	}
 	// 3. 웅덩이는 늘, 돌은 젖은 만큼. 돌은 젖으면 어두워지기도 한다
 	//    원하는 색 = 바닥 × keep + 반사 × s → 알파 섞기에 맞게 나눠 넣는다
 	float s = m.r * puddle_strength + m.g * stone_strength;

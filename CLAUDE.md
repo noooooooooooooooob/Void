@@ -240,6 +240,7 @@ res://
 - **흔들리는 천·배경 물체 그림자** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-cloth-and-prop-shadow-design.md`): 산 신사 `Terrace` 의 자식 `ClothSway`(깃발·나무 줄·토리이 술, 노드마다 방식·폭·빠르기·바람 `wind` — 음수 = 왼쪽, 바람은 오른쪽 → 왼쪽으로 단풍잎·비·구름 그림자와 같게, 사용자 결정)와 `PropShadow`(나무·토리이·석등 바닥 그림자, 길이 2.6배 — 사용자 결정). 앞마당 그림을 바꾸면 `Art_src/backgrounds/mountain_shrine/make_cloth_and_shadow.py` 를 다시 돌릴 것 (씬은 천을 뗀 `_no_cloth` 그림을 씀)
 - **나무 흔들림·석등 그늘** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-tree-sway-design.md`): 산 신사 `Terrace` 의 자식 `Scenes/backgrounds/parts/tree_sway.tscn`(`TreeSway`) — 바람이 불 때마다 가지가 통째로 살짝(`branch` 1.5) 밀렸다 돌아오고 잎은 작은 다발이 1픽셀씩 까딱임. **그림을 물결로 휘지 말 것** (깃발처럼 보임, 사용자 결정). 나무에 걸린 줄·바닥 그림자는 `followers` 로 같이 움직임. 앞마당 그림을 바꾸면 `Art_src/backgrounds/mountain_shrine/make_tree_sway.py` 도 다시 돌릴 것. 석등 몸통에는 나무·토리이 그늘이 걸림 (`PropShadow.lantern_shade` 1.0, 사용자 결정)
 - **석등 바닥 빛·일렁임** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-lantern-floor-light-design.md`): 부품 `lantern_light.tscn`(`MoodLight`) 의 자식 `FloorLight` 가 발밑 바닥을 비춘다 — `floor_strength`(산 신사 1.6)·`floor_offset`·`floor_size`, 일렁임 `flicker`(산 신사 0.12 — 둘 다 사용자 결정: 은은하게·살짝). 부품 기본값은 둘 다 0(없음)이라 다른 배경에서는 켜야 나온다
+- **밤 웅덩이의 밝은 빛 누르기** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-22-wet-floor-reflection-design.md` 끝): `WetFloor.glare_cut`(산 신사 0.88 — 사용자 결정)·`glare_from` — 석등이 비친 웅덩이가 스스로 빛나는 것처럼 보이지 않게, 밤에만 걸린다 (낮에 걸면 비친 하늘이 어두워짐)
 - 픽셀 아트는 쓰는 노드의 Texture Filter 를 Nearest 로 (프로젝트 기본은 일러스트용 Linear 유지)
 - 폴더는 필요할 때 만든다. 미리 다 만들지 않는다
 

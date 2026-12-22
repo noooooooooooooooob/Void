@@ -48,15 +48,40 @@ var rain := 0.0:
 		stone_darken = v
 		_apply()
 
+@export_group("밤의 밝은 빛")
+## 밤에 웅덩이·돌바닥에 비친 밝은 빛(석등 등)을 누르는 정도 (0 = 그대로, 1 = glare_from 보다 밝게는 안 비침). 낮에는 안 걸려 하늘은 그대로 비친다
+@export_range(0.0, 1.0, 0.01) var glare_cut := 0.0:
+	set(v):
+		glare_cut = v
+		_apply()
+## 이 밝기를 넘는 빛만 누른다
+@export_range(0.0, 1.0, 0.01) var glare_from := 0.15:
+	set(v):
+		glare_from = v
+		_apply()
+
 @export_group("유닛 반사")
 ## 웅덩이에 유닛이 비치는 세기 (0 = 끔)
 @export_range(0.0, 1.0, 0.01) var unit_puddle_strength := 0.6
 ## 돌바닥에 유닛이 비치는 세기 (젖음 1 일 때)
 @export_range(0.0, 1.0, 0.01) var unit_stone_strength := 0.25
 
+## 밝은 빛을 누르는 시각: 해 질 녘부터 서서히 걸려 밤에 다 걸리고, 아침에 풀린다 (시)
+const GLARE_START := 17.5
+const GLARE_END := 6.5
+const GLARE_FADE := 2.0
+
+## 마지막으로 반영한 시각 (바뀔 때만 다시 넣으려고). 배경에 BattleMood 가 없으면 -1
+var _hour := -1.0
+
 
 func _ready() -> void:
 	_apply()
+
+
+func _process(_delta: float) -> void:
+	if glare_cut > 0.0 and _mood_hour() != _hour:
+		_apply()
 
 
 ## 셰이더에 값을 넣는다. 돌 쪽 값에는 젖음을 곱한다
@@ -69,6 +94,23 @@ func _apply() -> void:
 	m.set_shader_parameter(&"puddle_strength", puddle_strength)
 	m.set_shader_parameter(&"stone_strength", stone_strength * current_wetness())
 	m.set_shader_parameter(&"stone_darken", stone_darken * current_wetness())
+	_hour = _mood_hour()
+	m.set_shader_parameter(&"glare_from", glare_from)
+	m.set_shader_parameter(&"glare_cut", glare_cut * night_part(_hour))
+
+
+## 밤인 정도 (0 = 낮, 1 = 밤). 시각을 모르면(BattleMood 없음) 낮으로 본다
+static func night_part(hour: float) -> float:
+	return AirParticles.hour_strength(hour, GLARE_START, GLARE_END, GLARE_FADE) if hour >= 0.0 else 0.0
+
+
+## 같은 배경의 BattleMood 시각 (없으면 -1)
+func _mood_hour() -> float:
+	if get_parent():
+		for n in get_parent().get_children():
+			if n is BattleMood:
+				return n.time_of_day
+	return -1.0
 
 
 ## 지금 실제 젖음 (평소 젖음 + 비)

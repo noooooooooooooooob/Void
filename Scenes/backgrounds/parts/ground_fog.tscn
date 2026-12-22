@@ -23,3 +23,5 @@ material = SubResource("ShaderMaterial_rnmmg")
 scale = Vector2(1.875, 1.5)
 texture = SubResource("NoiseTexture2D_1qb4c")
 centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2048, 256)
