@@ -7,6 +7,7 @@
 ## 완료된 기능
 
 | 기능 | 내용 | 위치 |
+| 석등 바닥 빛·일렁임 — 산 신사 (2026-12-23) | 석등 빛의 동그란 경계를 없애고 받침·발밑 바닥까지 은은하게 비춤, 양쪽 석등이 서로 다른 박자로 살짝 일렁임 (`MoodLight` 의 `floor_strength`·`flicker`) | `Scripts/backgrounds/mood_light.gd`, `Scenes/backgrounds/parts/lantern_light.tscn`, 설계 `docs/superpowers/specs/2026-12-23-lantern-floor-light-design.md` |
 | 나무 흔들림·석등 그늘 — 산 신사 (2026-12-23) | 바람이 불 때마다 가지가 통째로 살짝 밀렸다 돌아오고 잎은 작은 다발이 1픽셀씩 까딱임 (`TreeSway`, 걸린 줄·바닥 그림자도 같이). 석등 몸통에도 나무·토리이 그늘 (100%). 구름 그림자가 나무 줄기에 만들던 세로 경계와 줄 위의 하얀 선 고침. 테스트 1795개 통과 | `Scripts/backgrounds/tree_sway.gd`, `Scenes/backgrounds/parts/tree_sway.tscn`, 설계 `docs/superpowers/specs/2026-12-23-tree-sway-design.md` |
 | 흔들리는 천·배경 물체 그림자 — 산 신사 (2026-12-23) | 깃발 3개·토리이 천과 술·나무에 걸린 줄이 부드럽게 흔들리고, 나무·토리이·석등이 해·달을 따라 바닥에 그림자를 드리움 (천 그림자도 같이 흔들림). 큰 깃발은 펄럭임, 나머지는 살랑임, 그림자 길이 2.6배, 바람은 오른쪽 → 왼쪽으로 세게 — 사용자 결정. 인스펙터에서 조절 | `Scripts/backgrounds/cloth_sway.gd`·`prop_shadow.gd`, 설계 `docs/superpowers/specs/2026-12-23-cloth-and-prop-shadow-design.md` |
 | 구름 그림자 — 산 신사 (2026-12-23) | 낮에 구름 그늘이 바닥·유닛 위로 천천히 지나감 (비가 와도 보임, 밤엔 없음). 진하기 0.48·빠르기 0.05·구름 양 0.44 — 사용자 결정, 인스펙터에서 조절 | `Scripts/backgrounds/cloud_shadow.gd`, `Scenes/backgrounds/parts/cloud_shadow.tscn`, 설계 `docs/superpowers/specs/2026-12-23-cloud-shadow-design.md` |

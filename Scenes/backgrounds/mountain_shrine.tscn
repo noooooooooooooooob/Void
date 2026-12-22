@@ -76,7 +76,7 @@ diffuse_texture = ExtResource("18_cj3tl")
 normal_texture = ExtResource("15_ihiqf")
 texture_filter = 1
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_2vw16"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rtl5s"]
 resource_local_to_scene = true
 shader = ExtResource("21_3wbq2")
 shader_parameter/tree_turn = 0.0
@@ -100,7 +100,7 @@ shader_parameter/cloth_rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector
 shader_parameter/cloth_motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
 shader_parameter/cloth_winds = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_5xo0n"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0tl2g"]
 resource_local_to_scene = true
 shader = ExtResource("25_5xo0n")
 shader_parameter/tree_turn = 0.0
@@ -118,6 +118,34 @@ shader_parameter/haze_amount = 0.0
 diffuse_texture = ExtResource("23_0tl2g")
 normal_texture = ExtResource("15_ihiqf")
 texture_filter = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2vw16"]
+resource_local_to_scene = true
+shader = ExtResource("25_5xo0n")
+shader_parameter/tree_turn = 0.0
+shader_parameter/tree_pivot = Vector2(150, 60)
+shader_parameter/tree_reach = 195.0
+shader_parameter/count = 0
+shader_parameter/rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/winds = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/fold = 0.0
+shader_parameter/haze = Color(0, 0, 0, 0)
+shader_parameter/haze_amount = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5xo0n"]
+resource_local_to_scene = true
+shader = ExtResource("25_5xo0n")
+shader_parameter/tree_turn = 0.0
+shader_parameter/tree_pivot = Vector2(150, 60)
+shader_parameter/tree_reach = 195.0
+shader_parameter/count = 0
+shader_parameter/rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/winds = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/fold = 0.0
+shader_parameter/haze = Color(0, 0, 0, 0)
+shader_parameter/haze_amount = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qtjf5"]
 resource_local_to_scene = true
@@ -161,38 +189,10 @@ shader_parameter/fold = 0.0
 shader_parameter/haze = Color(0, 0, 0, 0)
 shader_parameter/haze_amount = 0.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_gdo8t"]
-resource_local_to_scene = true
-shader = ExtResource("25_5xo0n")
-shader_parameter/tree_turn = 0.0
-shader_parameter/tree_pivot = Vector2(150, 60)
-shader_parameter/tree_reach = 195.0
-shader_parameter/count = 0
-shader_parameter/rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
-shader_parameter/motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
-shader_parameter/winds = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/fold = 0.0
-shader_parameter/haze = Color(0, 0, 0, 0)
-shader_parameter/haze_amount = 0.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_6kmgb"]
-resource_local_to_scene = true
-shader = ExtResource("25_5xo0n")
-shader_parameter/tree_turn = 0.0
-shader_parameter/tree_pivot = Vector2(150, 60)
-shader_parameter/tree_reach = 195.0
-shader_parameter/count = 0
-shader_parameter/rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
-shader_parameter/motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
-shader_parameter/winds = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/fold = 0.0
-shader_parameter/haze = Color(0, 0, 0, 0)
-shader_parameter/haze_amount = 0.0
-
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_r6v7d"]
 light_mode = 1
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_bw7np"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gdo8t"]
 resource_local_to_scene = true
 shader = ExtResource("28_8qr25")
 shader_parameter/strength = 0.48
@@ -341,7 +341,7 @@ leaf_map = ExtResource("18_rtl5s")
 followers = Array[NodePath]([NodePath("../TreeRopes"), NodePath("../PropShadow")])
 
 [node name="PropShadow" parent="Terrace" unique_id=52111635 instance=ExtResource("20_mum4u")]
-material = SubResource("ShaderMaterial_2vw16")
+material = SubResource("ShaderMaterial_rtl5s")
 layout_mode = 1
 anchors_preset = 15
 casters = ExtResource("22_rtl5s")
@@ -349,7 +349,7 @@ cloth_art = ExtResource("23_0tl2g")
 cloths = Array[NodePath]([NodePath("../FlagLeft"), NodePath("../FlagRight"), NodePath("../ToriiCloth"), NodePath("../TreeRopes"), NodePath("../ToriiTassels")])
 
 [node name="FlagLeft" parent="Terrace" unique_id=1988109476 instance=ExtResource("24_2vw16")]
-material = SubResource("ShaderMaterial_5xo0n")
+material = SubResource("ShaderMaterial_0tl2g")
 layout_mode = 1
 anchors_preset = 15
 texture = SubResource("CanvasTexture_scov0")
@@ -361,7 +361,7 @@ speed = 2.4
 distance = 0.88
 
 [node name="FlagMiddle" parent="Terrace" unique_id=913385155 instance=ExtResource("24_2vw16")]
-material = SubResource("ShaderMaterial_qtjf5")
+material = SubResource("ShaderMaterial_2vw16")
 layout_mode = 1
 anchors_preset = 15
 texture = SubResource("CanvasTexture_scov0")
@@ -372,7 +372,7 @@ phase = 1.7
 distance = 0.91
 
 [node name="FlagRight" parent="Terrace" unique_id=2064576836 instance=ExtResource("24_2vw16")]
-material = SubResource("ShaderMaterial_rd634")
+material = SubResource("ShaderMaterial_5xo0n")
 layout_mode = 1
 anchors_preset = 15
 texture = SubResource("CanvasTexture_scov0")
@@ -385,7 +385,7 @@ phase = 3.4
 distance = 0.84
 
 [node name="ToriiCloth" parent="Terrace" unique_id=108414174 instance=ExtResource("24_2vw16")]
-material = SubResource("ShaderMaterial_scov0")
+material = SubResource("ShaderMaterial_qtjf5")
 layout_mode = 1
 anchors_preset = 15
 texture = SubResource("CanvasTexture_scov0")
@@ -396,7 +396,7 @@ phase = 5.1
 distance = 0.79
 
 [node name="TreeRopes" parent="Terrace" unique_id=290713530 instance=ExtResource("24_2vw16")]
-material = SubResource("ShaderMaterial_gdo8t")
+material = SubResource("ShaderMaterial_rd634")
 layout_mode = 1
 anchors_preset = 15
 texture = SubResource("CanvasTexture_scov0")
@@ -408,7 +408,7 @@ phase = 0.6
 distance = 0.67
 
 [node name="ToriiTassels" parent="Terrace" unique_id=2127840231 instance=ExtResource("24_2vw16")]
-material = SubResource("ShaderMaterial_6kmgb")
+material = SubResource("ShaderMaterial_scov0")
 layout_mode = 1
 anchors_preset = 15
 texture = SubResource("CanvasTexture_scov0")
@@ -424,12 +424,18 @@ position = Vector2(144, 450)
 energy = 1.628
 texture_scale = 3.0
 height = 100.0
+halo_size = 1.9
+flicker = 0.12
+floor_strength = 1.6
 
 [node name="LanternLightRight" parent="Terrace" unique_id=746098261 instance=ExtResource("16_pfkmm")]
 position = Vector2(1800, 456)
 energy = 1.628
 texture_scale = 3.0
 height = 100.0
+halo_size = 1.9
+flicker = 0.12
+floor_strength = 1.6
 
 [node name="Emission" type="TextureRect" parent="Terrace" unique_id=882068730]
 self_modulate = Color(1.5, 1.5, 1.5, 1)
@@ -474,7 +480,7 @@ grow_vertical = 2
 rain_cut = 2.0
 
 [node name="CloudShadow" parent="." unique_id=1248408037 instance=ExtResource("27_n3mnc")]
-material = SubResource("ShaderMaterial_bw7np")
+material = SubResource("ShaderMaterial_gdo8t")
 layout_mode = 1
 depth_map = ExtResource("16_ndu38")
 
