@@ -21,7 +21,7 @@ const INTENT_ICON := preload("res://Scenes/ui/battle_screen/intent_icon.tscn")
 @export var highlight_boost := 0.35
 ## 행동 예고 아이콘 줄과 그림 꼭대기 사이 간격 (px, 화면 기준)
 @export var intent_gap := 6.0
-## 상태 이펙트(혈갑 등) 그림의 배율. UnitData.battle_scale 과 같은 단위 (10 = 128px 픽셀 그림을 화면 2배로).
+## 상태 이펙트 그림의 배율. UnitData.battle_scale 과 같은 단위 (10 = 128px 픽셀 그림을 화면 2배로).
 ## 이펙트는 유닛 그림의 자식이라 흔들림·숨김을 같이 따라가고, 크기만 이 값으로 맞춘다.
 @export var effect_scale := 10.0
 

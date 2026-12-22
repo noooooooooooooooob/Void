@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://clddq1d7jay83" path="res://Art/characters/hongyeon/idle/hongyeon_idle_emission.png" id="1_bthvb"]
 
+[ext_resource type="Texture2D" uid="uid://dgoekcbq5m3g6" path="res://Art/characters/hongyeon/mark/hongyeon_mark_emission.png" id="2_mke"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_t1oub"]
 atlas = ExtResource("1_bthvb")
 region = Rect2(0, 0, 128, 128)
@@ -103,44 +105,44 @@ atlas = ExtResource("1_bthvb")
 region = Rect2(384, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iwp4g"]
-atlas = ExtResource("1_bthvb")
+atlas = ExtResource("2_mke")
 region = Rect2(0, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g6kc4"]
-atlas = ExtResource("1_bthvb")
-region = Rect2(0, 0, 128, 128)
+atlas = ExtResource("2_mke")
+region = Rect2(128, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_np5kb"]
-atlas = ExtResource("1_bthvb")
-region = Rect2(0, 0, 128, 128)
+atlas = ExtResource("2_mke")
+region = Rect2(256, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3pv8a"]
-atlas = ExtResource("1_bthvb")
-region = Rect2(0, 0, 128, 128)
+atlas = ExtResource("2_mke")
+region = Rect2(384, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_34gs4"]
-atlas = ExtResource("1_bthvb")
-region = Rect2(0, 0, 128, 128)
+atlas = ExtResource("2_mke")
+region = Rect2(512, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4b2w0"]
-atlas = ExtResource("1_bthvb")
-region = Rect2(0, 0, 128, 128)
+atlas = ExtResource("2_mke")
+region = Rect2(640, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ttbf1"]
-atlas = ExtResource("1_bthvb")
-region = Rect2(0, 0, 128, 128)
+atlas = ExtResource("2_mke")
+region = Rect2(768, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qwsuk"]
-atlas = ExtResource("1_bthvb")
-region = Rect2(0, 0, 128, 128)
+atlas = ExtResource("2_mke")
+region = Rect2(896, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6a7we"]
-atlas = ExtResource("1_bthvb")
-region = Rect2(0, 0, 128, 128)
+atlas = ExtResource("2_mke")
+region = Rect2(1024, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0yvf0"]
-atlas = ExtResource("1_bthvb")
-region = Rect2(0, 0, 128, 128)
+atlas = ExtResource("2_mke")
+region = Rect2(1152, 0, 128, 128)
 
 [resource]
 animations = [{
