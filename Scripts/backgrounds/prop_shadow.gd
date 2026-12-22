@@ -80,13 +80,17 @@ func to_art(at: Vector2) -> Vector2:
 func _send_cloths(m: ShaderMaterial) -> void:
 	var rects: Array[Vector4] = []
 	var motions: Array[Vector4] = []
+	var winds := PackedFloat32Array()
 	for p in cloths:
 		var c := get_node_or_null(p) as ClothSway
 		if c and c.visible and cloth_art:
 			rects.append_array(c.rect_vectors())
 			motions.append_array(c.motions())
+			winds.append_array(c.winds())
 	m.set_shader_parameter(&"cloth_count", mini(rects.size(), MAX_CLOTHS))
 	rects.resize(MAX_CLOTHS)
 	motions.resize(MAX_CLOTHS)
+	winds.resize(MAX_CLOTHS)
 	m.set_shader_parameter(&"cloth_rects", rects)
 	m.set_shader_parameter(&"cloth_motions", motions)
+	m.set_shader_parameter(&"cloth_winds", winds)

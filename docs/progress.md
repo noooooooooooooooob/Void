@@ -7,7 +7,7 @@
 ## 완료된 기능
 
 | 기능 | 내용 | 위치 |
-| 흔들리는 천·배경 물체 그림자 — 산 신사 (2026-12-23) | 깃발 3개·토리이 천과 술·나무에 걸린 줄이 부드럽게 흔들리고, 나무·토리이·석등이 해·달을 따라 바닥에 그림자를 드리움 (천 그림자도 같이 흔들림). 큰 깃발은 펄럭임, 나머지는 살랑임, 그림자 길이 2.6배 — 사용자 결정. 인스펙터에서 조절 | `Scripts/backgrounds/cloth_sway.gd`·`prop_shadow.gd`, 설계 `docs/superpowers/specs/2026-12-23-cloth-and-prop-shadow-design.md` |
+| 흔들리는 천·배경 물체 그림자 — 산 신사 (2026-12-23) | 깃발 3개·토리이 천과 술·나무에 걸린 줄이 부드럽게 흔들리고, 나무·토리이·석등이 해·달을 따라 바닥에 그림자를 드리움 (천 그림자도 같이 흔들림). 큰 깃발은 펄럭임, 나머지는 살랑임, 그림자 길이 2.6배, 바람은 오른쪽 → 왼쪽으로 세게 — 사용자 결정. 인스펙터에서 조절 | `Scripts/backgrounds/cloth_sway.gd`·`prop_shadow.gd`, 설계 `docs/superpowers/specs/2026-12-23-cloth-and-prop-shadow-design.md` |
 | 구름 그림자 — 산 신사 (2026-12-23) | 낮에 구름 그늘이 바닥·유닛 위로 천천히 지나감 (비가 와도 보임, 밤엔 없음). 진하기 0.48·빠르기 0.05·구름 양 0.44 — 사용자 결정, 인스펙터에서 조절 | `Scripts/backgrounds/cloud_shadow.gd`, `Scenes/backgrounds/parts/cloud_shadow.tscn`, 설계 `docs/superpowers/specs/2026-12-23-cloud-shadow-design.md` |
 | 신사 배경 하나로 합침 (2026-12-23) | 신사 정원 의뢰·기본 보스 전투도 산 신사 배경을 씀(그림이 똑같음). 정원 의뢰는 맑음, 맑은 밤엔 반딧불 — 사용자 결정 | `requests/신사 정원의 꺼진 등롱.tres`, `battles/boss_battle.tres`, `Scenes/backgrounds/mountain_shrine.tscn` |
 | 비 올 때 먼 산 묻힘 — 산 신사 (2026-12-23) | 비가 셀수록 뒤쪽 산부터 하늘에 묻힘. 비가 없으면 그대로 | `Scripts/backgrounds/battle_mood.gd`, `Scenes/backgrounds/parts/mood_haze.gdshader`, 설계 `docs/superpowers/specs/2026-12-23-rain-far-haze-design.md` |

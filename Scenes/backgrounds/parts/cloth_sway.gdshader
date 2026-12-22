@@ -7,6 +7,7 @@ shader_type canvas_item;
 uniform int count = 0;
 uniform vec4 rects[12];
 uniform vec4 motions[12];
+uniform float winds[12];
 uniform float fold = 0.0; // 주름 명암
 uniform vec4 haze : source_color = vec4(0.0); // 깊이 안개 색
 uniform float haze_amount = 0.0;
@@ -35,11 +36,11 @@ void fragment() {
 		vec4 rect = rects[i];
 		vec4 motion = motions[i];
 		// 1. 이 천의 칸 (흔들려 나가는 만큼 넓게) 밖은 건너뛴다
-		if (px.x < rect.x - 5.0 || px.x >= rect.x + rect.z + 5.0 || px.y < rect.y || px.y >= rect.y + rect.w + 3.0) {
+		if (px.x < rect.x - CLOTH_REACH || px.x >= rect.x + rect.z + CLOTH_REACH || px.y < rect.y || px.y >= rect.y + rect.w + 3.0) {
 			continue;
 		}
 		// 2. 옮긴 자리의 그림. 그림 픽셀끼리 만나는 금에서만 화면 1픽셀 폭으로 섞는다 → 또렷하면서 부드럽게 움직인다
-		vec2 from = p + cloth_offset(px, rect, motion);
+		vec2 from = p + cloth_offset(px, rect, motion, winds[i]);
 		vec2 seam = floor(from + 0.5);
 		vec2 f = clamp((from - seam) / screen_px + 0.5, 0.0, 1.0);
 		c = mix(

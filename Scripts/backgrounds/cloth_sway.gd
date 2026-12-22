@@ -11,6 +11,9 @@ const MAX_RECTS := 12
 ## 칸마다 박자가 어긋나는 크기 (라디안)
 const PHASE_STEP := 1.3
 
+## 흔들리고 밀린 천이 칸 밖으로 나갈 수 있는 최대 픽셀 (셰이더의 CLOTH_REACH 와 같다). 넘으면 끝이 잘린다
+const MAX_REACH := 7.0
+
 ## 흔들리는 방식
 enum Style {
 	DRIFT,  ## 살랑임: 통째로 잔잔하게
@@ -31,6 +34,12 @@ enum Style {
 @export_range(0.0, 2.0, 0.1) var amount := 1.5:
 	set(v):
 		amount = v
+		_apply()
+## 바람에 밀리는 폭 (끝에서, 그림 픽셀). 음수 = 화면 왼쪽, 양수 = 오른쪽, 0 = 제자리에서 좌우로.
+## 바람 세기가 천천히 변해 이 값의 30~100% 사이에서 움직인다. 단풍잎·비·구름 그림자와 같은 쪽으로 둘 것
+@export_range(-4.0, 4.0, 0.1) var wind := 0.0:
+	set(v):
+		wind = v
 		_apply()
 ## 흔들리는 빠르기 (0 = 멈춤)
 @export_range(0.0, 6.0, 0.1) var speed := 2.0:
@@ -71,6 +80,14 @@ func motions() -> Array[Vector4]:
 	return list
 
 
+## 셰이더에 넣는 칸마다의 바람. PropShadow 도 읽는다
+func winds() -> PackedFloat32Array:
+	var list := PackedFloat32Array()
+	list.resize(mini(cloth_rects.size(), MAX_RECTS))
+	list.fill(wind)
+	return list
+
+
 ## 셰이더에 넣는 칸들 (x, y, 너비, 높이)
 func rect_vectors() -> Array[Vector4]:
 	var list: Array[Vector4] = []
@@ -85,11 +102,14 @@ func _apply() -> void:
 		return
 	var rects := rect_vectors()
 	var moves := motions()
+	var pushes := winds()
 	m.set_shader_parameter(&"count", rects.size())
 	rects.resize(MAX_RECTS)
 	moves.resize(MAX_RECTS)
+	pushes.resize(MAX_RECTS)
 	m.set_shader_parameter(&"rects", rects)
 	m.set_shader_parameter(&"motions", moves)
+	m.set_shader_parameter(&"winds", pushes)
 	m.set_shader_parameter(&"fold", fold if style == Style.FLUTTER and amount > 0.0 else 0.0)
 
 

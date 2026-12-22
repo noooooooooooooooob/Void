@@ -22,6 +22,7 @@ uniform vec2 lantern_right_foot = vec2(600.0, 198.0);
 uniform int cloth_count = 0;
 uniform vec4 cloth_rects[20];
 uniform vec4 cloth_motions[20];
+uniform float cloth_winds[20];
 
 // 바닥 자리 px 에 그림자를 드리우는 물체 픽셀과 그 높이 비율 (x, y, 비율). 없으면 비율 -1
 vec3 source_of(vec2 px, vec2 foot) {
@@ -51,10 +52,10 @@ float cloth_shape(vec2 at) {
 	float a = 0.0;
 	for (int i = 0; i < cloth_count; i++) {
 		vec4 r = cloth_rects[i];
-		if (px.x < r.x - 5.0 || px.x >= r.x + r.z + 5.0 || px.y < r.y || px.y >= r.y + r.w + 3.0) {
+		if (px.x < r.x - CLOTH_REACH || px.x >= r.x + r.z + CLOTH_REACH || px.y < r.y || px.y >= r.y + r.w + 3.0) {
 			continue;
 		}
-		vec2 from = floor(px + 0.5 + cloth_offset(px, r, cloth_motions[i]));
+		vec2 from = floor(px + 0.5 + cloth_offset(px, r, cloth_motions[i], cloth_winds[i]));
 		if (all(greaterThanEqual(from, r.xy)) && all(lessThan(from, r.xy + r.zw))) {
 			a = max(a, texelFetch(cloth_art, ivec2(from), 0).a);
 		}

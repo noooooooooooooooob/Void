@@ -132,6 +132,36 @@ func test_tree_ropes_drift_each_on_its_own_beat():
 	assert_ne(_param(c, &"motions")[0].w, _param(c, &"motions")[1].w)
 
 
+# 사용자 결정: 바람은 화면 오른쪽 → 왼쪽 (단풍잎·비·구름 그림자와 같게), 세게
+func test_wind_leans_every_cloth_left():
+	for n in CLOTHS:
+		var c := _cloth(n)
+		assert_lt(c.wind, 0.0, n)
+		assert_almost_eq(_param(c, &"winds")[0], c.wind, 0.001, n)
+		var height: int = c.cloth_rects[0].size.y
+		var sum := 0.0
+		for step in 400:
+			sum += _offset(c, height - 1, height, step * 0.1)
+		assert_gt(sum / 400.0, 0.5, n + " 끝이 평균적으로 왼쪽에 있다 (읽는 자리가 오른쪽)")
+
+
+func test_shadow_leans_with_the_cloth():
+	shadow.update()
+	assert_almost_eq(_param(shadow, &"cloth_winds")[0], _cloth("FlagLeft").wind, 0.001)
+	assert_almost_eq(_param(shadow, &"cloth_winds")[3], _cloth("TreeRopes").wind, 0.001)
+
+
+# 흔들려 나간 천이 셰이더가 살피는 여유(MAX_REACH) 밖으로 나가면 끝이 잘린다
+func test_cloth_stays_inside_drawn_margin():
+	for n in CLOTHS:
+		var c := _cloth(n)
+		var height: int = c.cloth_rects[0].size.y
+		var far := 0.0
+		for step in 2000:
+			far = maxf(far, absf(_offset(c, height - 1, height, step * 0.05)))
+		assert_lt(far, ClothSway.MAX_REACH, n)
+
+
 # 이웃한 줄·칸이 1픽셀 넘게 어긋나면 천이 찢어진 것처럼 보인다 (예전에 그래서 뺐음).
 # 셰이더 식(cloth_sway.gdshaderinc)과 같은 계산으로 본다
 func test_neighbour_rows_never_tear():
@@ -152,8 +182,9 @@ func test_neighbour_rows_never_tear():
 
 func _offset(c: ClothSway, y: int, height: int, t: float) -> float:
 	var down := y / float(height)
-	if c.style == ClothSway.Style.DRIFT:
-		return sin(down * 3.0 + t * c.speed + c.phase) * c.amount * smoothstep(0.0, 0.2, down)
-	var a := y * 0.16 - t * c.speed + c.phase
 	var gust := 0.65 + 0.35 * sin(t * c.speed * 0.3 + c.phase)
-	return (sin(a) + 0.5 * sin(a * 0.53 + 1.3)) * c.amount * gust * down
+	var lean := -c.wind * gust * down
+	if c.style == ClothSway.Style.DRIFT:
+		return sin(down * 3.0 + t * c.speed + c.phase) * c.amount * smoothstep(0.0, 0.2, down) + lean
+	var a := y * 0.16 - t * c.speed + c.phase
+	return (sin(a) + 0.5 * sin(a * 0.53 + 1.3)) * c.amount * gust * down + lean
