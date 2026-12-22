@@ -24,3 +24,9 @@
 1. 바닥 그림 노드에 `depth_fog.gdshader` 재질 (Local to Scene 켬), `far_y` = 바닥이 시작되는 줄
 2. `BattleMood` 의 Depth Targets 에 그 노드, Depth Fog 0.12
 앞쪽에 크게 서 있는 물체(기둥 등)가 바닥 그림에 같이 있으면 그것도 흐려지니 뎁스맵을 만들 것.
+
+## 산 신사 전용 뎁스맵 (같은 날 추가, 사용자 결정)
+- 받은 뎁스맵은 석등(216~245)이 발밑 바닥(166)보다 훨씬 가까워, 석등만 안개가 안 걸리고 앞으로 떠 보였다. 뒤의 난간·바위·나무도 바닥보다 가까웠다
+- `mountain_shrine_4_terrace_depth.png`: 석등을 바닥 거리로 물리고 뒤 물체는 순서를 지켜 석등 뒤로, 바닥은 안쪽 끝을 40 더 멀게 (안개 약 9% → 16%, 가까운 바닥은 그대로)
+- 만드는 스크립트 `Art_src/backgrounds/mountain_shrine/make_depth.py`. 받은 뎁스맵 `shrine_garden_near_depth.png` 는 이 스크립트와 그림자 스크립트(`make_cloth_and_shadow.py`)의 입력이라 남긴다
+- 천(`ClothSway.distance`)도 새 거리에 맞춤. 뎁스맵을 바꾸면 이 값도 다시 맞출 것
