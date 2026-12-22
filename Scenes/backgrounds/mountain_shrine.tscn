@@ -73,6 +73,7 @@ time_of_day = 10.0
 sky_horizon_y = 420.0
 
 [node name="Sky" type="TextureRect" parent="." unique_id=1537245811]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -96,6 +97,7 @@ position = Vector2(701.18097, 1.4321419)
 
 [node name="Peaks" type="TextureRect" parent="." unique_id=2097159209]
 light_mask = 0
+texture_filter = 1
 material = SubResource("ShaderMaterial_5x2vv")
 layout_mode = 1
 anchors_preset = 15
@@ -111,6 +113,7 @@ script = ExtResource("2_xvwo6")
 strength = 18.0
 
 [node name="Clouds" type="TextureRect" parent="." unique_id=550447403]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -125,6 +128,7 @@ script = ExtResource("2_xvwo6")
 strength = 11.0
 
 [node name="Terrace" type="TextureRect" parent="." unique_id=311406349]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -460,6 +464,7 @@ offset_right = 911.7901
 offset_bottom = 801.8021
 
 [node name="Frame" type="TextureRect" parent="." unique_id=1594549977]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
