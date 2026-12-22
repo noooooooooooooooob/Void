@@ -61,6 +61,16 @@ var _history: Array[Dictionary] = []
 
 func _ready() -> void:
 	_table = DialogueTable.load_csv(dialogue_csv)
+	if StageRun.story_part == "intro":
+		# 튜토리얼에서만 사무소와 동일한 64px 배우를 쓴다. 일지의 단독 재생은 유지한다.
+		var skins := {"hero":"protagonist","brandt":"wes_brandt","holt":"kasper_holt","ines":"ines_halver"}
+		for actor in find_children("*","CutsceneActor",true,false):
+			var sprite := actor.get_node_or_null("Sprite") as AnimatedSprite2D
+			if sprite and skins.has(actor.speaker_id):
+				sprite.sprite_frames = CrewArt.frames(skins[actor.speaker_id])
+				sprite.offset = Vector2(0,-32)
+				sprite.scale *= 2.
+				sprite.play(&"idle")
 	# Call Method 키가 끝 신호보다 늦게 도는 일이 없게, 씬 설정과 무관하게 즉시 호출로 고정
 	_player.callback_mode_method = AnimationMixer.ANIMATION_CALLBACK_MODE_METHOD_IMMEDIATE
 	_player.animation_finished.connect(_on_animation_finished)
@@ -222,6 +232,15 @@ func _finish() -> void:
 	_finished_emitted = true
 	_anim_done = false
 	finished.emit()
+	if StageRun.story_part == "intro":
+		match dialogue_csv.get_file():
+			"scene_01.csv":
+				next_scene = "res://Scenes/cutscenes/scene_02_first_office.tscn"
+			"scene_02.csv":
+				next_scene = "res://Scenes/cutscenes/scene_03_train.tscn"
+			"scene_03.csv":
+				StageRun.story_part = "arrival"
+				next_scene = FirstFloor.STORY
 	if next_scene != "":
 		get_tree().change_scene_to_file.call_deferred(next_scene)
 

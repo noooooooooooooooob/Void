@@ -33,6 +33,10 @@ var turn_order := TurnOrder.new()
 var movement: BattleMovement
 ## 적 행동 (enemy_ai.gd)
 var enemy_ai: EnemyAI
+## 칸 회피가 가능한 전투의 단일 원거리 공격만 고정한다. 기존 추적 전투는 기본값을 쓴다.
+var lock_strikes := false
+var teach_dodge := false
+signal strike_evaded(unit: BattleUnit, at: Vector2i)
 ## 덱 규칙 (battle_deck.gd)
 var deck_rules: BattleDeck
 ## 카드 사용 규칙 (battle_card_play.gd)
@@ -381,6 +385,8 @@ func run_enemy_turn(u: BattleUnit) -> void:
 ## 아무것도 바꾸지 않는다 — 원거리 대상 다시 고르기는 상태·사망 뒤 _refresh_intent_targets 가 한다
 ## (화면이 볼 때 고르면 마우스를 올렸는지에 따라 전투 난수가 달라지므로, 최종 리뷰 2026-12-08).
 func intent_origin(u: BattleUnit, intent: EnemyIntent) -> BattleUnit:
+	if intent and intent.locked_cell != BattleTypes.NO_CELL:
+		return unit_at(BattleTypes.Side.ALLY, intent.locked_cell)
 	if intent == null or intent.card == null:
 		return null
 	match intent.card.attack_type:
@@ -394,6 +400,8 @@ func intent_origin(u: BattleUnit, intent: EnemyIntent) -> BattleUnit:
 ## 원거리 예고 하나의 대상이 지금 고를 수 없으면(죽음·은신·도발 등) 다시 고른다 (어그로 가중 랜덤, 전투 난수).
 ## 유효하면 그대로 둬서, 같은 대상이 유지된다. 적 차례 시작에도 부른다 (EnemyAI.run_turn).
 func refresh_intent_target(u: BattleUnit, intent: EnemyIntent) -> void:
+	if intent and intent.locked_cell != BattleTypes.NO_CELL:
+		return
 	if intent and intent.card and intent.card.attack_type == "ranged" and not _ranged_target_valid(intent.target):
 		intent.target = enemy_ai.pick_ranged_target(u)
 

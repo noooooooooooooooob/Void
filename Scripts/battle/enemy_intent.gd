@@ -13,6 +13,8 @@ var card: CardData
 ## 원거리 카드의 기억한 대상. 대상이 유효한 동안 유지하고, 무효가 되면 Battle.intent_origin 이 다시 고른다.
 ## 근접·아군·자신 카드는 볼 때마다 계산하므로 null.
 var target: BattleUnit
+## 칸 예고 공격은 라운드 시작의 좌표를 기억한다. 이동한 대상을 따라가지 않는다.
+var locked_cell := BattleTypes.NO_CELL
 
 
 func _init(intent_card: CardData = null, intent_target: BattleUnit = null) -> void:

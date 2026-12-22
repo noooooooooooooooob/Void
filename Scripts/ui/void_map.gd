@@ -25,12 +25,28 @@ var _pin_nodes: Array[Button] = []  # 템플릿에서 복제한 핀 (pins 와 �
 
 func _ready() -> void:
 	%PinTemplate.visible = false
+	var paper: TextureRect = %MapArea.get_node("MapPaper")
+	paper.texture = ExpeditionUI.chart()
+	paper.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	paper.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	ExpeditionUI.panel(%MapArea,Rect2(0,0,820,736),Color("171623"),ExpeditionUI.RIM)
+	%MapArea.move_child(%MapArea.get_child(-1),0)
+	var caption: Label = %MapArea.get_node("MapCaption")
+	caption.add_theme_color_override("font_color",ExpeditionUI.GOLD)
+	caption.hide()
+	%EmptyHint.add_theme_color_override("font_color",ExpeditionUI.PAPER)
+	%EmptyHint.add_theme_constant_override("outline_size",8)
+	%EmptyHint.add_theme_color_override("font_outline_color",Color("161427"))
+	%MapArea.get_node("MapPaper").modulate = Color(.94,.89,.84)
 	%EnterButton.pressed.connect(enter)
 	# 지도 크기가 바뀌면(창 크기) 핀 자리를 다시 잡는다
 	%MapArea.resized.connect(_place_pins)
 	if run == null:
 		set_run(get_node_or_null("/root/StageRun"))
-	set_requests(RequestData.load_all(request_dir))
+	var contracts := RequestData.load_all(request_dir)
+	if run == StageRun:
+		contracts.append(StageRun.first_request())
+	set_requests(contracts)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -79,6 +95,16 @@ func refresh() -> void:
 		var pin: Button = %PinTemplate.duplicate()
 		pin.visible = true
 		pin.text = r.card_title()
+		pin.add_theme_stylebox_override("normal", ExpeditionUI.box())
+		pin.add_theme_stylebox_override("pressed", ExpeditionUI.box(Color("773a32"),ExpeditionUI.GOLD,2))
+		pin.add_theme_stylebox_override("hover", ExpeditionUI.box(Color("3f3547"),ExpeditionUI.JADE,2))
+		for state in ["normal","pressed","hover"]:
+			var style := pin.get_theme_stylebox(state)
+			style.content_margin_left = 14
+			style.content_margin_right = 14
+		pin.add_theme_color_override("font_color",ExpeditionUI.PAPER)
+		pin.add_theme_color_override("font_pressed_color",ExpeditionUI.PAPER)
+		pin.custom_minimum_size.y = 42
 		pin.pressed.connect(select.bind(r))
 		%MapArea.add_child(pin)
 		_pin_nodes.append(pin)
@@ -119,7 +145,8 @@ func _place_pins() -> void:
 	var area: Vector2 = %MapArea.size
 	for i in _pin_nodes.size():
 		var pin := _pin_nodes[i]
-		var p := pins[i].map_position.clamp(Vector2.ZERO, Vector2.ONE) * area
+		var chart := Vector2.ONE * minf(area.x,area.y)
+		var p := pins[i].map_position.clamp(Vector2.ZERO, Vector2.ONE) * chart + (area-chart)*.5
 		pin.reset_size()
 		pin.position = (p - Vector2(pin.size.x / 2, pin.size.y / 2)).clamp(Vector2.ZERO, area - pin.size)
 		# 앞 핀과 겹치면(같은 자리) 겹치지 않을 때까지 아래로 내린다

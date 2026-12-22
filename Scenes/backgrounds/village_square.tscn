@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Art/expedition/square.png" id="1"]
+[ext_resource type="Script" path="res://Scripts/ui/village_style.gd" id="2"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/battle_screen/battle_board.tscn" id="7_20d21"]
+
+[node name="VillageSquare" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Square" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1")
+centered = false
+scale = Vector2(3, 3)
+
+[node name="Presentation" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="Ally Board" parent="." unique_id=1544493984 instance=ExtResource("7_20d21")]
+layout_mode = 0
+offset_left = 186.0
+offset_top = 124.0
+offset_right = 826.0
+offset_bottom = 764.0
+corners = PackedVector2Array(112, 420, 850, 420, 352, 802, -470, 802)
+cell_gap = 0.06
+
+[node name="Enemy Board" parent="." unique_id=24904799 instance=ExtResource("7_20d21")]
+layout_mode = 0
+offset_left = 1001.0
+offset_top = 122.0
+offset_right = 1641.0
+offset_bottom = 762.0
+side = 1
+corners = PackedVector2Array(-105, 422, 630, 422, 934, 804, 112, 804)
+cell_gap = 0.06

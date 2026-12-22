@@ -4,7 +4,11 @@ extends Control
 ## 사무소 화면(office_screen.tscn)의 맨 뒤에 깔리고, 물건을 쓰면 prop_used 로 열 패널 번호를 알린다.
 ## - WASD·방향키: 한 칸씩 걷기. 막힌 칸이면 그쪽을 바라보기만 한다
 ## - 바라보는 칸이 물건이면 E·스페이스·엔터로 쓴다
-## - 주인공이 늘 화면 가운데에 오도록 방(%World)을 움직인다 (Camera2D 를 쓰면 사무소 패널까지 같이 움직여서)
+## - 배경과 이동 격자가 함께 보이도록 방을 고정한다. 가구의 이름표도 클릭할 수 있다.
+const STAFF := {"kasper_holt":Vector2i(5,3),"wes_brandt":Vector2i(2,4),"ines_halver":Vector2i(8,4)}
+# 원화 안 가구의 명패 중심, 1920×1080 화면 기준.
+const TAGS := [Vector2(1036,282),Vector2(575,282),Vector2(214,282),Vector2(1380,273),
+	Vector2(1472,954),Vector2(1748,897),Vector2(960,671)]
 
 ## 물건을 썼다. panel_index = 열 사무소 패널 번호
 signal prop_used(panel_index: int)
@@ -37,6 +41,37 @@ var _near: OfficeProp = null
 
 
 func _ready() -> void:
+	# 11×8의 이동·충돌 칸은 유지하고, 방 전체와 네 사람을 한 화면에 담는다.
+	_floor.hide()
+	var room := ExpeditionUI.picture(_world,preload("res://Art/expedition/office.png"),Rect2(-256,-28,1920,1080))
+	_world.move_child(room,0)
+	# 벽에 그려진 임시 지도를 금박 목재 액자와 실제 프로젝트 세계 지도로 가린다.
+	var frame := ExpeditionUI.panel(room,Rect2(395,51,356,199),Color("351d22"),Color("a06a34"))
+	frame.add_theme_stylebox_override("panel",ExpeditionUI.box(Color("321927"),Color("bd853f"),5))
+	ExpeditionUI.picture(frame,ExpeditionUI.chart(),Rect2(84,6,187,187))
+	for px in [12,279]:
+		ExpeditionUI.panel(frame,Rect2(px,13,65,173),Color("49222a"),Color("99572f"))
+		ExpeditionUI.label(frame,"✦",Rect2(px,48,65,90),36,ExpeditionUI.GOLD,true)
+	for prop in props():
+		prop.color = Color.TRANSPARENT
+		prop.depth = 0
+		prop.shadow = 0
+		var caption := prop.get_node_or_null("Name") as Label
+		if caption:
+			caption.hide()
+			var at: Vector2 = room.position + TAGS[prop.panel_index] - prop.position
+			var tag := ExpeditionUI.button(prop,tr(prop.name_key),Rect2(at-Vector2(82,18),Vector2(164,36)),_use_prop.bind(prop),ExpeditionUI.PAPER,17)
+			tag.add_theme_stylebox_override("normal",ExpeditionUI.box(Color("26131cdc"),Color("96673a"),2))
+			tag.focus_mode = Control.FOCUS_NONE
+	_hero.sprite_frames = CrewArt.frames("protagonist")
+	_hero.scale = Vector2(3,3)
+	_hero.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_hero.offset.y = -32
+	for key in STAFF:
+		var grid: Vector2i = STAFF[key]
+		var npc := CrewArt.actor(_world,key,_foot(grid))
+		npc.z_index = grid.y
+		npc.flip_h = grid.x > 5
 	_hero.play(&"idle")
 	# 씬에 놓아 둔 자리에서 가장 가까운 칸으로 맞춘다
 	cell = Vector2i((_hero.position - Vector2(0, 1)) / _floor.cell)
@@ -48,6 +83,11 @@ func _ready() -> void:
 	_prompt.z_index = _floor.grid().y + 1
 	_update_near()
 	_follow()
+
+
+func _use_prop(prop: OfficeProp) -> void:
+	if enabled:
+		prop_used.emit(prop.panel_index)
 
 
 ## 방의 가구 전부
@@ -70,7 +110,7 @@ func prop_at(c: Vector2i) -> OfficeProp:
 
 ## 못 가는 칸인지 (방 밖이거나 가구)
 func is_blocked(c: Vector2i) -> bool:
-	return not Rect2i(Vector2i.ZERO, _floor.grid()).has_point(c) or prop_at(c) != null
+	return c.y < 2 or not Rect2i(Vector2i.ZERO, _floor.grid()).has_point(c) or prop_at(c) != null or c in STAFF.values()
 
 
 ## direction 쪽을 바라보고, 막히지 않았으면 한 칸 걷는다. 걷기 시작했으면 true
@@ -131,9 +171,9 @@ func _foot(c: Vector2i) -> Vector2:
 	return (Vector2(c) + Vector2(0.5, 0.9)) * _floor.cell
 
 
-# 주인공이 화면 가운데에 오게 방을 옮긴다
+# 배경과 이동 격자가 맞도록 방 전체를 화면 가운데에 둔다.
 func _follow() -> void:
-	_world.position = (size / 2 - _hero.position).round()
+	_world.position = (size / 2 - _floor.size/2).round()
 
 
 # 바라보는 칸의 물건을 쓸 수 있는 물건으로 표시하고, 머리 위에 안내를 띄운다

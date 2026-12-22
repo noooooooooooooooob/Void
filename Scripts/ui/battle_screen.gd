@@ -305,7 +305,7 @@ func _ready() -> void:
 	if _stage_mode:
 		battle_data = StageRun.battle_data()
 		# 전투마다 새 시드. 씬 기본값(0)을 그대로 쓰면 모든 전투의 첫 손패·행동 순서가 같아진다
-		battle_seed = randi()
+		battle_seed = StageRun.expedition.seed_value + StageRun.progress.at if StageRun.expedition else randi()
 	# 배경 씬: 의뢰 전투는 의뢰의 배경(없으면 전투 데이터의 것), 그 밖은 전투 데이터의 배경. 없으면 뒤의 단색만 보인다
 	var bg_scene: PackedScene = StageRun.battle_background(battle_data) if _stage_mode \
 		else (battle_data.background if battle_data else null)
@@ -386,9 +386,22 @@ func click_cell(side: int, cell: Vector2i) -> bool:
 	if not _move_mode or side != session.active.side or not session.reachable_cells().has(cell):
 		return false
 	_move_mode = false
+	var token: UnitToken = _tokens.get(session.active)
+	var before := token.global_position if token else Vector2.ZERO
 	if not session.move(cell):
 		refresh()
 		return false
+	if _danger_hint and token:
+		# 판정은 즉시 끝낸다. 표시만 새 칸까지 이어서 움직인다.
+		var prior: Tween = token.get_meta("walk",null) if token.has_meta("walk") else null
+		if prior and prior.is_valid():
+			prior.kill()
+		var destination := token.position
+		token.global_position = before
+		var walk := token.create_tween()
+		token.set_meta("walk",walk)
+		walk.tween_property(token,"position",destination,.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		ExpeditionUI.tone(self,330,.12)
 	return true
 
 
@@ -541,8 +554,12 @@ func open_card_pick() -> void:
 	for i in reward.cards.size():
 		var offer := CARD_OFFER.instantiate()
 		_card_pick_row.add_child(offer)
-		(offer.get_node("%Card") as CardView).set_card(reward.cards[i])
+		var offer_card: CardView = offer.get_node("%Card")
+		offer_card.set_card(reward.cards[i])
 		var button: Button = offer.get_node("%Button")
+		if _danger_hint:
+			_presentation.configure_card(offer_card)
+			_presentation._button(button)
 		button.text = tr("UI_BATTLE_ADD_TO_DECK") % reward.card_owners[i].data.loc_name()
 		button.pressed.connect(pick_card.bind(i))
 	_card_pick.visible = true
@@ -624,9 +641,28 @@ func restart() -> void:
 
 # --- 세션 연결 ---
 
+var _danger_hint: Label
+var _turn_pointer: Label
+
+
 func _start(s: BattleSession) -> void:
 	_enemy_timer.stop()
 	session = s
+	if _stage_mode and StageRun.expedition:
+		session.battle.lock_strikes = true
+		session.battle.teach_dodge = StageRun.expedition.fights == 0
+		session.battle.strike_evaded.connect(_dodge_notice)
+		session.battle.events.subscribe(BattleTypes.Event.UNIT_MOVED,StageRun.expedition.count_move)
+		if not _danger_hint:
+			# 다섯 칸과 버리기 버튼을 모두 보이게 하고 전투 격자는 비워 둔다.
+			var backdrop := ExpeditionUI.box(ExpeditionUI.INK,ExpeditionUI.GOLD,2)
+			backdrop.set_content_margin_all(12)
+			_bag_panel.add_theme_stylebox_override("panel",backdrop)
+			_bag_panel.position = Vector2(505,218)
+			_bag_panel.size = Vector2(910,156)
+			_danger_hint = ExpeditionUI.label($UiLayer, "", Rect2(495,149,930,40), 18, ExpeditionUI.GOLD, true)
+			_danger_hint.add_theme_stylebox_override("normal", ExpeditionUI.box())
+			_turn_pointer = ExpeditionUI.label($UiLayer,"▼",Rect2(0,0,48,35),24,ExpeditionUI.JADE,true)
 	# 가방: 의뢰 전투면 의뢰의 가방(전투가 끝나도 남음), 시험 전투면 test_items 로 채운 임시 가방
 	if _stage_mode:
 		session.inventory = StageRun.inventory
@@ -780,6 +816,12 @@ func _on_step_results(step: PerformanceStep) -> void:
 				var hit_token: UnitToken = _tokens.get(u)
 				if hit_token and u != step.actor:
 					hit_token.play_hit()
+					if _danger_hint:
+						_flash(hit_token.sprite(),flash_color,.09)
+						Shaker.shake(hit_token.sprite(),5.,.13,_fx_rng)
+						_shake_screen(3.5,.1)
+			if _danger_hint:
+				ExpeditionUI.tone(self,139 if not totals.is_empty() else 392,.18)
 		var crits := step.crit_targets()
 		for u in totals:
 			var crit := crits.has(u)
@@ -1157,11 +1199,20 @@ func _show_result(winner: int) -> void:
 	_pending_winner = -1
 	_won = winner == BattleTypes.Side.ALLY
 	_result_label.text = tr("UI_BATTLE_VICTORY") if _won else tr("UI_BATTLE_DEFEAT")
+	if _danger_hint:
+		_presentation._button(_restart_button,true)
+		_result_label.add_theme_color_override("font_color", ExpeditionUI.GOLD)
+		_bag_panel.hide()
+		_danger_hint.hide()
+		_turn_pointer.hide()
+		ExpeditionUI.tone(self, 784 if _won else 196, .55)
 	# 의뢰 전투: 이기면 지도로 계속, 지면 의뢰 실패 → 시작 화면 (CLAUDE.md 의뢰 스테이지 규칙)
 	if _stage_mode:
 		_restart_button.text = tr("UI_BATTLE_CONTINUE") if _won else tr("UI_ROOM_RESTART")
 	# 보상: 의뢰 전투에서 이겼을 때만. 결과 창의 보상 줄을 눌러야 챙겨지고, "계속"을 누르면 안 챙긴 건 사라진다
 	reward = _roll_reward() if _stage_mode and _won else null
+	if reward and StageRun.expedition:
+		_restart_button.text = tr("UI_HB_TAKE")
 	_drop_box.visible = false
 	_card_pick.visible = false
 	_result_box.visible = true
@@ -1187,6 +1238,17 @@ func _roll_reward() -> BattleReward:
 				card_reward_count, _fx_rng)
 		cards.assign(picked.cards)
 		owners.assign(picked.owners)
+	if StageRun.expedition and not StageRun.is_boss_battle():
+		# 공용 덱으로 시작하는 첫 사무소도 실제 보상 후보를 받는다.
+		cards.clear()
+		owners.clear()
+		for u in StageRun.living_party():
+			var index := FirstFloor.KEYS.find(u.data.get_meta("skin",""))
+			if index >= 0:
+				cards.append(FirstFloor.special(index))
+				owners.append(u)
+		if StageRun.expedition.fights == 0:
+			drop = StageRun.roll_item_drop(1., StageRun.item_pool(), _fx_rng)
 	return BattleReward.new(shards, drop, cards, owners)
 
 
@@ -1201,7 +1263,7 @@ func _draw_rewards() -> void:
 	if not _reward_list.visible:
 		return
 	if reward.shards > 0:
-		_add_reward_row(tr("UI_SHOP_SHARDS") % reward.shards, click_shards)
+		_add_reward_row(tr("UI_HB_HBAG" if _danger_hint else "UI_SHOP_SHARDS") % reward.shards, click_shards)
 	if reward.item:
 		_add_reward_row(tr("UI_BATTLE_REWARD_ITEM") % reward.item.loc_name(), click_item)
 	if not reward.cards.is_empty():
@@ -1222,6 +1284,8 @@ func _focus_result() -> void:
 func _add_reward_row(text: String, action: Callable) -> void:
 	var row := _reward_template.duplicate() as Button
 	row.text = text
+	if _danger_hint:
+		_presentation._button(row)
 	row.visible = true
 	row.pressed.connect(action)
 	_reward_list.add_child(row)
@@ -1241,6 +1305,8 @@ func _on_result_button() -> void:
 	if not _stage_mode:
 		restart()
 	elif _won:
+		if StageRun.expedition and reward:
+			reward.claim_shards(StageRun.wallet)
 		StageRun.complete_node()
 	else:
 		StageRun.fail_run()
@@ -1288,6 +1354,8 @@ func refresh() -> void:
 		_rows[u].refresh()
 	_draw_marks(targets, null)
 	_draw_intent_targets()
+	if _danger_hint:
+		_draw_danger()
 	_draw_hand()
 	# 아래쪽 숫자: 지금 아군(없으면 첫 아군) 기준
 	var who := hero if hero else (bt.living(BattleTypes.Side.ALLY)[0] if not bt.living(BattleTypes.Side.ALLY).is_empty() else null)
@@ -1362,6 +1430,54 @@ func hide_intent() -> void:
 
 ## 호버 중인 예고의 지금 대상들을 강조한다 (유닛 박스 + 칸). 대상은 실시간이라 다시 그릴 때마다 다시 계산한다.
 ## 예고가 이미 쓰였거나(아이콘이 사라짐) 주인이 죽었으면 호버를 푼다.
+func _draw_danger() -> void:
+	var danger := {}
+	var amounts := {}
+	for enemy in session.battle.living(BattleTypes.Side.ENEMY):
+		for plan in enemy.intents:
+			var at := plan.locked_cell
+			if at != BattleTypes.NO_CELL:
+				danger[at] = danger.get(at,0) + 1
+				amounts[at] = amounts.get(at,0) + maxi(0,session.card_preview_for(enemy,plan.card))
+	var threatened := false
+	for key in _cells:
+		if key.x != BattleTypes.Side.ALLY:
+			continue
+		var pos := Vector2i(key.y,key.z)
+		var count: int = danger.get(pos,0)
+		_cells[key].set_danger(count,amounts.get(pos,0))
+		if count > 0 and session.battle.unit_at(key.x,pos):
+			threatened = true
+	var active := session.active
+	_turn_pointer.visible = active != null
+	if active:
+		var token: UnitToken = _tokens[active]
+		_turn_pointer.position = token.sprite().global_position - Vector2(24,223)
+	_danger_hint.text = tr("UI_HB_RISK") if threatened else tr("UI_HB_SAFE")
+	if danger.is_empty() or selected:
+		_danger_hint.text = tr("UI_HB_GUIDE")
+	elif _move_mode:
+		_danger_hint.text = tr("UI_HB_PICK_TILE")
+	elif active and danger.has(active.cell) and active.move_left > 0:
+		_danger_hint.text = tr("UI_HB_TEACH")
+	if _intent and _intent.locked_cell != BattleTypes.NO_CELL:
+		_mark(BattleTypes.Side.ALLY,_intent.locked_cell,GridCell.Mark.AREA)
+		_danger_hint.text = tr("UI_HB_FOCUS")
+
+
+func _dodge_notice(enemy: BattleUnit, at: Vector2i) -> void:
+	StageRun.expedition.dodges += 1
+	_add_log(enemy.data.loc_name() + "  ·  " + tr("UI_HB_DODGE"))
+	var tile: GridCell = _cells[Vector3i(BattleTypes.Side.ALLY,at.x,at.y)]
+	var p := tile.global_position + tile.center() - Vector2(72,50)
+	var note := ExpeditionUI.label($UiLayer,tr("UI_HB_DODGE"),Rect2(p,Vector2(144,42)),26,ExpeditionUI.JADE,true)
+	var tw := create_tween().set_parallel()
+	tw.tween_property(note,"position:y",p.y-54,.62)
+	tw.tween_property(note,"modulate:a",0.,.38).set_delay(.34)
+	tw.chain().tween_callback(note.queue_free)
+	ExpeditionUI.tone(self,660)
+
+
 func _draw_intent_targets() -> void:
 	if _intent == null:
 		return
@@ -1740,6 +1856,10 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _danger_hint and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_M and _can_move() and not _bag_panel.visible:
+		toggle_move()
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
 		cancel()
 	elif event.is_action_pressed("ui_cancel"):
@@ -2017,6 +2137,15 @@ func _update_arrow() -> void:
 		return
 	# 적 예고 아이콘 호버 (카드·아이템을 조준하지 않을 때): 그 적의 예고 줄 → 지금 대상. 대상이 자신·없음이면 화살표 없음
 	if session and selected == null and _intent:
+		if _intent.locked_cell != BattleTypes.NO_CELL:
+			# 아군이 피한 뒤에도 예고 아이콘에서 실제로 타격할 빈 칸까지 가리킨다.
+			var at := _intent.locked_cell
+			var tile: GridCell = _cells[Vector3i(BattleTypes.Side.ALLY,at.x,at.y)]
+			var icons: Control = _tokens[_intent_unit].get_node("%IntentRow")
+			_arrow.visible = true
+			_arrow.set_points(icons.get_global_rect().get_center(),tile.global_position+tile.center())
+			_arrow.set_valid(false)
+			return
 		var target := session.battle.intent_origin(_intent_unit, _intent)
 		if target == null or target == _intent_unit or not _tokens.has(target):
 			_arrow.visible = false

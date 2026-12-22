@@ -40,7 +40,9 @@ func run_turn(u: BattleUnit) -> void:
 	if intent and u.hand.has(intent.card):
 		battle.refresh_intent_target(u, intent)
 		var origin: BattleUnit = battle.intent_origin(u, intent)
-		if battle.can_play(u, intent.card, origin) == "":
+		if intent.locked_cell != BattleTypes.NO_CELL and origin == null:
+			battle.strike_evaded.emit(u, intent.locked_cell)
+		elif battle.can_play(u, intent.card, origin) == "":
 			battle.play_card(u, intent.card, origin)
 	# 3. 차례 종료 (남은 손패는 전부 버린다)
 	battle.end_turn(u)
@@ -56,7 +58,14 @@ func make_intents(u: BattleUnit) -> void:
 		if c == null:
 			break
 		var t: BattleUnit = pick_ranged_target(u) if c.attack_type == "ranged" else null
-		u.intents.append(EnemyIntent.new(c, t))
+		# 첫 연습에서 가장 먼저 움직이는 주인공의 칸에 반드시 경고를 띄운다.
+		if t and battle.teach_dodge and battle.history.round == 0 and u == battle.living(u.side)[0]:
+			t = battle.enemies_of(u)[0]
+		var plan := EnemyIntent.new(c, t)
+		if battle.lock_strikes and t and c.area.is_empty() and EnemyIntent.kind_of(c) == EnemyIntent.Kind.ATTACK:
+			plan.locked_cell = t.cell
+			plan.target = null
+		u.intents.append(plan)
 
 
 ## 적 u 의 원거리 공격 대상: 상대 편(플레이어 쪽) 살아 있는 유닛 중 어그로 비율로 가중 랜덤.

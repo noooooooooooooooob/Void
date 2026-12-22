@@ -113,7 +113,35 @@ func can_fill() -> bool:
 	return quad.is_empty() or not Geometry2D.triangulate_polygon(quad).is_empty()
 
 
+## 이동 표시와 별개로 공격이 닿을 칸에 경고 테두리를 유지한다.
+var danger := 0
+var raw_damage := 0
+
+
+## 방어를 적용하기 전의 합계와 예정된 타격 횟수.
+func set_danger(count: int, amount: int) -> void:
+	if danger != count or raw_damage != amount:
+		danger = count
+		raw_damage = amount
+		queue_redraw()
+
+
 func _draw() -> void:
+	_draw_base()
+	if danger <= 0:
+		return
+	var points := quad.duplicate()
+	if points.is_empty():
+		points = PackedVector2Array([Vector2.ZERO, Vector2(size.x, 0), size, Vector2(0, size.y)])
+	draw_colored_polygon(points, Color("ff332866"))
+	points.append(points[0])
+	draw_polyline(points, Color("ff7051"), 4.0)
+	var p := center() + Vector2(0, 20)
+	draw_rect(Rect2(p - Vector2(44, 11), Vector2(88, 24)), Color("490f25"))
+	draw_string(ThemeDB.fallback_font, p + Vector2(-44, 7), "%d  /  ×%d" % [raw_damage,danger], HORIZONTAL_ALIGNMENT_CENTER, 88, 16, Color("ffdf9c"))
+
+
+func _draw_base() -> void:
 	# 1. 기본 격자: 네모
 	if quad.is_empty():
 		var rect := Rect2(Vector2.ZERO, size)
