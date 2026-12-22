@@ -2,6 +2,7 @@
 shader_type canvas_item;
 
 #include "res://Scenes/backgrounds/parts/cloth_sway.gdshaderinc"
+#include "res://Scenes/backgrounds/parts/tree_sway.gdshaderinc"
 
 // ClothSway 가 넣는 값
 uniform int count = 0;
@@ -26,12 +27,12 @@ void fragment() {
 	for (int i = 0; i < count && c.a < 0.01; i++) {
 		vec4 rect = rects[i];
 		vec4 motion = motions[i];
-		// 1. 이 천의 칸 (흔들려 나가는 만큼 넓게) 밖은 건너뛴다
-		if (px.x < rect.x - CLOTH_REACH || px.x >= rect.x + rect.z + CLOTH_REACH || px.y < rect.y || px.y >= rect.y + rect.w + 3.0) {
+		// 1. 이 천의 칸 (흔들려 나가는 만큼, 위로는 가지가 들어 올리는 만큼 넓게) 밖은 건너뛴다
+		if (px.x < rect.x - CLOTH_REACH || px.x >= rect.x + rect.z + CLOTH_REACH || px.y < rect.y - 6.0 || px.y >= rect.y + rect.w + 3.0) {
 			continue;
 		}
 		// 2. 옮긴 자리의 그림. 그림 픽셀끼리 만나는 금에서만 화면 1픽셀 폭으로 섞는다 → 또렷하면서 부드럽게 움직인다
-		vec2 from = p + cloth_offset(px, rect, motion, winds[i]);
+		vec2 from = p + cloth_offset(px, rect, motion, winds[i]) + tree_offset(vec2(rect.x + rect.z * 0.5, rect.y));
 		vec2 seam = floor(from + 0.5);
 		vec2 f = clamp((from - seam) / screen_px + 0.5, 0.0, 1.0);
 		// 알파를 곱해 섞는다 (투명한 이웃과 섞여도 가장자리가 어두워지지 않게). 칸 밖은 없음
@@ -40,6 +41,9 @@ void fragment() {
 		for (int k = 0; k < 4; k++) {
 			vec2 side = vec2(float(k & 1), float(k >> 1)); // 0 = 금의 왼쪽·위, 1 = 오른쪽·아래
 			vec2 at = seam - 1.0 + side;
+			if (at.y < rect.y && seam.y == rect.y && f.y > 0.0) {
+				at.y = rect.y; // 매단 곳이 픽셀 사이에 걸치면 맨 윗줄로 채운다 (안 그러면 바닥 그림과의 틈으로 하늘이 비친다)
+			}
 			if (all(greaterThanEqual(at, rect.xy)) && all(lessThan(at, rect.xy + rect.zw))) {
 				vec4 t = texelFetch(TEXTURE, ivec2(at), 0);
 				vec2 share = mix(1.0 - f, f, side);

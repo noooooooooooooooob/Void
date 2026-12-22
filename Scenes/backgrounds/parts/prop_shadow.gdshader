@@ -4,6 +4,7 @@
 shader_type canvas_item;
 
 #include "res://Scenes/backgrounds/parts/cloth_sway.gdshaderinc"
+#include "res://Scenes/backgrounds/parts/tree_sway.gdshaderinc"
 
 uniform sampler2D casters : filter_nearest, hint_default_black; // R 나무, G 토리이, B 석등, 흰색 = 바닥
 uniform sampler2D cloth_art : filter_nearest, hint_default_transparent; // 천만 있는 그림
@@ -89,6 +90,7 @@ void fragment() {
 	if (on_floor || on_lantern) {
 		vec3 q = source_of(px, tree_foot);
 		if (q.z >= 0.0) {
+			q.xy = clamp(q.xy + tree_offset(q.xy), vec2(0.0), size - 1.0); // 흔들리는 가지 그대로
 			s = max(s, max(shape(q.xy, vec3(1.0, 0.0, 0.0)), q.x < size.x * 0.5 ? cloth_shape(q.xy) : 0.0) * strength_at(q.z));
 		}
 		q = source_of(px, torii_foot);
