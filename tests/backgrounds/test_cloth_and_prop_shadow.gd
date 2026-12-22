@@ -98,6 +98,15 @@ func test_shadow_uses_unit_shadow_rules():
 	assert_lt(_param(shadow, &"shadow_color").a, mood.shadow_color.a, "비로 흐리면 옅게")
 
 
+# 석등 몸통에도 나무·토리이 그늘이 걸린다 (바닥만 어두우면 석등이 떠 보인다)
+func test_lanterns_take_the_shade():
+	shadow.update()
+	assert_eq(_param(shadow, &"lantern_shade"), 1.0, "사용자 결정: 바닥과 같은 진하기")
+	shadow.lantern_shade = 0.4
+	shadow.update()
+	assert_almost_eq(_param(shadow, &"lantern_shade"), 0.4, 0.001)
+
+
 func test_shadow_cloths_move_with_the_flags():
 	shadow.update()
 	assert_eq(_param(shadow, &"cloth_count"), 3 + 11 + 5, "난간 깃발은 난간처럼 그림자 없음")
