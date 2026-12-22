@@ -1,6 +1,8 @@
 @tool
 class_name BattleMood
 extends Node2D
+## 깊이 안개 셰이더 (depth_targets 의 재질이 이것일 때만 값을 넣는다)
+const DEPTH_FOG_SHADER := preload("res://Scenes/backgrounds/parts/depth_fog.gdshader")
 ## 전투 배경의 분위기(무드). 배경 씬(Scenes/backgrounds/*.tscn)에 battle_mood.tscn 을 맨 앞 자식으로 넣고 인스펙터 값으로 맞춘다.
 ## @tool 이라 에디터 2D 화면에서 값을 바꾸면 바로 보인다 (설계 docs/superpowers/specs/2026-11-27-battle-mood-design.md).
 ##
@@ -150,6 +152,18 @@ const FILL_DISTANCE := 4000.0
 		_apply()
 ## 공기원근 셰이더 재질 (mood_haze.gdshader). 대상들이 이 하나를 같이 쓴다. 씬마다 따로(local to scene)
 @export var haze_material: ShaderMaterial
+
+@export_group("깊이 안개")
+## 깊이 안개를 걸 노드 (바닥이 있는 배경 그림). 재질이 depth_fog.gdshader 인 것만. 거리 기준 줄(far_y·near_y)은 그 재질에서 정한다
+@export var depth_targets: Array[NodePath] = []:
+	set(v):
+		depth_targets = v
+		_apply()
+## 바닥 가장 먼 곳에 공기 색(haze_color)을 섞는 비율 (0 = 없음). 유닛에는 안 걸린다. 시간대와 상관없이 같은 값
+@export_range(0.0, 1.0, 0.01) var depth_fog := 0.0:
+	set(v):
+		depth_fog = v
+		_apply()
 
 @export_group("그림자")
 ## 바닥 그림자 색 (알파 = 진하기). 유닛·물체의 GroundShadow 가 매 프레임 읽는다 (설계 2026-11-28-ground-shadow-design.md)
@@ -377,7 +391,14 @@ func _apply() -> void:
 			var t := get_node_or_null(p) as CanvasItem if not p.is_empty() else null
 			if t and t.material != haze_material:
 				t.material = haze_material
-	# 7. 배경 부품 (빛나는 물품·빛줄기·안개)
+	# 7. 깊이 안개: 대상이 가진 재질에 공기 색과 진하기만 넣는다
+	for p in depth_targets:
+		var d := get_node_or_null(p) as CanvasItem if not p.is_empty() else null
+		var m := d.material as ShaderMaterial if d else null
+		if m and m.shader == DEPTH_FOG_SHADER:
+			m.set_shader_parameter("haze", _overcast(haze_color))
+			m.set_shader_parameter("amount", depth_fog)
+	# 8. 배경 부품 (빛나는 물품·빛줄기·안개)
 	_apply_parts()
 
 

@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://ieoms802e1ll" path="res://Scenes/backgrounds/parts/sun.tscn" id="10_e4phg"]
 [ext_resource type="PackedScene" uid="uid://c6ukbhguuqu65" path="res://Scenes/backgrounds/parts/moon.tscn" id="11_ifebh"]
 [ext_resource type="PackedScene" uid="uid://d0c06lwmncbhw" path="res://Scenes/backgrounds/parts/lightning.tscn" id="12_e4phg"]
+[ext_resource type="Shader" uid="uid://dwafxyamuamj0" path="res://Scenes/backgrounds/parts/depth_fog.gdshader" id="15_ifebh"]
 [ext_resource type="Texture2D" uid="uid://27otljiof8v6" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_n.png" id="15_ihiqf"]
 [ext_resource type="PackedScene" uid="uid://tcjg0q1pr2y1" path="res://Scenes/backgrounds/parts/ground_fog.tscn" id="16_4p7ep"]
 [ext_resource type="PackedScene" uid="uid://cg1enfaofbv44" path="res://Scenes/backgrounds/parts/lantern_light.tscn" id="16_pfkmm"]
@@ -32,6 +33,14 @@ shader = ExtResource("2_ihiqf")
 shader_parameter/haze = Color(0.67499995, 0.74333334, 0.8666667, 1)
 shader_parameter/amount = 0.275
 shader_parameter/blur = 1.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ndu38"]
+resource_local_to_scene = true
+shader = ExtResource("15_ifebh")
+shader_parameter/haze = Color(0.67499995, 0.74333334, 0.8666667, 1)
+shader_parameter/amount = 0.12
+shader_parameter/far_y = 190.0
+shader_parameter/near_y = 280.0
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_ef7sl"]
 diffuse_texture = ExtResource("5_q3ops")
@@ -81,6 +90,8 @@ haze_targets = Array[NodePath]([NodePath("../Peaks")])
 haze_color = Color(0.67499995, 0.74333334, 0.8666667, 1)
 haze_amount = 0.275
 haze_material = SubResource("ShaderMaterial_ef7sl")
+depth_targets = Array[NodePath]([NodePath("../Terrace")])
+depth_fog = 0.12
 shadow_color = Color(0.045, 0.046666667, 0.1, 0.5833333)
 shadow_length = 0.4666666666666667
 shadow_fade = 0.45
@@ -115,6 +126,8 @@ position = Vector2(460, 44.722324)
 [node name="Lightning" parent="." unique_id=914404677 instance=ExtResource("12_e4phg")]
 layout_mode = 1
 anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Peaks" type="TextureRect" parent="." unique_id=2097159209]
 light_mask = 0
@@ -151,6 +164,7 @@ strength = 11.0
 
 [node name="Terrace" type="TextureRect" parent="." unique_id=311406349]
 texture_filter = 1
+material = SubResource("ShaderMaterial_ndu38")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

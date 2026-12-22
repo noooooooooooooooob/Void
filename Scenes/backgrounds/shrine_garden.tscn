@@ -15,6 +15,7 @@
 [ext_resource type="Resource" uid="uid://bx345r02fd37q" path="res://moods/time_of_day/night.tres" id="7_2gk7c"]
 [ext_resource type="PackedScene" uid="uid://c5yxjecsyp5ug" path="res://Scenes/ui/battle_screen/battle_board.tscn" id="7_20d21"]
 [ext_resource type="Script" uid="uid://c88tc5qecberv" path="res://Scripts/backgrounds/parallax_depth.gd" id="11_net6b"]
+[ext_resource type="Shader" uid="uid://dwafxyamuamj0" path="res://Scenes/backgrounds/parts/depth_fog.gdshader" id="12_2sa14"]
 [ext_resource type="PackedScene" uid="uid://ijxldiuwenws" path="res://Scenes/backgrounds/parts/falling_leaves.tscn" id="14_hnsgl"]
 [ext_resource type="PackedScene" uid="uid://bvk5251a1fqc5" path="res://Scenes/backgrounds/parts/fireflies.tscn" id="15_2sa14"]
 
@@ -24,6 +25,14 @@ shader = ExtResource("2_s5611")
 shader_parameter/haze = Color(0.9791667, 0.63666666, 0.44333336, 1)
 shader_parameter/amount = 0.3416666666666667
 shader_parameter/blur = 1.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y5vpo"]
+resource_local_to_scene = true
+shader = ExtResource("12_2sa14")
+shader_parameter/haze = Color(0.9791667, 0.63666666, 0.44333336, 1)
+shader_parameter/amount = 0.12
+shader_parameter/far_y = 190.0
+shader_parameter/near_y = 280.0
 
 [node name="ShrineGarden" type="Control" unique_id=1773737141]
 layout_mode = 3
@@ -54,6 +63,8 @@ haze_targets = Array[NodePath]([NodePath("../FarLayer")])
 haze_color = Color(0.9791667, 0.63666666, 0.44333336, 1)
 haze_amount = 0.3416666666666667
 haze_material = SubResource("ShaderMaterial_2gk7c")
+depth_targets = Array[NodePath]([NodePath("../NearLayer")])
+depth_fog = 0.12
 shadow_color = Color(0.0775, 0.031666666, 0.06333333, 0.6041667)
 shadow_length = 0.95
 shadow_fade = 0.4916666666666667
@@ -88,6 +99,7 @@ strength = 16.0
 
 [node name="NearLayer" type="TextureRect" parent="." unique_id=1069128218]
 texture_filter = 1
+material = SubResource("ShaderMaterial_y5vpo")
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -109,10 +121,13 @@ brightness = 1.0
 [node name="FallingLeaves" parent="." unique_id=1139232805 instance=ExtResource("14_hnsgl")]
 layout_mode = 1
 anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Fireflies" parent="." unique_id=1223783792 instance=ExtResource("15_2sa14")]
 layout_mode = 1
-anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="GroundFog" parent="." unique_id=886416631 instance=ExtResource("6_5wf45")]
 modulate = Color(0.7125, 0.53166664, 0.48916665, 0.23916666)
