@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://bvk5251a1fqc5"]
+
+[ext_resource type="Script" uid="uid://caaa4fkrrgf7m" path="res://Scripts/backgrounds/air_particles.gd" id="1_uhxbb"]
+[ext_resource type="Shader" uid="uid://db6n1oxa7rui5" path="res://Scenes/backgrounds/parts/fireflies.gdshader" id="2_1sfld"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cghjp"]
+shader = ExtResource("2_1sfld")
+shader_parameter/grid = Vector2(640, 360)
+shader_parameter/block = Vector2(40, 30)
+shader_parameter/density = 0.0
+shader_parameter/seed = 0.0
+shader_parameter/light = Color(1, 1, 1, 1)
+shader_parameter/dark = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w8ygb"]
+shader = ExtResource("2_1sfld")
+shader_parameter/grid = Vector2(640, 360)
+shader_parameter/block = Vector2(70, 50)
+shader_parameter/density = 0.0
+shader_parameter/seed = 7.0
+shader_parameter/light = Color(1, 1, 1, 1)
+shader_parameter/dark = Color(1, 1, 1, 1)
+
+[node name="Fireflies" type="Control" unique_id=1223783792]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("1_uhxbb")
+shade_color = Color(1, 1, 1, 1)
+start_hour = 18.5
+end_hour = 5.0
+
+[node name="Far" type="ColorRect" parent="." unique_id=830102582]
+light_mask = 0
+material = SubResource("ShaderMaterial_cghjp")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Near" type="ColorRect" parent="." unique_id=652858821]
+light_mask = 0
+z_index = 3
+material = SubResource("ShaderMaterial_w8ygb")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2

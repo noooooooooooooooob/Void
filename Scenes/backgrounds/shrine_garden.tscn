@@ -15,6 +15,8 @@
 [ext_resource type="Resource" uid="uid://bx345r02fd37q" path="res://moods/time_of_day/night.tres" id="7_2gk7c"]
 [ext_resource type="PackedScene" uid="uid://c5yxjecsyp5ug" path="res://Scenes/ui/battle_screen/battle_board.tscn" id="7_20d21"]
 [ext_resource type="Script" uid="uid://c88tc5qecberv" path="res://Scripts/backgrounds/parallax_depth.gd" id="11_net6b"]
+[ext_resource type="PackedScene" uid="uid://ijxldiuwenws" path="res://Scenes/backgrounds/parts/falling_leaves.tscn" id="14_hnsgl"]
+[ext_resource type="PackedScene" uid="uid://bvk5251a1fqc5" path="res://Scenes/backgrounds/parts/fireflies.tscn" id="15_2sa14"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2gk7c"]
 resource_local_to_scene = true
@@ -103,6 +105,14 @@ brightness = 1.0
 position = Vector2(1791, 459)
 energy = 0.94166666
 brightness = 1.0
+
+[node name="FallingLeaves" parent="." unique_id=1139232805 instance=ExtResource("14_hnsgl")]
+layout_mode = 1
+anchors_preset = 15
+
+[node name="Fireflies" parent="." unique_id=1223783792 instance=ExtResource("15_2sa14")]
+layout_mode = 1
+anchors_preset = 15
 
 [node name="GroundFog" parent="." unique_id=886416631 instance=ExtResource("6_5wf45")]
 modulate = Color(0.7125, 0.53166664, 0.48916665, 0.23916666)
