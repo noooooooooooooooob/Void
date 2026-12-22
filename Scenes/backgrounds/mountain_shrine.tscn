@@ -20,6 +20,8 @@
 [ext_resource type="PackedScene" uid="uid://tcjg0q1pr2y1" path="res://Scenes/backgrounds/parts/ground_fog.tscn" id="16_4p7ep"]
 [ext_resource type="PackedScene" uid="uid://cg1enfaofbv44" path="res://Scenes/backgrounds/parts/lantern_light.tscn" id="16_pfkmm"]
 [ext_resource type="Texture2D" uid="uid://dnx1arobvlhno" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_e.png" id="17_pfkmm"]
+[ext_resource type="PackedScene" uid="uid://c0isr8lj8ah6y" path="res://Scenes/backgrounds/parts/wet_floor.tscn" id="18_r6v7d"]
+[ext_resource type="Texture2D" uid="uid://bd8hh8dtwj2fm" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_wet.png" id="19_1g82b"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ef7sl"]
 resource_local_to_scene = true
@@ -177,6 +179,14 @@ mouse_filter = 2
 texture = ExtResource("17_pfkmm")
 expand_mode = 1
 stretch_mode = 6
+
+[node name="WetFloor" parent="." unique_id=942973065 instance=ExtResource("18_r6v7d")]
+layout_mode = 1
+anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("19_1g82b")
+wetness = 0.35
 
 [node name="GroundFog" parent="." unique_id=886416631 instance=ExtResource("16_4p7ep")]
 modulate = Color(0.7833333, 0.82, 0.89166665, 0.15)

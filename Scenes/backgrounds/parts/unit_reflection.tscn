@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bmvf4gotvldi1"]
+
+[ext_resource type="Shader" uid="uid://dfhp3a51xyci0" path="res://Scenes/backgrounds/parts/unit_reflection.gdshader" id="1_0pfak"]
+[ext_resource type="Script" uid="uid://crstuwps84ufv" path="res://Scripts/backgrounds/unit_reflection.gd" id="2_hmkbq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0pfak"]
+shader = ExtResource("1_0pfak")
+shader_parameter/mask_pos = Vector2(0, 0)
+shader_parameter/mask_size = Vector2(1920, 1080)
+shader_parameter/puddle_strength = 0.6
+shader_parameter/stone_strength = 0.0
+shader_parameter/fade = 0.6
+
+[node name="UnitReflection" type="Sprite2D" unique_id=904680189]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_0pfak")
+scale = Vector2(1, -1)
+script = ExtResource("2_hmkbq")

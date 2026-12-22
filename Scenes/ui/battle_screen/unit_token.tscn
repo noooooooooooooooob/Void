@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ds1tdywryk7ut"]
 
 [ext_resource type="Script" uid="uid://budhdb1xcvkfq" path="res://Scripts/ui/unit_token.gd" id="1_0og7g"]
+[ext_resource type="PackedScene" uid="uid://bmvf4gotvldi1" path="res://Scenes/backgrounds/parts/unit_reflection.tscn" id="2_mknhp"]
 [ext_resource type="PackedScene" uid="uid://de8s3vudw7x71" path="res://Scenes/backgrounds/parts/ground_shadow.tscn" id="2_o6ofm"]
 [ext_resource type="PackedScene" uid="uid://bxh1u5ux775ra" path="res://Scenes/ui/battle_screen/emission_overlay.tscn" id="3_0u6lj"]
 
@@ -30,6 +31,8 @@ light_mask = 3
 position = Vector2(50, 50)
 scale = Vector2(0.14, 0.14)
 offset = Vector2(0, -200)
+
+[node name="Reflection" parent="Sprite" unique_id=904680189 instance=ExtResource("2_mknhp")]
 
 [node name="Shadow" parent="Sprite" unique_id=340994710 instance=ExtResource("2_o6ofm")]
 instance_shader_parameters/fade = 0.4916666666666667

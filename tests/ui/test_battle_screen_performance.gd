@@ -885,6 +885,20 @@ func test_actor_gets_shadow():
 	assert_eq(shadows.size(), 1)
 
 
+# 젖은 바닥 반사 (2026-12-22): 연출 Actor 에도 하나, 그림자보다 뒤에
+func test_actor_gets_reflection():
+	var s := _screen(_data(45, null, _perf_x([[0.0, 0.0], [0.2, 0.0], [0.3, 200.0]], 0.4)))
+	await wait_process_frames(2)
+	_use(s, "연출타격")
+	await wait_frames(2)
+	var actor: Node2D = s.get_node("%PerformanceLayer").get_child(0).get_node("%Actor")
+	var kids := actor.get_children()
+	var found := kids.filter(func(n): return n is UnitReflection)
+	assert_eq(found.size(), 1)
+	if found.size() == 1:
+		assert_lt(found[0].get_index(), kids.filter(func(n): return n is GroundShadow)[0].get_index())
+
+
 # 기본 연출 (2026-12-06): 연출 없는 공격 카드도 행위자의 attack_performance 가 있으면 그것을 재생한다
 func test_card_without_performance_uses_actor_attack_performance():
 	var d := _data()
