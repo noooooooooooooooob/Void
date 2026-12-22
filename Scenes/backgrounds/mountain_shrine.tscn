@@ -16,14 +16,25 @@
 [ext_resource type="Texture2D" uid="uid://y10r80lkvkbe" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_5_frame.png" id="7_3n85n"]
 [ext_resource type="PackedScene" uid="uid://ieoms802e1ll" path="res://Scenes/backgrounds/parts/sun.tscn" id="10_e4phg"]
 [ext_resource type="PackedScene" uid="uid://c6ukbhguuqu65" path="res://Scenes/backgrounds/parts/moon.tscn" id="11_ifebh"]
+[ext_resource type="Texture2D" uid="uid://27otljiof8v6" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_n.png" id="15_ihiqf"]
 [ext_resource type="PackedScene" uid="uid://tcjg0q1pr2y1" path="res://Scenes/backgrounds/parts/ground_fog.tscn" id="16_4p7ep"]
+[ext_resource type="PackedScene" uid="uid://cg1enfaofbv44" path="res://Scenes/backgrounds/parts/lantern_light.tscn" id="16_pfkmm"]
+[ext_resource type="Texture2D" uid="uid://dnx1arobvlhno" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_e.png" id="17_pfkmm"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_5x2vv"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ef7sl"]
 resource_local_to_scene = true
 shader = ExtResource("2_ihiqf")
 shader_parameter/haze = Color(0.67499995, 0.74333334, 0.8666667, 1)
 shader_parameter/amount = 0.275
 shader_parameter/blur = 1.5
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_ef7sl"]
+diffuse_texture = ExtResource("5_q3ops")
+normal_texture = ExtResource("15_ihiqf")
+texture_filter = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_r6v7d"]
+light_mode = 1
 
 [sub_resource type="Gradient" id="Gradient_u8l2e"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -64,7 +75,7 @@ bloom_threshold = 1.05
 haze_targets = Array[NodePath]([NodePath("../Peaks")])
 haze_color = Color(0.67499995, 0.74333334, 0.8666667, 1)
 haze_amount = 0.275
-haze_material = SubResource("ShaderMaterial_5x2vv")
+haze_material = SubResource("ShaderMaterial_ef7sl")
 shadow_color = Color(0.045, 0.046666667, 0.1, 0.5833333)
 shadow_length = 0.4666666666666667
 shadow_fade = 0.45
@@ -73,6 +84,7 @@ time_of_day = 10.0
 sky_horizon_y = 420.0
 
 [node name="Sky" type="TextureRect" parent="." unique_id=1537245811]
+light_mask = 0
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
@@ -98,7 +110,7 @@ position = Vector2(701.18097, 1.4321419)
 [node name="Peaks" type="TextureRect" parent="." unique_id=2097159209]
 light_mask = 0
 texture_filter = 1
-material = SubResource("ShaderMaterial_5x2vv")
+material = SubResource("ShaderMaterial_ef7sl")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -113,6 +125,7 @@ script = ExtResource("2_xvwo6")
 strength = 18.0
 
 [node name="Clouds" type="TextureRect" parent="." unique_id=550447403]
+light_mask = 0
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
@@ -136,10 +149,34 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("5_q3ops")
+texture = SubResource("CanvasTexture_ef7sl")
 expand_mode = 1
 stretch_mode = 6
 script = ExtResource("2_xvwo6")
+
+[node name="LanternLightLeft" parent="Terrace" unique_id=2021930565 instance=ExtResource("16_pfkmm")]
+position = Vector2(144, 450)
+energy = 1.1
+texture_scale = 3.0
+height = 100.0
+
+[node name="LanternLightRight" parent="Terrace" unique_id=746098261 instance=ExtResource("16_pfkmm")]
+position = Vector2(1800, 456)
+energy = 1.1
+texture_scale = 3.0
+height = 100.0
+
+[node name="Emission" type="TextureRect" parent="Terrace" unique_id=882068730]
+self_modulate = Color(1.5, 1.5, 1.5, 1)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_r6v7d")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("17_pfkmm")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="GroundFog" parent="." unique_id=886416631 instance=ExtResource("16_4p7ep")]
 modulate = Color(0.7833333, 0.82, 0.89166665, 0.15)
