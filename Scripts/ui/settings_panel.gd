@@ -31,7 +31,41 @@ const FLASH_TEXTS := ["UI_SETTINGS_ON", "UI_SETTINGS_OFF"]
 @onready var _language_option: OptionButton = %LanguageOption
 
 
+var _levels: Array[HSlider] = []
+var _level_labels: Array[Label] = []
+
+
+func _add_volume(key: String, which: String) -> void:
+	var grid := $Dim/Box/Margin/Rows/Grid
+	var caption := Label.new()
+	caption.text = key
+	grid.add_child(caption)
+	_level_labels.append(caption)
+	var slider := HSlider.new()
+	slider.name = which.capitalize() + "Volume"
+	_levels.append(slider)
+	slider.custom_minimum_size = Vector2(220,32)
+	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	slider.value = roundf(StageRun.sound.get(which)*100.)
+	slider.tooltip_text = "%d%%" % slider.value
+	grid.add_child(slider)
+	slider.value_changed.connect(func(value):
+		StageRun.sound.set_level(which,value/100.)
+		slider.tooltip_text = "%d%%" % value)
+	if which == "effects":
+		slider.drag_ended.connect(func(_changed): StageRun.sound.play("glass"))
+
+
 func _ready() -> void:
+	_add_volume("UI_HB_MUSIC","music")
+	_add_volume("UI_HB_EFFECTS","effects")
+	var credits := Label.new()
+	credits.text = "Music · Kevin MacLeod  /  incompetech.com  /  CC BY 4.0"
+	credits.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	credits.add_theme_font_size_override("font_size",15)
+	credits.tooltip_text = "Lost Frontier   ·   The Pyre   ·   Clash Defiant\nhttps://creativecommons.org/licenses/by/4.0/"
+	credits.mouse_filter = Control.MOUSE_FILTER_PASS
+	$Dim/Box/Margin/Rows.add_child(credits)
 	_mode_option.clear()
 	for t in MODE_TEXTS:
 		_mode_option.add_item(t)
@@ -92,13 +126,18 @@ func _refresh() -> void:
 	# 언어 줄: 타이틀에서만 보임. 이름은 각 언어 자기 이름 그대로, 지금 locale 앞 2글자와 같은 줄을 고른다
 	%LanguageRow.visible = show_language
 	_align_language_label()
-	# 숨은 줄은 키보드 포커스 순서에서 건너뛴다 (화면 번쩍임 ↔ 닫기 버튼 직결)
-	var after_flash: Control = _language_option if show_language else %CloseButton
-	var before_close: Control = _language_option if show_language else _flash_option
-	_flash_option.focus_neighbor_bottom = _flash_option.get_path_to(after_flash)
-	_flash_option.focus_next = _flash_option.get_path_to(after_flash)
-	%CloseButton.focus_neighbor_top = %CloseButton.get_path_to(before_close)
-	%CloseButton.focus_previous = %CloseButton.get_path_to(before_close)
+	# 숨겨진 언어 줄을 제외하고 음량 슬라이더도 탭과 방향키로 순회한다.
+	var chain: Array[Control] = [_flash_option, _levels[0], _levels[1]]
+	if show_language:
+		chain.append(_language_option)
+	chain.append(%CloseButton)
+	for i in range(1, chain.size()):
+		var prev := chain[i - 1]
+		var next := chain[i]
+		prev.focus_next = prev.get_path_to(next)
+		prev.focus_neighbor_bottom = prev.focus_next
+		next.focus_previous = next.get_path_to(prev)
+		next.focus_neighbor_top = next.focus_previous
 	_language_option.clear()
 	var current := (GameSettings.locale if GameSettings.locale != "" else GameSettings.DEFAULT_LOCALE).substr(0, 2)
 	for lang in GameSettings.LANGUAGES:
@@ -118,7 +157,7 @@ func _align_language_label() -> void:
 
 ## 위 격자의 라벨들 (언어 줄을 뺀 줄 이름)
 func _grid_labels() -> Array[Label]:
-	return [$Dim/Box/Margin/Rows/Grid/ModeLabel, $Dim/Box/Margin/Rows/Grid/SizeLabel, $Dim/Box/Margin/Rows/Grid/FlashLabel]
+	return [$Dim/Box/Margin/Rows/Grid/ModeLabel, $Dim/Box/Margin/Rows/Grid/SizeLabel, $Dim/Box/Margin/Rows/Grid/FlashLabel, _level_labels[0], _level_labels[1]]
 
 
 func _on_mode_selected(index: int) -> void:

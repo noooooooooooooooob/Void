@@ -113,7 +113,40 @@ func can_fill() -> bool:
 	return quad.is_empty() or not Geometry2D.triangulate_polygon(quad).is_empty()
 
 
+## 이동 표시와 별개로 공격이 닿을 칸에 경고 테두리를 유지한다.
+var danger := 0
+var raw_damage := 0
+@onready var _danger_mark: DangerMark = $DangerMark  # 캐릭터 위에 그리는 테두리와 숫자
+
+
+## 방어를 적용하기 전의 합계와 예정된 타격 횟수.
+func set_danger(count: int, amount: int) -> void:
+	if danger != count or raw_damage != amount:
+		danger = count
+		raw_damage = amount
+		_danger_mark.show_danger(_corners(), center(), danger, raw_damage)
+		queue_redraw()
+
+
 func _draw() -> void:
+	_draw_base()
+	if danger <= 0:
+		return
+	# 붉은 바닥만 여기서(캐릭터 아래) 그린다. 테두리와 숫자는 캐릭터 위의 DangerMark 가 그린다.
+	# 칸 크기가 나중에 정해지는 기본 격자도 맞도록 그릴 때마다 모양을 넘긴다
+	var points := _corners()
+	draw_colored_polygon(points, Color("ff332866"))
+	_danger_mark.show_danger(points, center(), danger, raw_damage)
+
+
+## 칸의 네 꼭짓점 (칸 기준 좌표). 기본 격자는 칸 네모
+func _corners() -> PackedVector2Array:
+	if quad.is_empty():
+		return PackedVector2Array([Vector2.ZERO, Vector2(size.x, 0), size, Vector2(0, size.y)])
+	return quad.duplicate()
+
+
+func _draw_base() -> void:
 	# 1. 기본 격자: 네모
 	if quad.is_empty():
 		var rect := Rect2(Vector2.ZERO, size)

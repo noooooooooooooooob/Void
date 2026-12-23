@@ -52,6 +52,29 @@ var current_request: RequestData = null
 ## 의뢰 게시판에서 수락해 둔 의뢰 번호들 (RequestData.code, 2026-12-03). 사무소에 있는 동안 유지되고
 ## 공허 지도에 핀으로 보인다. 그 의뢰를 성공하면 빠진다. 저장 기능이 생기기 전까지 게임을 끄면 사라진다
 var accepted_codes := PackedStringArray()
+## 첫 원정은 폐촌 전용 길을 쓰되 가방, 일행과 전투 보상은 기존 의뢰와 공유한다.
+var expedition: FirstFloor
+var story_part := ""
+var recruit_name := ""
+var office_pay := 0
+var report := ""
+var first_contract: RequestData
+var sound: Node
+
+
+func _ready() -> void:
+	sound = preload("res://Scripts/stage/expedition_sound.gd").new()
+	add_child(sound)
+
+
+func first_request() -> RequestData:
+	if first_contract == null:
+		first_contract = FirstFloor.contract()
+	return first_contract
+
+
+func chart() -> String:
+	return FirstFloor.MAP if expedition else STAGE_MAP_SCENE
 
 
 ## 의뢰 중인지 (지도가 만들어져 있는지)
@@ -62,6 +85,7 @@ func is_active() -> bool:
 ## 새 의뢰를 시작한다: 지도를 새로 만들고 파티를 가득 찬 체력으로 새로 만든다.
 ## seed_value: 0 이면 매번 다른 지도
 func start_run(seed_value: int = 0) -> void:
+	expedition = null
 	progress = StageProgress.new(StageGenerator.new(seed_value).generate(), EXPLORE.start_lamp)
 	current_request = null
 	party.clear()
@@ -76,6 +100,13 @@ func start_run(seed_value: int = 0) -> void:
 func start_request(request: RequestData, seed_value: int = 0) -> void:
 	start_run(seed_value)
 	current_request = request
+	if request and request.code == FirstFloor.CODE:
+		expedition = FirstFloor.new()
+		expedition.tutorial = story_part == "arrival"
+		progress = expedition.begin(party, seed_value)
+		inventory.add(FirstFloor.POTION)
+		_go(BATTLE_SCENE)
+		return
 	# 의뢰에 파티가 정해져 있으면 기본 파티 대신 그 파티로 (가득 찬 체력의 새 유닛)
 	if request and not request.party.is_empty():
 		party.clear()
@@ -108,6 +139,8 @@ func toggle_accepted(request: RequestData) -> void:
 
 ## 의뢰를 끝내고 상태를 비운다 (다음 start_run 에서 전원 회복된 파티로 시작)
 func end_run() -> void:
+	expedition = null
+	story_part = ""
 	progress = null
 	current_request = null
 	party.clear()
@@ -139,7 +172,8 @@ func pick_loot() -> bool:
 
 ## 지금 칸의 결정을 정화한다 (수호자를 이긴 뒤에만)
 func purify() -> void:
-	progress.purify(EXPLORE.purify_lamp)
+	# 짧은 폐촌 원정의 정화 보상은 한 칸이다. 정화 구역 무료 이동은 유지한다.
+	progress.purify(FirstFloor.RECOVER_LIGHT if expedition else EXPLORE.purify_lamp)
 
 
 ## 이벤트 첫째 선택지: 살아 있는 전원이 HP 를 잃고(1 은 남는다) 공허 조각을 얻는다
@@ -155,9 +189,18 @@ func event_take_lamp() -> void:
 
 
 ## 휴식: 살아 있는 전원이 최대 HP 의 일부를 회복한다 (내림, 최소 1)
+## 야영의 회복 미리보기와 적용을 같은 계산식으로 처리한다.
+func rest_amount(u: BattleUnit) -> int:
+	if not u.alive:
+		return 0
+	var cap := u.get_stat(BattleTypes.Stat.HP)
+	var heal := maxi(1, floori(cap * EXPLORE.rest_heal_percent / 100.0))
+	return clampi(cap - u.hp, 0, heal)
+
+
 func rest_party() -> void:
 	for u in living_party():
-		u.hp += maxi(1, floori(u.get_stat(BattleTypes.Stat.HP) * EXPLORE.rest_heal_percent / 100.0))
+		u.hp += rest_amount(u)
 
 
 ## 이번 전투에 걸 공허의 효과: 정화하지 않은 결정들 + 잠식
@@ -214,6 +257,8 @@ func roll_item_drop(chance: float, pool: Array[ConsumableData], rng: RandomNumbe
 ## 지금 전투 노드의 전투 데이터: 보스 노드면 보스용, 아니면 일반 (엘리트도 아직 일반).
 ## 지금 의뢰에 전투가 정해져 있으면 그것(배경에 맞춘 적), 없으면 기본 전투
 func battle_data() -> BattleData:
+	if expedition:
+		return expedition.encounter(progress)
 	var req_data: BattleData = null
 	if current_request:
 		req_data = current_request.boss_battle if is_boss_battle() else current_request.battle
@@ -260,11 +305,13 @@ func complete_node() -> void:
 	if not is_active():
 		_go(OFFICE_SCENE)
 		return
+	if expedition and in_battle():
+		expedition.fights += 1
 	progress.complete()
-	if progress.is_finished():
+	if progress.is_finished() and not expedition:
 		_go(ROOM_SCENE)
 	else:
-		_go(STAGE_MAP_SCENE)
+		_go(chart())
 
 
 ## 의뢰 실패 (전투 패배): 의뢰를 끝내고 사무소로
@@ -282,9 +329,21 @@ func leave_run() -> void:
 
 ## 의뢰 성공 화면의 "처음으로": 의뢰를 끝내고 사무소로. 성공한 의뢰는 수락 목록에서 빠진다
 func finish_run() -> void:
+	var continue_story := false
+	if expedition:
+		if not progress.is_finished():
+			return
+		continue_story = expedition.tutorial
+		var payout := 180 + expedition.seals(progress) * 30
+		office_pay += payout
+		report = tr("UI_HB_PAY") % payout
 	set_accepted(current_request, false)
 	end_run()
-	_go(OFFICE_SCENE)
+	if continue_story:
+		story_part = "after"
+		_go(FirstFloor.STORY)
+	else:
+		_go(OFFICE_SCENE)
 
 
 ## 씬을 바꾼다. 씬 안에서 부르면 그 프레임이 끝난 뒤에 바뀐다

@@ -40,7 +40,13 @@ func run_turn(u: BattleUnit) -> void:
 	if intent and u.hand.has(intent.card):
 		battle.refresh_intent_target(u, intent)
 		var origin: BattleUnit = battle.intent_origin(u, intent)
-		if battle.can_play(u, intent.card, origin) == "":
+		if intent.is_tile_strike():
+			# 칸 공격: 붉은 칸에 아무도 없으면 빗나감, 있으면 그 칸들의 아군 모두 (도발·은신과 상관없이)
+			if origin == null:
+				battle.strike_evaded.emit(u, intent.locked_cell)
+			else:
+				battle.card_play.play_card(u, intent.card, origin, BattleTypes.NO_CELL, intent)
+		elif battle.can_play(u, intent.card, origin) == "":
 			battle.play_card(u, intent.card, origin)
 	# 3. 차례 종료 (남은 손패는 전부 버린다)
 	battle.end_turn(u)
@@ -51,12 +57,53 @@ func run_turn(u: BattleUnit) -> void:
 ## 원거리 카드는 지금 어그로 가중 랜덤으로 대상을 골라 기억한다 (대상이 없으면 null).
 func make_intents(u: BattleUnit) -> void:
 	battle.discard_intents(u)
+	if u.data.get_meta("sweep","") == "watcher":
+		u.set_meta("fury_round",u.hp * 2 <= u.get_stat(BattleTypes.Stat.HP))
 	for i in u.speed_rolls.size():
 		var c: CardData = battle.deck_rules.take_card(u)
 		if c == null:
 			break
 		var t: BattleUnit = pick_ranged_target(u) if c.attack_type == "ranged" else null
-		u.intents.append(EnemyIntent.new(c, t))
+		# 첫 연습에서 가장 먼저 움직이는 주인공의 칸에 반드시 경고를 띄운다.
+		if t and battle.teach_dodge and battle.history.round == 0 and u == battle.living(u.side)[0]:
+			t = battle.enemies_of(u)[0]
+		var plan := EnemyIntent.new(c, t)
+		if c.tile_strike and t:
+			# 감시자의 연속 사격은 가능한 한 다른 칸에 예고한다. 도발·은신 후보는 지킨다.
+			if u.data.is_boss and _aimed(u,t.cell):
+				for candidate in battle.ranged_candidates(t.side):
+					if not _aimed(u,candidate.cell):
+						t = candidate
+						break
+			plan.locked_cell = t.cell
+			# 첫 원정의 감시자·파수꾼은 전용 모양, 나머지는 카드의 광역 범위
+			var shape := BelfryRules.pattern(u,i,battle.history.round)
+			if shape != "":
+				BelfryRules.telegraph(battle,plan,shape)
+			else:
+				plan.locked_tiles = _strike_tiles(t, c.area)
+			plan.target = null
+		u.intents.append(plan)
+
+
+## 칸 공격이 칠 칸들: 노린 유닛 t 의 칸 + 범위 오프셋. 범위가 비면 그 칸 하나, 격자 밖은 버린다.
+func _strike_tiles(t: BattleUnit, area: Array[Vector2i]) -> Array[Vector2i]:
+	if area.is_empty():
+		return [t.cell]
+	var out: Array[Vector2i] = []
+	for offset in area:
+		var cell := t.cell + offset
+		if battle.in_grid(t.side, cell) and not out.has(cell):
+			out.append(cell)
+	return out
+
+
+## 적 u 가 이번 라운드에 이미 cell 을 노렸는지
+func _aimed(u: BattleUnit, cell: Vector2i) -> bool:
+	for plan in u.intents:
+		if plan.locked_cell == cell:
+			return true
+	return false
 
 
 ## 적 u 의 원거리 공격 대상: 상대 편(플레이어 쪽) 살아 있는 유닛 중 어그로 비율로 가중 랜덤.

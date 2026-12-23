@@ -27,6 +27,10 @@ const INTENT_ICON := preload("res://Scenes/ui/battle_screen/intent_icon.tscn")
 
 ## 이 박스가 보여 주는 유닛
 var unit: BattleUnit
+## 이 전투에서만 쓰는 그림 묶음. 비어 있으면 유닛 데이터의 그림을 쓴다.
+var stage_frames: SpriteFrames
+## 이 전투의 그림 한 칸 너비(화면 px). 0이면 유닛의 battle_scale을 따른다.
+var stage_frame_size := 0.0
 
 @onready var _body: ColorRect = %Body     # 배경 (편 색)
 @onready var _sprite: AnimatedSprite2D = %Sprite  # 전투 그림 (유닛의 battle_frames)
@@ -36,6 +40,7 @@ var unit: BattleUnit
 @onready var _intent_row: HBoxContainer = %IntentRow  # 머리 위 행동 예고 아이콘 줄 (적만)
 @onready var _base_scale := _sprite.scale    # 씬에 정한 기본 그림 크기 (battle_scale 1 일 때)
 var _highlight := false
+var _pending_impact := Callable()
 ## 예고 아이콘을 고치는 중인지. 호버 중인 아이콘을 지우면 Godot 이 그 자리에서 mouse_exited 를 보내고,
 ## 전투 화면이 다시 그리며 이 함수로 돌아온다 — 그때는 건너뛴다 (지우는 중 remove_child 가 실패해 무한 반복했음, 2026-12-08)
 var _refreshing_intents := false
@@ -44,6 +49,8 @@ var _refreshing_intents := false
 func _ready() -> void:
 	# 한 동작이 끝나면 서 있는 동작(idle)으로 돌아간다 (idle 은 반복이라 끝나지 않는다)
 	_sprite.animation_finished.connect(_play_idle)
+	_sprite.animation_changed.connect(_finish_impact)
+	_sprite.frame_changed.connect(_check_impact)
 	_setup_sprite()
 	refresh()  # 트리에 들어가기 전에 set_unit 을 불렀으면 여기서 그린다
 
@@ -128,13 +135,43 @@ func play_card_animation(card: CardData) -> void:
 			anim = base.animation
 	if anim == &"" or not _sprite.sprite_frames.has_animation(anim):
 		return
+	# 새 공격이 이전 공격을 끊어도 이미 판정한 피해 표시는 남긴다.
+	_finish_impact()
+	if _sprite.animation == anim and _sprite.sprite_frames.has_meta(&"contact_frame"):
+		_sprite.set_frame_and_progress(0, 0.0)
 	_sprite.play(anim)
+
+
+## 공격 그림에 접촉 장이 지정된 경우만 그 장에서 피해 표시를 실행한다.
+func on_attack_contact(impact: Callable) -> void:
+	_finish_impact()
+	_pending_impact = impact
+	_check_impact()
+
+
+func _check_impact() -> void:
+	if not _pending_impact.is_valid():
+		return
+	if _sprite.animation == &"attack" and _sprite.is_playing():
+		var contact: int = _sprite.sprite_frames.get_meta(&"contact_frame", 0)
+		if _sprite.frame < contact:
+			return
+	_finish_impact()
+
+
+func _finish_impact() -> void:
+	if _pending_impact.is_valid():
+		var impact := _pending_impact
+		_pending_impact = Callable()
+		impact.call()
 
 
 ## 맞는 동작: 연출의 hit 키 때 전투 화면이 부른다. 그림 묶음에 hit 애니메이션이 있으면 한 번 재생하고,
 ## 끝나면 idle 로 돌아간다 (반복 없이 만들어야 끝남). 없으면 아무것도 안 한다 (2026-11-21)
 func play_hit() -> void:
 	if _sprite.sprite_frames and _sprite.sprite_frames.has_animation(&"hit"):
+		if _sprite.animation == &"hit" and _sprite.sprite_frames.has_meta(&"contact_frame"):
+			_sprite.set_frame_and_progress(0, 0.0)
 		_sprite.play(&"hit")
 
 
@@ -147,16 +184,19 @@ static func is_embedded_upgrade(card: CardData) -> bool:
 func _setup_sprite() -> void:
 	if unit == null or not is_node_ready():
 		return
-	var frames := unit.data.battle_frames
+	var frames := stage_frames if stage_frames else unit.data.battle_frames
 	_sprite.visible = frames != null
 	_sprite.sprite_frames = frames
 	# 편 색 박스는 그림이 없는 유닛의 자리 표시 — 그림이 있으면 숨긴다 (대상 표시는 격자 칸이 한다)
 	_body.visible = frames == null
 	# 유닛 배율은 크기에만 곱한다. 기준점은 발밑 — Sprite 노드 위치(씬에서 정함)에 두 발 가운데가 선다
 	var k := unit.data.battle_scale if unit.data.battle_scale > 0.0 else 1.0
+	if stage_frame_size > 0.0 and frames and frames.has_animation(&"idle"):
+		var width := frames.get_frame_texture(&"idle", 0).get_width()
+		k = stage_frame_size / (width * _base_scale.x)
 	_sprite.scale = _base_scale * k
 	_sprite.offset = SpritePivot.foot_offset(frames, _sprite.offset)
-	_sprite.texture_filter = TEXTURE_FILTER_NEAREST if unit.data.battle_pixel_art else TEXTURE_FILTER_PARENT_NODE
+	_sprite.texture_filter = TEXTURE_FILTER_NEAREST if stage_frames or unit.data.battle_pixel_art else TEXTURE_FILTER_PARENT_NODE
 	# 발광 그림은 본체 그림이 있을 때만 (없는 유닛은 숨김). 동작·장은 EmissionOverlay 가 본체를 따라간다
 	_emission.set_frames(unit.data.battle_emission_frames if frames else null)
 	# 이펙트는 그림의 자식이라 그림 배율이 곱해진다 → 나눠서 effect_scale 크기로. 바닥 가운데는 발밑(그림 노드 원점)에 (_show_effect)

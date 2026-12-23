@@ -12,7 +12,11 @@ extends Control
 ## 의뢰 데이터(.tres) 폴더 (의뢰 게시판과 같은 폴더)
 @export_dir var request_dir := "res://requests"
 
-## 지도에 핀으로 보이는 의뢰 (수락한 것만, 게시판 기본 순서)
+## 현재 도판에 보이는 의뢰, 반대편 축척의 의뢰는 탭의 숫자로 알려 준다.
+var outskirts := false
+var _accepted: Array[RequestData] = []
+var _tabs: Array[Button] = []
+var _paper: TextureRect
 var pins: Array[RequestData] = []
 ## 지금 고른 핀의 의뢰 (없으면 null)
 var selected: RequestData = null
@@ -25,18 +29,45 @@ var _pin_nodes: Array[Button] = []  # 템플릿에서 복제한 핀 (pins 와 �
 
 func _ready() -> void:
 	%PinTemplate.visible = false
+	_paper = %MapArea.get_node("MapPaper")
+	_paper.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	_paper.position = Vector2(73,56)
+	_paper.size = Vector2(674,674)
+	_paper.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_paper.modulate = Color(.93,.89,.87)
+	ExpeditionUI.panel(%MapArea,Rect2(0,0,820,736),Color("171623"),ExpeditionUI.RIM)
+	%MapArea.move_child(%MapArea.get_child(-1),0)
+	%MapArea.get_node("MapCaption").hide()
+	%EmptyHint.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	%EmptyHint.position = Vector2(86,653)
+	%EmptyHint.size = Vector2(648,65)
+	%EmptyHint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	%EmptyHint.add_theme_color_override("font_color",ExpeditionUI.PAPER)
+	%EmptyHint.add_theme_font_size_override("font_size",18)
+	%EmptyHint.add_theme_stylebox_override("normal",ExpeditionUI.box())
+	for i in 2:
+		var tab := ExpeditionUI.button(%MapArea,"",Rect2(73+339*i,6,335,45),show_area.bind(i==1))
+		tab.focus_mode = Control.FOCUS_NONE
+		tab.toggle_mode = true
+		tab.add_theme_color_override("font_pressed_color",ExpeditionUI.PAPER)
+		_tabs.append(tab)
 	%EnterButton.pressed.connect(enter)
 	# 지도 크기가 바뀌면(창 크기) 핀 자리를 다시 잡는다
 	%MapArea.resized.connect(_place_pins)
 	if run == null:
 		set_run(get_node_or_null("/root/StageRun"))
-	set_requests(RequestData.load_all(request_dir))
+	var contracts := RequestData.load_all(request_dir)
+	if run == StageRun:
+		contracts.append(StageRun.first_request())
+	set_requests(contracts)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
 		return
-	if event.is_action_pressed("ui_up") or _is_key(event, KEY_W):
+	if event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right"):
+		show_area(not outskirts)
+	elif event.is_action_pressed("ui_up") or _is_key(event, KEY_W):
 		move_selection(-1)
 	elif event.is_action_pressed("ui_down") or _is_key(event, KEY_S):
 		move_selection(1)
@@ -70,15 +101,46 @@ func set_requests(list: Array[RequestData]) -> void:
 ## 수락한 의뢰로 핀을 다시 만든다. 고른 핀이 사라졌으면 첫 핀으로
 func refresh() -> void:
 	var codes: PackedStringArray = run.accepted_codes if run else PackedStringArray()
-	pins = RequestData.filtered(RequestData.sort_for_board(_all, codes), RequestData.Filter.ALL, RequestData.Show.ACCEPTED, codes)
+	var accepted := RequestData.filtered(RequestData.sort_for_board(_all,codes),RequestData.Filter.ALL,RequestData.Show.ACCEPTED,codes)
+	for r in accepted:
+		if not _accepted.has(r) and (not selected or r.outskirts != outskirts):
+			selected = r
+			break
+	_accepted = accepted
+	if not selected in _accepted:
+		selected = _accepted[0] if _accepted else null
+	show_area(selected.outskirts if selected else outskirts)
+
+
+## 수도와 근교를 전환한다. 빈 탭에서도 반대편 의뢰의 정보가 남지 않게 한다.
+func show_area(outside: bool) -> void:
+	outskirts = outside
+	_paper.texture = ExpeditionUI.chart(outside)
+	pins = _accepted.filter(func(r: RequestData): return r.outskirts == outside)
+	for i in 2:
+		var count := pins.size() if (i==1) == outside else _accepted.size()-pins.size()
+		_tabs[i].text = tr("UI_HB_CITY" if i==0 else "UI_HB_COUNTRY")+"   ·   "+str(count)
+		_tabs[i].set_pressed_no_signal((i==1)==outside)
+	%EmptyHint.text = tr("UI_MAP_EMPTY" if _accepted.is_empty() else "UI_HB_NO_LOCAL")
 	# 1. 기존 핀 지우고 의뢰마다 하나씩 복제
 	for p in _pin_nodes:
+		%MapArea.remove_child(p)
 		p.queue_free()
 	_pin_nodes.clear()
 	for r in pins:
 		var pin: Button = %PinTemplate.duplicate()
 		pin.visible = true
 		pin.text = r.card_title()
+		pin.add_theme_stylebox_override("normal", ExpeditionUI.box())
+		pin.add_theme_stylebox_override("pressed", ExpeditionUI.box(Color("773a32"),ExpeditionUI.GOLD,2))
+		pin.add_theme_stylebox_override("hover", ExpeditionUI.box(Color("3f3547"),ExpeditionUI.JADE,2))
+		for state in ["normal","pressed","hover"]:
+			var style := pin.get_theme_stylebox(state)
+			style.content_margin_left = 14
+			style.content_margin_right = 14
+		pin.add_theme_color_override("font_color",ExpeditionUI.PAPER)
+		pin.add_theme_color_override("font_pressed_color",ExpeditionUI.PAPER)
+		pin.custom_minimum_size.y = 42
 		pin.pressed.connect(select.bind(r))
 		%MapArea.add_child(pin)
 		_pin_nodes.append(pin)
@@ -98,6 +160,8 @@ func select(r: RequestData) -> void:
 
 ## 의뢰 게시판 "지도에서 보기": 그 의뢰가 지도에 있으면 고른다
 func focus(r: RequestData) -> void:
+	if r in _accepted and r.outskirts != outskirts:
+		show_area(r.outskirts)
 	select(r)
 
 
@@ -119,9 +183,9 @@ func _place_pins() -> void:
 	var area: Vector2 = %MapArea.size
 	for i in _pin_nodes.size():
 		var pin := _pin_nodes[i]
-		var p := pins[i].map_position.clamp(Vector2.ZERO, Vector2.ONE) * area
+		var p := _paper.position + pins[i].map_position.clamp(Vector2.ZERO,Vector2.ONE)*_paper.size
 		pin.reset_size()
-		pin.position = (p - Vector2(pin.size.x / 2, pin.size.y / 2)).clamp(Vector2.ZERO, area - pin.size)
+		pin.position = (p - Vector2(pin.size.x / 2, pin.size.y / 2)).clamp(Vector2(0,56), area - pin.size)
 		# 앞 핀과 겹치면(같은 자리) 겹치지 않을 때까지 아래로 내린다
 		var moved := true
 		while moved:

@@ -119,7 +119,10 @@ func _start(step: PerformanceStep) -> void:
 	_perf.impact_requested.connect(func(t): impact.emit(_step, t))
 	_perf.done.connect(_on_done)
 	# 행위자의 그림 묶음과 발광 그림 묶음 (발광은 연출 씬 Actor 아래 Emission 이 있을 때만 쓰임)
-	_perf.play(step.actor.data.battle_frames if step.actor else null,
+	var frames: SpriteFrames = step.actor.data.battle_frames if step.actor else null
+	if token and token.stage_frames:
+		frames = token.stage_frames
+	_perf.play(frames,
 			step.actor.data.battle_emission_frames if step.actor else null)
 
 

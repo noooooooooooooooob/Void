@@ -43,7 +43,9 @@ func effective_card(u: BattleUnit, card: CardData) -> CardData:
 ## origin: 원거리·아군 카드의 기준 유닛 (근접·자신 카드는 무시)
 ## dash_to: 덮치기 카드(dash_range > 0)의 도착 칸. 덮치기 카드는 근접 대상 검사 대신 이 칸을 본다 —
 ##   NO_CELL 이면 통과(손패 밝기·고르기용), 아니면 갈 수 있는 칸이어야 함 ("dash_cell"). 그 행에 적이 없어도 된다.
-func can_play(u: BattleUnit, card: CardData, origin: BattleUnit = null, dash_to := BattleTypes.NO_CELL) -> String:
+## plan: 적의 예고. 칸 공격이면 유닛이 아니라 칸을 치므로 도발·은신 대상 검사를 하지 않는다 (2026-12-24)
+func can_play(u: BattleUnit, card: CardData, origin: BattleUnit = null, dash_to := BattleTypes.NO_CELL,
+		plan: EnemyIntent = null) -> String:
 	if not u.alive:
 		return "dead"
 	if not u.hand.has(card):
@@ -54,7 +56,11 @@ func can_play(u: BattleUnit, card: CardData, origin: BattleUnit = null, dash_to 
 		return "sealed"
 	if u.sp < eff.sp:
 		return "sp"
-	var target_reason := _dash_error(u, eff, dash_to) if eff.dash_range > 0 else _origin_error(u, eff, origin)
+	var target_reason := ""
+	if eff.dash_range > 0:
+		target_reason = _dash_error(u, eff, dash_to)
+	elif plan == null or not plan.is_tile_strike():
+		target_reason = _origin_error(u, eff, origin)
 	if target_reason != "":
 		return target_reason
 	var ctx := card_context(u, eff)
@@ -73,11 +79,12 @@ func can_play(u: BattleUnit, card: CardData, origin: BattleUnit = null, dash_to 
 ## 덮치기 카드: BEFORE_CARD_PLAYED 앞에서 dash_to 로 이동(옮긴 칸 수 = ctx.values["dashed"]), 기준 유닛은 이동한 뒤의 근접 대상.
 ##   이동이 카드 단계 밖이라 화면은 이동을 먼저 보여 주고, 공격 연출은 새 칸에서 그 대상을 향해 재생된다 (2026-12-08 사용자 요청).
 ##   그 행에 적이 없으면 대상 없이 효과를 돌린다 (피해 없음, 카드는 쓴 것으로). dash_to 가 없으면 쓰지 않는다.
-func play_card(u: BattleUnit, card: CardData, origin: BattleUnit = null, dash_to := BattleTypes.NO_CELL) -> bool:
+func play_card(u: BattleUnit, card: CardData, origin: BattleUnit = null, dash_to := BattleTypes.NO_CELL,
+		plan: EnemyIntent = null) -> bool:
 	var eff := effective_card(u, card)
 	if eff.dash_range > 0 and dash_to == BattleTypes.NO_CELL:
 		return false
-	if can_play(u, card, origin, dash_to) != "":
+	if can_play(u, card, origin, dash_to, plan) != "":
 		return false
 	var ctx := card_context(u, eff)
 	# 0. 덮치기: 고른 칸으로 먼저 이동한 뒤 그 행의 근접 대상이 기준 (홍연 4단계 2026-12-08)
@@ -96,7 +103,7 @@ func play_card(u: BattleUnit, card: CardData, origin: BattleUnit = null, dash_to
 
 	# 2. 대상: 기준 유닛 주변의 범위 (범위가 비면 기준 유닛 하나). 기준이 없으면(덮치기로 간 행에 적 없음) 대상 없음
 	if base:
-		ctx.targets = battle.area_targets(base, eff.area)
+		ctx.targets = battle.intent_targets(u,plan) if plan else battle.area_targets(base, eff.area)
 
 	# 3. 효과
 	for effect in eff.effects:

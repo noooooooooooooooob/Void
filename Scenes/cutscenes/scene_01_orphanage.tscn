@@ -245,11 +245,11 @@ bubble_offset = Vector2(0, -340)
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Actors/Hero" unique_id=1432152970]
 texture_filter = 1
-scale = Vector2(3, 3)
+scale = Vector2(6, 6)
 sprite_frames = ExtResource("4_pr5ua")
 animation = &"idle"
 autoplay = "idle"
-offset = Vector2(0, -64)
+offset = Vector2(0, -32)
 
 [node name="KidB" type="Node2D" parent="Actors" unique_id=495945989]
 position = Vector2(1300, 900)
@@ -259,11 +259,11 @@ bubble_offset = Vector2(0, -330)
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Actors/KidB" unique_id=1419595226]
 texture_filter = 1
-scale = Vector2(3, 3)
+scale = Vector2(6, 6)
 sprite_frames = ExtResource("5_y2x2o")
 animation = &"idle"
 autoplay = "idle"
-offset = Vector2(0, -64)
+offset = Vector2(0, -32)
 flip_h = true
 
 [node name="Illustration" type="CanvasLayer" parent="." unique_id=1666581502]

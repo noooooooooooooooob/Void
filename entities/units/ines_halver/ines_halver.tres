@@ -17,6 +17,6 @@ name_loc = Dictionary[String, String]({
 "ko": "이네스 할버"
 })
 battle_frames = ExtResource("1_kyb8m")
-battle_scale = 10.0
+battle_scale = 20.0
 battle_pixel_art = true
 deck = Array[ExtResource("2_fkiba")]([ExtResource("3_83qit"), ExtResource("4_mnd5r"), ExtResource("5_70odp"), ExtResource("6_sjbwo"), ExtResource("3_83qit"), ExtResource("4_mnd5r"), ExtResource("5_70odp"), ExtResource("6_sjbwo")])

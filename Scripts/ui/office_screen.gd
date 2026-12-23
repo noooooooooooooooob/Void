@@ -27,6 +27,8 @@ static var reopen_index := -1
 
 ## 지금 열린 패널 번호 (0 부터, 없으면 -1). 테스트에서도 읽는다
 var open_index := -1
+var _dispatch: Control
+var _first: Button
 
 ## 씬을 바꾸는 함수 (테스트에서는 바꿔 끼운다)
 var change_scene: Callable = func(path: String): get_tree().change_scene_to_file(path)
@@ -56,7 +58,17 @@ func _ready() -> void:
 	if stories:
 		stories.story_picked.connect(_on_story_picked)
 	# 3. 처음 모양: 패널 없음, 조작 안내 보임, 자금 표시
+	funds += StageRun.office_pay
 	%FundsLabel.text = format_funds(funds)
+	_dispatch = Control.new()
+	ExpeditionUI.place(self,_dispatch,Rect2(0,0,1920,1080))
+	_first = ExpeditionUI.button(_dispatch,"",Rect2(572,968,366,62),_first_expedition,ExpeditionUI.GOLD,21)
+	ExpeditionUI.button(_dispatch,tr("UI_HB_STORY"),Rect2(952,968,396,62),_story,ExpeditionUI.JADE,18)
+	ExpeditionUI.button(_dispatch,tr("UI_HB_ACCEPT"),Rect2(34,34,201,48),open_panel.bind(0))
+	ExpeditionUI.button(_dispatch,tr("UI_HB_CHART"),Rect2(244,34,201,48),open_panel.bind(1))
+	if StageRun.report != "":
+		%Notice.show_text(StageRun.report)
+		StageRun.report = ""
 	_update_room()
 	# 4. 컷신을 보고 돌아왔으면 보던 패널을 다시 연다
 	var back := reopen_index
@@ -107,8 +119,23 @@ func close_panel() -> void:
 	_update_room()
 
 
+## 지도에서 첫 원정 의뢰를 선택한다.
+func _first_expedition() -> void:
+	var r := StageRun.first_request()
+	StageRun.set_accepted(r,true)
+	_on_map_requested(r)
+
+
+func _story() -> void:
+	StageRun.story_part = "intro"
+	change_scene.call("res://Scenes/cutscenes/scene_01_orphanage.tscn")
+
+
 ## 패널·설정 창이 없을 때만 걸을 수 있게 하고, 조작 안내 글을 맞춘다
 func _update_room() -> void:
+	if _dispatch:
+		_dispatch.visible = open_index < 0 and not %SettingsPanel.visible
+		_first.text = tr("UI_HB_VIEW" if StageRun.is_accepted(StageRun.first_request()) else "UI_HB_FIRST")
 	%Room.enabled = open_index < 0 and not %SettingsPanel.visible
 	%EmptyHint.visible = open_index < 0
 

@@ -222,6 +222,15 @@ func _finish() -> void:
 	_finished_emitted = true
 	_anim_done = false
 	finished.emit()
+	if StageRun.story_part == "intro":
+		match dialogue_csv.get_file():
+			"scene_01.csv":
+				next_scene = "res://Scenes/cutscenes/scene_02_first_office.tscn"
+			"scene_02.csv":
+				next_scene = "res://Scenes/cutscenes/scene_03_train.tscn"
+			"scene_03.csv":
+				StageRun.story_part = "arrival"
+				next_scene = FirstFloor.STORY
 	if next_scene != "":
 		get_tree().change_scene_to_file.call_deferred(next_scene)
 

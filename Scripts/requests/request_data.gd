@@ -82,6 +82,8 @@ const SORT_KEYS := ["UI_BOARD_SORT_DEFAULT", "UI_BOARD_SORT_DIFFICULTY", "UI_BOA
 @export_group("공허 지도")  # i18n-ignore (인스펙터 묶음 이름)
 ## 공허 지도 위 핀 자리 (0~1, 지도 왼쪽 위 = (0,0), 오른쪽 아래 = (1,1)). 수락한 의뢰만 지도에 핀으로 보인다
 @export var map_position := Vector2(0.5, 0.5)
+## 수도권 안쪽과 성벽 밖은 서로 다른 축척의 지도다. 핀 좌표도 각 지도 기준이다.
+@export var outskirts := false
 
 @export_group("잠금")  # i18n-ignore (인스펙터 묶음 이름)
 ## 잠긴 의뢰 (스토리 진행 전). 목록 맨 뒤에 흐리게 보이고 고를 수 없다

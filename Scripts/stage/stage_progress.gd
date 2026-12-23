@@ -12,6 +12,8 @@ var nodes: Array[StageNode] = []
 ## 지금 서 있는 칸의 번호 / 바로 앞에 있던 칸의 번호 (물러날 때 돌아갈 곳)
 var at := 0
 var previous := 0
+## 폐촌처럼 지형이 드러난 지도에서도 미해결 칸을 통과할 수는 없다.
+var charted := false
 ## 지금 실행 중인 칸 (전투·이벤트·상점 화면에 들어가 있는 동안). 없으면 null
 var entering: StageNode = null
 ## 남은 등불
@@ -47,6 +49,8 @@ func is_purified(zone: String) -> bool:
 
 ## 무엇이 있는지 보이는 칸인지. 결정·공허핵은 처음부터, 정화한 구역은 전부 보인다
 func is_known(i: int) -> bool:
+	if charted:
+		return true
 	return _seen.has(i) or is_purified(nodes[i].zone) or nodes[i].kind in [StageNode.Kind.CRYSTAL, StageNode.Kind.BOSS]
 
 

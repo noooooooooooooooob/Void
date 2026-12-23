@@ -13,7 +13,7 @@ script = ExtResource("4_piwkk")
 script = ExtResource("4_gylli")
 id = "12ti4nm7cblpn3dv610s"
 name_loc = Dictionary[String, String]({
-"en": "shoot",
+"en": "Shoot",
 "ko": "사격"
 })
 description_loc = Dictionary[String, String]({
