@@ -175,6 +175,13 @@ func encounter_at(at: int,p: StageProgress) -> BattleData:
 	return b
 
 
+## 공용 사격을 칸 공격으로 바꾼 사본. 이 원정의 적만 쓰고 원본 카드는 그대로 둔다.
+static func _tile_shot() -> CardData:
+	var card := SHOT.duplicate() as CardData
+	card.tile_strike = true
+	return card
+
+
 func _enemy(b: BattleData, pos: Vector2i, health: int, power: int, actions: int, boss := false, sweep := "") -> void:
 	var unit := (WATCHER if boss else HOUND).duplicate() as UnitData
 	unit.set_meta("skin","rift_watcher" if boss else "void_hound")
@@ -185,13 +192,14 @@ func _enemy(b: BattleData, pos: Vector2i, health: int, power: int, actions: int,
 	unit.actions_per_round = actions
 	unit.attack = power
 	unit.is_boss = boss
-	unit.deck = [SHOT, SHOT, SHOT]
+	var shot := _tile_shot()
+	unit.deck = [shot, shot, shot]
 	unit.set_meta("sweep",sweep)
 	if sweep != "" and not boss:
 		unit.name_loc = {"ko":"결정 파수꾼","en":"Crystal warden"}
 	if boss:
-		unit.deck.append_array([SHOT, SHOT, SHOT])
-		var heavy := SHOT.duplicate() as CardData
+		unit.deck.append_array([shot, shot, shot])
+		var heavy := _tile_shot()
 		var dmg := DamageEffect.new()
 		dmg.percent = 135
 		heavy.effects = [dmg]

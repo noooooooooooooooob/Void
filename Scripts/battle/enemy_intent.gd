@@ -13,13 +13,20 @@ var card: CardData
 ## 원거리 카드의 기억한 대상. 대상이 유효한 동안 유지하고, 무효가 되면 Battle.intent_origin 이 다시 고른다.
 ## 근접·아군·자신 카드는 볼 때마다 계산하므로 null.
 var target: BattleUnit
-## 칸 예고 공격은 라운드 시작의 좌표를 기억한다. 이동한 대상을 따라가지 않는다.
+## 칸 공격(CardData.tile_strike)이 노린 칸. 라운드 시작의 좌표를 기억하고, 이동한 대상을 따라가지 않는다. 지목 공격이면 NO_CELL
 var locked_cell := BattleTypes.NO_CELL
+## 칸 공격이 실제로 치는 칸들 (화면의 붉은 칸)
 var locked_tiles: Array[Vector2i] = []
 
 
+## 칸 공격 예고인지 (아니면 근접·지목·방어 등)
+func is_tile_strike() -> bool:
+	return locked_cell != BattleTypes.NO_CELL
+
+
+## 이 예고가 cell 을 치는지
 func covers(cell: Vector2i) -> bool:
-	return locked_cell != BattleTypes.NO_CELL and (cell == locked_cell or cell in locked_tiles)
+	return cell in locked_tiles
 
 
 func _init(intent_card: CardData = null, intent_target: BattleUnit = null) -> void:

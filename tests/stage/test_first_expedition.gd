@@ -9,7 +9,7 @@ func _run():
 
 func _combat(r) -> BattleSession:
 	var s := BattleSession.new(r.battle_data(),r.living_party(),93 + r.progress.at)
-	s.battle.lock_strikes = true
+	s.battle.dodge_rewards = true
 	s.battle.teach_dodge = r.expedition.fights == 0
 	s.battle.field_statuses = r.field_statuses()
 	s.inventory = r.inventory

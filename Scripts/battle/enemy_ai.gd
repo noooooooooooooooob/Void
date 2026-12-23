@@ -40,13 +40,14 @@ func run_turn(u: BattleUnit) -> void:
 	if intent and u.hand.has(intent.card):
 		battle.refresh_intent_target(u, intent)
 		var origin: BattleUnit = battle.intent_origin(u, intent)
-		if intent.locked_cell != BattleTypes.NO_CELL and origin == null:
-			battle.strike_evaded.emit(u, intent.locked_cell)
-		elif battle.can_play(u, intent.card, origin) == "":
-			if intent.locked_tiles.size() > 1:
-				battle.card_play.play_card(u, intent.card, origin, BattleTypes.NO_CELL, intent)
+		if intent.is_tile_strike():
+			# 칸 공격: 붉은 칸에 아무도 없으면 빗나감, 있으면 그 칸들의 아군 모두 (도발·은신과 상관없이)
+			if origin == null:
+				battle.strike_evaded.emit(u, intent.locked_cell)
 			else:
-				battle.play_card(u, intent.card, origin)
+				battle.card_play.play_card(u, intent.card, origin, BattleTypes.NO_CELL, intent)
+		elif battle.can_play(u, intent.card, origin) == "":
+			battle.play_card(u, intent.card, origin)
 	# 3. 차례 종료 (남은 손패는 전부 버린다)
 	battle.end_turn(u)
 
@@ -67,7 +68,7 @@ func make_intents(u: BattleUnit) -> void:
 		if t and battle.teach_dodge and battle.history.round == 0 and u == battle.living(u.side)[0]:
 			t = battle.enemies_of(u)[0]
 		var plan := EnemyIntent.new(c, t)
-		if battle.lock_strikes and t and c.area.is_empty() and EnemyIntent.kind_of(c) == EnemyIntent.Kind.ATTACK:
+		if c.tile_strike and t:
 			# 감시자의 연속 사격은 가능한 한 다른 칸에 예고한다. 도발·은신 후보는 지킨다.
 			if u.data.is_boss and _aimed(u,t.cell):
 				for candidate in battle.ranged_candidates(t.side):
@@ -75,11 +76,29 @@ func make_intents(u: BattleUnit) -> void:
 						t = candidate
 						break
 			plan.locked_cell = t.cell
-			BelfryRules.telegraph(battle,plan,BelfryRules.pattern(u,i,battle.history.round))
+			# 첫 원정의 감시자·파수꾼은 전용 모양, 나머지는 카드의 광역 범위
+			var shape := BelfryRules.pattern(u,i,battle.history.round)
+			if shape != "":
+				BelfryRules.telegraph(battle,plan,shape)
+			else:
+				plan.locked_tiles = _strike_tiles(t, c.area)
 			plan.target = null
 		u.intents.append(plan)
 
 
+## 칸 공격이 칠 칸들: 노린 유닛 t 의 칸 + 범위 오프셋. 범위가 비면 그 칸 하나, 격자 밖은 버린다.
+func _strike_tiles(t: BattleUnit, area: Array[Vector2i]) -> Array[Vector2i]:
+	if area.is_empty():
+		return [t.cell]
+	var out: Array[Vector2i] = []
+	for offset in area:
+		var cell := t.cell + offset
+		if battle.in_grid(t.side, cell) and not out.has(cell):
+			out.append(cell)
+	return out
+
+
+## 적 u 가 이번 라운드에 이미 cell 을 노렸는지
 func _aimed(u: BattleUnit, cell: Vector2i) -> bool:
 	for plan in u.intents:
 		if plan.locked_cell == cell:

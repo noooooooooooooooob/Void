@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cdx0wv0vnqkug"]
+
+[ext_resource type="Script" uid="uid://b62ah8q6oubwm" path="res://Scripts/cards/card_condition.gd" id="1_ksy8s"]
+[ext_resource type="Script" uid="uid://dr8coel3mswww" path="res://Scripts/cards/card_cost.gd" id="2_3v04u"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="3_ywtr2"]
+[ext_resource type="Script" uid="uid://bubrtaft5lcun" path="res://Scripts/cards/effects/damage_effect.gd" id="4_nhpuh"]
+[ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="5_tpj1u"]
+
+[sub_resource type="Resource" id="Resource_jdcti"]
+script = ExtResource("4_nhpuh")
+
+[resource]
+script = ExtResource("5_tpj1u")
+id = "enemy_wave_of_spirits"
+name_loc = Dictionary[String, String]({
+"en": "Wave of Spirits",
+"ko": "원혼 물결"
+})
+description_loc = Dictionary[String, String]({
+"en": "Hits two red tiles · ATK 100%",
+"ko": "붉은 두 칸을 공격 · 공격력 100%"
+})
+category = "enemy"
+attack_type = "ranged"
+area = Array[Vector2i]([Vector2i(0, 0), Vector2i(-1, 0)])
+keywords = PackedStringArray()
+art = "res://cards/art/12e2845ea502944c5e8dfc356b2d1cea.png"
+tile_strike = true
+effects = Array[ExtResource("3_ywtr2")]([SubResource("Resource_jdcti")])
+animation = &"attack"

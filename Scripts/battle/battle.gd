@@ -33,11 +33,16 @@ var turn_order := TurnOrder.new()
 var movement: BattleMovement
 ## 적 행동 (enemy_ai.gd)
 var enemy_ai: EnemyAI
-## 칸 회피가 가능한 전투의 단일 원거리 공격만 고정한다. 기존 추적 전투는 기본값을 쓴다.
-var lock_strikes := false
+## 붉은 칸에서 벗어나면 카드를 뽑는 보상과 장신구 규칙(BelfryRules)을 쓰는지. 첫 원정에서만 켠다.
+## 칸 공격 자체는 카드가 정한다 (CardData.tile_strike)
+var dodge_rewards := false
+## 이번 라운드에 회피 보상을 아직 받을 수 있는 아군들 {유닛: true}
 var escape_ready := {}
+## 회피 보상을 받았다
 signal clean_escape(unit: BattleUnit)
+## 첫 연습 전투: 첫 라운드에 주인공의 칸을 반드시 노린다
 var teach_dodge := false
+## 칸 공격이 빗나갔다 (at = 노린 칸)
 signal strike_evaded(unit: BattleUnit, at: Vector2i)
 ## 덱 규칙 (battle_deck.gd)
 var deck_rules: BattleDeck
@@ -141,7 +146,7 @@ func start_round() -> void:
 		enemy_ai.make_intents(u)
 	# 새 라운드 번호 (이번 라운드 기록은 이 번호로 묶인다 — 무리 사냥 등)
 	history.next_round()
-	if lock_strikes:
+	if dodge_rewards:
 		BelfryRules.begin_round(self)
 	# 라운드당 발동 횟수를 새로 센다 (표식: 출혈 "라운드당 3회", 홍연 4단계 2026-12-08)
 	for u in units:
@@ -389,12 +394,12 @@ func run_enemy_turn(u: BattleUnit) -> void:
 ## 아무것도 바꾸지 않는다 — 원거리 대상 다시 고르기는 상태·사망 뒤 _refresh_intent_targets 가 한다
 ## (화면이 볼 때 고르면 마우스를 올렸는지에 따라 전투 난수가 달라지므로, 최종 리뷰 2026-12-08).
 func intent_origin(u: BattleUnit, intent: EnemyIntent) -> BattleUnit:
-	if intent and intent.locked_cell != BattleTypes.NO_CELL:
+	if intent and intent.is_tile_strike():
 		for tile in intent.locked_tiles:
 			var occupant := unit_at(BattleTypes.Side.ALLY, tile)
 			if occupant:
 				return occupant
-		return unit_at(BattleTypes.Side.ALLY, intent.locked_cell)
+		return null
 	if intent == null or intent.card == null:
 		return null
 	match intent.card.attack_type:
@@ -408,7 +413,7 @@ func intent_origin(u: BattleUnit, intent: EnemyIntent) -> BattleUnit:
 ## 원거리 예고 하나의 대상이 지금 고를 수 없으면(죽음·은신·도발 등) 다시 고른다 (어그로 가중 랜덤, 전투 난수).
 ## 유효하면 그대로 둬서, 같은 대상이 유지된다. 적 차례 시작에도 부른다 (EnemyAI.run_turn).
 func refresh_intent_target(u: BattleUnit, intent: EnemyIntent) -> void:
-	if intent and intent.locked_cell != BattleTypes.NO_CELL:
+	if intent and intent.is_tile_strike():
 		return
 	if intent and intent.card and intent.card.attack_type == "ranged" and not _ranged_target_valid(intent.target):
 		intent.target = enemy_ai.pick_ranged_target(u)
@@ -428,7 +433,7 @@ func _ranged_target_valid(t: BattleUnit) -> bool:
 
 ## 적 u 의 예고 intent 가 지금 맞힐 유닛들 (기준 유닛 + 광역 범위). 기준 유닛이 없으면 빈 배열.
 func intent_targets(u: BattleUnit, intent: EnemyIntent) -> Array[BattleUnit]:
-	if intent and not intent.locked_tiles.is_empty():
+	if intent and intent.is_tile_strike():
 		var targets: Array[BattleUnit] = []
 		for tile in intent.locked_tiles:
 			var occupant := unit_at(BattleTypes.Side.ALLY, tile)
@@ -456,7 +461,7 @@ func move_unit(u: BattleUnit, to: Vector2i) -> bool:
 	var origin := u.cell
 	if not movement.move(u, to):
 		return false
-	if lock_strikes and u.side == BattleTypes.Side.ALLY:
+	if dodge_rewards and u.side == BattleTypes.Side.ALLY:
 		BelfryRules.on_move(self,u,origin)
 	return true
 

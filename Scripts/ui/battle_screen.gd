@@ -655,10 +655,10 @@ var _turn_pointer: Label
 func _start(s: BattleSession) -> void:
 	_enemy_timer.stop()
 	session = s
+	session.battle.strike_evaded.connect(_dodge_notice)
 	if _stage_mode and StageRun.expedition:
-		session.battle.lock_strikes = true
+		session.battle.dodge_rewards = true
 		session.battle.teach_dodge = StageRun.expedition.fights == 0
-		session.battle.strike_evaded.connect(_dodge_notice)
 		session.battle.clean_escape.connect(_reward_escape)
 		_boss_fury = false
 		session.battle.events.subscribe(BattleTypes.Event.UNIT_MOVED,StageRun.expedition.count_move)
@@ -1406,8 +1406,9 @@ func refresh() -> void:
 		_rows[u].refresh()
 	_draw_marks(targets, null)
 	_draw_intent_targets()
+	var strikes := _draw_tiles()
 	if _danger_hint:
-		_draw_danger()
+		_draw_danger(strikes)
 	_draw_hand()
 	# 아래쪽 숫자: 지금 아군(없으면 첫 아군) 기준
 	var who := hero if hero else (bt.living(BattleTypes.Side.ALLY)[0] if not bt.living(BattleTypes.Side.ALLY).is_empty() else null)
@@ -1482,7 +1483,9 @@ func hide_intent() -> void:
 
 ## 호버 중인 예고의 지금 대상들을 강조한다 (유닛 박스 + 칸). 대상은 실시간이라 다시 그릴 때마다 다시 계산한다.
 ## 예고가 이미 쓰였거나(아이콘이 사라짐) 주인이 죽었으면 호버를 푼다.
-func _draw_danger() -> void:
+## 칸 공격이 노리는 아군 칸을 붉게 칠하고, 칸마다 예상 피해(방어도 빼기 전 합계)와 횟수를 적는다. 모든 전투에서 쓴다 (2026-12-24).
+## 돌려주는 값: {"count": {칸: 횟수}, "damage": {칸: 피해}}
+func _draw_tiles() -> Dictionary:
 	var danger := {}
 	var amounts := {}
 	for enemy in session.battle.living(BattleTypes.Side.ENEMY):
@@ -1493,7 +1496,22 @@ func _draw_danger() -> void:
 				var value := session.battle.damage_after_modifiers(enemy,ally,raw) if ally else DamageCalc.percent(raw,enemy.status_sum(&"damage_dealt_percent"),0.)
 				danger[at] = danger.get(at,0) + 1
 				amounts[at] = amounts.get(at,0) + value
-	var threatened := false
+	for key in _cells:
+		if key.x == BattleTypes.Side.ALLY:
+			var pos := Vector2i(key.y,key.z)
+			_cells[key].set_danger(danger.get(pos,0),amounts.get(pos,0))
+	# 예고 아이콘에 마우스를 올리면 그 공격이 치는 칸들을 강조한다
+	if _intent and _intent.is_tile_strike():
+		for at in _intent.locked_tiles:
+			_mark(BattleTypes.Side.ALLY,at,GridCell.Mark.AREA)
+	return {"count": danger, "damage": amounts}
+
+
+## 첫 원정에서만 보이는 안내 글 (위험 안내·보스 공격 모양·차례 표시). strikes = _draw_tiles 의 결과
+func _draw_danger(strikes: Dictionary) -> void:
+	var danger: Dictionary = strikes.count
+	var amounts: Dictionary = strikes.damage
+	var threatened := danger.keys().any(func(at): return session.battle.unit_at(BattleTypes.Side.ALLY,at) != null)
 	_pattern_hint.hide()
 	for foe in session.battle.living(BattleTypes.Side.ENEMY):
 		var pattern: String = foe.data.get_meta("sweep","")
@@ -1513,14 +1531,6 @@ func _draw_danger() -> void:
 		else:
 			_pattern_hint.text = tr({"row":"UI_HB_SWEEP_WEST","column":"UI_HB_SWEEP_EAST","alternate":"UI_HB_SWEEP_NORTH"}[pattern])
 		break
-	for key in _cells:
-		if key.x != BattleTypes.Side.ALLY:
-			continue
-		var pos := Vector2i(key.y,key.z)
-		var count: int = danger.get(pos,0)
-		_cells[key].set_danger(count,amounts.get(pos,0))
-		if count > 0 and session.battle.unit_at(key.x,pos):
-			threatened = true
 	var active := session.active
 	_turn_pointer.visible = active != null
 	if active:
@@ -1537,9 +1547,7 @@ func _draw_danger() -> void:
 			_danger_hint.text += "   ·   " + tr("UI_HB_STEP")
 		if active.move_left > 0 and session.battle.escape_ready.has(active):
 			_danger_hint.text += "   ·   " + tr("UI_HB_WIND" if StageRun.expedition.charm == "feather" else "UI_HB_DRAW")
-	if _intent and _intent.locked_cell != BattleTypes.NO_CELL:
-		for at in _intent.locked_tiles:
-			_mark(BattleTypes.Side.ALLY,at,GridCell.Mark.AREA)
+	if _intent and _intent.is_tile_strike():
 		_danger_hint.text = tr("UI_HB_FOCUS")
 
 
@@ -1551,8 +1559,10 @@ func _reward_escape(u: BattleUnit) -> void:
 	StageRun.sound.play("glass",-11.,1.12)
 
 
+## 칸 공격이 빗나갔을 때 그 칸 위에 "회피" 를 띄운다. 회피 횟수는 첫 원정만 센다 (정산 화면용).
 func _dodge_notice(enemy: BattleUnit, at: Vector2i) -> void:
-	StageRun.expedition.dodges += 1
+	if _stage_mode and StageRun.expedition:
+		StageRun.expedition.dodges += 1
 	_add_log(enemy.data.loc_name() + "  ·  " + tr("UI_HB_DODGE"))
 	var tile: GridCell = _cells[Vector3i(BattleTypes.Side.ALLY,at.x,at.y)]
 	var p := tile.global_position + tile.center() - Vector2(72,50)
@@ -1942,7 +1952,8 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _danger_hint and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_M and _can_move() and not _bag_panel.visible:
+	# M: 이동 모드 켜고 끄기 (모든 전투)
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_M and _can_move() and not _bag_panel.visible:
 		toggle_move()
 		get_viewport().set_input_as_handled()
 		return
@@ -2224,7 +2235,7 @@ func _update_arrow() -> void:
 		return
 	# 적 예고 아이콘 호버 (카드·아이템을 조준하지 않을 때): 그 적의 예고 줄 → 지금 대상. 대상이 자신·없음이면 화살표 없음
 	if session and selected == null and _intent:
-		if _intent.locked_cell != BattleTypes.NO_CELL:
+		if _intent.is_tile_strike():
 			# 아군이 피한 뒤에도 예고 아이콘에서 실제로 타격할 빈 칸까지 가리킨다.
 			var at := _intent.locked_cell
 			var tile: GridCell = _cells[Vector3i(BattleTypes.Side.ALLY,at.x,at.y)]

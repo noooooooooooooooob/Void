@@ -76,7 +76,7 @@ func visit(r,bot: AutoPlayer,i: int,totals: Array) -> bool:
 	if p.current().is_battle():
 		totals[5]+=1
 		var s := BattleSession.new(r.battle_data(),r.living_party(),floor_run.seed_value+i)
-		s.battle.lock_strikes = true
+		s.battle.dodge_rewards = true
 		s.battle.teach_dodge = i == 1
 		s.battle.field_statuses = r.field_statuses()
 		s.inventory = r.inventory

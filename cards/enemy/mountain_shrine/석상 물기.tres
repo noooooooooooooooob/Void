@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bkevxrvnlxuht"]
+
+[ext_resource type="Script" uid="uid://b62ah8q6oubwm" path="res://Scripts/cards/card_condition.gd" id="1_npsab"]
+[ext_resource type="Script" uid="uid://dr8coel3mswww" path="res://Scripts/cards/card_cost.gd" id="2_pvqmq"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="3_0krdd"]
+[ext_resource type="Script" uid="uid://bubrtaft5lcun" path="res://Scripts/cards/effects/damage_effect.gd" id="4_u6bwu"]
+[ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="5_ka1qf"]
+
+[sub_resource type="Resource" id="Resource_tvilj"]
+script = ExtResource("4_u6bwu")
+
+[resource]
+script = ExtResource("5_ka1qf")
+id = "enemy_stone_bite"
+name_loc = Dictionary[String, String]({
+"en": "Stone Bite",
+"ko": "석상 물기"
+})
+description_loc = Dictionary[String, String]({
+"en": "Hits the front unit in its row · ATK 100%",
+"ko": "같은 줄 맨 앞을 공격 · 공격력 100%"
+})
+category = "enemy"
+keywords = PackedStringArray()
+effects = Array[ExtResource("3_0krdd")]([SubResource("Resource_tvilj")])
+animation = &"attack"
