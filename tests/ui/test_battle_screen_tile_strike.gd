@@ -80,3 +80,27 @@ func test_empty_tile_shows_dodge_and_takes_no_damage():
 		s.session.step_enemy()
 	assert_eq(hero.hp, hp)
 	assert_true(s._log_texts.any(func(t): return tr("UI_HB_DODGE") in t))
+
+# 뒷줄의 붉은 칸이 앞줄 캐릭터에 가려지지 않게, 테두리와 숫자는 캐릭터 위에 그린다 (2026-12-24)
+func test_danger_mark_draws_above_units_and_lets_clicks_through():
+	var s := _screen()
+	var cell: GridCell = s._cells[Vector3i(A, 3, 1)]
+	var mark: DangerMark = cell.get_node("DangerMark")
+	var token: CanvasItem = s._tokens[s.session.active]
+	assert_true(mark.visible)
+	assert_eq(token.get_parent(), cell)
+	assert_gt(mark.z_index, token.z_index)
+	assert_eq(mark.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+	assert_true(mark.is_in_group("impact_hidden"))
+	# 밤 조명에 어두워지지 않고, 모서리만 그린다 (사용자 결정 B)
+	assert_eq((mark.material as CanvasItemMaterial).light_mode, CanvasItemMaterial.LIGHT_MODE_UNSHADED)
+	assert_eq(mark.corner, 0.25)
+
+func test_danger_mark_text_and_hiding():
+	var s := _screen()
+	var mark: DangerMark = s._cells[Vector3i(A, 3, 1)].get_node("DangerMark")
+	assert_eq(mark.text(), "7  /  ×1")
+	assert_false(s._cells[Vector3i(A, 0, 0)].get_node("DangerMark").visible)
+	s.session.battle.living(E)[0].alive = false
+	s.refresh()
+	assert_false(mark.visible)
