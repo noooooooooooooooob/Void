@@ -8,7 +8,7 @@ extends RefCounted
 ##   - 배경(무대) 폴더로 묶는 건 사용자 결정 (2026-11-25). 묶지 않은 Art/enemies/<이름>/ 도 읽는다
 ##   - idle = 서 있기 (반복), hit = 맞기 (한 번), attack 등 나머지 = 카드 동작 (한 번, CardData.animation 과 같은 이름)
 ##   - 한 동작에 여러 장이면 <이름>_<동작>_<번호>.png (번호 순서대로 한 애니메이션)
-## 만드는 파일 (out_dir/<배경>/ 아래, 그림 폴더와 같은 묶음):
+## 만드는 파일 (out_dir/<배경>/<이름>/ 아래 — 그림 폴더와 같은 모양, 적마다 폴더 하나):
 ##   - <이름>_frames.tres : 매번 그림 폴더대로 다시 채운다. 이미 있으면 같은 파일(uid 유지)을 고쳐 쓴다
 ##   - <이름>.tres        : 없을 때만 만든다 (template 유닛의 스탯·덱을 복사). 있으면 battle_frames 만 비어 있을 때 채우고
 ##                          나머지(이름·스탯·덱·배율)는 Godot 에서 고친 값을 그대로 둔다
@@ -100,9 +100,9 @@ func apply(art_dir: String, out_dir: String, template: UnitData) -> PackedString
 	var keys := found.keys()
 	keys.sort()
 	for key in keys:
-		# 그림 폴더와 같은 묶음 폴더에 둔다: "<배경>/<이름>" → out_dir/<배경>/<이름>…
+		# 그림 폴더와 같은 모양으로 적마다 폴더를 둔다: "<배경>/<이름>" → out_dir/<배경>/<이름>/ (2026-12-22 사용자 결정)
 		var enemy: String = key.get_file()
-		var folder := out_dir.path_join(key.get_base_dir()) if key.get_base_dir() != "" else out_dir
+		var folder := out_dir.path_join(key)
 		DirAccess.make_dir_recursive_absolute(folder)
 		# 1. 그림 묶음: 있으면 그 리소스를 고쳐 같은 파일에 저장 (uid·참조 유지), 없으면 새로
 		var frames_path := folder.path_join("%s_frames.tres" % enemy)

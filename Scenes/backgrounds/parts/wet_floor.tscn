@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c0isr8lj8ah6y"]
+
+[ext_resource type="Shader" uid="uid://c74w2htdml0sr" path="res://Scenes/backgrounds/parts/wet_floor.gdshader" id="1_sav48"]
+[ext_resource type="Script" uid="uid://c72w03b5gedo4" path="res://Scripts/backgrounds/wet_floor.gd" id="2_7i52r"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sav48"]
+shader = ExtResource("1_sav48")
+shader_parameter/puddle_strength = 0.8
+shader_parameter/blur = 0.0
+shader_parameter/glare_from = 0.15
+shader_parameter/glare_cut = 0.0
+shader_parameter/stone_strength = 0.0
+shader_parameter/stone_darken = 0.0
+shader_parameter/water_tint = Vector3(0.8, 0.85, 0.95)
+
+[node name="WetFloor" type="TextureRect" unique_id=942973065 groups=["wet_floor"]]
+light_mask = 0
+texture_filter = 1
+material = SubResource("ShaderMaterial_sav48")
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+script = ExtResource("2_7i52r")

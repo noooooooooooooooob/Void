@@ -5,26 +5,206 @@
 [ext_resource type="Shader" uid="uid://pjodwky47h6j" path="res://Scenes/backgrounds/parts/mood_haze.gdshader" id="2_ihiqf"]
 [ext_resource type="PackedScene" uid="uid://c5yxjecsyp5ug" path="res://Scenes/ui/battle_screen/battle_board.tscn" id="2_u8l2e"]
 [ext_resource type="Script" uid="uid://c88tc5qecberv" path="res://Scripts/backgrounds/parallax_depth.gd" id="2_xvwo6"]
+[ext_resource type="Texture2D" uid="uid://bwr5sfuf6xksh" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_2_peaks_depth.png" id="3_4p7ep"]
 [ext_resource type="Texture2D" uid="uid://ctcmme4k5l76" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_2_peaks.png" id="3_d85ih"]
 [ext_resource type="Script" uid="uid://kfqlce5jc3r8" path="res://Scripts/backgrounds/time_of_day_preset.gd" id="3_pfkmm"]
 [ext_resource type="Resource" uid="uid://ctl4mgc8bn6ew" path="res://moods/time_of_day/day.tres" id="4_ef7sl"]
 [ext_resource type="Texture2D" uid="uid://beh2u81ehbf47" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_3_clouds.png" id="4_u3v1s"]
-[ext_resource type="Texture2D" uid="uid://bsdd1fa5t66uf" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace.png" id="5_q3ops"]
 [ext_resource type="Resource" uid="uid://cgtt2vfi7r010" path="res://moods/time_of_day/dusk.tres" id="5_r6v7d"]
 [ext_resource type="Resource" uid="uid://fnfyf28x6bu4" path="res://moods/time_of_day/evening.tres" id="6_1g82b"]
 [ext_resource type="Resource" uid="uid://bx345r02fd37q" path="res://moods/time_of_day/night.tres" id="7_3h437"]
 [ext_resource type="Texture2D" uid="uid://y10r80lkvkbe" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_5_frame.png" id="7_3n85n"]
 [ext_resource type="PackedScene" uid="uid://ieoms802e1ll" path="res://Scenes/backgrounds/parts/sun.tscn" id="10_e4phg"]
 [ext_resource type="PackedScene" uid="uid://c6ukbhguuqu65" path="res://Scenes/backgrounds/parts/moon.tscn" id="11_ifebh"]
-[ext_resource type="PackedScene" uid="uid://d0iydf5748bff" path="res://Scenes/backgrounds/parts/light_rays.tscn" id="15_ndu38"]
+[ext_resource type="PackedScene" uid="uid://d0c06lwmncbhw" path="res://Scenes/backgrounds/parts/lightning.tscn" id="12_e4phg"]
+[ext_resource type="Shader" uid="uid://dwafxyamuamj0" path="res://Scenes/backgrounds/parts/depth_fog.gdshader" id="15_ifebh"]
+[ext_resource type="Texture2D" uid="uid://27otljiof8v6" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_n.png" id="15_ihiqf"]
 [ext_resource type="PackedScene" uid="uid://tcjg0q1pr2y1" path="res://Scenes/backgrounds/parts/ground_fog.tscn" id="16_4p7ep"]
+[ext_resource type="Texture2D" uid="uid://brnpkfodlru26" path="res://Art/backgrounds/battle/shrine_garden_near_depth.png" id="16_ndu38"]
+[ext_resource type="PackedScene" uid="uid://cg1enfaofbv44" path="res://Scenes/backgrounds/parts/lantern_light.tscn" id="16_pfkmm"]
+[ext_resource type="Texture2D" uid="uid://1chhlvebkxoj" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_depth.png" id="17_mum4u"]
+[ext_resource type="Texture2D" uid="uid://dnx1arobvlhno" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_e.png" id="17_pfkmm"]
+[ext_resource type="Texture2D" uid="uid://bh8xjee2vf3ul" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_no_cloth.png" id="18_cj3tl"]
+[ext_resource type="PackedScene" uid="uid://c0isr8lj8ah6y" path="res://Scenes/backgrounds/parts/wet_floor.tscn" id="18_r6v7d"]
+[ext_resource type="Texture2D" uid="uid://clgxunhbjj4wq" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_leaves.png" id="18_rtl5s"]
+[ext_resource type="Texture2D" uid="uid://bd8hh8dtwj2fm" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_wet.png" id="19_1g82b"]
+[ext_resource type="PackedScene" uid="uid://drfyca538cfkn" path="res://Scenes/backgrounds/parts/rain.tscn" id="20_1g82b"]
+[ext_resource type="PackedScene" uid="uid://cry0b2bqnpqa1" path="res://Scenes/backgrounds/parts/prop_shadow.tscn" id="20_mum4u"]
+[ext_resource type="PackedScene" uid="uid://tl4elpdri44" path="res://Scenes/backgrounds/parts/tree_sway.tscn" id="21_0tl2g"]
+[ext_resource type="PackedScene" uid="uid://ijxldiuwenws" path="res://Scenes/backgrounds/parts/falling_leaves.tscn" id="21_3h437"]
+[ext_resource type="Shader" uid="uid://cmimjn5gjuerw" path="res://Scenes/backgrounds/parts/prop_shadow.gdshader" id="21_3wbq2"]
+[ext_resource type="Texture2D" uid="uid://cfjxv7bnirt4y" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_casters.png" id="22_rtl5s"]
+[ext_resource type="Texture2D" uid="uid://v1435kt3g06y" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_cloth.png" id="23_0tl2g"]
+[ext_resource type="PackedScene" uid="uid://vc672mea4oyp" path="res://Scenes/backgrounds/parts/cloth_sway.tscn" id="24_2vw16"]
+[ext_resource type="Shader" uid="uid://cyf8137xfciny" path="res://Scenes/backgrounds/parts/cloth_sway.gdshader" id="25_5xo0n"]
+[ext_resource type="PackedScene" uid="uid://bvk5251a1fqc5" path="res://Scenes/backgrounds/parts/fireflies.tscn" id="26_h3uon"]
+[ext_resource type="PackedScene" uid="uid://chmxvg8wtjq0g" path="res://Scenes/backgrounds/parts/cloud_shadow.tscn" id="27_n3mnc"]
+[ext_resource type="Shader" uid="uid://b0nx4xit5bsiw" path="res://Scenes/backgrounds/parts/cloud_shadow.gdshader" id="28_8qr25"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_h3uon"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cj3tl"]
 resource_local_to_scene = true
 shader = ExtResource("2_ihiqf")
-shader_parameter/haze = Color(0.67499995, 0.74333334, 0.8666667, 1)
-shader_parameter/amount = 0.275
+shader_parameter/haze = Color(0.56452376, 0.6142734, 0.70823777, 1)
+shader_parameter/amount = 0.44000000000000006
 shader_parameter/blur = 1.5
+shader_parameter/far_mix = 0.42
+shader_parameter/far_color = Color(0.84, 0.759, 0.818, 1)
+shader_parameter/depth_map = ExtResource("3_4p7ep")
+shader_parameter/far_depth = 0.16
+shader_parameter/near_depth = 0.85
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ndu38"]
+resource_local_to_scene = true
+shader = ExtResource("15_ifebh")
+shader_parameter/tree_turn = 0.0
+shader_parameter/tree_pivot = Vector2(150, 60)
+shader_parameter/tree_reach = 195.0
+shader_parameter/haze = Color(0.56452376, 0.6142734, 0.70823777, 1)
+shader_parameter/amount = 0.25
+shader_parameter/use_depth_map = true
+shader_parameter/depth_map = ExtResource("17_mum4u")
+shader_parameter/far_depth = 0.27
+shader_parameter/near_depth = 0.85
+shader_parameter/far_y = 190.0
+shader_parameter/near_y = 280.0
+shader_parameter/leaf_map = ExtResource("18_rtl5s")
+shader_parameter/leaf_amount = 0.0
+shader_parameter/puffs = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_ef7sl"]
+diffuse_texture = ExtResource("18_cj3tl")
+normal_texture = ExtResource("15_ihiqf")
+texture_filter = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rtl5s"]
+resource_local_to_scene = true
+shader = ExtResource("21_3wbq2")
+shader_parameter/tree_turn = 0.0
+shader_parameter/tree_pivot = Vector2(150, 60)
+shader_parameter/tree_reach = 195.0
+shader_parameter/casters = ExtResource("22_rtl5s")
+shader_parameter/cloth_art = ExtResource("23_0tl2g")
+shader_parameter/shadow_color = Color(0, 0, 0, 0)
+shader_parameter/fade = 0.6
+shader_parameter/tilt = 0.5
+shader_parameter/shadow_length = 1.0
+shader_parameter/has_sun = false
+shader_parameter/sun = Vector2(0, 0)
+shader_parameter/tree_foot = Vector2(85, 190)
+shader_parameter/torii_foot = Vector2(530, 192)
+shader_parameter/lantern_left_foot = Vector2(47, 198)
+shader_parameter/lantern_right_foot = Vector2(600, 198)
+shader_parameter/lantern_shade = 1.0
+shader_parameter/cloth_count = 0
+shader_parameter/cloth_rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/cloth_motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/cloth_winds = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0tl2g"]
+resource_local_to_scene = true
+shader = ExtResource("25_5xo0n")
+shader_parameter/tree_turn = 0.0
+shader_parameter/tree_pivot = Vector2(150, 60)
+shader_parameter/tree_reach = 195.0
+shader_parameter/count = 0
+shader_parameter/rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/winds = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/fold = 0.0
+shader_parameter/haze = Color(0, 0, 0, 0)
+shader_parameter/haze_amount = 0.0
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_scov0"]
+diffuse_texture = ExtResource("23_0tl2g")
+normal_texture = ExtResource("15_ihiqf")
+texture_filter = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2vw16"]
+resource_local_to_scene = true
+shader = ExtResource("25_5xo0n")
+shader_parameter/tree_turn = 0.0
+shader_parameter/tree_pivot = Vector2(150, 60)
+shader_parameter/tree_reach = 195.0
+shader_parameter/count = 0
+shader_parameter/rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/winds = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/fold = 0.0
+shader_parameter/haze = Color(0, 0, 0, 0)
+shader_parameter/haze_amount = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5xo0n"]
+resource_local_to_scene = true
+shader = ExtResource("25_5xo0n")
+shader_parameter/tree_turn = 0.0
+shader_parameter/tree_pivot = Vector2(150, 60)
+shader_parameter/tree_reach = 195.0
+shader_parameter/count = 0
+shader_parameter/rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/winds = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/fold = 0.0
+shader_parameter/haze = Color(0, 0, 0, 0)
+shader_parameter/haze_amount = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qtjf5"]
+resource_local_to_scene = true
+shader = ExtResource("25_5xo0n")
+shader_parameter/tree_turn = 0.0
+shader_parameter/tree_pivot = Vector2(150, 60)
+shader_parameter/tree_reach = 195.0
+shader_parameter/count = 0
+shader_parameter/rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/winds = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/fold = 0.0
+shader_parameter/haze = Color(0, 0, 0, 0)
+shader_parameter/haze_amount = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rd634"]
+resource_local_to_scene = true
+shader = ExtResource("25_5xo0n")
+shader_parameter/tree_turn = 0.0
+shader_parameter/tree_pivot = Vector2(150, 60)
+shader_parameter/tree_reach = 195.0
+shader_parameter/count = 0
+shader_parameter/rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/winds = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/fold = 0.0
+shader_parameter/haze = Color(0, 0, 0, 0)
+shader_parameter/haze_amount = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_scov0"]
+resource_local_to_scene = true
+shader = ExtResource("25_5xo0n")
+shader_parameter/tree_turn = 0.0
+shader_parameter/tree_pivot = Vector2(150, 60)
+shader_parameter/tree_reach = 195.0
+shader_parameter/count = 0
+shader_parameter/rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/winds = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/fold = 0.0
+shader_parameter/haze = Color(0, 0, 0, 0)
+shader_parameter/haze_amount = 0.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_r6v7d"]
+light_mode = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gdo8t"]
+resource_local_to_scene = true
+shader = ExtResource("28_8qr25")
+shader_parameter/strength = 0.48
+shader_parameter/speed = 0.05
+shader_parameter/cover = 0.44
+shader_parameter/depth_map = ExtResource("16_ndu38")
+shader_parameter/visible_part = Vector2(1, 1)
+shader_parameter/horizon_y = 110.0
+shader_parameter/back_y = 195.0
+shader_parameter/back_depth = 0.64
+shader_parameter/rows_per_depth = 434.0
+shader_parameter/scale = 1.15
 
 [sub_resource type="Gradient" id="Gradient_u8l2e"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -65,7 +245,10 @@ bloom_threshold = 1.05
 haze_targets = Array[NodePath]([NodePath("../Peaks")])
 haze_color = Color(0.67499995, 0.74333334, 0.8666667, 1)
 haze_amount = 0.275
-haze_material = SubResource("ShaderMaterial_h3uon")
+rain_far_haze = 0.7
+haze_material = SubResource("ShaderMaterial_cj3tl")
+depth_targets = Array[NodePath]([NodePath("../Terrace")])
+depth_fog = 0.25
 shadow_color = Color(0.045, 0.046666667, 0.1, 0.5833333)
 shadow_length = 0.4666666666666667
 shadow_fade = 0.45
@@ -74,6 +257,8 @@ time_of_day = 10.0
 sky_horizon_y = 420.0
 
 [node name="Sky" type="TextureRect" parent="." unique_id=1537245811]
+light_mask = 0
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -88,16 +273,25 @@ script = ExtResource("2_xvwo6")
 strength = 28.0
 
 [node name="Sun" parent="." unique_id=662062533 instance=ExtResource("10_e4phg")]
+modulate = Color(1, 1, 1, 0.4)
 position = Vector2(450, 38.948822)
 body_color = Color(1, 0.875, 0.7166667, 1)
 
 [node name="Moon" parent="." unique_id=1393407924 instance=ExtResource("11_ifebh")]
 visible = false
-position = Vector2(701.18097, 1.4321419)
+modulate = Color(1, 1, 1, 0.4)
+position = Vector2(460, 44.722324)
+
+[node name="Lightning" parent="." unique_id=914404677 instance=ExtResource("12_e4phg")]
+layout_mode = 1
+anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Peaks" type="TextureRect" parent="." unique_id=2097159209]
 light_mask = 0
-material = SubResource("ShaderMaterial_h3uon")
+texture_filter = 1
+material = SubResource("ShaderMaterial_cj3tl")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -112,6 +306,8 @@ script = ExtResource("2_xvwo6")
 strength = 18.0
 
 [node name="Clouds" type="TextureRect" parent="." unique_id=550447403]
+light_mask = 0
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -126,6 +322,8 @@ script = ExtResource("2_xvwo6")
 strength = 11.0
 
 [node name="Terrace" type="TextureRect" parent="." unique_id=311406349]
+texture_filter = 1
+material = SubResource("ShaderMaterial_ndu38")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -133,16 +331,162 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("5_q3ops")
+texture = SubResource("CanvasTexture_ef7sl")
 expand_mode = 1
 stretch_mode = 6
 script = ExtResource("2_xvwo6")
 
-[node name="LightRays" parent="." unique_id=956297431 instance=ExtResource("15_ndu38")]
-modulate = Color(0.9583333, 0.93333334, 0.8333334, 0.16666667)
+[node name="TreeSway" parent="Terrace" unique_id=302000203 instance=ExtResource("21_0tl2g")]
+leaf_map = ExtResource("18_rtl5s")
+followers = Array[NodePath]([NodePath("../TreeRopes"), NodePath("../PropShadow")])
+
+[node name="PropShadow" parent="Terrace" unique_id=52111635 instance=ExtResource("20_mum4u")]
+material = SubResource("ShaderMaterial_rtl5s")
+layout_mode = 1
+anchors_preset = 15
+casters = ExtResource("22_rtl5s")
+cloth_art = ExtResource("23_0tl2g")
+cloths = Array[NodePath]([NodePath("../FlagLeft"), NodePath("../FlagRight"), NodePath("../ToriiCloth"), NodePath("../TreeRopes"), NodePath("../ToriiTassels")])
+
+[node name="FlagLeft" parent="Terrace" unique_id=1988109476 instance=ExtResource("24_2vw16")]
+material = SubResource("ShaderMaterial_0tl2g")
+layout_mode = 1
+anchors_preset = 15
+texture = SubResource("CanvasTexture_scov0")
+cloth_rects = Array[Rect2i]([Rect2i(105, 85, 16, 72)])
+style = 1
+amount = 1.1
+wind = -3.7
+speed = 2.4
+distance = 0.88
+
+[node name="FlagMiddle" parent="Terrace" unique_id=913385155 instance=ExtResource("24_2vw16")]
+material = SubResource("ShaderMaterial_2vw16")
+layout_mode = 1
+anchors_preset = 15
+texture = SubResource("CanvasTexture_scov0")
+cloth_rects = Array[Rect2i]([Rect2i(385, 134, 16, 46)])
+amount = 0.9
+wind = -2.4
+phase = 1.7
+distance = 0.91
+
+[node name="FlagRight" parent="Terrace" unique_id=2064576836 instance=ExtResource("24_2vw16")]
+material = SubResource("ShaderMaterial_5xo0n")
+layout_mode = 1
+anchors_preset = 15
+texture = SubResource("CanvasTexture_scov0")
+cloth_rects = Array[Rect2i]([Rect2i(611, 38, 21, 105)])
+style = 1
+amount = 1.1
+wind = -3.7
+speed = 2.4
+phase = 3.4
+distance = 0.84
+
+[node name="ToriiCloth" parent="Terrace" unique_id=108414174 instance=ExtResource("24_2vw16")]
+material = SubResource("ShaderMaterial_qtjf5")
+layout_mode = 1
+anchors_preset = 15
+texture = SubResource("CanvasTexture_scov0")
+cloth_rects = Array[Rect2i]([Rect2i(507, 81, 10, 39)])
+amount = 0.9
+wind = -2.4
+phase = 5.1
+distance = 0.79
+
+[node name="TreeRopes" parent="Terrace" unique_id=290713530 instance=ExtResource("24_2vw16")]
+material = SubResource("ShaderMaterial_rd634")
+layout_mode = 1
+anchors_preset = 15
+texture = SubResource("CanvasTexture_scov0")
+cloth_rects = Array[Rect2i]([Rect2i(10, 56, 5, 23), Rect2i(29, 52, 7, 21), Rect2i(57, 18, 8, 23), Rect2i(107, 58, 4, 10), Rect2i(119, 53, 4, 14), Rect2i(129, 53, 42, 46), Rect2i(174, 66, 7, 21), Rect2i(186, 66, 4, 11), Rect2i(201, 72, 4, 12), Rect2i(233, 56, 4, 17), Rect2i(244, 54, 5, 24)])
+amount = 0.7
+wind = -1.9
+speed = 1.6
+phase = 0.6
+distance = 0.67
+
+[node name="ToriiTassels" parent="Terrace" unique_id=2127840231 instance=ExtResource("24_2vw16")]
+material = SubResource("ShaderMaterial_scov0")
+layout_mode = 1
+anchors_preset = 15
+texture = SubResource("CanvasTexture_scov0")
+cloth_rects = Array[Rect2i]([Rect2i(503, 84, 2, 9), Rect2i(519, 90, 4, 12), Rect2i(530, 96, 6, 15), Rect2i(547, 92, 4, 14), Rect2i(558, 82, 5, 20)])
+amount = 0.6
+wind = -1.6
+speed = 1.5
+phase = 2.2
+distance = 0.79
+
+[node name="LanternLightLeft" parent="Terrace" unique_id=2021930565 instance=ExtResource("16_pfkmm")]
+position = Vector2(144, 450)
+energy = 1.628
+texture_scale = 3.0
+height = 100.0
+halo_size = 1.9
+flicker = 0.12
+floor_strength = 1.6
+
+[node name="LanternLightRight" parent="Terrace" unique_id=746098261 instance=ExtResource("16_pfkmm")]
+position = Vector2(1800, 456)
+energy = 1.628
+texture_scale = 3.0
+height = 100.0
+halo_size = 1.9
+flicker = 0.12
+floor_strength = 1.6
+
+[node name="Emission" type="TextureRect" parent="Terrace" unique_id=882068730]
+self_modulate = Color(1.5, 1.5, 1.5, 1)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_r6v7d")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("17_pfkmm")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="WetFloor" parent="." unique_id=942973065 instance=ExtResource("18_r6v7d")]
+layout_mode = 1
+anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("19_1g82b")
+wetness = 0.35
+blur = 3.0
+glare_cut = 0.88
+
+[node name="Rain" parent="." unique_id=397610659 instance=ExtResource("20_1g82b")]
+layout_mode = 1
+anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2
+amount = 0.3
+
+[node name="FallingLeaves" parent="." unique_id=1139232805 instance=ExtResource("21_3h437")]
+layout_mode = 1
+anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2
+rain_cut = 0.5
+
+[node name="Fireflies" parent="." unique_id=1223783792 instance=ExtResource("26_h3uon")]
+visible = false
+layout_mode = 1
+grow_horizontal = 2
+grow_vertical = 2
+rain_cut = 2.0
+
+[node name="CloudShadow" parent="." unique_id=1248408037 instance=ExtResource("27_n3mnc")]
+material = SubResource("ShaderMaterial_gdo8t")
+layout_mode = 1
+depth_map = ExtResource("16_ndu38")
 
 [node name="GroundFog" parent="." unique_id=886416631 instance=ExtResource("16_4p7ep")]
-modulate = Color(0.7833333, 0.82, 0.89166665, 0.15)
+modulate = Color(0.7833333, 0.82, 0.89166665, 0.24)
 instance_shader_parameters/speed = 0.01
 position = Vector2(0, 700)
 
@@ -152,157 +496,157 @@ offset_left = 186.0
 offset_top = 124.0
 offset_right = 826.0
 offset_bottom = 764.0
-corners = PackedVector2Array(229.01309, 276.15, 763.8352, 276.15, 700.06134, 806.5649, -190.96425, 806.5649)
+corners = PackedVector2Array(246.4751, 467.21207, 736.92834, 467.21207, 715.7068, 790.251, -55.342346, 790.251)
 
 [node name="Cell_0_0" parent="Ally Board" index="0" unique_id=1422608363]
-offset_left = 180.95477
-offset_top = 278.60657
-offset_right = 330.23566
-offset_bottom = 342.4743
+offset_left = 210.83397
+offset_top = 468.79712
+offset_right = 339.57687
+offset_bottom = 509.70105
 
 [node name="Cell_1_0" parent="Ally Board" index="1" unique_id=1583818456]
-offset_left = 296.8273
-offset_top = 278.60657
-offset_right = 437.53003
-offset_bottom = 342.4743
+offset_left = 316.3059
+offset_top = 468.79712
+offset_right = 437.94287
+offset_bottom = 509.70105
 
 [node name="Cell_2_0" parent="Ally Board" index="2" unique_id=1920681267]
-offset_left = 412.69983
-offset_top = 278.60657
-offset_right = 544.82446
-offset_bottom = 342.4743
+offset_left = 421.7779
+offset_top = 468.79712
+offset_right = 536.3089
+offset_bottom = 509.70105
 
 [node name="Cell_3_0" parent="Ally Board" index="3" unique_id=86098122]
-offset_left = 528.5724
-offset_top = 278.60657
-offset_right = 652.1188
-offset_bottom = 342.4743
+offset_left = 527.2498
+offset_top = 468.79712
+offset_right = 634.67487
+offset_bottom = 509.70105
 
 [node name="Cell_4_0" parent="Ally Board" index="4" unique_id=1206357306]
-offset_left = 644.4449
-offset_top = 278.60657
-offset_right = 759.41315
-offset_bottom = 342.4743
+offset_left = 632.72174
+offset_top = 468.79712
+offset_right = 733.0409
+offset_bottom = 509.70105
 
 [node name="Cell_0_1" parent="Ally Board" index="5" unique_id=698158134]
-offset_left = 116.603165
-offset_top = 348.26068
-offset_right = 284.07974
-offset_bottom = 424.28162
+offset_left = 163.01688
+offset_top = 513.3781
+offset_right = 305.37143
+offset_bottom = 561.2489
 
 [node name="Cell_1_1" parent="Ally Board" index="6" unique_id=183946993]
-offset_left = 243.46333
-offset_top = 348.26068
-offset_right = 400.72946
-offset_bottom = 424.28162
+offset_left = 277.44388
+offset_top = 513.3781
+offset_right = 411.48215
+offset_bottom = 561.2489
 
 [node name="Cell_2_1" parent="Ally Board" index="7" unique_id=1920265350]
-offset_left = 370.32352
-offset_top = 348.26068
-offset_right = 517.37915
-offset_bottom = 424.28162
+offset_left = 391.87085
+offset_top = 513.3781
+offset_right = 517.5929
+offset_bottom = 561.2489
 
 [node name="Cell_3_1" parent="Ally Board" index="8" unique_id=1248492271]
-offset_left = 497.1837
-offset_top = 348.26068
-offset_right = 634.0289
-offset_bottom = 424.28162
+offset_left = 506.2978
+offset_top = 513.3781
+offset_right = 623.7036
+offset_bottom = 561.2489
 
 [node name="Cell_4_1" parent="Ally Board" index="9" unique_id=348609545]
-offset_left = 624.04376
-offset_top = 348.26068
-offset_right = 750.6786
-offset_bottom = 424.28162
+offset_left = 620.7248
+offset_top = 513.3781
+offset_right = 729.8143
+offset_bottom = 561.2489
 
 [node name="Cell_0_2" parent="Ally Board" index="10" unique_id=1115534468]
-offset_left = 38.76875
-offset_top = 431.2218
-offset_right = 229.10596
-offset_bottom = 523.22894
+offset_left = 106.326675
+offset_top = 565.57904
+offset_right = 265.3194
+offset_bottom = 622.3622
 
 [node name="Cell_1_2" parent="Ally Board" index="11" unique_id=1682475230]
-offset_left = 178.91866
-offset_top = 431.2218
-offset_right = 356.8983
-offset_bottom = 523.22894
+offset_left = 231.37042
+offset_top = 565.57904
+offset_right = 380.4986
+offset_bottom = 622.3622
 
 [node name="Cell_2_2" parent="Ally Board" index="12" unique_id=1717770801]
-offset_left = 319.06857
-offset_top = 431.2218
-offset_right = 484.69058
-offset_bottom = 523.22894
+offset_left = 356.41418
+offset_top = 565.57904
+offset_right = 495.67786
+offset_bottom = 622.3622
 
 [node name="Cell_3_2" parent="Ally Board" index="13" unique_id=1254986019]
-offset_left = 459.21848
-offset_top = 431.2218
-offset_right = 612.4829
-offset_bottom = 523.22894
+offset_left = 481.45786
+offset_top = 565.57904
+offset_right = 610.857
+offset_bottom = 622.3622
 
 [node name="Cell_4_2" parent="Ally Board" index="14" unique_id=973128736]
-offset_left = 599.36835
-offset_top = 431.2218
-offset_right = 740.2752
-offset_bottom = 523.22894
+offset_left = 606.50165
+offset_top = 565.57904
+offset_right = 726.0363
+offset_bottom = 622.3622
 
 [node name="Cell_0_3" parent="Ally Board" index="15" unique_id=731408408]
-offset_left = -57.281693
-offset_top = 531.706
-offset_right = 162.52068
-offset_bottom = 645.3335
+offset_left = 38.040955
+offset_top = 627.5363
+offset_right = 217.78174
+offset_bottom = 695.97565
 
 [node name="Cell_1_3" parent="Ally Board" index="16" unique_id=1671735369]
-offset_left = 99.268234
-offset_top = 531.706
-offset_right = 303.80914
-offset_bottom = 645.3335
+offset_left = 175.87302
+offset_top = 627.5363
+offset_right = 343.7243
+offset_bottom = 695.97565
 
 [node name="Cell_2_3" parent="Ally Board" index="17" unique_id=1501931615]
-offset_left = 255.81818
-offset_top = 531.706
-offset_right = 445.0976
-offset_bottom = 645.3335
+offset_left = 313.7051
+offset_top = 627.5363
+offset_right = 469.66693
+offset_bottom = 695.97565
 
 [node name="Cell_3_3" parent="Ally Board" index="18" unique_id=977986087]
-offset_left = 412.36807
-offset_top = 531.706
-offset_right = 586.38605
-offset_bottom = 645.3335
+offset_left = 451.53714
+offset_top = 627.5363
+offset_right = 595.6095
+offset_bottom = 695.97565
 
 [node name="Cell_4_3" parent="Ally Board" index="19" unique_id=1076426760]
-offset_left = 568.91797
-offset_top = 531.706
-offset_right = 727.6745
-offset_bottom = 645.3335
+offset_left = 589.3692
+offset_top = 627.5363
+offset_right = 721.55206
+offset_bottom = 695.97565
 
 [node name="Cell_0_4" parent="Ally Board" index="20" unique_id=276321728]
-offset_left = -178.79034
-offset_top = 655.9206
-offset_right = 80.21051
-offset_bottom = 799.802
+offset_left = -45.803238
+offset_top = 702.2669
+offset_right = 160.44356
+offset_bottom = 786.3615
 
 [node name="Cell_1_4" parent="Ally Board" index="21" unique_id=1474646799]
-offset_left = -1.4935628
-offset_top = 655.9206
-offset_right = 238.1824
-offset_bottom = 799.802
+offset_left = 107.73093
+offset_top = 702.2669
+offset_right = 299.36856
+offset_bottom = 786.3615
 
 [node name="Cell_2_4" parent="Ally Board" index="22" unique_id=816532153]
-offset_left = 175.80322
-offset_top = 655.9206
-offset_right = 396.15427
-offset_bottom = 799.802
+offset_left = 261.26508
+offset_top = 702.2669
+offset_right = 438.29355
+offset_bottom = 786.3615
 
 [node name="Cell_3_4" parent="Ally Board" index="23" unique_id=1434402784]
-offset_left = 353.09998
-offset_top = 655.9206
-offset_right = 554.12616
-offset_bottom = 799.802
+offset_left = 414.79916
+offset_top = 702.2669
+offset_right = 577.21857
+offset_bottom = 786.3615
 
 [node name="Cell_4_4" parent="Ally Board" index="24" unique_id=1211074837]
-offset_left = 530.3967
-offset_top = 655.9206
-offset_right = 712.098
-offset_bottom = 799.802
+offset_left = 568.3333
+offset_top = 702.2669
+offset_right = 716.1435
+offset_bottom = 786.3615
 
 [node name="Enemy Board" parent="." unique_id=426616299 instance=ExtResource("2_u8l2e")]
 layout_mode = 0
@@ -311,159 +655,160 @@ offset_top = 122.0
 offset_right = 1641.0
 offset_bottom = 762.0
 side = 1
-corners = PackedVector2Array(-30.835, 278.15, 503.987, 278.15, 923.964, 808.565, 32.939, 808.565)
+corners = PackedVector2Array(-3.9283, 469.2121, 486.5249, 469.2121, 788.3423, 792.251, 17.2932, 792.251)
 
 [node name="Cell_0_0" parent="Enemy Board" index="0" unique_id=1422608363]
-offset_left = -26.41293
-offset_top = 280.60654
-offset_right = 88.55531
-offset_bottom = 344.47433
+offset_left = -0.040864658
+offset_top = 470.79715
+offset_right = 100.278275
+offset_bottom = 511.7011
 
 [node name="Cell_1_0" parent="Enemy Board" index="1" unique_id=1583818456]
-offset_left = 80.88142
-offset_top = 280.60654
-offset_right = 204.42783
-offset_bottom = 344.47433
+offset_left = 98.32514
+offset_top = 470.79715
+offset_right = 205.75021
+offset_bottom = 511.7011
 
 [node name="Cell_2_0" parent="Enemy Board" index="2" unique_id=1920681267]
-offset_left = 188.17577
-offset_top = 280.60654
-offset_right = 320.30032
-offset_bottom = 344.47433
+offset_left = 196.69115
+offset_top = 470.79715
+offset_right = 311.22214
+offset_bottom = 511.7011
 
 [node name="Cell_3_0" parent="Enemy Board" index="3" unique_id=86098122]
-offset_left = 295.47012
-offset_top = 280.60654
-offset_right = 436.17282
-offset_bottom = 344.47433
+offset_left = 295.05713
+offset_top = 470.79715
+offset_right = 416.69406
+offset_bottom = 511.7011
 
 [node name="Cell_4_0" parent="Enemy Board" index="4" unique_id=1206357306]
-offset_left = 402.76447
-offset_top = 280.60654
-offset_right = 552.04535
-offset_bottom = 344.47433
+offset_left = 393.42313
+offset_top = 470.79715
+offset_right = 522.166
+offset_bottom = 511.7011
 
 [node name="Cell_0_1" parent="Enemy Board" index="5" unique_id=698158134]
-offset_left = -17.6783
-offset_top = 350.26074
-offset_right = 108.95637
-offset_bottom = 426.28162
+offset_left = 3.1856818
+offset_top = 515.3781
+offset_right = 112.27522
+offset_bottom = 563.24896
 
 [node name="Cell_1_1" parent="Enemy Board" index="6" unique_id=183946993]
-offset_left = 98.971375
-offset_top = 350.26074
-offset_right = 235.8165
-offset_bottom = 426.28162
+offset_left = 109.29642
+offset_top = 515.3781
+offset_right = 226.70221
+offset_bottom = 563.24896
 
 [node name="Cell_2_1" parent="Enemy Board" index="7" unique_id=1920265350]
-offset_left = 215.62105
-offset_top = 350.26074
-offset_right = 362.67664
-offset_bottom = 426.28162
+offset_left = 215.40714
+offset_top = 515.3781
+offset_right = 341.12915
+offset_bottom = 563.24896
 
 [node name="Cell_3_1" parent="Enemy Board" index="8" unique_id=1248492271]
-offset_left = 332.27075
-offset_top = 350.26074
-offset_right = 489.53674
-offset_bottom = 426.28162
+offset_left = 321.51785
+offset_top = 515.3781
+offset_right = 455.55612
+offset_bottom = 563.24896
 
 [node name="Cell_4_1" parent="Enemy Board" index="9" unique_id=348609545]
-offset_left = 448.92038
-offset_top = 350.26074
-offset_right = 616.39685
-offset_bottom = 426.28162
+offset_left = 427.62857
+offset_top = 515.3781
+offset_right = 569.9831
+offset_bottom = 563.24896
 
 [node name="Cell_0_2" parent="Enemy Board" index="10" unique_id=1115534468]
-offset_left = -7.2749767
-offset_top = 433.22186
-offset_right = 133.6318
-offset_bottom = 525.22906
+offset_left = 6.9637265
+offset_top = 567.57904
+offset_right = 126.49839
+offset_bottom = 624.3622
 
 [node name="Cell_1_2" parent="Enemy Board" index="11" unique_id=1682475230]
-offset_left = 120.51729
-offset_top = 433.22186
-offset_right = 273.78168
-offset_bottom = 525.22906
+offset_left = 122.14295
+offset_top = 567.57904
+offset_right = 251.54211
+offset_bottom = 624.3622
 
 [node name="Cell_2_2" parent="Enemy Board" index="12" unique_id=1717770801]
-offset_left = 248.30959
-offset_top = 433.22186
-offset_right = 413.93155
-offset_bottom = 525.22906
+offset_left = 237.32217
+offset_top = 567.57904
+offset_right = 376.58585
+offset_bottom = 624.3622
 
 [node name="Cell_3_2" parent="Enemy Board" index="13" unique_id=1254986019]
-offset_left = 376.10184
-offset_top = 433.22186
-offset_right = 554.08136
-offset_bottom = 525.22906
+offset_left = 352.50134
+offset_top = 567.57904
+offset_right = 501.62955
+offset_bottom = 624.3622
 
 [node name="Cell_4_2" parent="Enemy Board" index="14" unique_id=973128736]
-offset_left = 503.89413
-offset_top = 433.22186
-offset_right = 694.2312
-offset_bottom = 525.22906
+offset_left = 467.68054
+offset_top = 567.57904
+offset_right = 626.6733
+offset_bottom = 624.3622
 
 [node name="Cell_0_3" parent="Enemy Board" index="15" unique_id=731408408]
-offset_left = 5.325737
-offset_top = 533.70605
-offset_right = 164.08218
-offset_bottom = 647.3336
+offset_left = 11.447879
+offset_top = 629.53625
+offset_right = 143.63077
+offset_bottom = 697.97565
 
 [node name="Cell_1_3" parent="Enemy Board" index="16" unique_id=1671735369]
-offset_left = 146.61414
-offset_top = 533.70605
-offset_right = 320.63205
-offset_bottom = 647.3336
+offset_left = 137.39047
+offset_top = 629.53625
+offset_right = 281.46283
+offset_bottom = 697.97565
 
 [node name="Cell_2_3" parent="Enemy Board" index="17" unique_id=1501931615]
-offset_left = 287.90256
-offset_top = 533.70605
-offset_right = 477.18185
-offset_bottom = 647.3336
+offset_left = 263.33307
+offset_top = 629.53625
+offset_right = 419.29483
+offset_bottom = 697.97565
 
 [node name="Cell_3_3" parent="Enemy Board" index="18" unique_id=977986087]
-offset_left = 429.19095
-offset_top = 533.70605
-offset_right = 633.7317
-offset_bottom = 647.3336
+offset_left = 389.2756
+offset_top = 629.53625
+offset_right = 557.1269
+offset_bottom = 697.97565
 
 [node name="Cell_4_3" parent="Enemy Board" index="19" unique_id=1076426760]
-offset_left = 570.4793
-offset_top = 533.70605
-offset_right = 790.2815
-offset_bottom = 647.3336
+offset_left = 515.2182
+offset_top = 629.53625
+offset_right = 694.9589
+offset_bottom = 697.97565
 
 [node name="Cell_0_4" parent="Enemy Board" index="20" unique_id=276321728]
-offset_left = 20.902248
-offset_top = 657.9207
-offset_right = 202.60344
-offset_bottom = 801.8021
+offset_left = 16.856499
+offset_top = 704.2668
+offset_right = 164.66666
+offset_bottom = 788.3615
 
 [node name="Cell_1_4" parent="Enemy Board" index="21" unique_id=1474646799]
-offset_left = 178.87405
-offset_top = 657.9207
-offset_right = 379.90015
-offset_bottom = 801.8021
+offset_left = 155.78148
+offset_top = 704.2668
+offset_right = 318.20078
+offset_bottom = 788.3615
 
 [node name="Cell_2_4" parent="Enemy Board" index="22" unique_id=816532153]
-offset_left = 336.8459
-offset_top = 657.9207
-offset_right = 557.1968
-offset_bottom = 801.8021
+offset_left = 294.70645
+offset_top = 704.2668
+offset_right = 471.73486
+offset_bottom = 788.3615
 
 [node name="Cell_3_4" parent="Enemy Board" index="23" unique_id=1434402784]
-offset_left = 494.81766
-offset_top = 657.9207
-offset_right = 734.4934
-offset_bottom = 801.8021
+offset_left = 433.6314
+offset_top = 704.2668
+offset_right = 625.269
+offset_bottom = 788.3615
 
 [node name="Cell_4_4" parent="Enemy Board" index="24" unique_id=1211074837]
-offset_left = 652.7894
-offset_top = 657.9207
-offset_right = 911.7901
-offset_bottom = 801.8021
+offset_left = 572.5564
+offset_top = 704.2668
+offset_right = 778.8031
+offset_bottom = 788.3615
 
 [node name="Frame" type="TextureRect" parent="." unique_id=1594549977]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

@@ -9,6 +9,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_p4vm0")
 
 [node name="Dim" type="ColorRect" parent="." unique_id=778504441]
@@ -76,9 +78,24 @@ size_flags_horizontal = 3
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../ModeOption")
 focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../FlashOption")
+focus_next = NodePath("../FlashOption")
+focus_previous = NodePath("../ModeOption")
+
+[node name="FlashLabel" type="Label" parent="Dim/Box/Margin/Rows/Grid" unique_id=1857180803]
+layout_mode = 2
+text = "UI_SETTINGS_FLASH_LABEL"
+
+[node name="FlashOption" type="OptionButton" parent="Dim/Box/Margin/Rows/Grid" unique_id=143468573]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../SizeOption")
+focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath("../../LanguageRow/LanguageOption")
 focus_next = NodePath("../../LanguageRow/LanguageOption")
-focus_previous = NodePath("../ModeOption")
+focus_previous = NodePath("../SizeOption")
 
 [node name="LanguageRow" type="HBoxContainer" parent="Dim/Box/Margin/Rows" unique_id=1014479072]
 unique_name_in_owner = true
@@ -94,11 +111,11 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 focus_neighbor_left = NodePath(".")
-focus_neighbor_top = NodePath("../../Grid/SizeOption")
+focus_neighbor_top = NodePath("../../Grid/FlashOption")
 focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath("../../CloseButton")
 focus_next = NodePath("../../CloseButton")
-focus_previous = NodePath("../../Grid/SizeOption")
+focus_previous = NodePath("../../Grid/FlashOption")
 
 [node name="CloseButton" type="Button" parent="Dim/Box/Margin/Rows" unique_id=280848528]
 unique_name_in_owner = true

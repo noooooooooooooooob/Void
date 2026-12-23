@@ -10,7 +10,7 @@ extends Resource
 ##   예) 기본 100, +20%, +10%, +15 → 100 × 1.3 + 15 = 145
 ##
 ## 이 보정 하나의 기여값 = amount × scale (scale 이 없으면 amount 그대로).
-##   예) "혈갑 수치당 공격력 +5%" = stat ATTACK, kind PERCENT, amount 5, scale = 혈갑 수치(StackCountValue)
+##   예) "광폭 수치당 공격력 +5%" = stat ATTACK, kind PERCENT, amount 5, scale = 광폭 수치(StackCountValue)
 
 ## 바꿀 스탯 (BattleTypes.Stat)
 @export var stat: BattleTypes.Stat = BattleTypes.Stat.ATTACK

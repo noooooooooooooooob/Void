@@ -1,0 +1,10 @@
+[gd_resource type="CanvasTexture" format=3 uid="uid://b7mk3hyn0mrk1"]
+
+[ext_resource type="Texture2D" uid="uid://c06x6ga5cyjfa" path="res://Art/characters/hongyeon/mark/hongyeon_mark.png" id="1_mrk"]
+[ext_resource type="Texture2D" uid="uid://djex20t0sn6p5" path="res://Art/characters/hongyeon/mark/hongyeon_mark_normal.png" id="2_mrk"]
+[ext_resource type="Texture2D" uid="uid://dm67fy1jqvclb" path="res://Art/characters/hongyeon/mark/hongyeon_mark_specular.png" id="3_mrk"]
+
+[resource]
+diffuse_texture = ExtResource("1_mrk")
+normal_texture = ExtResource("2_mrk")
+specular_texture = ExtResource("3_mrk")

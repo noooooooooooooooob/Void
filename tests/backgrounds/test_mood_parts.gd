@@ -31,6 +31,78 @@ func test_mood_light_defaults_match_old_look():
 	assert_eq(l.color, Color(1, 0.62, 0.3))
 	assert_eq((l.get_node("Halo") as Sprite2D).scale, Vector2(0.7, 0.7))
 
+# 바닥 빛: 물품 밝기를 따라가고, 세기 0 이면 꺼진다 (기본은 없음)
+func test_mood_light_floor():
+	var l = load(LANTERN).instantiate()
+	add_child_autofree(l)
+	var ground := l.get_node("FloorLight") as PointLight2D
+	assert_false(ground.enabled, "기본은 바닥 빛 없음")
+	l.floor_strength = 1.5
+	l.brightness = 2.0
+	l.mood_brightness_scale = 0.5
+	l.floor_offset = Vector2(3, 100)
+	l.floor_size = Vector2(4, 2)
+	assert_true(ground.enabled)
+	assert_almost_eq(ground.energy, 1.5, 0.001)
+	assert_eq(ground.position, Vector2(3, 100))
+	assert_eq(ground.scale, Vector2(4, 2))
+	assert_eq(ground.color, l.light_color)
+	l.mood_brightness_scale = 0.0
+	assert_false(ground.enabled, "물품이 꺼지면 바닥 빛도 꺼진다")
+
+# 일렁임: 폭 안에서 천천히. 0 이면 그대로, 물품마다 박자가 다르다
+func test_mood_light_flicker():
+	assert_eq(MoodLight.flicker_scale(5.0, 144.0, 0.0), 1.0)
+	var last := MoodLight.flicker_scale(0.0, 144.0, 0.12)
+	var low := last
+	var high := last
+	var apart := 0.0
+	for i in range(1, 3600):
+		var now := MoodLight.flicker_scale(i / 60.0, 144.0, 0.12)
+		if absf(now - last) > 0.035:
+			fail_test("%.2f초에 번쩍인다" % (i / 60.0))
+			return
+		last = now
+		low = minf(low, now)
+		high = maxf(high, now)
+		apart = maxf(apart, absf(now - MoodLight.flicker_scale(i / 60.0, 1800.0, 0.12)))
+	assert_between(low, 0.8, 0.97)
+	assert_between(high, 1.03, 1.2)
+	assert_gt(apart, 0.03, "양쪽 석등이 같이 움직이지 않는다")
+
+func test_mood_light_flicker_reaches_all_three():
+	var l = load(LANTERN).instantiate()
+	add_child_autofree(l)
+	l.floor_strength = 1.0
+	l.flicker = 0.3
+	l._time = 7.3
+	l._apply()
+	var k := MoodLight.flicker_scale(7.3, l.position.x, 0.3)
+	assert_almost_eq(l.energy, l.brightness * k, 0.001)
+	assert_almost_eq((l.get_node("FloorLight") as PointLight2D).energy, l.brightness * k, 0.001)
+	assert_almost_eq((l.get_node("Halo") as Sprite2D).modulate.r, l.light_color.r * l.halo_strength * k, 0.001)
+
+func test_mood_light_saves_the_same_brightness():
+	var l = load(LANTERN).instantiate()
+	add_child_autofree(l)
+	l.flicker = 0.3
+	l._time = 0.0
+	l._apply()
+	var first: float = l.energy
+	l._time = 7.3
+	l._apply()
+	assert_ne(l.energy, first)
+	l.notification(Node.NOTIFICATION_EDITOR_PRE_SAVE)
+	assert_almost_eq(l.energy, first, 0.0001)
+
+func test_mountain_shrine_lanterns():
+	var bg = load("res://Scenes/backgrounds/mountain_shrine.tscn").instantiate()
+	add_child_autofree(bg)
+	for n in ["LanternLightLeft", "LanternLightRight"]:
+		var l := bg.get_node("Terrace/" + n) as MoodLight
+		assert_almost_eq(l.floor_strength, 1.6, 0.001, "사용자 결정: 은은하게")
+		assert_almost_eq(l.flicker, 0.12, 0.001, "사용자 결정: 살짝")
+
 const SUN := "res://Scenes/backgrounds/parts/sun.tscn"
 const MOON := "res://Scenes/backgrounds/parts/moon.tscn"
 

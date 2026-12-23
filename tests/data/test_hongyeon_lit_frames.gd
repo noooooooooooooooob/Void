@@ -1,9 +1,9 @@
 extends GutTest
 # 홍연 전투 그림 (2026-12-21 교체): 64px 새 그림을 2배(nearest)로 키운 128 캔버스 4장 시트.
-# 예전 128px attack·harqui·mark 그림은 지웠고, 그 동작들은 새 그림이 나올 때까지 idle 첫 장으로 자리만 지킨다
-# (장 수·길이는 연출 타이밍 때문에 그대로).
+# 예전 128px attack·harqui 그림은 지웠고, 그 동작들은 새 그림이 나올 때까지 idle 첫 장으로 자리만 지킨다
+# (장 수·길이는 연출 타이밍 때문에 그대로). mark(표식)는 2026-12-21 새 64px 그림 10장 시트.
 
-const FRAMES := "res://entities/units/hongyeon_frames.tres"
+const FRAMES := "res://entities/units/hongyeon/hongyeon_frames.tres"
 
 
 func _assert_idle_canvas(tex: AtlasTexture, label: String) -> void:
@@ -65,8 +65,30 @@ func test_attack_placeholder():
 	_assert_placeholder(&"attack", [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 10.0])
 
 
-func test_mark_placeholder():
-	_assert_placeholder(&"mark", [1.0, 0.7, 0.7, 0.7, 0.7, 0.7, 0.6, 0.6, 0.8, 10.0])
+## mark(표식): 새 그림 시트 10장(1280×128), 장 길이는 예전 연출 타이밍 그대로
+func test_mark_frames_use_mark_sheet():
+	var frames: SpriteFrames = load(FRAMES)
+	var durations := [1.0, 0.7, 0.7, 0.7, 0.7, 0.7, 0.6, 0.6, 0.8, 10.0]
+	assert_eq(frames.get_frame_count(&"mark"), 10)
+	assert_false(frames.get_animation_loop(&"mark"), "mark 은 한 번만 재생 (끝나면 idle 로)")
+	assert_eq(frames.get_animation_speed(&"mark"), 10.0)
+	for i in 10:
+		assert_almost_eq(frames.get_frame_duration(&"mark", i), durations[i], 0.001)
+		var tex := frames.get_frame_texture(&"mark", i) as AtlasTexture
+		assert_not_null(tex)
+		if tex == null:
+			continue
+		assert_eq(tex.region, Rect2(i * 128, 0, 128, 128))
+		var canvas := tex.atlas as CanvasTexture
+		assert_not_null(canvas)
+		if canvas == null:
+			continue
+		assert_true(canvas.diffuse_texture.resource_path.ends_with("hongyeon_mark.png"))
+		assert_true(canvas.normal_texture.resource_path.ends_with("hongyeon_mark_normal.png"))
+		assert_true(canvas.specular_texture.resource_path.ends_with("hongyeon_mark_specular.png"))
+		assert_eq(canvas.diffuse_texture.get_size(), Vector2(1280, 128))
+		assert_eq(canvas.normal_texture.get_size(), Vector2(1280, 128))
+		assert_eq(canvas.specular_texture.get_size(), Vector2(1280, 128))
 
 
 func test_harqui_placeholder():
@@ -75,13 +97,13 @@ func test_harqui_placeholder():
 
 ## 예전 128px 그림 폴더는 지웠다
 func test_old_art_removed():
-	for d in ["attack", "harqui", "mark"]:
+	for d in ["attack", "harqui"]:
 		assert_false(DirAccess.dir_exists_absolute("res://Art/characters/hongyeon/" + d), d + " 폴더 없음")
 
 
 ## 발광 그림 (2026-12-21): 본체와 동작 이름·장 수·속도·반복·장 길이가 같고, 그림만 발광 시트
 func test_emission_frames_match_body():
-	var unit: UnitData = load("res://entities/units/hongyeon.tres")
+	var unit: UnitData = load("res://entities/units/hongyeon/hongyeon.tres")
 	var body := unit.battle_frames
 	var emi := unit.battle_emission_frames
 	assert_not_null(emi)
@@ -103,5 +125,6 @@ func test_emission_frames_match_body():
 			assert_not_null(et)
 			if et and bt:
 				assert_eq(et.region, bt.region, "%s %d" % [anim, i])
-				assert_true(et.atlas.resource_path.ends_with("hongyeon_idle_emission.png"))
-				assert_eq(et.atlas.get_size(), Vector2(512, 128))
+				var sheet := "hongyeon_mark_emission.png" if anim == &"mark" else "hongyeon_idle_emission.png"
+				assert_true(et.atlas.resource_path.ends_with(sheet), "%s %d" % [anim, i])
+				assert_eq(et.atlas.get_size(), Vector2(1280 if anim == &"mark" else 512, 128))

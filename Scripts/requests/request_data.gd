@@ -68,6 +68,9 @@ const SORT_KEYS := ["UI_BOARD_SORT_DEFAULT", "UI_BOARD_SORT_DIFFICULTY", "UI_BOA
 ## 이 의뢰 전투(일반·엘리트·보스)의 배경 씬 (Scenes/backgrounds/*.tscn, 2026-12-04).
 ## 비어 있으면 전투 데이터(BattleData.background)의 배경을 쓴다
 @export var background: PackedScene
+## 이 의뢰 전투에 내리는 비의 세기 (0 = 맑음, 0.3 = 산 신사, 1 = 폭우, 2026-12-23).
+## 배경 씬에 비 부품(Rain)이 있어야 보인다 (지금은 산 신사만)
+@export_range(0.0, 1.0, 0.01) var rain := 0.0
 ## 이 의뢰의 일반·엘리트 전투 (적 구성은 배경에 맞춘 적들, 2026-12-04). 비어 있으면 기본 시험 전투
 @export var battle: BattleData
 ## 이 의뢰의 보스 전투. 비어 있으면 기본 보스 전투

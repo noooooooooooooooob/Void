@@ -261,6 +261,11 @@ func battle_background(data: BattleData) -> PackedScene:
 	return data.background if data else null
 
 
+## 전투에 내릴 비의 세기 (0~1). 의뢰가 없으면 -1 = 배경 씬에 저장된 값 그대로
+func battle_rain() -> float:
+	return current_request.rain if current_request else -1.0
+
+
 ## 전투에 나갈 파티: 살아 있는 파티원만 (HP 0 이면 남은 전투에서 빠진다)
 func living_party() -> Array[BattleUnit]:
 	var out: Array[BattleUnit] = []

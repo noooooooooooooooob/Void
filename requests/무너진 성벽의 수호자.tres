@@ -5,8 +5,8 @@
 [ext_resource type="Script" uid="uid://bqyw7ng7acpwr" path="res://Scripts/requests/request_data.gd" id="2_wm12i"]
 [ext_resource type="Resource" uid="uid://boufwokj4i6bp" path="res://battles/requests/lilac_castle_boss.tres" id="3_31qib"]
 [ext_resource type="Script" uid="uid://bdkb4lvbm8n5j" path="res://Scripts/battle/battle_slot.gd" id="4_3kp4x"]
-[ext_resource type="Resource" uid="uid://b1mvfbsokntdu" path="res://entities/units/bram_welburn.tres" id="5_vpmm8"]
-[ext_resource type="Resource" uid="uid://b0dqweeokxjet" path="res://entities/units/hongyeon.tres" id="6_ckjeh"]
+[ext_resource type="Resource" uid="uid://b1mvfbsokntdu" path="res://entities/units/bram_welburn/bram_welburn.tres" id="5_vpmm8"]
+[ext_resource type="Resource" uid="uid://b0dqweeokxjet" path="res://entities/units/hongyeon/hongyeon.tres" id="6_ckjeh"]
 
 [sub_resource type="Resource" id="Resource_mgnn1"]
 script = ExtResource("4_3kp4x")

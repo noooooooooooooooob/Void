@@ -39,14 +39,14 @@ func test_fill_frames_loops_only_idle():
 	assert_eq(frames.get_frame_count(&"attack"), 1)
 	assert_not_null(frames.get_frame_texture(&"hit", 0))
 
-func test_apply_creates_frames_and_units_in_setting_folders():
+func test_apply_creates_frames_and_units_in_enemy_folders():
 	var b := EnemyFramesBuilder.new()
 	var errors := b.apply(ART, OUT, load(TEMPLATE))
 	assert_eq(errors.size(), 0)
 	assert_eq(b.frames_added.size(), 21)
 	assert_eq(b.units_added.size(), 21)
-	assert_true(FileAccess.file_exists(OUT + "/mountain_shrine/paper_lantern_frames.tres"))
-	var unit: UnitData = ResourceLoader.load(OUT + "/mountain_shrine/paper_lantern.tres", "", ResourceLoader.CACHE_MODE_IGNORE)
+	assert_true(FileAccess.file_exists(OUT + "/mountain_shrine/paper_lantern/paper_lantern_frames.tres"))
+	var unit: UnitData = ResourceLoader.load(OUT + "/mountain_shrine/paper_lantern/paper_lantern.tres", "", ResourceLoader.CACHE_MODE_IGNORE)
 	var tmpl: UnitData = load(TEMPLATE)
 	assert_eq(unit.loc_name(), "paper_lantern")
 	assert_eq(unit.max_hp, tmpl.max_hp)
@@ -58,8 +58,8 @@ func test_apply_creates_frames_and_units_in_setting_folders():
 func test_apply_again_keeps_edited_unit_and_frames_uid():
 	var b := EnemyFramesBuilder.new()
 	b.apply(ART, OUT, load(TEMPLATE))
-	var unit_path := OUT + "/mountain_shrine/paper_lantern.tres"
-	var frames_path := OUT + "/mountain_shrine/paper_lantern_frames.tres"
+	var unit_path := OUT + "/mountain_shrine/paper_lantern/paper_lantern.tres"
+	var frames_path := OUT + "/mountain_shrine/paper_lantern/paper_lantern_frames.tres"
 	var unit: UnitData = load(unit_path)
 	unit.name_loc = {"ko": "종이 등롱 요괴"}
 	unit.max_hp = 99

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bfrqog1jeggwd" path="res://Scripts/ui/office_room.gd" id="1_ot0dj"]
 [ext_resource type="Script" uid="uid://od4jv1i50d35" path="res://Scripts/ui/office_floor.gd" id="2_a3oj7"]
 [ext_resource type="Script" uid="uid://75m4e1lr8hl6" path="res://Scripts/ui/office_prop.gd" id="3_o5wro"]
-[ext_resource type="SpriteFrames" uid="uid://bx6g0f6d0byko" path="res://entities/units/protagonist_frames.tres" id="4_yfcoj"]
+[ext_resource type="SpriteFrames" uid="uid://bx6g0f6d0byko" path="res://entities/units/protagonist/protagonist_frames.tres" id="4_yfcoj"]
 
 [sub_resource type="Gradient" id="Gradient_bucse"]
 colors = PackedColorArray(0, 0, 0, 0.55, 0, 0, 0, 0)

@@ -1,7 +1,7 @@
 extends GutTest
 
 const PREVIEW := preload("res://Scenes/previews/shrine_garden_battle.tscn")
-const SERIAN: UnitData = preload("res://entities/units/serian.tres")
+const SERIAN: UnitData = preload("res://entities/units/serian/serian.tres")
 
 
 func _garden() -> BattleScreen:

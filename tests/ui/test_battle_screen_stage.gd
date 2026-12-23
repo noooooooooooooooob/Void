@@ -44,6 +44,19 @@ func test_stage_battle_uses_request_background():
 	var layer: Control = s.get_node("%BackgroundLayer")
 	assert_eq(layer.get_child(layer.get_child_count() - 1).scene_file_path, "res://Scenes/backgrounds/mines.tscn")
 
+# 날씨는 의뢰가 정한다: 배경 씬에 비가 저장돼 있어도 맑은 의뢰면 그친다
+func test_stage_battle_uses_request_rain():
+	for want in [0.0, 0.8]:
+		var req := RequestData.new()
+		req.background = load("res://Scenes/backgrounds/mountain_shrine.tscn")
+		req.rain = want
+		StageRun.start_request(req, 3)
+		_enter_battle_kind()
+		var rains := _screen().get_node("%BackgroundLayer").find_children("*", "Rain", true, false)
+		assert_eq(rains.size(), 1)
+		assert_almost_eq((rains[0] as Rain).amount, want, 0.0001)
+		StageRun.end_run()
+
 func test_stage_battle_gets_crystal_and_erosion_statuses():
 	_enter_battle_node()
 	StageRun.progress.erosion = 2

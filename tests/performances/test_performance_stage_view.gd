@@ -80,8 +80,8 @@ func test_set_background_unknown_keeps_battle_background():
 	assert_eq(bgs.size(), 1)
 	assert_eq(bgs[0].scene_file_path, (load(BATTLE) as BattleData).background.resource_path)
 
-const BRAM := "res://entities/units/bram_welburn.tres"
-const ENEMY_A := "res://entities/units/enemies/lilac_castle/hollow_guard.tres"  # 시험 전투의 첫 적 (2026-12-05, 성)
+const BRAM := "res://entities/units/bram_welburn/bram_welburn.tres"
+const ENEMY_A := "res://entities/units/enemies/lilac_castle/hollow_guard/hollow_guard.tres"  # 시험 전투의 첫 적 (2026-12-05, 성)
 
 func _bram_index() -> int:
 	var data: BattleData = load(BATTLE)
@@ -121,8 +121,8 @@ func test_actor_box_hidden_with_performance():
 func test_enemy_paths_lists_units_only():
 	var paths := PerformanceStageView.enemy_paths("res://entities/units/")
 	assert_has(paths, ENEMY_A)
-	assert_has(paths, "res://entities/units/hongyeon.tres")
-	assert_does_not_have(paths, "res://entities/units/bram_frames.tres")
+	assert_has(paths, "res://entities/units/hongyeon/hongyeon.tres")
+	assert_does_not_have(paths, "res://entities/units/bram_welburn/bram_frames.tres")
 
 func test_enemy_list_filled_and_selects_battle_enemy():
 	var v := _view()
@@ -155,7 +155,7 @@ func test_enemy_unit_not_flipped():
 func test_is_enemy_unit_from_battles():
 	assert_true(PerformanceStageView.is_enemy_unit(ENEMY_A, "res://battles/"))
 	assert_false(PerformanceStageView.is_enemy_unit(BRAM, "res://battles/"))
-	assert_false(PerformanceStageView.is_enemy_unit("res://entities/units/hongyeon.tres", "res://battles/"))
+	assert_false(PerformanceStageView.is_enemy_unit("res://entities/units/hongyeon/hongyeon.tres", "res://battles/"))
 
 func test_set_enemy_unknown_keeps_battle_enemy():
 	var v := _view()
@@ -875,7 +875,7 @@ func test_ally_sprite_gets_emission_frames():
 	var e := v.ally_sprite(i).get_node_or_null(^"Emission") as EmissionOverlay
 	assert_not_null(e)
 	if e:
-		assert_eq(e.sprite_frames, (load("res://entities/units/hongyeon.tres") as UnitData).battle_emission_frames)
+		assert_eq(e.sprite_frames, (load("res://entities/units/hongyeon/hongyeon.tres") as UnitData).battle_emission_frames)
 
 
 func test_mirror_actor_gets_emission_frames():
@@ -888,4 +888,4 @@ func test_mirror_actor_gets_emission_frames():
 	var e := v.mirror().get_node_or_null(^"Actor/Emission") as EmissionOverlay
 	assert_not_null(e)
 	if e:
-		assert_eq(e.sprite_frames, (load("res://entities/units/hongyeon.tres") as UnitData).battle_emission_frames)
+		assert_eq(e.sprite_frames, (load("res://entities/units/hongyeon/hongyeon.tres") as UnitData).battle_emission_frames)

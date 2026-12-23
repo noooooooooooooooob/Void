@@ -35,7 +35,7 @@ func _names(g: CardGallery) -> Array:
 func _three_decks() -> void:
 	_save("common", "c1", "베기")
 	_save("홍연", "c2", "피의 참격")
-	_save("홍연", "c3", "혈갑")
+	_save("홍연", "c3", "화염 방패")
 	_save("세리안", "c4", "찌르기")
 
 
@@ -53,7 +53,7 @@ func test_deck_options():
 func test_filter_one_deck():
 	_three_decks()
 	var g := _gallery("홍연")
-	assert_eq(_names(g), ["피의 참격", "혈갑"])
+	assert_eq(_names(g), ["피의 참격", "화염 방패"])
 
 func test_changing_deck_refreshes():
 	_three_decks()
@@ -66,7 +66,7 @@ func test_tabs_select_deck():
 	var g := _gallery()
 	g.deck_tabs.current_tab = 3  # 전체, 공용, 세리안, 홍연
 	assert_eq(g.deck, "홍연")
-	assert_eq(_names(g), ["피의 참격", "혈갑"])
+	assert_eq(_names(g), ["피의 참격", "화염 방패"])
 
 func test_empty_message_when_no_cards():
 	var g := _gallery()

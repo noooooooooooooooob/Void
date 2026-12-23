@@ -4,6 +4,7 @@ extends Control
 ## 타이틀·사무소는 "설정" 버튼이, 전투는 취소할 게 없을 때의 ESC 가 open() 을 부른다 (전투에선 pause_game 켬).
 ## - 화면 모드(창 / 전체화면)와 창 크기를 고르면 GameSettings 가 바로 적용하고 바로 저장한다
 ## - 창 크기 목록은 지금 모니터에 들어가는 것만. 전체화면일 때는 창 크기를 못 고른다
+## - 화면 번쩍임(번개)을 끌 수 있다. 고르면 GameSettings.set_screen_flash 로 바로 저장
 ## - 언어 줄(%LanguageRow)은 show_language 가 켜진 화면(타이틀)에서만 보인다. 고르면 GameSettings.set_locale 로 바로 적용·저장
 ## - 닫기 버튼·ESC 로 닫힘. 열려 있는 동안 뒤 화면은 키 입력을 받지 않는다
 ## 계획 docs/superpowers/plans/2026-11-28-display-settings.md
@@ -21,8 +22,12 @@ signal closed
 ## %ModeOption 의 줄 번역 키 순서 = DisplaySettings.Mode 값 (0 창, 1 전체화면). 항목은 키 그대로 넣어 언어가 바뀌면 같이 번역된다
 const MODE_TEXTS := ["UI_SETTINGS_MODE_WINDOW", "UI_SETTINGS_MODE_FULLSCREEN"]
 
+## %FlashOption 의 줄 번역 키 (0 켜기, 1 끄기)
+const FLASH_TEXTS := ["UI_SETTINGS_ON", "UI_SETTINGS_OFF"]
+
 @onready var _mode_option: OptionButton = %ModeOption
 @onready var _size_option: OptionButton = %SizeOption
+@onready var _flash_option: OptionButton = %FlashOption
 @onready var _language_option: OptionButton = %LanguageOption
 
 
@@ -32,8 +37,15 @@ func _ready() -> void:
 		_mode_option.add_item(t)
 	_mode_option.item_selected.connect(_on_mode_selected)
 	_size_option.item_selected.connect(_on_size_selected)
+	_flash_option.clear()
+	for t in FLASH_TEXTS:
+		_flash_option.add_item(t)
+	_flash_option.item_selected.connect(_on_flash_selected)
 	_language_option.item_selected.connect(_on_language_selected)
 	%CloseButton.pressed.connect(close)
+	# 언어가 바뀌어 라벨 폭이 달라지면 언어 줄을 다시 맞춘다 (번역된 뒤에 오는 신호라 새 폭으로 잰다)
+	for l in _grid_labels():
+		l.minimum_size_changed.connect(_align_language_label)
 	hide()
 
 
@@ -63,7 +75,7 @@ func close() -> void:
 	closed.emit()
 
 
-## 옵션 두 개를 GameSettings 의 지금 값에 맞춘다
+## 옵션들을 GameSettings 의 지금 값에 맞춘다
 func _refresh() -> void:
 	var d: DisplaySettings = GameSettings.display
 	_mode_option.select(d.mode)
@@ -76,14 +88,15 @@ func _refresh() -> void:
 		if s == d.window_size:
 			_size_option.select(_size_option.item_count - 1)
 	_size_option.disabled = d.mode == DisplaySettings.Mode.FULLSCREEN
+	_flash_option.select(0 if GameSettings.screen_flash else 1)
 	# 언어 줄: 타이틀에서만 보임. 이름은 각 언어 자기 이름 그대로, 지금 locale 앞 2글자와 같은 줄을 고른다
 	%LanguageRow.visible = show_language
 	_align_language_label()
-	# 숨은 줄은 키보드 포커스 순서에서 건너뛴다 (창 크기 ↔ 닫기 버튼 직결)
-	var after_size: Control = _language_option if show_language else %CloseButton
-	var before_close: Control = _language_option if show_language else _size_option
-	_size_option.focus_neighbor_bottom = _size_option.get_path_to(after_size)
-	_size_option.focus_next = _size_option.get_path_to(after_size)
+	# 숨은 줄은 키보드 포커스 순서에서 건너뛴다 (화면 번쩍임 ↔ 닫기 버튼 직결)
+	var after_flash: Control = _language_option if show_language else %CloseButton
+	var before_close: Control = _language_option if show_language else _flash_option
+	_flash_option.focus_neighbor_bottom = _flash_option.get_path_to(after_flash)
+	_flash_option.focus_next = _flash_option.get_path_to(after_flash)
 	%CloseButton.focus_neighbor_top = %CloseButton.get_path_to(before_close)
 	%CloseButton.focus_previous = %CloseButton.get_path_to(before_close)
 	_language_option.clear()
@@ -97,14 +110,15 @@ func _refresh() -> void:
 
 ## 줄 라벨 폭을 위 격자의 라벨 열 폭에 맞춰 드롭다운 시작 x 를 정렬한다 (폭은 테마 글꼴·언어에 따라 달라서 실행 때 잼)
 func _align_language_label() -> void:
-	var label_w := maxf($Dim/Box/Margin/Rows/Grid/ModeLabel.get_combined_minimum_size().x, $Dim/Box/Margin/Rows/Grid/SizeLabel.get_combined_minimum_size().x)
+	var label_w := 0.0
+	for l in _grid_labels():
+		label_w = maxf(label_w, l.get_combined_minimum_size().x)
 	%LanguageRow/LanguageLabel.custom_minimum_size.x = label_w
 
 
-## 언어가 바뀌면 라벨 글이 새로 번역된 뒤(다음 프레임)에 폭을 다시 맞춘다
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
-		_align_language_label.call_deferred()
+## 위 격자의 라벨들 (언어 줄을 뺀 줄 이름)
+func _grid_labels() -> Array[Label]:
+	return [$Dim/Box/Margin/Rows/Grid/ModeLabel, $Dim/Box/Margin/Rows/Grid/SizeLabel, $Dim/Box/Margin/Rows/Grid/FlashLabel]
 
 
 func _on_mode_selected(index: int) -> void:
@@ -114,6 +128,10 @@ func _on_mode_selected(index: int) -> void:
 
 func _on_size_selected(index: int) -> void:
 	GameSettings.set_window_size(_size_option.get_item_metadata(index))
+
+
+func _on_flash_selected(index: int) -> void:
+	GameSettings.set_screen_flash(index == 0)
 
 
 func _on_language_selected(index: int) -> void:

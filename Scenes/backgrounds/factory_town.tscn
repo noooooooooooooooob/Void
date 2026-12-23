@@ -26,6 +26,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Far" type="TextureRect" parent="." unique_id=1537245811]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -40,6 +41,7 @@ script = ExtResource("2_f1yl5")
 strength = 16.0
 
 [node name="Floor" type="TextureRect" parent="." unique_id=311406349]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

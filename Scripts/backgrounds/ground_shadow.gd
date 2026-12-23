@@ -42,7 +42,7 @@ func _process(_delta: float) -> void:
 	# 해·달이 궤도 끝에 가까우면(하루 순환) 해 없을 때 길이 쪽으로 줄어든다 — 6·18시에 방향이 바뀌어도 튀지 않게
 	var length := lerpf(_mood.shadow_no_sun_length, _mood.shadow_length, _mood.sky_factor()) if body 			else _mood.shadow_no_sun_length
 	transform = shadow_basis(parent.global_position, source, length, _mood.shadow_tilt)
-	_set_look(_mood.shadow_color, _mood.shadow_fade)
+	_set_look(_mood.current_shadow_color(), _mood.shadow_fade)
 
 
 ## 그림자 변환. 그림 안 높이 h 인 점(대상 기준 (x, -h))이 발밑에서 h × length × d 만큼 떨어진 바닥 점으로 간다.

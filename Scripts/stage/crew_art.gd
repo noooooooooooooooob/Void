@@ -2,10 +2,10 @@ class_name CrewArt
 extends RefCounted
 ## 사무소·지도·전투가 같은 64픽셀 그림을 쓴다. 그림의 발밑 가운데가 위치 기준이다.
 const CREW_FRAMES := {
-	"protagonist": preload("res://entities/units/protagonist_frames.tres"),
-	"kasper_holt": preload("res://entities/units/kasper_holt_frames.tres"),
-	"wes_brandt": preload("res://entities/units/wes_brandt_frames.tres"),
-	"ines_halver": preload("res://entities/units/ines_halver_frames.tres")
+	"protagonist": preload("res://entities/units/protagonist/protagonist_frames.tres"),
+	"kasper_holt": preload("res://entities/units/kasper_holt/kasper_holt_frames.tres"),
+	"wes_brandt": preload("res://entities/units/wes_brandt/wes_brandt_frames.tres"),
+	"ines_halver": preload("res://entities/units/ines_halver/ines_halver_frames.tres")
 }
 const ENEMY_SHEETS := {
 	"void_hound": preload("res://Art/expedition/void_hound.png"),

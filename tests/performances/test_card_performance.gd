@@ -214,7 +214,7 @@ func test_camera_xform_follows_zoom_track():
 func test_actor_animation_track_keeps_playing():
 	var p := build([], 0.2, [], [[0.0, &"idle"], [0.05, &"punch"]])
 	add_child_autofree(p)
-	p.play(load("res://entities/units/bram_frames.tres"))
+	p.play(load("res://entities/units/bram_welburn/bram_frames.tres"))
 	await wait_seconds(0.1)
 	assert_eq(p.get_node("%Actor").animation, &"punch")
 	assert_true(p.get_node("%Actor").is_playing())

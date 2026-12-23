@@ -21,19 +21,19 @@ func _emission(t: UnitToken) -> EmissionOverlay:
 
 
 func test_hongyeon_token_shows_emission():
-	var t := _token("res://entities/units/hongyeon.tres")
+	var t := _token("res://entities/units/hongyeon/hongyeon.tres")
 	var e := _emission(t)
 	assert_not_null(e, "Sprite 아래 Emission")
 	if e == null:
 		return
 	assert_true(e.visible)
-	assert_eq(e.sprite_frames, load("res://entities/units/hongyeon.tres").battle_emission_frames)
+	assert_eq(e.sprite_frames, load("res://entities/units/hongyeon/hongyeon.tres").battle_emission_frames)
 	assert_eq(e.animation, t.sprite().animation)
 	assert_eq(e.frame, t.sprite().frame)
 
 
 func test_unit_without_emission_hides_it():
-	var t := _token("res://entities/units/bram_welburn.tres")
+	var t := _token("res://entities/units/bram_welburn/bram_welburn.tres")
 	var e := _emission(t)
 	assert_not_null(e)
 	if e:
@@ -41,7 +41,7 @@ func test_unit_without_emission_hides_it():
 
 
 func test_emission_hides_on_missing_animation():
-	var t := _token("res://entities/units/hongyeon.tres")
+	var t := _token("res://entities/units/hongyeon/hongyeon.tres")
 	var e := _emission(t)
 	if e == null:
 		fail_test("Emission 없음")

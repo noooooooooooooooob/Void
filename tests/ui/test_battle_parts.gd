@@ -252,7 +252,7 @@ func test_unit_token_shows_status_effect_while_status_held():
 	var behind := SpriteFrames.new()
 	var front := SpriteFrames.new()
 	var st := StatusData.new()
-	st.id = "blood_armor"
+	st.id = "test_aura"
 	st.effect_behind = behind
 	st.effect_front = front
 	var u := _unit(A)
@@ -267,7 +267,7 @@ func test_unit_token_shows_status_effect_while_status_held():
 	assert_eq(eb.sprite_frames, behind)
 	assert_eq(ef.sprite_frames, front)
 	assert_true(eb.show_behind_parent, "behind 는 캐릭터 뒤에 그린다")
-	u.remove_status("blood_armor")
+	u.remove_status("test_aura")
 	t.refresh()
 	assert_false(eb.visible or ef.visible, "상태가 사라지면 이펙트도 사라진다")
 

@@ -3,10 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://c5nrj3n42vaq2" path="res://Art/backgrounds/battle/neon_city/neon_city_1_sky.png" id="1_4bq4t"]
 [ext_resource type="Script" uid="uid://c88tc5qecberv" path="res://Scripts/backgrounds/parallax_depth.gd" id="2_egkfm"]
 [ext_resource type="Texture2D" uid="uid://djnt8s0pqchjq" path="res://Art/backgrounds/battle/neon_city/neon_city_2_far.png" id="3_egkfm"]
-[ext_resource type="Texture2D" uid="uid://c2crmu6t0iqiw" path="res://Art/backgrounds/battle/neon_city/neon_city_3_street.png" id="4_biyjy"]
 [ext_resource type="Texture2D" uid="uid://bvxr3f36s4bwy" path="res://Art/backgrounds/battle/neon_city/neon_city_4_floor.png" id="5_cebxh"]
 [ext_resource type="PackedScene" uid="uid://c5yxjecsyp5ug" path="res://Scenes/ui/battle_screen/battle_board.tscn" id="7_q2bsj"]
-[ext_resource type="Texture2D" uid="uid://caxc117dvchs0" path="res://Art/backgrounds/battle/neon_city/neon_city_5_front.png" id="7_skkd4"]
 
 [sub_resource type="Gradient" id="Gradient_u8l2e"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -29,6 +27,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Sky" type="TextureRect" parent="." unique_id=1537245811]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -43,6 +42,7 @@ script = ExtResource("2_egkfm")
 strength = 28.0
 
 [node name="FarCity" type="TextureRect" parent="." unique_id=2097159209]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -56,21 +56,8 @@ stretch_mode = 6
 script = ExtResource("2_egkfm")
 strength = 18.0
 
-[node name="Street" type="TextureRect" parent="." unique_id=550447403]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("4_biyjy")
-expand_mode = 1
-stretch_mode = 6
-script = ExtResource("2_egkfm")
-strength = 8.0
-
 [node name="Floor" type="TextureRect" parent="." unique_id=311406349]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -399,20 +386,6 @@ offset_left = 586.2314
 offset_top = 642.0306
 offset_right = 869.8504
 offset_bottom = 800.11334
-
-[node name="Front" type="TextureRect" parent="." unique_id=1594549977]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("7_skkd4")
-expand_mode = 1
-stretch_mode = 6
-script = ExtResource("2_egkfm")
-strength = -12.0
 
 [node name="CharacterLight" type="PointLight2D" parent="." unique_id=923201154]
 position = Vector2(1548, 209)

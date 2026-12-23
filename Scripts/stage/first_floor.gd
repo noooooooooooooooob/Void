@@ -9,11 +9,11 @@ const POTION := preload("res://items/consumables/HP 포션.tres")
 const SHOT := preload("res://cards/data/common/사격.tres")
 const STRIKE := preload("res://cards/data/common/타격.tres")
 const GUARD := preload("res://cards/data/common/방어.tres")
-const HOUND := preload("res://entities/units/enemies/void_mirror/void_hound.tres")
-const WATCHER := preload("res://entities/units/enemies/void_mirror/rift_watcher.tres")
+const HOUND := preload("res://entities/units/enemies/void_mirror/void_hound/void_hound.tres")
+const WATCHER := preload("res://entities/units/enemies/void_mirror/rift_watcher/rift_watcher.tres")
 const CREW := [
-	preload("res://entities/units/protagonist.tres"), preload("res://entities/units/kasper_holt.tres"),
-	preload("res://entities/units/wes_brandt.tres"), preload("res://entities/units/ines_halver.tres")]
+	preload("res://entities/units/protagonist/protagonist.tres"), preload("res://entities/units/kasper_holt/kasper_holt.tres"),
+	preload("res://entities/units/wes_brandt/wes_brandt.tres"), preload("res://entities/units/ines_halver/ines_halver.tres")]
 const FORMATION := [Vector2i(3,1), Vector2i(3,0), Vector2i(1,1), Vector2i(3,2)]
 const NAMES := [["주인공","Recruit"],["캐스퍼 홀트","Casper Holt"],["웨스 브랜트","Wes Brandt"],["이네스 할버","Ines Halver"]]
 const KEYS := ["protagonist","kasper_holt","wes_brandt","ines_halver"]

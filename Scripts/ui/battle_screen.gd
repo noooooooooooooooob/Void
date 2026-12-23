@@ -320,6 +320,11 @@ func _ready() -> void:
 		if _stage_mode:
 			for m in bg.find_children("*", "BattleMood", true, false):
 				(m as BattleMood).time_of_day = randf() * 24.0
+			# 날씨: 의뢰가 정한 비 세기 (시험 전투는 배경에 저장된 값 그대로)
+			var rain := StageRun.battle_rain()
+			if rain >= 0.0:
+				for r in bg.find_children("*", "Rain", true, false):
+					(r as Rain).amount = rain
 	if battle_data == null:
 		push_warning("BattleScreen: battle_data 가 비어 있어요")
 		return
@@ -1076,6 +1081,11 @@ func _start_impact(step: PerformanceStep) -> void:
 		if not lit.has(sp):
 			_impact_saved.append([sp, &"modulate", sp.modulate])
 			sp.modulate = Color.BLACK
+	# 3. 유닛 앞을 덮는 배경 부품(구름 그림자 등, 그룹 impact_hidden)은 투명하게
+	for n: CanvasItem in get_tree().get_nodes_in_group(&"impact_hidden"):
+		if is_ancestor_of(n):
+			_impact_saved.append([n, &"modulate", n.modulate])
+			n.modulate = Color.TRANSPARENT
 	_impact_back.visible = true
 
 

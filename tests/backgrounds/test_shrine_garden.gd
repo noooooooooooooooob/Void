@@ -35,11 +35,14 @@ func test_has_ally_and_enemy_boards():
 	assert_eq(sides, [BattleTypes.Side.ALLY, BattleTypes.Side.ENEMY])
 
 # 노을 무드 (2026-11-27 사용자 결정: 시험 mood_grid 오른쪽 아래 느낌)
-func test_dusk_mood_and_rays():
+func test_dusk_mood():
 	var mood := bg.get_child(0) as BattleMood
 	assert_gt(mood.sky_bottom.r, mood.sky_bottom.b)   # 하늘 아래가 주황
 	assert_gt(mood.darkness.r, 0.8)                     # 밤처럼 어둡지 않음
-	assert_true(bg.get_node("LightRays") is Node2D)
+
+# 빛줄기는 일단 뺌 (2026-12-22 사용자 결정)
+func test_no_light_rays():
+	assert_null(bg.get_node_or_null("LightRays"))
 
 # 무드 슬라이더 (2026-11-27 A): 석등·안개 값은 무드가 쥐고, 빛줄기는 해에서 뻗는다
 func test_mood_owns_part_values():
@@ -57,16 +60,12 @@ func test_day_cycle_setup():
 	assert_eq(mood.presets[1].resource_path, "res://moods/time_of_day/shrine_garden/dusk.tres")
 	assert_almost_eq(mood.time_of_day, 17.5, 0.001)
 	assert_true((bg.get_node("Moon") as SkyBody).is_moon)
-	assert_eq((load("res://battles/boss_battle.tres") as BattleData).background.resource_path, "res://Scenes/backgrounds/shrine_garden.tscn")
 
-func test_sun_drives_rays():
+func test_sun_is_behind_far_layer():
 	var sun := bg.get_node("Sun") as SkyBody
 	# 해는 제일 뒤 (무드의 하늘 바로 앞, 먼 산 뒤 — 먼 산 그림의 하늘은 투명). 2026-11-27 사용자 결정
 	assert_eq(sun.get_index(), 1)
 	assert_lt(sun.get_index(), bg.get_node("FarLayer").get_index())
-	var rays := bg.get_node("LightRays") as MoodRays
-	assert_true(rays.has_source)
-	assert_eq(rays.source, sun.global_position)
 
 # 리뷰 Important 2: 안개 재질 사본이 배경 씬에 저장되지 않음 (부품 원본 조정이 그대로 전해짐)
 func test_fog_uses_part_material():

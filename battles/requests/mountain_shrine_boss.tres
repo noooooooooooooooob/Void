@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bdkb4lvbm8n5j" path="res://Scripts/battle/battle_slot.gd" id="1_giwh2"]
 [ext_resource type="PackedScene" uid="uid://goar44l5p1ya" path="res://Scenes/backgrounds/mountain_shrine.tscn" id="2_21iuk"]
-[ext_resource type="Resource" uid="uid://wd6aq4poynop" path="res://entities/units/enemies/mountain_shrine/cracked_komainu.tres" id="3_hben4"]
-[ext_resource type="Resource" uid="uid://d1cfx5fqqhsea" path="res://entities/units/enemies/mountain_shrine/vengeful_miko.tres" id="4_5wqvo"]
-[ext_resource type="Resource" uid="uid://ntd1ccyrn87x" path="res://entities/units/enemies/mountain_shrine/paper_lantern.tres" id="5_dw3cc"]
+[ext_resource type="Resource" uid="uid://wd6aq4poynop" path="res://entities/units/enemies/mountain_shrine/cracked_komainu/cracked_komainu.tres" id="3_hben4"]
+[ext_resource type="Resource" uid="uid://d1cfx5fqqhsea" path="res://entities/units/enemies/mountain_shrine/vengeful_miko/vengeful_miko.tres" id="4_5wqvo"]
+[ext_resource type="Resource" uid="uid://ntd1ccyrn87x" path="res://entities/units/enemies/mountain_shrine/paper_lantern/paper_lantern.tres" id="5_dw3cc"]
 [ext_resource type="Script" uid="uid://eybl28yfjnt7" path="res://Scripts/battle/battle_data.gd" id="6_hnghe"]
 
 [sub_resource type="Resource" id="Resource_3fu6f"]

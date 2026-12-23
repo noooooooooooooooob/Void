@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://ijxldiuwenws"]
+
+[ext_resource type="Script" uid="uid://caaa4fkrrgf7m" path="res://Scripts/backgrounds/air_particles.gd" id="1_u2cxc"]
+[ext_resource type="Shader" uid="uid://byox5wkv271na" path="res://Scenes/backgrounds/parts/falling_leaves.gdshader" id="2_etckr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_52ba4"]
+shader = ExtResource("2_etckr")
+shader_parameter/grid = Vector2(640, 360)
+shader_parameter/block = Vector2(64, 48)
+shader_parameter/wind = Vector2(-16, 13)
+shader_parameter/density = 0.0
+shader_parameter/seed = 0.0
+shader_parameter/big = false
+shader_parameter/dark = Color(0.55, 0.12, 0.12, 1)
+shader_parameter/light = Color(0.92, 0.3, 0.22, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f6phm"]
+shader = ExtResource("2_etckr")
+shader_parameter/grid = Vector2(640, 360)
+shader_parameter/block = Vector2(110, 80)
+shader_parameter/wind = Vector2(-27, 22)
+shader_parameter/density = 0.0
+shader_parameter/seed = 7.0
+shader_parameter/big = true
+shader_parameter/dark = Color(0.55, 0.12, 0.12, 1)
+shader_parameter/light = Color(0.92, 0.3, 0.22, 1)
+
+[node name="FallingLeaves" type="Control" unique_id=1139232805]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("1_u2cxc")
+color = Color(0.92, 0.3, 0.22, 1)
+shade_color = Color(0.55, 0.12, 0.12, 1)
+start_hour = 5.0
+end_hour = 19.0
+
+[node name="Far" type="ColorRect" parent="." unique_id=1992290460]
+light_mask = 0
+material = SubResource("ShaderMaterial_52ba4")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Near" type="ColorRect" parent="." unique_id=546007821]
+light_mask = 0
+z_index = 3
+material = SubResource("ShaderMaterial_f6phm")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2

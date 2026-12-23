@@ -411,3 +411,39 @@ func test_failing_request_keeps_it_accepted():
 	r.start_request(req, 3)
 	r.fail_run()
 	assert_true(r.is_accepted(req))
+
+# 날씨 (2026-12-23): 비는 의뢰마다 정한다. 의뢰가 없으면 -1 = 배경 씬에 저장된 값 그대로
+func test_battle_rain_comes_from_request():
+	var r: Node = StageRunScript.new()
+	autofree(r)
+	assert_eq(r.battle_rain(), -1.0)
+	var req := RequestData.new()
+	r.start_request(req, 3)
+	assert_eq(r.battle_rain(), 0.0, "정하지 않은 의뢰는 맑음")
+	req.rain = 0.3
+	assert_almost_eq(r.battle_rain(), 0.3, 0.0001)
+
+
+# 신사 정원 의뢰는 산 신사 배경을 맑은 날씨로 쓴다 (그림이 같아 하나로 합침, 2026-12-23)
+func test_garden_request_uses_clear_mountain_shrine():
+	const SHRINE := "res://Scenes/backgrounds/mountain_shrine.tscn"
+	var found := false
+	for req in RequestData.load_all("res://requests"):
+		if req.code == "REQ-0315":
+			found = true
+			assert_eq(req.background.resource_path, SHRINE)
+			assert_eq(req.rain, 0.0)
+	assert_true(found)
+	assert_eq((load("res://battles/boss_battle.tres") as BattleData).background.resource_path, SHRINE)
+
+# 비가 오는 의뢰는 배경에 비 부품(Rain)이 있어야 한다. 지금은 산 신사만
+func test_rainy_requests_have_rain_part():
+	var rainy := []
+	for req in RequestData.load_all("res://requests"):
+		if req.rain <= 0.0:
+			continue
+		rainy.append(req.code)
+		var bg: Node = req.background.instantiate()
+		assert_false(bg.find_children("*", "Rain", true, false).is_empty(), req.code)
+		bg.free()
+	assert_eq(rainy, ["REQ-0205"])

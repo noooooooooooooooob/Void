@@ -89,3 +89,13 @@ func test_removing_hovered_icon_does_not_reenter():
 	s.refresh()
 	assert_eq(_row(u).get_child_count(), 0)
 	assert_false(s.get_node("%IntentCard").visible)
+
+# 예고 아이콘은 배경 어둠(CanvasModulate)·조명을 안 받음 — 줄이 UNSHADED, 아이콘은 줄 재질을 씀 (2026-12-22)
+func test_icons_ignore_darkness():
+	var u := _enemy()
+	var row := _row(u)
+	var mat := row.material as CanvasItemMaterial
+	assert_not_null(mat)
+	assert_eq(mat.light_mode, CanvasItemMaterial.LIGHT_MODE_UNSHADED)
+	for icon in row.get_children():
+		assert_true((icon as CanvasItem).use_parent_material)

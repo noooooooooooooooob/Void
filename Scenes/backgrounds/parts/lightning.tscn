@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://d0c06lwmncbhw"]
+
+[ext_resource type="Script" uid="uid://b3phula2vjcs" path="res://Scripts/backgrounds/lightning.gd" id="1_yk1a6"]
+[ext_resource type="Shader" uid="uid://do638lbl6rloc" path="res://Scenes/backgrounds/parts/lightning.gdshader" id="2_r8ynf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5brpf"]
+shader = ExtResource("2_r8ynf")
+shader_parameter/grid = Vector2(640, 360)
+shader_parameter/seed = 0.0
+shader_parameter/x0 = 410.0
+shader_parameter/power = 0.0
+
+[node name="Lightning" type="Control" unique_id=914404677]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("1_yk1a6")
+
+[node name="Bolt" type="ColorRect" parent="." unique_id=1462393235]
+visible = false
+light_mask = 0
+material = SubResource("ShaderMaterial_5brpf")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2

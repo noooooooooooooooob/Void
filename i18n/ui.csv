@@ -17,6 +17,9 @@ UI_TITLE_SAVE_PENDING,최근 저장 카드 내용,저장 기능 준비 중,Savin
 UI_TITLE_HINT,메뉴 아래 키 안내,ENTER  선택      ↑ ↓  이동      ESC  뒤로,ENTER  Select      ↑ ↓  Move      ESC  Back
 UI_SETTINGS_MODE_LABEL,설정 창 줄 이름,화면 모드,Display Mode
 UI_SETTINGS_SIZE_LABEL,설정 창 줄 이름,창 크기,Window Size
+UI_SETTINGS_FLASH_LABEL,설정 창 줄 이름 (번개 등 화면이 번쩍이는 효과),화면 번쩍임,Screen Flashes
+UI_SETTINGS_ON,켜기/끄기 선택지,켜기,On
+UI_SETTINGS_OFF,켜기/끄기 선택지,끄기,Off
 UI_SETTINGS_LANGUAGE_LABEL,설정 창 줄 이름 (타이틀만),언어,Language
 UI_SETTINGS_MODE_WINDOW,화면 모드 선택지,창,Windowed
 UI_SETTINGS_MODE_FULLSCREEN,화면 모드 선택지,전체화면,Fullscreen

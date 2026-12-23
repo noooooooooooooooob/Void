@@ -3,7 +3,7 @@ extends GutTest
 const A := BattleTypes.Side.ALLY
 const E := BattleTypes.Side.ENEMY
 const Ev := BattleTypes.Event
-const UNIT := "res://entities/units/bram_welburn.tres"
+const UNIT := "res://entities/units/bram_welburn/bram_welburn.tres"
 
 var bram: BattleUnit
 var ally: BattleUnit

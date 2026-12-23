@@ -11,20 +11,35 @@
 [ext_resource type="Resource" uid="uid://ctl4mgc8bn6ew" path="res://moods/time_of_day/day.tres" id="4_20d21"]
 [ext_resource type="PackedScene" uid="uid://ieoms802e1ll" path="res://Scenes/backgrounds/parts/sun.tscn" id="4_tj34o"]
 [ext_resource type="Resource" uid="uid://cggxnx2rsuht5" path="res://moods/time_of_day/shrine_garden/dusk.tres" id="5_20d21"]
-[ext_resource type="PackedScene" uid="uid://d0iydf5748bff" path="res://Scenes/backgrounds/parts/light_rays.tscn" id="5_s5611"]
 [ext_resource type="PackedScene" uid="uid://cg1enfaofbv44" path="res://Scenes/backgrounds/parts/lantern_light.tscn" id="5_tj34o"]
 [ext_resource type="PackedScene" uid="uid://tcjg0q1pr2y1" path="res://Scenes/backgrounds/parts/ground_fog.tscn" id="6_5wf45"]
 [ext_resource type="Resource" uid="uid://fnfyf28x6bu4" path="res://moods/time_of_day/evening.tres" id="6_v1g0x"]
 [ext_resource type="Resource" path="res://moods/time_of_day/shrine_garden/night.tres" id="7_2gk7c"]
 [ext_resource type="PackedScene" uid="uid://c5yxjecsyp5ug" path="res://Scenes/ui/battle_screen/battle_board.tscn" id="7_20d21"]
 [ext_resource type="Script" uid="uid://c88tc5qecberv" path="res://Scripts/backgrounds/parallax_depth.gd" id="11_net6b"]
+[ext_resource type="Shader" uid="uid://dwafxyamuamj0" path="res://Scenes/backgrounds/parts/depth_fog.gdshader" id="12_2sa14"]
+[ext_resource type="Texture2D" uid="uid://brnpkfodlru26" path="res://Art/backgrounds/battle/shrine_garden_near_depth.png" id="13_y5vpo"]
+[ext_resource type="PackedScene" uid="uid://ijxldiuwenws" path="res://Scenes/backgrounds/parts/falling_leaves.tscn" id="14_hnsgl"]
+[ext_resource type="PackedScene" uid="uid://bvk5251a1fqc5" path="res://Scenes/backgrounds/parts/fireflies.tscn" id="15_2sa14"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_net6b"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2gk7c"]
 resource_local_to_scene = true
 shader = ExtResource("2_s5611")
 shader_parameter/haze = Color(0.9791667, 0.63666666, 0.44333336, 1)
 shader_parameter/amount = 0.3416666666666667
 shader_parameter/blur = 1.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y5vpo"]
+resource_local_to_scene = true
+shader = ExtResource("12_2sa14")
+shader_parameter/haze = Color(0.9791667, 0.63666666, 0.44333336, 1)
+shader_parameter/amount = 0.25
+shader_parameter/use_depth_map = true
+shader_parameter/depth_map = ExtResource("13_y5vpo")
+shader_parameter/far_depth = 0.27
+shader_parameter/near_depth = 0.85
+shader_parameter/far_y = 190.0
+shader_parameter/near_y = 280.0
 
 [node name="ShrineGarden" type="Control" unique_id=1773737141]
 layout_mode = 3
@@ -54,7 +69,9 @@ bloom_threshold = 0.9166666666666667
 haze_targets = Array[NodePath]([NodePath("../FarLayer")])
 haze_color = Color(0.9791667, 0.63666666, 0.44333336, 1)
 haze_amount = 0.3416666666666667
-haze_material = SubResource("ShaderMaterial_net6b")
+haze_material = SubResource("ShaderMaterial_2gk7c")
+depth_targets = Array[NodePath]([NodePath("../NearLayer")])
+depth_fog = 0.25
 shadow_color = Color(0.0775, 0.031666666, 0.06333333, 0.6041667)
 shadow_length = 0.95
 shadow_fade = 0.4916666666666667
@@ -76,7 +93,7 @@ position = Vector2(839.86316, -11.983785)
 [node name="FarLayer" type="TextureRect" parent="." unique_id=1759906676]
 light_mask = 0
 texture_filter = 1
-material = SubResource("ShaderMaterial_net6b")
+material = SubResource("ShaderMaterial_2gk7c")
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -89,6 +106,7 @@ strength = 16.0
 
 [node name="NearLayer" type="TextureRect" parent="." unique_id=1069128218]
 texture_filter = 1
+material = SubResource("ShaderMaterial_y5vpo")
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -96,13 +114,6 @@ mouse_filter = 2
 texture = ExtResource("4_4u1ja")
 expand_mode = 1
 stretch_mode = 6
-
-[node name="LightRays" parent="." unique_id=956297431 instance=ExtResource("5_s5611")]
-modulate = Color(1, 0.8125, 0.5708333, 0.1579861)
-width_near = 90.0
-width_far = 858.0
-max_tilt_deg = 30.0
-beam_alpha = 0.17
 
 [node name="LanternL" parent="." unique_id=2021930565 instance=ExtResource("5_tj34o")]
 position = Vector2(143.5, 465.1)
@@ -113,6 +124,17 @@ brightness = 1.0
 position = Vector2(1791, 459)
 energy = 0.94166666
 brightness = 1.0
+
+[node name="FallingLeaves" parent="." unique_id=1139232805 instance=ExtResource("14_hnsgl")]
+layout_mode = 1
+anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fireflies" parent="." unique_id=1223783792 instance=ExtResource("15_2sa14")]
+layout_mode = 1
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="GroundFog" parent="." unique_id=886416631 instance=ExtResource("6_5wf45")]
 modulate = Color(0.7125, 0.53166664, 0.48916665, 0.23916666)

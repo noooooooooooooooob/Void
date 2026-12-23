@@ -1,6 +1,8 @@
 @tool
 class_name BattleMood
 extends Node2D
+## 깊이 안개 셰이더 (depth_targets 의 재질이 이것일 때만 값을 넣는다)
+const DEPTH_FOG_SHADER := preload("res://Scenes/backgrounds/parts/depth_fog.gdshader")
 ## 전투 배경의 분위기(무드). 배경 씬(Scenes/backgrounds/*.tscn)에 battle_mood.tscn 을 맨 앞 자식으로 넣고 인스펙터 값으로 맞춘다.
 ## @tool 이라 에디터 2D 화면에서 값을 바꾸면 바로 보인다 (설계 docs/superpowers/specs/2026-11-27-battle-mood-design.md).
 ##
@@ -148,8 +150,26 @@ const FILL_DISTANCE := 4000.0
 	set(v):
 		haze_blur = v
 		_apply()
+## 비가 가장 셀 때 가장 먼 곳이 뒤 하늘 색에 묻히는 비율 (0 = 없음). 비 세기를 따라 줄고, 비가 없으면 0 과 같다.
+## 재질(haze_material)의 depth_map(밝을수록 가까움)·far_color(하늘 그림 색)를 채워야 거리대로 묻힌다
+@export_range(0.0, 1.0, 0.01) var rain_far_haze := 0.0:
+	set(v):
+		rain_far_haze = v
+		_apply()
 ## 공기원근 셰이더 재질 (mood_haze.gdshader). 대상들이 이 하나를 같이 쓴다. 씬마다 따로(local to scene)
 @export var haze_material: ShaderMaterial
+
+@export_group("깊이 안개")
+## 깊이 안개를 걸 노드 (바닥이 있는 배경 그림). 재질이 depth_fog.gdshader 인 것만. 거리 기준 줄(far_y·near_y)은 그 재질에서 정한다
+@export var depth_targets: Array[NodePath] = []:
+	set(v):
+		depth_targets = v
+		_apply()
+## 바닥 가장 먼 곳에 공기 색(haze_color)을 섞는 비율 (0 = 없음). 유닛에는 안 걸린다. 시간대와 상관없이 같은 값
+@export_range(0.0, 1.0, 0.01) var depth_fog := 0.0:
+	set(v):
+		depth_fog = v
+		_apply()
 
 @export_group("그림자")
 ## 바닥 그림자 색 (알파 = 진하기). 유닛·물체의 GroundShadow 가 매 프레임 읽는다 (설계 2026-11-28-ground-shadow-design.md)
@@ -201,10 +221,18 @@ const SUNSET := 18.0
 const BASE_SCREEN := Vector2(1920, 1080)
 ## 궤도 양 끝에서 해·달 세기가 0 → 1 로 오르는 구간 (궤도 비율). 0.1 = 앞뒤 10% (하루 240초면 약 12초)
 const EDGE_FADE := 0.1
+## 완전히 흐릴 때의 먼 배경 안개(공기원근)·바닥 안개·물품 밝기(이보다 어두우면 여기까지)·그림자 진하기(이보다 진하면 여기까지)
+const GLOOM_HAZE := 0.55
+const GLOOM_FOG := 0.3
+const GLOOM_LIGHT := 0.9
+const GLOOM_SHADOW := 0.2
 
 var _sky_body: SkyBody      # 기억해 둔 보이는 해·달 (sky_body)
 var _sky_dirty := true      # true 면 다음 sky_body() 에서 다시 찾는다
 var _sky_factor := 1.0     # 지금 해·달 세기 (sky_factor)
+var _flash := Color(0, 0, 0, 0)  # 잠깐 더하는 빛 (set_flash)
+var _gloom := 0.0          # 흐린 정도 (set_gloom)
+var _gloom_color := Color.WHITE  # 흐려질 때 섞이는 색
 var _batch := false        # true 동안은 값 setter 가 _apply 를 부르지 않음 (시간대 값을 한꺼번에 넣을 때)
 
 
@@ -338,11 +366,11 @@ func _apply() -> void:
 	if not is_node_ready() or _batch:
 		return
 	# 1. 어둠
-	($Darkness as CanvasModulate).color = darkness
+	($Darkness as CanvasModulate).color = _overcast(darkness) + _flash
 	# 2. 하늘: 그라데이션 첫 점 = 위, 마지막 점 = 아래
 	var g := ($Sky.texture as GradientTexture2D).gradient
-	g.set_color(0, sky_top)
-	g.set_color(g.get_point_count() - 1, sky_bottom)
+	g.set_color(0, _overcast(sky_top))
+	g.set_color(g.get_point_count() - 1, _overcast(sky_bottom))
 	# 3. 캐릭터 보조광
 	var fill := $CharacterFill as PointLight2D
 	fill.color = fill_color
@@ -362,15 +390,53 @@ func _apply() -> void:
 	env.glow_hdr_threshold = bloom_threshold
 	# 6. 공기원근: 재질 값 넣고 대상에 건다
 	if haze_material:
-		haze_material.set_shader_parameter("haze", haze_color)
-		haze_material.set_shader_parameter("amount", haze_amount)
+		haze_material.set_shader_parameter("haze", _overcast(haze_color))
+		haze_material.set_shader_parameter("amount", lerpf(haze_amount, maxf(haze_amount, GLOOM_HAZE), _gloom))
 		haze_material.set_shader_parameter("blur", haze_blur)
+		haze_material.set_shader_parameter("far_mix", rain_far_haze * _gloom)
 		for p in haze_targets:
 			var t := get_node_or_null(p) as CanvasItem if not p.is_empty() else null
 			if t and t.material != haze_material:
 				t.material = haze_material
-	# 7. 배경 부품 (빛나는 물품·빛줄기·안개)
+	# 7. 깊이 안개: 대상이 가진 재질에 공기 색과 진하기만 넣는다
+	for p in depth_targets:
+		var d := get_node_or_null(p) as CanvasItem if not p.is_empty() else null
+		var m := d.material as ShaderMaterial if d else null
+		if m and m.shader == DEPTH_FOG_SHADER:
+			m.set_shader_parameter("haze", _overcast(haze_color))
+			m.set_shader_parameter("amount", depth_fog)
+	# 8. 배경 부품 (빛나는 물품·빛줄기·안개)
 	_apply_parts()
+
+
+## 날씨로 흐려진 정도(0~1)와 색을 넣는다 (Rain). 시간대 색은 그대로 두고 화면에 넣을 때만 덧씌우므로 시각이 흘러도 유지된다
+func set_gloom(amount: float, color: Color) -> void:
+	_gloom = clampf(amount, 0.0, 1.0)
+	_gloom_color = color
+	_apply()
+
+
+## 번개처럼 잠깐 장면 전체에 더하는 빛 (Lightning). 검정·알파 0 = 없음. 시간대 색은 그대로 두고 위에 더한다
+func set_flash(add: Color) -> void:
+	_flash = add
+	if is_node_ready():
+		($Darkness as CanvasModulate).color = _overcast(darkness) + _flash
+
+
+## 지금 그림자 색. 흐리면 옅어진다 (GroundShadow 가 씀)
+func current_shadow_color() -> Color:
+	return Color(shadow_color, lerpf(shadow_color.a, minf(shadow_color.a, GLOOM_SHADOW), _gloom))
+
+
+## 색을 흐리게: 채도를 낮춰 흐린 색으로 물들이고 어둡게. 이미 어두운 밤 색은 덜 어둡게 한다
+func _overcast(c: Color) -> Color:
+	if _gloom <= 0.0:
+		return c
+	var l := c.get_luminance()
+	var gray := Color(l * _gloom_color.r, l * _gloom_color.g, l * _gloom_color.b, c.a) * 1.1
+	var k := lerpf(0.9, 0.66, clampf(l, 0.0, 1.0))
+	var o := c.lerp(gray, 0.6)
+	return c.lerp(Color(o.r * k, o.g * k, o.b * k, c.a), _gloom)
 
 
 ## 배경 씬(이 노드의 부모) 안 부품에 장면 값을 넣는다. 다른 씬의 같은 그룹 부품은 건드리지 않는다
@@ -379,11 +445,14 @@ func _apply_parts() -> void:
 		return
 	# 빛나는 물품: 배율만 (색·밝기는 물품마다)
 	for l in _parts(LIGHT_GROUP):
-		l.mood_brightness_scale = light_scale
-		l.mood_halo_scale = halo_scale
+		l.mood_brightness_scale = lerpf(light_scale, maxf(light_scale, GLOOM_LIGHT), _gloom)
+		l.mood_halo_scale = lerpf(halo_scale, maxf(halo_scale, GLOOM_LIGHT), _gloom)
+	# 해·달: 흐리면 구름에 가려진다
+	for b in _parts(SKY_BODY_GROUP):
+		(b as CanvasItem).modulate.a = 1.0 - _gloom
 	# 안개: 색·진하기 = modulate, 속도 = 인스턴스 셰이더 값 (재질은 부품 것 하나를 같이 써서 배경 씬에 사본이 안 생김)
 	for f in _parts(FOG_GROUP):
-		(f as CanvasItem).modulate = Color(fog_color.r, fog_color.g, fog_color.b, fog_density)
+		(f as CanvasItem).modulate = Color(fog_color.r, fog_color.g, fog_color.b, lerpf(fog_density, maxf(fog_density, GLOOM_FOG), _gloom))
 		(f as CanvasItem).set_instance_shader_parameter("speed", fog_speed)
 	_apply_rays()
 

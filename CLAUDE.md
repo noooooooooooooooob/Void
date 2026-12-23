@@ -19,7 +19,7 @@
 - 카드 데이터: 웹 카드 에디터 → 내보내기 zip → Godot **프로젝트 → 도구 → 카드 가져오기...** (`addons/card_importer`). `cards/data/` 의 `.tres` 는 웹 에디터 칸만(이름·설명은 `name_loc`·`description_loc` 언어 묶음 — zip 의 언어를 그대로 담음, 아래 "다국어") 덮어쓰고 effects/costs/conditions 는 유지. 파일 이름 = 카드 이름(겹치면 `_<id>`), 찾을 때는 파일 안의 id 기준
 - 장비 데이터 (2026-11-10): 웹 에디터 **장비** 탭(이름·설명·그림·종류 무기/방어구/장신구·등급 노말/레어/유니크/유물·스탯 줄·키워드) → 같은 zip → **카드 가져오기**가 `statuses/equipment/<종류>/<이름>.tres` 로 만든다. 웹 칸만 덮어쓰고 `statuses`(특별한 버프·특수 효과)는 Godot 담당이라 유지. id 없는 장비 파일은 건드리지 않고, 유닛이 착용 중인 장비는 웹에서 지워도 남김. 장비 스탯(`EquipmentData.stats`)은 착용 중 항상 적용, 빼면 바로 빠짐
 - 소비 아이템 데이터 (2026-11-16, 2026-11-17 갱신): 웹 에디터 **소비 아이템** 탭(이름·설명·그림·키워드·**사용 대상** 아군/적/둘 다·**범위** 5×5·효과 줄 `heal_hp`/`heal_sp`/`buff`, 수치 음수 가능) → zip `cards.json` 의 `consumables` → **카드 가져오기**가 `items/consumables/<이름>.tres`(`ConsumableData`, 그림 `items/consumables/art/`)로 만든다 (`addons/card_importer/consumable_importer.gd`). 웹 칸만 덮어쓰고 `effects`(특수 효과)는 Godot 담당이라 유지, id 없는 파일은 건드리지 않음. **스탯 버프(`buff`) 줄은 Godot 에 아직 없어 빼고 가져오고** 확인 창에 경고 (설계 `docs/superpowers/specs/2026-11-17-consumable-targets-design.md`)
-- 적 그림 (2026-11-25): `Art/enemies/<배경>/<이름>/<이름>_<동작>.png` (idle 반복, hit·attack 등은 한 번, 여러 장이면 `_<번호>`) → **프로젝트 → 도구 → 적 그림 가져오기...** 가 `entities/units/enemies/<배경>/` 에 `<이름>_frames.tres`(매번 다시 채움, uid 유지)와 `<이름>.tres`(없을 때만, 시험용 적 A 의 스탯·덱 복사)를 만든다 (`addons/card_importer/enemy_frames_builder.gd`). 이미 있는 유닛의 이름·스탯·덱은 건드리지 않음
+- 적 그림 (2026-11-25): `Art/enemies/<배경>/<이름>/<이름>_<동작>.png` (idle 반복, hit·attack 등은 한 번, 여러 장이면 `_<번호>`) → **프로젝트 → 도구 → 적 그림 가져오기...** 가 `entities/units/enemies/<배경>/<이름>/` 에 `<이름>_frames.tres`(매번 다시 채움, uid 유지)와 `<이름>.tres`(없을 때만, 시험용 적 A 의 스탯·덱 복사)를 만든다 (`addons/card_importer/enemy_frames_builder.gd`). 이미 있는 유닛의 이름·스탯·덱은 건드리지 않음
 - 반대 방향: Godot **프로젝트 → 도구 → 카드 내보내기...** → 같은 형식의 zip → 웹 카드 에디터의 **가져오기** 버튼. 추가·변경만 하고 삭제하지 않음. effects/costs/conditions 는 웹 에디터에 없어서 나가지 않음
 
 ## 확정된 게임 규칙 (Notion "구현 확정", 2026-10-11)
@@ -62,7 +62,7 @@
 
 ### 화면·해상도 (2026-11-28, 계획 `docs/superpowers/plans/2026-11-28-display-settings.md`)
 - 배치 기준 1920×1080, `canvas_items` + `expand` (다른 비율은 화면이 더 보임). 그림은 전부 픽셀 아트로 갈 예정, 1440p 등 정수가 아닌 배율은 별도 처리 없이 둠 (샤프 업스케일 시험해 봤지만 차이 없음)
-- **픽셀 기준 640×360 결정** (2026-12-18 사용자 결정, **아직 적용 안 함**): 배경·이펙트 그림은 640×360 격자(1080p 3배·1440p 4배·4K 6배 — 모두 정수 배율), 캐릭터 전투 그림은 64×64 캔버스로 간다. 960×540+128·960×540+64·640×360+128 과 성 배경·실제 격자로 비교해서 고름 (캐릭터와 칸 크기가 가장 잘 맞음). 지금 그림(1672×941 배경, 128 캐릭터, 128 기준 이펙트)은 옮기기 전까지 예전 기준
+- **픽셀 기준 640×360 결정** (2026-12-18 사용자 결정, **전투 배경은 전부 적용**(2026-12-22), 캐릭터·이펙트·컷신·타이틀은 아직): 배경·이펙트 그림은 640×360 격자(1080p 3배·1440p 4배·4K 6배 — 모두 정수 배율), 캐릭터 전투 그림은 64×64 캔버스로 간다. 960×540+128·960×540+64·640×360+128 과 성 배경·실제 격자로 비교해서 고름 (캐릭터와 칸 크기가 가장 잘 맞음). 남은 그림(1672×941 컷신·타이틀 배경, 128 캐릭터, 128 기준 이펙트)은 옮기기 전까지 예전 기준
 - **설정 창** (타이틀 "설정"·사무소 설정 버튼·**전투 ESC** — 취소할 것(카드·아이템·이동·가방·보상 창)이 없을 때만, 우클릭은 안 엶. 전투에선 창이 떠 있는 동안 일시정지): 화면 모드 창/전체화면 + 창 크기 16:9 — 1280×720·1366×768·1440×810·1536×864·1600×900·1920×1080 (모니터 해상도에 들어가는 것만 — 1080p 에서도 1920×1080 창, 넘치면 제목 표시줄이 보이게 맨 위에 붙고 아래는 작업 표시줄에 조금 가려짐). 바로 적용·저장 `user://settings.cfg` (autoload `GameSettings`). 파일이 없으면 아무것도 적용 안 함
 
 ### 상태 (2026-12-02, 설계 `docs/superpowers/specs/2026-12-02-buff-statuses-design.md`)
@@ -212,7 +212,7 @@ res://
   i18n/          # 화면 글자 번역 표 (`ui.csv` + 가져온 .translation)
   dialogue/      # 대사 CSV(+가져온 .translation)·화자 데이터(speakers/)
   battles/       # 전투 데이터 .tres (test_battle, boss_battle)
-  entities/      # 캐릭터·적 데이터 .tres (units/)
+  entities/      # 캐릭터·적 데이터 .tres — 유닛마다 폴더 (units/<이름>/, units/enemies/<배경>/<이름>/, 2026-12-22). 시험 유닛은 units/test/
   Scenes/        # 모든 씬 .tscn — 안은 Scripts/ 와 같은 기능별 폴더 (ui/battle_screen/, ui/card_view/ …)
     backgrounds/ #   전투 배경 씬 (루트 Control, 겹·패럴랙스는 씬 안에서). BattleData.background 가 가리킴. 격자판(battle_board.tscn)을 아군·적용으로 넣으면 그 칸을 씀. 칸 모양은 에디터 2D 화면 핸들로 맞춤: 보드를 고르면 네 모서리(원근 자동 분할), 칸을 고르면 그 칸의 꼭짓점(`addons/board_shape_editor`)
   Art/           # 게임에 들어가는 그림 (.png) — 종류별 폴더, 캐릭터·적은 이름별로
@@ -226,9 +226,21 @@ res://
 - 게임 스크립트는 반드시 `Scripts/` 아래, 씬(.tscn)은 `Scenes/` 아래에 둔다. 데이터(.tres)는 기능 폴더(cards/, statuses/ …)에 둔다
 - 예외: 플러그인 스크립트(`addons/`), 테스트(`tests/`), 카드 그림(`cards/art/` — 카드 가져오기가 관리)
 - 그림은 `Art/`, 원본은 `Art_src/`. 파일 이름 snake_case (`hongyeon_portrait.png`)
-- 캐릭터 전투 그림 (2026-12-02 결정, 2026-12-05 적용): 128×128 캔버스, 두 발 가운데가 캔버스 아래 가운데. 브람이 가장 커서 캔버스를 채우고 다른 캐릭터는 비율대로 작게. 한 줄 7칸 시트 `Art/characters/<이름>/<이름>_sheet.png` = idle 4 · hit 1 · attack 2 → `entities/units/<이름>_frames.tres` (idle 은 장마다 두 번씩 8장·10fps, 홍연과 같게), 유닛은 `battle_scale` 10·`battle_pixel_art` 켬. **2026-12-18 에 64×64 캔버스(640×360 기준 3배)로 바꾸기로 결정 — 위 "화면·해상도" 참고, 아직 적용 안 함**
+- 캐릭터 전투 그림 (2026-12-02 결정, 2026-12-05 적용): 128×128 캔버스, 두 발 가운데가 캔버스 아래 가운데. 브람이 가장 커서 캔버스를 채우고 다른 캐릭터는 비율대로 작게. 한 줄 7칸 시트 `Art/characters/<이름>/<이름>_sheet.png` = idle 4 · hit 1 · attack 2 → `entities/units/<이름>/<이름>_frames.tres` (idle 은 장마다 두 번씩 8장·10fps, 홍연과 같게), 유닛은 `battle_scale` 10·`battle_pixel_art` 켬. **2026-12-18 에 64×64 캔버스(640×360 기준 3배)로 바꾸기로 결정 — 위 "화면·해상도" 참고, 아직 적용 안 함**
 - **홍연 그림 교체** (2026-12-21): 64px 새 그림을 nearest 2배로 키워 128 캔버스 규격 그대로 `Art/characters/hongyeon/idle/` (기본·노말·스페큘러·발광, 4장 시트 512×128, 원본 `C:\Users\User\Desktop\Art\Aseprite\Project Void\hongyeon\hongyeon_idle.aseprite`). 예전 128px attack·harqui·mark 그림은 지움 — 그 동작들은 새 그림이 나올 때까지 idle 첫 장으로 자리만 지킴 (장 수·길이는 연출 타이밍 때문에 유지). 연출 씬의 눈빛 등 좌표는 예전 그림 기준
 - **발광 그림** (2026-12-21, 설계 `docs/superpowers/specs/2026-12-21-emission-overlay-design.md`): `UnitData.battle_emission_frames` (동작 이름·장 수·길이는 battle_frames 와 같게) → 본체 그림 자식 `EmissionOverlay`(`Scenes/ui/battle_screen/emission_overlay.tscn`, 조명 무시 UNSHADED·MIX)가 본체 동작·장·반전을 따라 그린다. 유닛 박스 Sprite·홍연 연출 씬 3개의 Actor·연출 미리보기 틀에 붙어 있음. 새 연출 씬에서 발광을 쓰려면 Actor 아래에 `Emission` 인스턴스를 넣는다 (`CardPerformance.play(frames, emission_frames)`)
+- **젖은 바닥 반사** (2026-12-22, 설계 `docs/superpowers/specs/2026-12-22-wet-floor-reflection-design.md`): 배경 씬의 바닥 그림 바로 다음에 `Scenes/backgrounds/parts/wet_floor.tscn`(`WetFloor`) + 마스크(R 웅덩이·G 돌·B 기준선 y). 웅덩이는 늘, **돌바닥은 `wetness` 만큼 (사용자 결정: 평소엔 살짝 — 산 신사 0.35, 비가 오면 1)**. 비친 상은 `blur` 만큼 번짐 (산 신사 3, 유닛 반사도 같이 — 사용자 결정). 유닛 반사 `UnitReflection` 은 유닛 박스 Sprite 와 연출 Actor(연출 큐가 붙임)에 있고 `WetFloor` 없는 배경에선 숨음. 지금은 산 신사만
+- **비** (2026-12-22, 설계 `docs/superpowers/specs/2026-12-22-rain-design.md`): 배경 씬의 `WetFloor` 바로 다음에 `Scenes/backgrounds/parts/rain.tscn`(`Rain`) — `amount` 세기(0 = 없음, 기본)·`rain_color`·`gloom`·`gloom_color`. 바닥 젖음은 `WetFloor.rain`, 하늘은 `BattleMood.set_gloom` 으로 덧씌움(저장 값은 안 바꿈). **비는 의뢰마다** `RequestData.rain`(0 = 맑음, 산 신사 의뢰 0.3 — 2026-12-23 사용자 결정), 의뢰가 아닌 시험 전투는 배경 씬 값. 비 부품은 지금 산 신사에만
+- **공중 입자** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-air-particles-design.md`): 배경 씬에 `Scenes/backgrounds/parts/falling_leaves.tscn`(낮 단풍잎)·`fireflies.tscn`(밤 반딧불, 하얀색) — 루트 `AirParticles`: `amount` 양·색 2개·나타나는 시각(`BattleMood.time_of_day` 기준, 1.5시간 동안 서서히). `rain_cut` = 비 올 때 줄어드는 비율. 신사 정원(단풍잎·반딧불)·산 신사(단풍잎, `rain_cut` 0.5), 양은 0.4 (사용자 결정)
+- **번개** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-lightning-design.md`): `Scenes/backgrounds/parts/lightning.tscn`(`Lightning`) — 비가 올 때만 20~40초마다, 세기 0.3 (사용자 결정). 산 신사만. 설정 창 **"화면 번쩍임"**(`GameSettings.screen_flash`)을 끄면 안 침 — 새로 번쩍이는 효과를 만들면 이 값을 볼 것
+- **깊이 안개** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-depth-fog-design.md`): `BattleMood.depth_fog`·`depth_targets` — 바닥 그림(재질 `depth_fog.gdshader`)을 화면 위쪽일수록 시간대 공기 색으로 섞음. 두 신사 0.25 + 뎁스맵(재질 `use_depth_map`, 산 신사는 전용 `mountain_shrine_4_terrace_depth.png` — 석등을 바닥 거리로, 바닥은 안쪽으로 더 멀게, `Art_src/backgrounds/mountain_shrine/make_depth.py` 로 만듦, 밝을수록 가까움), 뎁스맵이 없는 배경은 세로 줄 기준(0.12 정도). **유닛에는 안 검** (사용자 결정)
+- **비 올 때 먼 산 묻힘** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-rain-far-haze-design.md`): `BattleMood.rain_far_haze` × 비로 흐린 정도 — 먼 산 재질의 뎁스맵에서 먼 곳부터 `far_color`(뒤 하늘 그림의 평균색, 하늘 그림을 바꾸면 같이 바꿀 것)로 섞음. 산 신사만 0.7
+- **신사는 산 신사 하나로** (2026-12-23 사용자 결정): 신사 정원과 산 신사는 앞마당·먼 산 그림이 픽셀까지 같아서, 신사 정원 의뢰(REQ-0315)와 기본 보스 전투도 `mountain_shrine.tscn` 을 씀 (정원 의뢰는 비 0). 새 신사 효과는 산 신사에만 넣는다. `shrine_garden.tscn` 은 쓰는 곳 없음(테스트만). 산 신사 반딧불은 맑은 밤에만 (`rain_cut` 2)
+- **구름 그림자** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-cloud-shadow-design.md`): `Scenes/backgrounds/parts/cloud_shadow.tscn`(`CloudShadow`) — 낮에만, 비가 와도 보임. 진하기 0.48·빠르기 0.05·구름 양 0.44 (사용자 결정), 비 올 때 줄이려면 `rain_cut`. 유닛 앞을 덮는 배경 부품은 그룹 `impact_hidden` 에 넣어 임팩트 프레임 때 숨긴다. 산 신사만
+- **흔들리는 천·배경 물체 그림자** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-cloth-and-prop-shadow-design.md`): 산 신사 `Terrace` 의 자식 `ClothSway`(깃발·나무 줄·토리이 술, 노드마다 방식·폭·빠르기·바람 `wind` — 음수 = 왼쪽, 바람은 오른쪽 → 왼쪽으로 단풍잎·비·구름 그림자와 같게, 사용자 결정)와 `PropShadow`(나무·토리이·석등 바닥 그림자, 길이 2.6배 — 사용자 결정). 앞마당 그림을 바꾸면 `Art_src/backgrounds/mountain_shrine/make_cloth_and_shadow.py` 를 다시 돌릴 것 (씬은 천을 뗀 `_no_cloth` 그림을 씀)
+- **나무 흔들림·석등 그늘** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-tree-sway-design.md`): 산 신사 `Terrace` 의 자식 `Scenes/backgrounds/parts/tree_sway.tscn`(`TreeSway`) — 바람이 불 때마다 가지가 통째로 살짝(`branch` 1.5) 밀렸다 돌아오고 잎은 작은 다발이 1픽셀씩 까딱임. **그림을 물결로 휘지 말 것** (깃발처럼 보임, 사용자 결정). 나무에 걸린 줄·바닥 그림자는 `followers` 로 같이 움직임. 앞마당 그림을 바꾸면 `Art_src/backgrounds/mountain_shrine/make_tree_sway.py` 도 다시 돌릴 것. 석등 몸통에는 나무·토리이 그늘이 걸림 (`PropShadow.lantern_shade` 1.0, 사용자 결정)
+- **석등 바닥 빛·일렁임** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-lantern-floor-light-design.md`): 부품 `lantern_light.tscn`(`MoodLight`) 의 자식 `FloorLight` 가 발밑 바닥을 비춘다 — `floor_strength`(산 신사 1.6)·`floor_offset`·`floor_size`, 일렁임 `flicker`(산 신사 0.12 — 둘 다 사용자 결정: 은은하게·살짝). 부품 기본값은 둘 다 0(없음)이라 다른 배경에서는 켜야 나온다
+- **밤 웅덩이의 밝은 빛 누르기** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-22-wet-floor-reflection-design.md` 끝): `WetFloor.glare_cut`(산 신사 0.88 — 사용자 결정)·`glare_from` — 석등이 비친 웅덩이가 스스로 빛나는 것처럼 보이지 않게, 밤에만 걸린다 (낮에 걸면 비친 하늘이 어두워짐)
 - 픽셀 아트는 쓰는 노드의 Texture Filter 를 Nearest 로 (프로젝트 기본은 일러스트용 Linear 유지)
 - 폴더는 필요할 때 만든다. 미리 다 만들지 않는다
 

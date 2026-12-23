@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://tl4elpdri44"]
+
+[ext_resource type="Script" uid="uid://d28sdtkwjhod4" path="res://Scripts/backgrounds/tree_sway.gd" id="1_3a6wy"]
+
+[node name="TreeSway" type="Node" unique_id=302000203]
+script = ExtResource("1_3a6wy")

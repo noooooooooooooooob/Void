@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cry0b2bqnpqa1"]
+
+[ext_resource type="Shader" uid="uid://cmimjn5gjuerw" path="res://Scenes/backgrounds/parts/prop_shadow.gdshader" id="1_qeo0x"]
+[ext_resource type="Script" uid="uid://bjn8w1ekxugm7" path="res://Scripts/backgrounds/prop_shadow.gd" id="2_r65vw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xbd5t"]
+resource_local_to_scene = true
+shader = ExtResource("1_qeo0x")
+shader_parameter/shadow_color = Color(0, 0, 0, 0)
+shader_parameter/fade = 0.6
+shader_parameter/tilt = 0.5
+shader_parameter/shadow_length = 1.0
+shader_parameter/has_sun = false
+shader_parameter/sun = Vector2(0, 0)
+shader_parameter/tree_foot = Vector2(85, 190)
+shader_parameter/torii_foot = Vector2(530, 192)
+shader_parameter/lantern_left_foot = Vector2(47, 198)
+shader_parameter/lantern_right_foot = Vector2(600, 198)
+shader_parameter/cloth_count = 0
+shader_parameter/cloth_rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/cloth_motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/cloth_winds = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="PropShadow" type="ColorRect" unique_id=52111635]
+light_mask = 0
+material = SubResource("ShaderMaterial_xbd5t")
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_r65vw")

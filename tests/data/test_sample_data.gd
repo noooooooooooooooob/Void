@@ -2,7 +2,7 @@ extends GutTest
 # 에디터로 만든 예시 데이터(.tres)가 올바르게 연결돼 있는지 확인.
 
 func _hongyeon_with_passives() -> BattleUnit:
-	var data: UnitData = load("res://entities/units/hongyeon.tres")
+	var data: UnitData = load("res://entities/units/hongyeon/hongyeon.tres")
 	var u := BattleUnit.new(data, BattleTypes.Side.ALLY, Vector2i.ZERO)
 	for s in data.passives:
 		u.add_status(s, 1, u)
@@ -13,7 +13,7 @@ func _hongyeon_with_passives() -> BattleUnit:
 
 
 func test_hongyeon_loads_with_deck_passive_equipment():
-	var data: UnitData = load("res://entities/units/hongyeon.tres")
+	var data: UnitData = load("res://entities/units/hongyeon/hongyeon.tres")
 	assert_eq(data.loc_name(), "홍연")
 	assert_eq(data.deck.size(), 6)  # 시작 덱: 타격 2·방어 2·할퀴기·덮치기 (2026-12-09 사용자가 덮치기 추가)
 	assert_eq(data.passives[0].id, "blood_lust")
@@ -22,7 +22,7 @@ func test_hongyeon_loads_with_deck_passive_equipment():
 
 func test_hongyeon_attack_with_sword_and_blood_lust():
 	# 피의 갈망 (2026-12-02): 공격 스탯은 그대로, HP 40% 이하가 되면 전투에서 광폭이 붙는다
-	var data: UnitData = load("res://entities/units/hongyeon.tres")
+	var data: UnitData = load("res://entities/units/hongyeon/hongyeon.tres")
 	var u := BattleUnit.new(data, BattleTypes.Side.ALLY, Vector2i(3, 0))
 	assert_eq(u.get_stat(BattleTypes.Stat.ATTACK), 15)  # 10 + 검 5
 	var foe := Fixture.unit(BattleTypes.Side.ENEMY, Vector2i(3, 0))
@@ -130,7 +130,7 @@ func test_test_battle_data():
 	assert_eq(d.allies[1].unit.loc_name(), "브람 웰번")
 	assert_eq(d.allies[1].cell, Vector2i(3, 0))
 	# 아군은 진짜 홍연·브람 (2026-11-23, 시험용 홍연 대신)
-	assert_eq(d.allies[0].unit, load("res://entities/units/hongyeon.tres"))
+	assert_eq(d.allies[0].unit, load("res://entities/units/hongyeon/hongyeon.tres"))
 	var foe := d.enemies[0].unit
 	assert_eq([foe.max_hp, foe.attack, foe.defense, foe.speed_min, foe.speed_max], [45, 9, 6, 2, 8])
 	assert_eq(foe.deck.size(), 4)

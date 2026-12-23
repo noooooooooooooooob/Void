@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="RequestData" format=3 uid="uid://blwdtpgpp3b1y"]
 
-[ext_resource type="PackedScene" uid="uid://di2o04446jwjf" path="res://Scenes/backgrounds/shrine_garden.tscn" id="1_wkakj"]
+[ext_resource type="PackedScene" uid="uid://goar44l5p1ya" path="res://Scenes/backgrounds/mountain_shrine.tscn" id="1_ep1ot"]
 [ext_resource type="Resource" uid="uid://btc1wfhrfsr2u" path="res://battles/requests/mountain_shrine.tres" id="2_rk4wr"]
 [ext_resource type="Script" uid="uid://bqyw7ng7acpwr" path="res://Scripts/requests/request_data.gd" id="2_v0k3f"]
 [ext_resource type="Resource" uid="uid://xa4gjp2b8xj5" path="res://battles/requests/mountain_shrine_boss.tres" id="3_1dy2y"]
 [ext_resource type="Script" uid="uid://bdkb4lvbm8n5j" path="res://Scripts/battle/battle_slot.gd" id="4_ep1ot"]
-[ext_resource type="Resource" uid="uid://b0dqweeokxjet" path="res://entities/units/hongyeon.tres" id="5_2byw1"]
-[ext_resource type="Resource" uid="uid://bwlfpjsus5qu" path="res://entities/units/serian.tres" id="6_txo0q"]
+[ext_resource type="Resource" uid="uid://b0dqweeokxjet" path="res://entities/units/hongyeon/hongyeon.tres" id="5_2byw1"]
+[ext_resource type="Resource" uid="uid://bwlfpjsus5qu" path="res://entities/units/serian/serian.tres" id="6_txo0q"]
 
 [sub_resource type="Resource" id="Resource_n72p1"]
 script = ExtResource("4_ep1ot")
@@ -51,7 +51,7 @@ objectives_loc = Array[Dictionary]([{
 reward_text_loc = Dictionary[String, String]({
 "ko": "자금 150"
 })
-background = ExtResource("1_wkakj")
+background = ExtResource("1_ep1ot")
 battle = ExtResource("2_rk4wr")
 boss_battle = ExtResource("3_1dy2y")
 party = Array[ExtResource("4_ep1ot")]([SubResource("Resource_n72p1"), SubResource("Resource_mjhto")])

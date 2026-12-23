@@ -36,14 +36,14 @@ func _bleed() -> StatusData:
 	st.triggers.assign([_trigger(Ev.DRAW_PHASE, F.OWNER_IS_ACTOR, [d])])
 	return st
 
-# 혈갑: 주인의 차례 종료 시 수치만큼 방어도
-func _blood_armor() -> StatusData:
+# 시험용 상태: 주인의 차례 종료 시 수치만큼 방어도
+func _stack_guard() -> StatusData:
 	var bl := BlockEffect.new()
 	bl.use_flat = true
 	bl.flat = 1
-	bl.multiplier = StackCountValue.new("blood_armor")
+	bl.multiplier = StackCountValue.new("stack_guard")
 	bl.target = T.OWNER
-	var st := Fixture.status("blood_armor")
+	var st := Fixture.status("stack_guard")
 	st.triggers.assign([_trigger(Ev.TURN_END, F.OWNER_IS_ACTOR, [bl])])
 	return st
 
@@ -121,8 +121,8 @@ func test_stacking_does_not_double_subscribe():
 	battle.begin_turn(b)
 	assert_eq(b.hp, 96)  # 4 한 번 (구독이 두 번이면 8)
 
-func test_blood_armor_blocks_on_turn_end():
-	battle.apply_status(a, _blood_armor(), 6, a)
+func test_stack_guard_blocks_on_turn_end():
+	battle.apply_status(a, _stack_guard(), 6, a)
 	battle.begin_turn(a)
 	battle.end_turn(a)
 	assert_eq(a.block, 6)

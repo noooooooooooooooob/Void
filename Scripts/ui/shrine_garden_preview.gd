@@ -8,6 +8,7 @@ extends BattleScreen
 func _ready() -> void:
 	# 다른 의뢰에서도 쓸 수 있는 전투 원본에는 배경과 파티를 덮어쓰지 않는다.
 	battle_data = request.battle.duplicate() as BattleData
-	battle_data.background = request.background
+	# 실제 두 의뢰는 산 신사로 통합했다. 정원 시안의 F6 비교 화면만 따로 유지한다.
+	battle_data.background = preload("res://Scenes/backgrounds/shrine_garden.tscn")
 	battle_data.allies = request.party
 	super._ready()

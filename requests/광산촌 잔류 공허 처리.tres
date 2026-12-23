@@ -5,10 +5,10 @@
 [ext_resource type="Resource" uid="uid://b60mo5xiac4bd" path="res://battles/requests/amethyst_mine.tres" id="2_g5bw0"]
 [ext_resource type="Resource" uid="uid://v3wbfbgmwpxg" path="res://battles/requests/amethyst_mine_boss.tres" id="3_57mnm"]
 [ext_resource type="Script" uid="uid://bdkb4lvbm8n5j" path="res://Scripts/battle/battle_slot.gd" id="4_c4lsv"]
-[ext_resource type="Resource" uid="uid://cshnt6vc5c0k3" path="res://entities/units/kasper_holt.tres" id="5_7va18"]
-[ext_resource type="Resource" uid="uid://bwufsyync5wwf" path="res://entities/units/protagonist.tres" id="6_x3jfk"]
-[ext_resource type="Resource" uid="uid://ciwheyan4najq" path="res://entities/units/ines_halver.tres" id="7_xo3wt"]
-[ext_resource type="Resource" uid="uid://cw0q6wcvie4d1" path="res://entities/units/wes_brandt.tres" id="8_kb3vu"]
+[ext_resource type="Resource" uid="uid://cshnt6vc5c0k3" path="res://entities/units/kasper_holt/kasper_holt.tres" id="5_7va18"]
+[ext_resource type="Resource" uid="uid://bwufsyync5wwf" path="res://entities/units/protagonist/protagonist.tres" id="6_x3jfk"]
+[ext_resource type="Resource" uid="uid://ciwheyan4najq" path="res://entities/units/ines_halver/ines_halver.tres" id="7_xo3wt"]
+[ext_resource type="Resource" uid="uid://cw0q6wcvie4d1" path="res://entities/units/wes_brandt/wes_brandt.tres" id="8_kb3vu"]
 
 [sub_resource type="Resource" id="Resource_5xex8"]
 script = ExtResource("4_c4lsv")

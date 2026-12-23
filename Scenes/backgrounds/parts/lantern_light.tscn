@@ -17,11 +17,12 @@ fill_to = Vector2(0.5, 0)
 blend_mode = 1
 light_mode = 1
 
-[sub_resource type="Gradient" id="Gradient_j75ta"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+[sub_resource type="Gradient" id="Gradient_fbs7x"]
+offsets = PackedFloat32Array(0, 0.09090909, 0.18181819, 0.27272728, 0.36363637, 0.45454547, 0.54545456, 0.6363636, 0.72727275, 0.8181818, 0.90909094, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.78051096, 1, 1, 1, 0.5934847, 1, 1, 1, 0.43693113, 1, 1, 1, 0.30876917, 1, 1, 1, 0.20681036, 1, 1, 1, 0.1287363, 1, 1, 1, 0.07206676, 1, 1, 1, 0.034110986, 1, 1, 1, 0.011609735, 1, 1, 1, 0.0008469715, 1, 1, 1, 0)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_ujjvl"]
-gradient = SubResource("Gradient_j75ta")
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_148ae"]
+gradient = SubResource("Gradient_fbs7x")
 width = 256
 height = 256
 fill = 1
@@ -40,4 +41,12 @@ script = ExtResource("1_fbs7x")
 modulate = Color(1.4, 0.85, 0.4, 0.6)
 material = SubResource("CanvasItemMaterial_148ae")
 scale = Vector2(0.7, 0.7)
-texture = SubResource("GradientTexture2D_ujjvl")
+texture = SubResource("GradientTexture2D_148ae")
+
+[node name="FloorLight" type="PointLight2D" parent="." unique_id=320896820]
+position = Vector2(0, 165)
+scale = Vector2(4.6, 1.7)
+enabled = false
+color = Color(1, 0.62, 0.3, 1)
+texture = SubResource("GradientTexture2D_148ae")
+height = 160.0

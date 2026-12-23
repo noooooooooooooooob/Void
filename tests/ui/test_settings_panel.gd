@@ -7,18 +7,23 @@ const PATH := "user://test_settings.cfg"
 var _old_path: String
 var _old_display: DisplaySettings
 var _old_locale: String
+var _old_flash: bool
 
 func before_each():
 	_old_path = GameSettings.save_path
+	# 저장 경로부터 바꾼다: 뒤 줄이 오류로 멈춰도 진짜 설정 파일을 덮어쓰지 않게
+	GameSettings.save_path = PATH
 	_old_display = GameSettings.display
 	_old_locale = GameSettings.locale
-	GameSettings.save_path = PATH
+	_old_flash = GameSettings.screen_flash
+	GameSettings.screen_flash = true
 	GameSettings.display = DisplaySettings.new()
 
 func after_each():
 	GameSettings.save_path = _old_path
 	GameSettings.display = _old_display
 	GameSettings.locale = _old_locale
+	GameSettings.screen_flash = _old_flash
 	TranslationServer.set_locale("ko")
 	if FileAccess.file_exists(PATH):
 		DirAccess.remove_absolute(PATH)
@@ -100,6 +105,17 @@ func test_no_pause_by_default():
 func test_panel_runs_while_paused():
 	assert_eq(_panel().process_mode, Node.PROCESS_MODE_ALWAYS)
 
+func test_flash_option_shows_and_changes_setting():
+	GameSettings.screen_flash = false
+	var p := _panel()
+	p.open()
+	var fo: OptionButton = p.get_node("%FlashOption")
+	assert_eq(fo.selected, 1, "0 켜기, 1 끄기")
+	fo.item_selected.emit(0)
+	assert_true(GameSettings.screen_flash)
+	fo.item_selected.emit(1)
+	assert_false(GameSettings.screen_flash)
+
 func test_language_row_hidden_by_default():
 	var p := _panel()
 	p.open()
@@ -136,11 +152,16 @@ func test_focus_chain_includes_language_when_shown():
 	var so: Control = p.get_node("%SizeOption")
 	var lo: Control = p.get_node("%LanguageOption")
 	var cb: Control = p.get_node("%CloseButton")
-	assert_eq(so.get_node(so.focus_next), lo)
-	assert_eq(so.get_node(so.focus_neighbor_bottom), lo)
+	var fo: Control = p.get_node("%FlashOption")
+	assert_eq(so.get_node(so.focus_next), fo)
+	assert_eq(so.get_node(so.focus_neighbor_bottom), fo)
+	assert_eq(fo.get_node(fo.focus_previous), so)
+	assert_eq(fo.get_node(fo.focus_neighbor_top), so)
+	assert_eq(fo.get_node(fo.focus_next), lo)
+	assert_eq(fo.get_node(fo.focus_neighbor_bottom), lo)
 	assert_eq(lo.get_node(lo.focus_next), cb)
-	assert_eq(lo.get_node(lo.focus_previous), so)
-	assert_eq(lo.get_node(lo.focus_neighbor_top), so)
+	assert_eq(lo.get_node(lo.focus_previous), fo)
+	assert_eq(lo.get_node(lo.focus_neighbor_top), fo)
 	assert_eq(lo.get_node(lo.focus_neighbor_bottom), cb)
 	assert_eq(cb.get_node(cb.focus_neighbor_top), lo)
 	assert_eq(cb.get_node(cb.focus_previous), lo)
@@ -148,12 +169,12 @@ func test_focus_chain_includes_language_when_shown():
 func test_focus_chain_skips_hidden_language_row():
 	var p := _panel()
 	p.open()
-	var so: Control = p.get_node("%SizeOption")
+	var fo: Control = p.get_node("%FlashOption")
 	var cb: Control = p.get_node("%CloseButton")
-	assert_eq(so.get_node(so.focus_next), cb)
-	assert_eq(so.get_node(so.focus_neighbor_bottom), cb)
-	assert_eq(cb.get_node(cb.focus_previous), so)
-	assert_eq(cb.get_node(cb.focus_neighbor_top), so)
+	assert_eq(fo.get_node(fo.focus_next), cb)
+	assert_eq(fo.get_node(fo.focus_neighbor_bottom), cb)
+	assert_eq(cb.get_node(cb.focus_previous), fo)
+	assert_eq(cb.get_node(cb.focus_neighbor_top), fo)
 
 func test_language_option_aligns_with_mode_option():
 	var p := _panel()
@@ -163,3 +184,16 @@ func test_language_option_aligns_with_mode_option():
 	var lo: Control = p.get_node("%LanguageOption")
 	var mo: Control = p.get_node("%ModeOption")
 	assert_almost_eq(lo.global_position.x, mo.global_position.x, 1.0)
+
+# 창을 연 채 언어를 바꿔도 언어 줄이 위 줄들과 나란해야 한다 (가장 긴 라벨이 언어마다 다름)
+func test_rows_stay_aligned_after_language_change():
+	var p := _panel()
+	p.show_language = true
+	p.open()
+	await wait_frames(3)
+	for code in ["en", "ko"]:
+		GameSettings.set_locale(code)
+		await wait_frames(4)
+		var x: float = p.get_node("%ModeOption").global_position.x
+		assert_almost_eq(p.get_node("%LanguageOption").global_position.x, x, 1.0, code)
+		assert_almost_eq(p.get_node("%FlashOption").global_position.x, x, 1.0, code)
