@@ -1247,7 +1247,7 @@ func _roll_reward() -> BattleReward:
 			if index >= 0:
 				cards.append(FirstFloor.special(index))
 				owners.append(u)
-		if StageRun.expedition.fights == 0:
+		if StageRun.expedition.fights == 0 or StageRun.progress.current().kind == StageNode.Kind.ELITE:
 			drop = StageRun.roll_item_drop(1., StageRun.item_pool(), _fx_rng)
 	return BattleReward.new(shards, drop, cards, owners)
 

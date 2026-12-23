@@ -16,25 +16,110 @@ func _combat(r) -> BattleSession:
 	return s
 
 
-# 벽과 의뢰 패널의 지도는 같은 원형 금박 세계 지도 한 장을 쓴다.
-func test_office_and_pin_map_share_the_world_chart():
+# 두 도판을 서로 다른 축척으로 유지한다. 선행 수락과 탭 전환으로 핀이 섞이지 않아야 한다.
+func test_office_shows_city_and_outskirts_with_separate_pins():
 	var room := preload("res://Scenes/ui/office_screen/office_room.tscn").instantiate()
 	var panel := preload("res://Scenes/ui/office_screen/void_map.tscn").instantiate()
 	add_child_autofree(room)
 	add_child_autofree(panel)
-	var chart := panel.get_node("%MapArea/MapPaper").texture as AtlasTexture
-	assert_not_null(chart)
-	if not chart:
-		return
-	assert_same(chart.atlas,preload("res://Art/expedition/world.png"))
-	assert_eq(chart.region,Rect2(140,0,360,360))
-	var found := false
-	for child in room.find_children("*","TextureRect",true,false):
-		var plate := child.texture as AtlasTexture
-		if plate and plate.atlas == chart.atlas and plate.region == chart.region:
-			found = true
-			assert_eq(child.size.x,child.size.y)
-	assert_true(found)
+	var r = _run()
+	var city := RequestData.new()
+	city.code = "LOCAL"
+	var first: RequestData = r.first_request()
+	var requests: Array[RequestData] = [city,first]
+	panel.set_run(r)
+	panel.set_requests(requests)
+	assert_true(panel.outskirts)
+	assert_eq(panel.pins,[first])
+	panel.show_area(false)
+	assert_null(panel.selected)
+	panel.enter()
+	assert_same(r.current_request,first)
+	r.set_accepted(city,true)
+	assert_eq(panel.pins,[city])
+	assert_same(panel.selected,city)
+	for req in requests:
+		panel.focus(req)
+		assert_same(panel.selected,req)
+		assert_eq(panel.outskirts,req.outskirts)
+		assert_eq(panel.pins,[req])
+		var chart := panel.get_node("%MapArea/MapPaper").texture as AtlasTexture
+		var file := "outskirts" if req.outskirts else "decapolis"
+		assert_same(chart.atlas,load("res://Art/expedition/"+file+".png"))
+		assert_eq(chart.region,Rect2(140,0,360,360))
+		var found := false
+		for child in room.find_children("*","TextureRect",true,false):
+			var plate := child.texture as AtlasTexture
+			if plate and plate.atlas == chart.atlas and plate.region == chart.region:
+				found = true
+				assert_eq(child.size.x,child.size.y)
+		assert_true(found)
+	panel.show_area(false)
+	r.set_accepted(first,false)
+	r.set_accepted(first,true)
+	assert_true(panel.outskirts)
+	assert_eq(panel.pins,[first])
+
+
+func test_sparse_board_pacing_and_space():
+	var r = _run()
+	var p: StageProgress = r.progress
+	var counts := [0,0,0,0,0,0,0,0,0]
+	for i in p.nodes.size():
+		var node := p.nodes[i]
+		counts[node.kind]+=1
+		assert_true(Rect2i(60,65,1368,709).has_point(node.cell))
+		for j in node.links:
+			assert_has(p.nodes[j].links,i)
+			assert_gt(Vector2(node.cell).distance_to(p.nodes[j].cell),160.)
+			for other in p.nodes:
+				if other!=node and other!=p.nodes[j]:
+					var near := Geometry2D.get_closest_point_to_segment(other.cell,node.cell,p.nodes[j].cell)
+					assert_gt(near.distance_to(other.cell),86.)
+	assert_eq(counts,[1,2,3,2,1,2,1,3,1])
+	p.complete()
+	var options := p.reachable().filter(func(i): return not p.nodes[i].is_open())
+	assert_eq(options,[2,3,4])
+	assert_eq(p.lamp,6)
+
+
+func test_early_purification_removes_elite_and_its_reward():
+	var r = _run()
+	r.complete_node()
+	_go(r,4)
+	r.complete_node()
+	_go(r,9)
+	r.complete_node()
+	var before: int = r.progress.lamp
+	assert_eq(r.progress.battles_left("east"),1)
+	assert_eq(r.expedition.encounter_at(8,r.progress).shard_reward,80)
+	r.purify()
+	assert_eq(r.progress.lamp,before+1)
+	assert_true(r.progress.nodes[8].cleared)
+	assert_eq(r.wallet.shards,0)
+	assert_eq(r.field_statuses().size(),2)
+
+
+func test_chapel_revives_one_and_forge_only_spends_on_commit():
+	var r = _run()
+	var u: BattleUnit = r.party[1]
+	u.hp = 0
+	u.alive = false
+	assert_false(r.expedition.mend(r.party,r.wallet))
+	r.wallet.add(35)
+	assert_true(r.expedition.mend(r.party,r.wallet))
+	assert_true(u.alive)
+	assert_eq(u.hp,48)
+	assert_eq(r.wallet.shards,0)
+	var p: StageProgress = r.progress
+	p.at=FirstFloor.FORGE
+	p.lamp=1
+	assert_false(r.expedition.forge(p,u,0))
+	p.lamp=3
+	assert_false(r.expedition.forge(p,u,-1))
+	assert_eq(p.lamp,3)
+	assert_true(r.expedition.forge(p,u,0))
+	assert_eq(p.lamp,1)
 
 
 func test_empty_tile_dodges_and_an_occupant_can_intercept():
@@ -80,6 +165,12 @@ func test_boss_has_three_plans_and_upgrades_are_local():
 	var boss := s.battle.living(BattleTypes.Side.ENEMY)[0]
 	assert_true(boss.data.is_boss)
 	assert_eq(boss.intents.size(),3)
+	var marked := {}
+	for plan in boss.intents:
+		if plan.locked_cell != BattleTypes.NO_CELL:
+			assert_false(marked.has(plan.locked_cell))
+			marked[plan.locked_cell] = true
+	assert_gte(marked.size(),2)
 	assert_eq(s.battle.living(BattleTypes.Side.ENEMY).size(),3)
 	r.finish_run()
 	assert_true(r.is_active())
@@ -147,6 +238,6 @@ func test_new_art_grid():
 	for sheet in CrewArt.SHEETS.values():
 		assert_eq(sheet.get_height(),64)
 		assert_eq(sheet.get_width()%64,0)
-	for key in ["office","world","village","square","crew"]:
+	for key in ["office","decapolis","outskirts","village","square","crew"]:
 		var tex: Texture2D = load("res://Art/expedition/"+key+".png")
 		assert_eq(tex.get_size(),Vector2(640,360))

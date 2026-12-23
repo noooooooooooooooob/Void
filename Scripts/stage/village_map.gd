@@ -3,20 +3,19 @@ extends Control
 ## 상점·야영·이벤트는 칸을 소비하기 전까지 이 화면에서 처리한다.
 const UI = preload("res://Scripts/stage/expedition_ui.gd")
 const K := StageNode.Kind
-const ICON := ["◆","⚔","?","≈","✦","✚","⚔","♦","✧"]
-const SITE_COLORS := [UI.GOLD,UI.RED,UI.GOLD,Color("88d9ff"),Color("e7acff"),UI.JADE,UI.RED,Color("ccaeff"),UI.GOLD]
+const BOARD := preload("res://Scripts/stage/village_board.gd")
 const LOC := ["START","BATTLE","EVENT","SHOP","BOSS","REST","ELITE","CRYSTAL","LOOT"]
 const PAGE := Rect2(0,78,1488,837)
 var p: StageProgress
 var run: FirstFloor
 var body: Control
-var layer: Control
+var board: BOARD
+var wave := false
 var token: AnimatedSprite2D
 var route: Array[int] = []
 var focus := -1
 var busy := false
 var mode := "travel"
-var sites: Array[Button] = []
 var deck_user := 0
 var message := ""
 var info: Control
@@ -31,30 +30,21 @@ func _ready() -> void:
 	p = StageRun.progress
 	run = StageRun.expedition
 	UI.panel(self,Rect2(0,0,1920,1080),Color("100f1c"),Color("241d2e"))
-	var photo := UI.picture(self,preload("res://Art/expedition/village.png"),PAGE)
-	photo.modulate = Color(.84,.84,.93)
-	layer = Control.new()
-	UI.place(self,layer,Rect2(0,0,1920,1080))
-	layer.draw.connect(_roads)
+	board = BOARD.new()
+	UI.place(self,board,PAGE)
+	board.build(p,_title,select_site)
 	UI.label(self,tr("UI_HB_FLOOR"),Rect2(34,8,800,62),24,UI.GOLD)
 	UI.label(self,tr("UI_HB_BELL"),Rect2(1190,8,255,62),25,UI.PAPER,true)
-	for i in p.nodes.size():
-		var node := p.nodes[i]
-		var c := SITE_COLORS[node.kind] as Color
-		var b := UI.button(self,ICON[node.kind],Rect2(_point(i)-Vector2(31,31),Vector2(62,62)),select_site.bind(i),c,29)
-		b.tooltip_text = _title(i)
-		b.add_theme_stylebox_override("normal",UI.box(Color("161326f5"),c,3))
-		sites.append(b)
-		var l := UI.label(b,_title(i),Rect2(-71,65,204,33),17,c,true)
-		l.add_theme_stylebox_override("normal",UI.box(Color("100e1ce0"),Color("493649")))
 	var living := StageRun.living_party()
 	var lead: String = living[0].data.get_meta("skin") if living else "protagonist"
-	token = CrewArt.actor(self,lead,_point(p.at)-Vector2(0,24),2.)
+	token = CrewArt.actor(self,lead,_point(p.at)+Vector2(0,25),2.)
+	token.z_index = 3
 	body = Control.new()
 	UI.place(self,body,Rect2(0,0,1920,1080))
 	if p.can_purify():
 		var crystal := StageRun.EXPLORE.crystal_of(p.current().zone)
 		StageRun.purify()
+		wave = true
 		message = tr("UI_HB_ZONE") % crystal.loc_name()
 		UI.tone(self,880,.56)
 	if p.is_finished():
@@ -66,27 +56,18 @@ func _ready() -> void:
 
 func _point(i: int) -> Vector2:
 	var v := Vector2(p.nodes[i].cell)
-	return (PAGE.position + v * PAGE.size / Vector2(1672,941)).round()
+	return PAGE.position + v
 
 
 func _title(i: int) -> String:
 	var n := p.nodes[i]
+	if i == FirstFloor.VIGIL:
+		return tr("UI_HB_VIGIL")
+	if i == FirstFloor.FORGE:
+		return tr("UI_HB_FORGE")
 	if n.kind == K.CRYSTAL:
 		return StageRun.EXPLORE.crystal_of(n.zone).loc_name()
 	return tr("UI_HB_" + LOC[n.kind])
-
-
-func _roads() -> void:
-	for pair in FirstFloor.ROADS:
-		var a := _point(pair[0])
-		var b := _point(pair[1])
-		var clear := p.nodes[pair[0]].is_open() and p.nodes[pair[1]].is_open()
-		layer.draw_line(a,b,Color("100b24cd"),7,true)
-		layer.draw_dashed_line(a,b,UI.JADE if clear else Color("e7c990b0"),3,10,true)
-	var prev := p.at
-	for to in route:
-		layer.draw_line(_point(prev),_point(to),UI.GOLD,5,true)
-		prev = to
 
 
 func _select_default() -> void:
@@ -94,11 +75,23 @@ func _select_default() -> void:
 	route.clear()
 	if mode != "travel":
 		return
-	for i in p.current().links:
-		if not p.nodes[i].is_open() and (p.nodes[i].kind != K.BOSS or run.seals(p)>0):
+	# 정화로 옆 전투가 사라지면 이미 지나온 발판 너머의 새 목적지까지 제안한다.
+	var options := p.reachable()
+	var best := INF
+	for i in options:
+		var n := p.nodes[i]
+		if n.is_open() or (n.kind==K.BOSS and run.seals(p)==0):
+			continue
+		var path := p.route_to(i)
+		var distance := float(path.size())
+		for j in path:
+			distance += p.lamp_cost(j)
+		if n.kind==K.BOSS and p.current().kind==K.CRYSTAL:
+			distance = 0.
+		if distance<best:
+			best = distance
 			focus = i
-			route = p.route_to(i)
-			break
+			route = path
 
 
 ## 선택한 칸과 이동 경로를 표시한다. 진행 중인 선택은 다른 칸으로 건너뛰지 못한다.
@@ -108,6 +101,8 @@ func select_site(i: int) -> void:
 	message = ""
 	focus = i
 	route = p.route_to(i)
+	if p.nodes[i].kind == K.BOSS and run.seals(p) == 0:
+		route.clear()
 	_refresh()
 	UI.tone(self,493,.13)
 
@@ -116,7 +111,7 @@ func _refresh() -> void:
 	for child in body.get_children():
 		body.remove_child(child)
 		child.queue_free()
-	var kind := "rest" if mode == "upgrade" else mode
+	var kind := "rest" if mode == "upgrade" and p.at!=FirstFloor.FORGE else mode
 	if vista and kind != vista.kind:
 		vista.queue_free()
 		vista = null
@@ -128,18 +123,10 @@ func _refresh() -> void:
 		move_child(vista,body.get_index())
 		vista.modulate.a = 0.
 		create_tween().tween_property(vista,"modulate:a",1.,.25)
-	layer.queue_redraw()
-	for i in sites.size():
-		var n := p.nodes[i]
-		var button := sites[i]
-		button.disabled = busy or mode != "travel"
-		button.text = "✓" if n.cleared else ICON[n.kind]
-		button.modulate = Color.WHITE if i==focus or i==p.at or not p.route_to(i).is_empty() else Color(.77,.72,.86,.92)
-		var color: Color = UI.GOLD if i == focus else (UI.JADE if n.cleared else SITE_COLORS[n.kind])
-		var style := UI.box(Color("553243") if i == focus else Color("141126"),color,4 if i == focus else 2)
-		style.set_corner_radius_all(28)
-		button.add_theme_stylebox_override("normal",style)
-		button.add_theme_stylebox_override("disabled",style)
+	board.visible = vista == null
+	token.visible = board.visible
+	board.refresh(focus,route,not busy and mode=="travel",run.seals(p)>0,wave)
+	wave = false
 	# 하단 일행 패널. 실제 덱과 남은 체력을 확인할 수 있다.
 	for i in StageRun.party.size():
 		var u := StageRun.party[i]
@@ -161,9 +148,13 @@ func _refresh() -> void:
 	for i in StageRun.EXPLORE.crystals.size():
 		var c := StageRun.EXPLORE.crystals[i]
 		var done := p.is_purified(c.zone)
-		var label := UI.label(info,("✓  " if done else "◆  ")+c.loc_name(),Rect2(25,165+i*40,357,36),17,UI.JADE if done else UI.GOLD)
-		label.tooltip_text = c.loc_effect()
-		label.mouse_filter = MOUSE_FILTER_PASS
+		var effect := tr("UI_HB_CLEAN") if done else tr(["UI_HB_IRON","UI_HB_MUTE","UI_HB_WRATH"][i])
+		var label := UI.label(info,("✓  " if done else "◆  ")+c.loc_name(),Rect2(25,165+i*40,192,36),17,UI.JADE if done else BOARD.SEAL_COLORS[c.zone])
+		var value := UI.label(info,effect,Rect2(204,165+i*40,184,36),16,UI.JADE if done else UI.PAPER)
+		value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		for part in [label,value]:
+			part.tooltip_text = c.loc_effect() if not done else tr("UI_HB_CLEAN")
+			part.mouse_filter = MOUSE_FILTER_PASS
 	var text := tr("UI_HB_GOAL") if run.seals(p)==0 else tr("UI_HB_OPEN")
 	_para(tr("UI_HB_PAYINFO") if mode == "clear" else text,294,98,17)
 	UI.panel(info,Rect2(23,396,369,2),UI.RIM,UI.RIM)
@@ -177,10 +168,7 @@ func _refresh() -> void:
 		_action(tr("UI_HB_HEAL"),630,_heal)
 		_action(tr("UI_HB_TEMPER"),700,_options.bind("upgrade"),UI.JADE)
 	elif mode == "event":
-		_head(tr("UI_HB_EVENT"))
-		_para(tr("UI_HB_BEAST"),492,130)
-		_action(tr("UI_HB_SEARCH"),654,_event.bind(true),UI.RED)
-		_action(tr("UI_HB_DETOUR"),726,_event.bind(false),UI.JADE)
+		_event_panel()
 	elif mode in ["upgrade","deck"]:
 		_deck()
 	elif mode == "bag":
@@ -225,13 +213,16 @@ func _travel_panel() -> void:
 		match n.kind:
 			K.BOSS: hint = "LOCK" if locked else "VSBOSS"
 			K.SHOP: hint = "PONDHINT"
-			K.EVENT: hint = "BEAST"
+			K.EVENT: hint = _event_hint(focus)
+			K.ELITE: hint = "ELITE_NOTE"
 			K.REST: hint = "RESTNOTE"
-			K.LOOT: hint = "LOOTHELP"
+			K.LOOT: hint = "CACHE_NOTE"
 			_: hint = "VS"
 	var desc := tr("UI_HB_"+hint)
 	if n.kind == K.CRYSTAL and not n.cleared:
-		desc = StageRun.EXPLORE.crystal_of(n.zone).loc_effect()
+		var remaining := p.battles_left(n.zone)
+		var result := tr("UI_HB_BREAK") % remaining if remaining>0 else tr("UI_HB_CLEAR_ZONE")
+		desc = StageRun.EXPLORE.crystal_of(n.zone).loc_effect() + "\n" + result
 	_para(desc,481,132)
 	var cost := 0
 	for i in route:
@@ -239,10 +230,19 @@ func _travel_panel() -> void:
 	var caption := tr("UI_HB_DONE") if focus == p.at else tr("UI_HB_BLOCKED")
 	if not route.is_empty():
 		caption = tr("UI_HB_ROUTE").format({"steps":route.size(),"cost":mini(cost,p.lamp),"risk":maxi(0,cost-p.lamp)})
-	_para(caption,622,52,17,UI.RED if cost>p.lamp else UI.JADE)
+	if locked:
+		caption = tr("UI_HB_SEALED")
+	_para(caption,622,52,17,UI.RED if cost>p.lamp or locked else UI.JADE)
 	var go := _action(tr("UI_HB_FIGHT" if n.is_battle() and not n.cleared else "UI_HB_WALK"),699,travel,UI.JADE,65)
 	go.disabled = busy or route.is_empty() or locked
-	_para(tr("UI_HB_OVER"),787,88,16,UI.DIM)
+	var extra := tr("UI_HB_OVER")
+	if not n.cleared and n.is_battle():
+		extra = tr("UI_HB_PRIZE") % run.encounter_at(focus,p).shard_reward
+		if n.kind==K.BOSS:
+			extra = tr("UI_HB_PAY") % (180+run.seals(p)*30)
+	if cost>p.lamp:
+		extra = tr("UI_HB_OVER")
+	_para(extra,787,88,16,UI.DIM)
 	var bag := UI.button(info,tr("UI_HB_BAG") % StageRun.inventory.items.size(),Rect2(24,966,190,54),_options.bind("bag"))
 	bag.disabled = busy
 	UI.button(info,tr("UI_HB_LEAVE"),Rect2(225,966,168,54),_options.bind("abort"),UI.RED,17).disabled = busy
@@ -261,7 +261,7 @@ func travel() -> void:
 		p.step(i)
 		token.flip_h = token.position.x > _point(i).x
 		var walk := create_tween()
-		walk.tween_property(token,"position",_point(i)-Vector2(0,24),.26).set_trans(Tween.TRANS_SINE)
+		walk.tween_property(token,"position",_point(i)+Vector2(0,25),.26).set_trans(Tween.TRANS_SINE)
 		await walk.finished
 		UI.tone(self,440,.11)
 	var n := p.current()
@@ -301,6 +301,43 @@ func _complete(note: String) -> void:
 	_select_default()
 	_refresh()
 	UI.tone(self,739,.34)
+
+
+func _event_hint(index: int) -> String:
+	match index:
+		FirstFloor.VIGIL: return "VIGIL_NOTE"
+		FirstFloor.FORGE: return "FORGE_NOTE"
+	return "BEAST"
+
+
+# 예배당·대장간·무너진 돌담은 각각 다른 자원을 주고받는다.
+func _event_panel() -> void:
+	_head(_title(p.at))
+	_para(tr("UI_HB_"+_event_hint(p.at)),483,150)
+	if p.at == FirstFloor.VIGIL:
+		var u := run.patient(StageRun.party)
+		var name_text := u.data.loc_name() if u else tr("UI_HB_HEALTHY")
+		var heal := _action(tr("UI_HB_MEND") % name_text,654,_mend,UI.JADE)
+		heal.disabled = not u or not StageRun.wallet.can_pay(FirstFloor.VIGIL_COST)
+	elif p.at == FirstFloor.FORGE:
+		var forge := _action(tr("UI_HB_FORGE_SP"),654,_options.bind("upgrade"))
+		forge.disabled = p.lamp < FirstFloor.FORGE_COST
+		_action(tr("UI_HB_GIFT"),726,_gift,UI.JADE).disabled = StageRun.inventory.is_full()
+		_action(tr("UI_HB_PASS"),798,_complete.bind(""))
+		return
+	else:
+		_action(tr("UI_HB_SEARCH"),654,_event.bind(true),UI.RED)
+	_action(tr("UI_HB_DETOUR"),726,_event.bind(false),UI.JADE)
+
+
+func _mend() -> void:
+	if mode=="event" and p.at==FirstFloor.VIGIL and run.mend(StageRun.party,StageRun.wallet):
+		_complete(tr("UI_HB_MENDED"))
+
+
+func _gift() -> void:
+	if mode=="event" and p.at==FirstFloor.FORGE and StageRun.inventory.add(FirstFloor.SHIELD):
+		_complete(FirstFloor.SHIELD.loc_name())
 
 
 func _event(search: bool) -> void:
@@ -344,7 +381,7 @@ func _deck() -> void:
 		b.custom_minimum_size = Vector2(337,44)
 		b.tooltip_text = card.loc_description()
 		b.disabled = not upgrade or card.sp<=0 or not u.alive or card.has_meta("tempered")
-	_action(tr("UI_HB_BACK"),963,_options.bind("rest" if upgrade else "travel"))
+	_action(tr("UI_HB_BACK"),963,_options.bind(_upgrade_back() if upgrade else "travel"))
 
 
 func _switch(i: int) -> void:
@@ -352,9 +389,16 @@ func _switch(i: int) -> void:
 	_refresh()
 
 
+func _upgrade_back() -> String:
+	return "event" if p.at == FirstFloor.FORGE else "rest"
+
+
 func _temper(i: int) -> void:
+	if mode!="upgrade":
+		return
 	var u := StageRun.party[deck_user]
-	if mode == "upgrade" and run.temper(u,i):
+	var done := run.forge(p,u,i) if p.at==FirstFloor.FORGE else run.temper(u,i)
+	if done:
 		_complete(tr("UI_HB_POWER") % u.run_deck[i].loc_name())
 
 
@@ -432,7 +476,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if mode in ["bag","deck","abort"]:
 			_options("travel")
 		elif mode == "upgrade":
-			_options("rest")
+			_options(_upgrade_back())
 	elif mode == "travel":
 		if event.keycode in [KEY_LEFT,KEY_RIGHT]:
 			var choices := p.reachable()

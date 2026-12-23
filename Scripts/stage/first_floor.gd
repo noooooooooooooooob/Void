@@ -17,14 +17,27 @@ const CREW := [
 const FORMATION := [Vector2i(3,1), Vector2i(3,0), Vector2i(1,1), Vector2i(3,2)]
 const NAMES := [["주인공","Recruit"],["캐스퍼 홀트","Casper Holt"],["웨스 브랜트","Wes Brandt"],["이네스 할버","Ines Halver"]]
 const KEYS := ["protagonist","kasper_holt","wes_brandt","ines_halver"]
-# 드라이브 시안의 남문과 종탑, 세 결정을 기준으로 연못과 야영지를 잇는다.
+# 남문에서 시작해 서쪽의 회복, 동쪽의 장비, 북쪽의 침묵 해제 중 고른다.
+# 수치는 1488×837 탐사 패널 안의 중심점이다. 길은 비어 있는 곳을 가로지른다.
 const SITES := [
-	[835,877,K.START,"south"],[835,748,K.BATTLE,"south"],[568,635,K.EVENT,"west"],
-	[843,596,K.LOOT,"south"],[1090,631,K.SHOP,"east"],[411,494,K.CRYSTAL,"west"],
-	[627,401,K.REST,"west"],[859,411,K.BOSS,"core"],[1097,409,K.ELITE,"east"],
-	[1298,504,K.CRYSTAL,"east"],[440,262,K.LOOT,"west"],[674,214,K.BATTLE,"north"],
-	[1032,211,K.CRYSTAL,"north"],[1264,276,K.REST,"east"],[868,112,K.SHOP,"north"]]
-const ROADS := [[0,1],[1,2],[1,3],[1,4],[2,5],[2,6],[2,3],[3,4],[3,6],[3,8],[4,8],[4,9],[5,6],[5,10],[6,7],[6,11],[7,8],[8,9],[8,12],[9,13],[10,11],[11,14],[12,14],[12,13],[12,7]]
+	[744,747,K.START,"south"], [744,578,K.BATTLE,"south"],
+	[333,585,K.EVENT,"west"], [1010,420,K.LOOT,"east"], [1155,585,K.SHOP,"east"],
+	[154,415,K.CRYSTAL,"west"], [478,420,K.REST,"west"], [744,380,K.BOSS,"core"],
+	[1334,226,K.ELITE,"east"], [1334,415,K.CRYSTAL,"east"], [332,75,K.EVENT,"north"],
+	[154,226,K.BATTLE,"west"], [744,92,K.CRYSTAL,"north"], [992,228,K.REST,"north"],
+	[1156,75,K.SHOP,"north"], [496,228,K.EVENT,"north"]]
+const ROADS := [
+	[0,1],[1,2],[1,4],[1,3],
+	[2,5],[2,6],[5,6],[5,11],[6,15],[6,7],[11,10],[11,15],[10,12],[15,12],
+	[4,9],[4,3],[9,3],[9,8],[3,8],[3,7],[3,13],[8,14],[8,13],[14,12],[13,12],
+	[12,7]]
+const LAMP := 7
+const RECOVER_LIGHT := 1
+const VIGIL := 10
+const FORGE := 15
+const VIGIL_COST := 35
+const FORGE_COST := 2
+const SHIELD := preload("res://items/consumables/쉴드 포션.tres")
 var tutorial := false
 var fights := 0
 var dodges := 0
@@ -54,7 +67,8 @@ static func contract() -> RequestData:
 	r.rank_loc = {"ko":"첫 원정  /  4인", "en":"First expedition  /  4 crew"}
 	r.enemies_loc = {"ko":"공허 사냥개 · 균열의 감시자", "en":"Void hounds · Rift watcher"}
 	r.reward_text_loc = {"ko":"결정 정화 · 공허핵 회수", "en":"Purify a crystal and retrieve the core"}
-	r.map_position = Vector2(.58,.32)
+	r.outskirts = true
+	r.map_position = Vector2(.505,.245)
 	r.background = load("res://Scenes/backgrounds/village_square.tscn")
 	return r
 
@@ -80,12 +94,11 @@ func begin(team: Array[BattleUnit], seed_in: int) -> StageProgress:
 	for site in SITES:
 		var n := StageNode.new(site[2],Vector2i(site[0],site[1]))
 		n.zone = site[3]
-		n.gives_lamp = nodes.size() == 10
 		nodes.append(n)
 	for edge in ROADS:
 		nodes[edge[0]].links.append(edge[1])
 		nodes[edge[1]].links.append(edge[0])
-	var progress := StageProgress.new(nodes, 8)
+	var progress := StageProgress.new(nodes, LAMP)
 	progress.charted = true
 	progress.step(1)
 	progress.enter()
@@ -108,28 +121,35 @@ static func special(i: int) -> CardData:
 
 ## 일반·정예·결정·핵 전투에 서로 다른 적과 행동 횟수, 보상을 준다.
 func encounter(p: StageProgress) -> BattleData:
-	if battles.has(p.at):
-		return battles[p.at]
+	return encounter_at(p.at,p)
+
+
+## 경로 선택 단계에서도 실제 전투와 같은 보상을 미리 읽을 수 있다.
+func encounter_at(at: int,p: StageProgress) -> BattleData:
+	if battles.has(at):
+		return battles[at]
 	var b := BattleData.new()
-	var kind := p.current().kind
-	var opening := p.at == 1
+	var kind := p.nodes[at].kind
+	var opening := at == 1
 	b.shard_reward = 55 if opening else (100 if kind == K.BOSS else 45)
+	if kind == K.ELITE:
+		b.shard_reward = 80
 	match kind:
 		K.BOSS:
-			_enemy(b,Vector2i(2,1),235,19,3,true)
+			_enemy(b,Vector2i(2,1),328,24,3,true)
 			for row in [0,2]:
-				_enemy(b,Vector2i(3,row),46,13,1)
+				_enemy(b,Vector2i(3,row),68,18,1)
 		K.CRYSTAL:
-			var row: int = {"west":0,"north":1,"east":2}[p.current().zone]
-			_enemy(b,Vector2i(3,row),104,14,2)
-			_enemy(b,Vector2i(2,(row+1)%3),59,12,1)
+			var row: int = {"west":0,"north":1,"east":2}[p.nodes[at].zone]
+			_enemy(b,Vector2i(3,row),151,19,2)
+			_enemy(b,Vector2i(2,(row+1)%3),81,16,1)
 		K.ELITE:
 			for row in 3:
-				_enemy(b,Vector2i(3,row),62,16,1)
+				_enemy(b,Vector2i(3,row),84,18,1)
 		_:
 			_enemy(b,Vector2i(3,1),62,12,1)
 			_enemy(b,Vector2i(2,0 if opening else 2),42 if opening else 68,11,1)
-	battles[p.at] = b
+	battles[at] = b
 	return b
 
 
@@ -175,6 +195,39 @@ func temper(u: BattleUnit, index: int) -> bool:
 		improved.name_loc[locale] += " +"
 	u.run_deck[index] = improved
 	upgraded += 1
+	return true
+
+
+## 예배당에서 가장 위급한 대원을 고른다. 전투 불능을 먼저 치료한다.
+func patient(team: Array[BattleUnit]) -> BattleUnit:
+	var ratio := 1.
+	var target: BattleUnit
+	for u in team:
+		if not u.alive:
+			return u
+		var fraction := float(u.hp) / u.get_stat(BattleTypes.Stat.HP)
+		if fraction < ratio:
+			ratio = fraction
+			target = u
+	return target
+
+
+## 공허석 35개로 한 명을 최대 체력의 50%만큼 치료한다. 쓰러진 대원도 복귀한다.
+func mend(team: Array[BattleUnit], wallet: Wallet) -> bool:
+	var u := patient(team)
+	if not u or not wallet.pay(VIGIL_COST):
+		return false
+	spent += VIGIL_COST
+	u.alive = true
+	u.hp += ceili(u.get_stat(BattleTypes.Stat.HP)*.5)
+	return true
+
+
+## 대장간에서 카드를 확정할 때만 등불을 소모한다.
+func forge(p: StageProgress, u: BattleUnit, index: int) -> bool:
+	if p.at != FORGE or p.lamp < FORGE_COST or not temper(u,index):
+		return false
+	p.lamp -= FORGE_COST
 	return true
 
 

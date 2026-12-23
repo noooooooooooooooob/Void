@@ -44,7 +44,7 @@ background = ExtResource("1_jhxca")
 battle = ExtResource("2_wcar1")
 boss_battle = ExtResource("3_rp8r0")
 party = Array[ExtResource("4_edbc3")]([SubResource("Resource_r5xek"), SubResource("Resource_opc7y")])
-map_position = Vector2(0.7, 0.44)
+map_position = Vector2(0.5, 0.48)
 locked = true
 unlock_hint_loc = Dictionary[String, String]({
 "ko": "3장 완료 후 해금"

@@ -64,10 +64,10 @@ static func button(parent: Node,text: String,r: Rect2,action: Callable,accent :=
 	return b
 
 
-## 사무소 벽과 의뢰 지도에서 동일한 드라이브 원화 world_map_golden_01의 정사각 도판을 쓴다.
-static func chart() -> AtlasTexture:
+## 수도와 근교의 축척이 다르다. 640×360 안의 360×360 도판만 표시한다.
+static func chart(outskirts := false) -> AtlasTexture:
 	var plate := AtlasTexture.new()
-	plate.atlas = preload("res://Art/expedition/world.png")
+	plate.atlas = load("res://Art/expedition/outskirts.png" if outskirts else "res://Art/expedition/decapolis.png")
 	plate.region = Rect2(140,0,360,360)
 	plate.filter_clip = true
 	return plate

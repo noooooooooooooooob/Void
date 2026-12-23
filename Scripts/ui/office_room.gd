@@ -45,13 +45,11 @@ func _ready() -> void:
 	_floor.hide()
 	var room := ExpeditionUI.picture(_world,preload("res://Art/expedition/office.png"),Rect2(-256,-28,1920,1080))
 	_world.move_child(room,0)
-	# 벽에 그려진 임시 지도를 금박 목재 액자와 실제 프로젝트 세계 지도로 가린다.
+	# 벽에는 수도와 성 밖 지도를 나란히 걸어 의뢰 패널과 축척을 맞춘다.
 	var frame := ExpeditionUI.panel(room,Rect2(395,51,356,199),Color("351d22"),Color("a06a34"))
 	frame.add_theme_stylebox_override("panel",ExpeditionUI.box(Color("321927"),Color("bd853f"),5))
-	ExpeditionUI.picture(frame,ExpeditionUI.chart(),Rect2(84,6,187,187))
-	for px in [12,279]:
-		ExpeditionUI.panel(frame,Rect2(px,13,65,173),Color("49222a"),Color("99572f"))
-		ExpeditionUI.label(frame,"✦",Rect2(px,48,65,90),36,ExpeditionUI.GOLD,true)
+	for side in 2:
+		ExpeditionUI.picture(frame,ExpeditionUI.chart(side==1),Rect2(11+170*side,17,164,164))
 	for prop in props():
 		prop.color = Color.TRANSPARENT
 		prop.depth = 0

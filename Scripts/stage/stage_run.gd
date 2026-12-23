@@ -166,7 +166,8 @@ func pick_loot() -> bool:
 
 ## 지금 칸의 결정을 정화한다 (수호자를 이긴 뒤에만)
 func purify() -> void:
-	progress.purify(EXPLORE.purify_lamp)
+	# 짧은 폐촌 원정의 정화 보상은 한 칸이다. 정화 구역 무료 이동은 유지한다.
+	progress.purify(FirstFloor.RECOVER_LIGHT if expedition else EXPLORE.purify_lamp)
 
 
 ## 이벤트 첫째 선택지: 살아 있는 전원이 HP 를 잃고(1 은 남는다) 공허 조각을 얻는다

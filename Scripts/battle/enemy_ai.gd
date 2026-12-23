@@ -63,9 +63,22 @@ func make_intents(u: BattleUnit) -> void:
 			t = battle.enemies_of(u)[0]
 		var plan := EnemyIntent.new(c, t)
 		if battle.lock_strikes and t and c.area.is_empty() and EnemyIntent.kind_of(c) == EnemyIntent.Kind.ATTACK:
+			# 감시자의 연속 사격은 가능한 한 다른 칸에 예고한다. 도발·은신 후보는 지킨다.
+			if u.data.is_boss and _aimed(u,t.cell):
+				for candidate in battle.ranged_candidates(t.side):
+					if not _aimed(u,candidate.cell):
+						t = candidate
+						break
 			plan.locked_cell = t.cell
 			plan.target = null
 		u.intents.append(plan)
+
+
+func _aimed(u: BattleUnit, cell: Vector2i) -> bool:
+	for plan in u.intents:
+		if plan.locked_cell == cell:
+			return true
+	return false
 
 
 ## 적 u 의 원거리 공격 대상: 상대 편(플레이어 쪽) 살아 있는 유닛 중 어그로 비율로 가중 랜덤.

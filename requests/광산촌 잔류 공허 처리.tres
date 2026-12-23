@@ -67,4 +67,5 @@ background = ExtResource("1_xlqy0")
 battle = ExtResource("2_g5bw0")
 boss_battle = ExtResource("3_57mnm")
 party = Array[ExtResource("4_c4lsv")]([SubResource("Resource_5xex8"), SubResource("Resource_oycby"), SubResource("Resource_bksoq"), SubResource("Resource_4frs0")])
-map_position = Vector2(0.32, 0.55)
+map_position = Vector2(0.85, 0.57)
+outskirts = true
