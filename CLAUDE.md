@@ -243,6 +243,7 @@ res://
 - **석등 바닥 빛·일렁임** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-lantern-floor-light-design.md`): 부품 `lantern_light.tscn`(`MoodLight`) 의 자식 `FloorLight` 가 발밑 바닥을 비춘다 — `floor_strength`(산 신사 1.6)·`floor_offset`·`floor_size`, 일렁임 `flicker`(산 신사 0.12 — 둘 다 사용자 결정: 은은하게·살짝). 부품 기본값은 둘 다 0(없음)이라 다른 배경에서는 켜야 나온다
 - **석등 유닛 그림자** (2026-12-24, 설계 `docs/superpowers/specs/2026-12-24-lantern-shadow-design.md`): 밤에 `MoodLight.unit_shadow`(산 신사 0.7 — 사용자 결정, 부품 기본 0)가 켜진 석등마다 유닛 그림자 `LanternShadow` 하나 (유닛 박스·연출 Actor, 최대 2개). 앞 전경 가지는 해 보고 뺌 (사용자 결정)
 - **빗소리·천둥소리** (2026-12-24, 설계 `docs/superpowers/specs/2026-12-24-weather-sound-design.md`): `Rain/Sound`(`sound_volume`)·`Lightning/Thunder`(`thunder_volume`), 설정의 효과음 음량을 따름. 파일은 `Audio/weather/` (합성: `Art_src/audio/make_weather_sounds.py`)
+- **폭포 흐름** (2026-12-24, 설계 `docs/superpowers/specs/2026-12-24-waterfall-design.md`): 산 신사 `Peaks` 재질의 `fall_strength`(0.45 — 사용자 결정)·`fall_speed`·`fall_map`. 먼 산 그림을 바꾸면 `Art_src/backgrounds/mountain_shrine/make_waterfall_mask.py` 를 다시 돌릴 것
 - **밤 웅덩이의 밝은 빛 누르기** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-22-wet-floor-reflection-design.md` 끝): `WetFloor.glare_cut`(산 신사 0.88 — 사용자 결정)·`glare_from` — 석등이 비친 웅덩이가 스스로 빛나는 것처럼 보이지 않게, 밤에만 걸린다 (낮에 걸면 비친 하늘이 어두워짐)
 - 픽셀 아트는 쓰는 노드의 Texture Filter 를 Nearest 로 (프로젝트 기본은 일러스트용 Linear 유지)
 - 폴더는 필요할 때 만든다. 미리 다 만들지 않는다
