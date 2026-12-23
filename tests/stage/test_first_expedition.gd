@@ -235,7 +235,7 @@ func test_one_floor_through_to_payment():
 
 
 func test_new_art_grid():
-	for sheet in CrewArt.SHEETS.values():
+	for sheet in CrewArt.ENEMY_SHEETS.values():
 		assert_eq(sheet.get_height(),64)
 		assert_eq(sheet.get_width()%64,0)
 	for key in ["office","decapolis","outskirts","village","square","crew"]:

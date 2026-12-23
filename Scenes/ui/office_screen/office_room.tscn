@@ -274,10 +274,10 @@ autowrap_mode = 3
 unique_name_in_owner = true
 texture_filter = 1
 position = Vector2(704, 883)
-scale = Vector2(2, 2)
+scale = Vector2(3, 3)
 sprite_frames = ExtResource("4_yfcoj")
 animation = &"idle"
-offset = Vector2(0, -64)
+offset = Vector2(0, -32)
 
 [node name="Shadow" type="Sprite2D" parent="World/Hero" unique_id=1699384978]
 show_behind_parent = true

@@ -314,11 +314,11 @@ bubble_offset = Vector2(0, -340)
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Actors/Holt" unique_id=95841821]
 texture_filter = 1
-scale = Vector2(3, 3)
+scale = Vector2(6, 6)
 sprite_frames = ExtResource("5_26sla")
 animation = &"idle"
 autoplay = "idle"
-offset = Vector2(0, -64)
+offset = Vector2(0, -32)
 
 [node name="Brandt" type="Node2D" parent="Actors" unique_id=1146328967]
 position = Vector2(1300, 960)
@@ -328,11 +328,11 @@ bubble_offset = Vector2(0, -330)
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Actors/Brandt" unique_id=1722851537]
 texture_filter = 1
-scale = Vector2(3, 3)
+scale = Vector2(6, 6)
 sprite_frames = ExtResource("6_05uxm")
 animation = &"idle"
 autoplay = "idle"
-offset = Vector2(0, -64)
+offset = Vector2(0, -32)
 
 [node name="Ines" type="Node2D" parent="Actors" unique_id=1628734830]
 position = Vector2(1580, 960)
@@ -342,11 +342,11 @@ bubble_offset = Vector2(0, -330)
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Actors/Ines" unique_id=1382788192]
 texture_filter = 1
-scale = Vector2(3, 3)
+scale = Vector2(6, 6)
 sprite_frames = ExtResource("7_w7paj")
 animation = &"idle"
 autoplay = "idle"
-offset = Vector2(0, -64)
+offset = Vector2(0, -32)
 
 [node name="Hero" type="Node2D" parent="Actors" unique_id=1101882289]
 position = Vector2(900, 960)
@@ -356,11 +356,11 @@ bubble_offset = Vector2(0, -340)
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Actors/Hero" unique_id=1871405064]
 texture_filter = 1
-scale = Vector2(3, 3)
+scale = Vector2(6, 6)
 sprite_frames = ExtResource("8_qvr4e")
 animation = &"idle"
 autoplay = "idle"
-offset = Vector2(0, -64)
+offset = Vector2(0, -32)
 
 [node name="BubbleLayer" type="CanvasLayer" parent="." unique_id=1728922667]
 unique_name_in_owner = true

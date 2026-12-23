@@ -3,7 +3,8 @@ extends "res://Scripts/ui/garden_style.gd"
 
 func setup(screen: Control) -> void:
 	super.setup(screen)
-	for key in CrewArt.SHEETS:
+	_frames.merge(CrewArt.CREW_FRAMES, true)
+	for key in CrewArt.ENEMY_SHEETS:
 		_frames[key] = CrewArt.frames(key)
 
 

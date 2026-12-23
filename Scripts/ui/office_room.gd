@@ -61,10 +61,6 @@ func _ready() -> void:
 			var tag := ExpeditionUI.button(prop,tr(prop.name_key),Rect2(at-Vector2(82,18),Vector2(164,36)),_use_prop.bind(prop),ExpeditionUI.PAPER,17)
 			tag.add_theme_stylebox_override("normal",ExpeditionUI.box(Color("26131cdc"),Color("96673a"),2))
 			tag.focus_mode = Control.FOCUS_NONE
-	_hero.sprite_frames = CrewArt.frames("protagonist")
-	_hero.scale = Vector2(3,3)
-	_hero.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_hero.offset.y = -32
 	for key in STAFF:
 		var grid: Vector2i = STAFF[key]
 		var npc := CrewArt.actor(_world,key,_foot(grid))

@@ -1,22 +1,24 @@
 class_name CrewArt
 extends RefCounted
 ## 사무소·지도·전투가 같은 64픽셀 그림을 쓴다. 그림의 발밑 가운데가 위치 기준이다.
-const SHEETS := {
-	"protagonist": preload("res://Art/expedition/hero.png"),
-	"kasper_holt": preload("res://Art/expedition/holt.png"),
-	"wes_brandt": preload("res://Art/expedition/wes.png"),
-	"ines_halver": preload("res://Art/expedition/ines.png"),
+const CREW_FRAMES := {
+	"protagonist": preload("res://entities/units/protagonist_frames.tres"),
+	"kasper_holt": preload("res://entities/units/kasper_holt_frames.tres"),
+	"wes_brandt": preload("res://entities/units/wes_brandt_frames.tres"),
+	"ines_halver": preload("res://entities/units/ines_halver_frames.tres")
+}
+const ENEMY_SHEETS := {
 	"void_hound": preload("res://Art/expedition/void_hound.png"),
 	"rift_watcher": preload("res://Art/expedition/rift_watcher.png")
 }
 
 static func frames(key: String) -> SpriteFrames:
-	var sheet: Texture2D = SHEETS[key]
+	if CREW_FRAMES.has(key):
+		return CREW_FRAMES[key]
+	var sheet: Texture2D = ENEMY_SHEETS[key]
 	var f := SpriteFrames.new()
 	f.remove_animation(&"default")
-	var clips := {&"idle":[0,1,2,3],&"attack":[5,6,6,0],&"hit":[4,1]}
-	if sheet.get_width() == 192:
-		clips = {&"idle":[0],&"attack":[1,1,0],&"hit":[2,0]}
+	var clips := {&"idle":[0],&"attack":[1,1,0],&"hit":[2,0]}
 	for anim in clips:
 		f.add_animation(anim)
 		f.set_animation_loop(anim,anim == &"idle")

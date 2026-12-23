@@ -805,28 +805,14 @@ func _on_step_results(step: PerformanceStep) -> void:
 		var to: String = (" → " + step.target.data.loc_name()) if step.target and step.target != step.actor else ""
 		_add_log("%s: %s%s" % [step.actor.data.loc_name(), step.card.loc_name(), to])
 		var token: UnitToken = _tokens.get(step.actor)
-		var totals := step.damage_totals()
 		var has_perf := PerformanceQueue.scene_of(step) != null
-		if not has_perf:
-			if token:
-				token.play_card_animation(step.card)
-			# 연출 씬이 없으면 hit 키도 없으므로, 피해를 받은 유닛의 맞는 동작을 여기서 튼다 (2026-11-25).
-			# 쓴 유닛 자신은 빼서 공격 동작을 끊지 않는다
-			for u in totals:
-				var hit_token: UnitToken = _tokens.get(u)
-				if hit_token and u != step.actor:
-					hit_token.play_hit()
-					if _danger_hint:
-						_flash(hit_token.sprite(),flash_color,.09)
-						Shaker.shake(hit_token.sprite(),5.,.13,_fx_rng)
-						_shake_screen(3.5,.1)
-			if _danger_hint:
-				ExpeditionUI.tone(self,139 if not totals.is_empty() else 392,.18)
-		var crits := step.crit_targets()
-		for u in totals:
-			var crit := crits.has(u)
-			_pop(u, str(totals[u]), damage_color,
-				number_scale(totals[u], u.get_stat(BattleTypes.Stat.HP), crit))
+		if not has_perf and token:
+			token.play_card_animation(step.card)
+		# 판정과 상태 갱신은 즉시 처리하고, 타격 표시만 무기가 닿는 장에 맞춘다.
+		if not has_perf and token and step.card.animation == &"attack":
+			token.on_attack_contact(_show_card_impact.bind(step, false))
+		else:
+			_show_card_impact(step, has_perf)
 		# 연출이 있는 카드만: 쓰러뜨림·치명타는 결과가 보이는 순간 한 번 더 강조 (설계 5-1 의 6·7)
 		if has_perf:
 			_emphasize(step)
@@ -842,6 +828,28 @@ func _on_step_results(step: PerformanceStep) -> void:
 		_place_token(t, u.side, step.state[u].cell)
 		if _rows.has(u):
 			_rows[u].show_state(step.state[u])
+
+
+func _show_card_impact(step: PerformanceStep, has_perf: bool) -> void:
+	var totals := step.damage_totals()
+	if not has_perf:
+		# 연출 씬이 없으면 hit 키도 없으므로, 피해를 받은 유닛의 맞는 동작을 여기서 튼다 (2026-11-25).
+		# 쓴 유닛 자신은 빼서 공격 동작을 끊지 않는다
+		for u in totals:
+			var hit_token: UnitToken = _tokens.get(u)
+			if hit_token and u != step.actor:
+				hit_token.play_hit()
+				if _danger_hint:
+					_flash(hit_token.sprite(),flash_color,.09)
+					Shaker.shake(hit_token.sprite(),5.,.13,_fx_rng)
+					_shake_screen(3.5,.1)
+		if _danger_hint:
+			ExpeditionUI.tone(self,139 if not totals.is_empty() else 392,.18)
+	var crits := step.crit_targets()
+	for u in totals:
+		var crit := crits.has(u)
+		_pop(u, str(totals[u]), damage_color,
+			number_scale(totals[u], u.get_stat(BattleTypes.Stat.HP), crit))
 
 
 ## 연출의 hit 키: 대상들의 맞는 반응 (설계 5장 — 캐릭터 그림·화면 흔들림, 피격 이펙트, 효과음).
