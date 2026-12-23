@@ -236,7 +236,7 @@ func patient(team: Array[BattleUnit]) -> BattleUnit:
 	return target
 
 
-## 공허석 35개로 한 명을 최대 체력의 50%만큼 치료한다. 쓰러진 대원도 복귀한다.
+## 공허 조각 35개로 한 명을 최대 체력의 50%만큼 치료한다. 쓰러진 대원도 복귀한다.
 func mend(team: Array[BattleUnit], wallet: Wallet) -> bool:
 	var u := patient(team)
 	if not u or not wallet.pay(VIGIL_COST):
