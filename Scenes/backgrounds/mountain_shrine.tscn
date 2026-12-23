@@ -427,6 +427,7 @@ height = 100.0
 halo_size = 1.9
 flicker = 0.12
 floor_strength = 1.6
+unit_shadow = 0.7
 
 [node name="LanternLightRight" parent="Terrace" unique_id=746098261 instance=ExtResource("16_pfkmm")]
 position = Vector2(1800, 456)
@@ -436,6 +437,7 @@ height = 100.0
 halo_size = 1.9
 flicker = 0.12
 floor_strength = 1.6
+unit_shadow = 0.7
 
 [node name="Emission" type="TextureRect" parent="Terrace" unique_id=882068730]
 self_modulate = Color(1.5, 1.5, 1.5, 1)

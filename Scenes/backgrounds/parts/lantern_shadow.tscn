@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://q3m7kpwrxknk"]
+
+[ext_resource type="Shader" uid="uid://ce4vqecx5g3dn" path="res://Scenes/backgrounds/parts/ground_shadow.gdshader" id="1_2ru60"]
+[ext_resource type="Script" uid="uid://c2qfk1qaqr43e" path="res://Scripts/backgrounds/lantern_shadow.gd" id="2_mqsu2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2ru60"]
+shader = ExtResource("1_2ru60")
+
+[node name="LanternShadow" type="Sprite2D" unique_id=642953385 groups=["mood_shadow"]]
+show_behind_parent = true
+light_mask = 0
+material = SubResource("ShaderMaterial_2ru60")
+script = ExtResource("2_mqsu2")

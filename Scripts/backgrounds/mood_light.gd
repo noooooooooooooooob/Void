@@ -53,6 +53,15 @@ extends PointLight2D
 		floor_size = v
 		_apply()
 
+@export_group("유닛 그림자")
+## 밤에 이 빛이 만드는 유닛 그림자의 진하기 (바로 옆일 때, 0 = 없음). 멀수록 옅어진다 (LanternShadow)
+@export_range(0.0, 1.0, 0.01) var unit_shadow := 0.0
+## 유닛 그림자가 생기는 거리 (발밑에서 px). 여기서 완전히 사라진다
+@export_range(100.0, 3000.0, 10.0) var unit_shadow_range := 1300.0
+
+## 지금 일렁임 배율 (1 = 그대로). 유닛 그림자가 같이 일렁인다
+var glow := 1.0
+
 ## BattleMood 가 넣는 광원 밝기 배율 (장면 전체). BattleMood 가 없으면 1
 var mood_brightness_scale := 1.0:
 	set(v):
@@ -96,12 +105,18 @@ static func flicker_scale(time: float, where: float, amount: float) -> float:
 	return maxf(1.0 + amount * (_noise.get_noise_2d(time * 0.9, where) + 0.6 * _noise.get_noise_2d(time * 3.2, where + 9.0)), 0.0)
 
 
+## 물품이 바닥에 닿는 자리 (전역)
+func floor_point() -> Vector2:
+	return to_global(floor_offset)
+
+
 ## 값을 빛과 헤일로에 넣는다. 씬 로드 중(준비 전)에는 건너뛰고 _ready 에서 넣는다
 func _apply() -> void:
 	if not is_node_ready():
 		return
 	# 1. 빛: 밝기 0 이면 꺼서 비용을 아낀다
 	var sway := flicker_scale(_time, position.x, flicker)
+	glow = sway
 	color = light_color
 	energy = brightness * mood_brightness_scale * sway
 	enabled = energy > 0.0
