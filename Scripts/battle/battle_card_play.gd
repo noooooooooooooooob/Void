@@ -73,7 +73,8 @@ func can_play(u: BattleUnit, card: CardData, origin: BattleUnit = null, dash_to 
 ## 덮치기 카드: BEFORE_CARD_PLAYED 앞에서 dash_to 로 이동(옮긴 칸 수 = ctx.values["dashed"]), 기준 유닛은 이동한 뒤의 근접 대상.
 ##   이동이 카드 단계 밖이라 화면은 이동을 먼저 보여 주고, 공격 연출은 새 칸에서 그 대상을 향해 재생된다 (2026-12-08 사용자 요청).
 ##   그 행에 적이 없으면 대상 없이 효과를 돌린다 (피해 없음, 카드는 쓴 것으로). dash_to 가 없으면 쓰지 않는다.
-func play_card(u: BattleUnit, card: CardData, origin: BattleUnit = null, dash_to := BattleTypes.NO_CELL) -> bool:
+func play_card(u: BattleUnit, card: CardData, origin: BattleUnit = null, dash_to := BattleTypes.NO_CELL,
+		plan: EnemyIntent = null) -> bool:
 	var eff := effective_card(u, card)
 	if eff.dash_range > 0 and dash_to == BattleTypes.NO_CELL:
 		return false
@@ -96,7 +97,7 @@ func play_card(u: BattleUnit, card: CardData, origin: BattleUnit = null, dash_to
 
 	# 2. 대상: 기준 유닛 주변의 범위 (범위가 비면 기준 유닛 하나). 기준이 없으면(덮치기로 간 행에 적 없음) 대상 없음
 	if base:
-		ctx.targets = battle.area_targets(base, eff.area)
+		ctx.targets = battle.intent_targets(u,plan) if plan else battle.area_targets(base, eff.area)
 
 	# 3. 효과
 	for effect in eff.effects:

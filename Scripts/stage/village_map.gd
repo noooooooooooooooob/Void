@@ -46,10 +46,13 @@ func _ready() -> void:
 		StageRun.purify()
 		wave = true
 		message = tr("UI_HB_ZONE") % crystal.loc_name()
-		UI.tone(self,880,.56)
+		StageRun.sound.play("chime",-10.)
+	if run.fights > 0 and run.charm == "" and not p.is_finished():
+		mode = "charm"
+		StageRun.sound.play("bell",-12.)
 	if p.is_finished():
 		mode = "clear"
-		UI.tone(self,988,.7)
+		StageRun.sound.play("bell",-8.)
 	_select_default()
 	_refresh()
 
@@ -104,7 +107,7 @@ func select_site(i: int) -> void:
 	if p.nodes[i].kind == K.BOSS and run.seals(p) == 0:
 		route.clear()
 	_refresh()
-	UI.tone(self,493,.13)
+	StageRun.sound.play("click",-16.)
 
 
 func _refresh() -> void:
@@ -115,7 +118,7 @@ func _refresh() -> void:
 	if vista and kind != vista.kind:
 		vista.queue_free()
 		vista = null
-	if kind in ["shop","rest"] and not vista:
+	if kind in ["shop","rest","charm"] and not vista:
 		vista = SITE.new()
 		vista.kind = kind
 		vista.stock = run.shop
@@ -142,7 +145,10 @@ func _refresh() -> void:
 			UI.panel(plate,Rect2(123,58,201.*u.hp/cap,8),UI.JADE,Color.TRANSPARENT)
 		UI.label(plate,"%d / %d    ·    " % [u.hp,cap] + tr("UI_HB_DECK") % u.run_deck.size(),Rect2(123,75,225,36),16,UI.DIM)
 	info = UI.panel(body,Rect2(1491,12,417,1056),Color("191625"),UI.RIM)
-	UI.label(info,"H & B    /    01",Rect2(24,15,230,38),17,UI.GOLD)
+	var tag := "H & B    /    01"
+	if run.charm != "":
+		tag += "   ◆   " + tr("UI_HB_" + run.charm.to_upper())
+	UI.label(info,tag,Rect2(24,15,372,38),17,UI.GOLD)
 	UI.label(info,tr("UI_HB_LAMP").format({"lamp":p.lamp,"erosion":p.erosion,"stones":StageRun.wallet.shards}),Rect2(24,60,380,43),19)
 	UI.label(info,tr("UI_HB_SEALS") % run.seals(p),Rect2(24,117,355,42),21,UI.JADE)
 	for i in StageRun.EXPLORE.crystals.size():
@@ -158,15 +164,52 @@ func _refresh() -> void:
 	var text := tr("UI_HB_GOAL") if run.seals(p)==0 else tr("UI_HB_OPEN")
 	_para(tr("UI_HB_PAYINFO") if mode == "clear" else text,294,98,17)
 	UI.panel(info,Rect2(23,396,369,2),UI.RIM,UI.RIM)
-	if mode == "travel":
+	if mode == "charm":
+		_head(tr("UI_HB_CHARM"))
+		_para(tr("UI_HB_KEEP"),475,64,17)
+		for i in BelfryRules.CHARMS.size():
+			var id: String = BelfryRules.CHARMS[i]
+			var key := "UI_HB_" + id.to_upper()
+			var y := 550 + i*155
+			var accent: Color = [UI.JADE,UI.GOLD,UI.RED][i]
+			var pick := _action(tr(key),y,_choose.bind(id),accent,56)
+			var x := 312 + i*432
+			var plate := UI.button(body,str(i+1)+"    "+tr(key),Rect2(x-162,804,324,60),_choose.bind(id),accent,22)
+			plate.tooltip_text = tr(key + "_TEXT")
+			# 그림을 클릭해도 아래의 이름표와 같은 선택이다.
+			var icon := Button.new()
+			UI.place(body,icon,Rect2(x-168,271,336,515))
+			icon.flat = true
+			icon.focus_mode = Control.FOCUS_NONE
+			icon.mouse_filter = Control.MOUSE_FILTER_STOP
+			icon.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			icon.tooltip_text = plate.tooltip_text
+			icon.pressed.connect(_choose.bind(id))
+			for style in ["normal","hover","pressed"]:
+				icon.add_theme_stylebox_override(style,StyleBoxEmpty.new())
+			icon.mouse_entered.connect(func(): plate.grab_focus())
+			pick.tooltip_text = tr(key + "_TEXT")
+			_para(tr(key + "_TEXT"),y+58,84,17)
+	elif mode == "travel":
 		_travel_panel()
 	elif mode == "shop":
 		_pond()
 	elif mode == "rest":
 		_head(tr("UI_HB_REST"))
 		_para(tr("UI_HB_RESTNOTE"),493,100)
-		_action(tr("UI_HB_HEAL"),630,_heal)
-		_action(tr("UI_HB_TEMPER"),700,_options.bind("upgrade"),UI.JADE)
+		var total := 0
+		var y := 596
+		for u in StageRun.party:
+			var heal := StageRun.rest_amount(u)
+			total += heal
+			_para(u.data.loc_name(),y,40,17)
+			var line := "%d  →  %d HP" % [u.hp,u.hp + heal] if u.alive else "—"
+			var amount := _para(line,y,40,17,UI.JADE if heal > 0 else UI.DIM)
+			amount.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			y += 42
+		var recover := _action(tr("UI_HB_HEAL"),796,_heal)
+		recover.disabled = busy or total == 0
+		_action(tr("UI_HB_TEMPER"),868,_options.bind("upgrade"),UI.JADE)
 	elif mode == "event":
 		_event_panel()
 	elif mode in ["upgrade","deck"]:
@@ -204,6 +247,15 @@ func _action(value: String,y: int,fn: Callable,c:=UI.GOLD,h:=53) -> Button:
 	return b
 
 
+func _choose(key: String) -> void:
+	if mode != "charm" or not run.choose_charm(StageRun.party,key):
+		return
+	StageRun.sound.play("chime",-12.)
+	mode = "travel"
+	_select_default()
+	_refresh()
+
+
 func _travel_panel() -> void:
 	var n := p.nodes[focus]
 	_head(_title(focus))
@@ -222,7 +274,7 @@ func _travel_panel() -> void:
 	if n.kind == K.CRYSTAL and not n.cleared:
 		var remaining := p.battles_left(n.zone)
 		var result := tr("UI_HB_BREAK") % remaining if remaining>0 else tr("UI_HB_CLEAR_ZONE")
-		desc = StageRun.EXPLORE.crystal_of(n.zone).loc_effect() + "\n" + result
+		desc = tr("UI_HB_SWEEP_" + n.zone.to_upper()) + "\n" + StageRun.EXPLORE.crystal_of(n.zone).loc_effect() + "\n" + result
 	_para(desc,481,132)
 	var cost := 0
 	for i in route:
@@ -263,7 +315,7 @@ func travel() -> void:
 		var walk := create_tween()
 		walk.tween_property(token,"position",_point(i)+Vector2(0,25),.26).set_trans(Tween.TRANS_SINE)
 		await walk.finished
-		UI.tone(self,440,.11)
+		StageRun.sound.play("step",-13.,.84)
 	var n := p.current()
 	if not n.is_open() and n.is_battle():
 		StageRun.enter_current()
@@ -300,7 +352,7 @@ func _complete(note: String) -> void:
 	run.shop = null
 	_select_default()
 	_refresh()
-	UI.tone(self,739,.34)
+	StageRun.sound.play("glass",-14.)
 
 
 func _event_hint(index: int) -> String:
@@ -449,7 +501,7 @@ func _buy(i: int,card: bool) -> void:
 		run.spent += before - StageRun.wallet.shards
 		message = tr("UI_HB_BOUGHT") % value.loc_name()
 		_refresh()
-		UI.tone(self,988,.5)
+		StageRun.sound.play("droplet",-10.)
 
 
 func _bag() -> void:
@@ -472,7 +524,10 @@ func _discard(i: int) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if busy or not p or not event is InputEventKey or not event.pressed or event.echo:
 		return
-	if event.keycode == KEY_ESCAPE:
+	if mode == "charm" and event.keycode in [KEY_1, KEY_2, KEY_3]:
+		_choose(BelfryRules.CHARMS[event.keycode - KEY_1])
+		get_viewport().set_input_as_handled()
+	elif event.keycode == KEY_ESCAPE:
 		if mode in ["bag","deck","abort"]:
 			_options("travel")
 		elif mode == "upgrade":

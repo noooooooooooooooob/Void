@@ -406,7 +406,7 @@ func click_cell(side: int, cell: Vector2i) -> bool:
 		var walk := token.create_tween()
 		token.set_meta("walk",walk)
 		walk.tween_property(token,"position",destination,.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		ExpeditionUI.tone(self,330,.12)
+		StageRun.sound.play("rush",-17.,1.32)
 	return true
 
 
@@ -647,6 +647,8 @@ func restart() -> void:
 # --- 세션 연결 ---
 
 var _danger_hint: Label
+var _pattern_hint: Label
+var _boss_fury := false
 var _turn_pointer: Label
 
 
@@ -657,6 +659,8 @@ func _start(s: BattleSession) -> void:
 		session.battle.lock_strikes = true
 		session.battle.teach_dodge = StageRun.expedition.fights == 0
 		session.battle.strike_evaded.connect(_dodge_notice)
+		session.battle.clean_escape.connect(_reward_escape)
+		_boss_fury = false
 		session.battle.events.subscribe(BattleTypes.Event.UNIT_MOVED,StageRun.expedition.count_move)
 		if not _danger_hint:
 			# 다섯 칸과 버리기 버튼을 모두 보이게 하고 전투 격자는 비워 둔다.
@@ -665,8 +669,20 @@ func _start(s: BattleSession) -> void:
 			_bag_panel.add_theme_stylebox_override("panel",backdrop)
 			_bag_panel.position = Vector2(505,218)
 			_bag_panel.size = Vector2(910,156)
+			# 전투 기록이 왼쪽 끝의 공격 예고와 대원을 가리지 않게 마지막 행동만 위에 표시한다.
+			log_lines = 1
+			_log.set_anchors_preset(Control.PRESET_TOP_LEFT)
+			_log.autowrap_mode = TextServer.AUTOWRAP_OFF
+			_log.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			_log.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			_log.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			_log.position = Vector2(532,237)
+			_log.size = Vector2(856,32)
+			_log.add_theme_stylebox_override("normal",ExpeditionUI.box(Color("121122c0")))
 			_danger_hint = ExpeditionUI.label($UiLayer, "", Rect2(495,149,930,40), 18, ExpeditionUI.GOLD, true)
 			_danger_hint.add_theme_stylebox_override("normal", ExpeditionUI.box())
+			_pattern_hint = ExpeditionUI.label($UiLayer,"",Rect2(506,194,908,36),17,ExpeditionUI.PAPER,true)
+			_pattern_hint.add_theme_stylebox_override("normal",ExpeditionUI.box(Color("181220de")))
 			_turn_pointer = ExpeditionUI.label($UiLayer,"▼",Rect2(0,0,48,35),24,ExpeditionUI.JADE,true)
 	# 가방: 의뢰 전투면 의뢰의 가방(전투가 끝나도 남음), 시험 전투면 test_items 로 채운 임시 가방
 	if _stage_mode:
@@ -813,6 +829,13 @@ func _on_step_results(step: PerformanceStep) -> void:
 		var has_perf := PerformanceQueue.scene_of(step) != null
 		if not has_perf and token:
 			token.play_card_animation(step.card)
+			if step.card.animation == &"attack":
+				var skin: String = step.actor.data.get_meta("skin","")
+				match skin:
+					"kasper_holt": StageRun.sound.play("slash",-11.)
+					"wes_brandt": StageRun.sound.play("string",-9.,.8)
+					"ines_halver": StageRun.sound.play("rush",-15.,.78)
+					"protagonist": StageRun.sound.play("rush",-13.,1.3)
 		# 판정과 상태 갱신은 즉시 처리하고, 타격 표시만 무기가 닿는 장에 맞춘다.
 		if not has_perf and token and step.card.animation == &"attack":
 			token.on_attack_contact(_show_card_impact.bind(step, false))
@@ -848,8 +871,13 @@ func _show_card_impact(step: PerformanceStep, has_perf: bool) -> void:
 					_flash(hit_token.sprite(),flash_color,.09)
 					Shaker.shake(hit_token.sprite(),5.,.13,_fx_rng)
 					_shake_screen(3.5,.1)
-		if _danger_hint:
-			ExpeditionUI.tone(self,139 if not totals.is_empty() else 392,.18)
+		var skin: String = step.actor.data.get_meta("skin","")
+		if totals.is_empty():
+			StageRun.sound.play("guard",-14.)
+		elif skin == "ines_halver" or skin == "rift_watcher":
+			StageRun.sound.play("shock",-12.)
+		else:
+			StageRun.sound.play("impact",-11.,.84 if skin == "void_hound" else 1.1)
 	var crits := step.crit_targets()
 	for u in totals:
 		var crit := crits.has(u)
@@ -900,7 +928,10 @@ func _on_hit(step: PerformanceStep, perf: CardPerformance) -> void:
 	_shake_screen(screen, s_time, dir)
 	_push_screen(dir, perf.camera_push if perf.camera_push >= 0.0 else camera_push, camera_push_time)
 	# 3. 효과음 (음높이는 매번 조금씩 다르게)
+	if not snd and not step.hit_targets().is_empty():
+		StageRun.sound.play("impact",-12.)
 	if snd:
+		_hit_sound.volume_linear = StageRun.sound.effects
 		_hit_sound.stream = snd
 		_hit_sound.pitch_scale = 1.0 + _fx_rng.randf_range(-jitter, jitter)
 		_hit_sound.play()
@@ -1166,6 +1197,7 @@ func _show_event(e: BattleEvent, pop_damage: bool) -> void:
 		E.UNIT_DIED:
 			_add_log(tr("UI_BATTLE_LOG_DIED") % e.target.data.loc_name())
 		E.ITEM_USED:
+			StageRun.sound.play("droplet",-9.)
 			_add_log(tr("UI_BATTLE_LOG_ITEM").format({"item": e.source.loc_name(), "target": e.target.data.loc_name()}))
 
 
@@ -1222,8 +1254,10 @@ func _show_result(winner: int) -> void:
 		_result_label.add_theme_color_override("font_color", ExpeditionUI.GOLD)
 		_bag_panel.hide()
 		_danger_hint.hide()
+		_pattern_hint.hide()
 		_turn_pointer.hide()
-		ExpeditionUI.tone(self, 784 if _won else 196, .55)
+		StageRun.sound.play("bell" if _won else "omen",-9.)
+		StageRun.sound.cue("frontier")
 	# 의뢰 전투: 이기면 지도로 계속, 지면 의뢰 실패 → 시작 화면 (CLAUDE.md 의뢰 스테이지 규칙)
 	if _stage_mode:
 		_restart_button.text = tr("UI_BATTLE_CONTINUE") if _won else tr("UI_ROOM_RESTART")
@@ -1250,23 +1284,23 @@ func _roll_reward() -> BattleReward:
 	var drop: ConsumableData = null
 	var cards: Array[CardData] = []
 	var owners: Array[BattleUnit] = []
-	if not StageRun.is_boss_battle():
+	if not StageRun.is_boss_battle() and not StageRun.expedition:
 		drop = StageRun.roll_item_drop(item_drop_chance, StageRun.item_pool(drop_pool_dir), _fx_rng)
 		var picked := CardPool.pick_party_cards(StageRun.living_party(), CardPool.load_all(card_pool_dir),
 				card_reward_count, _fx_rng)
 		cards.assign(picked.cards)
 		owners.assign(picked.owners)
 	if StageRun.expedition and not StageRun.is_boss_battle():
-		# 공용 덱으로 시작하는 첫 사무소도 실제 보상 후보를 받는다.
-		cards.clear()
-		owners.clear()
+		# 전리품은 연출 난수와 분리한다. 같은 원정과 장소면 같은 물건이 나온다.
+		var loot := RandomNumberGenerator.new()
+		loot.seed = StageRun.expedition.seed_value * 31 + StageRun.progress.at
+		var guaranteed := StageRun.expedition.fights == 0 or StageRun.progress.current().kind == StageNode.Kind.ELITE
+		drop = StageRun.roll_item_drop(1.0 if guaranteed else item_drop_chance, StageRun.item_pool(), loot)
 		for u in StageRun.living_party():
 			var index := FirstFloor.KEYS.find(u.data.get_meta("skin",""))
 			if index >= 0:
 				cards.append(FirstFloor.special(index))
 				owners.append(u)
-		if StageRun.expedition.fights == 0 or StageRun.progress.current().kind == StageNode.Kind.ELITE:
-			drop = StageRun.roll_item_drop(1., StageRun.item_pool(), _fx_rng)
 	return BattleReward.new(shards, drop, cards, owners)
 
 
@@ -1453,11 +1487,32 @@ func _draw_danger() -> void:
 	var amounts := {}
 	for enemy in session.battle.living(BattleTypes.Side.ENEMY):
 		for plan in enemy.intents:
-			var at := plan.locked_cell
-			if at != BattleTypes.NO_CELL:
+			var raw := maxi(0,session.card_preview_for(enemy,plan.card))
+			for at in plan.locked_tiles:
+				var ally := session.battle.unit_at(BattleTypes.Side.ALLY,at)
+				var value := session.battle.damage_after_modifiers(enemy,ally,raw) if ally else DamageCalc.percent(raw,enemy.status_sum(&"damage_dealt_percent"),0.)
 				danger[at] = danger.get(at,0) + 1
-				amounts[at] = amounts.get(at,0) + maxi(0,session.card_preview_for(enemy,plan.card))
+				amounts[at] = amounts.get(at,0) + value
 	var threatened := false
+	_pattern_hint.hide()
+	for foe in session.battle.living(BattleTypes.Side.ENEMY):
+		var pattern: String = foe.data.get_meta("sweep","")
+		if pattern == "":
+			continue
+		_pattern_hint.show()
+		if foe.data.is_boss:
+			var furious := foe.hp * 2 <= foe.get_stat(BattleTypes.Stat.HP)
+			if not _boss_fury and furious:
+				_boss_fury = true
+				StageRun.sound.play("omen",-12.)
+			var key := "UI_HB_PHASE"
+			if furious:
+				key = "UI_HB_FURY" if foe.get_meta("fury_round",false) else "UI_HB_WAKES"
+			_pattern_hint.text = tr(key)
+			_pattern_hint.add_theme_color_override("font_color",ExpeditionUI.RED if furious else ExpeditionUI.GOLD)
+		else:
+			_pattern_hint.text = tr({"row":"UI_HB_SWEEP_WEST","column":"UI_HB_SWEEP_EAST","alternate":"UI_HB_SWEEP_NORTH"}[pattern])
+		break
 	for key in _cells:
 		if key.x != BattleTypes.Side.ALLY:
 			continue
@@ -1476,11 +1531,24 @@ func _draw_danger() -> void:
 		_danger_hint.text = tr("UI_HB_GUIDE")
 	elif _move_mode:
 		_danger_hint.text = tr("UI_HB_PICK_TILE")
-	elif active and danger.has(active.cell) and active.move_left > 0:
-		_danger_hint.text = tr("UI_HB_TEACH")
+	elif active and danger.has(active.cell):
+		_danger_hint.text = tr("UI_HB_RISK_TOTAL").format({"damage": amounts[active.cell], "block": active.block})
+		if active.move_left > 0:
+			_danger_hint.text += "   ·   " + tr("UI_HB_STEP")
+		if active.move_left > 0 and session.battle.escape_ready.has(active):
+			_danger_hint.text += "   ·   " + tr("UI_HB_WIND" if StageRun.expedition.charm == "feather" else "UI_HB_DRAW")
 	if _intent and _intent.locked_cell != BattleTypes.NO_CELL:
-		_mark(BattleTypes.Side.ALLY,_intent.locked_cell,GridCell.Mark.AREA)
+		for at in _intent.locked_tiles:
+			_mark(BattleTypes.Side.ALLY,at,GridCell.Mark.AREA)
 		_danger_hint.text = tr("UI_HB_FOCUS")
+
+
+func _reward_escape(u: BattleUnit) -> void:
+	StageRun.expedition.escapes += 1
+	var text := tr("UI_HB_WIND" if StageRun.expedition.charm == "feather" else "UI_HB_DRAW")
+	_add_log(u.data.loc_name()+"  ·  "+text)
+	_pop(u,text,ExpeditionUI.JADE,.75)
+	StageRun.sound.play("glass",-11.,1.12)
 
 
 func _dodge_notice(enemy: BattleUnit, at: Vector2i) -> void:
@@ -1493,7 +1561,7 @@ func _dodge_notice(enemy: BattleUnit, at: Vector2i) -> void:
 	tw.tween_property(note,"position:y",p.y-54,.62)
 	tw.tween_property(note,"modulate:a",0.,.38).set_delay(.34)
 	tw.chain().tween_callback(note.queue_free)
-	ExpeditionUI.tone(self,660)
+	StageRun.sound.play("slash",-15.,1.32)
 
 
 func _draw_intent_targets() -> void:
@@ -2112,6 +2180,7 @@ func _fly_card(v: CardView, delta: float, to: Vector2) -> bool:
 	var just_launched := before < 0.0
 	v.visible = true
 	if just_launched and draw_sound:
+		_draw_sound.volume_linear = StageRun.sound.effects
 		_draw_sound.stream = draw_sound
 		_draw_sound.play()
 	if e < draw_fly_time:
@@ -2302,3 +2371,5 @@ func _add_log(line: String) -> void:
 	while _log_texts.size() > log_lines:
 		_log_texts.pop_front()
 	_log.text = "\n".join(_log_texts)
+	if _danger_hint:
+		_log.visible = not _log.text.is_empty()

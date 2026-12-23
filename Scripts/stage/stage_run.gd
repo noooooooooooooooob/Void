@@ -59,6 +59,12 @@ var recruit_name := ""
 var office_pay := 0
 var report := ""
 var first_contract: RequestData
+var sound: Node
+
+
+func _ready() -> void:
+	sound = preload("res://Scripts/stage/expedition_sound.gd").new()
+	add_child(sound)
 
 
 func first_request() -> RequestData:
@@ -183,9 +189,18 @@ func event_take_lamp() -> void:
 
 
 ## 휴식: 살아 있는 전원이 최대 HP 의 일부를 회복한다 (내림, 최소 1)
+## 야영의 회복 미리보기와 적용을 같은 계산식으로 처리한다.
+func rest_amount(u: BattleUnit) -> int:
+	if not u.alive:
+		return 0
+	var cap := u.get_stat(BattleTypes.Stat.HP)
+	var heal := maxi(1, floori(cap * EXPLORE.rest_heal_percent / 100.0))
+	return clampi(cap - u.hp, 0, heal)
+
+
 func rest_party() -> void:
 	for u in living_party():
-		u.hp += maxi(1, floori(u.get_stat(BattleTypes.Stat.HP) * EXPLORE.rest_heal_percent / 100.0))
+		u.hp += rest_amount(u)
 
 
 ## 이번 전투에 걸 공허의 효과: 정화하지 않은 결정들 + 잠식

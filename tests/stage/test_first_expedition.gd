@@ -238,6 +238,163 @@ func test_new_art_grid():
 	for sheet in CrewArt.ENEMY_SHEETS.values():
 		assert_eq(sheet.get_height(),64)
 		assert_eq(sheet.get_width()%64,0)
-	for key in ["office","decapolis","outskirts","village","square","crew"]:
+	for key in ["hero","holt","wes","ines"]:
+		var sheet: Texture2D = load("res://Art/expedition/"+key+".png")
+		assert_eq(sheet.get_size(),Vector2(8 * 64,3 * 64))
+	for frames in CrewArt.CREW_FRAMES.values():
+		for anim in ["idle","attack","hit"]:
+			var count := 6 if anim == "hit" else 8
+			assert_eq(frames.get_frame_count(anim),count)
+			for index in count:
+				assert_eq(frames.get_frame_texture(anim,index).get_size(),Vector2(64,64))
+	assert_eq(load("res://Art/expedition/charms.png").get_size(),Vector2(3 * 64,64))
+	for key in ["office","decapolis","outskirts","village","square","crew","reliquary"]:
 		var tex: Texture2D = load("res://Art/expedition/"+key+".png")
 		assert_eq(tex.get_size(),Vector2(640,360))
+
+
+func test_escape_draw_and_feather_sp_are_once_per_round():
+	for feather in [false,true]:
+		var r = _run()
+		if feather:
+			r.expedition.fights = 1
+			assert_true(r.expedition.choose_charm(r.party,"feather"))
+		var s := _combat(r)
+		s.battle.teach_dodge = true
+		s.start()
+		var hero := s.active
+		var start := hero.cell
+		var cards := hero.hand.size()
+		var sp := hero.sp
+		watch_signals(s.battle)
+		assert_true(s.move(Vector2i(2,1)))
+		assert_eq(hero.hand.size(),cards + 1)
+		assert_eq(hero.sp,sp + int(feather))
+		assert_true(s.battle.force_move(hero,start))
+		assert_true(s.move(Vector2i(2,1)))
+		assert_eq(hero.hand.size(),cards + 1)
+		assert_eq(hero.sp,sp + int(feather))
+		assert_signal_emit_count(s.battle,"clean_escape",1)
+
+
+func test_first_spoils_are_exclusive_and_local():
+	var r = _run()
+	assert_false(r.expedition.choose_charm(r.party,"aegis"))
+	r.complete_node()
+	assert_false(r.expedition.choose_charm(r.party,"invalid"))
+	assert_true(r.expedition.choose_charm(r.party,"aegis"))
+	assert_false(r.expedition.choose_charm(r.party,"fang"))
+	_go(r,2)
+	r.complete_node()
+	_go(r,5)
+	var s := _combat(r)
+	s.start()
+	for ally in r.party:
+		assert_eq(ally.block,5)
+	var next_run = _run()
+	for ally in next_run.party:
+		assert_false(ally.data.has_meta("charm"))
+
+
+func test_sweep_hits_only_current_occupants_even_when_primary_leaves():
+	var r = _run()
+	var s := _combat(r)
+	s.start()
+	var hero := s.active
+	var foe := s.battle.living(BattleTypes.Side.ENEMY)[0]
+	var plan := foe.intents[0]
+	plan.locked_tiles.clear()
+	BelfryRules.telegraph(s.battle,plan,"row")
+	assert_eq(plan.locked_tiles.size(),s.battle.cols_of(BattleTypes.Side.ALLY))
+	var wes: BattleUnit = r.party[2]
+	var holt: BattleUnit = r.party[1]
+	var hp := hero.hp
+	var wes_hp := wes.hp
+	var holt_hp := holt.hp
+	assert_true(s.battle.force_move(hero,Vector2i(2,2)))
+	assert_true(s.battle.force_move(holt,Vector2i(2,1)))
+	assert_eq(s.battle.intent_targets(foe,plan).size(),2)
+	s.battle.run_enemy_turn(foe)
+	assert_eq(hero.hp,hp)
+	assert_lt(wes.hp,wes_hp)
+	assert_lt(holt.hp,holt_hp)
+	assert_eq(wes_hp - wes.hp,holt_hp - holt.hp)
+
+
+func test_watcher_keeps_existing_locks_until_next_telegraph():
+	var r = _run()
+	r.progress.at = 7
+	r.progress.enter()
+	var s := _combat(r)
+	s.start()
+	var boss := s.battle.living(BattleTypes.Side.ENEMY)[0]
+	var old := boss.intents[0].locked_tiles.duplicate()
+	assert_true(old.size() in [3,4])
+	boss.hp = 210
+	assert_eq(boss.intents[0].locked_tiles,old)
+	assert_false(boss.get_meta("fury_round"))
+	s.battle.enemy_ai.make_intents(boss)
+	assert_true(boss.get_meta("fury_round"))
+	var cross := boss.intents[0]
+	assert_eq(cross.locked_tiles.size(),6)
+	for tile in cross.locked_tiles:
+		assert_true(tile.x == cross.locked_cell.x or tile.y == cross.locked_cell.y)
+	assert_true(boss.intents[1].locked_tiles.size() in [3,4])
+
+
+func test_signature_cards_have_four_distinct_effects():
+	for i in 4:
+		var r = _run()
+		var s := _combat(r)
+		s.start()
+		var actor: BattleUnit = r.party[i]
+		var foes := s.battle.living(BattleTypes.Side.ENEMY)
+		var target := foes[0]
+		if i == 1 or i == 3:
+			assert_true(s.battle.force_move(target,Vector2i(3,actor.cell.y)))
+		if i == 0:
+			assert_true(s.move(Vector2i(2,1)))
+		if i == 2:
+			s.battle.add_block(target,100)
+		var hp := target.hp
+		var other := foes[1].hp + foes[1].block
+		var c := FirstFloor.special(i)
+		actor.hand.append(c)
+		actor.sp = 3
+		var cards := actor.hand.size()
+		assert_true(s.battle.play_card(actor,c,target))
+		assert_lt(target.hp,hp)
+		match i:
+			0: assert_eq(actor.hand.size(),cards)
+			1:
+				for u in r.party:
+					assert_eq(u.block,5)
+			2: assert_eq(target.block,0)
+			3: assert_eq(foes[1].hp + foes[1].block,other - 7)
+
+
+func test_rest_preview_caps_health_and_skips_fallen():
+	var r = _run()
+	r.party[0].hp = 24
+	r.party[1].hp -= 1
+	r.party[2].hp = 0
+	r.party[2].alive = false
+	assert_eq(r.rest_amount(r.party[0]),22)
+	assert_eq(r.rest_amount(r.party[1]),1)
+	assert_eq(r.rest_amount(r.party[2]),0)
+	assert_eq(r.rest_amount(r.party[3]),0)
+	r.rest_party()
+	assert_eq(r.party[0].hp,46)
+	assert_eq(r.party[1].hp,96)
+	assert_eq(r.party[2].hp,0)
+
+
+func test_audio_files_decode():
+	var tracks := preload("res://Scripts/stage/expedition_sound.gd").MUSIC
+	var effects := preload("res://Scripts/stage/expedition_sound.gd").FX
+	assert_eq(tracks.size(),3)
+	assert_eq(effects.size(),13)
+	for key in tracks:
+		assert_gt(tracks[key].get_length(),100.,key)
+	for key in effects:
+		assert_gt(effects[key].get_length(),0.02,key)

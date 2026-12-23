@@ -1,6 +1,11 @@
 extends Node2D
 ## 지도에서 휴식처와 연못으로 들어갈 때의 짧은 장면. 불씨와 물결은 전투 난수를 쓰지 않는다.
 const SQUARE := preload("res://Art/expedition/square.png")
+const RELIQUARY := preload("res://Art/expedition/reliquary.png")
+const CHARMS := preload("res://Art/expedition/charms.png")
+# 640×360 가운데를 3배 정수 배율로 보여 준다. 줄여서 픽셀 간격이 섞이지 않게 한다.
+const VIEW := Rect2(0,0,496,279)
+const CROP := Rect2(72,39,496,279)
 var kind := ""
 var clock := 0.
 var ripple := 0.
@@ -11,6 +16,8 @@ func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	scale = Vector2(3,3)
 	position = Vector2(0,78)
+	if kind == "charm":
+		return
 	for i in 4:
 		if not StageRun.party[i].alive:
 			continue
@@ -26,9 +33,15 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
+	if kind == "charm":
+		draw_texture_rect_region(RELIQUARY,VIEW,CROP)
+		for i in 3:
+			var bob := roundi(3.0 * sin(clock * 2.0 + i))
+			draw_texture_rect_region(CHARMS,Rect2(72+144*i,89+bob,64,64),Rect2(i*64,0,64,64))
+		return
 	var pond := kind == "shop"
 	var tint := Color(.39,.6,.78) if pond else Color(.59,.41,.55)
-	draw_texture_rect(SQUARE,Rect2(0,0,496,279),false,tint)
+	draw_texture_rect_region(SQUARE,VIEW,CROP,tint)
 	for i in 44:
 		var p := Vector2(fposmod(i*39.+clock*6.,496.),159.+sin(clock+i)*7.+i%23)
 		draw_rect(Rect2(p.floor(),Vector2.ONE),Color(1.,.8,.42,.55+.44*sin(i+clock*2.)))

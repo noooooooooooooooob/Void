@@ -32,13 +32,15 @@ func compare() -> void:
 			continue
 		var totals := [0,0,0,0,0,0]
 		for n in count:
-			var run := preload("res://Scripts/stage/stage_run.gd").new()
+			var run = load("res://Scripts/stage/stage_run.gd").new()
 			var seed_in := 93 + 17*n
 			run.start_request(run.first_request(),seed_in)
 			var bot := AutoPlayer.new(52+n)
 			for i in TRACKS[track]:
 				if not visit(run,bot,i,totals):
 					break
+				if i == 1:
+					run.expedition.choose_charm(run.party,BelfryRules.CHARMS[n % 3])
 			if run.progress.is_finished():
 				totals[0] += 1
 			if bot.problems:

@@ -14,10 +14,12 @@ target = 1
 script = ExtResource("4_5ghqp")
 id = "3b7asor29yhlmm7jreze"
 name_loc = Dictionary[String, String]({
+"en": "Guard",
 "ko": "방어"
 })
 description_loc = Dictionary[String, String]({
-"ko": "벙어력 100%"
+"en": "DEF 100%",
+"ko": "방어력 100%"
 })
 category = "skill"
 attack_type = "self"

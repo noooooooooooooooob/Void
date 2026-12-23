@@ -35,6 +35,8 @@ var movement: BattleMovement
 var enemy_ai: EnemyAI
 ## 칸 회피가 가능한 전투의 단일 원거리 공격만 고정한다. 기존 추적 전투는 기본값을 쓴다.
 var lock_strikes := false
+var escape_ready := {}
+signal clean_escape(unit: BattleUnit)
 var teach_dodge := false
 signal strike_evaded(unit: BattleUnit, at: Vector2i)
 ## 덱 규칙 (battle_deck.gd)
@@ -139,6 +141,8 @@ func start_round() -> void:
 		enemy_ai.make_intents(u)
 	# 새 라운드 번호 (이번 라운드 기록은 이 번호로 묶인다 — 무리 사냥 등)
 	history.next_round()
+	if lock_strikes:
+		BelfryRules.begin_round(self)
 	# 라운드당 발동 횟수를 새로 센다 (표식: 출혈 "라운드당 3회", 홍연 4단계 2026-12-08)
 	for u in units:
 		for inst in u.statuses:
@@ -386,6 +390,10 @@ func run_enemy_turn(u: BattleUnit) -> void:
 ## (화면이 볼 때 고르면 마우스를 올렸는지에 따라 전투 난수가 달라지므로, 최종 리뷰 2026-12-08).
 func intent_origin(u: BattleUnit, intent: EnemyIntent) -> BattleUnit:
 	if intent and intent.locked_cell != BattleTypes.NO_CELL:
+		for tile in intent.locked_tiles:
+			var occupant := unit_at(BattleTypes.Side.ALLY, tile)
+			if occupant:
+				return occupant
 		return unit_at(BattleTypes.Side.ALLY, intent.locked_cell)
 	if intent == null or intent.card == null:
 		return null
@@ -420,6 +428,13 @@ func _ranged_target_valid(t: BattleUnit) -> bool:
 
 ## 적 u 의 예고 intent 가 지금 맞힐 유닛들 (기준 유닛 + 광역 범위). 기준 유닛이 없으면 빈 배열.
 func intent_targets(u: BattleUnit, intent: EnemyIntent) -> Array[BattleUnit]:
+	if intent and not intent.locked_tiles.is_empty():
+		var targets: Array[BattleUnit] = []
+		for tile in intent.locked_tiles:
+			var occupant := unit_at(BattleTypes.Side.ALLY, tile)
+			if occupant and not targets.has(occupant):
+				targets.append(occupant)
+		return targets
 	var origin := intent_origin(u, intent)
 	if origin == null:
 		return []
@@ -438,7 +453,12 @@ func discard_intents(u: BattleUnit) -> void:
 
 ## u 를 to 칸으로 옮긴다 (이동속도 안에서, 상하좌우, 다른 유닛 칸 통과 불가). 옮겼으면 true.
 func move_unit(u: BattleUnit, to: Vector2i) -> bool:
-	return movement.move(u, to)
+	var origin := u.cell
+	if not movement.move(u, to):
+		return false
+	if lock_strikes and u.side == BattleTypes.Side.ALLY:
+		BelfryRules.on_move(self,u,origin)
+	return true
 
 
 ## u 가 to 까지 가는 가장 짧은 길의 칸 수. 갈 수 없으면 −1.

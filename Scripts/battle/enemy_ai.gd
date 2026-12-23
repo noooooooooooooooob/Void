@@ -43,7 +43,10 @@ func run_turn(u: BattleUnit) -> void:
 		if intent.locked_cell != BattleTypes.NO_CELL and origin == null:
 			battle.strike_evaded.emit(u, intent.locked_cell)
 		elif battle.can_play(u, intent.card, origin) == "":
-			battle.play_card(u, intent.card, origin)
+			if intent.locked_tiles.size() > 1:
+				battle.card_play.play_card(u, intent.card, origin, BattleTypes.NO_CELL, intent)
+			else:
+				battle.play_card(u, intent.card, origin)
 	# 3. 차례 종료 (남은 손패는 전부 버린다)
 	battle.end_turn(u)
 
@@ -53,6 +56,8 @@ func run_turn(u: BattleUnit) -> void:
 ## 원거리 카드는 지금 어그로 가중 랜덤으로 대상을 골라 기억한다 (대상이 없으면 null).
 func make_intents(u: BattleUnit) -> void:
 	battle.discard_intents(u)
+	if u.data.get_meta("sweep","") == "watcher":
+		u.set_meta("fury_round",u.hp * 2 <= u.get_stat(BattleTypes.Stat.HP))
 	for i in u.speed_rolls.size():
 		var c: CardData = battle.deck_rules.take_card(u)
 		if c == null:
@@ -70,6 +75,7 @@ func make_intents(u: BattleUnit) -> void:
 						t = candidate
 						break
 			plan.locked_cell = t.cell
+			BelfryRules.telegraph(battle,plan,BelfryRules.pattern(u,i,battle.history.round))
 			plan.target = null
 		u.intents.append(plan)
 

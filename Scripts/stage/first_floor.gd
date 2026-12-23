@@ -38,6 +38,8 @@ const FORGE := 15
 const VIGIL_COST := 35
 const FORGE_COST := 2
 const SHIELD := preload("res://items/consumables/쉴드 포션.tres")
+var charm := ""
+var escapes := 0
 var tutorial := false
 var fights := 0
 var dodges := 0
@@ -82,13 +84,13 @@ func begin(team: Array[BattleUnit], seed_in: int) -> StageProgress:
 		data.set_meta("skin",KEYS[i])
 		data.name_loc = {"ko":NAMES[i][0],"en":NAMES[i][1]}
 		data.speed_min = 6 if i == 0 else 3
-		data.speed_max = 8 if i == 0 else 5
+		data.speed_max = 8 if i == 0 else 4
 		data.aggro = 20 if i == 0 else 4
 		data.move = 2
 		data.attack = [10,13,11,10][i]
 		data.max_hp = [74,96,72,78][i]
-		data.deck = data.deck.duplicate()
-		data.deck.append(special(i))
+		# 무효과인 공용 연습 카드를 빼고 주특기 두 장으로 시작한다.
+		data.deck = [STRIKE, SHOT, GUARD, STRIKE if i in [1,3] else SHOT, GUARD, SHOT, special(i), special(i)]
 		team.append(BattleUnit.new(data, BattleTypes.Side.ALLY, FORMATION[i]))
 	var nodes: Array[StageNode] = []
 	for site in SITES:
@@ -112,16 +114,32 @@ static func special(i: int) -> CardData:
 	var card := (SHOT if ranged else STRIKE).duplicate() as CardData
 	card.id = "hb_skill_%d" % i
 	card.name_loc = {"ko":names[i][0],"en":names[i][1]}
-	var dmg := DamageEffect.new()
-	dmg.percent = 160 if ranged else 190
+	var dmg := BelfryRules.Technique.new()
+	dmg.percent = [150,155,150,145][i]
 	card.effects = [dmg]
-	card.description_loc = {"ko":"공격력 %d%%" % dmg.percent,"en":"%d%% ATK" % dmg.percent}
+	var text: Array = [
+		["이동 후 1장 뽑기","Draw 1 if you moved."],
+		["아군 전체 방어도 +5","All allies gain 5 block."],
+		["방어도 제거 후 공격","Strip block first."],
+		["다른 적 모두에게 7 피해","Hit other foes for 7."]
+	][i]
+	card.description_loc = {"ko":"공격력 %d%% · %s" % [dmg.percent,text[0]],"en":"%d%% ATK · %s" % [dmg.percent,text[1]]}
 	return card
 
 
 ## 일반·정예·결정·핵 전투에 서로 다른 적과 행동 횟수, 보상을 준다.
 func encounter(p: StageProgress) -> BattleData:
 	return encounter_at(p.at,p)
+
+
+## 첫 전리품은 한 번만 정한다. 이 의뢰에서 복제한 유닛에만 적용한다.
+func choose_charm(team: Array[BattleUnit], key: String) -> bool:
+	if charm != "" or fights < 1 or not key in BelfryRules.CHARMS:
+		return false
+	charm = key
+	for u in team:
+		u.data.set_meta("charm",key)
+	return true
 
 
 ## 경로 선택 단계에서도 실제 전투와 같은 보상을 미리 읽을 수 있다.
@@ -136,24 +154,28 @@ func encounter_at(at: int,p: StageProgress) -> BattleData:
 		b.shard_reward = 80
 	match kind:
 		K.BOSS:
-			_enemy(b,Vector2i(2,1),328,24,3,true)
+			_enemy(b,Vector2i(2,1),420,25,3,true,"watcher")
 			for row in [0,2]:
-				_enemy(b,Vector2i(3,row),68,18,1)
+				_enemy(b,Vector2i(3,row),75,19,1)
 		K.CRYSTAL:
 			var row: int = {"west":0,"north":1,"east":2}[p.nodes[at].zone]
-			_enemy(b,Vector2i(3,row),151,19,2)
-			_enemy(b,Vector2i(2,(row+1)%3),81,16,1)
+			_enemy(b,Vector2i(3,row),190,20,2,false,["row","alternate","column"][row])
+			_enemy(b,Vector2i(2,(row+1)%3),85,17,1)
 		K.ELITE:
 			for row in 3:
-				_enemy(b,Vector2i(3,row),84,18,1)
+				_enemy(b,Vector2i(3,row),84,17,1,false,"column" if row == 1 else "")
 		_:
-			_enemy(b,Vector2i(3,1),62,12,1)
+			_enemy(b,Vector2i(3,1),72,12,1)
+			if opening:
+				# 주인공의 첫 행동 직후 바로 예고를 확인시킨다.
+				b.enemies[0].unit.speed_min = 5
+				b.enemies[0].unit.speed_max = 5
 			_enemy(b,Vector2i(2,0 if opening else 2),42 if opening else 68,11,1)
 	battles[at] = b
 	return b
 
 
-func _enemy(b: BattleData, pos: Vector2i, health: int, power: int, actions: int, boss := false) -> void:
+func _enemy(b: BattleData, pos: Vector2i, health: int, power: int, actions: int, boss := false, sweep := "") -> void:
 	var unit := (WATCHER if boss else HOUND).duplicate() as UnitData
 	unit.set_meta("skin","rift_watcher" if boss else "void_hound")
 	unit.name_loc = {"ko":"균열의 감시자" if boss else "공허 사냥개","en":"Rift watcher" if boss else "Void hound"}
@@ -164,15 +186,17 @@ func _enemy(b: BattleData, pos: Vector2i, health: int, power: int, actions: int,
 	unit.attack = power
 	unit.is_boss = boss
 	unit.deck = [SHOT, SHOT, SHOT]
+	unit.set_meta("sweep",sweep)
+	if sweep != "" and not boss:
+		unit.name_loc = {"ko":"결정 파수꾼","en":"Crystal warden"}
 	if boss:
-		unit.deck.append_array([SHOT, GUARD, SHOT])
+		unit.deck.append_array([SHOT, SHOT, SHOT])
 		var heavy := SHOT.duplicate() as CardData
 		var dmg := DamageEffect.new()
-		dmg.percent = 175
+		dmg.percent = 135
 		heavy.effects = [dmg]
 		heavy.name_loc = {"ko":"심연의 눈","en":"Abyssal eye"}
-		heavy.description_loc = {"ko":"공격력 175%","en":"175% ATK"}
-		unit.deck[3] = heavy
+		heavy.description_loc = {"ko":"공격력 135%","en":"135% ATK"}
 		unit.deck[5] = heavy
 	var slot := BattleSlot.new()
 	slot.unit = unit

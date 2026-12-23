@@ -80,26 +80,3 @@ static func picture(parent: Node,tex: Texture2D,r: Rect2) -> TextureRect:
 	t.texture = tex
 	place(parent,t,r)
 	return t
-
-
-## 짧은 종소리를 PCM으로 만든다. 장면을 떠나면 함께 없어진다.
-static func tone(parent: Node, hz: float, duration := .22) -> void:
-	if DisplayServer.get_name() == "headless":
-		return
-	var stream := AudioStreamWAV.new()
-	stream.format = AudioStreamWAV.FORMAT_16_BITS
-	stream.mix_rate = 22050
-	var bytes := PackedByteArray()
-	var count := int(duration*stream.mix_rate)
-	bytes.resize(count*2)
-	for i in count:
-		var t := float(i)/stream.mix_rate
-		var a := t*TAU*hz
-		var env := minf(t*170.,1.)*pow(1.-t/duration,3.)
-		bytes.encode_s16(i*2,roundi((sin(a)+sin(a*2.01)*.28)*env*5400.))
-	stream.data = bytes
-	var player := AudioStreamPlayer.new()
-	parent.add_child(player)
-	player.stream = stream
-	player.finished.connect(player.queue_free)
-	player.play()

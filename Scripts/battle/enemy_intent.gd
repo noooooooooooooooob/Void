@@ -15,6 +15,11 @@ var card: CardData
 var target: BattleUnit
 ## 칸 예고 공격은 라운드 시작의 좌표를 기억한다. 이동한 대상을 따라가지 않는다.
 var locked_cell := BattleTypes.NO_CELL
+var locked_tiles: Array[Vector2i] = []
+
+
+func covers(cell: Vector2i) -> bool:
+	return locked_cell != BattleTypes.NO_CELL and (cell == locked_cell or cell in locked_tiles)
 
 
 func _init(intent_card: CardData = null, intent_target: BattleUnit = null) -> void:
