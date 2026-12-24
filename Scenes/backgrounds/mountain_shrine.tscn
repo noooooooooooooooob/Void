@@ -9,20 +9,20 @@
 [ext_resource type="Texture2D" uid="uid://ctcmme4k5l76" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_2_peaks.png" id="3_d85ih"]
 [ext_resource type="Script" uid="uid://kfqlce5jc3r8" path="res://Scripts/backgrounds/time_of_day_preset.gd" id="3_pfkmm"]
 [ext_resource type="Texture2D" uid="uid://dq7hwh04wytyh" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_2_peaks_falls.png" id="4_0tl2g"]
-[ext_resource type="Resource" uid="uid://ctl4mgc8bn6ew" path="res://moods/time_of_day/day.tres" id="4_ef7sl"]
-[ext_resource type="Texture2D" uid="uid://beh2u81ehbf47" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_3_clouds.png" id="4_u3v1s"]
 [ext_resource type="Resource" uid="uid://cgtt2vfi7r010" path="res://moods/time_of_day/dusk.tres" id="5_r6v7d"]
 [ext_resource type="Resource" uid="uid://fnfyf28x6bu4" path="res://moods/time_of_day/evening.tres" id="6_1g82b"]
+[ext_resource type="Resource" uid="uid://busimgjgrk2eh" path="res://moods/time_of_day/mountain_shrine/day.tres" id="6_2vw16"]
 [ext_resource type="Resource" uid="uid://bx345r02fd37q" path="res://moods/time_of_day/night.tres" id="7_3h437"]
-[ext_resource type="Texture2D" uid="uid://y10r80lkvkbe" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_5_frame.png" id="7_3n85n"]
 [ext_resource type="PackedScene" uid="uid://ieoms802e1ll" path="res://Scenes/backgrounds/parts/sun.tscn" id="10_e4phg"]
 [ext_resource type="PackedScene" uid="uid://c6ukbhguuqu65" path="res://Scenes/backgrounds/parts/moon.tscn" id="11_ifebh"]
 [ext_resource type="PackedScene" uid="uid://d0c06lwmncbhw" path="res://Scenes/backgrounds/parts/lightning.tscn" id="12_e4phg"]
 [ext_resource type="Shader" uid="uid://dwafxyamuamj0" path="res://Scenes/backgrounds/parts/depth_fog.gdshader" id="15_ifebh"]
 [ext_resource type="Texture2D" uid="uid://27otljiof8v6" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_n.png" id="15_ihiqf"]
+[ext_resource type="Shader" uid="uid://c5gvjxh53ppm7" path="res://Scenes/backgrounds/parts/cloud_drift.gdshader" id="16_2vw16"]
 [ext_resource type="PackedScene" uid="uid://tcjg0q1pr2y1" path="res://Scenes/backgrounds/parts/ground_fog.tscn" id="16_4p7ep"]
 [ext_resource type="Texture2D" uid="uid://brnpkfodlru26" path="res://Art/backgrounds/battle/shrine_garden_near_depth.png" id="16_ndu38"]
 [ext_resource type="PackedScene" uid="uid://cg1enfaofbv44" path="res://Scenes/backgrounds/parts/lantern_light.tscn" id="16_pfkmm"]
+[ext_resource type="Texture2D" uid="uid://70kytv45xq2b" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_3_clouds_strip.png" id="17_5xo0n"]
 [ext_resource type="Texture2D" uid="uid://1chhlvebkxoj" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_depth.png" id="17_mum4u"]
 [ext_resource type="Texture2D" uid="uid://dnx1arobvlhno" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_e.png" id="17_pfkmm"]
 [ext_resource type="Texture2D" uid="uid://bh8xjee2vf3ul" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_no_cloth.png" id="18_cj3tl"]
@@ -57,6 +57,10 @@ shader_parameter/fall_map = ExtResource("4_0tl2g")
 shader_parameter/fall_strength = 0.45
 shader_parameter/fall_speed = 24.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qtjf5"]
+shader = ExtResource("16_2vw16")
+shader_parameter/speed = 3.0
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ndu38"]
 resource_local_to_scene = true
 shader = ExtResource("15_ifebh")
@@ -80,7 +84,7 @@ diffuse_texture = ExtResource("18_cj3tl")
 normal_texture = ExtResource("15_ihiqf")
 texture_filter = 1
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_2vw16"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0tl2g"]
 resource_local_to_scene = true
 shader = ExtResource("21_3wbq2")
 shader_parameter/tree_turn = 0.0
@@ -104,7 +108,7 @@ shader_parameter/cloth_rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector
 shader_parameter/cloth_motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
 shader_parameter/cloth_winds = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_5xo0n"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2vw16"]
 resource_local_to_scene = true
 shader = ExtResource("25_5xo0n")
 shader_parameter/tree_turn = 0.0
@@ -123,7 +127,7 @@ diffuse_texture = ExtResource("23_0tl2g")
 normal_texture = ExtResource("15_ihiqf")
 texture_filter = 1
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_qtjf5"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5xo0n"]
 resource_local_to_scene = true
 shader = ExtResource("25_5xo0n")
 shader_parameter/tree_turn = 0.0
@@ -248,15 +252,16 @@ bloom = 0.5
 bloom_threshold = 1.05
 haze_targets = Array[NodePath]([NodePath("../Peaks")])
 haze_color = Color(0.67499995, 0.74333334, 0.8666667, 1)
-haze_amount = 0.275
+haze_amount = 0.16666666666666666
+haze_blur = 0.75
 rain_far_haze = 0.7
 haze_material = SubResource("ShaderMaterial_cj3tl")
 depth_targets = Array[NodePath]([NodePath("../Terrace")])
-depth_fog = 0.25
+depth_fog = 0.12
 shadow_color = Color(0.045, 0.046666667, 0.1, 0.5833333)
 shadow_length = 0.4666666666666667
 shadow_fade = 0.45
-presets = Array[ExtResource("3_pfkmm")]([ExtResource("4_ef7sl"), ExtResource("5_r6v7d"), ExtResource("6_1g82b"), ExtResource("7_3h437")])
+presets = Array[ExtResource("3_pfkmm")]([ExtResource("6_2vw16"), ExtResource("5_r6v7d"), ExtResource("6_1g82b"), ExtResource("7_3h437")])
 time_of_day = 10.0
 sky_horizon_y = 420.0
 
@@ -274,7 +279,6 @@ texture = ExtResource("1_75xxw")
 expand_mode = 1
 stretch_mode = 6
 script = ExtResource("2_xvwo6")
-strength = 28.0
 
 [node name="Sun" parent="." unique_id=662062533 instance=ExtResource("10_e4phg")]
 modulate = Color(1, 1, 1, 0.4)
@@ -306,11 +310,11 @@ texture = ExtResource("3_d85ih")
 expand_mode = 1
 stretch_mode = 6
 script = ExtResource("2_xvwo6")
-strength = 18.0
 
 [node name="Clouds" type="TextureRect" parent="." unique_id=550447403]
 light_mask = 0
 texture_filter = 1
+material = SubResource("ShaderMaterial_qtjf5")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -318,7 +322,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("4_u3v1s")
+texture = ExtResource("17_5xo0n")
 expand_mode = 1
 stretch_mode = 6
 script = ExtResource("2_xvwo6")
@@ -344,7 +348,7 @@ leaf_map = ExtResource("18_rtl5s")
 followers = Array[NodePath]([NodePath("../TreeRopes"), NodePath("../PropShadow")])
 
 [node name="PropShadow" parent="Terrace" unique_id=52111635 instance=ExtResource("20_mum4u")]
-material = SubResource("ShaderMaterial_2vw16")
+material = SubResource("ShaderMaterial_0tl2g")
 layout_mode = 1
 anchors_preset = 15
 casters = ExtResource("22_rtl5s")
@@ -352,7 +356,7 @@ cloth_art = ExtResource("23_0tl2g")
 cloths = Array[NodePath]([NodePath("../FlagLeft"), NodePath("../FlagRight"), NodePath("../ToriiCloth"), NodePath("../TreeRopes"), NodePath("../ToriiTassels")])
 
 [node name="FlagLeft" parent="Terrace" unique_id=1988109476 instance=ExtResource("24_2vw16")]
-material = SubResource("ShaderMaterial_5xo0n")
+material = SubResource("ShaderMaterial_2vw16")
 layout_mode = 1
 anchors_preset = 15
 texture = SubResource("CanvasTexture_scov0")
@@ -364,7 +368,7 @@ speed = 2.4
 distance = 0.88
 
 [node name="FlagMiddle" parent="Terrace" unique_id=913385155 instance=ExtResource("24_2vw16")]
-material = SubResource("ShaderMaterial_qtjf5")
+material = SubResource("ShaderMaterial_5xo0n")
 layout_mode = 1
 anchors_preset = 15
 texture = SubResource("CanvasTexture_scov0")
@@ -810,21 +814,6 @@ offset_left = 572.5564
 offset_top = 704.2668
 offset_right = 778.8031
 offset_bottom = 788.3615
-
-[node name="Frame" type="TextureRect" parent="." unique_id=1594549977]
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("7_3n85n")
-expand_mode = 1
-stretch_mode = 6
-script = ExtResource("2_xvwo6")
-strength = -14.0
 
 [node name="CharacterLight" type="PointLight2D" parent="." unique_id=923201154]
 position = Vector2(1548, 209)
