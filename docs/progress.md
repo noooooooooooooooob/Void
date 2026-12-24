@@ -1,8 +1,17 @@
 # Project Void 개발 진행 상황
 
-마지막 갱신: 2026-12-24
+마지막 갱신: 2026-12-25
 
 코드 구조 관계도 (Figma): https://www.figma.com/design/tQfd1uNHyAqbmYuwPUHkan — 카드 데이터 흐름 / 데이터 구조 / 전투 런타임, 구현됨·예정 색 구분
+
+## 산 신사 창문 불빛·맑은 날 소리 (2026-12-25)
+
+- 해가 지면 먼 누각의 창문이 하나씩 켜진다. 바람·먼 폭포 소리가 깔리고 가끔 종이 울린다. [설계](superpowers/specs/2026-12-25-shrine-night-windows-and-ambience-design.md)
+- 격자에서 표시한 칸마다 밝은 테두리를 둘러 붙은 칸도 세어진다
+
+## 격자 모서리 표시 (2026-12-24)
+
+- 전투 격자의 얇은 흰 테두리를 빼고, 칸이 만나는 곳에만 배경과 같은 3px 픽셀 표시를 남겼다. 배경 8개 의뢰 모두 적용, 진하기는 판마다 `corner_strength`. [설계](superpowers/specs/2026-12-24-grid-corner-marks-design.md)
 
 ## 산 신사 구름 세 겹 (2026-12-24)
 

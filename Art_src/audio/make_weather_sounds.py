@@ -1,7 +1,9 @@
-"""빗소리와 천둥소리를 합성한다 (설계 docs/superpowers/specs/2026-12-24-weather-sound-design.md).
+"""빗소리·천둥소리와 맑은 날의 바람·먼 폭포·종소리를 합성한다
+(설계 docs/superpowers/specs/2026-12-24-weather-sound-design.md, 2026-12-25-shrine-night-windows-and-ambience-design.md).
 
 사용: python make_weather_sounds.py <나갈 폴더>   (numpy·scipy·ffmpeg 필요)
-나가는 파일: rain.ogg (12초, 끝과 처음이 이어짐), thunder_near.ogg, thunder_far.ogg
+나가는 파일: rain.ogg (12초, 끝과 처음이 이어짐), thunder_near.ogg, thunder_far.ogg,
+  wind.ogg (24초, 이어짐), waterfall_far.ogg (14초, 이어짐), bell.ogg
 """
 import subprocess
 import sys
@@ -79,6 +81,54 @@ def thunder(seconds, crack, bursts, top):
     return out * fade[:, None]
 
 
+def slow_curve(n, waves):
+    """끝과 처음이 이어지는 느린 물결 (0~1). waves = (한 바퀴에 몇 번, 크기, 시작 위치)"""
+    t = np.arange(n) / n
+    x = sum(size * np.sin(2 * np.pi * (k * t + at)) for k, size, at in waves)
+    return (x - x.min()) / (x.max() - x.min())
+
+
+def wind(seconds=24):
+    n = SR * seconds
+    out = np.zeros((n, 2))
+    gust = slow_curve(n, [(2, 1, .1), (3, .7, .6), (5, .45, .3), (7, .3, .8)])
+    low = shaped_noise(n, lambda f: band(f, 90, 420, 3))
+    mid = shaped_noise(n, lambda f: band(f, 350, 1100, 3))
+    leaf = shaped_noise(n, lambda f: band(f, 2200, 6500, 3))  # 잎 스치는 소리는 바람보다 조금 늦게
+    for ch in range(2):
+        own = shaped_noise(n, lambda f: band(f, 90, 700, 3))
+        out[:, ch] = (low * (.35 + .65 * gust) + .5 * mid * gust ** 2 + .16 * leaf * np.roll(gust, SR // 3) ** 3
+                      + .4 * own * (.3 + .7 * gust))
+    return out
+
+
+def waterfall(seconds=14):
+    n = SR * seconds
+    out = np.zeros((n, 2))
+    common = shaped_noise(n, lambda f: band(f, 180, 1300))
+    sway = .88 + .12 * slow_curve(n, [(3, 1, 0), (5, .6, .4)])
+    for ch in range(2):
+        out[:, ch] = (.8 * common + .5 * shaped_noise(n, lambda f: band(f, 180, 1300))) * sway
+    return out
+
+
+def bell(seconds=11):
+    """절의 큰 종. 높은 울림이 먼저 사라지고 낮은 울림이 끝까지 남는다 (사용자 결정: 끊지 않고 이어짐)"""
+    n = int(SR * seconds)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    for ratio, size, fall in ((.5, .5, .3), (1, 1, .42), (1.19, .55, .7), (1.5, .35, 1.1), (2, .6, 1.2),
+                              (2.52, .3, 1.8), (3.01, .22, 2.4), (4.1, .14, 3.5), (5.4, .08, 5)):
+        for off in (-.35, .35):  # 살짝 어긋난 두 음이 웅웅거림을 만든다
+            x += .5 * size * np.sin(2 * np.pi * (146 * ratio + off) * t + rng.random() * 6) * np.exp(-t * fall)
+    x *= np.clip(t / .006, 0, 1)
+    m = int(SR * 1.5)
+    tail = shaped_noise(m, lambda f: band(f, 80, 900)) * np.exp(-np.arange(m) / SR * 4)
+    x = x + .22 * fftconvolve(x, tail / np.sqrt(np.sum(tail ** 2)))[:n]
+    x *= np.clip((seconds - t) / 4, 0, 1) ** 1.5
+    return np.stack([x, x], 1)
+
+
 def save(name, x, folder, peak=None, rms_db=None):
     x = x * (peak / np.abs(x).max() if peak else 10 ** (rms_db / 20) / np.sqrt(np.mean(x ** 2)))
     assert np.abs(x).max() <= 1, name + " 소리가 깨진다"
@@ -94,3 +144,6 @@ if __name__ == "__main__":
     save("rain.ogg", rain(), sys.argv[1], rms_db=-22)
     save("thunder_near.ogg", thunder(6.5, .9, ((0, 1, .5), (.35, .9, .9), (1.3, .6, 1.0), (2.4, .35, 1.2)), 260), sys.argv[1], peak=.85)
     save("thunder_far.ogg", thunder(7.5, 0, ((0, .6, .9), (.8, 1, 1.1), (2.0, .6, 1.2), (3.2, .35, 1.3)), 150), sys.argv[1], peak=.7)
+    save("wind.ogg", wind(), sys.argv[1], rms_db=-24)
+    save("waterfall_far.ogg", waterfall(), sys.argv[1], rms_db=-26)
+    save("bell.ogg", bell(), sys.argv[1], peak=.6)
