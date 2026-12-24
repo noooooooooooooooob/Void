@@ -2,7 +2,7 @@ extends GutTest
 # 산 신사 배경: 다섯 층 모두 640×360 픽셀 그림 (2026-12-22, 픽셀 기준 640×360 결정), Nearest.
 
 const SCENE := "res://Scenes/backgrounds/mountain_shrine.tscn"
-const LAYERS := ["Sky", "Peaks", "Clouds", "Terrace"]
+const LAYERS := ["Sky", "Peaks", "CloudsFar", "CloudsMid", "Clouds", "Terrace"]
 
 var bg: Control
 

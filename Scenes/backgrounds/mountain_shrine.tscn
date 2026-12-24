@@ -25,10 +25,13 @@
 [ext_resource type="Texture2D" uid="uid://70kytv45xq2b" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_3_clouds_strip.png" id="17_5xo0n"]
 [ext_resource type="Texture2D" uid="uid://1chhlvebkxoj" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_depth.png" id="17_mum4u"]
 [ext_resource type="Texture2D" uid="uid://dnx1arobvlhno" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_e.png" id="17_pfkmm"]
+[ext_resource type="Texture2D" uid="uid://dtib0vveoiwkj" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_3_clouds_depth.png" id="17_qtjf5"]
 [ext_resource type="Texture2D" uid="uid://bh8xjee2vf3ul" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_no_cloth.png" id="18_cj3tl"]
 [ext_resource type="PackedScene" uid="uid://c0isr8lj8ah6y" path="res://Scenes/backgrounds/parts/wet_floor.tscn" id="18_r6v7d"]
+[ext_resource type="Texture2D" uid="uid://de3rxfwttn8fd" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_3_clouds_far.png" id="18_rd634"]
 [ext_resource type="Texture2D" uid="uid://clgxunhbjj4wq" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_leaves.png" id="18_rtl5s"]
 [ext_resource type="Texture2D" uid="uid://bd8hh8dtwj2fm" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_wet.png" id="19_1g82b"]
+[ext_resource type="Texture2D" uid="uid://b8cse44xl2li8" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_3_clouds_mid.png" id="19_scov0"]
 [ext_resource type="PackedScene" uid="uid://drfyca538cfkn" path="res://Scenes/backgrounds/parts/rain.tscn" id="20_1g82b"]
 [ext_resource type="PackedScene" uid="uid://cry0b2bqnpqa1" path="res://Scenes/backgrounds/parts/prop_shadow.tscn" id="20_mum4u"]
 [ext_resource type="PackedScene" uid="uid://tl4elpdri44" path="res://Scenes/backgrounds/parts/tree_sway.tscn" id="21_0tl2g"]
@@ -42,12 +45,12 @@
 [ext_resource type="PackedScene" uid="uid://chmxvg8wtjq0g" path="res://Scenes/backgrounds/parts/cloud_shadow.tscn" id="27_n3mnc"]
 [ext_resource type="Shader" uid="uid://b0nx4xit5bsiw" path="res://Scenes/backgrounds/parts/cloud_shadow.gdshader" id="28_8qr25"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_cj3tl"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0tl2g"]
 resource_local_to_scene = true
 shader = ExtResource("2_ihiqf")
 shader_parameter/haze = Color(0.56452376, 0.6142734, 0.70823777, 1)
-shader_parameter/amount = 0.44000000000000006
-shader_parameter/blur = 1.5
+shader_parameter/amount = 0.3966666666666667
+shader_parameter/blur = 0.75
 shader_parameter/far_mix = 0.42
 shader_parameter/far_color = Color(0.84, 0.759, 0.818, 1)
 shader_parameter/depth_map = ExtResource("3_4p7ep")
@@ -57,18 +60,37 @@ shader_parameter/fall_map = ExtResource("4_0tl2g")
 shader_parameter/fall_strength = 0.45
 shader_parameter/fall_speed = 24.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_qtjf5"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fs8ro"]
 shader = ExtResource("16_2vw16")
-shader_parameter/speed = 3.0
+shader_parameter/speed = 0.5
+shader_parameter/depth_map = ExtResource("17_qtjf5")
+shader_parameter/depth_at = 0.33
+shader_parameter/haze = Color(0.75, 0.82, 0.92, 1)
+shader_parameter/air = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fmdu7"]
+shader = ExtResource("16_2vw16")
+shader_parameter/speed = 1.0
+shader_parameter/depth_map = ExtResource("17_qtjf5")
+shader_parameter/depth_at = 0.68
+shader_parameter/haze = Color(0.75, 0.82, 0.92, 1)
+shader_parameter/air = 0.32
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w5mp8"]
+shader = ExtResource("16_2vw16")
+shader_parameter/speed = 2.0
+shader_parameter/depth_at = 1.0
+shader_parameter/haze = Color(0.75, 0.82, 0.92, 1)
+shader_parameter/air = 0.15
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ndu38"]
 resource_local_to_scene = true
 shader = ExtResource("15_ifebh")
-shader_parameter/tree_turn = 0.0
+shader_parameter/tree_turn = 0.9329050552411658
 shader_parameter/tree_pivot = Vector2(150, 60)
 shader_parameter/tree_reach = 195.0
 shader_parameter/haze = Color(0.56452376, 0.6142734, 0.70823777, 1)
-shader_parameter/amount = 0.25
+shader_parameter/amount = 0.12
 shader_parameter/use_depth_map = true
 shader_parameter/depth_map = ExtResource("17_mum4u")
 shader_parameter/far_depth = 0.27
@@ -76,56 +98,38 @@ shader_parameter/near_depth = 0.85
 shader_parameter/far_y = 190.0
 shader_parameter/near_y = 280.0
 shader_parameter/leaf_map = ExtResource("18_rtl5s")
-shader_parameter/leaf_amount = 0.0
-shader_parameter/puffs = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/leaf_amount = 1.0
+shader_parameter/puffs = PackedVector2Array(0.4970861, 0.7790339, 5.4777827, 0.8145286, 8.892858, 0.8733203, 11.63686, 0.7546862)
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_ef7sl"]
 diffuse_texture = ExtResource("18_cj3tl")
 normal_texture = ExtResource("15_ihiqf")
 texture_filter = 1
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0tl2g"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2vw16"]
 resource_local_to_scene = true
 shader = ExtResource("21_3wbq2")
-shader_parameter/tree_turn = 0.0
+shader_parameter/tree_turn = 0.9329050552411658
 shader_parameter/tree_pivot = Vector2(150, 60)
 shader_parameter/tree_reach = 195.0
 shader_parameter/casters = ExtResource("22_rtl5s")
 shader_parameter/cloth_art = ExtResource("23_0tl2g")
-shader_parameter/shadow_color = Color(0, 0, 0, 0)
-shader_parameter/fade = 0.6
+shader_parameter/shadow_color = Color(0.045, 0.046666667, 0.1, 0.35333332)
+shader_parameter/fade = 0.45
 shader_parameter/tilt = 0.5
-shader_parameter/shadow_length = 1.0
-shader_parameter/has_sun = false
-shader_parameter/sun = Vector2(0, 0)
+shader_parameter/shadow_length = 1.2133333333333334
+shader_parameter/has_sun = true
+shader_parameter/sun = Vector2(150, 12.982941)
 shader_parameter/tree_foot = Vector2(85, 190)
 shader_parameter/torii_foot = Vector2(530, 192)
 shader_parameter/lantern_left_foot = Vector2(47, 198)
 shader_parameter/lantern_right_foot = Vector2(600, 198)
+shader_parameter/fence_foot = Vector2(290, 189)
 shader_parameter/lantern_shade = 1.0
-shader_parameter/cloth_count = 0
-shader_parameter/cloth_rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
-shader_parameter/cloth_motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
-shader_parameter/cloth_winds = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_2vw16"]
-resource_local_to_scene = true
-shader = ExtResource("25_5xo0n")
-shader_parameter/tree_turn = 0.0
-shader_parameter/tree_pivot = Vector2(150, 60)
-shader_parameter/tree_reach = 195.0
-shader_parameter/count = 0
-shader_parameter/rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
-shader_parameter/motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
-shader_parameter/winds = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/fold = 0.0
-shader_parameter/haze = Color(0, 0, 0, 0)
-shader_parameter/haze_amount = 0.0
-
-[sub_resource type="CanvasTexture" id="CanvasTexture_scov0"]
-diffuse_texture = ExtResource("23_0tl2g")
-normal_texture = ExtResource("15_ihiqf")
-texture_filter = 1
+shader_parameter/cloth_count = 19
+shader_parameter/cloth_rects = Array[Vector4]([Vector4(105, 85, 16, 72), Vector4(611, 38, 21, 105), Vector4(507, 81, 10, 39), Vector4(10, 56, 5, 23), Vector4(29, 52, 7, 21), Vector4(57, 18, 8, 23), Vector4(107, 58, 4, 10), Vector4(119, 53, 4, 14), Vector4(129, 53, 42, 46), Vector4(174, 66, 7, 21), Vector4(186, 66, 4, 11), Vector4(201, 72, 4, 12), Vector4(233, 56, 4, 17), Vector4(244, 54, 5, 24), Vector4(503, 84, 2, 9), Vector4(519, 90, 4, 12), Vector4(530, 96, 6, 15), Vector4(547, 92, 4, 14), Vector4(558, 82, 5, 20), Vector4(0, 0, 0, 0)])
+shader_parameter/cloth_motions = Array[Vector4]([Vector4(1, 1.1, 2.4, 0), Vector4(1, 1.1, 2.4, 3.4), Vector4(0, 0.9, 2, 5.1), Vector4(0, 0.7, 1.6, 0.6), Vector4(0, 0.7, 1.6, 1.9), Vector4(0, 0.7, 1.6, 3.2), Vector4(0, 0.7, 1.6, 4.5), Vector4(0, 0.7, 1.6, 5.8), Vector4(0, 0.7, 1.6, 7.1), Vector4(0, 0.7, 1.6, 8.4), Vector4(0, 0.7, 1.6, 9.7), Vector4(0, 0.7, 1.6, 11), Vector4(0, 0.7, 1.6, 12.3), Vector4(0, 0.7, 1.6, 13.6), Vector4(0, 0.6, 1.5, 2.2), Vector4(0, 0.6, 1.5, 3.5), Vector4(0, 0.6, 1.5, 4.8), Vector4(0, 0.6, 1.5, 6.1), Vector4(0, 0.6, 1.5, 7.4), Vector4(0, 0, 0, 0)])
+shader_parameter/cloth_winds = PackedFloat32Array(-3.7, -3.7, -2.4, -1.9, -1.9, -1.9, -1.9, -1.9, -1.9, -1.9, -1.9, -1.9, -1.9, -1.9, -1.6, -1.6, -1.6, -1.6, -1.6, 0)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5xo0n"]
 resource_local_to_scene = true
@@ -133,13 +137,18 @@ shader = ExtResource("25_5xo0n")
 shader_parameter/tree_turn = 0.0
 shader_parameter/tree_pivot = Vector2(150, 60)
 shader_parameter/tree_reach = 195.0
-shader_parameter/count = 0
-shader_parameter/rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
-shader_parameter/motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
-shader_parameter/winds = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/fold = 0.0
-shader_parameter/haze = Color(0, 0, 0, 0)
-shader_parameter/haze_amount = 0.0
+shader_parameter/count = 1
+shader_parameter/rects = Array[Vector4]([Vector4(105, 85, 16, 72), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)])
+shader_parameter/motions = Array[Vector4]([Vector4(1, 1.1, 2.4, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)])
+shader_parameter/winds = PackedFloat32Array(-3.7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/fold = 0.16
+shader_parameter/haze = Color(0.56452376, 0.6142734, 0.70823777, 1)
+shader_parameter/haze_amount = 0.1056
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_scov0"]
+diffuse_texture = ExtResource("23_0tl2g")
+normal_texture = ExtResource("15_ihiqf")
+texture_filter = 1
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rd634"]
 resource_local_to_scene = true
@@ -147,13 +156,13 @@ shader = ExtResource("25_5xo0n")
 shader_parameter/tree_turn = 0.0
 shader_parameter/tree_pivot = Vector2(150, 60)
 shader_parameter/tree_reach = 195.0
-shader_parameter/count = 0
-shader_parameter/rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
-shader_parameter/motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
-shader_parameter/winds = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/count = 1
+shader_parameter/rects = Array[Vector4]([Vector4(385, 134, 16, 46), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)])
+shader_parameter/motions = Array[Vector4]([Vector4(0, 0.9, 2, 1.7), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)])
+shader_parameter/winds = PackedFloat32Array(-2.4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/fold = 0.0
-shader_parameter/haze = Color(0, 0, 0, 0)
-shader_parameter/haze_amount = 0.0
+shader_parameter/haze = Color(0.56452376, 0.6142734, 0.70823777, 1)
+shader_parameter/haze_amount = 0.1092
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_scov0"]
 resource_local_to_scene = true
@@ -161,13 +170,13 @@ shader = ExtResource("25_5xo0n")
 shader_parameter/tree_turn = 0.0
 shader_parameter/tree_pivot = Vector2(150, 60)
 shader_parameter/tree_reach = 195.0
-shader_parameter/count = 0
-shader_parameter/rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
-shader_parameter/motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
-shader_parameter/winds = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/fold = 0.0
-shader_parameter/haze = Color(0, 0, 0, 0)
-shader_parameter/haze_amount = 0.0
+shader_parameter/count = 1
+shader_parameter/rects = Array[Vector4]([Vector4(611, 38, 21, 105), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)])
+shader_parameter/motions = Array[Vector4]([Vector4(1, 1.1, 2.4, 3.4), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)])
+shader_parameter/winds = PackedFloat32Array(-3.7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/fold = 0.16
+shader_parameter/haze = Color(0.56452376, 0.6142734, 0.70823777, 1)
+shader_parameter/haze_amount = 0.1008
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gdo8t"]
 resource_local_to_scene = true
@@ -175,32 +184,46 @@ shader = ExtResource("25_5xo0n")
 shader_parameter/tree_turn = 0.0
 shader_parameter/tree_pivot = Vector2(150, 60)
 shader_parameter/tree_reach = 195.0
-shader_parameter/count = 0
-shader_parameter/rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
-shader_parameter/motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
-shader_parameter/winds = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/count = 1
+shader_parameter/rects = Array[Vector4]([Vector4(507, 81, 10, 39), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)])
+shader_parameter/motions = Array[Vector4]([Vector4(0, 0.9, 2, 5.1), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)])
+shader_parameter/winds = PackedFloat32Array(-2.4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/fold = 0.0
-shader_parameter/haze = Color(0, 0, 0, 0)
-shader_parameter/haze_amount = 0.0
+shader_parameter/haze = Color(0.56452376, 0.6142734, 0.70823777, 1)
+shader_parameter/haze_amount = 0.0948
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6kmgb"]
+resource_local_to_scene = true
+shader = ExtResource("25_5xo0n")
+shader_parameter/tree_turn = 0.9329050552411658
+shader_parameter/tree_pivot = Vector2(150, 60)
+shader_parameter/tree_reach = 195.0
+shader_parameter/count = 11
+shader_parameter/rects = Array[Vector4]([Vector4(10, 56, 5, 23), Vector4(29, 52, 7, 21), Vector4(57, 18, 8, 23), Vector4(107, 58, 4, 10), Vector4(119, 53, 4, 14), Vector4(129, 53, 42, 46), Vector4(174, 66, 7, 21), Vector4(186, 66, 4, 11), Vector4(201, 72, 4, 12), Vector4(233, 56, 4, 17), Vector4(244, 54, 5, 24), Vector4(0, 0, 0, 0)])
+shader_parameter/motions = Array[Vector4]([Vector4(0, 0.7, 1.6, 0.6), Vector4(0, 0.7, 1.6, 1.9), Vector4(0, 0.7, 1.6, 3.2), Vector4(0, 0.7, 1.6, 4.5), Vector4(0, 0.7, 1.6, 5.8), Vector4(0, 0.7, 1.6, 7.1), Vector4(0, 0.7, 1.6, 8.4), Vector4(0, 0.7, 1.6, 9.7), Vector4(0, 0.7, 1.6, 11), Vector4(0, 0.7, 1.6, 12.3), Vector4(0, 0.7, 1.6, 13.6), Vector4(0, 0, 0, 0)])
+shader_parameter/winds = PackedFloat32Array(-1.9, -1.9, -1.9, -1.9, -1.9, -1.9, -1.9, -1.9, -1.9, -1.9, -1.9, 0)
+shader_parameter/fold = 0.0
+shader_parameter/haze = Color(0.56452376, 0.6142734, 0.70823777, 1)
+shader_parameter/haze_amount = 0.0804
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bw7np"]
 resource_local_to_scene = true
 shader = ExtResource("25_5xo0n")
 shader_parameter/tree_turn = 0.0
 shader_parameter/tree_pivot = Vector2(150, 60)
 shader_parameter/tree_reach = 195.0
-shader_parameter/count = 0
-shader_parameter/rects = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
-shader_parameter/motions = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
-shader_parameter/winds = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/count = 5
+shader_parameter/rects = Array[Vector4]([Vector4(503, 84, 2, 9), Vector4(519, 90, 4, 12), Vector4(530, 96, 6, 15), Vector4(547, 92, 4, 14), Vector4(558, 82, 5, 20), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)])
+shader_parameter/motions = Array[Vector4]([Vector4(0, 0.6, 1.5, 2.2), Vector4(0, 0.6, 1.5, 3.5), Vector4(0, 0.6, 1.5, 4.8), Vector4(0, 0.6, 1.5, 6.1), Vector4(0, 0.6, 1.5, 7.4), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)])
+shader_parameter/winds = PackedFloat32Array(-1.6, -1.6, -1.6, -1.6, -1.6, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/fold = 0.0
-shader_parameter/haze = Color(0, 0, 0, 0)
-shader_parameter/haze_amount = 0.0
+shader_parameter/haze = Color(0.56452376, 0.6142734, 0.70823777, 1)
+shader_parameter/haze_amount = 0.0948
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_r6v7d"]
 light_mode = 1
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_bw7np"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wbfeo"]
 resource_local_to_scene = true
 shader = ExtResource("28_8qr25")
 shader_parameter/strength = 0.48
@@ -255,7 +278,7 @@ haze_color = Color(0.67499995, 0.74333334, 0.8666667, 1)
 haze_amount = 0.16666666666666666
 haze_blur = 0.75
 rain_far_haze = 0.7
-haze_material = SubResource("ShaderMaterial_cj3tl")
+haze_material = SubResource("ShaderMaterial_0tl2g")
 depth_targets = Array[NodePath]([NodePath("../Terrace")])
 depth_fog = 0.12
 shadow_color = Color(0.045, 0.046666667, 0.1, 0.5833333)
@@ -298,7 +321,7 @@ grow_vertical = 2
 [node name="Peaks" type="TextureRect" parent="." unique_id=2097159209]
 light_mask = 0
 texture_filter = 1
-material = SubResource("ShaderMaterial_cj3tl")
+material = SubResource("ShaderMaterial_0tl2g")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -311,10 +334,42 @@ expand_mode = 1
 stretch_mode = 6
 script = ExtResource("2_xvwo6")
 
-[node name="Clouds" type="TextureRect" parent="." unique_id=550447403]
+[node name="CloudsFar" type="TextureRect" parent="." unique_id=1902261985 groups=["mood_cloud"]]
 light_mask = 0
 texture_filter = 1
-material = SubResource("ShaderMaterial_qtjf5")
+material = SubResource("ShaderMaterial_fs8ro")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("18_rd634")
+expand_mode = 1
+stretch_mode = 6
+script = ExtResource("2_xvwo6")
+
+[node name="CloudsMid" type="TextureRect" parent="." unique_id=110289267 groups=["mood_cloud"]]
+light_mask = 0
+texture_filter = 1
+material = SubResource("ShaderMaterial_fmdu7")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("19_scov0")
+expand_mode = 1
+stretch_mode = 6
+script = ExtResource("2_xvwo6")
+
+[node name="Clouds" type="TextureRect" parent="." unique_id=550447403 groups=["mood_cloud"]]
+light_mask = 0
+texture_filter = 1
+material = SubResource("ShaderMaterial_w5mp8")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -348,15 +403,16 @@ leaf_map = ExtResource("18_rtl5s")
 followers = Array[NodePath]([NodePath("../TreeRopes"), NodePath("../PropShadow")])
 
 [node name="PropShadow" parent="Terrace" unique_id=52111635 instance=ExtResource("20_mum4u")]
-material = SubResource("ShaderMaterial_0tl2g")
+material = SubResource("ShaderMaterial_2vw16")
 layout_mode = 1
 anchors_preset = 15
 casters = ExtResource("22_rtl5s")
 cloth_art = ExtResource("23_0tl2g")
 cloths = Array[NodePath]([NodePath("../FlagLeft"), NodePath("../FlagRight"), NodePath("../ToriiCloth"), NodePath("../TreeRopes"), NodePath("../ToriiTassels")])
+fence_foot = null
 
 [node name="FlagLeft" parent="Terrace" unique_id=1988109476 instance=ExtResource("24_2vw16")]
-material = SubResource("ShaderMaterial_2vw16")
+material = SubResource("ShaderMaterial_5xo0n")
 layout_mode = 1
 anchors_preset = 15
 texture = SubResource("CanvasTexture_scov0")
@@ -368,7 +424,7 @@ speed = 2.4
 distance = 0.88
 
 [node name="FlagMiddle" parent="Terrace" unique_id=913385155 instance=ExtResource("24_2vw16")]
-material = SubResource("ShaderMaterial_5xo0n")
+material = SubResource("ShaderMaterial_rd634")
 layout_mode = 1
 anchors_preset = 15
 texture = SubResource("CanvasTexture_scov0")
@@ -379,7 +435,7 @@ phase = 1.7
 distance = 0.91
 
 [node name="FlagRight" parent="Terrace" unique_id=2064576836 instance=ExtResource("24_2vw16")]
-material = SubResource("ShaderMaterial_rd634")
+material = SubResource("ShaderMaterial_scov0")
 layout_mode = 1
 anchors_preset = 15
 texture = SubResource("CanvasTexture_scov0")
@@ -392,7 +448,7 @@ phase = 3.4
 distance = 0.84
 
 [node name="ToriiCloth" parent="Terrace" unique_id=108414174 instance=ExtResource("24_2vw16")]
-material = SubResource("ShaderMaterial_scov0")
+material = SubResource("ShaderMaterial_gdo8t")
 layout_mode = 1
 anchors_preset = 15
 texture = SubResource("CanvasTexture_scov0")
@@ -403,7 +459,7 @@ phase = 5.1
 distance = 0.79
 
 [node name="TreeRopes" parent="Terrace" unique_id=290713530 instance=ExtResource("24_2vw16")]
-material = SubResource("ShaderMaterial_gdo8t")
+material = SubResource("ShaderMaterial_6kmgb")
 layout_mode = 1
 anchors_preset = 15
 texture = SubResource("CanvasTexture_scov0")
@@ -415,7 +471,7 @@ phase = 0.6
 distance = 0.67
 
 [node name="ToriiTassels" parent="Terrace" unique_id=2127840231 instance=ExtResource("24_2vw16")]
-material = SubResource("ShaderMaterial_6kmgb")
+material = SubResource("ShaderMaterial_bw7np")
 layout_mode = 1
 anchors_preset = 15
 texture = SubResource("CanvasTexture_scov0")
@@ -428,7 +484,7 @@ distance = 0.79
 
 [node name="LanternLightLeft" parent="Terrace" unique_id=2021930565 instance=ExtResource("16_pfkmm")]
 position = Vector2(144, 450)
-energy = 1.628
+energy = 1.5534966
 texture_scale = 3.0
 height = 100.0
 halo_size = 1.9
@@ -438,7 +494,7 @@ unit_shadow = 0.7
 
 [node name="LanternLightRight" parent="Terrace" unique_id=746098261 instance=ExtResource("16_pfkmm")]
 position = Vector2(1800, 456)
-energy = 1.628
+energy = 1.650999
 texture_scale = 3.0
 height = 100.0
 halo_size = 1.9
@@ -489,7 +545,7 @@ grow_vertical = 2
 rain_cut = 2.0
 
 [node name="CloudShadow" parent="." unique_id=1248408037 instance=ExtResource("27_n3mnc")]
-material = SubResource("ShaderMaterial_bw7np")
+material = SubResource("ShaderMaterial_wbfeo")
 layout_mode = 1
 depth_map = ExtResource("16_ndu38")
 

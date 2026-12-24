@@ -50,3 +50,52 @@ func test_sky_and_peaks_stay_still():
 		layer._apply()
 		assert_eq(layer.offset_left, layer._base_left, n)
 		assert_eq(layer.offset_right, layer._base_right, n)
+
+
+# 구름 세 겹 (2026-12-24): 멀수록 느리고, 공기 색이 많이 섞이고, 더 가까운 산에 가린다
+func test_three_layers_get_farther():
+	var bg := clouds.get_parent()
+	var last_speed := 0.0
+	var last_depth := 0.0
+	var last_air := 1.0
+	for n in ["CloudsFar", "CloudsMid", "Clouds"]:
+		var layer := bg.get_node(n) as ParallaxDepth
+		var m := layer.material as ShaderMaterial
+		assert_gt(float(m.get_shader_parameter(&"speed")), last_speed, n)
+		assert_gt(float(m.get_shader_parameter(&"depth_at")), last_depth, n)
+		assert_lt(float(m.get_shader_parameter(&"air")), last_air, n)
+		assert_gt(layer.get_index(), bg.get_node("Peaks").get_index(), n)
+		last_speed = m.get_shader_parameter(&"speed")
+		last_depth = m.get_shader_parameter(&"depth_at")
+		last_air = m.get_shader_parameter(&"air")
+		if n != "Clouds":
+			assert_eq(layer.strength, 0.0, "뎁스맵과 자리가 어긋나지 않게")
+			assert_not_null(m.get_shader_parameter(&"depth_map"), n)
+	assert_eq(last_depth, 1.0, "앞 겹은 모든 산 앞")
+
+
+# 저녁에는 구름도 노을빛 공기 색을 받는다
+func test_clouds_take_the_air_color_of_the_time():
+	var bg := clouds.get_parent()
+	var mood := bg.get_node("BattleMood") as BattleMood
+	mood.time_flows = false
+	mood.set_gloom(0.0, Color.WHITE)
+	for t in [10.0, 18.0, 23.0]:
+		mood.time_of_day = t
+		for n in ["CloudsFar", "CloudsMid", "Clouds"]:
+			var haze: Color = (bg.get_node(n).material as ShaderMaterial).get_shader_parameter(&"haze")
+			assert_true(haze.is_equal_approx(mood.haze_color), "%s %d시" % [n, t])
+
+
+# 폭포는 구름을 뚫고 나오지 않는다: 구름용 뎁스맵에서 폭포가 원래보다 가까워진 칸이 없다
+func test_cloud_depth_never_pulls_falls_closer():
+	var art := "res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_"
+	var before := (load(art + "2_peaks_depth.png") as Texture2D).get_image()
+	var after := (load(art + "3_clouds_depth.png") as Texture2D).get_image()
+	var falls := (load(art + "2_peaks_falls.png") as Texture2D).get_image()
+	var lower := 0
+	for y in 360:
+		for x in 640:
+			if falls.get_pixel(x, y).r > 0.0:
+				lower += int(after.get_pixel(x, y).r < before.get_pixel(x, y).r - 0.02)
+	assert_gt(lower, 500)

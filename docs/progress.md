@@ -4,6 +4,10 @@
 
 코드 구조 관계도 (Figma): https://www.figma.com/design/tQfd1uNHyAqbmYuwPUHkan — 카드 데이터 흐름 / 데이터 구조 / 전투 런타임, 구현됨·예정 색 구분
 
+## 산 신사 구름 세 겹 (2026-12-24)
+
+- 난간 너머 구름을 세 겹으로 나눴다. 뎁스맵으로 산 사이를 지나가고, 멀수록 작고 옅고 느리다. 공기 색은 시간대를 따른다. [설계](superpowers/specs/2026-12-24-cloud-drift-design.md)
+
 ## 산 신사 울타리 그림자 (2026-12-24)
 
 - 가운데 울타리와 거기 꽂힌 깃대가 해·달 반대쪽 바닥에 그림자를 드리운다. 나무·토리이와 같은 규칙이고 비가 오면 옅어진다. [설계](superpowers/specs/2026-12-23-cloth-and-prop-shadow-design.md)
