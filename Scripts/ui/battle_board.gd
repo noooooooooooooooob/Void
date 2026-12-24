@@ -21,19 +21,26 @@ const SIZE := 5
 @export var side: BattleTypes.Side = BattleTypes.Side.ALLY
 
 ## 판 5×5 전체의 네 모서리 (판 기준 좌표, 왼쪽 위부터 시계 방향). 3행 전투는 이 테두리의 가운데 3행만 쓴다.
-## 기본값은 650 정사각형: 틈 절반만큼 밖으로 잡아 칸이 130 간격·120 크기로 놓인다
+## 기본값은 650 정사각형: 칸이 130 간격으로 놓인다
 @export var corners: PackedVector2Array = PackedVector2Array([Vector2(-5, -5), Vector2(645, -5), Vector2(645, 645), Vector2(-5, 645)]):
 	set(value):
 		corners = value
 		if is_node_ready():
 			layout_cells()
 
-## 칸 사이 틈 (칸 피치 대비 비율, 0 이상 0.5 미만)
-@export_range(0.0, 0.49, 0.001) var cell_gap: float = 10.0 / 130.0:
+## 칸 사이 틈 (칸 피치 대비 비율, 0 이상 0.5 미만). 0 이면 이웃한 칸의 모서리 표시가 하나로 합쳐진다 (2026-12-24 사용자 결정)
+@export_range(0.0, 0.49, 0.001) var cell_gap: float = 0.0:
 	set(value):
 		cell_gap = value
 		if is_node_ready():
 			layout_cells()
+
+## 칸 모서리 표시의 진하기 (0 = 안 보임). 시간대·날씨로 어두워지는 배경은 더 크게 잡는다
+@export_range(0.0, 1.0, 0.01) var corner_strength := 0.5:
+	set(value):
+		corner_strength = value
+		if is_node_ready():
+			_apply_corner_strength()
 
 
 var _row_stretch := 1.0  # row_stretch 의 실제 값 (setter 안에서 다시 setter 를 부르지 않으려고 따로 담는다)
@@ -73,6 +80,14 @@ func _ready() -> void:
 		if c is GridCell and not c.custom_corners_changed.is_connected(layout_cells):
 			c.custom_corners_changed.connect(layout_cells)
 	layout_cells()
+	_apply_corner_strength()
+
+
+## 판의 진하기를 모든 칸에 넣는다
+func _apply_corner_strength() -> void:
+	for c in get_children():
+		if c is GridCell:
+			c.corner_strength = corner_strength
 
 
 ## 25칸을 지금 모양대로 배치한다. 네 모서리가 4개가 아니면(인스펙터 입력 중) 그대로 둔다.
