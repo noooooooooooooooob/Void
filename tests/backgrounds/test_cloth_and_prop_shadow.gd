@@ -98,6 +98,19 @@ func test_shadow_uses_unit_shadow_rules():
 	assert_lt(_param(shadow, &"shadow_color").a, mood.shadow_color.a, "비로 흐리면 옅게")
 
 
+# 울타리도 바닥에 그림자를 드리운다 (사용자 요청). 살 사이 빈틈은 비어 있다
+func test_fence_casts_a_shadow():
+	var c := _image("_casters")
+	var yellow := Color(1, 1, 0)
+	assert_eq(c.get_pixel(190, 170), yellow, "기둥")
+	assert_eq(c.get_pixel(160, 171), yellow, "가로대")
+	assert_eq(c.get_pixel(384, 150), yellow, "난간 깃대")
+	assert_eq(c.get_pixel(160, 181), Color.BLACK, "살 사이 빈틈")
+	assert_eq(c.get_pixel(190, 192), Color.WHITE, "바닥")
+	shadow.update()
+	assert_eq(_param(shadow, &"fence_foot"), shadow.fence_foot)
+
+
 # 석등 몸통에도 나무·토리이 그늘이 걸린다 (바닥만 어두우면 석등이 떠 보인다)
 func test_lanterns_take_the_shade():
 	shadow.update()
@@ -109,7 +122,7 @@ func test_lanterns_take_the_shade():
 
 func test_shadow_cloths_move_with_the_flags():
 	shadow.update()
-	assert_eq(_param(shadow, &"cloth_count"), 3 + 11 + 5, "난간 깃발은 난간처럼 그림자 없음")
+	assert_eq(_param(shadow, &"cloth_count"), 3 + 11 + 5, "난간 깃발은 울타리 모양에 들어 있어 천 목록에는 없음")
 	assert_eq(_param(shadow, &"cloth_motions")[0], _cloth("FlagLeft").motions()[0])
 	assert_lte(3 + 11 + 5, PropShadow.MAX_CLOTHS)
 	_cloth("TreeRopes").visible = false

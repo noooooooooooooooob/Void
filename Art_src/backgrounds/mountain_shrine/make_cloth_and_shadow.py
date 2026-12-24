@@ -4,7 +4,7 @@
 앞마당 그림(4_terrace)이나 뎁스맵을 바꾸면 다시 돌린다. 결과 3장:
 - 4_terrace_no_cloth.png : 천을 뗀 앞마당 (뒤 난간·바위는 옆 픽셀로 메움)
 - 4_terrace_cloth.png    : 천만
-- 4_terrace_casters.png  : R 나무, G 토리이, B 석등, 흰색 = 바닥 (그림자가 깔리는 곳)
+- 4_terrace_casters.png  : R 나무, G 토리이, B 석등, 노랑(R+G) 울타리, 흰색 = 바닥 (그림자가 깔리는 곳)
 """
 import numpy as np
 from PIL import Image
@@ -62,8 +62,10 @@ floor = (depth > 0) & (abs(195 + (depth - 163) * 1.7 - y) < 14) & (y > 187)
 obj = (depth > 0) & ~floor & ~cloth
 lantern = obj & (depth > 215) & (y > 120) & (y < 204)
 tree = obj & ~lantern & (x < 345) & (y < 195) & ~((x >= 121) & (y > 150))
-torii = obj & ~lantern & (x > 455) & (y < 200)
-casters = np.dstack([tree | floor, torii | floor, lantern | floor]).astype(np.uint8) * 255
+# 울타리: 가운데 난간과 거기 꽂힌 깃대·깃발. 살 사이로 하늘이 보이는 빈틈은 그림자에도 빈틈으로 남는다
+fence = (solid & ~floor & ~lantern & ~tree & box(121, 124, 455, 190)) | (obj & (depth < 100) & box(456, 150, 461, 190))
+torii = obj & ~lantern & ~fence & (x > 455) & (y < 200)
+casters = np.dstack([tree | fence | floor, torii | fence | floor, lantern | floor]).astype(np.uint8) * 255
 
 Image.fromarray(base).save(P + "_no_cloth.png")
 Image.fromarray(only).save(P + "_cloth.png")

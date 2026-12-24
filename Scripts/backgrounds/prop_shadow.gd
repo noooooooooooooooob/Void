@@ -1,7 +1,7 @@
 @tool
 class_name PropShadow
 extends ColorRect
-## 배경 그림에 그려진 물체(나무·토리이·석등)가 바닥에 드리우는 그림자. 나무·토리이 그늘은 석등 몸통에도 걸린다. 부품 prop_shadow.tscn 의 루트.
+## 배경 그림에 그려진 물체(나무·토리이·석등·울타리)가 바닥에 드리우는 그림자. 나무·토리이 그늘은 석등 몸통에도 걸린다. 부품 prop_shadow.tscn 의 루트.
 ## 바닥 그림(예: Terrace)의 **자식**으로 둔다. 방향·색·끝 흐림은 유닛 그림자(GroundShadow)와 같은 BattleMood 값이라
 ## 해·달을 따라 같이 움직이고 비가 오면 같이 옅어진다. 같은 부모 아래의 ClothSway 는 흔들리는 그대로 그림자가 진다.
 ## 설계 docs/superpowers/specs/2026-12-23-cloth-and-prop-shadow-design.md
@@ -15,7 +15,7 @@ const MAX_CLOTHS := 20
 @export_range(0.5, 5.0, 0.1) var length_scale := 2.6
 ## 석등 몸통에 걸리는 나무·토리이 그늘의 진하기 (바닥 그림자 대비, 0 = 석등엔 안 걸림 → 석등만 떠 보인다)
 @export_range(0.0, 1.0, 0.05) var lantern_shade := 1.0
-## 물체 모양 그림: R 나무, G 토리이, B 석등, 흰색 = 바닥
+## 물체 모양 그림: R 나무, G 토리이, B 석등, 노랑(R+G) 울타리, 흰색 = 바닥
 @export var casters: Texture2D
 ## 천만 있는 그림 (없으면 천 그림자 없음)
 @export var cloth_art: Texture2D
@@ -31,6 +31,8 @@ const MAX_CLOTHS := 20
 @export var lantern_left_foot := Vector2(47, 198)
 ## 오른쪽 석등이 바닥에 닿는 자리
 @export var lantern_right_foot := Vector2(600, 198)
+## 울타리가 바닥에 닿는 자리 (y = 울타리 밑줄, x = 울타리 가운데)
+@export var fence_foot := Vector2(290, 189)
 
 var _mood: BattleMood  # 값을 읽는 무드 (찾아 둔 것, 빠지면 다시 찾음)
 
@@ -70,6 +72,7 @@ func update() -> void:
 	m.set_shader_parameter(&"torii_foot", torii_foot)
 	m.set_shader_parameter(&"lantern_left_foot", lantern_left_foot)
 	m.set_shader_parameter(&"lantern_right_foot", lantern_right_foot)
+	m.set_shader_parameter(&"fence_foot", fence_foot)
 	_send_cloths(m)
 
 
