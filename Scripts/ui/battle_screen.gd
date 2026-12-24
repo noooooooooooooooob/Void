@@ -867,6 +867,9 @@ func _show_card_impact(step: PerformanceStep, has_perf: bool) -> void:
 			var hit_token: UnitToken = _tokens.get(u)
 			if hit_token and u != step.actor:
 				hit_token.play_hit()
+				var by: UnitToken = _tokens.get(step.actor)
+				_kick_leaves(hit_token.sprite().global_position,
+					effect_direction(by.get_global_rect().get_center(), hit_token.get_global_rect().get_center()) if by else Vector2.ZERO, 1.4)
 				if _danger_hint:
 					_flash(hit_token.sprite(),flash_color,.09)
 					Shaker.shake(hit_token.sprite(),5.,.13,_fx_rng)
@@ -913,6 +916,8 @@ func _on_hit(step: PerformanceStep, perf: CardPerformance) -> void:
 		_flash(t.sprite(), f_color, f_time)
 		t.play_hit()
 		if from and u != step.actor:
+			_kick_leaves(Shaker.origin(t.sprite()) + t.global_position,
+				effect_direction(from.get_global_rect().get_center(), t.get_global_rect().get_center()), 1.4)
 			_knockback(t.sprite(), signf(t.get_global_rect().get_center().x - from.get_global_rect().get_center().x), push, push_back)
 			_squash(t.sprite(), sq, sq_back)
 		if fx:
@@ -1437,11 +1442,23 @@ func _place_token(t: UnitToken, side: int, at: Vector2i) -> void:
 	var cell: GridCell = _cells.get(Vector3i(side, at.x, at.y))
 	if cell == null or t.get_parent() == cell:
 		return
-	if t.get_parent():
+	var moved := t.get_parent() != null
+	var before := t.sprite().global_position if moved else Vector2.ZERO
+	if moved:
 		t.get_parent().remove_child(t)
 	cell.add_child(t)
 	# 칸 중심에 놓는다. 격자판 칸은 사각형이라 경계 상자 중심과 다르다
 	t.position = cell.center() - t.custom_minimum_size * 0.5
+	# 자리를 옮겼으면 떠난 칸과 닿은 칸의 바닥 낙엽이 튄다 (처음 놓일 때는 안 튐)
+	if moved:
+		var after := t.sprite().global_position
+		_kick_leaves(before, before.direction_to(after), 0.7)
+		_kick_leaves(after, before.direction_to(after), 1.0)
+
+
+## 발밑(전역 좌표)의 바닥 낙엽을 dir 쪽으로 튀긴다. 낙엽 부품(GroundLeaves)이 없는 배경에서는 아무 일도 없다
+func _kick_leaves(at: Vector2, dir: Vector2, power: float) -> void:
+	get_tree().call_group(GroundLeaves.GROUP, &"kick", at, dir, power)
 
 
 func _draw_queue() -> void:

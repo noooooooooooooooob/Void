@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://d0c06lwmncbhw" path="res://Scenes/backgrounds/parts/lightning.tscn" id="12_e4phg"]
 [ext_resource type="Shader" uid="uid://dwafxyamuamj0" path="res://Scenes/backgrounds/parts/depth_fog.gdshader" id="15_ifebh"]
 [ext_resource type="Texture2D" uid="uid://27otljiof8v6" path="res://Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_n.png" id="15_ihiqf"]
+[ext_resource type="Script" uid="uid://bf12lygw84j5o" path="res://Scripts/backgrounds/bird_flock.gd" id="15_w5mp8"]
 [ext_resource type="Shader" uid="uid://c5gvjxh53ppm7" path="res://Scenes/backgrounds/parts/cloud_drift.gdshader" id="16_2vw16"]
 [ext_resource type="PackedScene" uid="uid://tcjg0q1pr2y1" path="res://Scenes/backgrounds/parts/ground_fog.tscn" id="16_4p7ep"]
 [ext_resource type="Shader" uid="uid://o8q3d7a14aic" path="res://Scenes/backgrounds/parts/window_lights.gdshader" id="16_fs8ro"]
@@ -48,6 +49,7 @@
 [ext_resource type="PackedScene" uid="uid://chmxvg8wtjq0g" path="res://Scenes/backgrounds/parts/cloud_shadow.tscn" id="27_n3mnc"]
 [ext_resource type="Shader" uid="uid://b0nx4xit5bsiw" path="res://Scenes/backgrounds/parts/cloud_shadow.gdshader" id="28_8qr25"]
 [ext_resource type="Script" uid="uid://cqyjeylpg1xdd" path="res://Scripts/backgrounds/ambient_sound.gd" id="48_l5l8a"]
+[ext_resource type="Script" uid="uid://cq2cr2cfbm6iu" path="res://Scripts/backgrounds/ground_leaves.gd" id="48_mnmor"]
 [ext_resource type="AudioStream" uid="uid://o4m3qicsu2j8" path="res://Audio/weather/wind.ogg" id="49_mnmor"]
 [ext_resource type="AudioStream" uid="uid://dvnuhyl3v2oxd" path="res://Audio/weather/waterfall_far.ogg" id="50_5y0vt"]
 [ext_resource type="AudioStream" uid="uid://sn8sya4lkuxv" path="res://Audio/weather/bell.ogg" id="51_d5sle"]
@@ -102,7 +104,7 @@ shader_parameter/air = 0.15
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ndu38"]
 resource_local_to_scene = true
 shader = ExtResource("15_ifebh")
-shader_parameter/tree_turn = -0.3235273086339491
+shader_parameter/tree_turn = -0.21369565632228
 shader_parameter/tree_pivot = Vector2(150, 60)
 shader_parameter/tree_reach = 195.0
 shader_parameter/haze = Color(0.56452376, 0.6142734, 0.70823777, 1)
@@ -115,7 +117,7 @@ shader_parameter/far_y = 190.0
 shader_parameter/near_y = 280.0
 shader_parameter/leaf_map = ExtResource("18_rtl5s")
 shader_parameter/leaf_amount = 1.0
-shader_parameter/puffs = PackedVector2Array(2.0375319, 0.78871304, 6.447411, 0.65710235, 9.654366, 0.96025085, 14.080925, 0.95043606)
+shader_parameter/puffs = PackedVector2Array(2.2368636, 0.9562674, 6.695772, 0.9910144, 10.902546, 0.9381441, 13.024932, 0.7476844)
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_ef7sl"]
 diffuse_texture = ExtResource("18_cj3tl")
@@ -125,7 +127,7 @@ texture_filter = 1
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rd634"]
 resource_local_to_scene = true
 shader = ExtResource("21_3wbq2")
-shader_parameter/tree_turn = -0.3235273086339491
+shader_parameter/tree_turn = -0.21369565632228
 shader_parameter/tree_pivot = Vector2(150, 60)
 shader_parameter/tree_reach = 195.0
 shader_parameter/casters = ExtResource("22_rtl5s")
@@ -211,7 +213,7 @@ shader_parameter/haze_amount = 0.0948
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wbfeo"]
 resource_local_to_scene = true
 shader = ExtResource("25_5xo0n")
-shader_parameter/tree_turn = -0.3235273086339491
+shader_parameter/tree_turn = -0.21369565632228
 shader_parameter/tree_pivot = Vector2(150, 60)
 shader_parameter/tree_reach = 195.0
 shader_parameter/count = 11
@@ -334,6 +336,14 @@ layout_mode = 1
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="BirdsFar" type="Control" parent="." unique_id=250716600]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("15_w5mp8")
+height = Vector2(38, 62)
+
 [node name="Peaks" type="TextureRect" parent="." unique_id=2097159209]
 light_mask = 0
 texture_filter = 1
@@ -382,6 +392,14 @@ texture = ExtResource("18_rd634")
 expand_mode = 1
 stretch_mode = 6
 script = ExtResource("2_xvwo6")
+
+[node name="Birds" type="Control" parent="." unique_id=171833916]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("15_w5mp8")
+height = Vector2(62, 95)
 
 [node name="CloudsMid" type="TextureRect" parent="." unique_id=110289267 groups=["mood_cloud"]]
 light_mask = 0
@@ -585,6 +603,14 @@ depth_map = ExtResource("16_ndu38")
 modulate = Color(0.7833333, 0.82, 0.89166665, 0.24)
 instance_shader_parameters/speed = 0.01
 position = Vector2(0, 700)
+
+[node name="GroundLeaves" type="Control" parent="." unique_id=1665237544]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("48_mnmor")
+colors = PackedColorArray(0.7607843, 0.21960784, 0.19215687, 1, 0.6431373, 0.1764706, 0.16078432, 1, 0.36862746, 0.09019608, 0.08235294, 1)
 
 [node name="Ally Board" parent="." unique_id=1544493984 instance=ExtResource("2_u8l2e")]
 layout_mode = 0

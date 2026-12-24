@@ -4,6 +4,10 @@
 
 코드 구조 관계도 (Figma): https://www.figma.com/design/tQfd1uNHyAqbmYuwPUHkan — 카드 데이터 흐름 / 데이터 구조 / 전투 런타임, 구현됨·예정 색 구분
 
+## 산 신사 새 떼·바닥 낙엽 (2026-12-25)
+
+- 낮에 비가 안 오면 새 떼가 산 뒤 하늘과 산 앞을 번갈아 지나간다. 유닛이 옮기거나 맞으면 발밑 낙엽이 튄다 (전투 화면 → 그룹 `ground_leaves`). [설계](superpowers/specs/2026-12-25-shrine-birds-and-ground-leaves-design.md)
+
 ## 산 신사 창문 불빛·맑은 날 소리 (2026-12-25)
 
 - 해가 지면 먼 누각의 창문이 하나씩 켜진다. 바람·먼 폭포 소리가 깔리고 가끔 종이 울린다. [설계](superpowers/specs/2026-12-25-shrine-night-windows-and-ambience-design.md)
