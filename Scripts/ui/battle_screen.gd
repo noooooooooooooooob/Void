@@ -1483,11 +1483,15 @@ func hide_intent() -> void:
 
 ## 호버 중인 예고의 지금 대상들을 강조한다 (유닛 박스 + 칸). 대상은 실시간이라 다시 그릴 때마다 다시 계산한다.
 ## 예고가 이미 쓰였거나(아이콘이 사라짐) 주인이 죽었으면 호버를 푼다.
-## 칸 공격이 노리는 아군 칸을 붉게 칠하고, 칸마다 예상 피해(방어도 빼기 전 합계)와 횟수를 적는다. 모든 전투에서 쓴다 (2026-12-24).
-## 돌려주는 값: {"count": {칸: 횟수}, "damage": {칸: 피해}}
+## 마우스를 올린 예고가 칸 공격이면 그 공격이 치는 아군 칸만 붉게 칠하고, 예상 피해(방어도 빼기 전)와 횟수를 적는다.
+## 마우스를 올리지 않으면 붉은 칸은 없다 (2026-12-24 사용자 결정). 모든 전투에서 쓴다.
+## 돌려주는 값은 마우스와 상관없이 모든 적의 합계 (첫 원정 안내 글용): {"count": {칸: 횟수}, "damage": {칸: 피해}}
 func _draw_tiles() -> Dictionary:
 	var danger := {}
 	var amounts := {}
+	# 마우스를 올린 공격 하나의 칸별 횟수·피해 (화면에 칠할 것)
+	var shown := {}
+	var shown_amounts := {}
 	for enemy in session.battle.living(BattleTypes.Side.ENEMY):
 		for plan in enemy.intents:
 			var raw := maxi(0,session.card_preview_for(enemy,plan.card))
@@ -1496,14 +1500,13 @@ func _draw_tiles() -> Dictionary:
 				var value := session.battle.damage_after_modifiers(enemy,ally,raw) if ally else DamageCalc.percent(raw,enemy.status_sum(&"damage_dealt_percent"),0.)
 				danger[at] = danger.get(at,0) + 1
 				amounts[at] = amounts.get(at,0) + value
+				if plan == _intent:
+					shown[at] = shown.get(at,0) + 1
+					shown_amounts[at] = shown_amounts.get(at,0) + value
 	for key in _cells:
 		if key.x == BattleTypes.Side.ALLY:
 			var pos := Vector2i(key.y,key.z)
-			_cells[key].set_danger(danger.get(pos,0),amounts.get(pos,0))
-	# 예고 아이콘에 마우스를 올리면 그 공격이 치는 칸들을 강조한다
-	if _intent and _intent.is_tile_strike():
-		for at in _intent.locked_tiles:
-			_mark(BattleTypes.Side.ALLY,at,GridCell.Mark.AREA)
+			_cells[key].set_danger(shown.get(pos,0),shown_amounts.get(pos,0))
 	return {"count": danger, "damage": amounts}
 
 

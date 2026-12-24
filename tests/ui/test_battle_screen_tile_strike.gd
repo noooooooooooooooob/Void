@@ -25,10 +25,13 @@ func _slot(stats: Dictionary, cell: Vector2i, card: CardData) -> BattleSlot:
 	s.cell = cell
 	return s
 
-func _screen(tile := true) -> BattleScreen:
+func _screen(tile := true, foes := 1) -> BattleScreen:
 	var d := BattleData.new()
 	d.allies.assign([_slot({"speed_min": 10, "speed_max": 10}, Vector2i(3, 1), _shot(false))])
-	d.enemies.assign([_slot({"speed_min": 1, "speed_max": 1, "max_hp": 45, "attack": 7}, Vector2i(3, 1), _shot(tile))])
+	var enemies: Array[BattleSlot] = []
+	for i in foes:
+		enemies.append(_slot({"speed_min": 1, "speed_max": 1, "max_hp": 45, "attack": 7}, Vector2i(3, 1 - i), _shot(tile)))
+	d.enemies.assign(enemies)
 	var s: BattleScreen = load("res://Scenes/ui/battle_screen/battle_screen.tscn").instantiate()
 	s.battle_data = d
 	s.enemy_delay = 0.0
@@ -45,16 +48,41 @@ func _red(s: BattleScreen) -> Dictionary:
 			out[Vector2i(k.y, k.z)] = s._cells[k].danger
 	return out
 
+# 적의 index 번째 예고 아이콘에 마우스를 올린다
+func _hover(s: BattleScreen, enemy_index := 0) -> void:
+	var foe := s.session.battle.living(E)[enemy_index]
+	s.show_intent(foe, foe.intents[0])
+
+# 붉은 칸은 예고 아이콘에 마우스를 올린 동안만 보인다 (2026-12-24 사용자 결정)
+func test_red_tiles_show_only_while_hovering_the_intent():
+	var s := _screen()
+	assert_eq(_red(s), {})
+	_hover(s)
+	assert_eq(_red(s), {Vector2i(3, 1): 1})
+	s.hide_intent()
+	assert_eq(_red(s), {})
+
+# 여러 적이 같은 칸을 노려도 마우스를 올린 공격 하나의 횟수와 피해만 보인다
+func test_hover_shows_only_that_attack():
+	var s := _screen(true, 2)
+	_hover(s, 1)
+	assert_eq(_red(s), {Vector2i(3, 1): 1})
+	assert_eq(s._cells[Vector3i(A, 3, 1)].raw_damage, 7)
+
 func test_red_tiles_show_in_normal_battles():
 	var s := _screen()
+	_hover(s)
 	assert_eq(_red(s), {Vector2i(3, 1): 1})
 	assert_eq(s._cells[Vector3i(A, 3, 1)].raw_damage, 7)
 
 func test_targeted_shot_has_no_red_tile():
-	assert_eq(_red(_screen(false)), {})
+	var s := _screen(false)
+	_hover(s)
+	assert_eq(_red(s), {})
 
 func test_red_tiles_clear_when_the_enemy_falls():
 	var s := _screen()
+	_hover(s)
 	var foe := s.session.battle.living(E)[0]
 	foe.alive = false
 	s.refresh()
@@ -74,7 +102,9 @@ func test_empty_tile_shows_dodge_and_takes_no_damage():
 	var hp := hero.hp
 	s.toggle_move()
 	assert_true(s.click_cell(A, Vector2i(2, 1)))
+	_hover(s)
 	assert_eq(_red(s), {Vector2i(3, 1): 1})
+	s.hide_intent()
 	s.press_end_turn()
 	if s.session.is_enemy_turn():
 		s.session.step_enemy()
@@ -84,6 +114,7 @@ func test_empty_tile_shows_dodge_and_takes_no_damage():
 # 뒷줄의 붉은 칸이 앞줄 캐릭터에 가려지지 않게, 테두리와 숫자는 캐릭터 위에 그린다 (2026-12-24)
 func test_danger_mark_draws_above_units_and_lets_clicks_through():
 	var s := _screen()
+	_hover(s)
 	var cell: GridCell = s._cells[Vector3i(A, 3, 1)]
 	var mark: DangerMark = cell.get_node("DangerMark")
 	var token: CanvasItem = s._tokens[s.session.active]
@@ -98,6 +129,7 @@ func test_danger_mark_draws_above_units_and_lets_clicks_through():
 
 func test_danger_mark_text_and_hiding():
 	var s := _screen()
+	_hover(s)
 	var mark: DangerMark = s._cells[Vector3i(A, 3, 1)].get_node("DangerMark")
 	assert_eq(mark.text(), "7  /  ×1")
 	assert_false(s._cells[Vector3i(A, 0, 0)].get_node("DangerMark").visible)
