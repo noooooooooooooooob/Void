@@ -18,7 +18,7 @@
 ## 방식
 - **그림**: `Art_src/backgrounds/mountain_shrine/make_cloth_and_shadow.py` 가 앞마당 그림에서 3장을 만든다 — 천을 뗀 앞마당(`_no_cloth`), 천만(`_cloth`), 물체 모양·바닥(`_casters`). 앞마당 그림이나 뎁스맵을 바꾸면 다시 돌린다. 원래 그림(`_4_terrace.png`)은 이 스크립트의 입력으로 남긴다
 - **ClothSway** (`cloth_sway.tscn`, Terrace 의 자식): `cloth_rects` 칸마다 맨 윗줄을 고정하고 흔든다. 노멀맵도 같이 옮기고, 깊이 안개는 부모 재질에서 `distance` 만큼 받는다. 살랑임 식은 godotshaders.com "2d Flag wave animetion shader" (buddhanomad, CC0)
-- **PropShadow** (`prop_shadow.tscn`, Terrace 의 자식): 방향·색·끝 흐림은 유닛 그림자와 같은 BattleMood 값 → 해·달을 따라 움직이고 비가 오면 옅어진다. 바닥에만 그린다. 난간과 난간 깃발은 그림자 없음
+- **PropShadow** (`prop_shadow.tscn`, Terrace 의 자식): 방향·색·끝 흐림은 유닛 그림자와 같은 BattleMood 값 → 해·달을 따라 움직이고 비가 오면 옅어진다. 바닥에만 그린다. 울타리(난간) 그림자는 아래 2026-12-24 절
 - 두 셰이더가 `cloth_sway.gdshaderinc` 의 같은 식을 써서 천과 그림자가 똑같이 움직인다
 
 ## 한계
@@ -29,3 +29,8 @@
 - 그림자를 바닥에만 그려서 발밑은 그늘인데 석등만 밝아 떠 보였다 (사용자 지적)
 - 석등 픽셀마다 "석등이 없었다면 그 햇빛이 닿았을 바닥 자리"를 구해 나무·토리이 그림자를 읽는다 → 바닥 그늘과 이어지고 해를 따라 움직인다. 석등 자신의 그늘은 몸통에 안 그린다. 창 불빛은 위에 그려져 어두워지지 않는다
 - `PropShadow.lantern_shade` = 바닥 대비 진하기. 0·40·70·100% 를 비교해 **100%** (사용자 결정)
+
+## 울타리 그림자 (2026-12-24)
+- 가운데 울타리와 거기 꽂힌 깃대·깃발도 바닥에 그림자를 드리운다 (사용자 요청). 규칙은 나무·토리이와 같다
+- 모양 그림(`_casters`)에 노랑(R+G)으로 넣었다. 살 사이 빈틈은 그림자에도 빈틈. 밑줄 자리는 `PropShadow.fence_foot`
+- 깃발은 모양 그림에 그대로 들어 있어 그림자는 흔들리지 않는다. 왼쪽 끝 석등 뒤의 짧은 울타리는 뺐다

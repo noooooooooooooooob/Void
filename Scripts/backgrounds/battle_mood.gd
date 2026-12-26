@@ -212,6 +212,8 @@ const LIGHT_GROUP := &"mood_light"
 const SKY_BODY_GROUP := &"mood_sky_body"
 const RAYS_GROUP := &"mood_rays"
 const FOG_GROUP := &"mood_fog"
+## 흐르는 구름 겹 (cloud_drift.gdshader 재질). 공기 색을 받는다
+const CLOUD_GROUP := &"mood_cloud"
 ## BattleMood 자신의 그룹. 배경 씬 밖(전투 화면의 유닛·연출)의 그림자가 이 그룹으로 무드를 찾는다
 const GROUP := &"battle_mood"
 ## 해가 뜨는·지는 시각. 해는 SUNRISE~SUNSET, 달은 SUNSET~다음 SUNRISE 동안 하늘을 지난다
@@ -352,7 +354,7 @@ func _on_node_added(n: Node) -> void:
 	var scope := get_parent()
 	if scope == null or not scope.is_ancestor_of(n):
 		return
-	for g in [LIGHT_GROUP, SKY_BODY_GROUP, RAYS_GROUP, FOG_GROUP]:
+	for g in [LIGHT_GROUP, SKY_BODY_GROUP, RAYS_GROUP, FOG_GROUP, CLOUD_GROUP]:
 		if n.is_in_group(g):
 			if g == SKY_BODY_GROUP:
 				_sky_dirty = true  # 새 해·달 → 보이는 해를 다시 찾게
@@ -454,6 +456,11 @@ func _apply_parts() -> void:
 	for f in _parts(FOG_GROUP):
 		(f as CanvasItem).modulate = Color(fog_color.r, fog_color.g, fog_color.b, lerpf(fog_density, maxf(fog_density, GLOOM_FOG), _gloom))
 		(f as CanvasItem).set_instance_shader_parameter("speed", fog_speed)
+	# 구름: 먼 산과 같은 공기 색. 섞는 비율은 겹마다 재질에서 정한다
+	for c in _parts(CLOUD_GROUP):
+		var m := (c as CanvasItem).material as ShaderMaterial
+		if m:
+			m.set_shader_parameter(&"haze", _overcast(haze_color))
 	_apply_rays()
 
 

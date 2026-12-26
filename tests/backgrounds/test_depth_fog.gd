@@ -27,8 +27,10 @@ func test_both_shrines_use_fog():
 	for path in SCENES:
 		var bg := _bg(path)
 		var floor_layer: Node = bg.get_node(SCENES[path])
-		assert_almost_eq((bg.get_node("BattleMood") as BattleMood).depth_fog, 0.25, 0.001, "사용자 결정")
-		assert_almost_eq(_param(floor_layer, &"amount"), 0.25, 0.001, path)
+		# 사용자 결정: 산 신사는 원본 그림이 더 또렷하게 보이도록 절반 (2026-12-24)
+		var want := 0.12 if path.ends_with("mountain_shrine.tscn") else 0.25
+		assert_almost_eq((bg.get_node("BattleMood") as BattleMood).depth_fog, want, 0.001, "사용자 결정")
+		assert_almost_eq(_param(floor_layer, &"amount"), want, 0.001, path)
 		assert_lt(_param(floor_layer, &"far_y"), _param(floor_layer, &"near_y"))
 
 
@@ -102,3 +104,13 @@ func test_mountain_shrine_floor_recedes():
 		before = maxi(before, d)
 	assert_almost_eq(old.get_pixel(320, 195).r8 - img.get_pixel(320, 195).r8, 40, 3, "안쪽 끝은 더 멀게")
 	assert_eq(img.get_pixel(320, 340).r8, old.get_pixel(320, 340).r8, "가까운 바닥은 그대로")
+
+
+# 산 신사 낮: 먼 산의 공기 색·흐림도 절반, 공용 낮 프리셋은 그대로 (사용자 결정 2026-12-24)
+func test_mountain_shrine_day_is_clearer():
+	var bg := _bg("res://Scenes/backgrounds/mountain_shrine.tscn")
+	var mood := bg.get_node("BattleMood") as BattleMood
+	mood.time_of_day = 12.0
+	assert_almost_eq(mood.haze_amount, 0.12, 0.001)
+	assert_almost_eq(mood.haze_blur, 0.75, 0.001)
+	assert_almost_eq((load("res://moods/time_of_day/day.tres") as TimeOfDayPreset).haze_amount, 0.25, 0.001)

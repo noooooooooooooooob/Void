@@ -6,12 +6,15 @@ extends Control
 ## 설계 docs/superpowers/specs/2026-12-22-rain-design.md
 ##
 ## 자식: Far(먼 비, 유닛 뒤) / Splash(돌에 튀는 물방울·웅덩이 물결) / Near(가까운 비, 유닛 앞 — z_index).
+## 자식 Sound: 빗소리. 게임에서만 나고 세기를 따라 커진다 (설계 2026-12-24-weather-sound-design.md).
 ## 같은 배경 안의 WetFloor 를 적시고(평소 젖음 값은 안 바꿈), BattleMood 의 색을 흐리게 한다(시간대 색 위에 덧씌움).
 
 ## 그림 한 장의 픽셀 격자. 빗줄기도 이 격자에 맞춘다
 const PIXEL_GRID := Vector2(640, 360)
 ## 이 세기부터 바닥이 다 젖고 하늘이 다 흐려진다 (그 아래는 비례)
 const FULL_WET_AT := 0.5
+## 빗소리가 끝까지 커지거나 작아지는 데 걸리는 시간 (초)
+const SOUND_FADE := 2.0
 
 ## 비의 세기 (0 = 비 없음, 0.6 = 보통 비, 1 = 폭우). 빗줄기·물방울 수와 바닥 젖음이 같이 늘어난다
 @export_range(0.0, 1.0, 0.01) var amount := 0.0:
@@ -36,10 +39,31 @@ const FULL_WET_AT := 0.5
 		gloom_color = v
 		_apply()
 
+@export_group("소리")
+## 빗소리 크기 (dB, 폭우일 때). 설정의 효과음 음량이 여기에 곱해진다
+@export_range(-40.0, 12.0, 0.5) var sound_volume := -4.0
+
 
 func _ready() -> void:
 	resized.connect(_apply)
 	_apply()
+
+
+func _process(delta: float) -> void:
+	# 빗소리. 에디터에서는 소리를 안 낸다
+	if Engine.is_editor_hint():
+		return
+	var full := db_to_linear(sound_volume)
+	var want := sqrt(amount) * full * float(StageRun.sound.effects)
+	var player := $Sound as AudioStreamPlayer
+	if not player.playing:
+		if want <= 0.0:
+			return
+		player.volume_linear = 0.0
+		player.play()
+	player.volume_linear = move_toward(player.volume_linear, want, full * delta / SOUND_FADE)
+	if want <= 0.0 and player.volume_linear <= 0.0:
+		player.stop()
 
 
 func _exit_tree() -> void:

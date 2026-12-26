@@ -442,18 +442,20 @@ func test_scrub_is_repeatable():
 	assert_eq(vs[0].enemy_sprite().position, a)
 
 # 행위자 동작 장: 에디터에선 AnimatedSprite2D 가 돌지 않으므로 Actor:animation 키에서 지난 시간으로 장을 정한다 (2026-12-07)
-# 홍연 공격: 0초 attack(10fps, 장마다 1) → 1.25초 idle
-const HONG_ATTACK := "res://Scenes/performances/hongyeon_attack.tscn"
+# 홍연 연출 예시 = 날아차기 (기본 공격, 2026-12-26)
+const HONG_KICK := "res://Scenes/performances/hongyeon_flykick.tscn"
+# 카드가 쓰지 않는 연출 (기본 연출로 행위자를 찾는지 볼 때)
+const UNUSED_PERF := "res://Scenes/performances/hongyeon_mark.tscn"
 
 func _hong_source(v: PerformanceStageView) -> Node:
-	var src: Node = load(HONG_ATTACK).instantiate()
+	var src: Node = load(HONG_KICK).instantiate()
 	add_child_autofree(src)
 	v.set_source(src)
 	return src
 
 # Actor:frame 트랙 없이 동작 키만 있는 연출 (0초 attack → 1.25초 idle)
 func _anim_only_source(v: PerformanceStageView) -> Node:
-	var src: Node = load(HONG_ATTACK).instantiate()
+	var src: Node = load(HONG_KICK).instantiate()
 	var a := Animation.new()
 	a.length = 1.3
 	var t := a.add_track(Animation.TYPE_VALUE)
@@ -483,16 +485,16 @@ func test_actor_attack_frame_follows_timeline():
 	assert_eq(a.animation, &"idle")
 	assert_eq(a.frame, 0)
 
-# Actor:frame 트랙이 있으면 그 키대로 (홍연 공격: 0.3초 6번 장, 0.45초 9번 장)
+# Actor:frame 트랙이 있으면 그 키대로 (홍연 날아차기: 0.34초 3번 장, 0.43초 5번 장)
 func test_actor_frame_track_used_as_keyed():
 	var v := _view()
 	var src := _hong_source(v)
-	_scrub(v, src, 0.37)  # 홍연 6번 장 = 0.36초 (준비 동작 완급 2026-12-07)
+	_scrub(v, src, 0.37)
 	var a: AnimatedSprite2D = v.mirror().get_node("Actor")
-	assert_eq(a.animation, &"attack")
-	assert_eq(a.frame, 6)
+	assert_eq(a.animation, &"flykick")
+	assert_eq(a.frame, 3)
 	_scrub(v, src, 0.6)
-	assert_eq(a.frame, 9)
+	assert_eq(a.frame, 5)
 
 func test_actor_frame_at_loops_and_clamps():
 	var frames := SpriteFrames.new()
@@ -507,11 +509,15 @@ func test_actor_frame_at_loops_and_clamps():
 	assert_eq(PerformanceStageView.frame_after(frames, &"run", 5.0), 2, "반복 아니면 마지막 장")
 
 func test_default_actor_from_unit_default_performance():
-	assert_eq(PerformanceStageView.default_actor(load(BATTLE), HONG_ATTACK, "res://cards/data/"), 0)
+	assert_eq(PerformanceStageView.default_actor(load(BATTLE), UNUSED_PERF, "res://cards/data/"), 0)
 	var data: BattleData = load(BATTLE).duplicate()
-	var allies: Array[BattleSlot] = [data.allies[1], data.allies[0]]  # 홍연을 두 번째로
+	# 카드가 안 쓰는 연출을 기본 공격으로 가진 유닛을 두 번째로
+	var slot: BattleSlot = data.allies[0].duplicate()
+	slot.unit = slot.unit.duplicate()
+	slot.unit.attack_performance = load(UNUSED_PERF)
+	var allies: Array[BattleSlot] = [data.allies[1], slot]
 	data.allies = allies
-	assert_eq(PerformanceStageView.default_actor(data, HONG_ATTACK, "res://cards/data/"), 1)
+	assert_eq(PerformanceStageView.default_actor(data, UNUSED_PERF, "res://cards/data/"), 1)
 
 # 임팩트 프레임 (2026-12-07): 막대가 impact 키 ~ 키 + time 사이면 검은 판 + 행위자·적 실루엣
 const SILHOUETTE := preload("res://Scripts/performances/impact_silhouette.gdshader")
@@ -753,7 +759,7 @@ func test_unit_sprites_use_battle_scale_like_game():
 
 # 연기(SmokePuff, 2026-12-09): 독에선 Call Method 키가 안 불리므로 puff 키에서 지난 시간으로 보이기·장
 func _puff_source(v: PerformanceStageView, scene := "res://Scenes/performances/smoke_puff.tscn") -> Node:
-	var src: Node = load(HONG_ATTACK).instantiate()
+	var src: Node = load(HONG_KICK).instantiate()
 	var p: Node = load(scene).instantiate()
 	p.name = "PuffTest"
 	src.add_child(p)
@@ -808,11 +814,11 @@ func test_hit_effect_shown_at_enemy_after_hit_key():
 		return
 	assert_false(fx.visible, "hit 전")
 	var fps := fx.sprite_frames.get_animation_speed(fx.animation)  # 속도는 씬 값을 따름
-	_scrub(v, src, 0.45 + 2.5 / fps)
+	_scrub(v, src, 0.43 + 2.5 / fps)
 	assert_true(fx.visible)
 	assert_eq(fx.frame, 2)
 	assert_almost_eq(_in_world(v, fx), _sprite_center_in_world(v, v.enemy_sprite()), EPS, "적 그림 가운데")
-	_scrub(v, src, 0.45 + 8.5 / fps)
+	_scrub(v, src, 0.43 + 8.5 / fps)
 	assert_false(fx.visible, "재생 끝")
 
 # 독이 열린 채 이펙트 씬을 고쳐 저장하면(같은 PackedScene 이 다시 pack 됨) 미리보기 그림도 새 값으로
@@ -880,7 +886,7 @@ func test_ally_sprite_gets_emission_frames():
 
 func test_mirror_actor_gets_emission_frames():
 	var v := _view()
-	var src: Node2D = load("res://Scenes/performances/hongyeon_attack.tscn").instantiate()
+	var src: Node2D = load(HONG_KICK).instantiate()
 	add_child_autofree(src)
 	v.set_source(src)
 	v.set_actor(_hong_index(load(BATTLE)))

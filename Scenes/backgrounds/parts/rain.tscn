@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b375xtarsssxl" path="res://Scripts/backgrounds/rain.gd" id="1_ddd0t"]
 [ext_resource type="Shader" uid="uid://calrrwk0jw5ue" path="res://Scenes/backgrounds/parts/rain.gdshader" id="2_2fiks"]
 [ext_resource type="Shader" uid="uid://c8crbsxvv334i" path="res://Scenes/backgrounds/parts/rain_splash.gdshader" id="3_q1sb3"]
+[ext_resource type="AudioStream" uid="uid://dp5lw5hhs0jct" path="res://Audio/weather/rain.ogg" id="4_2fiks"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_af0vo"]
 shader = ExtResource("2_2fiks")
@@ -32,7 +33,7 @@ shader_parameter/seed = 5.0
 
 [node name="Rain" type="Control" unique_id=397610659]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
@@ -64,3 +65,6 @@ layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
+
+[node name="Sound" type="AudioStreamPlayer" parent="." unique_id=2061159622]
+stream = ExtResource("4_2fiks")

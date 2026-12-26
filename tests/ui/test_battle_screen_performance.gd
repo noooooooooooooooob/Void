@@ -938,3 +938,50 @@ func test_arrow_and_marks_cleared_while_playing():
 	assert_false(s._arrow.visible)
 	for k in s._cells:
 		assert_eq(s._cells[k]._mark_color.a, 0.0, str(k))
+
+
+# --- 바닥 낙엽 (2026-12-25): 옮기거나 맞으면 그 발밑에서 낙엽을 튀긴다 ---
+
+# 낙엽 부품 대신 전투 화면이 부른 자리를 적어 두는 노드
+class KickSpy extends Node:
+	var kicks: Array = []
+	func kick(at: Vector2, dir: Vector2, power: float) -> void:
+		kicks.append([at, dir, power])
+
+func _spy() -> KickSpy:
+	var k := KickSpy.new()
+	k.add_to_group(GroundLeaves.GROUP)
+	add_child_autofree(k)
+	return k
+
+func test_move_kicks_leaves_at_both_cells():
+	var k := _spy()
+	var s := _screen()
+	assert_eq(k.kicks.size(), 0, "처음 놓일 때는 안 튄다")
+	await wait_process_frames(2)   # 칸 배치가 끝난 뒤의 자리로 잰다
+	var token: UnitToken = s._tokens[s.session.active]
+	var from := token.sprite().global_position
+	s.toggle_move()
+	assert_true(s.click_cell(A, s.session.reachable_cells()[0]))
+	assert_eq(k.kicks.size(), 2)
+	assert_almost_eq(k.kicks[0][0], from, Vector2(1, 1))
+	assert_gt(k.kicks[0][0].distance_to(k.kicks[1][0]), 20.0)
+
+func test_hit_kicks_leaves_away_from_attacker():
+	var k := _spy()
+	var s := _screen()
+	await wait_process_frames(2)
+	var feet: Vector2 = s._tokens[_unit(s, "적A")].sprite().global_position
+	_use(s, "연출타격")
+	await wait_for_signal(_queue(s).hit, 1.0)
+	assert_eq(k.kicks.size(), 1)
+	if k.kicks.size() == 1:
+		assert_almost_eq(k.kicks[0][0], feet, Vector2(1, 1))
+		assert_gt(k.kicks[0][1].x, 0.0)
+	await wait_for_signal(_queue(s).drained, 2.0)
+
+func test_hit_without_performance_kicks_leaves():
+	var k := _spy()
+	var s := _screen()
+	_use(s, "타격")
+	assert_eq(k.kicks.size(), 1)

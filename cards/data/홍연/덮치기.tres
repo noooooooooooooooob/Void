@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="3_dxoqf"]
 [ext_resource type="Script" uid="uid://bubrtaft5lcun" path="res://Scripts/cards/effects/damage_effect.gd" id="4_b4mtu"]
 [ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="4_gjul5"]
+[ext_resource type="PackedScene" uid="uid://cn447hnnko0i1" path="res://Scenes/performances/hongyeon_flykick.tscn" id="5_t8qi6"]
 [ext_resource type="Script" uid="uid://c5rd1rublc5ed" path="res://Scripts/cards/effects/apply_status_effect.gd" id="6_t8qi6"]
 [ext_resource type="Resource" uid="uid://cyk6ri76lk4mm" path="res://statuses/data/blood.tres" id="7_ovtpe"]
 [ext_resource type="Script" uid="uid://bfayoypmpdeej" path="res://Scripts/cards/effects/push_effect.gd" id="8_d5qyy"]
@@ -42,6 +43,7 @@ keywords = PackedStringArray()
 build = "bleed"
 dash_range = 2
 effects = Array[ExtResource("3_dxoqf")]([SubResource("Resource_hdsjs"), SubResource("Resource_h4gel")])
+performance = ExtResource("5_t8qi6")
 
 [sub_resource type="Resource" id="Resource_e5b1v"]
 script = ExtResource("9_bwi82")
@@ -67,6 +69,7 @@ keywords = PackedStringArray()
 build = "frenzy"
 dash_range = 2
 effects = Array[ExtResource("3_dxoqf")]([SubResource("Resource_fhjm0")])
+performance = ExtResource("5_t8qi6")
 
 [sub_resource type="Resource" id="Resource_e3ly1"]
 script = ExtResource("10_qy30d")
@@ -106,6 +109,7 @@ keywords = PackedStringArray()
 build = "link"
 dash_range = 2
 effects = Array[ExtResource("3_dxoqf")]([SubResource("Resource_anagy"), SubResource("Resource_qxcsd")])
+performance = ExtResource("5_t8qi6")
 
 [resource]
 script = ExtResource("4_gjul5")
@@ -122,3 +126,4 @@ upgrades = Array[ExtResource("4_gjul5")]([SubResource("Resource_ghgox"), SubReso
 build = "common"
 dash_range = 2
 effects = Array[ExtResource("3_dxoqf")]([SubResource("Resource_m0quv")])
+performance = ExtResource("5_t8qi6")

@@ -22,13 +22,13 @@ signal pressed(side: int, cell: Vector2i)
 ## custom_corners 가 바뀌었을 때. 격자판이 받아서 칸을 다시 배치한다
 signal custom_corners_changed
 
-## 칸 바탕색. cell_texture 가 있으면 그림 색(곱하기)으로 쓴다 — 흰색이면 그림 그대로
+## 모서리 표시 색. cell_texture 가 있으면 그림 색(곱하기)으로 쓴다 — 흰색이면 그림 그대로
 @export var fill_color: Color = Color(0.16470589, 0.15294118, 0.2, 1):
 	set(value):
 		fill_color = value
 		queue_redraw()
 
-## 칸 그림 (2026-11-27 사용자 추가 Art/ui/grid_cell.png). 칸 모양(사각형)대로 펴서 그린다. 비우면 fill_color 로 채움
+## 칸 그림. 칸 모양(사각형)대로 펴서 그린다. 비우면 모서리 표시를 그린다 (2026-12-24 사용자 결정, 기본)
 @export var cell_texture: Texture2D:
 	set(value):
 		cell_texture = value
@@ -42,12 +42,30 @@ signal custom_corners_changed
 	Mark.AREA: Color(1.0, 0.55, 0.2, 0.55),
 }
 
+## 모서리 표시의 진하기 (0 = 안 보임). 격자판의 칸은 판(BattleBoard.corner_strength)이 정하므로 인스펙터에는 내놓지 않는다
+var corner_strength := 0.5:
+	set(value):
+		corner_strength = value
+		queue_redraw()
+
 ## 직접 잡은 네 꼭짓점 (판 기준 좌표, 왼쪽 위부터 시계 방향).
 ## 비어 있거나 4개가 아니면 판의 네 모서리로 자동 계산한다. 격자판 칸에서만 쓴다
 @export var custom_corners: PackedVector2Array:
 	set(value):
 		custom_corners = value
 		custom_corners_changed.emit()
+
+## 배경 그림의 픽셀 한 칸 크기 (1920×1080 기준 640×360 그림)
+const PIXEL := 3.0
+## 모서리 표시가 변을 따라 뻗는 길이 (변 길이 대비). 원근으로 납작한 세로 변은 더 길게 잡는다
+const CORNER_ACROSS := 0.16
+const CORNER_DOWN := 0.34
+## 표시 아래에 까는 어두운 픽셀. 밝은 바닥과 빗줄기 속에서도 읽히게 한다
+const CORNER_SHADOW := Color(0.02, 0.02, 0.05, 0.65)
+
+## 표시한 칸 테두리: 표시 색보다 밝은 정도와 진하기
+const EDGE_LIGHTEN := 0.35
+const EDGE_ALPHA := 0.9
 
 ## 이 칸이 속한 편 (BattleTypes.Side)
 var side: int = BattleTypes.Side.ALLY
@@ -147,28 +165,107 @@ func _corners() -> PackedVector2Array:
 
 
 func _draw_base() -> void:
-	# 1. 기본 격자: 네모
-	if quad.is_empty():
-		var rect := Rect2(Vector2.ZERO, size)
-		if cell_texture:
-			draw_texture_rect(cell_texture, rect, false, fill_color)
-		else:
-			draw_rect(rect, fill_color)
-		draw_rect(rect, _mark_color)
-		return
-	# 2. 꼬인 모양은 채울 수 없으니 외곽선만 그린다 (드래그 도중에 생길 수 있음)
+	var points := _corners()
+	# 1. 꼬인 모양은 채울 수 없으니 외곽선만 그린다 (드래그 도중에 생길 수 있음)
 	if not can_fill():
-		var outline := quad.duplicate()
-		outline.append(quad[0])
-		draw_polyline(outline, fill_color, 2.0)
+		points.append(points[0])
+		draw_polyline(points, fill_color, 2.0)
 		return
-	# 3. 사각형을 그림(없으면 바탕색)으로 채우고 표시 색을 덧칠한다
-	if cell_texture and quad.size() == 4:
-		draw_colored_polygon(quad, fill_color, quad_uvs(), cell_texture)
-	else:
-		draw_colored_polygon(quad, fill_color)
+	# 2. 칸 그림이 있으면 그림을 펴서 그리고 표시 색을 덧칠한다
+	if cell_texture:
+		draw_colored_polygon(points, fill_color, quad_uvs(), cell_texture)
+		if _mark_color.a > 0.0:
+			draw_colored_polygon(points, _mark_color)
+		return
+	# 3. 없으면 표시 색을 픽셀에 맞춰 채우고, 네 귀퉁이에 그림자와 밝은 표시를 차례로 그린다
 	if _mark_color.a > 0.0:
-		draw_colored_polygon(quad, _mark_color)
+		for r in fill_rects(points, _pixel_origin()):
+			draw_rect(r, _mark_color)
+		# 칸마다 안쪽에 밝은 테두리: 옆 칸과 색이 이어져도 몇 칸인지 바로 세어진다 (2026-12-25 사용자 결정)
+		for d in edge_pixels(points, _pixel_origin()):
+			draw_rect(Rect2(d, Vector2.ONE * PIXEL), Color(_mark_color.lightened(EDGE_LIGHTEN), EDGE_ALPHA))
+	if corner_strength <= 0.0:
+		return
+	var dots := corner_pixels(points, _pixel_origin())
+	for d in dots:
+		draw_rect(Rect2(d + Vector2(0, PIXEL), Vector2.ONE * PIXEL), Color(CORNER_SHADOW, CORNER_SHADOW.a * corner_strength))
+	for d in dots:
+		draw_rect(Rect2(d, Vector2.ONE * PIXEL), Color(fill_color, fill_color.a * corner_strength))
+
+
+## 배경 씬에서 이 칸이 놓인 자리. 화면이 흔들리는 동안 다시 그려도 표시가 떨리지 않게 전역 좌표 대신 쓴다
+func _pixel_origin() -> Vector2:
+	var board := get_parent() as Control
+	return position + (board.position if board else Vector2.ZERO)
+
+
+## 네 귀퉁이 표시의 픽셀 자리들 (칸 기준 좌표, 한 칸 = PIXEL, 겹치는 자리는 한 번만).
+## points = 왼쪽 위부터 시계 방향 네 꼭짓점, origin = 픽셀 격자 원점에서 본 칸의 자리
+static func corner_pixels(points: PackedVector2Array, origin: Vector2) -> PackedVector2Array:
+	var seen := {}
+	for i in 4:
+		# 짝수 번 변(위·아래)은 가로, 홀수 번 변(양옆)은 세로
+		var next := CORNER_ACROSS if i % 2 == 0 else CORNER_DOWN
+		var prev := CORNER_DOWN if i % 2 == 0 else CORNER_ACROSS
+		_line_pixels(points[i], points[i].lerp(points[(i + 1) % 4], next), origin, seen)
+		_line_pixels(points[i], points[i].lerp(points[(i + 3) % 4], prev), origin, seen)
+	var out := PackedVector2Array()
+	for p: Vector2i in seen:
+		out.append(Vector2(p) * PIXEL - origin)
+	return out
+
+
+## 표시한 칸의 테두리 픽셀 자리들 (칸 기준 좌표). 이웃 칸 테두리와 겹치지 않게 한 픽셀쯤 안쪽에 그린다
+static func edge_pixels(points: PackedVector2Array, origin: Vector2) -> PackedVector2Array:
+	var mid := (points[0] + points[1] + points[2] + points[3]) * 0.25
+	var inner := PackedVector2Array()
+	for p in points:
+		# 옆 변은 기울어 있어서 가로로는 두 픽셀 들인다
+		inner.append(p + Vector2(signf(mid.x - p.x) * PIXEL * 2.0, signf(mid.y - p.y) * PIXEL))
+	var seen := {}
+	for i in 4:
+		_line_pixels(inner[i], inner[(i + 1) % 4], origin, seen)
+	var out := PackedVector2Array()
+	for p: Vector2i in seen:
+		out.append(Vector2(p) * PIXEL - origin)
+	return out
+
+
+## a 에서 b 앞까지의 선이 지나는 픽셀을 seen 에 담는다
+static func _line_pixels(a: Vector2, b: Vector2, origin: Vector2, seen: Dictionary) -> void:
+	var from := ((a + origin) / PIXEL).round()
+	var to := ((b + origin) / PIXEL).round()
+	var steps := int(maxf(absf(to.x - from.x), absf(to.y - from.y)))
+	for i in steps:
+		seen[Vector2i(from.lerp(to, float(i) / steps).round())] = true
+
+
+## 칸 안쪽을 채우는 가로줄들 (칸 기준 좌표, 높이 = PIXEL). 칸마다 직접 잡은 모양도 되게 줄마다 양 끝을 구한다
+static func fill_rects(points: PackedVector2Array, origin: Vector2) -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	var top := INF
+	var bottom := -INF
+	for p in points:
+		top = minf(top, p.y + origin.y)
+		bottom = maxf(bottom, p.y + origin.y)
+	for row in range(roundi(top / PIXEL), roundi(bottom / PIXEL)):
+		# 줄 가운데 높이에서 네 변과 만나는 왼쪽 끝·오른쪽 끝
+		var y := (row + 0.5) * PIXEL - origin.y
+		var left := INF
+		var right := -INF
+		for i in 4:
+			var a := points[i]
+			var b := points[(i + 1) % 4]
+			if (a.y <= y) != (b.y <= y):
+				var x := lerpf(a.x, b.x, (y - a.y) / (b.y - a.y))
+				left = minf(left, x)
+				right = maxf(right, x)
+		if right <= left:
+			continue
+		var from := roundf((left + origin.x) / PIXEL) * PIXEL - origin.x
+		var to := roundf((right + origin.x) / PIXEL) * PIXEL - origin.x
+		out.append(Rect2(from, row * PIXEL - origin.y, to - from, PIXEL))
+	return out
 
 
 ## 클릭 판정: 사각형 안쪽만 받는다 (이웃 칸과 경계 상자가 겹쳐도 정확한 칸이 눌린다).

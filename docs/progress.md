@@ -1,12 +1,40 @@
 # Project Void 개발 진행 상황
 
-마지막 갱신: 2026-12-24
+마지막 갱신: 2026-12-26
 
 코드 구조 관계도 (Figma): https://www.figma.com/design/tQfd1uNHyAqbmYuwPUHkan — 카드 데이터 흐름 / 데이터 구조 / 전투 런타임, 구현됨·예정 색 구분
+
+## 홍연 날아차기 연출 (2026-12-26)
+
+- 덮치기와 강화 3종(몰아세우기·달려들기·무리 사냥)이 전용 연출 `Scenes/performances/hongyeon_flykick.tscn` 을 쓴다. 웅크려 멈춤 → 뜬 채로 대상 앞에 순간이동 → 0.43초 타격 → 0.63초에 바로 제자리로 돌아와 착지 → 1.00초 idle (그림 11장 중 공중 2장은 안 씀).
+- 홍연의 기본 공격 연출(`UnitData.attack_performance`)도 이것으로 바꿨다. 전용 연출이 없는 공격 카드(타격 등)에 나온다. 예전 공격 연출 `hongyeon_attack.tscn` 은 지웠다.
+- 그림은 64px 원본을 2배로 키운 11장(`Art/characters/hongyeon/flykick/`, 기본·노말·스페큘러·발광). 원본은 Aseprite `hongyeon_flykick`. 주먹(`hongyeon_punch`)은 그림만 있고 아직 게임에 없다.
+
+## 산 신사 새 떼·바닥 낙엽 (2026-12-25)
+
+- 낮에 비가 안 오면 새 떼가 산 뒤 하늘과 산 앞을 번갈아 지나간다. 유닛이 옮기거나 맞으면 발밑 낙엽이 튄다 (전투 화면 → 그룹 `ground_leaves`). [설계](superpowers/specs/2026-12-25-shrine-birds-and-ground-leaves-design.md)
+
+## 산 신사 창문 불빛·맑은 날 소리 (2026-12-25)
+
+- 해가 지면 먼 누각의 창문이 하나씩 켜진다. 바람·먼 폭포 소리가 깔리고 가끔 종이 울린다. [설계](superpowers/specs/2026-12-25-shrine-night-windows-and-ambience-design.md)
+- 격자에서 표시한 칸마다 밝은 테두리를 둘러 붙은 칸도 세어진다
+
+## 격자 모서리 표시 (2026-12-24)
+
+- 전투 격자의 얇은 흰 테두리를 빼고, 칸이 만나는 곳에만 배경과 같은 3px 픽셀 표시를 남겼다. 배경 8개 의뢰 모두 적용, 진하기는 판마다 `corner_strength`. [설계](superpowers/specs/2026-12-24-grid-corner-marks-design.md)
+
+## 산 신사 구름 세 겹 (2026-12-24)
+
+- 난간 너머 구름을 세 겹으로 나눴다. 뎁스맵으로 산 사이를 지나가고, 멀수록 작고 옅고 느리다. 공기 색은 시간대를 따른다. [설계](superpowers/specs/2026-12-24-cloud-drift-design.md)
+
+## 산 신사 울타리 그림자 (2026-12-24)
+
+- 가운데 울타리와 거기 꽂힌 깃대가 해·달 반대쪽 바닥에 그림자를 드리운다. 나무·토리이와 같은 규칙이고 비가 오면 옅어진다. [설계](superpowers/specs/2026-12-23-cloth-and-prop-shadow-design.md)
 
 ## 칸 공격과 지목 공격 (2026-12-24, `feat/first-expedition`)
 
 - 적의 원거리 공격을 카드마다 둘로 나눴다 (`CardData.tile_strike`). 켜면 칸 공격: 라운드 시작에 붉은 칸을 정하고 그 칸만 친다. 끄면 지목 공격: 고른 아군을 따라간다. 근접 규칙은 그대로다. [설계](superpowers/specs/2026-12-24-tile-strike-design.md)
+- 붉은 칸과 예상 피해는 **적 머리 위 예고 아이콘에 마우스를 올린 동안만**, 그 공격 하나만 보인다 (2026-12-24 사용자 결정, 첫 원정 포함. 처음에는 늘 보였다). 첫 원정 안내 글도 여기에 맞췄다.
 - 붉은 칸, 예상 피해, M 키 이동, "회피" 표시가 이제 모든 전투에서 나온다. 회피하면 카드를 뽑는 보상은 첫 원정에만 있다 (`Battle.dodge_rewards`, 예전 `lock_strikes`).
 - 산 신사 적 3마리에 시험용 적 전용 카드를 넣었다 (`cards/enemy/mountain_shrine/`): 석상은 근접, 무녀는 칸 공격(한 칸·가로 두 칸), 등롱은 지목. 신사 정원과 산 신사 의뢰에서 나온다. 수치는 시험값이다.
 - 붉은 바닥은 캐릭터 아래에, 모서리 테두리와 피해 숫자는 캐릭터 위에 그린다 (`DangerMark`, `grid_cell.tscn` 의 자식). 뒷줄 칸이 앞줄 캐릭터에 가려도 보이고, 밤 조명에 어두워지지 않는다. 테두리 길이·색은 그 노드의 인스펙터에서 바꾼다.
@@ -51,6 +79,11 @@
 | 푸른 궁전 배경 640×360 (2026-12-22, 사용자 확인 대기) | 원본 `dream_mirror_cathedral.png` 을 보고 코드로 새로 그림(신사 정원 먼 산과 같은 방식, pixelcore 조명은 안 씀). 레이어를 다시 나눔: 안쪽 홀·큰 수정(움직임) / 바닥+계단+기둥+거울+등·비단(고정) — 전에는 기둥이 가로로 잘려 위아래가 따로 움직였음. 두 층 Nearest, 격자판 자리 그대로. 그리기 코드 `Desktop\Art\Aseprite\Project Void\blue_palace_640\palace.py`. 다음: 보라 방 → 네온 → 성 → 공장 → 광산. 설계 `docs/superpowers/specs/2026-12-22-battle-backgrounds-640-design.md` | `Art/backgrounds/battle/blue_palace/`, `Scenes/backgrounds/blue_palace.tscn`, `tests/backgrounds/test_blue_palace.gd` |
 | 밤 웅덩이의 밝은 빛 누르기 — 산 신사 (2026-12-23) | 밤에 석등이 비친 웅덩이가 조명처럼 빛나던 것을 가라앉힘, 낮은 그대로 (`WetFloor.glare_cut`). 옆으로 넓은 화면에서 바닥 안개가 오른쪽에서 끊기던 문제도 고침 | `Scripts/backgrounds/wet_floor.gd`, `Scenes/backgrounds/parts/wet_floor.gdshader`, `Scenes/backgrounds/parts/ground_fog.tscn` |
 | 석등 바닥 빛·일렁임 — 산 신사 (2026-12-23) | 석등 빛의 동그란 경계를 없애고 받침·발밑 바닥까지 은은하게 비춤, 양쪽 석등이 서로 다른 박자로 살짝 일렁임 (`MoodLight` 의 `floor_strength`·`flicker`) | `Scripts/backgrounds/mood_light.gd`, `Scenes/backgrounds/parts/lantern_light.tscn`, 설계 `docs/superpowers/specs/2026-12-23-lantern-floor-light-design.md` |
+| 산 신사 낮 보정 줄이기 (2026-12-24) | 그림이 뿌옇게 보여 깊이 안개 0.25 → 0.12, 먼 산 흐림 1.5 → 0.75, 낮 공기 색 0.25 → 0.12 (사용자 결정). 깊이 안개·흐림은 노을·밤에도 같이 줄어듦. 화면 앞 아래 구석의 검은 공허 안개(`Frame`)도 뺌 (그림 파일은 남김) | `Scenes/backgrounds/mountain_shrine.tscn`, `moods/time_of_day/mountain_shrine/day.tres` |
+| 산 신사 구름 흐름 (2026-12-24) | 난간 너머 구름이 오른쪽 → 왼쪽으로 천천히(1초에 그림 3픽셀) 흐름. 하늘과 먼 산은 고정 (사용자 결정) | `Scenes/backgrounds/parts/cloud_drift.gdshader`, `Art_src/backgrounds/mountain_shrine/make_cloud_strip.py`, 설계 `docs/superpowers/specs/2026-12-24-cloud-drift-design.md` |
+| 폭포 흐름 — 산 신사 (2026-12-24) | 먼 산의 폭포 9줄기가 아래로 흐름 (진하기 0.45, 가까울수록 빠름). 물 그림은 그대로 두고 그 자리 안에서 밝고 어두운 줄만 내려감 | `Scenes/backgrounds/parts/mood_haze.gdshader`, `Art_src/backgrounds/mountain_shrine/make_waterfall_mask.py`, 설계 `docs/superpowers/specs/2026-12-24-waterfall-design.md` |
+| 빗소리·천둥소리 — 산 신사 (2026-12-24, 소리 확인 대기) | 비 세기를 따라 커지는 빗소리(12초 반복), 번개 0.5~2.5초 뒤 천둥(빠르면 가깝고 크게, 늦으면 멀고 작게). 설정의 효과음 음량을 따름. 소리는 코드로 합성 — 녹음으로 바꾸려면 `Audio/weather/` 파일만 교체 | `Scripts/backgrounds/rain.gd`·`lightning.gd`, `Audio/weather/`, `Art_src/audio/make_weather_sounds.py`, 설계 `docs/superpowers/specs/2026-12-24-weather-sound-design.md` |
+| 석등 유닛 그림자 — 산 신사 (2026-12-24) | 밤에 석등 둘이 유닛 그림자를 반대쪽으로 드리움(진하기 0.7, `MoodLight.unit_shadow`, 다른 배경은 기본 0). 앞 전경 단풍 가지는 만들어 봤다가 사용자가 뺌. 센 비의 격자선은 캡처로 보니 튀지 않아 그대로 | `Scripts/backgrounds/lantern_shadow.gd`·`sprite_shadow.gd`, `Scenes/backgrounds/parts/lantern_shadow.tscn`, 설계 `docs/superpowers/specs/2026-12-24-lantern-shadow-design.md` |
 | 나무 흔들림·석등 그늘 — 산 신사 (2026-12-23) | 바람이 불 때마다 가지가 통째로 살짝 밀렸다 돌아오고 잎은 작은 다발이 1픽셀씩 까딱임 (`TreeSway`, 걸린 줄·바닥 그림자도 같이). 석등 몸통에도 나무·토리이 그늘 (100%). 구름 그림자가 나무 줄기에 만들던 세로 경계와 줄 위의 하얀 선 고침. 테스트 1795개 통과 | `Scripts/backgrounds/tree_sway.gd`, `Scenes/backgrounds/parts/tree_sway.tscn`, 설계 `docs/superpowers/specs/2026-12-23-tree-sway-design.md` |
 | 흔들리는 천·배경 물체 그림자 — 산 신사 (2026-12-23) | 깃발 3개·토리이 천과 술·나무에 걸린 줄이 부드럽게 흔들리고, 나무·토리이·석등이 해·달을 따라 바닥에 그림자를 드리움 (천 그림자도 같이 흔들림). 큰 깃발은 펄럭임, 나머지는 살랑임, 그림자 길이 2.6배, 바람은 오른쪽 → 왼쪽으로 세게 — 사용자 결정. 인스펙터에서 조절 | `Scripts/backgrounds/cloth_sway.gd`·`prop_shadow.gd`, 설계 `docs/superpowers/specs/2026-12-23-cloth-and-prop-shadow-design.md` |
 | 구름 그림자 — 산 신사 (2026-12-23) | 낮에 구름 그늘이 바닥·유닛 위로 천천히 지나감 (비가 와도 보임, 밤엔 없음). 진하기 0.48·빠르기 0.05·구름 양 0.44 — 사용자 결정, 인스펙터에서 조절 | `Scripts/backgrounds/cloud_shadow.gd`, `Scenes/backgrounds/parts/cloud_shadow.tscn`, 설계 `docs/superpowers/specs/2026-12-23-cloud-shadow-design.md` |
@@ -260,7 +293,7 @@ Figma `Project Void UI Wireframes` › **v6 · 연보라 사이드 패널** 기�
 
 ## 나중에 할 일
 - **배경 640×360 · 캐릭터 한 칸 64×64 고정** (2026-12-18 결정, 신사 정원에 적용). 홍연의 현재 그림과 조명용 맵은 기준으로 보존한다. 나머지 배경·캐릭터와 128px 기준 이펙트의 전환, 연출 씬의 오프셋과 정수 배율(1080p 3배·1440p 4배·4K 6배) 점검이 남아 있다.
-- **전투 배경 꾸미기 다음 단계** (2026-12-22, 유튜브 분석): 웅덩이 반사는 끝냄. 비·번개도 끝냄(빗소리·천둥소리·센 비의 격자선 밝기는 남음). 신사 정원·산 신사 공중 입자도 끝냄. 두 신사의 깊이 안개도 끝냄. 신사 정원은 산 신사로 합침. 추천 순서 = 산 신사 앞 전경(기둥·가지) → 석등 그림자 → 나머지 6개 배경에 시간대·후처리·입자·깊이 안개 → 상태별 배경 교체. 자세한 내용·색 값·작업 방법은 `docs/notes/2026-12-22-background-polish-ideas.md`
+- **전투 배경 꾸미기 다음 단계** (2026-12-22, 유튜브 분석): 웅덩이 반사는 끝냄. 비·번개도 끝냄. 신사 정원·산 신사 공중 입자도 끝냄. 두 신사의 깊이 안개도 끝냄. 신사 정원은 산 신사로 합침. 산 신사 석등 그림자·빗소리·천둥소리도 끝냄, 앞 전경은 해 보고 뺌. 추천 순서 = 나머지 6개 배경에 시간대·후처리·입자·깊이 안개 → 상태별 배경 교체. 자세한 내용·색 값·작업 방법은 `docs/notes/2026-12-22-background-polish-ideas.md`
 - 탑다운 사무소·큰 칸 지도 다음 단계 (2026-12-15): 방·가구·칸 그림, 주인공 4방향 걷기 그림, 결정·잠식 상태 아이콘, 밸런스(결정 하나만 정화해도 이득이 되는지), 휴식에서 카드 강화, 엘리트·수호자 전용 적
 - 소비 아이템 다음 단계: 스탯 버프 아이템, 의뢰 밖(사무소) 인벤토리, 아이템 그림·전용 연출
 - 상점 다음 단계: 장비 강화, 이벤트에서 얻는 공허 조각, 상점 그림·연출.

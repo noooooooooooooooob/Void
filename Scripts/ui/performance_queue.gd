@@ -25,6 +25,8 @@ signal drained()
 
 ## 연출 Actor 에 붙일 바닥 그림자 부품 (원래 그림은 연출 중 숨겨지므로 — 설계 2026-11-28-ground-shadow-design.md)
 const SHADOW_SCENE := preload("res://Scenes/backgrounds/parts/ground_shadow.tscn")
+## 석등 유닛 그림자 부품
+const LANTERN_SHADOW_SCENE := preload("res://Scenes/backgrounds/parts/lantern_shadow.tscn")
 ## 연출 Actor 에 붙일 젖은 바닥 반사 부품 (설계 2026-12-22-wet-floor-reflection-design.md)
 const REFLECTION_SCENE := preload("res://Scenes/backgrounds/parts/unit_reflection.tscn")
 
@@ -103,6 +105,12 @@ func _start(step: PerformanceStep) -> void:
 	var actor_node := _perf.get_node_or_null(^"%Actor")
 	if actor_node and not actor_node.get_children().any(func(n): return n is GroundShadow):
 		actor_node.add_child(SHADOW_SCENE.instantiate())
+	# 석등 그림자도 석등마다 하나씩
+	if actor_node and not actor_node.get_children().any(func(n): return n is LanternShadow):
+		for i in LanternShadow.COUNT:
+			var lantern_shadow: LanternShadow = LANTERN_SHADOW_SCENE.instantiate()
+			lantern_shadow.lamp_index = i
+			actor_node.add_child(lantern_shadow)
 	# 1-2. 젖은 바닥 반사도 같이. 그림자가 반사 위에 그려지게 맨 앞 순서로
 	if actor_node and not actor_node.get_children().any(func(n): return n is UnitReflection):
 		var reflection := REFLECTION_SCENE.instantiate()

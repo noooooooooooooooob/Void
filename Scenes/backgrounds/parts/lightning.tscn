@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://d0c06lwmncbhw"]
 
 [ext_resource type="Script" uid="uid://b3phula2vjcs" path="res://Scripts/backgrounds/lightning.gd" id="1_yk1a6"]
+[ext_resource type="AudioStream" uid="uid://bpfv6a4g2k51k" path="res://Audio/weather/thunder_near.ogg" id="2_5brpf"]
 [ext_resource type="Shader" uid="uid://do638lbl6rloc" path="res://Scenes/backgrounds/parts/lightning.gdshader" id="2_r8ynf"]
+[ext_resource type="AudioStream" uid="uid://bnt4y18a6ikac" path="res://Audio/weather/thunder_far.ogg" id="3_te1gg"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5brpf"]
 shader = ExtResource("2_r8ynf")
@@ -12,11 +14,13 @@ shader_parameter/power = 0.0
 
 [node name="Lightning" type="Control" unique_id=914404677]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("1_yk1a6")
+thunder_near = ExtResource("2_5brpf")
+thunder_far = ExtResource("3_te1gg")
 
 [node name="Bolt" type="ColorRect" parent="." unique_id=1462393235]
 visible = false
@@ -26,3 +30,5 @@ layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
+
+[node name="Thunder" type="AudioStreamPlayer" parent="." unique_id=1856931982]

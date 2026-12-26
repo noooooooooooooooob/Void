@@ -867,6 +867,9 @@ func _show_card_impact(step: PerformanceStep, has_perf: bool) -> void:
 			var hit_token: UnitToken = _tokens.get(u)
 			if hit_token and u != step.actor:
 				hit_token.play_hit()
+				var by: UnitToken = _tokens.get(step.actor)
+				_kick_leaves(hit_token.sprite().global_position,
+					effect_direction(by.get_global_rect().get_center(), hit_token.get_global_rect().get_center()) if by else Vector2.ZERO, 1.4)
 				if _danger_hint:
 					_flash(hit_token.sprite(),flash_color,.09)
 					Shaker.shake(hit_token.sprite(),5.,.13,_fx_rng)
@@ -913,6 +916,8 @@ func _on_hit(step: PerformanceStep, perf: CardPerformance) -> void:
 		_flash(t.sprite(), f_color, f_time)
 		t.play_hit()
 		if from and u != step.actor:
+			_kick_leaves(Shaker.origin(t.sprite()) + t.global_position,
+				effect_direction(from.get_global_rect().get_center(), t.get_global_rect().get_center()), 1.4)
 			_knockback(t.sprite(), signf(t.get_global_rect().get_center().x - from.get_global_rect().get_center().x), push, push_back)
 			_squash(t.sprite(), sq, sq_back)
 		if fx:
@@ -1437,11 +1442,23 @@ func _place_token(t: UnitToken, side: int, at: Vector2i) -> void:
 	var cell: GridCell = _cells.get(Vector3i(side, at.x, at.y))
 	if cell == null or t.get_parent() == cell:
 		return
-	if t.get_parent():
+	var moved := t.get_parent() != null
+	var before := t.sprite().global_position if moved else Vector2.ZERO
+	if moved:
 		t.get_parent().remove_child(t)
 	cell.add_child(t)
 	# 칸 중심에 놓는다. 격자판 칸은 사각형이라 경계 상자 중심과 다르다
 	t.position = cell.center() - t.custom_minimum_size * 0.5
+	# 자리를 옮겼으면 떠난 칸과 닿은 칸의 바닥 낙엽이 튄다 (처음 놓일 때는 안 튐)
+	if moved:
+		var after := t.sprite().global_position
+		_kick_leaves(before, before.direction_to(after), 0.7)
+		_kick_leaves(after, before.direction_to(after), 1.0)
+
+
+## 발밑(전역 좌표)의 바닥 낙엽을 dir 쪽으로 튀긴다. 낙엽 부품(GroundLeaves)이 없는 배경에서는 아무 일도 없다
+func _kick_leaves(at: Vector2, dir: Vector2, power: float) -> void:
+	get_tree().call_group(GroundLeaves.GROUP, &"kick", at, dir, power)
 
 
 func _draw_queue() -> void:
@@ -1483,11 +1500,15 @@ func hide_intent() -> void:
 
 ## 호버 중인 예고의 지금 대상들을 강조한다 (유닛 박스 + 칸). 대상은 실시간이라 다시 그릴 때마다 다시 계산한다.
 ## 예고가 이미 쓰였거나(아이콘이 사라짐) 주인이 죽었으면 호버를 푼다.
-## 칸 공격이 노리는 아군 칸을 붉게 칠하고, 칸마다 예상 피해(방어도 빼기 전 합계)와 횟수를 적는다. 모든 전투에서 쓴다 (2026-12-24).
-## 돌려주는 값: {"count": {칸: 횟수}, "damage": {칸: 피해}}
+## 마우스를 올린 예고가 칸 공격이면 그 공격이 치는 아군 칸만 붉게 칠하고, 예상 피해(방어도 빼기 전)와 횟수를 적는다.
+## 마우스를 올리지 않으면 붉은 칸은 없다 (2026-12-24 사용자 결정). 모든 전투에서 쓴다.
+## 돌려주는 값은 마우스와 상관없이 모든 적의 합계 (첫 원정 안내 글용): {"count": {칸: 횟수}, "damage": {칸: 피해}}
 func _draw_tiles() -> Dictionary:
 	var danger := {}
 	var amounts := {}
+	# 마우스를 올린 공격 하나의 칸별 횟수·피해 (화면에 칠할 것)
+	var shown := {}
+	var shown_amounts := {}
 	for enemy in session.battle.living(BattleTypes.Side.ENEMY):
 		for plan in enemy.intents:
 			var raw := maxi(0,session.card_preview_for(enemy,plan.card))
@@ -1496,14 +1517,13 @@ func _draw_tiles() -> Dictionary:
 				var value := session.battle.damage_after_modifiers(enemy,ally,raw) if ally else DamageCalc.percent(raw,enemy.status_sum(&"damage_dealt_percent"),0.)
 				danger[at] = danger.get(at,0) + 1
 				amounts[at] = amounts.get(at,0) + value
+				if plan == _intent:
+					shown[at] = shown.get(at,0) + 1
+					shown_amounts[at] = shown_amounts.get(at,0) + value
 	for key in _cells:
 		if key.x == BattleTypes.Side.ALLY:
 			var pos := Vector2i(key.y,key.z)
-			_cells[key].set_danger(danger.get(pos,0),amounts.get(pos,0))
-	# 예고 아이콘에 마우스를 올리면 그 공격이 치는 칸들을 강조한다
-	if _intent and _intent.is_tile_strike():
-		for at in _intent.locked_tiles:
-			_mark(BattleTypes.Side.ALLY,at,GridCell.Mark.AREA)
+			_cells[key].set_danger(shown.get(pos,0),shown_amounts.get(pos,0))
 	return {"count": danger, "damage": amounts}
 
 

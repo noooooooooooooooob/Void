@@ -1,4 +1,4 @@
-// 배경 그림 속 물체(나무·토리이·석등)의 바닥 그림자 (PropShadow).
+// 배경 그림 속 물체(나무·토리이·석등·울타리)의 바닥 그림자 (PropShadow).
 // 바닥 픽셀마다 "이 자리에 그림자를 드리우는 물체의 높이"를 거꾸로 찾아 모양 그림을 읽는다.
 // 눕히는 법은 유닛 그림자(GroundShadow.shadow_basis)와 같다. 바닥과 석등 몸통에만 그린다 (계단·바위에는 안 그림).
 shader_type canvas_item;
@@ -6,7 +6,7 @@ shader_type canvas_item;
 #include "res://Scenes/backgrounds/parts/cloth_sway.gdshaderinc"
 #include "res://Scenes/backgrounds/parts/tree_sway.gdshaderinc"
 
-uniform sampler2D casters : filter_nearest, hint_default_black; // R 나무, G 토리이, B 석등, 흰색 = 바닥
+uniform sampler2D casters : filter_nearest, hint_default_black; // R 나무, G 토리이, B 석등, 노랑(R+G) 울타리, 흰색 = 바닥
 uniform sampler2D cloth_art : filter_nearest, hint_default_transparent; // 천만 있는 그림
 
 // PropShadow 가 넣는 값 (자리는 모두 그림 픽셀)
@@ -20,6 +20,7 @@ uniform vec2 tree_foot = vec2(85.0, 190.0);
 uniform vec2 torii_foot = vec2(530.0, 192.0);
 uniform vec2 lantern_left_foot = vec2(47.0, 198.0);
 uniform vec2 lantern_right_foot = vec2(600.0, 198.0);
+uniform vec2 fence_foot = vec2(290.0, 189.0);
 uniform float lantern_shade = 1.0; // 석등 몸통에 걸리는 그늘의 진하기 (바닥 대비)
 uniform int cloth_count = 0;
 uniform vec4 cloth_rects[20];
@@ -46,7 +47,13 @@ float strength_at(float t) {
 
 float shape(vec2 at, vec3 channel) {
 	vec3 m = texelFetch(casters, ivec2(at), 0).rgb;
-	return dot(m, channel) * (1.0 - step(2.5, m.r + m.g + m.b));
+	return dot(m, channel) * (1.0 - step(1.5, m.r + m.g + m.b)); // 두 색이 섞인 울타리와 흰 바닥은 뺀다
+}
+
+// 울타리(노랑) 픽셀이면 1
+float fence_shape(vec2 at) {
+	vec3 m = texelFetch(casters, ivec2(at), 0).rgb;
+	return step(1.5, m.r + m.g) * (1.0 - step(0.5, m.b));
 }
 
 float cloth_shape(vec2 at) {
@@ -96,6 +103,10 @@ void fragment() {
 		q = source_of(px, torii_foot);
 		if (q.z >= 0.0) {
 			s = max(s, max(shape(q.xy, vec3(0.0, 1.0, 0.0)), q.x >= size.x * 0.5 ? cloth_shape(q.xy) : 0.0) * strength_at(q.z));
+		}
+		q = source_of(px, fence_foot);
+		if (on_floor && q.z >= 0.0) {
+			s = max(s, fence_shape(q.xy) * strength_at(q.z));
 		}
 		q = source_of(px, lantern_left_foot);
 		if (on_floor && q.z >= 0.0 && q.x < size.x * 0.5) { // 석등이 자기 몸에 지우는 그늘은 그림에 이미 있다
