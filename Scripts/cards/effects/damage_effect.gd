@@ -37,7 +37,8 @@ extends CardEffect
 @export var final_bonus: ValueSource
 
 
-## 손패 표시용 피해 수치: 단계 ①~③·⑤ (치명 제외 — 대상 쪽 단계 ⑥~⑨ 도 대상을 모르니 제외).
+## 카드에 보일 피해 수치: 단계 ①~⑧ 에서 치명(④)만 뺀 값. 방어도(⑨)는 빼지 않는다 (사용자 승인 2026-12-27).
+## ⑥~⑧ 은 실제 피해와 같은 Battle.damage_result 로 계산하고, 대상을 아직 모르면 주는 피해 % 까지만.
 ## 카드 피해 보너스(②, 들끓는 피)도 실제 피해처럼 넣는다 (2026-12-10). 배율 0 이하면 0, 스탯 주인이 없으면 -1.
 func preview_amount(ctx: EffectContext) -> int:
 	var mult := scale_of(ctx, multiplier)
@@ -48,7 +49,14 @@ func preview_amount(ctx: EffectContext) -> int:
 		return -1
 	var attack := who.get_stat(BattleTypes.Stat.ATTACK) if who else 0
 	var value := DamageCalc.card_bonus(DamageCalc.base(attack, percent, use_flat, flat), ctx.actor)
-	return DamageCalc.round_hit(DamageCalc.multiply(value, mult))
+	var amount := DamageCalc.round_hit(DamageCalc.multiply(value, mult))
+	var hit := preview_target(ctx)
+	var bonus := 0
+	if final_bonus and hit:
+		ctx.current_target = hit
+		bonus = floori(final_bonus.evaluate(ctx))
+		ctx.current_target = null
+	return ctx.battle.damage_result(ctx.owner if act_as_owner else ctx.actor, hit, amount, bonus) if ctx.battle else amount
 
 
 func apply(ctx: EffectContext) -> void:

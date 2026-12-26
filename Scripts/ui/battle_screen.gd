@@ -1503,7 +1503,7 @@ func show_intent(u: BattleUnit, intent: EnemyIntent) -> void:
 	_intent_unit = u
 	_intent = intent
 	_intent_card.set_card(intent.card)
-	_intent_card.show_amount(session.card_preview_for(u, intent.card))
+	_intent_card.show_amount(session.intent_preview(u, intent))
 	_intent_card.visible = true
 	_place_intent_card()
 	refresh()
@@ -1530,10 +1530,9 @@ func _draw_tiles() -> Dictionary:
 	var shown_amounts := {}
 	for enemy in session.battle.living(BattleTypes.Side.ENEMY):
 		for plan in enemy.intents:
-			var raw := maxi(0,session.card_preview_for(enemy,plan.card))
 			for at in plan.locked_tiles:
 				var ally := session.battle.unit_at(BattleTypes.Side.ALLY,at)
-				var value := session.battle.damage_after_modifiers(enemy,ally,raw) if ally else DamageCalc.percent(raw,enemy.status_sum(&"damage_dealt_percent"),0.)
+				var value := maxi(0,session.card_preview_for(enemy,plan.card,ally))
 				danger[at] = danger.get(at,0) + 1
 				amounts[at] = amounts.get(at,0) + value
 				if plan == _intent:
@@ -1621,6 +1620,8 @@ func _draw_intent_targets() -> void:
 		_intent = null
 		_intent_card.visible = false
 		return
+	# 대상이 실시간이라 카드의 결과값도 다시 계산한다
+	_intent_card.show_amount(session.intent_preview(_intent_unit, _intent))
 	for u in session.battle.intent_targets(_intent_unit, _intent):
 		if _tokens.has(u):
 			_tokens[u].set_highlight(true)
@@ -2312,6 +2313,7 @@ func _update_arrow() -> void:
 		_arrow.visible = true
 		_arrow.set_points(from, to_cell)
 		_arrow.set_valid(ok)
+		show_aimed_amount(null, Vector2i(at.y, at.z) if ok else BattleTypes.NO_CELL)
 		_draw_marks([], null)
 		return
 	var targets := session.targets_for(selected)
@@ -2323,7 +2325,17 @@ func _update_arrow() -> void:
 	_arrow.visible = true
 	_arrow.set_points(from, to)
 	_arrow.set_valid(hover != null and targets.has(hover))
+	show_aimed_amount(hover if targets.has(hover) else null)
 	_draw_marks(targets, hover)
+
+
+## 고른 카드의 숫자를 지금 올려 둔 대상 기준 결과값으로 바꾼다 (설계 2026-12-27-card-result-number).
+## origin: 마우스 아래의 쓸 수 있는 대상, dash_to: 덮치기 카드를 올려 둔 칸. 비우면 대상을 정하기 전 값.
+## 고르기를 풀면 손패를 다시 그리면서(_draw_hand) 원래 값으로 돌아간다.
+func show_aimed_amount(origin: BattleUnit, dash_to := BattleTypes.NO_CELL) -> void:
+	var view := _selected_view()
+	if selected and view:
+		view.show_amount(session.card_preview(selected, origin, dash_to))
 
 
 func _selected_view() -> CardView:

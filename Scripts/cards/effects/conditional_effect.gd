@@ -13,6 +13,18 @@ extends CardEffect
 @export var effects: Array[CardEffect] = []
 
 
+## 카드에 보일 수치: 지금 조건을 만족하면 안쪽 효과의 첫 수치, 아니면 -1
+func preview_amount(ctx: EffectContext) -> int:
+	for cond in conditions:
+		if cond and not cond.check(ctx):
+			return -1
+	for effect in effects:
+		var amount := effect.preview_amount(ctx) if effect else -1
+		if amount >= 0:
+			return amount
+	return -1
+
+
 func apply(ctx: EffectContext) -> void:
 	for cond in conditions:
 		if cond and not cond.check(ctx):

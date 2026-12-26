@@ -507,3 +507,74 @@ func test_dash_drop_on_bad_cell_cancels():
 	assert_false(s.click_cell(E, Vector2i(3, 1)))
 	assert_has(s.session.active.hand, c)
 	assert_eq(s.session.active.cell, Vector2i(3, 1))
+
+# --- 카드 결과값 (2026-12-27) ---
+
+func _amount(s: BattleScreen, i: int) -> String:
+	return (s.get_node("%Hand").get_child(i) as CardView).amount_label.text
+
+func _prey(s: BattleScreen, u: BattleUnit) -> void:
+	s.session.battle.apply_status(u, load("res://statuses/data/prey_mark.tres"), 1, u)
+	s.session.changed.emit()
+
+func test_aimed_card_shows_result_on_that_target():
+	var s := _screen()
+	var foes := s.session.battle.living(E)
+	_prey(s, foes[1])
+	var i := _index_of(s, "사격")
+	assert_eq(_amount(s, i), "10")
+	s.select_card(i)
+	s.show_aimed_amount(foes[1])
+	assert_eq(_amount(s, i), "12")
+	s.show_aimed_amount(null)
+	assert_eq(_amount(s, i), "10", "대상에서 벗어나면 되돌아간다")
+	s.show_aimed_amount(foes[1])
+	s.cancel()
+	assert_eq(_amount(s, i), "10")
+
+func test_melee_card_shows_result_without_aiming():
+	var s := _screen()
+	_prey(s, s.session.battle.living(E)[0])
+	assert_eq(_amount(s, _index_of(s, "타격")), "12")
+
+func test_intent_card_updates_while_open():
+	var s := _screen()
+	var foe := s.session.battle.living(E)[0]
+	s.show_intent(foe, foe.intents[0])
+	var card: CardView = s.get_node("%IntentCard")
+	var before := int(card.amount_label.text)
+	_prey(s, s.session.active)
+	assert_eq(int(card.amount_label.text), floori(before * 1.2))
+
+# 마우스 아래에 대상이 오면 숫자가 바뀐다 (대상·칸을 마우스 자리로 옮겨 확인)
+func test_mouse_over_target_changes_the_number():
+	var s := _screen()
+	var foe := s.session.battle.living(E)[1]
+	_prey(s, foe)
+	var i := _index_of(s, "사격")
+	s.select_card(i)
+	var token: Control = s._tokens[foe]
+	token.global_position = s.get_global_mouse_position() - token.size / 2.0
+	assert_eq(s._unit_under(s.get_global_mouse_position()), foe)
+	s._update_arrow()
+	assert_eq(_amount(s, i), "12")
+
+func test_mouse_over_dash_cell_changes_the_number():
+	var step := RecordedValue.new()
+	step.key = "dashed"
+	step.percent = 25
+	step.plus = 1.0
+	var hit := _dmg()
+	hit.multiplier = step
+	var card := _card("덮치기", "melee", hit)
+	card.dash_range = 2
+	var data := _data()
+	data.allies[0].unit.deck.assign([card, card, card, card, card])
+	var s := _screen(data)
+	assert_eq(_amount(s, 0), "10")
+	s.select_card(0)
+	var cell: GridCell = s._cells[Vector3i(A, 1, 1)]
+	cell.global_position += s.get_global_mouse_position() - cell.get_global_transform() * cell.center()
+	assert_eq(s._cell_under(s.get_global_mouse_position()), Vector3i(A, 1, 1))
+	s._update_arrow()
+	assert_eq(_amount(s, 0), "15", "두 칸 = +50%")

@@ -50,9 +50,24 @@ func resolve_targets(ctx: EffectContext) -> Array[BattleUnit]:
 
 
 ## 전투 화면 손패에 보여 줄 계산된 수치 (CLAUDE.md "전투 중엔 계산된 수치").
-## 치명·대상과 무관한 기본값. 수치를 보여 줄 게 없는 효과는 -1.
+## 효과가 닿을 유닛(preview_target)의 상태까지 계산한 결과값, 치명은 빼고. 수치를 보여 줄 게 없는 효과는 -1.
 func preview_amount(_ctx: EffectContext) -> int:
 	return -1
+
+
+## 숫자를 계산할 때 이 효과가 닿을 유닛 하나. 아직 모르거나 여럿이라 하나로 못 정하면 null.
+## 카드 대상이면 기준 유닛(preview_unit), 범위에 기준 유닛이 없으면 범위 안 첫 유닛.
+func preview_target(ctx: EffectContext) -> BattleUnit:
+	match target:
+		BattleTypes.Target.TARGETS:
+			if ctx.targets.has(ctx.preview_unit):
+				return ctx.preview_unit
+			return ctx.targets[0] if not ctx.targets.is_empty() else null
+		BattleTypes.Target.SELF, BattleTypes.Target.SELF_AND_TARGETS:
+			return ctx.actor
+		BattleTypes.Target.OWNER:
+			return ctx.owner
+	return null
 
 
 # --- 하위 효과들이 같이 쓰는 계산 (설계 문서 4.4, 기획 결정) ---

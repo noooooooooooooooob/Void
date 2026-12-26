@@ -29,6 +29,8 @@ var event: BattleEvent
 ## 효과가 대상마다 값을 평가하는 동안, 지금 처리 중인 대상 (예: DamageEffect 의 final_bonus).
 ## 효과가 대상 루프 안에서 설정하고 루프가 끝나면 null 로 되돌린다.
 var current_target: BattleUnit
+## 카드에 보일 숫자를 계산할 때의 기준 유닛 (고른 대상·근접 자동 대상). 정해지지 않았으면 null. 실제 사용에서는 안 쓴다.
+var preview_unit: BattleUnit
 
 
 ## BattleTypes.Who 값으로 행위자 / 주인 / 대상을 고른다.

@@ -246,18 +246,52 @@ func reachable_cells() -> Array[Vector2i]:
 	return out
 
 
-## 손패에 크게 보여 줄 계산된 수치: 첫 피해/방어도/회복 효과의 미리보기 값 (치명 제외). 없으면 -1.
-func card_preview(card: CardData) -> int:
-	return card_preview_for(active if active else _pending, card)
-
-
-## who 가 card 를 쓸 때의 첫 수치 (card_preview 와 같은 계산, 행위자를 직접 지정).
-## 적 행동 예고 호버의 카드 정보가 그 적의 지금 스탯으로 수치를 보여 줄 때 쓴다. who 가 없거나 수치가 없으면 −1.
-func card_preview_for(who: BattleUnit, card: CardData) -> int:
+## 손패에 크게 보여 줄 결과값: 첫 피해/방어도/회복 효과가 실제로 줄 값 (치명·방어도 제외, 설계 2026-12-27-card-result-number).
+## origin: 원거리·아군 카드를 올려 둔 유닛, dash_to: 덮치기 카드를 올려 둔 칸. 비우면 아직 대상을 모르는 것.
+## 근접은 자동 대상, 자신 카드는 자신이라 비워도 대상까지 계산한다. 보여 줄 수치가 없으면 -1.
+func card_preview(card: CardData, origin: BattleUnit = null, dash_to := BattleTypes.NO_CELL) -> int:
+	var who := active if active else _pending
 	if who == null:
 		return -1
 	var eff := battle.effective_card(who, card)
+	var dashed := 0
+	if eff.dash_range > 0:
+		# 덮치기는 어느 칸으로 갈지 정해야 맞을 적과 옮긴 칸 수를 안다
+		origin = null
+		if dash_to != BattleTypes.NO_CELL:
+			origin = battle.melee_target_from(who, dash_to.y)
+			dashed = maxi(0, battle.path_length(who, dash_to))
+	elif eff.attack_type == "melee":
+		origin = battle.melee_target(who)
+	elif eff.attack_type == "self":
+		origin = who
+	var targets: Array[BattleUnit] = []
+	if origin:
+		targets = battle.area_targets(origin, eff.area)
+	return _preview(who, eff, targets, origin, dashed)
+
+
+## who 가 card 로 target 하나를 칠 때의 결과값 (칸 공격의 칸마다 피해 등). target 이 null 이면 주는 쪽까지만.
+func card_preview_for(who: BattleUnit, card: CardData, target: BattleUnit = null) -> int:
+	if who == null:
+		return -1
+	var targets: Array[BattleUnit] = []
+	if target:
+		targets = [target]
+	return _preview(who, battle.effective_card(who, card), targets, target)
+
+
+## 적 u 의 예고 intent 가 지금 대상에게 줄 결과값. 대상이 없으면(빈 칸 등) 주는 쪽까지만.
+func intent_preview(u: BattleUnit, intent: EnemyIntent) -> int:
+	return _preview(u, intent.card, battle.intent_targets(u, intent), battle.intent_origin(u, intent))
+
+
+# 카드 결과값 계산 공통: eff = 실제로 쓰는 카드, targets = 맞을 유닛들, unit = 그중 숫자의 기준, dashed = 덮치기로 옮길 칸 수
+func _preview(who: BattleUnit, eff: CardData, targets: Array[BattleUnit], unit: BattleUnit, dashed := 0) -> int:
 	var ctx := battle.card_play.card_context(who, eff)
+	ctx.targets = targets
+	ctx.preview_unit = unit
+	ctx.values["dashed"] = dashed
 	# 소모량에 비례하는 효과도 수치가 보이도록, 지불 없이 소모 예정량만 기록해 둔다.
 	for cost in eff.costs:
 		cost.preview(ctx)

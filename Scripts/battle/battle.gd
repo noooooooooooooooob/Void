@@ -581,16 +581,11 @@ func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = n
 
 	# 피해 계산 단계 ⑥~⑨ (①~⑤ 는 DamageEffect, 이름·순서는 DamageCalc)
 	# ⑥ 대신 맞기: 상대의 공격이면 상태를 건 유닛이 대신 받는다. 이후 처리는 전부 대신 맞는 유닛 기준.
+	# ⑦ 피해 % · ⑧ 최종 피해 추가까지 damage_result 가 계산한다 (카드에 보이는 숫자와 같은 함수).
 	var guard := _guard_of(actor, target)
+	amount = damage_result(actor, target, amount, bonus)
 	if guard:
-		amount = DamageCalc.guard(amount, guard.data.guard_reduction)
 		target = guard.applier
-
-	# ⑦ 피해 % (버프 상태 설계 2026-12-02): 주는 쪽(약화·광폭) 합과 받는 쪽(보호·취약) 합을 각각 곱한다.
-	#    행위자가 없으면(상태로 생긴 피해) 주는 쪽은 1. 내림, 최소 1.
-	amount = damage_after_modifiers(actor, target, amount)
-	# ⑧ 최종 피해 추가 (피 터뜨리기): 배율을 다 곱한 뒤, 방어도 앞
-	amount = DamageCalc.final_bonus(amount, bonus)
 
 	# ⑨ 방어도가 먼저 막고, 남은 만큼 HP 가 깎인다.
 	var blocked := DamageCalc.blocked(amount, target.block)
@@ -659,9 +654,32 @@ func _death_prevented(target: BattleUnit, undying: StatusInstance) -> void:
 	change_stacks(target, undying.data.id, -1)
 
 
+## 피해 계산 단계 ⑥~⑧: 방어도에 막히기 전 최종 피해량. 실제 피해(apply_damage)와 카드에 보이는 숫자가 같이 쓴다.
+## ⑥ 대신 맞기: 상태를 건 유닛이 줄여서 대신 받는다 (이후 받는 % 는 그 유닛 기준)
+## ⑦ 피해 % (버프 상태 설계 2026-12-02): 주는 쪽(약화·광폭) 합과 받는 쪽(보호·취약) 합을 각각 곱한다
+## ⑧ 최종 피해 추가 bonus (피 터뜨리기)
+## target 이 null 이면(카드 대상이 아직 안 정해짐) 주는 쪽 % 만 적용한다. 아무것도 바꾸지 않는다.
+func damage_result(actor: BattleUnit, target: BattleUnit, amount: int, bonus := 0) -> int:
+	var guard := _guard_of(actor, target) if target else null
+	if guard:
+		amount = DamageCalc.guard(amount, guard.data.guard_reduction)
+		target = guard.applier
+	return DamageCalc.final_bonus(damage_after_modifiers(actor, target, amount), bonus)
+
+
+## target 이 방어도 amount 를 얻을 때 실제로 얻는 양 (얻는 방어도 %). 카드 숫자도 같이 쓴다. null 이면 그대로
+func block_result(target: BattleUnit, amount: int) -> int:
+	return _scaled(amount, target.status_sum(&"block_gained_percent")) if target and amount > 0 else amount
+
+
+## target 이 amount 를 회복할 때의 양 (받는 회복 %, 최대 HP 에서 멈추기 전). 카드 숫자도 같이 쓴다. null 이면 그대로
+func heal_result(target: BattleUnit, amount: int) -> int:
+	return _scaled(amount, target.status_sum(&"heal_received_percent")) if target and amount > 0 else amount
+
+
 ## 피해 계산 단계 ⑦ (DamageCalc.PERCENT): 주는·받는 피해 % 를 모아 적용한 피해량.
 ## amount × (1 + 행위자 주는 피해 % 합/100) × (1 + 대상 받는 피해 % 합/100), 내림, 최소 1.
-## 행위자가 없으면 주는 쪽 배율은 1 (상태로 생긴 피해는 아무도 준 것이 아님).
+## 행위자가 없으면 주는 쪽 배율은 1 (상태로 생긴 피해는 아무도 준 것이 아님). 대상이 없으면 받는 쪽 배율은 1.
 func damage_after_modifiers(actor: BattleUnit, target: BattleUnit, amount: int) -> int:
 	var dealt := actor.status_sum(&"damage_dealt_percent") if actor != null else 0.0
 	# 대상 상태별 주는 피해 % (충혈 — 출혈 걸린 적에게 +20%)
@@ -671,12 +689,12 @@ func damage_after_modifiers(actor: BattleUnit, target: BattleUnit, amount: int) 
 			if not actor.rules_active(inst):
 				continue
 			var id: String = inst.data.bonus_vs_status_id
-			if id != "" and target.get_status(id) != null:
+			if id != "" and target != null and target.get_status(id) != null:
 				dealt += inst.data.bonus_vs_status_percent
 			dealt += inst.stacks * inst.data.damage_dealt_percent_per_stack
-	var taken := target.status_sum(&"damage_taken_percent")
+	var taken := target.status_sum(&"damage_taken_percent") if target != null else 0.0
 	# 공격받는 피해 % (사냥감) — 행위자가 있는 피해에만
-	if actor != null:
+	if actor != null and target != null:
 		taken += target.status_sum(&"damage_taken_percent_attacks")
 	return DamageCalc.percent(amount, dealt, taken)
 
@@ -696,7 +714,7 @@ func heal(target: BattleUnit, amount: int, source = null) -> void:
 	# HP 0 인 유닛은 회복하지 않는다 (사망 처리 직전의 유닛이 되살아나지 않게, 코드 리뷰 2026-12-02)
 	if amount <= 0 or target == null or not target.alive or target.hp <= 0:
 		return
-	amount = _scaled(amount, target.status_sum(&"heal_received_percent"))
+	amount = heal_result(target, amount)
 	var max_hp := target.get_stat(BattleTypes.Stat.HP)
 	var gained := mini(amount, max_hp - target.hp)
 	target.hp += gained
@@ -727,7 +745,7 @@ func lose_hp(target: BattleUnit, amount: int, source = null) -> void:
 func add_block(target: BattleUnit, amount: int, source = null) -> void:
 	if amount <= 0 or target == null or not target.alive:
 		return
-	amount = _scaled(amount, target.status_sum(&"block_gained_percent"))
+	amount = block_result(target, amount)
 	target.block += amount
 	events.emit(BattleEvent.make(BattleTypes.Event.BLOCK_GAINED, null, target, amount, source))
 

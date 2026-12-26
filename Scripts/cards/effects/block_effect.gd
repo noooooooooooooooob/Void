@@ -18,8 +18,14 @@ extends CardEffect
 @export var min_percent: float = 0.0
 
 
-## 손패 표시용 방어도 수치: 방어 × percent/100 × 배율 (최소 방어도 반영). 배율 0 이하면 최소값(없으면 0), 스탯 주인이 없으면 -1.
+## 카드에 보일 방어도 수치: 아래 계산값에 받는 유닛의 얻는 방어도 % 까지 적용한 값. 모르면 -1.
 func preview_amount(ctx: EffectContext) -> int:
+	var amount := _base_preview(ctx)
+	return ctx.battle.block_result(preview_target(ctx), amount) if ctx.battle else amount
+
+
+# 방어 × percent/100 × 배율 (최소 방어도 반영). 배율 0 이하면 최소값(없으면 0), 스탯 주인이 없으면 -1.
+func _base_preview(ctx: EffectContext) -> int:
 	if preview_unknown(multiplier):
 		return -1
 	var mult := scale_of(ctx, multiplier)
