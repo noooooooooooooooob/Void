@@ -4,6 +4,12 @@
 
 코드 구조 관계도 (Figma): https://www.figma.com/design/tQfd1uNHyAqbmYuwPUHkan — 카드 데이터 흐름 / 데이터 구조 / 전투 런타임, 구현됨·예정 색 구분
 
+## 홍연 덧난 상처 연출 (2026-12-27)
+
+- 덧난 상처와 강화 3종(곪은 상처·번지는 상처·딱지)이 전용 연출 `Scenes/performances/hongyeon_wound.tscn` 을 쓴다. 표식처럼 뒤로 돌아 손을 펴 뻗고 멈춤 → 0.54초 움켜쥐며 타격·결과 → 주먹을 당김 → 1.17초 idle.
+- 피 이펙트는 할퀴기 적중(`claw_hit`)을 좌우로 뒤집어 쓴다. 번지는 상처도 이펙트와 맞는 반응은 고른 대상에만 나온다.
+- 그림은 64px 원본을 2배로 키운 8장(`Art/characters/hongyeon/wound/`, 기본·노말·스페큘러·발광). 원본은 Aseprite `hongyeon_wound`.
+
 ## 카드에 결과값 보이기 (2026-12-27)
 
 - 카드 숫자가 실제로 들어갈 값이다: 주는·받는 피해 %, 피 터뜨리기, 대신 맞기, 얻는 방어도 %, 받는 회복 % 까지. 원거리·덮치기 카드는 대상에 올리면 그 대상 기준으로 바뀐다. 적 예고 카드도 같다. 치명과 적의 방어도는 넣지 않는다. [설계](superpowers/specs/2026-12-27-card-result-number-design.md)

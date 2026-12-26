@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="3_aj1xx"]
 [ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="4_4y1mb"]
 [ext_resource type="Script" uid="uid://cqxwuf5rg0o6d" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="4_tl815"]
+[ext_resource type="PackedScene" uid="uid://b0t2mnhoxhwmu" path="res://Scenes/performances/hongyeon_wound.tscn" id="5_tl815"]
 [ext_resource type="Script" uid="uid://dtjli7ufk8b1m" path="res://Scripts/cards/values/recorded_value.gd" id="6_fharg"]
 [ext_resource type="Script" uid="uid://c7o0uvntceaq8" path="res://Scripts/cards/effects/block_effect.gd" id="7_s7nbm"]
 
@@ -32,6 +33,7 @@ attack_type = "ranged"
 keywords = PackedStringArray()
 build = "bleed"
 effects = Array[ExtResource("3_aj1xx")]([SubResource("Resource_bo42l")])
+performance = ExtResource("5_tl815")
 
 [sub_resource type="Resource" id="Resource_uu7fi"]
 script = ExtResource("4_tl815")
@@ -53,6 +55,7 @@ area = Array[Vector2i]([Vector2i(0, -1), Vector2i(-1, 0), Vector2i(0, 0), Vector
 keywords = PackedStringArray()
 build = "bleed"
 effects = Array[ExtResource("3_aj1xx")]([SubResource("Resource_uu7fi")])
+performance = ExtResource("5_tl815")
 
 [sub_resource type="Resource" id="Resource_prxsa"]
 script = ExtResource("4_tl815")
@@ -84,6 +87,7 @@ attack_type = "ranged"
 keywords = PackedStringArray()
 build = "survival"
 effects = Array[ExtResource("3_aj1xx")]([SubResource("Resource_prxsa"), SubResource("Resource_e1yaq")])
+performance = ExtResource("5_tl815")
 
 [resource]
 script = ExtResource("4_4y1mb")
@@ -101,3 +105,4 @@ keywords = PackedStringArray()
 upgrades = Array[ExtResource("4_4y1mb")]([SubResource("Resource_tl815"), SubResource("Resource_fharg"), SubResource("Resource_s7nbm")])
 build = "bleed"
 effects = Array[ExtResource("3_aj1xx")]([SubResource("Resource_ibiu0")])
+performance = ExtResource("5_tl815")

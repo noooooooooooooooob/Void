@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dgoekcbq5m3g6" path="res://Art/characters/hongyeon/mark/hongyeon_mark_emission.png" id="2_mke"]
 [ext_resource type="Texture2D" uid="uid://dw2pkj6phcis8" path="res://Art/characters/hongyeon/flykick/hongyeon_flykick_emission.png" id="2_xhnmo"]
 [ext_resource type="Texture2D" uid="uid://cfdvckyei7k8f" path="res://Art/characters/hongyeon/harqui/hongyeon_harqui_emission.png" id="3_iokqx"]
+[ext_resource type="Texture2D" uid="uid://c1nigr8wx1hia" path="res://Art/characters/hongyeon/wound/hongyeon_wound_emission.png" id="5_rih7f"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t1oub"]
 atlas = ExtResource("1_bthvb")
@@ -189,6 +190,38 @@ region = Rect2(1024, 0, 128, 128)
 atlas = ExtResource("2_mke")
 region = Rect2(1152, 0, 128, 128)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_65vm7"]
+atlas = ExtResource("5_rih7f")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6nml5"]
+atlas = ExtResource("5_rih7f")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slaeu"]
+atlas = ExtResource("5_rih7f")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gn8e4"]
+atlas = ExtResource("5_rih7f")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c7v5a"]
+atlas = ExtResource("5_rih7f")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_duwtu"]
+atlas = ExtResource("5_rih7f")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_id130"]
+atlas = ExtResource("5_rih7f")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kq58r"]
+atlas = ExtResource("5_rih7f")
+region = Rect2(896, 0, 128, 128)
+
 [resource]
 animations = [{
 "frames": [{
@@ -352,5 +385,34 @@ animations = [{
 }],
 "loop": 0,
 "name": &"mark",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_65vm7")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_6nml5")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_slaeu")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_gn8e4")
+}, {
+"duration": 2.3,
+"texture": SubResource("AtlasTexture_c7v5a")
+}, {
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_duwtu")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_id130")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_kq58r")
+}],
+"loop": 0,
+"name": &"wound",
 "speed": 10.0
 }]

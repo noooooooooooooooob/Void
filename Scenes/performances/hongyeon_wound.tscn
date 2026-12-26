@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://b0t2mnhoxhwmu"]
+
+[ext_resource type="Script" uid="uid://b60ttgo8hxj7t" path="res://Scripts/performances/card_performance.gd" id="1_q2rjn"]
+[ext_resource type="PackedScene" uid="uid://bdvfdg5rvcvef" path="res://Scenes/performances/claw_hit.tscn" id="2_sr7cp"]
+[ext_resource type="Texture2D" uid="uid://cuh46q166wrwo" path="res://Art/characters/hongyeon/idle/hongyeon_idle_canvas.tres" id="3_beim0"]
+[ext_resource type="SpriteFrames" uid="uid://clsjvjhaikvkc" path="res://entities/units/hongyeon/hongyeon_frames.tres" id="4_ouhb8"]
+[ext_resource type="PackedScene" uid="uid://bxh1u5ux775ra" path="res://Scenes/ui/battle_screen/emission_overlay.tscn" id="5_7nwpb"]
+[ext_resource type="PackedScene" uid="uid://c0bs60prf3nl" path="res://Scenes/performances/eye_glare.tscn" id="6_k5tiv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ncuat"]
+atlas = ExtResource("3_beim0")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="Animation" id="Animation_1kwpp"]
+length = 1.27
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Actor:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.17),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"wound", &"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Actor:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.17, 0.24, 0.31, 0.54, 0.6, 0.67, 1.17),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 0]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.54),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"hit"
+}]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.54),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"show_results"
+}]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ClawHit")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.54),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"puff"
+}]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EyeGlare")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.31),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"puff"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8qfmb"]
+_data = {
+&"perform": SubResource("Animation_1kwpp")
+}
+
+[node name="HongyeonWound" type="Node2D" unique_id=183093424]
+script = ExtResource("1_q2rjn")
+knockback = 0.0
+
+[node name="ClawHit" parent="." unique_id=2141790041 instance=ExtResource("2_sr7cp")]
+position = Vector2(260, -30)
+scale = Vector2(1.4, 1.4)
+flip_h = true
+
+[node name="Home" type="Marker2D" parent="." unique_id=55925058]
+
+[node name="Target" type="Marker2D" parent="." unique_id=489938427]
+position = Vector2(260, 0)
+
+[node name="Preview" type="Sprite2D" parent="Target" unique_id=355672911]
+modulate = Color(1, 0.6, 0.6, 0.5)
+texture_filter = 1
+scale = Vector2(1.4, 1.4)
+texture = SubResource("AtlasTexture_ncuat")
+offset = Vector2(0, -64)
+flip_h = true
+
+[node name="Actor" type="AnimatedSprite2D" parent="." unique_id=1446891782]
+unique_name_in_owner = true
+texture_filter = 1
+scale = Vector2(1.4, 1.4)
+sprite_frames = ExtResource("4_ouhb8")
+animation = &"wound"
+offset = Vector2(0, -64)
+
+[node name="Emission" parent="Actor" unique_id=1215798384 instance=ExtResource("5_7nwpb")]
+
+[node name="EyeGlare" parent="." unique_id=990894162 instance=ExtResource("6_k5tiv")]
+position = Vector2(18, -124)
+
+[node name="Camera" type="Camera2D" parent="." unique_id=114868931]
+position = Vector2(130, -60)
+enabled = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=287398905]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_8qfmb")
