@@ -13,6 +13,7 @@
 [ext_resource type="Resource" uid="uid://2i21cekyg8p1" path="res://items/consumables/쉴드 포션.tres" id="8_8gv40"]
 [ext_resource type="PackedScene" uid="uid://dcesqstjti4i6" path="res://Scenes/ui/battle_screen/item_slot.tscn" id="8_yl6x5"]
 [ext_resource type="PackedScene" uid="uid://du83awcoweubk" path="res://Scenes/performances/hit_burst.tscn" id="9_yp0aa"]
+[ext_resource type="PackedScene" uid="uid://cnx2jt305cjwx" path="res://Scenes/ui/battle_screen/weather_icon.tscn" id="11_hxvqh"]
 [ext_resource type="PackedScene" uid="uid://cctjoo3l04gvq" path="res://Scenes/ui/card_view/card_view.tscn" id="13_ui2py"]
 [ext_resource type="PackedScene" uid="uid://hnrjvqpehfxa" path="res://Scenes/ui/settings_panel/settings_panel.tscn" id="13_yl6x5"]
 
@@ -150,6 +151,14 @@ unique_name_in_owner = true
 [node name="UiLayer" type="CanvasLayer" parent="." unique_id=241261196]
 layer = 2
 follow_viewport_enabled = true
+
+[node name="WeatherIcon" parent="UiLayer" unique_id=1767571855 instance=ExtResource("11_hxvqh")]
+unique_name_in_owner = true
+visible = false
+offset_left = 352.0
+offset_top = 26.0
+offset_right = 392.0
+offset_bottom = 66.0
 
 [node name="RoundLabel" type="Label" parent="UiLayer" unique_id=1453502877]
 unique_name_in_owner = true

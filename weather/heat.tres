@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeatherData" format=3 uid="uid://bg3dh1udnxhq8"]
+
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="1_1h811"]
+[ext_resource type="Resource" uid="uid://d4coy38ibol05" path="res://statuses/data/weather_heat.tres" id="2_m8ged"]
+[ext_resource type="Script" uid="uid://ca2p2p884mb7r" path="res://Scripts/battle/weather_data.gd" id="3_mc5ow"]
+
+[resource]
+script = ExtResource("3_mc5ow")
+id = "heat"
+name_loc = Dictionary[String, String]({
+"en": "Heat Wave",
+"ko": "폭염"
+})
+description_loc = Dictionary[String, String]({
+"en": "All units: Healing received −20%",
+"ko": "모든 유닛 받는 회복 −20%"
+})
+ally_statuses = Array[ExtResource("1_1h811")]([ExtResource("2_m8ged")])
+enemy_statuses = Array[ExtResource("1_1h811")]([ExtResource("2_m8ged")])

@@ -60,6 +60,12 @@
 - 가방 아이템은 끌어서 가방의 **버리기** 칸에 놓으면 버림 (전투에서는 아이템을 쓸 수 있을 때만)
 - 장비 강화는 아직 없음
 
+### 전투 날씨 (2026-12-27, 설계 `docs/superpowers/specs/2026-12-27-battle-weather-design.md`)
+- **의뢰마다 나올 날씨가 정해져 있고(`RequestData.weathers`, 비면 없음) 전투 칸마다 그중 하나** (사용자 결정). 지도를 만들 때 `StageNode.weather` 에 정해 둬서 물러났다 와도 같다. 첫 원정은 날씨 없음
+- 날씨 = 편마다 걸 상태 묶음 `weather/<id>.tres`(`WeatherData`), 상태는 `statuses/data/weather_*.tres` (`PASSIVE`·`uses_stacks` 끔·`hidden` 켬 — 면역이 안 막고 상태 칸에 안 보임). 모든 유닛에게: 비 공격력 −10% / 안개 얻는 방어도 −20% / 강풍 이동력 −1 (2026-12-27, 치명·속도는 효과가 거의 없어 바꿈) / 폭염 받는 회복 −20% / 맑음 없음 (숫자는 시험값)
+- 전투 중 바꾸기 = `Battle.set_weather()` (이벤트 `WEATHER_CHANGED`), 한 번에 하나, 그 전투에서만. 처음 날씨는 `Battle.base_weather`. 홍연 궁극기 핏빛 비가 쓸 자리 (궁극기 게이지가 미정이라 아직 없음)
+- 표시: 게시판 "날씨" 줄, 공허 지도의 아는 전투 칸 아이콘·안내 글, 전투 화면 라운드 글 왼쪽 `WeatherIcon`(그림 없으면 첫 글자). F6 시험 전투는 `BattleScreen.test_weather`
+
 ### 화면·해상도 (2026-11-28, 계획 `docs/superpowers/plans/2026-11-28-display-settings.md`)
 - 배치 기준 1920×1080, `canvas_items` + `expand` (다른 비율은 화면이 더 보임). 그림은 전부 픽셀 아트로 갈 예정, 1440p 등 정수가 아닌 배율은 별도 처리 없이 둠 (샤프 업스케일 시험해 봤지만 차이 없음)
 - **픽셀 기준 640×360 결정** (2026-12-18 사용자 결정, **전투 배경은 전부 적용**(2026-12-22), 캐릭터·이펙트·컷신·타이틀은 아직): 배경·이펙트 그림은 640×360 격자(1080p 3배·1440p 4배·4K 6배 — 모두 정수 배율), 캐릭터 전투 그림은 64×64 캔버스로 간다. 960×540+128·960×540+64·640×360+128 과 성 배경·실제 격자로 비교해서 고름 (캐릭터와 칸 크기가 가장 잘 맞음). 남은 그림(1672×941 컷신·타이틀 배경, 128 캐릭터, 128 기준 이펙트)은 옮기기 전까지 예전 기준
@@ -213,6 +219,7 @@ res://
   stage/         # 공허 지도 숫자·결정 .tres (explore_data, crystals/)
   i18n/          # 화면 글자 번역 표 (`ui.csv` + 가져온 .translation)
   dialogue/      # 대사 CSV(+가져온 .translation)·화자 데이터(speakers/)
+  weather/       # 전투 날씨 .tres (WeatherData)
   battles/       # 전투 데이터 .tres (test_battle, boss_battle)
   entities/      # 캐릭터·적 데이터 .tres — 유닛마다 폴더 (units/<이름>/, units/enemies/<배경>/<이름>/, 2026-12-22). 시험 유닛은 units/test/
   Scenes/        # 모든 씬 .tscn — 안은 Scripts/ 와 같은 기능별 폴더 (ui/battle_screen/, ui/card_view/ …)
@@ -232,12 +239,12 @@ res://
 - **홍연 그림 교체** (2026-12-21): 64px 새 그림을 nearest 2배로 키워 128 캔버스 규격 그대로 `Art/characters/hongyeon/idle/` (기본·노말·스페큘러·발광, 4장 시트 512×128, 원본 `C:\Users\User\Desktop\Art\Aseprite\Project Void\hongyeon\hongyeon_idle.aseprite`). 예전 128px attack·harqui·mark 그림은 지움 — 그 동작들은 새 그림이 나올 때까지 idle 첫 장으로 자리만 지킴 (장 수·길이는 연출 타이밍 때문에 유지). 연출 씬의 눈빛 등 좌표는 예전 그림 기준
 - **발광 그림** (2026-12-21, 설계 `docs/superpowers/specs/2026-12-21-emission-overlay-design.md`): `UnitData.battle_emission_frames` (동작 이름·장 수·길이는 battle_frames 와 같게) → 본체 그림 자식 `EmissionOverlay`(`Scenes/ui/battle_screen/emission_overlay.tscn`, 조명 무시 UNSHADED·MIX)가 본체 동작·장·반전을 따라 그린다. 유닛 박스 Sprite·홍연 연출 씬 3개의 Actor·연출 미리보기 틀에 붙어 있음. 새 연출 씬에서 발광을 쓰려면 Actor 아래에 `Emission` 인스턴스를 넣는다 (`CardPerformance.play(frames, emission_frames)`)
 - **젖은 바닥 반사** (2026-12-22, 설계 `docs/superpowers/specs/2026-12-22-wet-floor-reflection-design.md`): 배경 씬의 바닥 그림 바로 다음에 `Scenes/backgrounds/parts/wet_floor.tscn`(`WetFloor`) + 마스크(R 웅덩이·G 돌·B 기준선 y). 웅덩이는 늘, **돌바닥은 `wetness` 만큼 (사용자 결정: 평소엔 살짝 — 산 신사 0.35, 비가 오면 1)**. 비친 상은 `blur` 만큼 번짐 (산 신사 3, 유닛 반사도 같이 — 사용자 결정). 유닛 반사 `UnitReflection` 은 유닛 박스 Sprite 와 연출 Actor(연출 큐가 붙임)에 있고 `WetFloor` 없는 배경에선 숨음. 지금은 산 신사만
-- **비** (2026-12-22, 설계 `docs/superpowers/specs/2026-12-22-rain-design.md`): 배경 씬의 `WetFloor` 바로 다음에 `Scenes/backgrounds/parts/rain.tscn`(`Rain`) — `amount` 세기(0 = 없음, 기본)·`rain_color`·`gloom`·`gloom_color`. 바닥 젖음은 `WetFloor.rain`, 하늘은 `BattleMood.set_gloom` 으로 덧씌움(저장 값은 안 바꿈). **비는 의뢰마다** `RequestData.rain`(0 = 맑음, 산 신사 의뢰 0.3 — 2026-12-23 사용자 결정), 의뢰가 아닌 시험 전투는 배경 씬 값. 비 부품은 지금 산 신사에만
+- **비** (2026-12-22, 설계 `docs/superpowers/specs/2026-12-22-rain-design.md`): 배경 씬의 `WetFloor` 바로 다음에 `Scenes/backgrounds/parts/rain.tscn`(`Rain`) — `amount` 세기(0 = 없음, 기본)·`rain_color`·`gloom`·`gloom_color`. 바닥 젖음은 `WetFloor.rain`, 하늘은 `BattleMood.set_gloom` 으로 덧씌움(저장 값은 안 바꿈). **비는 그 전투의 날씨가 정한다** (`WeatherData.rain`, 비 = 0.3 — 2026-12-27, 위 "전투 날씨"), 날씨 없는 시험 전투는 배경 씬 값. 비 부품은 지금 산 신사에만
 - **공중 입자** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-air-particles-design.md`): 배경 씬에 `Scenes/backgrounds/parts/falling_leaves.tscn`(낮 단풍잎)·`fireflies.tscn`(밤 반딧불, 하얀색) — 루트 `AirParticles`: `amount` 양·색 2개·나타나는 시각(`BattleMood.time_of_day` 기준, 1.5시간 동안 서서히). `rain_cut` = 비 올 때 줄어드는 비율. 신사 정원(단풍잎·반딧불)·산 신사(단풍잎, `rain_cut` 0.5), 양은 0.4 (사용자 결정)
 - **번개** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-lightning-design.md`): `Scenes/backgrounds/parts/lightning.tscn`(`Lightning`) — 비가 올 때만 20~40초마다, 세기 0.3 (사용자 결정). 산 신사만. 설정 창 **"화면 번쩍임"**(`GameSettings.screen_flash`)을 끄면 안 침 — 새로 번쩍이는 효과를 만들면 이 값을 볼 것
 - **깊이 안개** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-depth-fog-design.md`): `BattleMood.depth_fog`·`depth_targets` — 바닥 그림(재질 `depth_fog.gdshader`)을 화면 위쪽일수록 시간대 공기 색으로 섞음. 산 신사 0.12(2026-12-24 사용자 결정: 뿌옇지 않게 절반으로, 먼 산 `haze_blur` 0.75·낮 `haze_amount` 0.12 는 전용 프리셋 `moods/time_of_day/mountain_shrine/day.tres`)·신사 정원 0.25 + 뎁스맵(재질 `use_depth_map`, 산 신사는 전용 `mountain_shrine_4_terrace_depth.png` — 석등을 바닥 거리로, 바닥은 안쪽으로 더 멀게, `Art_src/backgrounds/mountain_shrine/make_depth.py` 로 만듦, 밝을수록 가까움), 뎁스맵이 없는 배경은 세로 줄 기준(0.12 정도). **유닛에는 안 검** (사용자 결정)
 - **비 올 때 먼 산 묻힘** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-rain-far-haze-design.md`): `BattleMood.rain_far_haze` × 비로 흐린 정도 — 먼 산 재질의 뎁스맵에서 먼 곳부터 `far_color`(뒤 하늘 그림의 평균색, 하늘 그림을 바꾸면 같이 바꿀 것)로 섞음. 산 신사만 0.7
-- **신사는 산 신사 하나로** (2026-12-23 사용자 결정): 신사 정원과 산 신사는 앞마당·먼 산 그림이 픽셀까지 같아서, 신사 정원 의뢰(REQ-0315)와 기본 보스 전투도 `mountain_shrine.tscn` 을 씀 (정원 의뢰는 비 0). 새 신사 효과는 산 신사에만 넣는다. `shrine_garden.tscn` 은 쓰는 곳 없음(테스트만). 산 신사 반딧불은 맑은 밤에만 (`rain_cut` 2)
+- **신사는 산 신사 하나로** (2026-12-23 사용자 결정): 신사 정원과 산 신사는 앞마당·먼 산 그림이 픽셀까지 같아서, 신사 정원 의뢰(REQ-0315)와 기본 보스 전투도 `mountain_shrine.tscn` 을 씀 (정원 의뢰의 날씨는 맑음·강풍·폭염). 새 신사 효과는 산 신사에만 넣는다. `shrine_garden.tscn` 은 쓰는 곳 없음(테스트만). 산 신사 반딧불은 맑은 밤에만 (`rain_cut` 2)
 - **구름 그림자** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-cloud-shadow-design.md`): `Scenes/backgrounds/parts/cloud_shadow.tscn`(`CloudShadow`) — 낮에만, 비가 와도 보임. 진하기 0.48·빠르기 0.05·구름 양 0.44 (사용자 결정), 비 올 때 줄이려면 `rain_cut`. 유닛 앞을 덮는 배경 부품은 그룹 `impact_hidden` 에 넣어 임팩트 프레임 때 숨긴다. 산 신사만
 - **흔들리는 천·배경 물체 그림자** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-cloth-and-prop-shadow-design.md`): 산 신사 `Terrace` 의 자식 `ClothSway`(깃발·나무 줄·토리이 술, 노드마다 방식·폭·빠르기·바람 `wind` — 음수 = 왼쪽, 바람은 오른쪽 → 왼쪽으로 단풍잎·비·구름 그림자와 같게, 사용자 결정)와 `PropShadow`(나무·토리이·석등·울타리 바닥 그림자, 길이 2.6배 — 사용자 결정). 앞마당 그림을 바꾸면 `Art_src/backgrounds/mountain_shrine/make_cloth_and_shadow.py` 를 다시 돌릴 것 (씬은 천을 뗀 `_no_cloth` 그림을 씀)
 - **나무 흔들림·석등 그늘** (2026-12-23, 설계 `docs/superpowers/specs/2026-12-23-tree-sway-design.md`): 산 신사 `Terrace` 의 자식 `Scenes/backgrounds/parts/tree_sway.tscn`(`TreeSway`) — 바람이 불 때마다 가지가 통째로 살짝(`branch` 1.5) 밀렸다 돌아오고 잎은 작은 다발이 1픽셀씩 까딱임. **그림을 물결로 휘지 말 것** (깃발처럼 보임, 사용자 결정). 나무에 걸린 줄·바닥 그림자는 `followers` 로 같이 움직임. 앞마당 그림을 바꾸면 `Art_src/backgrounds/mountain_shrine/make_tree_sway.py` 도 다시 돌릴 것. 석등 몸통에는 나무·토리이 그늘이 걸림 (`PropShadow.lantern_shade` 1.0, 사용자 결정)

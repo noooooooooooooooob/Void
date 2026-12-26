@@ -259,6 +259,16 @@ func _refresh_detail() -> void:
 	# 긴 글은 말줄임(...)으로 잘리므로 마우스를 올리면 전체 글이 툴팁으로 (영어 넘침 대비)
 	for label: Label in [%Rank, %Region, %Enemies]:
 		label.tooltip_text = label.text
+	# 나올 수 있는 날씨: "맑음 · 비 · 안개". 마우스를 올리면 효과까지. 날씨가 없는 의뢰면 줄째로 숨긴다
+	var names := PackedStringArray()
+	var lines := PackedStringArray()
+	for w in r.weathers:
+		names.append(w.loc_name())
+		lines.append(w.line())
+	%Weather.text = " · ".join(names)
+	%Weather.tooltip_text = "\n".join(lines)
+	for node: CanvasItem in [%WeatherKey, %Weather, %WeatherLine]:
+		node.visible = not names.is_empty()
 	# 3. 목표 줄: 템플릿을 복제해 목표 수만큼 (체크는 아직 없음 — 모두 빈 칸)
 	for row in _objective_rows:
 		row.queue_free()

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://dccpi3gvmd2o5"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_oaalq"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_a4ql3"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_vnajx"]
+
+[sub_resource type="Resource" id="Resource_i7lrw"]
+script = ExtResource("1_oaalq")
+amount = -10.0
+
+[resource]
+script = ExtResource("2_a4ql3")
+id = "weather_rain"
+name_loc = Dictionary[String, String]({
+"en": "Rain",
+"ko": "비"
+})
+description_loc = Dictionary[String, String]({
+"en": "All units: Attack −10%",
+"ko": "모든 유닛 공격력 −10%"
+})
+tag = 2
+uses_stacks = false
+modifiers = Array[ExtResource("1_oaalq")]([SubResource("Resource_i7lrw")])
+hidden = true

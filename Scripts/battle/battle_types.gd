@@ -31,6 +31,7 @@ enum Event {
 	ITEM_USED,  # 소비 아이템을 씀 (target = 받은 유닛, source = ConsumableData). 전투 기록·화면 갱신용
 	HP_LOST,  # 피해가 아닌 HP 감소 (음수 아이템 등). amount = 실제로 줄어든 양, actor 없음. 피해 이벤트·방어도와 무관
 	DEATH_PREVENTED,  # 불굴(prevents_death)이 HP 0 을 1 로 버텨 줌. target = 버틴 유닛, source = 그 상태 StatusData. 수치를 줄이기 전에 발행 (죽지 않는 심장, 홍연 3단계)
+	WEATHER_CHANGED,  # 전투 중 날씨가 바뀜. source = 새 WeatherData, actor·target 없음 (전투 날씨 2026-12-27)
 }
 
 ## 효과가 누구에게 적용되는지.

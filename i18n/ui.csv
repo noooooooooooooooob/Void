@@ -60,6 +60,8 @@ UI_BOARD_PORTRAIT_HINT,초상 그림이 없을 때,의뢰인 초상,Client portr
 UI_BOARD_RANK,자세히 보기 칸 이름 (공허 지도도 씀),권장 등급,Rank
 UI_BOARD_REGION,자세히 보기 칸 이름 (공허 지도도 씀),지역,Region
 UI_BOARD_ENEMIES,자세히 보기 칸 이름 (공허 지도도 씀),적 정보,Enemies
+UI_BOARD_WEATHER,자세히 보기 칸 이름 (나올 수 있는 날씨),날씨,Weather
+UI_WEATHER_LINE,날씨 한 줄 ({name} = 날씨 이름 {effect} = 효과),{name}: {effect},{name}: {effect}
 UI_BOARD_OBJECTIVES,목표 머리,OBJECTIVES · 목표,OBJECTIVES
 UI_BOARD_REWARDS,보상 머리,REWARDS · 보상,REWARDS
 UI_BOARD_VIEW_MAP,지도에서 보기 버튼,지도에서 보기,View on Map
@@ -175,6 +177,8 @@ UI_BATTLE_LOG_HEAL,전투 기록 회복 ({name} {amount}),{name} 회복 +{amount
 UI_BATTLE_LOG_MOVE,전투 기록 이동 ({name} {amount}),{name} 이동 {amount}칸,{name} moved {amount} tiles
 UI_BATTLE_LOG_DIED,전투 기록 쓰러짐 (%s = 이름),✖ %s 쓰러짐,✖ %s fell
 UI_BATTLE_LOG_ITEM,전투 기록 아이템 ({item} {target}),아이템: {item} → {target},Item: {item} → {target}
+UI_BATTLE_LOG_WEATHER,전투 기록 날씨 바뀜 (%s = 날씨 이름),날씨가 바뀌었다: %s,The weather changed: %s
+UI_BATTLE_LOG_WEATHER_NONE,전투 기록 날씨가 없어짐,날씨가 걷혔다,The weather passed
 UI_BATTLE_LOG_WHO_STATUS,전투 기록 행위자 없는 출처,(상태),(Status)
 UI_STATUS_BLOCK,유닛 줄 방어도,방어도 %d,Block %d
 UI_STATUS_STAMINA,유닛 줄 스태미너,스태미너 %d,Stamina %d

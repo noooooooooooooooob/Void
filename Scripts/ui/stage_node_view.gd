@@ -57,7 +57,14 @@ func show_state(known: bool, pure: bool, can_reach: bool, delay := 0.0) -> void:
 	# 끝낸 칸은 그림이 사라진다 (입구는 남는다)
 	var gone := node.cleared and node.kind != StageNode.Kind.START
 	_fade.tween_property(%Icons, "modulate:a", 0.0 if gone else 1.0, fade_time).set_delay(delay)
+	# 날씨: 무엇인지 아는, 아직 싸울 전투 칸에만. 효과가 없는 맑음은 표시하지 않는다
+	var show_weather := known and not node.is_open() and node.weather != null and node.weather.has_effect()
+	var shown_weather: WeatherData = node.weather if show_weather else null
+	# 물결이 있으면 칸 그림과 같이 바뀌고, 없으면 바로 바꾼다
+	if delay <= 0.0:
+		%Weather.set_weather(shown_weather)
 	_fade.tween_callback(func() -> void:
+		%Weather.set_weather(shown_weather)
 		%Fog.visible = not known
 		%Icons.visible = known).set_delay(delay)
 

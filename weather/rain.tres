@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WeatherData" format=3 uid="uid://rgles0kqm3x4"]
+
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="1_2jdbk"]
+[ext_resource type="Resource" uid="uid://dccpi3gvmd2o5" path="res://statuses/data/weather_rain.tres" id="2_e0jps"]
+[ext_resource type="Script" uid="uid://ca2p2p884mb7r" path="res://Scripts/battle/weather_data.gd" id="3_6s53j"]
+
+[resource]
+script = ExtResource("3_6s53j")
+id = "rain"
+name_loc = Dictionary[String, String]({
+"en": "Rain",
+"ko": "비"
+})
+description_loc = Dictionary[String, String]({
+"en": "All units: Attack −10%",
+"ko": "모든 유닛 공격력 −10%"
+})
+ally_statuses = Array[ExtResource("1_2jdbk")]([ExtResource("2_e0jps")])
+enemy_statuses = Array[ExtResource("1_2jdbk")]([ExtResource("2_e0jps")])
+rain = 0.3

@@ -25,6 +25,10 @@ var rng := RandomNumberGenerator.new()
 var stamina_break_status: StatusData = null
 ## 전투 밖에서 온 상태들 (공허 지도의 결정·잠식). start_battle 전에 넣으면 전투 시작 때 그 편 전원에게 걸린다
 var field_statuses: Array[FieldStatus] = []
+## 이 전투가 시작할 때의 날씨 (null = 날씨 없음). start_battle 전에 넣는다. 전투 중 날씨가 바뀌어도 그대로 남는다
+var base_weather: WeatherData = null
+## 지금 날씨 (null = 없음). 바꿀 때는 set_weather() 로
+var weather: WeatherData = null
 ## 격자 행 수 (양쪽 편 공통)
 var grid_rows: int = BattleTypes.DEFAULT_GRID_ROWS
 ## 이번 라운드의 행동 순서 (속도 순, 행동 단위)
@@ -54,6 +58,9 @@ var current: BattleUnit = null
 var current_speed: int = 0
 ## 전투 종료 이벤트를 이미 냈는지 (한 번만 내기 위해)
 var _ended := false
+# 날씨를 바꾸는 중인지, 그동안 들어온 다음 날씨들 (set_weather)
+var _changing_weather := false
+var _weather_queue: Array[WeatherData] = []
 ## 키워드 데이터 폴더. 카드의 키워드 id 로 키워드의 규칙 부품(예: 소멸 → 사용 후 제외)을 찾는다.
 var keyword_dir := "res://cards/keywords"
 ## 키워드 id → KeywordData. 한 번 읽은 키워드를 담아 둔다 (테스트에서는 직접 채워 넣는다).
@@ -102,7 +109,8 @@ func _init(battle_units: Array[BattleUnit], battle_seed: int = 0,
 ## 4. 남은 장비 상태의 트리거를 이 전투의 이벤트에 새로 연결한다 (지난 전투의 구독 id 는 버린다).
 ## 5. 패시브 상태를 새로 붙인다 (건 유닛 = 자신, 수치 0 — 쌓는 패시브가 0 부터 세도록).
 ## 6. 공허 지도에서 온 상태(field_statuses: 결정·잠식)를 그 편 전원에게 건다.
-## 7. BATTLE_START → 첫 라운드
+## 7. 이 전투의 날씨(base_weather)를 건다. 지난 전투에서 바뀐 날씨는 3번에서 이미 떨어졌다.
+## 8. BATTLE_START → 첫 라운드
 func start_battle() -> void:
 	history.clear()
 	for u in units:
@@ -126,8 +134,54 @@ func start_battle() -> void:
 		for field in field_statuses:
 			if field.side == u.side:
 				apply_status(u, field.status, field.stacks, u)
+	_weather_queue.clear()
+	_changing_weather = true
+	weather = base_weather
+	_apply_weather()
+	_run_weather_queue()
 	events.emit(BattleEvent.make(BattleTypes.Event.BATTLE_START))
 	start_round()
+
+
+## 전투 중에 날씨를 바꾼다 (null = 날씨 없음). 이 전투에서만 유지된다. 지금과 같은 날씨면 아무 일 없음.
+## 바꾸는 도중의 반응(상태가 붙고 떨어질 때 등)이 또 부르면, 앞의 변경이 끝난 뒤 차례로 바꾼다 (상태가 섞이지 않게)
+func set_weather(next: WeatherData) -> void:
+	_weather_queue.append(next)
+	if not _changing_weather:
+		_run_weather_queue()
+
+
+# 줄 선 날씨 변경을 차례로 처리한다
+func _run_weather_queue() -> void:
+	_changing_weather = true
+	while not _weather_queue.is_empty():
+		_change_weather(_weather_queue.pop_front())
+	_changing_weather = false
+
+
+# 날씨 한 번 바꾸기
+# 1. 지금 날씨의 상태를 모두에게서 뗀다.
+# 2. 새 날씨의 상태를 살아 있는 유닛에게 건다.
+# 3. WEATHER_CHANGED 발행 (화면의 아이콘·비 갱신용)
+func _change_weather(next: WeatherData) -> void:
+	if next == weather:
+		return
+	if weather:
+		for u in units:
+			for status in weather.statuses_for(u.side):
+				remove_status(u, status.id)
+	weather = next
+	_apply_weather()
+	events.emit(BattleEvent.make(BattleTypes.Event.WEATHER_CHANGED, null, null, 0, next))
+
+
+# 지금 날씨의 상태를 살아 있는 유닛 전원에게 건다. 건 유닛 = 자신 (공허 지도의 상태와 같음)
+func _apply_weather() -> void:
+	if weather == null:
+		return
+	for u in living_all():
+		for status in weather.statuses_for(u.side):
+			apply_status(u, status, 0, u)
 
 
 ## 새 라운드를 연다.

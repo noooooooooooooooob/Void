@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://d4coy38ibol05"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_yp4c5"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_14jcj"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_3hlme"]
+
+[resource]
+script = ExtResource("2_14jcj")
+id = "weather_heat"
+name_loc = Dictionary[String, String]({
+"en": "Heat Wave",
+"ko": "폭염"
+})
+description_loc = Dictionary[String, String]({
+"en": "All units: Healing received −20%",
+"ko": "모든 유닛 받는 회복 −20%"
+})
+tag = 2
+uses_stacks = false
+heal_received_percent = -20.0
+hidden = true

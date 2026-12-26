@@ -1,8 +1,14 @@
 # Project Void 개발 진행 상황
 
-마지막 갱신: 2026-12-26
+마지막 갱신: 2026-12-27
 
 코드 구조 관계도 (Figma): https://www.figma.com/design/tQfd1uNHyAqbmYuwPUHkan — 카드 데이터 흐름 / 데이터 구조 / 전투 런타임, 구현됨·예정 색 구분
+
+## 전투 날씨 (2026-12-27)
+
+- 전투마다 의뢰의 날씨 목록에서 하나가 뽑혀 모든 유닛에게 실제 효과를 준다: 비(공격력 −10%)·안개(얻는 방어도 −20%)·강풍(이동력 −1)·폭염(받는 회복 −20%)·맑음(없음). 숫자는 시험값. [설계](superpowers/specs/2026-12-27-battle-weather-design.md)
+- 게시판·공허 지도·전투 화면에 날씨가 보인다. 산 신사의 비는 이제 비를 뽑은 전투에서만 온다.
+- 전투 중에 날씨를 바꾸는 `Battle.set_weather()` 까지 있다. 다음: 홍연 궁극기 핏빛 비(궁극기 게이지 기획 필요), 날씨 아이콘 그림, 다른 배경의 비와 안개·강풍·폭염 연출.
 
 ## 홍연 할퀴기 새 그림 (2026-12-26)
 
@@ -97,7 +103,7 @@
 | 깊이 안개 — 신사 정원·산 신사 (2026-12-23) | 먼 바닥·난간·도리이에 공기 색을 살짝 섞어 유닛이 앞으로 떨어져 보임. 뎁스맵으로 거리를 정하고, 산 신사는 석등을 발밑 바닥 거리로 물리고 바닥이 안쪽으로 갈수록 더 멀어지게 함. 배경만 0.25, 유닛엔 안 검 — 사용자 결정 | `Scripts/backgrounds/battle_mood.gd`, `Scenes/backgrounds/parts/depth_fog.gdshader`, 설계 `docs/superpowers/specs/2026-12-23-depth-fog-design.md` |
 | 번개 — 산 신사, 화면 번쩍임 설정 (2026-12-23) | 비가 올 때만 20~40초마다 침, 세기 0.3 — 사용자 결정. 설정 창 "화면 번쩍임" 으로 끌 수 있음. 언어를 바꾸면 설정 창 언어 줄이 어긋나던 것도 고침. 천둥소리는 아직 | `Scripts/backgrounds/lightning.gd`, `Scripts/settings/game_settings.gd`, 설계 `docs/superpowers/specs/2026-12-23-lightning-design.md` |
 | 공중 입자 — 신사 정원·산 신사 (2026-12-23) | 낮엔 단풍잎, 밤엔 하얀 반딧불 (해 질 녘에 서서히 바뀜). 양은 둘 다 0.4 — 사용자 결정. 산 신사는 단풍잎만, 비가 오면 줄어듦. 인스펙터에서 양·색·시각 조절 | `Scripts/backgrounds/air_particles.gd`, `Scenes/backgrounds/parts/falling_leaves.tscn`·`fireflies.tscn`, 설계 `docs/superpowers/specs/2026-12-23-air-particles-design.md` |
-| 비 부품 — 산 신사 (2026-12-22, 사용자 확인 대기) | `Rain` 노드 인스펙터에서 세기(`amount`, 기본 0 = 비 없음, 산 신사 0.3). 비는 의뢰마다 `RequestData.rain` 으로 정함(산 신사 의뢰 0.3, 나머지 맑음)·비 색·흐린 정도·흐린 색 조절. 빗줄기 두 겹·튀는 물방울·웅덩이 물결, 바닥이 젖고 하늘이 흐려짐. 센 비(0.6~)의 밤에 격자선이 어두운 문제 남음 | `Scenes/backgrounds/parts/rain.tscn`, `Scripts/backgrounds/rain.gd`, 설계 `docs/superpowers/specs/2026-12-22-rain-design.md` |
+| 비 부품 — 산 신사 (2026-12-22, 사용자 확인 대기) | `Rain` 노드 인스펙터에서 세기(`amount`, 기본 0 = 비 없음, 산 신사 0.3). 비는 그 전투의 날씨가 정함(`WeatherData.rain`, 2026-12-27)·비 색·흐린 정도·흐린 색 조절. 빗줄기 두 겹·튀는 물방울·웅덩이 물결, 바닥이 젖고 하늘이 흐려짐. 센 비(0.6~)의 밤에 격자선이 어두운 문제 남음 | `Scenes/backgrounds/parts/rain.tscn`, `Scripts/backgrounds/rain.gd`, 설계 `docs/superpowers/specs/2026-12-22-rain-design.md` |
 | 젖은 바닥 반사 — 산 신사 (2026-12-22, 사용자 확인 대기) | 웅덩이 3개에 배경(석등·하늘·나무)이 실시간으로 비침. 거울처럼 또렷하지 않게 조금 번짐(`WetFloor.blur` 3, 사용자 결정). 돌바닥과 유닛은 `WetFloor.wetness`(젖음)만큼 비침 — 산 신사는 평소 0.35 로 살짝(사용자 결정), 비를 넣을 때 1 로 올림. 유닛 반사는 공격·피격 동작과 카드 연출도 따라 함. 산 신사 격자는 웅덩이와 안 겹쳐서 유닛은 돌바닥에만 비침 | `Scenes/backgrounds/parts/wet_floor.tscn`·`unit_reflection.tscn`, `Scripts/backgrounds/`, 설계 `docs/superpowers/specs/2026-12-22-wet-floor-reflection-design.md` |
 | 배경 흔들림 시험 후 뺌 — 산 신사 (2026-12-22) | 마스크(깃발·잎·웅덩이) + 셰이더로 640×360 칸 단위 정수 칸만 가로로 옮겨 봤으나, 줄 단위로 미는 방식이라 천은 찢어지듯·잎은 떨리듯·웅덩이는 깨지듯 보여 전부 뺌 (사용자 결정). 움직임은 나중에 손그림 애니메이션으로. 기록: 설계 `docs/superpowers/specs/2026-12-22-background-sway-design.md` | — |
 | 배경 노멀맵 시험 — 산 신사 테라스 (2026-12-22) | Gemini(나노바나나 3)로 테라스 그림의 노멀맵을 만들어(2688×1512) 640×360 으로 줄이고 원본 알파로 자름. 위치 어긋남 0px, 오른쪽 아래 Gemini 워터마크 자리는 원본 밝기에서 노멀을 계산해 다시 그림. Terrace 텍스처를 `CanvasTexture`(diffuse + normal, Nearest)로, 석등 두 곳에 `lantern_light.tscn`(높이 100·범위 3) 추가. 석등 빛이 뒤 하늘·구름을 밝히지 않게 Sky·Clouds 의 light_mask 0 (봉우리는 원래 0). 발광: 석등 불창 색(#fff0c4·#ffffff·#e2b875·#f6c772)만 뽑은 `_e.png` 를 Terrace 자식 `Emission`(UNSHADED, self_modulate 1.5 — 1 이면 석등 빛 받은 것보다 오히려 어두워지고 2 면 창 모양이 번져 뭉개짐)으로 겹침 | `Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_n.png`, `Scenes/backgrounds/mountain_shrine.tscn` |

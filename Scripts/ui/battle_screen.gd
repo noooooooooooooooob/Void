@@ -67,6 +67,8 @@ extends Control
 @export_group("")
 ## 시험용 아이템: 의뢰 밖에서(F6 시험 전투) 가방에 넣어 두는 소비 아이템. "다시 하기" 때도 다시 채운다. 의뢰 전투에서는 쓰지 않는다
 @export var test_items: Array[ConsumableData] = []
+## 의뢰가 아닌 시험 전투(F6)의 날씨 (weather/*.tres). 비우면 날씨 없음 — 비는 배경 씬에 저장된 값 그대로
+@export var test_weather: WeatherData
 ## 의뢰의 일반 전투에서 이겼을 때 소비 아이템 1개가 나올 확률 (0 ~ 1, 전투 공통 값). 보스·시험 전투는 드랍 없음
 @export_range(0.0, 1.0) var item_drop_chance := 0.4
 ## 의뢰의 일반 전투에서 이겼을 때 카드 보상으로 보여 줄 후보 장수 (그중 1장을 고른다). 보스·시험 전투는 카드 보상 없음
@@ -234,6 +236,8 @@ var _intent: EnemyIntent = null        # 호버 중인 예고 (대상 강조·�
 ## 예고 카드 정보 창과 마우스 사이 간격 (px)
 @export var intent_card_gap := Vector2(24, -40)
 var _round := 0         # 라운드 번호 (ROUND_START 를 셈)
+var _rain: Rain                    # 배경의 비 부품 (없으면 null)
+var _no_weather_rain := 0.0        # 날씨가 없을 때의 비 세기
 var _log_texts: Array[String] = []
 var _dragging := false  # 손패 카드를 누른 채 끌고 있는지
 var _dragging_item := false  # 가방 칸을 누른 채 끌고 있는지 (카드의 _dragging 과 같은 역할)
@@ -320,11 +324,10 @@ func _ready() -> void:
 		if _stage_mode:
 			for m in bg.find_children("*", "BattleMood", true, false):
 				(m as BattleMood).time_of_day = randf() * 24.0
-			# 날씨: 의뢰가 정한 비 세기 (시험 전투는 배경에 저장된 값 그대로)
-			var rain := StageRun.battle_rain()
-			if rain >= 0.0:
-				for r in bg.find_children("*", "Rain", true, false):
-					(r as Rain).amount = rain
+		# 배경의 비 부품. 날씨가 없을 때의 세기: 의뢰 전투는 0, 그 밖은 배경에 저장된 값
+		for r in bg.find_children("*", "Rain", true, false):
+			_rain = r
+			_no_weather_rain = 0.0 if StageRun.current_request else _rain.amount
 	if battle_data == null:
 		push_warning("BattleScreen: battle_data 가 비어 있어요")
 		return
@@ -688,10 +691,13 @@ func _start(s: BattleSession) -> void:
 	if _stage_mode:
 		session.inventory = StageRun.inventory
 		session.battle.field_statuses = StageRun.field_statuses()
+		session.battle.base_weather = StageRun.battle_weather()
 	else:
 		session.inventory = Inventory.new()
 		for item in test_items:
 			session.inventory.add(item)
+		session.battle.base_weather = test_weather
+	_show_weather(session.battle.base_weather)
 	selected = null
 	selected_index = -1
 	selected_item = -1
@@ -1204,6 +1210,19 @@ func _show_event(e: BattleEvent, pop_damage: bool) -> void:
 		E.ITEM_USED:
 			StageRun.sound.play("droplet",-9.)
 			_add_log(tr("UI_BATTLE_LOG_ITEM").format({"item": e.source.loc_name(), "target": e.target.data.loc_name()}))
+		E.WEATHER_CHANGED:
+			_show_weather(e.source)
+			if e.source:
+				_add_log(tr("UI_BATTLE_LOG_WEATHER") % e.source.loc_name())
+			else:
+				_add_log(tr("UI_BATTLE_LOG_WEATHER_NONE"))
+
+
+## 날씨 아이콘과 배경의 비를 weather 에 맞춘다 (null = 날씨 없음). 배경에 비 부품이 없으면 아이콘만
+func _show_weather(weather: WeatherData) -> void:
+	%WeatherIcon.set_weather(weather)
+	if _rain:
+		_rain.amount = weather.rain if weather else _no_weather_rain
 
 
 func _on_changed() -> void:

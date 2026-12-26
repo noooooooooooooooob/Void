@@ -24,6 +24,8 @@ var cleared := false
 var guardian_beaten := false
 ## 버려진 짐이 등불인지 (false 면 공허 조각)
 var gives_lamp := false
+## 이 칸에서 벌어질 전투의 날씨. 전투 칸이 아니거나 의뢰에 날씨 목록이 없으면 null (2026-12-27)
+var weather: WeatherData = null
 
 
 func _init(p_kind: Kind, p_cell: Vector2i) -> void:

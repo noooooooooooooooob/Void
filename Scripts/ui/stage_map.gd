@@ -148,8 +148,11 @@ func hover(index: int) -> void:
 	if index < 0 or not can_walk():
 		return
 	var progress := StageRun.progress
+	var weather := _weather_line(index)
 	var path := progress.route_to(index)
 	if path.is_empty():
+		# 처음부터 보이는 결정·공허핵은 길이 없어도 날씨 아이콘의 뜻을 알려 준다
+		%Hint.text = weather
 		return
 	var cost := 0
 	for i in path:
@@ -159,6 +162,16 @@ func hover(index: int) -> void:
 		"steps": path.size(), "lamp": mini(cost, progress.lamp)})
 	if cost > progress.lamp:
 		%Hint.text += tr("UI_STAGE_HINT_EROSION").format({"erosion": cost - progress.lamp})
+	if weather != "":
+		%Hint.text += "\n" + weather
+
+
+# 그 칸의 날씨 한 줄. 무엇인지 모르는 칸, 이미 이긴 칸, 날씨가 없는 칸이면 빈 글자
+func _weather_line(index: int) -> String:
+	var node := StageRun.progress.nodes[index]
+	if node.weather == null or node.is_open() or not StageRun.progress.is_known(index):
+		return ""
+	return node.weather.line()
 
 
 ## 갈 수 있는 칸을 왼쪽 → 오른쪽 순서로 하나씩 고른다 (끝에서 반대쪽으로 돈다)
@@ -234,7 +247,11 @@ func _ask_battle() -> void:
 	var title := _kind_name(node)
 	if node.kind == K.CRYSTAL:
 		title = tr("UI_STAGE_GUARDIAN").format({"name": title})
-	_show_panel(title, tr("UI_STAGE_BOSS_BODY" if node.kind == K.BOSS else "UI_STAGE_BATTLE_BODY"), [
+	var body := tr("UI_STAGE_BOSS_BODY" if node.kind == K.BOSS else "UI_STAGE_BATTLE_BODY")
+	var weather := _weather_line(StageRun.progress.at)
+	if weather != "":
+		body += "\n" + weather
+	_show_panel(title, body, [
 		[tr("UI_STAGE_FIGHT"), StageRun.enter_current],
 		[tr("UI_STAGE_RETREAT"), _retreat]])
 
