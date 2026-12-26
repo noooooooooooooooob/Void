@@ -216,7 +216,7 @@ offset = Vector2(0, -64)
 [node name="Afterimage" parent="Actor" unique_id=117391313 instance=ExtResource("7_5agvd")]
 
 [node name="EyeGlare" parent="." unique_id=990894162 instance=ExtResource("8_jtebr")]
-position = Vector2(-3, -90)
+position = Vector2(4, -70)
 
 [node name="Camera" type="Camera2D" parent="." unique_id=743398880]
 position = Vector2(130, -60)
