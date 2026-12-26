@@ -81,7 +81,27 @@ func test_eye_glare_before_attack():
 	var g := p.get_node_or_null("EyeGlare") as EyeGlare
 	assert_not_null(g, "루트 직계 자식")
 	if g:
-		assert_almost_eq(g.position, Vector2(-3, -90), Vector2(2, 2))
+		# 웅크린 장 앞쪽 눈 = 128 캔버스 (67, 78) → (67 − 64, 78 − 128) × 1.4 (2026-12-26 새 그림)
+		assert_almost_eq(g.position, Vector2(4, -70), Vector2(2, 2))
 	var anim: Animation = p.get_node("AnimationPlayer").get_animation(&"perform")
 	assert_almost_eq(_method_times(anim, "EyeGlare").get(&"puff", -1.0), 0.18, 0.001)
 	p.free()
+
+
+## 그림이 스스로 넘어가는 시간과 frame 키가 어긋나면 멈춘 장이 중간에 넘어가 버린다
+func test_frames_hold_while_playing():
+	var hong: UnitData = load("res://entities/units/hongyeon/hongyeon.tres")
+	var p: CardPerformance = add_child_autofree(load(SCENE).instantiate())
+	p.play(hong.battle_frames, hong.battle_emission_frames)
+	p.set_process(false)
+	var actor: AnimatedSprite2D = p.get_node("Actor")
+	actor.set_process_internal(false)
+	var starts := [0.0, 0.09, 0.18, 0.44, 0.49, 0.54, 0.60, 1.05]
+	for i in 7:
+		assert_almost_eq(hong.battle_frames.get_frame_duration(&"harqui", i) / 10.0, starts[i + 1] - starts[i], 0.001, "%d번 장 길이" % i)
+	var now := 0.0
+	for i in 7:
+		p._sync(starts[i] + 0.005 - now)
+		now = starts[i] + 0.005
+		assert_eq(actor.animation, &"harqui")
+		assert_eq(actor.frame, i, "%.3f초" % now)

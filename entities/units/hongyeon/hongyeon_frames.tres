@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cuh46q166wrwo" path="res://Art/characters/hongyeon/idle/hongyeon_idle_canvas.tres" id="1_4xhur"]
 [ext_resource type="Texture2D" uid="uid://b7mk3hyn0mrk1" path="res://Art/characters/hongyeon/mark/hongyeon_mark_canvas.tres" id="2_mrk"]
 [ext_resource type="Texture2D" uid="uid://c5hno6k61o6d8" path="res://Art/characters/hongyeon/flykick/hongyeon_flykick_canvas.tres" id="2_vyhw5"]
+[ext_resource type="Texture2D" uid="uid://chi1wkofdargu" path="res://Art/characters/hongyeon/harqui/hongyeon_harqui_canvas.tres" id="3_d8wey"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4xhur"]
 atlas = ExtResource("1_4xhur")
@@ -51,6 +52,34 @@ region = Rect2(1152, 0, 128, 128)
 [sub_resource type="AtlasTexture" id="AtlasTexture_w4ski"]
 atlas = ExtResource("2_vyhw5")
 region = Rect2(1280, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uixyv"]
+atlas = ExtResource("3_d8wey")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mt30a"]
+atlas = ExtResource("3_d8wey")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ccntp"]
+atlas = ExtResource("3_d8wey")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dmnh5"]
+atlas = ExtResource("3_d8wey")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hpiev"]
+atlas = ExtResource("3_d8wey")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fp2bh"]
+atlas = ExtResource("3_d8wey")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dtbjp"]
+atlas = ExtResource("3_d8wey")
+region = Rect2(768, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jamgu"]
 atlas = ExtResource("1_4xhur")
@@ -201,25 +230,25 @@ animations = [{
 }, {
 "frames": [{
 "duration": 0.9,
-"texture": SubResource("AtlasTexture_4xhur")
+"texture": SubResource("AtlasTexture_uixyv")
 }, {
 "duration": 0.9,
-"texture": SubResource("AtlasTexture_4xhur")
+"texture": SubResource("AtlasTexture_mt30a")
 }, {
-"duration": 1.1,
-"texture": SubResource("AtlasTexture_4xhur")
-}, {
-"duration": 0.5,
-"texture": SubResource("AtlasTexture_4xhur")
+"duration": 2.6,
+"texture": SubResource("AtlasTexture_ccntp")
 }, {
 "duration": 0.5,
-"texture": SubResource("AtlasTexture_4xhur")
+"texture": SubResource("AtlasTexture_dmnh5")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_hpiev")
 }, {
 "duration": 0.6,
-"texture": SubResource("AtlasTexture_4xhur")
+"texture": SubResource("AtlasTexture_fp2bh")
 }, {
-"duration": 0.9,
-"texture": SubResource("AtlasTexture_4xhur")
+"duration": 4.5,
+"texture": SubResource("AtlasTexture_dtbjp")
 }],
 "loop": 0,
 "name": &"harqui",
