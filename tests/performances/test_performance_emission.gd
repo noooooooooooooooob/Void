@@ -2,8 +2,8 @@ extends GutTest
 # 카드 연출의 발광 겹침 그림 (2026-12-21): 홍연 연출 씬 Actor 아래 Emission, play 가 행위자의 발광 묶음을 넣는다
 
 const SCENES := [
-	"res://Scenes/performances/hongyeon_attack.tscn",
 	"res://Scenes/performances/hongyeon_harqui.tscn",
+	"res://Scenes/performances/hongyeon_flykick.tscn",
 	"res://Scenes/performances/hongyeon_mark.tscn",
 ]
 

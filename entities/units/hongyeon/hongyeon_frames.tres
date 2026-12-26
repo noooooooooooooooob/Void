@@ -2,10 +2,55 @@
 
 [ext_resource type="Texture2D" uid="uid://cuh46q166wrwo" path="res://Art/characters/hongyeon/idle/hongyeon_idle_canvas.tres" id="1_4xhur"]
 [ext_resource type="Texture2D" uid="uid://b7mk3hyn0mrk1" path="res://Art/characters/hongyeon/mark/hongyeon_mark_canvas.tres" id="2_mrk"]
+[ext_resource type="Texture2D" uid="uid://c5hno6k61o6d8" path="res://Art/characters/hongyeon/flykick/hongyeon_flykick_canvas.tres" id="2_vyhw5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4xhur"]
 atlas = ExtResource("1_4xhur")
 region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d8wey"]
+atlas = ExtResource("2_vyhw5")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ado5h"]
+atlas = ExtResource("2_vyhw5")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6lct"]
+atlas = ExtResource("2_vyhw5")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lovhp"]
+atlas = ExtResource("2_vyhw5")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iu80e"]
+atlas = ExtResource("2_vyhw5")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1f8x0"]
+atlas = ExtResource("2_vyhw5")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fpec1"]
+atlas = ExtResource("2_vyhw5")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sbihw"]
+atlas = ExtResource("2_vyhw5")
+region = Rect2(896, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jj7n5"]
+atlas = ExtResource("2_vyhw5")
+region = Rect2(1024, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ogswi"]
+atlas = ExtResource("2_vyhw5")
+region = Rect2(1152, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w4ski"]
+atlas = ExtResource("2_vyhw5")
+region = Rect2(1280, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jamgu"]
 atlas = ExtResource("1_4xhur")
@@ -114,6 +159,44 @@ animations = [{
 }],
 "loop": 0,
 "name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_d8wey")
+}, {
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_ado5h")
+}, {
+"duration": 2.2,
+"texture": SubResource("AtlasTexture_r6lct")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_lovhp")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_iu80e")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_1f8x0")
+}, {
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_fpec1")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_sbihw")
+}, {
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_jj7n5")
+}, {
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_ogswi")
+}, {
+"duration": 1.4,
+"texture": SubResource("AtlasTexture_w4ski")
+}],
+"loop": 0,
+"name": &"flykick",
 "speed": 10.0
 }, {
 "frames": [{

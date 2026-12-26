@@ -1,8 +1,14 @@
 # Project Void 개발 진행 상황
 
-마지막 갱신: 2026-12-25
+마지막 갱신: 2026-12-26
 
 코드 구조 관계도 (Figma): https://www.figma.com/design/tQfd1uNHyAqbmYuwPUHkan — 카드 데이터 흐름 / 데이터 구조 / 전투 런타임, 구현됨·예정 색 구분
+
+## 홍연 날아차기 연출 (2026-12-26)
+
+- 덮치기와 강화 3종(몰아세우기·달려들기·무리 사냥)이 전용 연출 `Scenes/performances/hongyeon_flykick.tscn` 을 쓴다. 웅크려 멈춤 → 뜬 채로 대상 앞에 순간이동 → 0.43초 타격 → 0.63초에 바로 제자리로 돌아와 착지 → 1.00초 idle (그림 11장 중 공중 2장은 안 씀).
+- 홍연의 기본 공격 연출(`UnitData.attack_performance`)도 이것으로 바꿨다. 전용 연출이 없는 공격 카드(타격 등)에 나온다. 예전 공격 연출 `hongyeon_attack.tscn` 은 지웠다.
+- 그림은 64px 원본을 2배로 키운 11장(`Art/characters/hongyeon/flykick/`, 기본·노말·스페큘러·발광). 원본은 Aseprite `hongyeon_flykick`. 주먹(`hongyeon_punch`)은 그림만 있고 아직 게임에 없다.
 
 ## 산 신사 새 떼·바닥 낙엽 (2026-12-25)
 

@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://6vadx2xn31m4"]
+[gd_scene format=3 uid="uid://cn447hnnko0i1"]
 
 [ext_resource type="Script" uid="uid://b60ttgo8hxj7t" path="res://Scripts/performances/card_performance.gd" id="1_yhwbu"]
 [ext_resource type="Texture2D" uid="uid://cuh46q166wrwo" path="res://Art/characters/hongyeon/idle/hongyeon_idle_canvas.tres" id="2_x65dm"]
@@ -12,42 +12,42 @@
 atlas = ExtResource("2_x65dm")
 region = Rect2(0, 0, 128, 128)
 
-[sub_resource type="Animation" id="Animation_ommku"]
-length = 1.3666667
+[sub_resource type="Animation" id="Animation_0gn5h"]
+length = 1.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/path = NodePath("Actor:animation")
-tracks/0/interp = 1
+tracks/0/interp = 0
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.9),
+"times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [&"attack", &"idle"]
+"update": 0,
+"values": [&"flykick", &"idle"]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/path = NodePath("Actor:frame")
-tracks/1/interp = 1
+tracks/1/interp = 0
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.06, 0.12, 0.36, 0.39, 0.42, 0.45, 0.9),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [3, 4, 5, 6, 7, 8, 9, 0]
+"times": PackedFloat32Array(0, 0.06, 0.12, 0.34, 0.38, 0.43, 0.63, 0.69, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 1, 2, 3, 4, 5, 8, 9, 10, 0]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/path = NodePath("Actor:position")
-tracks/2/interp = 1
+tracks/2/interp = 0
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.36, 0.9),
+"times": PackedFloat32Array(0, 0.38, 0.63),
 "transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
+"update": 0,
 "values": [Vector2(0, 0), Vector2(180, 0), Vector2(0, 0)]
 }
 tracks/3/type = "bezier"
@@ -59,7 +59,7 @@ tracks/3/loop_wrap = true
 tracks/3/keys = {
 "handle_modes": PackedInt32Array(0, 0, 0),
 "points": PackedFloat32Array(1, -0.05, 0, 0.1, 0, 1.15, -0.05, 0, 0.1, 0, 1, -0.1, 0, 0.05, 0),
-"times": PackedFloat32Array(0, 0.45, 1)
+"times": PackedFloat32Array(0, 0.43, 0.73)
 }
 tracks/4/type = "bezier"
 tracks/4/imported = false
@@ -70,7 +70,7 @@ tracks/4/loop_wrap = true
 tracks/4/keys = {
 "handle_modes": PackedInt32Array(0, 0, 0),
 "points": PackedFloat32Array(1, -0.05, 0, 0.1, 0, 1.15, -0.05, 0, 0.1, 0, 1, -0.1, 0, 0.05, 0),
-"times": PackedFloat32Array(0, 0.45, 1)
+"times": PackedFloat32Array(0, 0.43, 0.73)
 }
 tracks/5/type = "method"
 tracks/5/imported = false
@@ -79,7 +79,7 @@ tracks/5/path = NodePath(".")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0.45),
+"times": PackedFloat32Array(0.43),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
@@ -93,7 +93,7 @@ tracks/6/path = NodePath(".")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0.45),
+"times": PackedFloat32Array(0.43),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
@@ -107,7 +107,7 @@ tracks/7/path = NodePath("SmokePuff")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0.35),
+"times": PackedFloat32Array(0.37),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
@@ -121,7 +121,7 @@ tracks/8/path = NodePath("SmokePuff2")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(1),
+"times": PackedFloat32Array(0.73),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
@@ -131,10 +131,10 @@ tracks/8/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_28h6g"]
 _data = {
-&"perform": SubResource("Animation_ommku")
+&"perform": SubResource("Animation_0gn5h")
 }
 
-[node name="HongyeonAttack" type="Node2D" unique_id=1162827995]
+[node name="HongyeonFlykick" type="Node2D" unique_id=1162827995]
 script = ExtResource("1_yhwbu")
 hit_shake = 30.0
 hitstop_time = 0.1
@@ -172,7 +172,7 @@ unique_name_in_owner = true
 texture_filter = 1
 scale = Vector2(1.4, 1.4)
 sprite_frames = ExtResource("3_cmnp7")
-animation = &"idle"
+animation = &"flykick"
 offset = Vector2(0, -64)
 
 [node name="Emission" parent="Actor" unique_id=1215798384 instance=ExtResource("5_28h6g")]
