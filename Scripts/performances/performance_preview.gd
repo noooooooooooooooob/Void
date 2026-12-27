@@ -26,6 +26,7 @@ const SPEEDS := [0.25, 0.5, 1.0]
 @onready var _play_button: Button = %PlayButton
 @onready var _loop_check: CheckBox = %LoopCheck
 @onready var _speed_list: OptionButton = %SpeedList
+@onready var _level_list: OptionButton = %LevelList
 
 var _cards: Array[CardData] = []   # 목록 칸 순서대로의 카드들
 var _source: BattleData            # 시험 전투 원본 (전투 화면에 처음 들어 있던 것)
@@ -88,6 +89,9 @@ func _ready() -> void:
 	for sp in SPEEDS:
 		_speed_list.add_item("%s×" % sp)
 	_speed_list.select(SPEEDS.size() - 1)
+	# 4. 혈안 레벨 0~4 (본능의 발톱처럼 레벨만큼 여러 번 때리는 카드의 연타를 볼 때)
+	for lv in 5:
+		_level_list.add_item(str(lv))
 	_card_list.item_selected.connect(func(_i): _select_owner())
 	_speed_list.item_selected.connect(func(i): set_speed(SPEEDS[i]))
 	_play_button.pressed.connect(play_once)
@@ -136,6 +140,9 @@ func play_once() -> void:
 	var session := _screen.session
 	if session.active == null or session.active.hand.is_empty():
 		return
+	var eye := session.active.get_status("blood_eye")
+	if eye:
+		eye.level = _level_list.selected
 	var hand_card := session.active.hand[0]
 	var targets := session.targets_for(hand_card)
 	if targets.is_empty() or not _screen.select_card(0):

@@ -36,6 +36,25 @@ func damage_totals() -> Dictionary:
 	return totals
 
 
+## 이 카드가 때린 타격들 (순서대로). 타격 하나 = 같이 맞은 대상들의 이벤트 묶음 (Array[BattleEvent]).
+## 행위자가 준 피해를 대상마다 세어 k 번째끼리 묶는다. 반격(자신이 받은 피해)·출혈(행위자 없음)은 세지 않는다.
+## 대상이 먼저 쓰러져 버린 타격(HIT_SKIPPED)도 센다 — 연타 연출은 정해진 횟수를 끝까지 보여 준다 (2026-12-28)
+func hits() -> Array:
+	var out := []
+	var counts := {}
+	for e in events:
+		if e.type != BattleTypes.Event.DAMAGE_TAKEN and e.type != BattleTypes.Event.HIT_SKIPPED:
+			continue
+		if actor == null or e.actor != actor or e.target == actor:
+			continue
+		var k: int = counts.get(e.target, 0)
+		counts[e.target] = k + 1
+		if k == out.size():
+			out.append([] as Array[BattleEvent])
+		out[k].append(e)
+	return out
+
+
 ## 맞는 반응(hit)을 보여 줄 유닛들: 기준 대상 + 피해를 받은 유닛 (중복 없음, 처음 나온 순서).
 ## 기준 대상이 없으면 카드를 쓴 유닛 (자신 카드 등).
 func hit_targets() -> Array[BattleUnit]:
@@ -49,10 +68,15 @@ func hit_targets() -> Array[BattleUnit]:
 	return out
 
 
-## 이 단계에서 방어도가 피해를 조금이라도 막은 유닛들 (중복 없음, 에너지 쉴드 이펙트용)
-func blocked_units() -> Array[BattleUnit]:
+## 이 단계에서 방어도가 피해를 조금이라도 막은 유닛들 (중복 없음, 에너지 쉴드 이펙트용).
+## hit 가 0 이상이면 그 번째 타격만 본다 (연타 연출, 없는 타격이면 빈 목록)
+func blocked_units(hit := -1) -> Array[BattleUnit]:
 	var out: Array[BattleUnit] = []
-	for e in events:
+	var from: Array[BattleEvent] = events
+	if hit >= 0:
+		var all := hits()
+		from = all[hit] if hit < all.size() else ([] as Array[BattleEvent])
+	for e in from:
 		if e.type == BattleTypes.Event.DAMAGE_TAKEN and e.blocked > 0 and not out.has(e.target):
 			out.append(e.target)
 	return out

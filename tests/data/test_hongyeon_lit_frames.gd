@@ -203,6 +203,28 @@ func test_yawn_frames_use_yawn_sheet():
 			assert_eq(t.get_size(), Vector2(2048, 128))
 
 
+## claws(본능의 발톱 연타): 20장(2560×128). 구간을 이어 재생하며 배속이 바뀌므로 장은 연출의 frame 키만 넘긴다
+## (장 길이를 넉넉히 둬서 스스로 다음 장으로 넘어가지 않게)
+func test_claws_frames_use_claws_sheet():
+	var frames: SpriteFrames = load(FRAMES)
+	assert_true(frames.has_animation(&"claws"))
+	if not frames.has_animation(&"claws"):
+		return
+	assert_eq(frames.get_frame_count(&"claws"), 20)
+	assert_false(frames.get_animation_loop(&"claws"))
+	assert_eq(frames.get_animation_speed(&"claws"), 10.0)
+	for i in 20:
+		assert_almost_eq(frames.get_frame_duration(&"claws", i), 5.0, 0.001)
+		var tex := frames.get_frame_texture(&"claws", i) as AtlasTexture
+		assert_eq(tex.region, Rect2(i * 128, 0, 128, 128))
+		var canvas := tex.atlas as CanvasTexture
+		assert_true(canvas.diffuse_texture.resource_path.ends_with("hongyeon_claws.png"))
+		assert_true(canvas.normal_texture.resource_path.ends_with("hongyeon_claws_normal.png"))
+		assert_true(canvas.specular_texture.resource_path.ends_with("hongyeon_claws_specular.png"))
+		for t in [canvas.diffuse_texture, canvas.normal_texture, canvas.specular_texture]:
+			assert_eq(t.get_size(), Vector2(2560, 128))
+
+
 ## 발광 그림 (2026-12-21): 본체와 동작 이름·장 수·속도·반복·장 길이가 같고, 그림만 발광 시트
 func test_emission_frames_match_body():
 	var unit: UnitData = load("res://entities/units/hongyeon/hongyeon.tres")
@@ -228,7 +250,7 @@ func test_emission_frames_match_body():
 			if et and bt:
 				assert_eq(et.region, bt.region, "%s %d" % [anim, i])
 				# 새 그림이 있는 동작만 자기 시트, 나머지는 idle 시트
-				var own: Dictionary = {&"mark": 1280, &"flykick": 1408, &"harqui": 896, &"wound": 1024, &"rip": 1024, &"yawn": 2048}
+				var own: Dictionary = {&"mark": 1280, &"flykick": 1408, &"harqui": 896, &"wound": 1024, &"rip": 1024, &"yawn": 2048, &"claws": 2560}
 				var sheet := "hongyeon_%s_emission.png" % (anim if own.has(anim) else "idle")
 				assert_true(et.atlas.resource_path.ends_with(sheet), "%s %d" % [anim, i])
 				assert_eq(et.atlas.get_size(), Vector2(own.get(anim, 512), 128))

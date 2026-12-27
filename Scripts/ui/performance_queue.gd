@@ -167,7 +167,7 @@ func _start(step: PerformanceStep) -> void:
 	if token and token.stage_frames:
 		frames = token.stage_frames
 	_perf.play(frames,
-			step.actor.data.battle_emission_frames if step.actor else null)
+			step.actor.data.battle_emission_frames if step.actor else null, step.hits().size())
 
 
 ## show_results 키: 처음 한 번만 결과를 보여 준다

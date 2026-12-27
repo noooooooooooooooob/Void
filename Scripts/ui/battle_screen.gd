@@ -28,6 +28,9 @@ extends Control
 ## 의뢰 모드: 스테이지 지도에서 전투 노드로 들어오면(StageRun.in_battle()) battle_data 대신 의뢰의 전투 데이터와
 ## 파티(HP 유지)를 쓰고, 결과 버튼이 "계속"(승리 → 지도) / "처음으로"(패배 → 의뢰 실패) 가 된다.
 
+## 카드로 준 피해 숫자를 하나 띄웠다 (연타 연출은 타격마다, 나머지는 대상마다 합쳐서 한 번)
+signal damage_shown(unit: BattleUnit, amount: int)
+
 ## 플레이할 전투 데이터 (기본: battles/test_battle.tres)
 @export var battle_data: BattleData
 ## 적 행동 사이 간격 (초). 0 이면 자동으로 진행하지 않는다 (테스트에서 직접 step_enemy 를 부름).
@@ -260,6 +263,8 @@ const HAND_GAP := 8.0               # 손패 카드 사이 간격 (px, 넘치면
 var _to_pile := {}
 var _zoom_tween: Tween  # 지금 돌아오는 중인 줌 펀치 (줌이 겹치면 앞의 것을 멈추려고 기억)
 var _shields := {}  # 지금 떠 있는 에너지 쉴드 (BattleUnit → ShieldEffect)
+var _combo_step: PerformanceStep  # 타격마다 숫자를 띄우는 중인 연타 단계
+var _combo_shown := 0            # 그중 숫자를 이미 띄운 타격 수
 var _hit_step: PerformanceStep  # hit 키가 나온 단계 (막는 쉴드를 결과 때 또 띄우지 않게)
 var _impact_saved: Array = []  # 임팩트 프레임 동안 바꾼 값: [노드, 속성 이름, 원래 값] — 끝나면 되돌림
 var _impact_gen := 0  # 임팩트 번호 — 겹치면 마지막 임팩트가 끝날 때만 되돌림
@@ -668,6 +673,7 @@ func _start(s: BattleSession) -> void:
 			fx.queue_free()
 	_shields.clear()
 	_hit_step = null
+	_combo_step = null
 	_queue.drop_holds()
 	session = s
 	session.battle.strike_evaded.connect(_dodge_notice)
@@ -886,8 +892,38 @@ func _on_step_results(step: PerformanceStep) -> void:
 	_show_gain_shields(step)
 
 
+## 연타 단계의 타격 숫자를 last 번째(0부터)까지 띄운다. 이미 띄운 타격은 건너뛴다
+func _pop_hits(step: PerformanceStep, last: int) -> void:
+	if _combo_step != step:
+		_combo_step = step
+		_combo_shown = 0
+	var hits := step.hits()
+	while _combo_shown <= last and _combo_shown < hits.size():
+		for e: BattleEvent in hits[_combo_shown]:
+			_pop_damage(e.target, e.amount, e.crit)
+		_combo_shown += 1
+
+
+# 피해 숫자 하나 (클수록, 치명이면 더 크게)
+func _pop_damage(u: BattleUnit, amount: int, crit: bool) -> void:
+	_pop(u, str(amount), damage_color, number_scale(amount, u.get_stat(BattleTypes.Stat.HP), crit))
+	damage_shown.emit(u, amount)
+
+
 func _show_card_impact(step: PerformanceStep, has_perf: bool) -> void:
 	var totals := step.damage_totals()
+	# 연타 연출: 타격 숫자는 hit 키마다 떴으니 남은 것만 띄우고, 여기서는 타격이 아닌 피해(반격 등)만 합쳐 띄운다
+	var perf := _queue.current_performance()
+	if has_perf and perf and perf.is_combo():
+		var hits := step.hits()
+		_pop_hits(step, hits.size() - 1)
+		for h in hits:
+			for e: BattleEvent in h:
+				if e.type == BattleTypes.Event.DAMAGE_TAKEN:
+					totals[e.target] -= e.amount
+		for u in totals.keys():
+			if totals[u] <= 0:
+				totals.erase(u)
 	# 막는 쉴드는 hit 키마다 뜬다. hit 키가 없던 카드는 여기서
 	if _hit_step != step:
 		_show_block_shields(step)
@@ -914,13 +950,11 @@ func _show_card_impact(step: PerformanceStep, has_perf: bool) -> void:
 			StageRun.sound.play("impact",-11.,.84 if skin == "void_hound" else 1.1)
 	var crits := step.crit_targets()
 	for u in totals:
-		var crit := crits.has(u)
-		_pop(u, str(totals[u]), damage_color,
-			number_scale(totals[u], u.get_stat(BattleTypes.Stat.HP), crit))
+		_pop_damage(u, totals[u], crits.has(u))
 
 
 ## 연출의 hit 키: 대상들의 맞는 반응 (설계 5장 — 캐릭터 그림·화면 흔들림, 피격 이펙트, 효과음).
-## 숫자는 띄우지 않는다 (결과는 show_results 때). 카드 연출 씬에 값이 있으면 공통값 대신 그것을 쓴다.
+## 숫자는 띄우지 않는다 (결과는 show_results 때). 연타 연출만 타격마다 그 숫자를 띄우고, 마무리가 아니면 약하게 (2026-12-28). 카드 연출 씬에 값이 있으면 공통값 대신 그것을 쓴다.
 func _on_hit(step: PerformanceStep, perf: CardPerformance) -> void:
 	var fx: PackedScene = perf.hit_effect if perf.hit_effect else hit_effect
 	if perf.no_hit_effect:
@@ -939,6 +973,19 @@ func _on_hit(step: PerformanceStep, perf: CardPerformance) -> void:
 	var f_color := perf.flash_color if perf.flash_color.a > 0.0 else flash_color
 	var f_time := perf.flash_time if perf.flash_time >= 0.0 else flash_time
 	var jitter := perf.pitch_jitter if perf.pitch_jitter >= 0.0 else pitch_jitter
+	# 연타: 이 타격의 숫자. 마무리가 아니면 반응을 줄이고 멈추지 않는다
+	var cam_push := perf.camera_push if perf.camera_push >= 0.0 else camera_push
+	if perf.is_combo():
+		_pop_hits(step, perf.hit_index)
+		if not perf.is_last_hit():
+			var k := perf.combo_strength
+			screen *= k
+			unit_shake *= k
+			push *= k
+			cam_push *= k
+			sq = Vector2.ONE.lerp(sq, k)
+			stop = 0.0
+			freeze = 0.0
 	var from: UnitToken = _tokens.get(step.actor)
 	# 1. 대상마다: 캐릭터 그림 흔들림, 대상 위치에 이펙트
 	for u in step.hit_targets():
@@ -962,11 +1009,11 @@ func _on_hit(step: PerformanceStep, perf: CardPerformance) -> void:
 			if e is Node2D or e is Control:
 				e.global_position = t.sprite_center()  # 캐릭터 그림 가운데 (2026-12-09)
 	_hit_step = step
-	_show_block_shields(step)
+	_show_block_shields(step, perf.hit_index if perf.is_combo() else -1)
 	# 2. 화면 전체 흔들림 (공격 방향으로 밀렸다 되튐)
 	var dir := hit_direction(step)
 	_shake_screen(screen, s_time, dir)
-	_push_screen(dir, perf.camera_push if perf.camera_push >= 0.0 else camera_push, camera_push_time)
+	_push_screen(dir, cam_push, camera_push_time)
 	# 3. 효과음 (음높이는 매번 조금씩 다르게)
 	if not snd and not step.hit_targets().is_empty():
 		StageRun.sound.play("impact",-12.)
@@ -1220,9 +1267,9 @@ func _show_gain_shields(step: PerformanceStep) -> void:
 			fx.play_gain(_shield_size(u))
 
 
-## 이 단계에서 쉴드가 피해를 막은 유닛마다 맞은 쪽 막이 비친다
-func _show_block_shields(step: PerformanceStep) -> void:
-	for u in step.blocked_units():
+## 이 단계에서 쉴드가 피해를 막은 유닛마다 맞은 쪽 막이 비친다. hit 가 0 이상이면 그 번째 타격이 막힌 유닛만 (연타)
+func _show_block_shields(step: PerformanceStep, hit := -1) -> void:
+	for u in step.blocked_units(hit):
 		var fx := _spawn_shield(u)
 		if fx:
 			fx.play_block(_shield_size(u), _shield_side(step.actor, u))

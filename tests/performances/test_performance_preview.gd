@@ -114,3 +114,15 @@ func test_scene_nodes_have_names():
 			bad.append(n.name)
 	p.free()
 	assert_eq(bad, [])
+
+
+# 혈안 레벨 목록 (2026-12-28): 본능의 발톱은 레벨 + 1 번 때린다
+func test_level_list_sets_hit_count():
+	var p := _preview("res://cards/data/홍연/본능의 발톱.tres")
+	await wait_process_frames(2)
+	p.get_node("%LevelList").select(2)
+	var shown := []
+	(p.get_node("BattleScreen") as BattleScreen).damage_shown.connect(func(_u, n): shown.append(n))
+	p.play_once()
+	await wait_for_signal(p.preview_finished, 6.0)
+	assert_eq(shown.size(), 3)

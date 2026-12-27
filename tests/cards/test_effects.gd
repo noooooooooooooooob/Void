@@ -407,6 +407,34 @@ func test_repeat_stops_when_targets_dead():
 	r.apply(_ctx([foe]))
 	assert_eq(log.size(), 2)
 
+# 대상이 죽어 버린 회는 화면용 HIT_SKIPPED 만 낸다 (본능의 발톱 연타 2026-12-28)
+func test_repeat_reports_skipped_hits_without_changing_battle():
+	var skipped: Array[BattleEvent] = []
+	battle.events.subscribe(BattleTypes.Event.HIT_SKIPPED, func(e): skipped.append(e))
+	var coins := Fixture.status("bleed")
+	var add := ApplyStatusEffect.new()
+	add.status = coins
+	add.target = BattleTypes.Target.SELF
+	var r := RepeatEffect.new()
+	r.count = FixedValue.new(5)
+	r.effects.assign([_flat_damage(60), add])
+	r.apply(_ctx([foe]))
+	assert_eq(log.size(), 2, "실제 피해는 두 번")
+	assert_eq(skipped.map(func(e): return e.amount), [60, 60, 60])
+	assert_eq(skipped[0].target, foe)
+	assert_eq(skipped[0].actor, me)
+	assert_eq(foe.hp, 0)
+	assert_eq(me.get_status(coins.id).stacks, 2, "버린 회의 다른 효과는 없음")
+
+# 반복 밖의 추가 1회(미친 발톱)도 대상이 이미 죽었으면 버린 타격으로 알린다
+func test_damage_on_dead_target_is_skipped():
+	var skipped: Array[BattleEvent] = []
+	battle.events.subscribe(BattleTypes.Event.HIT_SKIPPED, func(e): skipped.append(e))
+	_flat_damage(200).apply(_ctx([foe]))
+	_flat_damage(30).apply(_ctx([foe]))
+	assert_eq(skipped.size(), 1)
+	assert_eq(skipped[0].amount, 30)
+
 func test_block_min_percent():
 	var b := BlockEffect.new()
 	b.use_flat = true

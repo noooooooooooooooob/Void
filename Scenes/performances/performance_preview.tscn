@@ -44,6 +44,14 @@ text = "대상"
 unique_name_in_owner = true
 layout_mode = 2
 
+[node name="LevelLabel" type="Label" parent="PanelLayer/Panel/Row" unique_id=1290559959]
+layout_mode = 2
+text = "혈안"
+
+[node name="LevelList" type="OptionButton" parent="PanelLayer/Panel/Row" unique_id=793401004]
+unique_name_in_owner = true
+layout_mode = 2
+
 [node name="PlayButton" type="Button" parent="PanelLayer/Panel/Row" unique_id=1897321504]
 unique_name_in_owner = true
 layout_mode = 2

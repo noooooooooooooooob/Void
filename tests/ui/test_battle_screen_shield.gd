@@ -147,16 +147,15 @@ func test_actorless_damage_hits_from_the_other_side():
 func test_block_at_each_hit_key_and_replaces_old():
 	var s := _screen([_card("타격", "melee", _hit(), _perf(0.6, [[0.1, "hit", []], [0.2, "hit", []], [0.25, "show_results", []]]))])
 	_unit(s, E).block = 20
+	# hit 두 개가 한 프레임에 나와도 되게, 기다리지 않고 hit 마다 그 자리에서 본다
+	var seen: Array = []
+	_q(s).hit.connect(func(_step, _perf):
+		seen.append(_shields(s).map(func(f): return f.get_instance_id())))
 	_use(s)
 	assert_eq(_shields(s).size(), 0, "hit 전에는 없다")
-	await wait_for_signal(_q(s).hit, 1.0)
-	await wait_process_frames(1)
-	var first: ShieldEffect = _shields(s)[0]
-	await wait_for_signal(_q(s).hit, 1.0)
-	await wait_process_frames(1)
-	assert_eq(_shields(s).size(), 1, "새 막이 앞의 막을 대신한다")
-	assert_true(not is_instance_valid(first) or first != _shields(s)[0])
 	await wait_for_signal(_q(s).drained, 2.0)
+	assert_eq(seen.map(func(l): return l.size()), [1, 1], "새 막이 앞의 막을 대신한다")
+	assert_ne(seen[0], seen[1])
 
 func test_performance_without_hit_key_shows_block_at_results():
 	var s := _screen([_card("타격", "melee", _hit(), _perf(0.3, [[0.1, "show_results", []]]))])
