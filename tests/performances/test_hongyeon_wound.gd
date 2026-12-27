@@ -2,7 +2,7 @@ extends GutTest
 # 홍연 덧난 상처 연출 (2026-12-27): wound 동작 — 표식처럼 뒤로 돌아 손을 펴 뻗고(0.24초) 멈춤 → 0.54초 움켜쥐는 장에
 # 할퀸 상처 이펙트(claw_hit)·hit·결과 → 0.60초 당김 → 1.17초 idle. 제자리에서 하고, 대상은 밀려나지 않는다.
 
-const SCENE := "res://Scenes/performances/hongyeon_wound.tscn"
+const SCENE := "res://Scenes/performances/hongyeon/hongyeon_wound.tscn"
 const CARD := "res://cards/data/홍연/덧난 상처.tres"
 const STARTS := [0.0, 0.10, 0.17, 0.24, 0.31, 0.54, 0.60, 0.67, 1.17]
 

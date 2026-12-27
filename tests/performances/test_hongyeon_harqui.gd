@@ -2,7 +2,7 @@ extends GutTest
 # 홍연 할퀴기 연출 (2026-12-13): harqui 동작 — 준비 3장은 제자리, 웅크린 3번째 장에서 잠깐 멈춤(0.18~0.44초),
 # 낮게 쓰는 장(0.44초)에 대상 앞으로 순간이동 + 대상 발밑 할퀴기 적중 이펙트(claw_hit), 위로 찢는 장(0.49초)에 타격·결과 → 1.05초에 돌아와 idle.
 
-const SCENE := "res://Scenes/performances/hongyeon_harqui.tscn"
+const SCENE := "res://Scenes/performances/hongyeon/hongyeon_harqui.tscn"
 const CARD := "res://cards/data/홍연/할퀴기.tres"
 
 

@@ -2,7 +2,7 @@ extends GutTest
 # 에디터 "연출 화면" 창: 시험 전투 무대 위에 편집 중인 연출 씬의 지금 상태를 실제 게임과 같은 배치·카메라로 그린다.
 
 const VIEW := "res://addons/performance_stage_view/stage_view.tscn"
-const FIST := "res://Scenes/performances/bram_stone_fist.tscn"
+const FIST := "res://Scenes/performances/bram_welburn/bram_stone_fist.tscn"
 const BATTLE := "res://battles/test_battle.tres"
 const PerfBuild := preload("res://tests/performances/test_card_performance.gd")
 const EPS := Vector2(1, 1)
@@ -443,9 +443,9 @@ func test_scrub_is_repeatable():
 
 # 행위자 동작 장: 에디터에선 AnimatedSprite2D 가 돌지 않으므로 Actor:animation 키에서 지난 시간으로 장을 정한다 (2026-12-07)
 # 홍연 연출 예시 = 날아차기 (기본 공격, 2026-12-26)
-const HONG_KICK := "res://Scenes/performances/hongyeon_flykick.tscn"
+const HONG_KICK := "res://Scenes/performances/hongyeon/hongyeon_flykick.tscn"
 # 카드가 쓰지 않는 연출 (기본 연출로 행위자를 찾는지 볼 때)
-const UNUSED_PERF := "res://Scenes/performances/hongyeon_mark.tscn"
+const UNUSED_PERF := "res://Scenes/performances/hongyeon/hongyeon_mark.tscn"
 
 func _hong_source(v: PerformanceStageView) -> Node:
 	var src: Node = load(HONG_KICK).instantiate()

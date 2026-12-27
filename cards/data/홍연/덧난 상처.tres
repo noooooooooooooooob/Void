@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="3_aj1xx"]
 [ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="4_4y1mb"]
 [ext_resource type="Script" uid="uid://cqxwuf5rg0o6d" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="4_tl815"]
-[ext_resource type="PackedScene" uid="uid://b0t2mnhoxhwmu" path="res://Scenes/performances/hongyeon_wound.tscn" id="5_tl815"]
+[ext_resource type="PackedScene" uid="uid://b0t2mnhoxhwmu" path="res://Scenes/performances/hongyeon/hongyeon_wound.tscn" id="5_tl815"]
 [ext_resource type="Script" uid="uid://dtjli7ufk8b1m" path="res://Scripts/cards/values/recorded_value.gd" id="6_fharg"]
 [ext_resource type="Script" uid="uid://c7o0uvntceaq8" path="res://Scripts/cards/effects/block_effect.gd" id="7_s7nbm"]
 

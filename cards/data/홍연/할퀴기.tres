@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://bubrtaft5lcun" path="res://Scripts/cards/effects/damage_effect.gd" id="4_yd3oy"]
 [ext_resource type="Script" uid="uid://c5rd1rublc5ed" path="res://Scripts/cards/effects/apply_status_effect.gd" id="5_ixc4c"]
 [ext_resource type="Resource" uid="uid://cyk6ri76lk4mm" path="res://statuses/data/blood.tres" id="6_3sc4f"]
-[ext_resource type="PackedScene" uid="uid://bfif2gqijoh2f" path="res://Scenes/performances/hongyeon_harqui.tscn" id="7_ixc4c"]
+[ext_resource type="PackedScene" uid="uid://bfif2gqijoh2f" path="res://Scenes/performances/hongyeon/hongyeon_harqui.tscn" id="7_ixc4c"]
 [ext_resource type="Script" uid="uid://bnh0ympppx7jt" path="res://Scripts/cards/conditions/has_status_condition.gd" id="8_fnykp"]
 [ext_resource type="Script" uid="uid://qpoi5nbu362n" path="res://Scripts/cards/effects/conditional_effect.gd" id="9_nmmxu"]
 

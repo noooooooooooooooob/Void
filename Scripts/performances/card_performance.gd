@@ -1,6 +1,6 @@
 class_name CardPerformance
 extends Node2D
-## 카드 연출 씬의 루트. 카드마다 Scenes/performances/<이름>.tscn 하나를 만들고 CardData.performance 에 넣는다.
+## 카드 연출 씬의 루트. 카드마다 Scenes/performances/<유닛>/<이름>.tscn 하나를 만들고 CardData.performance 에 넣는다.
 ## 전투 화면의 PerformanceQueue 가 이 씬을 띄우고 play() 한다.
 ## (설계 docs/superpowers/specs/2026-11-19-performance-timeline-design.md 1·2장 — 유니티 Timeline 처럼 에디터 ▶ 로 보며 짠다)
 ##

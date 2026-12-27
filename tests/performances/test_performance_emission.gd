@@ -2,10 +2,10 @@ extends GutTest
 # 카드 연출의 발광 겹침 그림 (2026-12-21): 홍연 연출 씬 Actor 아래 Emission, play 가 행위자의 발광 묶음을 넣는다
 
 const SCENES := [
-	"res://Scenes/performances/hongyeon_harqui.tscn",
-	"res://Scenes/performances/hongyeon_flykick.tscn",
-	"res://Scenes/performances/hongyeon_mark.tscn",
-	"res://Scenes/performances/hongyeon_wound.tscn",
+	"res://Scenes/performances/hongyeon/hongyeon_harqui.tscn",
+	"res://Scenes/performances/hongyeon/hongyeon_flykick.tscn",
+	"res://Scenes/performances/hongyeon/hongyeon_mark.tscn",
+	"res://Scenes/performances/hongyeon/hongyeon_wound.tscn",
 ]
 
 
@@ -48,6 +48,6 @@ func test_play_without_emission_hides_it():
 
 ## 발광 노드가 없는 연출 씬(다른 캐릭터)에 발광 묶음을 넘겨도 문제없다
 func test_scene_without_emission_node_ignores_it():
-	var p: CardPerformance = add_child_autofree(load("res://Scenes/performances/bram_stone_fist.tscn").instantiate())
+	var p: CardPerformance = add_child_autofree(load("res://Scenes/performances/bram_welburn/bram_stone_fist.tscn").instantiate())
 	p.play(load("res://entities/units/bram_welburn/bram_frames.tres"), _hong().battle_emission_frames)
 	assert_null(_emission(p))
