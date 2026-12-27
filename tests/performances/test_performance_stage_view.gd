@@ -445,7 +445,7 @@ func test_scrub_is_repeatable():
 # 홍연 연출 예시 = 날아차기 (기본 공격, 2026-12-26)
 const HONG_KICK := "res://Scenes/performances/hongyeon/hongyeon_flykick.tscn"
 # 카드가 쓰지 않는 연출 (기본 연출로 행위자를 찾는지 볼 때)
-const UNUSED_PERF := "res://Scenes/performances/hongyeon/hongyeon_mark.tscn"
+const UNUSED_PERF := "res://Scenes/performances/hit_spark.tscn"
 
 func _hong_source(v: PerformanceStageView) -> Node:
 	var src: Node = load(HONG_KICK).instantiate()

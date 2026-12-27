@@ -3,7 +3,7 @@ extends GutTest
 # 예전 128px attack 그림은 지웠고, 그 동작은 새 그림이 나올 때까지 idle 첫 장으로 자리만 지킨다
 # (장 수·길이는 연출 타이밍 때문에 그대로). mark(표식)는 2026-12-21 새 64px 그림 10장 시트,
 # flykick(날아차기, 덮치기)은 2026-12-26 11장 시트, harqui(오른손 할퀴기)는 2026-12-26 7장 시트,
-# wound(덧난 상처)·rip(흡혈)는 2026-12-27 8장 시트.
+# wound(덧난 상처)·rip(흡혈)는 2026-12-27 8장 시트, yawn(하품)은 16장 시트.
 
 const FRAMES := "res://entities/units/hongyeon/hongyeon_frames.tres"
 
@@ -181,6 +181,28 @@ func test_rip_frames_use_rip_sheet():
 			assert_eq(t.get_size(), Vector2(1024, 128))
 
 
+## yawn(하품): 16장(2048×128), 장 길이는 연출의 frame 키 간격과 같다
+func test_yawn_frames_use_yawn_sheet():
+	var frames: SpriteFrames = load(FRAMES)
+	var durations := [1.1, 1.1, 0.8, 3.6, 1.3, 0.7, 1.3, 1.1, 1.3, 1.3, 1.3, 1.3, 1.3, 2.0, 0.9, 0.8]
+	assert_true(frames.has_animation(&"yawn"))
+	if not frames.has_animation(&"yawn"):
+		return
+	assert_eq(frames.get_frame_count(&"yawn"), 16)
+	assert_false(frames.get_animation_loop(&"yawn"))
+	assert_eq(frames.get_animation_speed(&"yawn"), 10.0)
+	for i in 16:
+		assert_almost_eq(frames.get_frame_duration(&"yawn", i), durations[i], 0.001)
+		var tex := frames.get_frame_texture(&"yawn", i) as AtlasTexture
+		assert_eq(tex.region, Rect2(i * 128, 0, 128, 128))
+		var canvas := tex.atlas as CanvasTexture
+		assert_true(canvas.diffuse_texture.resource_path.ends_with("hongyeon_yawn.png"))
+		assert_true(canvas.normal_texture.resource_path.ends_with("hongyeon_yawn_normal.png"))
+		assert_true(canvas.specular_texture.resource_path.ends_with("hongyeon_yawn_specular.png"))
+		for t in [canvas.diffuse_texture, canvas.normal_texture, canvas.specular_texture]:
+			assert_eq(t.get_size(), Vector2(2048, 128))
+
+
 ## 발광 그림 (2026-12-21): 본체와 동작 이름·장 수·속도·반복·장 길이가 같고, 그림만 발광 시트
 func test_emission_frames_match_body():
 	var unit: UnitData = load("res://entities/units/hongyeon/hongyeon.tres")
@@ -206,7 +228,7 @@ func test_emission_frames_match_body():
 			if et and bt:
 				assert_eq(et.region, bt.region, "%s %d" % [anim, i])
 				# 새 그림이 있는 동작만 자기 시트, 나머지는 idle 시트
-				var own: Dictionary = {&"mark": 1280, &"flykick": 1408, &"harqui": 896, &"wound": 1024, &"rip": 1024}
+				var own: Dictionary = {&"mark": 1280, &"flykick": 1408, &"harqui": 896, &"wound": 1024, &"rip": 1024, &"yawn": 2048}
 				var sheet := "hongyeon_%s_emission.png" % (anim if own.has(anim) else "idle")
 				assert_true(et.atlas.resource_path.ends_with(sheet), "%s %d" % [anim, i])
 				assert_eq(et.atlas.get_size(), Vector2(own.get(anim, 512), 128))
