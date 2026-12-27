@@ -85,6 +85,8 @@ const COMBO_FINISH := &"combo_finish"
 ## 마무리가 아닌 타격의 흔들림·넉백·찌그러짐·카메라 밀기 배율 (히트스톱은 아예 없다)
 @export_range(0.0, 1.0) var combo_strength := 0.4
 
+## 카드를 쓴 순간 행위자의 잃은 HP 비율 (0~1). 연출 대기열이 play 전에 넣는다. 0 미만 = 모름 (에디터 미리보기)
+var missing_hp := -1.0
 ## 지금까지 나온 hit 키 번호 (0 = 첫 타격, 아직 없으면 −1)
 var hit_index := -1
 

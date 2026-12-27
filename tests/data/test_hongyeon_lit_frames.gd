@@ -247,6 +247,28 @@ func test_bloodlet_frames_use_bloodlet_sheet():
 			assert_eq(t.get_size(), Vector2(1152, 128))
 
 
+## frenzy(광란): 13장(1664×128), 장 길이는 연출의 frame 키 간격과 같다
+func test_frenzy_frames_use_frenzy_sheet():
+	var frames: SpriteFrames = load(FRAMES)
+	var durations := [0.5, 0.5, 1.0, 0.5, 0.5, 0.5, 0.5, 2.2, 0.8, 0.5, 1.3, 2.4, 0.8]
+	assert_true(frames.has_animation(&"frenzy"))
+	if not frames.has_animation(&"frenzy"):
+		return
+	assert_eq(frames.get_frame_count(&"frenzy"), 13)
+	assert_false(frames.get_animation_loop(&"frenzy"))
+	assert_eq(frames.get_animation_speed(&"frenzy"), 10.0)
+	for i in 13:
+		assert_almost_eq(frames.get_frame_duration(&"frenzy", i), durations[i], 0.001)
+		var tex := frames.get_frame_texture(&"frenzy", i) as AtlasTexture
+		assert_eq(tex.region, Rect2(i * 128, 0, 128, 128))
+		var canvas := tex.atlas as CanvasTexture
+		assert_true(canvas.diffuse_texture.resource_path.ends_with("hongyeon_frenzy.png"))
+		assert_true(canvas.normal_texture.resource_path.ends_with("hongyeon_frenzy_normal.png"))
+		assert_true(canvas.specular_texture.resource_path.ends_with("hongyeon_frenzy_specular.png"))
+		for t in [canvas.diffuse_texture, canvas.normal_texture, canvas.specular_texture]:
+			assert_eq(t.get_size(), Vector2(1664, 128))
+
+
 ## 발광 그림 (2026-12-21): 본체와 동작 이름·장 수·속도·반복·장 길이가 같고, 그림만 발광 시트
 func test_emission_frames_match_body():
 	var unit: UnitData = load("res://entities/units/hongyeon/hongyeon.tres")
@@ -272,7 +294,7 @@ func test_emission_frames_match_body():
 			if et and bt:
 				assert_eq(et.region, bt.region, "%s %d" % [anim, i])
 				# 새 그림이 있는 동작만 자기 시트, 나머지는 idle 시트
-				var own: Dictionary = {&"mark": 1280, &"flykick": 1408, &"harqui": 896, &"wound": 1024, &"rip": 1024, &"yawn": 2048, &"claws": 2560, &"bloodlet": 1152}
+				var own: Dictionary = {&"mark": 1280, &"flykick": 1408, &"harqui": 896, &"wound": 1024, &"rip": 1024, &"yawn": 2048, &"claws": 2560, &"bloodlet": 1152, &"frenzy": 1664}
 				var sheet := "hongyeon_%s_emission.png" % (anim if own.has(anim) else "idle")
 				assert_true(et.atlas.resource_path.ends_with(sheet), "%s %d" % [anim, i])
 				assert_eq(et.atlas.get_size(), Vector2(own.get(anim, 512), 128))

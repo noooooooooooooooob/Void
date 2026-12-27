@@ -6,6 +6,7 @@ const LINKS := {
 	"본능의 발톱": "res://Scenes/performances/hongyeon/hongyeon_claws.tscn",
 	"핏빛 표식": "res://Scenes/performances/hongyeon/hongyeon_mark.tscn",
 	"사혈": "res://Scenes/performances/hongyeon/hongyeon_bloodlet.tscn",
+	"광란": "res://Scenes/performances/hongyeon/hongyeon_frenzy.tscn",
 	"하품": "res://Scenes/performances/hongyeon/hongyeon_yawn.tscn",
 }
 

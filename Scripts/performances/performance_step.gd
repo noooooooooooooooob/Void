@@ -18,6 +18,9 @@ var actor: BattleUnit
 var card: CardData
 ## 카드의 기준 대상 (근접 = 맨 앞 적, 원거리·아군 = 지정한 유닛, 자신 = 사용자). INSTANT 면 null
 var target: BattleUnit
+## 카드를 쓴 순간 actor 의 잃은 HP 비율 (0 = 멀쩡함 ~ 1). 카드 단계가 아니면 0.
+## 카드 안에서 회복하거나 반격을 맞아도 바뀌지 않는다 (광란 연출의 꼬챙이 수, 2026-12-28)
+var missing_hp := 0.0
 ## 이 단계에 들어온 이벤트들 (발행 순서)
 var events: Array[BattleEvent] = []
 ## 단계가 닫힐 때 전투의 모든 유닛 상태. BattleUnit → {"hp": int, "block": int, "alive": bool, "cell": Vector2i,

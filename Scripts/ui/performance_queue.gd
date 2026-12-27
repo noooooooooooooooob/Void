@@ -166,6 +166,7 @@ func _start(step: PerformanceStep) -> void:
 	var frames: SpriteFrames = step.actor.data.battle_frames if step.actor else null
 	if token and token.stage_frames:
 		frames = token.stage_frames
+	_perf.missing_hp = step.missing_hp
 	_perf.play(frames,
 			step.actor.data.battle_emission_frames if step.actor else null, step.hits().size())
 

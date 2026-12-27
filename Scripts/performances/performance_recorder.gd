@@ -41,6 +41,9 @@ func _on_event(e: BattleEvent) -> void:
 			_open.actor = e.actor
 			_open.target = e.target
 			_open.card = e.card
+			var max_hp: int = e.actor.get_stat(BattleTypes.Stat.HP) if e.actor else 0
+			if max_hp > 0:
+				_open.missing_hp = clampf(1.0 - float(e.actor.hp) / max_hp, 0.0, 1.0)
 		_depth += 1
 		_open.events.append(e)
 		return
