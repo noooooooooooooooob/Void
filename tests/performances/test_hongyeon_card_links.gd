@@ -1,10 +1,11 @@
 extends GutTest
-# 홍연 카드 ↔ 연출 연결 (2026-12-27): 본능의 발톱 계열 = 연타(12-28), 핏빛 표식 계열 = 표식, 하품 계열 = 하품. 강화 카드도 모두 같다
+# 홍연 카드 ↔ 연출 연결 (2026-12-27): 본능의 발톱 계열 = 연타(12-28), 핏빛 표식 계열 = 표식, 하품 계열 = 하품, 사혈 계열 = 심장 움켜쥠(12-28). 강화 카드도 모두 같다
 
 const DIR := "res://cards/data/홍연/"
 const LINKS := {
 	"본능의 발톱": "res://Scenes/performances/hongyeon/hongyeon_claws.tscn",
 	"핏빛 표식": "res://Scenes/performances/hongyeon/hongyeon_mark.tscn",
+	"사혈": "res://Scenes/performances/hongyeon/hongyeon_bloodlet.tscn",
 	"하품": "res://Scenes/performances/hongyeon/hongyeon_yawn.tscn",
 }
 

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://btbmogn7ijelo"]
+
+[ext_resource type="Script" uid="uid://bfn1yyrbbiejh" path="res://Scripts/performances/blood_burst.gd" id="1_we0lq"]
+[ext_resource type="Texture2D" uid="uid://jtmlqqcjxjnu" path="res://Art/vfx/blood_drop.png" id="2_y7g48"]
+
+[sub_resource type="Curve" id="Curve_a7fw1"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.55, 0.85), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_t0i4f"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.8, 0.8, 0.8, 1, 0.35, 0.35, 0.35, 1)
+
+[node name="BloodSeep" type="Node2D" unique_id=239648513]
+script = ExtResource("1_we0lq")
+
+[node name="Drops" type="CPUParticles2D" parent="." unique_id=2094605170]
+texture_filter = 1
+emitting = false
+amount = 9
+texture = ExtResource("2_y7g48")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+emission_shape = 1
+emission_sphere_radius = 10.0
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 140.0
+initial_velocity_max = 210.0
+radial_accel_min = -780.0
+radial_accel_max = -700.0
+scale_amount_min = 0.35
+scale_amount_max = 0.75
+scale_amount_curve = SubResource("Curve_a7fw1")
+color_ramp = SubResource("Gradient_t0i4f")

@@ -1,0 +1,166 @@
+[gd_scene format=3 uid="uid://cmc6113attvxo"]
+
+[ext_resource type="Script" uid="uid://b60ttgo8hxj7t" path="res://Scripts/performances/card_performance.gd" id="1_42jwn"]
+[ext_resource type="Texture2D" uid="uid://cuh46q166wrwo" path="res://Art/characters/hongyeon/idle/hongyeon_idle_canvas.tres" id="2_dfxp1"]
+[ext_resource type="SpriteFrames" uid="uid://clsjvjhaikvkc" path="res://entities/units/hongyeon/hongyeon_frames.tres" id="3_ki4im"]
+[ext_resource type="PackedScene" uid="uid://bxh1u5ux775ra" path="res://Scenes/ui/battle_screen/emission_overlay.tscn" id="4_qba3q"]
+[ext_resource type="PackedScene" uid="uid://dvi6gn50js0fm" path="res://Scenes/performances/smear.tscn" id="5_8cbl0"]
+[ext_resource type="PackedScene" uid="uid://b8gmsjvyjttal" path="res://Scenes/performances/afterimage.tscn" id="6_53mot"]
+[ext_resource type="PackedScene" uid="uid://btbmogn7ijelo" path="res://Scenes/performances/blood_seep.tscn" id="7_qd0r4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v0pd2"]
+atlas = ExtResource("2_dfxp1")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="Animation" id="Animation_42jwn"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Actor:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.87),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"bloodlet", &"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Actor:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.17, 0.22, 0.28, 0.4, 0.69, 0.75, 0.81, 0.87),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Actor:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.22, 0.25, 0.28, 0.31),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(-5, 0), Vector2(4, 0), Vector2(-2, 0), Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Actor:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.21, 0.22, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1.3, 0.62, 0.65, 1), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Camera:zoom:x")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(1, -0.05, 0, 0.05, 0, 1.06, -0.05, 0, 0.05, 0, 1, -0.05, 0, 0.05, 0),
+"times": PackedFloat32Array(0, 0.22, 0.87)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Camera:zoom:y")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(1, -0.05, 0, 0.05, 0, 1.06, -0.05, 0, 0.05, 0, 1, -0.05, 0, 0.05, 0),
+"times": PackedFloat32Array(0, 0.22, 0.87)
+}
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("BloodSeep")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.22),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"puff"
+}]
+}
+tracks/7/type = "method"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath(".")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.22),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"show_results"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dfxp1"]
+_data = {
+&"perform": SubResource("Animation_42jwn")
+}
+
+[node name="HongyeonBloodlet" type="Node2D" unique_id=1162827995]
+script = ExtResource("1_42jwn")
+hit_shake = 30.0
+hitstop_time = 0.1
+hitstop_freeze = 0.1
+camera_push = 40.0
+knockback = 100.0
+shake_time = 0.3
+
+[node name="Home" type="Marker2D" parent="." unique_id=1714064167]
+
+[node name="Target" type="Marker2D" parent="." unique_id=188498202]
+position = Vector2(260, 0)
+
+[node name="Preview" type="Sprite2D" parent="Target" unique_id=412276131]
+modulate = Color(1, 0.6, 0.6, 0.5)
+texture_filter = 1
+scale = Vector2(1.4, 1.4)
+texture = SubResource("AtlasTexture_v0pd2")
+offset = Vector2(0, -64)
+flip_h = true
+
+[node name="Actor" type="AnimatedSprite2D" parent="." unique_id=1442586773]
+unique_name_in_owner = true
+texture_filter = 1
+scale = Vector2(1.4, 1.4)
+sprite_frames = ExtResource("3_ki4im")
+animation = &"idle"
+offset = Vector2(0, -64)
+
+[node name="Emission" parent="Actor" unique_id=1215798384 instance=ExtResource("4_qba3q")]
+
+[node name="Smear" parent="Actor" unique_id=1086841631 instance=ExtResource("5_8cbl0")]
+
+[node name="Afterimage" parent="Actor" unique_id=117391313 instance=ExtResource("6_53mot")]
+
+[node name="Camera" type="Camera2D" parent="." unique_id=743398880]
+position = Vector2(130, -60)
+enabled = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=839223062]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_dfxp1")
+
+[node name="BloodSeep" parent="." unique_id=239648513 instance=ExtResource("7_qd0r4")]
+position = Vector2(-3, -81)
+scale = Vector2(1.4, 1.4)

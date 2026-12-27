@@ -1,0 +1,10 @@
+[gd_resource type="CanvasTexture" format=3 uid="uid://d27y4pllwis2v"]
+
+[ext_resource type="Texture2D" uid="uid://b5dnh11nla01u" path="res://Art/characters/hongyeon/bloodlet/hongyeon_bloodlet.png" id="1_jx0oy"]
+[ext_resource type="Texture2D" uid="uid://dlwhfxdhefiym" path="res://Art/characters/hongyeon/bloodlet/hongyeon_bloodlet_normal.png" id="2_s4x1a"]
+[ext_resource type="Texture2D" uid="uid://d0priurt4qm1k" path="res://Art/characters/hongyeon/bloodlet/hongyeon_bloodlet_specular.png" id="3_bgccs"]
+
+[resource]
+diffuse_texture = ExtResource("1_jx0oy")
+normal_texture = ExtResource("2_s4x1a")
+specular_texture = ExtResource("3_bgccs")

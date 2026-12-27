@@ -1,6 +1,7 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://dst3h74a34jsb"]
 
 [ext_resource type="Texture2D" uid="uid://clddq1d7jay83" path="res://Art/characters/hongyeon/idle/hongyeon_idle_emission.png" id="1_bthvb"]
+[ext_resource type="Texture2D" uid="uid://b1e17tln00jck" path="res://Art/characters/hongyeon/bloodlet/hongyeon_bloodlet_emission.png" id="2_fdwyy"]
 [ext_resource type="Texture2D" uid="uid://cnfqxk2qx0j1g" path="res://Art/characters/hongyeon/claws/hongyeon_claws_emission.png" id="2_mbvul"]
 [ext_resource type="Texture2D" uid="uid://dgoekcbq5m3g6" path="res://Art/characters/hongyeon/mark/hongyeon_mark_emission.png" id="2_mke"]
 [ext_resource type="Texture2D" uid="uid://dw2pkj6phcis8" path="res://Art/characters/hongyeon/flykick/hongyeon_flykick_emission.png" id="2_xhnmo"]
@@ -48,6 +49,42 @@ region = Rect2(0, 0, 128, 128)
 [sub_resource type="AtlasTexture" id="AtlasTexture_u2wfr"]
 atlas = ExtResource("1_bthvb")
 region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xkpke"]
+atlas = ExtResource("2_fdwyy")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2t6og"]
+atlas = ExtResource("2_fdwyy")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f726i"]
+atlas = ExtResource("2_fdwyy")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gjc47"]
+atlas = ExtResource("2_fdwyy")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fbqtg"]
+atlas = ExtResource("2_fdwyy")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xp54o"]
+atlas = ExtResource("2_fdwyy")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0q2xp"]
+atlas = ExtResource("2_fdwyy")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_57sjt"]
+atlas = ExtResource("2_fdwyy")
+region = Rect2(896, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1sdfa"]
+atlas = ExtResource("2_fdwyy")
+region = Rect2(1024, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bcur3"]
 atlas = ExtResource("2_mbvul")
@@ -436,6 +473,38 @@ animations = [{
 }],
 "loop": 0,
 "name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_xkpke")
+}, {
+"duration": 1.1,
+"texture": SubResource("AtlasTexture_2t6og")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_f726i")
+}, {
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_gjc47")
+}, {
+"duration": 1.2,
+"texture": SubResource("AtlasTexture_fbqtg")
+}, {
+"duration": 2.9,
+"texture": SubResource("AtlasTexture_xp54o")
+}, {
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_0q2xp")
+}, {
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_57sjt")
+}, {
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_1sdfa")
+}],
+"loop": 0,
+"name": &"bloodlet",
 "speed": 10.0
 }, {
 "frames": [{
