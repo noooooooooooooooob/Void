@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://ba1tbobdbl0u1"]
+
+[ext_resource type="Script" uid="uid://koo6l7luwblt" path="res://Scripts/performances/heal_orbs.gd" id="1_eo0ff"]
+[ext_resource type="Texture2D" uid="uid://dx40rd0l78yya" path="res://Art/vfx/glint_star.png" id="2_ye4ng"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_26elh"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="Curve" id="Curve_nersm"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_g4loj"]
+colors = PackedColorArray(0.7, 0.03, 0.08, 0, 1, 0.25, 0.25, 0.8)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_nwxj6"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_o7hj8"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(1, 0.6, 0.5, 0.95, 1, 0.12, 0.15, 0.55, 0.6, 0, 0.05, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_us4j8"]
+gradient = SubResource("Gradient_o7hj8")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_xnjn2"]
+blend_mode = 1
+light_mode = 1
+
+[node name="HealOrbs" type="Node2D" unique_id=2145555007]
+script = ExtResource("1_eo0ff")
+
+[node name="Orb" type="Node2D" parent="." unique_id=2011091542]
+visible = false
+
+[node name="Trail" type="Line2D" parent="Orb" unique_id=268399798]
+material = SubResource("CanvasItemMaterial_26elh")
+width = 9.0
+width_curve = SubResource("Curve_nersm")
+gradient = SubResource("Gradient_g4loj")
+
+[node name="Halo" type="Sprite2D" parent="Orb" unique_id=363614477]
+material = SubResource("CanvasItemMaterial_nwxj6")
+scale = Vector2(0.6, 0.6)
+texture = SubResource("GradientTexture2D_us4j8")
+
+[node name="Core" type="Sprite2D" parent="Orb" unique_id=407677950]
+modulate = Color(2, 2, 2, 1)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_xnjn2")
+texture = ExtResource("2_ye4ng")
