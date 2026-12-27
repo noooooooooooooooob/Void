@@ -372,3 +372,29 @@ func test_taken_percent_attacks_only():
 	before = target.hp
 	battle.apply_damage(null, target, 10, Fixture.status("bleed"), attacker)
 	assert_eq(before - target.hp, 10)
+
+
+# --- 막은 양 (에너지 쉴드 이펙트, 2026-12-28) ---
+
+func _blocked_of(block: int, damage: int) -> Array:
+	var seen := []
+	for t in [BattleTypes.Event.DAMAGE_DEALT, BattleTypes.Event.DAMAGE_TAKEN]:
+		battle.events.subscribe(t, func(e): seen.append(e.blocked))
+	target.block = block
+	battle.apply_damage(attacker, target, damage)
+	return seen
+
+func test_blocked_full():
+	assert_eq(_blocked_of(50, 30), [30, 30])
+
+func test_blocked_partial():
+	assert_eq(_blocked_of(5, 30), [5, 5])
+
+func test_blocked_none():
+	assert_eq(_blocked_of(0, 30), [0, 0])
+
+func test_undying_damage_is_not_blocked():
+	var s := Fixture.status("undying_test")
+	s.set(&"prevents_death", true)
+	target.add_status(s, 1, target)
+	assert_eq(_blocked_of(5, 9999), [5, 5], "불굴로 버틴 피해는 막은 양이 아니다")

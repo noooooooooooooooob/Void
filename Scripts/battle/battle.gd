@@ -619,10 +619,12 @@ func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = n
 	var dealt := BattleEvent.make(BattleTypes.Event.DAMAGE_DEALT, actor, target, amount, source, null, applier)
 	dealt.crit = crit
 	dealt.hp_damage = hp_damage
+	dealt.blocked = blocked
 	events.emit(dealt)
 	var taken := BattleEvent.make(BattleTypes.Event.DAMAGE_TAKEN, actor, target, amount, source, null, applier)
 	taken.crit = crit
 	taken.hp_damage = hp_damage
+	taken.blocked = blocked
 	events.emit(taken)
 
 	# 5. 사망 (죽인 유닛 = 행위자. 상태 피해면 없음)

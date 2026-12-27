@@ -1,8 +1,13 @@
 # Project Void 개발 진행 상황
 
-마지막 갱신: 2026-12-27
+마지막 갱신: 2026-12-28
 
 코드 구조 관계도 (Figma): https://www.figma.com/design/tQfd1uNHyAqbmYuwPUHkan — 카드 데이터 흐름 / 데이터 구조 / 전투 런타임, 구현됨·예정 색 구분
+
+## 에너지 쉴드 이펙트 (2026-12-28)
+
+- 쉴드를 얻으면 빛나는 파란 외곽선의 육각 무늬 막이 발밑부터 켜졌다 흩어지고(0.8초), 쉴드가 피해를 막으면 맞은 쪽만 또렷한 막이 비친다(0.25초). 모든 유닛·카드 공통. [설계](superpowers/specs/2026-12-28-energy-shield-effect-design.md)
+- 막이 끝날 때까지 다음 카드·차례 끝내기·적 행동이 기다린다. 길이는 `Scenes/performances/shield_effect.tscn` 인스펙터에서 고친다.
 
 ## 홍연 하품 연출: 이불 덮고 낮잠 (2026-12-27)
 

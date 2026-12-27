@@ -49,6 +49,24 @@ func hit_targets() -> Array[BattleUnit]:
 	return out
 
 
+## 이 단계에서 방어도가 피해를 조금이라도 막은 유닛들 (중복 없음, 에너지 쉴드 이펙트용)
+func blocked_units() -> Array[BattleUnit]:
+	var out: Array[BattleUnit] = []
+	for e in events:
+		if e.type == BattleTypes.Event.DAMAGE_TAKEN and e.blocked > 0 and not out.has(e.target):
+			out.append(e.target)
+	return out
+
+
+## 이 단계에서 방어도를 얻은 유닛들 (중복 없음, 에너지 쉴드 이펙트용)
+func block_gained_units() -> Array[BattleUnit]:
+	var out: Array[BattleUnit] = []
+	for e in events:
+		if e.type == BattleTypes.Event.BLOCK_GAINED and e.target and not out.has(e.target):
+			out.append(e.target)
+	return out
+
+
 ## 이 단계에서 쓰러진 유닛들 (UNIT_DIED 순서)
 func killed() -> Array[BattleUnit]:
 	var out: Array[BattleUnit] = []

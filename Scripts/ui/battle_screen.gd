@@ -109,6 +109,9 @@ extends Control
 @export var squash := Vector2(1.15, 0.85)
 ## 찌그러진 그림이 원래 크기로 돌아오는 시간 (초). 카드 연출 씬의 squash_return 이 0 이상이면 그것
 @export var squash_return := 0.25
+## 에너지 쉴드 이펙트 씬 (루트 ShieldEffect, 2026-12-28). 쉴드를 얻을 때와 쉴드가 피해를 막을 때 띄우고,
+## 끝날 때까지 다음 행동을 막는다. 비우면 둘 다 없음
+@export var shield_effect: PackedScene
 
 @export_group("숫자 색")  # i18n-ignore (인스펙터 묶음 이름)
 ## 피해 숫자 색 (부호 없이 색으로 구분)
@@ -256,6 +259,8 @@ const HAND_GAP := 8.0               # 손패 카드 사이 간격 (px, 넘치면
 ## 묘지로 날아가는 중인 카드 노드 → 그 카드의 주인 (도착하면 빠짐 — 묘지 장수는 도착한 것만 센다)
 var _to_pile := {}
 var _zoom_tween: Tween  # 지금 돌아오는 중인 줌 펀치 (줌이 겹치면 앞의 것을 멈추려고 기억)
+var _shields := {}  # 지금 떠 있는 에너지 쉴드 (BattleUnit → ShieldEffect)
+var _hit_step: PerformanceStep  # hit 키가 나온 단계 (막는 쉴드를 결과 때 또 띄우지 않게)
 var _impact_saved: Array = []  # 임팩트 프레임 동안 바꾼 값: [노드, 속성 이름, 원래 값] — 끝나면 되돌림
 var _impact_gen := 0  # 임팩트 번호 — 겹치면 마지막 임팩트가 끝날 때만 되돌림
 var _cam_perf: CardPerformance  # 마지막으로 카메라를 따라간 연출
@@ -657,6 +662,13 @@ var _turn_pointer: Label
 
 func _start(s: BattleSession) -> void:
 	_enemy_timer.stop()
+	# 지난 전투의 쉴드와 그 기다림을 버린다
+	for fx in _shields.values():
+		if is_instance_valid(fx):
+			fx.queue_free()
+	_shields.clear()
+	_hit_step = null
+	_queue.drop_holds()
 	session = s
 	session.battle.strike_evaded.connect(_dodge_notice)
 	if _stage_mode and StageRun.expedition:
@@ -719,7 +731,8 @@ func _start(s: BattleSession) -> void:
 	session.finished.connect(_on_finished)
 	session.start()
 	_flush()
-	refresh()
+	# 시작하자마자 쉴드를 얻으면(철벽 결정) 막을 기다리는 중이지만, 화면이 비어 보이지 않게 한 번 그린다
+	_redraw()
 
 
 ## 격자 칸·유닛 박스·상태 줄을 데이터 크기만큼 새로 깐다.
@@ -844,12 +857,19 @@ func _on_step_results(step: PerformanceStep) -> void:
 					"protagonist": StageRun.sound.play("rush",-13.,1.3)
 		# 판정과 상태 갱신은 즉시 처리하고, 타격 표시만 무기가 닿는 장에 맞춘다.
 		if not has_perf and token and step.card.animation == &"attack":
-			token.on_attack_contact(_show_card_impact.bind(step, false))
+			# 무기가 닿을 때 막는 쉴드가 뜨므로, 그 사이에 다음 카드를 못 쓰게 미리 잡아 둔다
+			var wait := _queue.hold() if shield_effect and not step.blocked_units().is_empty() else 0
+			token.on_attack_contact(func():
+				_show_card_impact(step, false)
+				if wait:
+					_queue.release(wait))
 		else:
 			_show_card_impact(step, has_perf)
 		# 연출이 있는 카드만: 쓰러뜨림·치명타는 결과가 보이는 순간 한 번 더 강조 (설계 5-1 의 6·7)
 		if has_perf:
 			_emphasize(step)
+	else:
+		_show_block_shields(step)
 	# 2. 나머지 이벤트: 숫자·기록 (카드의 피해 숫자는 위에서 합쳐 띄웠으므로 기록만)
 	for e in step.events:
 		_show_event(e, not is_card)
@@ -862,10 +882,15 @@ func _on_step_results(step: PerformanceStep) -> void:
 		_place_token(t, u.side, step.state[u].cell)
 		if _rows.has(u):
 			_rows[u].show_state(step.state[u])
+	# 4. 얻은 쉴드의 막 (자리를 옮긴 뒤의 유닛 위에)
+	_show_gain_shields(step)
 
 
 func _show_card_impact(step: PerformanceStep, has_perf: bool) -> void:
 	var totals := step.damage_totals()
+	# 막는 쉴드는 hit 키마다 뜬다. hit 키가 없던 카드는 여기서
+	if _hit_step != step:
+		_show_block_shields(step)
 	if not has_perf:
 		# 연출 씬이 없으면 hit 키도 없으므로, 피해를 받은 유닛의 맞는 동작을 여기서 튼다 (2026-11-25).
 		# 쓴 유닛 자신은 빼서 공격 동작을 끊지 않는다
@@ -936,6 +961,8 @@ func _on_hit(step: PerformanceStep, perf: CardPerformance) -> void:
 			_fx_layer.add_child(e)
 			if e is Node2D or e is Control:
 				e.global_position = t.sprite_center()  # 캐릭터 그림 가운데 (2026-12-09)
+	_hit_step = step
+	_show_block_shields(step)
 	# 2. 화면 전체 흔들림 (공격 방향으로 밀렸다 되튐)
 	var dir := hit_direction(step)
 	_shake_screen(screen, s_time, dir)
@@ -1185,6 +1212,57 @@ func _emphasize(step: PerformanceStep) -> void:
 			_hitstop(perf, step.hit_targets(), stop * crit_hitstop_boost, slow, freeze * crit_hitstop_boost)
 
 
+## 이 단계에서 쉴드를 얻은 유닛마다 막이 켜진다 (여러 번 얻어도 한 번)
+func _show_gain_shields(step: PerformanceStep) -> void:
+	for u in step.block_gained_units():
+		var fx := _spawn_shield(u)
+		if fx:
+			fx.play_gain(_shield_size(u))
+
+
+## 이 단계에서 쉴드가 피해를 막은 유닛마다 맞은 쪽 막이 비친다
+func _show_block_shields(step: PerformanceStep) -> void:
+	for u in step.blocked_units():
+		var fx := _spawn_shield(u)
+		if fx:
+			fx.play_block(_shield_size(u), _shield_side(step.actor, u))
+
+
+# 유닛 그림 가운데에 쉴드 이펙트를 띄우고, 지워질 때까지 대기열을 잡아 둔다. 떠 있던 막은 새것으로 바꾼다
+func _spawn_shield(u: BattleUnit) -> ShieldEffect:
+	var t: UnitToken = _tokens.get(u)
+	if shield_effect == null or t == null or not t.is_inside_tree():
+		return null
+	var fx: ShieldEffect = shield_effect.instantiate()
+	_fx_layer.add_child(fx)
+	fx.global_position = t.body_rect().get_center()
+	_queue.hold_until_freed(fx)
+	var old = _shields.get(u)
+	if is_instance_valid(old):
+		old.queue_free()
+	_shields[u] = fx
+	# 임팩트 프레임 중에 뜨면 같이 숨겼다가 끝날 때 보인다
+	if _impact_back.visible:
+		_impact_saved.append([fx, &"modulate", fx.modulate])
+		fx.modulate = Color.TRANSPARENT
+	return fx
+
+
+# 유닛 그림 크기 (이펙트 층 좌표 px)
+func _shield_size(u: BattleUnit) -> Vector2:
+	return _tokens[u].body_rect().size / _fx_layer.get_global_transform().get_scale().abs()
+
+
+# 맞은 쪽 (1 오른쪽, −1 왼쪽) = 때린 유닛이 있는 쪽. 때린 유닛이 없거나(출혈 등) 자신이면 상대 진영 쪽
+func _shield_side(actor: BattleUnit, u: BattleUnit) -> float:
+	var from: UnitToken = _tokens.get(actor)
+	if from and actor != u:
+		var dx: float = from.get_global_rect().get_center().x - _tokens[u].get_global_rect().get_center().x
+		if absf(dx) > 1.0:
+			return signf(dx)
+	return 1.0 if u.side == BattleTypes.Side.ALLY else -1.0
+
+
 ## 이벤트 하나를 떠오르는 숫자·전투 기록·라운드 번호로 보여 준다. pop_damage 가 false 면 피해 숫자는 안 띄운다.
 func _show_event(e: BattleEvent, pop_damage: bool) -> void:
 	var E := BattleTypes.Event
@@ -1397,6 +1475,10 @@ func _on_result_button() -> void:
 func refresh() -> void:
 	if session == null or _queue.is_busy():
 		return
+	_redraw()
+
+
+func _redraw() -> void:
 	_update_instinct_pick()
 	var bt := session.battle
 	var hero := session.active

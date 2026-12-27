@@ -65,6 +65,7 @@ func test_restart_rebuilds_local_visuals_without_editing_the_request():
 
 func test_the_preview_can_play_a_card():
 	var screen := _garden()
+	screen.shield_effect = null  # 적 차례를 막 연출을 기다리지 않고 바로 이어서 진행한다
 	for i in 8:
 		if not screen.session.is_enemy_turn():
 			break

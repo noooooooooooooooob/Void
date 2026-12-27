@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bvhyciklu7k4t"]
+
+[ext_resource type="Script" uid="uid://dnvqyutjo7muc" path="res://Scripts/performances/shield_effect.gd" id="1_2hek3"]
+[ext_resource type="Shader" uid="uid://cmka5b888b35l" path="res://Scripts/performances/shield_effect.gdshader" id="2_xn0xq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q6w2o"]
+resource_local_to_scene = true
+shader = ExtResource("2_xn0xq")
+shader_parameter/progress = null
+shader_parameter/blocking = null
+shader_parameter/side = null
+shader_parameter/grid = null
+shader_parameter/radius = null
+shader_parameter/hex_size = null
+shader_parameter/gain_fill = null
+shader_parameter/gain_line = null
+shader_parameter/gain_flash = null
+shader_parameter/block_fill = null
+shader_parameter/block_falloff = null
+shader_parameter/mid_color = null
+shader_parameter/lite_color = null
+
+[node name="ShieldEffect" type="Node2D" unique_id=1373609042 groups=["impact_hidden"]]
+script = ExtResource("1_2hek3")
+
+[node name="Panel" type="ColorRect" parent="." unique_id=1773661854]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_q6w2o")
+offset_left = -84.0
+offset_top = -112.0
+offset_right = 84.0
+offset_bottom = 112.0
+mouse_filter = 2

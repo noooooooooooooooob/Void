@@ -41,6 +41,8 @@ var stage_frame_size := 0.0
 @onready var _base_scale := _sprite.scale    # 씬에 정한 기본 그림 크기 (battle_scale 1 일 때)
 var _highlight := false
 var _pending_impact := Callable()
+var _used_frames: SpriteFrames  # _used 를 잰 그림 묶음
+var _used := Rect2()            # 그 그림에서 투명하지 않은 부분 (그림 px)
 ## 예고 아이콘을 고치는 중인지. 호버 중인 아이콘을 지우면 Godot 이 그 자리에서 mouse_exited 를 보내고,
 ## 전투 화면이 다시 그리며 이 함수로 돌아온다 — 그때는 건너뛴다 (지우는 중 remove_child 가 실패해 무한 반복했음, 2026-12-08)
 var _refreshing_intents := false
@@ -99,10 +101,54 @@ func sprite_center() -> Vector2:
 static func center_of(s: Node2D) -> Vector2:
 	var off: Vector2 = s.get(&"offset") if &"offset" in s else Vector2.ZERO
 	off = s.get_meta(&"_kb_home", off)
-	var pos := Shaker.origin(s)
-	var local := Transform2D(s.rotation, s.get_meta(&"_sq_home", s.scale), s.skew, pos) * off
+	return _home_transform(s) * off
+
+
+# 피격 반응(흔들림·찌그러짐)을 뺀 그림의 원래 전역 변환
+static func _home_transform(s: Node2D) -> Transform2D:
+	var local := Transform2D(s.rotation, s.get_meta(&"_sq_home", s.scale), s.skew, Shaker.origin(s))
 	var parent := s.get_parent() as CanvasItem
 	return parent.get_global_transform() * local if parent else local
+
+
+## 캐릭터 그림에서 빈 곳을 뺀 전역 사각형 (에너지 쉴드 크기용, 2026-12-28). idle 첫 장 기준이라 동작이 바뀌어도 같다.
+## 그림이 없으면 박스 전체
+func body_rect() -> Rect2:
+	var frames := _sprite.sprite_frames
+	var anim := &"idle" if frames and frames.has_animation(&"idle") else _sprite.animation
+	if frames == null or not frames.has_animation(anim) or frames.get_frame_count(anim) == 0:
+		return get_global_rect()
+	var tex := frames.get_frame_texture(anim, 0)
+	if tex == null:
+		return get_global_rect()
+	# 그림을 읽는 일은 느리므로 그림 묶음이 바뀔 때만 다시 잰다
+	if _used_frames != frames:
+		_used_frames = frames
+		_used = _used_rect(tex)
+	var used := _used
+	if _sprite.flip_h:
+		used.position.x = tex.get_width() - used.end.x
+	used.position += _sprite.get_meta(&"_kb_home", _sprite.offset) - tex.get_size() / 2.0
+	return _home_transform(_sprite) * used
+
+
+# 그림에서 투명하지 않은 부분. 읽을 수 없으면 그림 전체
+static func _used_rect(tex: Texture2D) -> Rect2:
+	var region := Rect2(Vector2.ZERO, tex.get_size())
+	var source := tex
+	if tex is AtlasTexture and tex.atlas:
+		source = tex.atlas
+		region = tex.region
+	# 조명용 묶음(CanvasTexture)은 기본 그림을 본다
+	if source is CanvasTexture:
+		source = source.diffuse_texture
+	var img := source.get_image() if source else null
+	if img == null or img.is_empty():
+		return Rect2(Vector2.ZERO, tex.get_size())
+	if img.is_compressed():
+		img.decompress()
+	var used := img.get_region(Rect2i(region)).get_used_rect()
+	return Rect2(used) if used.has_area() else Rect2(Vector2.ZERO, tex.get_size())
 
 
 ## 대상 후보로 강조할지

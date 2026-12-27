@@ -32,6 +32,7 @@ func _test_screen(weather: WeatherData) -> BattleScreen:
 func _open(data: BattleData, weather: WeatherData) -> BattleScreen:
 	var s: BattleScreen = load(SCREEN).instantiate()
 	s.enemy_delay = 0.0
+	s.shield_effect = null  # 쉴드 막이 끝나길 기다리지 않고 바로 결과를 본다 (쉴드는 test_battle_screen_shield.gd)
 	if data:
 		s.battle_data = data
 	s.test_weather = weather

@@ -23,6 +23,7 @@ func after_each():
 func _screen() -> BattleScreen:
 	var s: BattleScreen = load(SCREEN).instantiate()
 	s.enemy_delay = 0.0
+	s.shield_effect = null  # 쉴드 막이 끝나길 기다리지 않고 바로 결과를 본다 (쉴드는 test_battle_screen_shield.gd)
 	add_child_autofree(s)
 	return s
 
@@ -164,6 +165,7 @@ func _screen_with_pool(chance: float, n_cards := 0) -> BattleScreen:
 		ResourceSaver.save(c, card_dir.path_join("c%d.tres" % i))
 	var s: BattleScreen = load(SCREEN).instantiate()
 	s.enemy_delay = 0.0
+	s.shield_effect = null  # 쉴드 막이 끝나길 기다리지 않고 바로 결과를 본다 (쉴드는 test_battle_screen_shield.gd)
 	s.item_drop_chance = chance
 	s.drop_pool_dir = _tmp_dir
 	s.card_pool_dir = card_dir
