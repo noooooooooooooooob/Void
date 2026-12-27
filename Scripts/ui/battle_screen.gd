@@ -898,6 +898,8 @@ func _show_card_impact(step: PerformanceStep, has_perf: bool) -> void:
 ## 숫자는 띄우지 않는다 (결과는 show_results 때). 카드 연출 씬에 값이 있으면 공통값 대신 그것을 쓴다.
 func _on_hit(step: PerformanceStep, perf: CardPerformance) -> void:
 	var fx: PackedScene = perf.hit_effect if perf.hit_effect else hit_effect
+	if perf.no_hit_effect:
+		fx = null
 	var snd: AudioStream = perf.hit_sound if perf.hit_sound else hit_sound
 	var screen := perf.hit_shake if perf.hit_shake >= 0.0 else hit_shake
 	var stop := perf.hitstop_time if perf.hitstop_time >= 0.0 else hitstop_time

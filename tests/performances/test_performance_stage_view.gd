@@ -852,11 +852,28 @@ func test_playing_through_hit_spawns_burst_at_enemy():
 		assert_almost_eq(bursts[0].get_node("Sparks").direction, dir, Vector2(0.001, 0.001))
 	vs[0].release_slowmo()
 
+func test_no_hit_effect_spawns_no_burst():
+	var vs := _with_source()
+	vs[1].set(&"no_hit_effect", true)
+	_play_across(vs[0], vs[1], HIT - 0.02, HIT + 0.01)
+	assert_eq(vs[0].world().get_children().filter(func(c): return c is HitBurst).size(), 0)
+	vs[0].release_slowmo()
+
 func test_scrubbing_through_hit_spawns_no_burst():
 	var vs := _with_source()
 	vs[1].set(&"hit_effect", load("res://Scenes/performances/hit_burst.tscn"))
 	_scrub(vs[0], vs[1], HIT + 0.05)
 	assert_eq(vs[0].world().get_children().filter(func(c): return c is HitBurst).size(), 0)
+
+# 피 튀기기 (BloodBurst, 2026-12-27): 무작위 파티클이라 ▶ 로 puff 키를 지날 때만, 막대를 끌 때는 없음
+func test_playing_through_blood_key_bursts_once():
+	var v := _view()
+	var src := _puff_source(v, "res://Scenes/performances/blood_burst.tscn")
+	var bloods := func(): return v.world().find_children("*", "BloodBurst", true, false).filter(func(c): return c.get_children().any(func(p): return p.emitting))
+	_scrub(v, src, 0.25)
+	assert_eq(bloods.call().size(), 0, "막대 끌기")
+	_play_across(v, src, 0.15, 0.21)
+	assert_eq(bloods.call().size(), 1)
 
 # 그림 s 의 원래 자리 가운데 (창의 World 좌표 — 피격 반응의 넉백·흔들림은 뺌)
 func _sprite_center_in_world(v: PerformanceStageView, s: AnimatedSprite2D) -> Vector2:

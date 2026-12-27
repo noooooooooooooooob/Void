@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://cnrnll1tvbmxg"]
+
+[ext_resource type="Script" uid="uid://bfn1yyrbbiejh" path="res://Scripts/performances/blood_burst.gd" id="1_a7fw1"]
+[ext_resource type="Texture2D" uid="uid://b572q415nfbgn" path="res://Art/vfx/blood_jet.png" id="2_t0i4f"]
+[ext_resource type="Texture2D" uid="uid://jtmlqqcjxjnu" path="res://Art/vfx/blood_drop.png" id="3_qsm7u"]
+
+[sub_resource type="Curve" id="Curve_a7fw1"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.55, 0.85), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_t0i4f"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.8, 0.8, 0.8, 1, 0.35, 0.35, 0.35, 1)
+
+[node name="BloodBurst" type="Node2D" unique_id=239648513]
+script = ExtResource("1_a7fw1")
+
+[node name="Jets" type="CPUParticles2D" parent="." unique_id=1054289128]
+texture_filter = 1
+emitting = false
+amount = 17
+texture = ExtResource("2_t0i4f")
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.9
+lifetime_randomness = 0.35
+local_coords = true
+emission_shape = 4
+emission_points = PackedVector2Array(-25.857782, 33.09645, -20.686226, 26.477161, -15.514669, 19.85787, -10.343113, 13.238581, -5.1715565, 6.6192904, 0, 0, 5.1715565, -6.6192904, 10.343113, -13.238581, 15.514669, -19.85787, 20.686226, -26.477161, 25.857782, -33.09645, 26.422958, 21.396896, 21.138367, 17.117517, 15.853775, 12.838138, 10.569183, 8.558759, 5.2845917, 4.2793794, 0, 0, -5.2845917, -4.2793794, -10.569183, -8.558759, -15.853775, -12.838138, -21.138367, -17.117517, -26.422958, -21.396896)
+emission_colors = PackedColorArray()
+particle_flag_align_y = true
+direction = Vector2(-1, -0.4)
+spread = 70.0
+gravity = Vector2(0, 900)
+initial_velocity_min = 160.0
+initial_velocity_max = 600.0
+damping_min = 900.0
+damping_max = 1300.0
+scale_amount_min = 0.7
+scale_amount_max = 1.6
+scale_amount_curve = SubResource("Curve_a7fw1")
+color_ramp = SubResource("Gradient_t0i4f")
+
+[node name="Drops" type="CPUParticles2D" parent="." unique_id=2094605170]
+texture_filter = 1
+emitting = false
+amount = 16
+texture = ExtResource("3_qsm7u")
+lifetime = 0.65
+one_shot = true
+explosiveness = 0.9
+lifetime_randomness = 0.35
+local_coords = true
+emission_shape = 4
+emission_points = PackedVector2Array(-25.857782, 33.09645, -20.686226, 26.477161, -15.514669, 19.85787, -10.343113, 13.238581, -5.1715565, 6.6192904, 0, 0, 5.1715565, -6.6192904, 10.343113, -13.238581, 15.514669, -19.85787, 20.686226, -26.477161, 25.857782, -33.09645, 26.422958, 21.396896, 21.138367, 17.117517, 15.853775, 12.838138, 10.569183, 8.558759, 5.2845917, 4.2793794, 0, 0, -5.2845917, -4.2793794, -10.569183, -8.558759, -15.853775, -12.838138, -21.138367, -17.117517, -26.422958, -21.396896)
+emission_colors = PackedColorArray()
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 900)
+initial_velocity_min = 90.0
+initial_velocity_max = 330.0
+damping_min = 200.0
+damping_max = 400.0
+scale_amount_min = 0.5
+scale_amount_max = 1.3
+scale_amount_curve = SubResource("Curve_a7fw1")
+color_ramp = SubResource("Gradient_t0i4f")

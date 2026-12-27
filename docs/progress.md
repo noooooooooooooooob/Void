@@ -4,6 +4,13 @@
 
 코드 구조 관계도 (Figma): https://www.figma.com/design/tQfd1uNHyAqbmYuwPUHkan — 카드 데이터 흐름 / 데이터 구조 / 전투 런타임, 구현됨·예정 색 구분
 
+## 덧난 상처: X자 흉터와 피 파티클 (2026-12-27)
+
+- 할퀴기 이펙트를 빌려 쓰던 것을 전용으로 바꿨다: 손을 뻗고 멈춘 동안 대상 몸에 X자 흉터가 달아오르고(`scar_burst.tscn`), 움켜쥐는 순간 터지며 피가 홍연 쪽으로 튄다(`blood_burst.tscn`, Godot 파티클이라 매번 다르게 튐). 강화 3종도 같다.
+- 주먹에도 이펙트가 있다(`hongyeon/fist_clench.tscn`): 붉은 기운이 빨려 들다가 쥐는 순간 번쩍인다. 이 연출에서는 공통 피격 이펙트(흰 고리·불똥)를 끈다(`CardPerformance.no_hit_effect`).
+- 터지는 순간 X자와 주먹이 반짝인다(`glint_burst.tscn`: 붉은 빛무리 + 십자별). 그림의 밝은 픽셀은 HDR 로 올려 산 신사에서는 빛이 번진다(다른 배경에는 빛 번짐이 없음).
+- 피의 양·속도·방향은 `blood_burst.tscn` 의 Jets·Drops 인스펙터에서 고친다. 번지는 상처도 이펙트는 고른 대상에만 나온다.
+
 ## 연출 폴더 정리 (2026-12-27)
 
 - 유닛 전용 카드 연출 씬을 유닛 폴더로 옮겼다: `Scenes/performances/hongyeon/`(4개), `Scenes/performances/bram_welburn/`(돌주먹). 연기·번짐·적중 같은 공용 부품은 `Scenes/performances/` 바로 아래 그대로.
@@ -11,7 +18,7 @@
 ## 홍연 덧난 상처 연출 (2026-12-27)
 
 - 덧난 상처와 강화 3종(곪은 상처·번지는 상처·딱지)이 전용 연출 `Scenes/performances/hongyeon/hongyeon_wound.tscn` 을 쓴다. 표식처럼 뒤로 돌아 손을 펴 뻗고 멈춤 → 0.54초 움켜쥐며 타격·결과 → 주먹을 당김 → 1.17초 idle.
-- 피 이펙트는 할퀴기 적중(`claw_hit`)을 좌우로 뒤집어 쓴다. 번지는 상처도 이펙트와 맞는 반응은 고른 대상에만 나온다.
+- 피 이펙트는 위 "X자 흉터와 피 파티클"로 바꿨다. 번지는 상처도 맞는 반응은 고른 대상에만 나온다.
 - 그림은 64px 원본을 2배로 키운 8장(`Art/characters/hongyeon/wound/`, 기본·노말·스페큘러·발광). 원본은 Aseprite `hongyeon_wound`.
 
 ## 카드에 결과값 보이기 (2026-12-27)

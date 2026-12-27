@@ -39,6 +39,8 @@ const PERFORM := &"perform"
 @export var return_time := -1.0
 ## 피격 이펙트 씬 (한 번 재생하고 스스로 지워지는 씬). 비우면 공통값
 @export var hit_effect: PackedScene
+## 켜면 피격 이펙트(공통 흰 고리·불똥 포함)를 띄우지 않는다. 대상 자리에 전용 이펙트가 있는 연출용
+@export var no_hit_effect := false
 ## 피격 효과음. 비우면 공통값
 @export var hit_sound: AudioStream
 ## hit 때 화면 흔들림 세기 (픽셀). 0 미만이면 공통값
