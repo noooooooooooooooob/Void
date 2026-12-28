@@ -1,5 +1,5 @@
 // 바닥에 차오르는 핏물 (BloodRain 의 Pool). 640×360 픽셀 격자. 바닥 원근에 맞춘 얼룩 무늬에서 level 보다 높은 곳만 핏물이다.
-// 방울이 떨어진 자리(spots)에는 그 순간 핏자국이 생긴다. 값은 BloodRain 스크립트가 넣는다.
+// 방울이 떨어진 자리(spots)에는 그 순간 핏자국이 생겨 0.6초 동안 번진다 (다시 줄지 않는다). 값은 BloodRain 스크립트가 넣는다.
 shader_type canvas_item;
 render_mode unshaded;
 
@@ -44,7 +44,8 @@ void fragment() {
 	float rough = (noise(p * 0.18) - 0.5) * 9.0;
 	for (int i = 0; i < spot_count; i++) {
 		vec2 d = (p - spots[i].xy) * vec2(1.0, 2.6);
-		pool = pool || (time > spots[i].z && length(d) + rough < spots[i].w);
+		float grown = spots[i].w * mix(0.4, 1.0, smoothstep(0.0, 0.6, time - spots[i].z));
+		pool = pool || (time > spots[i].z && length(d) + rough < grown);
 	}
 	if (!pool) {
 		discard;

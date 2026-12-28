@@ -66,3 +66,34 @@ func test_clear_stay():
 	await _play(true)
 	q.clear_stay()
 	assert_eq(_left().size(), 0)
+
+# 대상이 떨어져 있어도 (자리 맞추기가 걸려도) 남은 노드가 끝나는 순간 옆으로 튀지 않는다
+func test_stay_node_does_not_jump_when_staged():
+	var p: CardPerformance = _scene(true).instantiate()
+	var home := Marker2D.new()
+	home.name = "Home"
+	p.add_child(home)
+	var target := Marker2D.new()
+	target.name = "Target"
+	target.position = Vector2(260, 0)
+	p.add_child(target)
+	var lib := AnimationLibrary.new()
+	var anim := Animation.new()
+	anim.length = 0.05
+	lib.add_animation(&"perform", anim)
+	p.get_node("AnimationPlayer").add_animation_library(&"", lib)
+	for n in [home, target]:
+		n.owner = p
+	var ps := PackedScene.new()
+	ps.pack(p)
+	p.free()
+	var step := PerformanceStep.new()
+	step.kind = PerformanceStep.Kind.CARD
+	step.card = CardData.new()
+	step.card.performance = ps
+	q.push([step] as Array[PerformanceStep])
+	var perf := q.current_performance()
+	perf.position = Vector2(850, 700)
+	perf.set_stage(Vector2.ZERO, Vector2(211, 0))
+	await wait_for_signal(q.drained, 2.0)
+	assert_eq(_left()[0].global_position, Vector2(880, 740))

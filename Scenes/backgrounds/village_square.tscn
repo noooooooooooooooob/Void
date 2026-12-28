@@ -44,4 +44,4 @@ cell_gap = 0.06
 [node name="FloorArea" type="Polygon2D" parent="." unique_id=195522504 groups=["floor_area"]]
 visible = false
 color = Color(1, 0, 0, 0.35)
-polygon = PackedVector2Array(0, 622, 1920, 622, 1920, 630, 1920, 1080, 0, 1080, 0, 630)
+polygon = PackedVector2Array(0, 632, 1920, 632, 1920, 1080, 0, 1080)

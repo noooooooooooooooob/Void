@@ -16,6 +16,12 @@ const FLOOR_GROUP := &"floor_area"
 const DOT := 3.0
 ## 바닥이 납작해 보이는 비율 (가로 ÷ 세로)
 const FLAT := 2.6
+## 처음 떨어지는 큰 방울 수. 큰 물결이 일고 웅덩이로 번져 남는다
+const BIG_DROPS := 9
+## 큰 방울(첫 방울 다음 8개)이 떨어지는 칸: 바닥 너비를 8칸으로 나눈 순서. 왼쪽·오른쪽을 오가며 빠짐없이 덮는다
+const BIG_SLOTS: Array[int] = [0, 5, 2, 7, 1, 4, 6, 3]
+## 배경 그림의 기준 화면. 바닥이 이 끝에 닿아 있으면 화면이 더 넓거나 높을 때 이어서 그린다
+const SCREEN := Vector2(1920, 1080)
 const DARK := Color8(128, 12, 32)
 const DEEP := Color8(206, 24, 48)
 const RED := Color8(255, 60, 74)
@@ -49,6 +55,7 @@ const LIGHT := Color8(255, 226, 214)
 @export_range(0.0, 1.0) var shade := 0.45
 
 var _floor := PackedVector2Array()  # 바닥 모양 (이 노드 기준). 처음 쓸 때 구한다
+var _wide := PackedVector2Array()   # 화면 밖까지 넓힌 바닥 모양 (핏물을 그릴 자리)
 var _drops := PackedVector3Array()  # 방울: x, y (이 노드 기준), z = 떨어지는 시각
 var _lingering := false
 
@@ -89,15 +96,46 @@ func floor_polygon() -> PackedVector2Array:
 	if _floor.is_empty():
 		var area := get_tree().get_first_node_in_group(FLOOR_GROUP) as Polygon2D if is_inside_tree() else null
 		if area:
-			_floor = global_transform.affine_inverse() * (area.global_transform * area.polygon)
+			var to_here := global_transform.affine_inverse() * area.global_transform
+			_floor = to_here * area.polygon
+			_wide = to_here * _widen(area.polygon)
 		else:
 			_floor = PackedVector2Array([Vector2(-2000, -200), Vector2(2000, -200), Vector2(2000, 900), Vector2(-2000, 900)])
+			_wide = _floor
 	return _floor
+
+
+# 기준 화면 끝(왼쪽·오른쪽·아래)에 닿은 바닥을 그 바깥으로 1000px 잇는다. 닿은 만큼만 이어서,
+# 위쪽 비스듬한 모서리나 앞쪽 구석에서 빼 둔 자리(바위·통)는 비워 둔다
+func _widen(area: PackedVector2Array) -> PackedVector2Array:
+	# 1. 화면 끝마다 바닥이 닿은 구간 (x = 시작, y = 끝)
+	var left := Vector2(INF, -INF)
+	var right := Vector2(INF, -INF)
+	var low := Vector2(INF, -INF)
+	for p in area:
+		if p.x <= 0.0:
+			left = Vector2(minf(left.x, p.y), maxf(left.y, p.y))
+		if p.x >= SCREEN.x:
+			right = Vector2(minf(right.x, p.y), maxf(right.y, p.y))
+		if p.y >= SCREEN.y:
+			low = Vector2(minf(low.x, p.x), maxf(low.y, p.x))
+	# 2. 아래 구석까지 바닥이면 구석 바깥도 채운다
+	if left.y >= SCREEN.y:
+		left.y += 1000.0
+	if right.y >= SCREEN.y:
+		right.y += 1000.0
+	# 3. 닿은 구간을 바깥으로 이어 붙인다 (1px 겹쳐서 하나로 합쳐지게)
+	var out := area
+	for r: Rect2 in [Rect2(-1000, left.x, 1001, left.y - left.x), Rect2(SCREEN.x - 1.0, right.x, 1001, right.y - right.x), Rect2(low.x, SCREEN.y - 1.0, low.y - low.x, 1001)]:
+		if r.size.x > 0.0 and r.size.y > 0.0:
+			out = Geometry2D.merge_polygons(out, PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]))[0]
+	return out
 
 
 ## 바닥과 방울 자리를 다시 구한다 (자리가 바뀌었을 때)
 func reset_floor() -> void:
 	_floor.clear()
+	_wide.clear()
 	_drops.clear()
 
 
@@ -115,12 +153,18 @@ func drops() -> PackedVector3Array:
 	while t < pour_time - 0.1 and _drops.size() < 40:
 		t += gap * rng.randf_range(0.75, 1.25)
 		gap = maxf(0.02, gap * 0.8)
-		# 앞의 방울과 멀리 떨어진 자리를 고른다. 아래쪽은 손패에 가려서 뺀다
+		# 큰 방울은 칸마다 하나씩, 나머지는 앞의 방울과 떨어진 자리를 고른다. 아래쪽은 손패에 가려서 뺀다
 		var at := Vector2.ZERO
-		var far := 210.0 if _drops.size() < 8 else 75.0
+		var from := box.position.x + 100.0
+		var to := box.end.x - 100.0
+		var big := _drops.size() < BIG_DROPS
+		if big:
+			var slot := (to - from) / BIG_SLOTS.size()
+			from += slot * BIG_SLOTS[_drops.size() - 1]
+			to = from + slot
 		for _try in 99:
-			at = Vector2(rng.randf_range(box.position.x + 100.0, box.end.x - 100.0), rng.randf_range(box.position.y + 30.0, box.position.y + box.size.y * 0.72))
-			if Geometry2D.is_point_in_polygon(at, area) and absf(at.x - _drops[-1].x) > far:
+			at = Vector2(rng.randf_range(from, to), rng.randf_range(box.position.y + 30.0, box.position.y + box.size.y * 0.72))
+			if Geometry2D.is_point_in_polygon(at, area) and (big or absf(at.x - _drops[-1].x) > 75.0):
 				break
 		_drops.append(Vector3(at.x, at.y, t))
 	return _drops
@@ -163,13 +207,14 @@ func _apply_floor() -> void:
 	var origin := position + (get_parent() as Node2D).position if get_parent() is Node2D else position
 	var box := _box(area)
 	var top := (box.position.y + origin.y) / DOT
-	if $Pool.polygon != area:
-		$Pool.polygon = area
+	if $Pool.polygon != _wide:
+		$Pool.polygon = _wide
 		var spots := PackedVector4Array()
 		var rng := RandomNumberGenerator.new()
 		rng.seed = 5
 		for d in drops():
-			spots.append(Vector4((d.x + origin.x) / DOT, (d.y + origin.y) / DOT, d.z, 7.0 + 5.0 * rng.randf()))
+			var size := 16.0 + 8.0 * rng.randf() if spots.size() < BIG_DROPS else 7.0 + 5.0 * rng.randf()
+			spots.append(Vector4((d.x + origin.x) / DOT, (d.y + origin.y) / DOT, d.z, size))
 		$Pool.material.set_shader_parameter(&"spot_count", spots.size())
 		spots.resize(40)
 		$Pool.material.set_shader_parameter(&"spots", spots)
@@ -198,13 +243,13 @@ func _draw_drops() -> void:
 		if u > -0.17 and u < 0.0:
 			var y := lerpf(at.y - 1100.0, at.y, pow((u + 0.17) / 0.17, 1.3))
 			_bar(Vector2(at.x, y - 39.0), 1, 13, RED)
-			_bar(Vector2(at.x, y - 12.0), 2 if i < 9 else 1, 4, LIGHT)
+			_bar(Vector2(at.x, y - 12.0), 2 if i < BIG_DROPS else 1, 4, LIGHT)
 		# 2. 닿은 뒤: 물결과 튀는 피. 첫 방울이 가장 크다
 		var life := 0.5 if i == 0 else 0.34
 		if u < 0.0 or u >= life:
 			continue
 		u /= life
-		var big := 1.0 if i == 0 else 0.5 if i < 9 else 0.3
+		var big := 1.0 if i == 0 else 0.5 if i < BIG_DROPS else 0.3
 		_ring(at, (3.0 + 70.0 * big * (1.0 - (1.0 - u) * (1.0 - u))), 2 if u < 0.35 else 1, RED if u < 0.45 else DEEP)
 		if i == 0 and u > 0.2:
 			_ring(at, 44.0 * (u - 0.2), 1, DEEP)

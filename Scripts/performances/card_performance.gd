@@ -305,6 +305,9 @@ func _sync(delta: float) -> void:
 	var home := home_position()
 	var target := target_position()
 	for n in nodes:
+		# 방금 연출이 끝나 바깥에 남겨진 노드(stay)는 이미 제자리다. 또 옮기면 끝나는 순간 옆으로 튄다
+		if n.get_parent() != self:
+			continue
 		_authored[n] = n.position
 		n.position = PerformanceSpace.map_point(n.position, home, target, _stage_home(), _stage_target())
 

@@ -954,7 +954,7 @@ stream = ExtResource("51_d5sle")
 [node name="FloorArea" type="Polygon2D" parent="." unique_id=728827739 groups=["floor_area"]]
 visible = false
 color = Color(1, 0, 0, 0.35)
-polygon = PackedVector2Array(210, 600, 1710, 600, 1920, 786, 1920, 1080, 0, 1080, 0, 786)
+polygon = PackedVector2Array(0, 618, 205, 612, 380, 580, 1400, 580, 1740, 616, 1920, 618, 1920, 1080, 0, 1080)
 
 [editable path="Ally Board"]
 [editable path="Enemy Board"]

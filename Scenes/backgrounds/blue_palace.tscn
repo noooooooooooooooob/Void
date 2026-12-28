@@ -382,7 +382,7 @@ height = 150.0
 [node name="FloorArea" type="Polygon2D" parent="." unique_id=1542658833 groups=["floor_area"]]
 visible = false
 color = Color(1, 0, 0, 0.35)
-polygon = PackedVector2Array(160, 385, 1760, 385, 1920, 470, 1920, 1080, 0, 1080, 0, 470)
+polygon = PackedVector2Array(0, 466, 100, 448, 200, 428, 330, 410, 480, 399, 700, 392, 1240, 392, 1440, 399, 1590, 410, 1720, 430, 1820, 449, 1920, 468, 1920, 1080, 0, 1080)
 
 [editable path="Ally Board"]
 [editable path="Enemy Board"]
