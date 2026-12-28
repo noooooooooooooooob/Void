@@ -12,6 +12,7 @@ const SCENES := [
 	"res://Scenes/performances/hongyeon/hongyeon_claws.tscn",
 	"res://Scenes/performances/hongyeon/hongyeon_bloodlet.tscn",
 	"res://Scenes/performances/hongyeon/hongyeon_frenzy.tscn",
+	"res://Scenes/performances/hongyeon/hongyeon_awaken.tscn",
 ]
 
 

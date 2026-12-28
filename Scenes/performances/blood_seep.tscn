@@ -1,38 +1,123 @@
 [gd_scene format=3 uid="uid://btbmogn7ijelo"]
 
-[ext_resource type="Script" uid="uid://bfn1yyrbbiejh" path="res://Scripts/performances/blood_burst.gd" id="1_we0lq"]
-[ext_resource type="Texture2D" uid="uid://jtmlqqcjxjnu" path="res://Art/vfx/blood_drop.png" id="2_y7g48"]
+[ext_resource type="Texture2D" uid="uid://bytac1m3ndxde" path="res://Art/vfx/blood_seep.png" id="1_we0lq"]
+[ext_resource type="Script" uid="uid://c0faj5llrogtl" path="res://Scripts/performances/smoke_puff.gd" id="2_y7g48"]
 
-[sub_resource type="Curve" id="Curve_a7fw1"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.55, 0.85), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 3
+[sub_resource type="AtlasTexture" id="AtlasTexture_p0o4h"]
+atlas = ExtResource("1_we0lq")
+region = Rect2(0, 0, 96, 96)
 
-[sub_resource type="Gradient" id="Gradient_t0i4f"]
-offsets = PackedFloat32Array(0, 0.45, 1)
-colors = PackedColorArray(1, 1, 1, 1, 0.8, 0.8, 0.8, 1, 0.35, 0.35, 0.35, 1)
+[sub_resource type="AtlasTexture" id="AtlasTexture_8cbyd"]
+atlas = ExtResource("1_we0lq")
+region = Rect2(96, 0, 96, 96)
 
-[node name="BloodSeep" type="Node2D" unique_id=239648513]
-script = ExtResource("1_we0lq")
+[sub_resource type="AtlasTexture" id="AtlasTexture_nv2xf"]
+atlas = ExtResource("1_we0lq")
+region = Rect2(192, 0, 96, 96)
 
-[node name="Drops" type="CPUParticles2D" parent="." unique_id=2094605170]
+[sub_resource type="AtlasTexture" id="AtlasTexture_2lbdn"]
+atlas = ExtResource("1_we0lq")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hv3lh"]
+atlas = ExtResource("1_we0lq")
+region = Rect2(384, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aca17"]
+atlas = ExtResource("1_we0lq")
+region = Rect2(480, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_agpsh"]
+atlas = ExtResource("1_we0lq")
+region = Rect2(576, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4gvq"]
+atlas = ExtResource("1_we0lq")
+region = Rect2(672, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipqtx"]
+atlas = ExtResource("1_we0lq")
+region = Rect2(768, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kbl2n"]
+atlas = ExtResource("1_we0lq")
+region = Rect2(864, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2apqn"]
+atlas = ExtResource("1_we0lq")
+region = Rect2(960, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5jfj0"]
+atlas = ExtResource("1_we0lq")
+region = Rect2(1056, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_160t8"]
+atlas = ExtResource("1_we0lq")
+region = Rect2(1152, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tcdnl"]
+atlas = ExtResource("1_we0lq")
+region = Rect2(1248, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0grx"]
+atlas = ExtResource("1_we0lq")
+region = Rect2(1344, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_86om0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p0o4h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8cbyd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nv2xf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2lbdn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hv3lh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aca17")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_agpsh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4gvq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ipqtx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kbl2n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2apqn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5jfj0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_160t8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tcdnl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0grx")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 30.0
+}]
+
+[node name="BloodSeep" type="AnimatedSprite2D" unique_id=1839389658]
 texture_filter = 1
-emitting = false
-amount = 9
-texture = ExtResource("2_y7g48")
-lifetime = 0.5
-one_shot = true
-explosiveness = 1.0
-local_coords = true
-emission_shape = 1
-emission_sphere_radius = 10.0
-direction = Vector2(0, -1)
-spread = 180.0
-gravity = Vector2(0, 0)
-initial_velocity_min = 140.0
-initial_velocity_max = 210.0
-radial_accel_min = -780.0
-radial_accel_max = -700.0
-scale_amount_min = 0.35
-scale_amount_max = 0.75
-scale_amount_curve = SubResource("Curve_a7fw1")
-color_ramp = SubResource("Gradient_t0i4f")
+sprite_frames = SubResource("SpriteFrames_86om0")
+frame = 4
+script = ExtResource("2_y7g48")

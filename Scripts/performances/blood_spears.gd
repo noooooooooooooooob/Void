@@ -142,7 +142,11 @@ func _draw_spray(n: int) -> void:
 		if u < 0.0 or u >= 1.0:
 			continue
 		var v := Vector2.from_angle(_rand(i, 4) * TAU) * lerpf(26.0, 62.0, _rand(i, 5))
-		_dot(HEART + v * (1.0 - (1.0 - u) * (1.0 - u)) + Vector2(0, 34.0 * u * u), RED if u < 0.6 else DARK, 2 if u < 0.4 else 1, 2 if u < 0.4 else 1)
+		# 지나온 자리를 이어 꼬리가 가는 줄기로 그린다 (꼬리부터, 머리가 위에)
+		for k in range(8, -1, -1):
+			var w := maxf(u - k * 0.03, 0.0)
+			var p := HEART + v * (1.0 - (1.0 - w) * (1.0 - w)) + Vector2(0, 34.0 * w * w)
+			_blob(p, 2 if k < 3 and u < 0.5 else 1, RED if k < 5 and u < 0.6 else DARK)
 
 
 func _draw_spear(i: int, n: int, to: Vector2) -> void:
@@ -211,10 +215,9 @@ func _draw_stream(i: int, n: int, to: Vector2, k: float) -> void:
 			continue
 		var p := from.lerp(mid, f).lerp(mid.lerp(to, f), f)
 		p.x += sin(f * 9.0 - time * 22.0 + i) * 3.0
-		_dot(p + Vector2(DOT, 0), DARK)
-		# 앞머리 쪽이 굵고 꼬리로 갈수록 가늘다
-		var w := 1 + int(2.9 * clampf((f - tail) / maxf(head - tail, 0.01), 0.0, 1.0))
-		_dot(p - Vector2(0, (w - 1) * DOT / 2.0), RED, w, w)
+		# 앞머리 쪽이 굵고 꼬리로 갈수록 가늘고 어둡다 (둥근 붓이라 모서리가 안 생긴다)
+		var near := clampf((f - tail) / maxf(head - tail, 0.01), 0.0, 1.0)
+		_blob(p, 1 + int(2.9 * near), RED if near > 0.35 else DARK)
 	# 앞머리가 닿은 뒤로 덩어리가 점점 커진다
 	if k > 0.5:
 		_cell(to, 0, mini(int((k - 0.5) * 10.0), 4))
@@ -231,6 +234,16 @@ func _cell(p: Vector2, row: int, col: int, tint := Color.WHITE, cut_x := INF) ->
 # 그림 픽셀 크기의 네모 (w × h 픽셀)
 func _dot(p: Vector2, color: Color, w := 1, h := 1) -> void:
 	draw_rect(Rect2(_snap(p), Vector2(w, h) * DOT), color)
+
+
+# p 가운데의 둥근 점 (3픽셀 이상이면 네 귀퉁이를 뺀다)
+func _blob(p: Vector2, w: int, color: Color) -> void:
+	var at := p - Vector2.ONE * floorf(w / 2.0) * DOT
+	if w < 3:
+		_dot(at, color, w, w)
+		return
+	_dot(at + Vector2(DOT, 0), color, w - 2, w)
+	_dot(at + Vector2(0, DOT), color, w, w - 2)
 
 
 # 그림 픽셀 격자에 맞춘다

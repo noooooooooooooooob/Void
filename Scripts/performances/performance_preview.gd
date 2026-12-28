@@ -121,9 +121,13 @@ func play_once() -> void:
 		var slot: BattleSlot = _source.allies[i]
 		if i == _actor:
 			var u: UnitData = slot.unit.duplicate()
+			# 사용 조건(광폭 상태일 때만 등)은 빼서 연출을 늘 볼 수 있게 한다
+			var free_card: CardData = c.duplicate()
+			var no_conditions: Array[CardCondition] = []
+			free_card.conditions = no_conditions
 			var deck: Array[CardData] = []
 			for k in 10:
-				deck.append(c)
+				deck.append(free_card)
 			u.deck = deck
 			u.max_sp = 99
 			u.speed_min = 999

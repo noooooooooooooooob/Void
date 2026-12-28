@@ -1163,7 +1163,8 @@ func is_impact_active() -> bool:
 ## time 초 동안 배경을 검은 판으로 덮고, 행위자(연출 씬 Actor)·맞은 대상 그림은 impact_color 실루엣, 나머지 유닛 그림은 검게.
 ## 원래 material·modulate 는 기억했다가 되돌린다 (Smear 가 붙인 material 도 그 객체 그대로). 겹치면 끝 시각만 늦춘다.
 func _on_impact(step: PerformanceStep, time: float) -> void:
-	if time <= 0.0:
+	# 설정의 "화면 번쩍임"을 끄면 화면이 뒤집히는 임팩트 프레임도 안 나온다
+	if time <= 0.0 or not GameSettings.screen_flash:
 		return
 	_impact_gen += 1
 	var gen := _impact_gen
