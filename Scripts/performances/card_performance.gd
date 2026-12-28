@@ -30,6 +30,8 @@ signal results_requested()
 signal zoom_requested(strength: float, time: float)
 ## 타임라인 impact 키: time 초 동안 임팩트 프레임(배경 검게, 행위자·맞은 대상 실루엣)을 보여 달라 (2026-12-07)
 signal impact_requested(time: float)
+## 타임라인 clear_weather 키: time 초에 걸쳐 지금 날씨의 모습(비·아이콘)을 걷어 달라 (2026-12-28)
+signal weather_clear_requested(time: float)
 ## perform 이 끝났다 (perform 이 없으면 play 직후)
 signal done()
 
@@ -77,6 +79,11 @@ const COMBO_FINISH := &"combo_finish"
 ## 피격 효과음 음높이가 무작위로 흔들리는 폭 (0.08 = ±8%). 0 미만이면 공통값
 @export var pitch_jitter := -1.0
 
+@export_group("끝난 뒤")
+## 연출이 끝나도 화면에 남길 노드 (루트의 직계 자식, 예: 핏빛 비). 비우면 모두 지운다.
+## 유닛 앞 연출 층 맨 뒤로 옮겨지고 linger() 가 있으면 부른다. 다른 연출이 또 남기거나 전투를 새로 시작하면 지워진다
+@export var stay: NodePath
+
 @export_group("연타 (combo_start 가 있는 연출만)")
 ## 가운데 타격 하나의 길이: 첫 타 (초). 구간 애니메이션을 이 길이에 맞춰 배속한다
 @export var combo_first_time := 0.18
@@ -105,10 +112,12 @@ var _authored := {}              # 노드 → 애니메이션이 쓴 원래 위�
 
 ## 카드를 쓸 때 재생할 연출 씬을 고른다 (설계 docs/superpowers/specs/2026-12-06-default-card-performance-design.md).
 ## 1. 카드 전용 연출(CardData.performance) → 2. 카드 분류에 맞는 행위자의 기본 연출 → 3. 없으면 null (제자리 동작만).
-## 적 전용 분류는 기본 연출이 없다. card 가 null 이면 null.
+## 행위자의 궁극기(UnitData.ultimate)면 늘 궁극기 연출. 적 전용 분류는 기본 연출이 없다. card 가 null 이면 null.
 static func scene_for(card: CardData, actor: UnitData) -> PackedScene:
 	if card == null:
 		return null
+	if actor and card == actor.ultimate:
+		return actor.ultimate_performance
 	if card.performance:
 		return card.performance
 	if actor == null:
@@ -350,6 +359,12 @@ func zoom(strength: float, time: float) -> void:
 ## 임팩트 프레임: time 초 동안 배경을 검게 덮고 행위자·맞은 대상을 실루엣으로 (설계 docs/superpowers/specs/2026-12-07-impact-frame-design.md)
 func impact(time: float) -> void:
 	impact_requested.emit(time)
+
+
+## 지금 날씨의 모습(배경의 비·날씨 아이콘)을 time 초에 걸쳐 걷는다. 날씨를 바꾸는 궁극기가 새 날씨를 보여 주기 전에 부른다.
+## 화면만 바꾼다 — 날씨의 효과를 떼는 것은 전투 규칙(Battle.set_weather)이 한다
+func clear_weather(time: float) -> void:
+	weather_clear_requested.emit(time)
 
 
 func _on_finished(anim: StringName) -> void:

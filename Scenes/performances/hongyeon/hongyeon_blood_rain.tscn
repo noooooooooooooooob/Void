@@ -1,0 +1,330 @@
+[gd_scene format=3 uid="uid://k8pcxlq0tllr"]
+
+[ext_resource type="Script" uid="uid://b60ttgo8hxj7t" path="res://Scripts/performances/card_performance.gd" id="1_r2ice"]
+[ext_resource type="Texture2D" uid="uid://cuh46q166wrwo" path="res://Art/characters/hongyeon/idle/hongyeon_idle_canvas.tres" id="2_fhbuw"]
+[ext_resource type="PackedScene" uid="uid://j6f1iu2h1fyg" path="res://Scenes/performances/ultimate_focus.tscn" id="3_sw0k7"]
+[ext_resource type="Shader" uid="uid://c87gsjfapf2n5" path="res://Scripts/performances/ui_blur.gdshader" id="4_pv0vn"]
+[ext_resource type="SpriteFrames" uid="uid://clsjvjhaikvkc" path="res://entities/units/hongyeon/hongyeon_frames.tres" id="5_7fm6f"]
+[ext_resource type="PackedScene" uid="uid://bxh1u5ux775ra" path="res://Scenes/ui/battle_screen/emission_overlay.tscn" id="6_14qxe"]
+[ext_resource type="PackedScene" uid="uid://cmu804proos7q" path="res://Scenes/performances/blood_rain.tscn" id="7_4rpoi"]
+[ext_resource type="PackedScene" uid="uid://b6qway608oj7" path="res://Scenes/performances/blood_shot.tscn" id="8_syxap"]
+[ext_resource type="PackedScene" uid="uid://c0yv8aei0vlpo" path="res://Scenes/performances/eye_light.tscn" id="9_aris5"]
+[ext_resource type="PackedScene" uid="uid://c0bs60prf3nl" path="res://Scenes/performances/eye_glare.tscn" id="10_d0apd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v0pd2"]
+atlas = ExtResource("2_fhbuw")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r2ice"]
+resource_local_to_scene = true
+shader = ExtResource("4_pv0vn")
+shader_parameter/amount = null
+shader_parameter/blur = null
+shader_parameter/dim = null
+shader_parameter/dark = null
+shader_parameter/grey = null
+
+[sub_resource type="Animation" id="Animation_fhbuw"]
+length = 5.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Actor:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 5.29),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [&"idle", &"ult", &"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Actor:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.42, 1.36, 1.45, 1.54, 4.47, 4.54, 4.62, 4.97, 5.07, 5.17, 5.29),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Actor:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.42, 1.455, 1.49, 1.525, 1.56),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(3, 0), Vector2(-3, 0), Vector2(3, 0), Vector2(-3, 0), Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Focus:amount")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.35, 5.17, 5.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Actor/Lift:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.35, 5, 5.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.55), Color(1, 1, 1, 0.55), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Focus:dark")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.87, 1, 1.42, 1.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.45, 0.45, 0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Focus:grey")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(1.47, 1.72, 3.77, 4.77),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("BloodRain:time")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 5.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 5.7]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("BloodShot:time")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 5.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 5.7]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("EyeA:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 1.36, 4.47, 4.54, 4.62, 4.97, 5.07, 5.17, 5.29),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-4, -105), Vector2(-29, -120), Vector2(8, -102), Vector2(8, -104), Vector2(6, -108), Vector2(3, -108), Vector2(1, -111), Vector2(-1, -111), Vector2(-4, -105)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("EyeB:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 4.54, 4.62, 4.97, 5.07, 5.17, 5.29),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(25, -102), Vector2(22, -104), Vector2(20, -108), Vector2(18, -108), Vector2(17, -111), Vector2(14, -111), Vector2(14, -105)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("EyeA:modulate")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 1, 1.04, 1.42, 1.56, 2.5, 2.55, 3, 5.2, 5.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("EyeB:modulate")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 4.46, 4.48, 5.2, 5.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("EyeA/Streak:scale")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 1, 1.05, 1.2, 1.42, 2.5, 2.55, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.6, 0.06), Vector2(0.6, 0.06), Vector2(15, 0.09), Vector2(8, 0.06), Vector2(3, 0.05), Vector2(1, 0.06), Vector2(5, 0.07), Vector2(0.6, 0.06)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Camera:position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 1.42, 1.44, 1.52, 1.62, 1.8, 2.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(100, -120), Vector2(100, -120), Vector2(100, -135), Vector2(100, -128), Vector2(100, -123), Vector2(100, -120.6), Vector2(100, -120)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Camera:zoom")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 1, 3.5, 5.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.05, 1.05), Vector2(1.05, 1.05), Vector2(1, 1)]
+}
+tracks/16/type = "method"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("EyeGlare")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"puff"
+}]
+}
+tracks/17/type = "method"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath(".")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(1.42),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [1.0],
+"method": &"clear_weather"
+}]
+}
+tracks/18/type = "method"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath(".")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(2.52),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"show_results"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sw0k7"]
+_data = {
+&"perform": SubResource("Animation_fhbuw")
+}
+
+[node name="HongyeonBloodRain" type="Node2D" unique_id=1162827995]
+script = ExtResource("1_r2ice")
+hit_shake = 30.0
+hitstop_time = 0.1
+hitstop_freeze = 0.1
+camera_push = 40.0
+knockback = 100.0
+shake_time = 0.3
+stay = NodePath("BloodRain")
+
+[node name="Home" type="Marker2D" parent="." unique_id=1714064167]
+
+[node name="Target" type="Marker2D" parent="." unique_id=188498202]
+position = Vector2(260, 0)
+
+[node name="Preview" type="Sprite2D" parent="Target" unique_id=412276131]
+modulate = Color(1, 0.6, 0.6, 0.5)
+texture_filter = 1
+scale = Vector2(1.4, 1.4)
+texture = SubResource("AtlasTexture_v0pd2")
+offset = Vector2(0, -64)
+flip_h = true
+
+[node name="Focus" parent="." unique_id=1408671261 instance=ExtResource("3_sw0k7")]
+ui_material = SubResource("ShaderMaterial_r2ice")
+
+[node name="Actor" type="AnimatedSprite2D" parent="." unique_id=1442586773]
+unique_name_in_owner = true
+texture_filter = 1
+scale = Vector2(1.4, 1.4)
+sprite_frames = ExtResource("5_7fm6f")
+animation = &"idle"
+offset = Vector2(0, -64)
+
+[node name="Lift" parent="Actor" unique_id=1215798384 instance=ExtResource("6_14qxe")]
+modulate = Color(1, 1, 1, 0)
+sprite_frames = ExtResource("5_7fm6f")
+animation = &"attack"
+
+[node name="Emission" parent="Actor" unique_id=1865975536 instance=ExtResource("6_14qxe")]
+
+[node name="BloodRain" parent="." unique_id=1129379008 instance=ExtResource("7_4rpoi")]
+
+[node name="BloodShot" parent="." unique_id=1575223802 instance=ExtResource("8_syxap")]
+
+[node name="EyeA" parent="." unique_id=1120184742 instance=ExtResource("9_aris5")]
+modulate = Color(1, 1, 1, 0)
+
+[node name="EyeB" parent="." unique_id=275426327 instance=ExtResource("9_aris5")]
+modulate = Color(1, 1, 1, 0)
+
+[node name="EyeGlare" parent="." unique_id=990894162 instance=ExtResource("10_d0apd")]
+position = Vector2(-4, -105)
+scale = Vector2(1.4, 0.9)
+
+[node name="Camera" type="Camera2D" parent="." unique_id=743398880]
+position = Vector2(100, -120)
+enabled = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=839223062]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_sw0k7")

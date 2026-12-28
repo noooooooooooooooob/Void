@@ -33,6 +33,7 @@ enum Event {
 	DEATH_PREVENTED,  # 불굴(prevents_death)이 HP 0 을 1 로 버텨 줌. target = 버틴 유닛, source = 그 상태 StatusData. 수치를 줄이기 전에 발행 (죽지 않는 심장, 홍연 3단계)
 	WEATHER_CHANGED,  # 전투 중 날씨가 바뀜. source = 새 WeatherData, actor·target 없음 (전투 날씨 2026-12-27)
 	HIT_SKIPPED,  # 대상이 이미 쓰러져 들어가지 않은 카드 타격 (연타 연출용, 2026-12-28). amount = 들어갔을 피해. 화면만 쓰고 규칙·기록에는 영향 없음
+	ULTIMATE_STARTED, ULTIMATE_ENDED,  # 궁극기 시작·끝 (actor = 쓴 유닛, card = 궁극기 데이터). 카드 사용이 아니라서 카드 이벤트와 따로 둔다 (2026-12-28)
 }
 
 ## 효과가 누구에게 적용되는지.

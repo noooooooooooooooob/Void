@@ -52,6 +52,8 @@ var exiled: Array[CardData] = []
 var move_left: int = 0
 ## 이번 라운드에 행동마다 굴린 속도 (보정 전 값). roll_speeds 가 채운다. 크기 = 행동 횟수.
 var speed_rolls: Array[int] = []
+## 이번 전투에 궁극기를 썼는지 (전투에 한 번, 전투 시작 때 false)
+var ultimate_used := false
 ## 본능 고르기 대기 수: 레벨업마다 +1, 고르면 −1. 화면은 0 보다 크면 고르기 창을 띄운다 (홍연 3단계)
 var pending_instinct_picks: int = 0
 ## 지금 고르기의 후보 (한 번 굴리면 고를 때까지 그대로). 고르면 비운다.

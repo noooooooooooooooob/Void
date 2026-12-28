@@ -118,6 +118,7 @@ func start_battle() -> void:
 	for u in units:
 		u.stamina = u.get_stat(BattleTypes.Stat.STAMINA)
 		u.block = 0
+		u.ultimate_used = false
 		u.pending_instinct_picks = 0
 		u.instinct_offers.clear()
 		u.picked_instincts.clear()
@@ -559,6 +560,16 @@ func can_play(u: BattleUnit, card: CardData, origin: BattleUnit = null, dash_to 
 ## u 가 card 를 쓴다. 쓸 수 없으면 아무것도 바꾸지 않고 false. 덮치기 카드는 dash_to 가 있어야 한다.
 func play_card(u: BattleUnit, card: CardData, origin: BattleUnit = null, dash_to := BattleTypes.NO_CELL) -> bool:
 	return card_play.play_card(u, card, origin, dash_to)
+
+
+## u 가 지금 궁극기를 쓸 수 있는지 (전투에 한 번, 사용 조건). 누구 차례인지는 BattleSession 이 본다.
+func can_use_ultimate(u: BattleUnit) -> bool:
+	return card_play.can_use_ultimate(u)
+
+
+## u 가 궁극기를 쓴다. 쓸 수 없으면 아무것도 바꾸지 않고 false.
+func use_ultimate(u: BattleUnit) -> bool:
+	return card_play.use_ultimate(u)
 
 
 ## u 의 card 를 제외 더미로 보낸다 (이번 전투에서 다시 돌아오지 않음). 키워드 규칙이 부른다.

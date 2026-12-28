@@ -30,6 +30,11 @@ extends Control
 
 ## 카드로 준 피해 숫자를 하나 띄웠다 (연타 연출은 타격마다, 나머지는 대상마다 합쳐서 한 번)
 signal damage_shown(unit: BattleUnit, amount: int)
+## 아군 상태 줄의 ★ 궁극기 버튼을 눌렀다 (show_ultimate 가 켜져 있을 때만)
+signal ultimate_requested(unit: BattleUnit)
+
+## 켜면 아군 상태 줄의 ★ 궁극기 버튼을 규칙과 상관없이 늘 보이고, 누르면 ultimate_requested 만 알린다 (연출 미리보기용, 2026-12-28)
+var show_ultimate := false
 
 ## 플레이할 전투 데이터 (기본: battles/test_battle.tres)
 @export var battle_data: BattleData
@@ -244,6 +249,7 @@ var _intent: EnemyIntent = null        # 호버 중인 예고 (대상 강조·�
 var _round := 0         # 라운드 번호 (ROUND_START 를 셈)
 var _rain: Rain                    # 배경의 비 부품 (없으면 null)
 var _no_weather_rain := 0.0        # 날씨가 없을 때의 비 세기
+var _weather_tween: Tween          # 날씨를 걷는 중 (_clear_weather)
 var _log_texts: Array[String] = []
 var _dragging := false  # 손패 카드를 누른 채 끌고 있는지
 var _dragging_item := false  # 가방 칸을 누른 채 끌고 있는지 (카드의 _dragging 과 같은 역할)
@@ -305,12 +311,16 @@ func _ready() -> void:
 	_enemy_timer.timeout.connect(_on_enemy_timer)
 	# 연출 대기열: 연출 씬은 PerformanceLayer 에 띄우고, 유닛 박스는 _tokens 에서 찾는다
 	_queue.layer = _perf_layer
+	# 궁극기가 시작될 때 흐려질 UI 층들 (UltimateFocus)
+	for l: CanvasLayer in [$UiLayer, $OverlayLayer]:
+		l.add_to_group(UltimateFocus.UI_GROUP)
 	_queue.token_of = func(u): return _tokens.get(u)
 	_queue.step_results.connect(_on_step_results)
 	_queue.drained.connect(_on_drained)
 	_queue.hit.connect(_on_hit)
 	_queue.zoom.connect(_on_zoom)
 	_queue.impact.connect(_on_impact)
+	_queue.weather_clear.connect(_clear_weather)
 	_fx_rng.randomize()
 	_arrow.visible = false
 	_result.visible = false
@@ -675,6 +685,7 @@ func _start(s: BattleSession) -> void:
 	_hit_step = null
 	_combo_step = null
 	_queue.drop_holds()
+	_queue.clear_stay()
 	session = s
 	session.battle.strike_evaded.connect(_dodge_notice)
 	if _stage_mode and StageRun.expedition:
@@ -777,7 +788,35 @@ func _build_board() -> void:
 		row.set_unit(u)
 		if _presentation:
 			_presentation.configure_row(row)
+		if u.side == BattleTypes.Side.ALLY:
+			if show_ultimate:
+				row.show_ultimate()
+				row.ultimate_pressed.connect(func(unit): ultimate_requested.emit(unit))
+			else:
+				row.ultimate_pressed.connect(use_ultimate)
 		_rows[u] = row
+
+
+## ★ 를 누름: u 의 차례이고 지금 쓸 수 있으면 궁극기를 쓴다 (연출은 카드와 같이 대기열이 재생)
+func use_ultimate(u: BattleUnit) -> void:
+	if not _input_ok() or session.active != u or not session.can_use_ultimate():
+		return
+	# 고르던 카드·아이템은 놓는다
+	selected = null
+	selected_index = -1
+	selected_item = -1
+	_dragging_item = false
+	session.use_ultimate()
+	_update_ultimates()
+
+
+# 아군 상태 줄의 ★ 를 지금 쓸 수 있는지에 맞춘다 (연출 미리보기에서는 늘 켜 둠)
+func _update_ultimates() -> void:
+	if show_ultimate:
+		return
+	for u: BattleUnit in _rows:
+		if u.side == BattleTypes.Side.ALLY:
+			_rows[u].update_ultimate(u == session.active and _input_ok() and session.can_use_ultimate())
 
 
 ## 배경 씬 안의 아군·적 격자판 칸을 이번 전투 크기에 맞게 켜고 _cells 에 넣는다.
@@ -1339,6 +1378,8 @@ func _show_event(e: BattleEvent, pop_damage: bool) -> void:
 			StageRun.sound.play("droplet",-9.)
 			_add_log(tr("UI_BATTLE_LOG_ITEM").format({"item": e.source.loc_name(), "target": e.target.data.loc_name()}))
 		E.WEATHER_CHANGED:
+			# 앞 날씨를 부른 연출이 남긴 것(핏빛 비)도 걷는다
+			_queue.clear_stay()
 			_show_weather(e.source)
 			if e.source:
 				_add_log(tr("UI_BATTLE_LOG_WEATHER") % e.source.loc_name())
@@ -1348,9 +1389,24 @@ func _show_event(e: BattleEvent, pop_damage: bool) -> void:
 
 ## 날씨 아이콘과 배경의 비를 weather 에 맞춘다 (null = 날씨 없음). 배경에 비 부품이 없으면 아이콘만
 func _show_weather(weather: WeatherData) -> void:
+	if _weather_tween:
+		_weather_tween.kill()
+	%WeatherIcon.modulate.a = 1.0
 	%WeatherIcon.set_weather(weather)
 	if _rain:
 		_rain.amount = weather.rain if weather else _no_weather_rain
+
+
+## 연출의 clear_weather 키: 아이콘과 배경의 비를 time 초에 걸쳐 걷는다 (흐린 하늘·번개·빗소리도 비를 따라 사라짐).
+## 다음에 날씨가 바뀌거나 전투를 새로 시작하면 _show_weather 가 다시 맞춘다
+func _clear_weather(time: float) -> void:
+	if _weather_tween:
+		_weather_tween.kill()
+	_weather_tween = create_tween().set_parallel()
+	_weather_tween.tween_property(%WeatherIcon, ^"modulate:a", 0.0, time)
+	if _rain:
+		_weather_tween.tween_property(_rain, ^"amount", 0.0, time)
+	_weather_tween.chain().tween_callback(%WeatherIcon.set_weather.bind(null))
 
 
 func _on_changed() -> void:
@@ -1528,6 +1584,7 @@ func refresh() -> void:
 
 func _redraw() -> void:
 	_update_instinct_pick()
+	_update_ultimates()
 	var bt := session.battle
 	var hero := session.active
 	# 이동 모드는 이동할 수 없게 되면(적 차례·전투 끝·이동력 0) 저절로 꺼진다

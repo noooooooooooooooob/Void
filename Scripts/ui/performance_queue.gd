@@ -17,6 +17,8 @@ signal hit(step: PerformanceStep, perf: CardPerformance)
 signal zoom(step: PerformanceStep, strength: float, time: float)
 ## 연출의 impact 키 (임팩트 프레임, time 초 — 2026-12-07)
 signal impact(step: PerformanceStep, time: float)
+## 연출의 clear_weather 키 (지금 날씨의 모습을 time 초에 걸쳐 걷기 — 2026-12-28)
+signal weather_clear(time: float)
 ## 바빴던 대기열이 다 비었을 때 (연출이나 기다릴 이펙트가 하나라도 있었을 때만)
 signal drained()
 
@@ -44,6 +46,7 @@ var _sprite_was_visible := false
 var _shown := false                      # 이 단계의 결과를 이미 보여 줬는지
 var _holds := {}                         # 끝나기를 기다리는 이펙트들 (번호 → true)
 var _next_hold := 0                      # 다음 hold 번호
+var _left: Node2D                         # 앞 연출이 남긴 노드 (CardPerformance.stay)
 ## 지금 움직이는 복귀 tween (히트스톱 때 멈추려고 기억)
 var return_tween: Tween
 
@@ -161,6 +164,7 @@ func _start(step: PerformanceStep) -> void:
 	_perf.results_requested.connect(_show_results)
 	_perf.zoom_requested.connect(func(s, t): zoom.emit(_step, s, t))
 	_perf.impact_requested.connect(func(t): impact.emit(_step, t))
+	_perf.weather_clear_requested.connect(func(t): weather_clear.emit(t))
 	_perf.done.connect(_on_done)
 	# 행위자의 그림 묶음과 발광 그림 묶음 (발광은 연출 씬 Actor 아래 Emission 이 있을 때만 쓰임)
 	var frames: SpriteFrames = step.actor.data.battle_frames if step.actor else null
@@ -196,6 +200,7 @@ func _on_done() -> void:
 func _finish() -> void:
 	if _sprite and is_instance_valid(_sprite):
 		_sprite.visible = _sprite_was_visible
+	_leave_behind()
 	_perf.queue_free()
 	_perf = null
 	_sprite = null
@@ -205,3 +210,23 @@ func _finish() -> void:
 	_run()
 	if not is_busy():
 		drained.emit()
+
+
+## 연출이 남긴 노드를 지운다 (전투를 새로 시작할 때, 다음 연출이 또 남길 때)
+func clear_stay() -> void:
+	if is_instance_valid(_left):
+		_left.queue_free()
+	_left = null
+
+
+# 연출의 stay 노드를 연출 층 맨 뒤로 옮겨 남긴다 (화면 자리는 그대로)
+func _leave_behind() -> void:
+	var node := _perf.get_node_or_null(_perf.stay) as Node2D if _perf.stay else null
+	if node == null:
+		return
+	clear_stay()
+	_left = node
+	node.reparent(layer)
+	layer.move_child(node, 0)
+	if node.has_method(&"linger"):
+		node.call(&"linger")

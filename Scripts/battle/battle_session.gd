@@ -112,6 +112,21 @@ func play(card: CardData, origin: BattleUnit = null, dash_to := BattleTypes.NO_C
 	return ok
 
 
+## 지금 아군이 궁극기를 쓸 수 있는지. 카드와 같이 자기 차례에만, 본능 고르기가 남아 있으면 못 쓴다.
+func can_use_ultimate() -> bool:
+	return active != null and not _finished and not pick_pending() and battle.can_use_ultimate(active)
+
+
+## 지금 아군이 궁극기를 쓴다. 못 쓰면 false.
+func use_ultimate() -> bool:
+	if not can_use_ultimate() or not battle.use_ultimate(active):
+		return false
+	changed.emit()
+	if not _check_end():
+		_pass_if_dead()
+	return true
+
+
 ## 지금 아군을 cell 로 옮긴다 (이동력만큼). 아군 차례가 아니거나 못 가면 false.
 func move(cell: Vector2i) -> bool:
 	if active == null or _finished or pick_pending():

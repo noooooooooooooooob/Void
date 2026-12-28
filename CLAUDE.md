@@ -63,7 +63,7 @@
 ### 전투 날씨 (2026-12-27, 설계 `docs/superpowers/specs/2026-12-27-battle-weather-design.md`)
 - **의뢰마다 나올 날씨가 정해져 있고(`RequestData.weathers`, 비면 없음) 전투 칸마다 그중 하나** (사용자 결정). 지도를 만들 때 `StageNode.weather` 에 정해 둬서 물러났다 와도 같다. 첫 원정은 날씨 없음
 - 날씨 = 편마다 걸 상태 묶음 `weather/<id>.tres`(`WeatherData`), 상태는 `statuses/data/weather_*.tres` (`PASSIVE`·`uses_stacks` 끔·`hidden` 켬 — 면역이 안 막고 상태 칸에 안 보임). 모든 유닛에게: 비 공격력 −10% / 안개 얻는 방어도 −20% / 강풍 이동력 −1 (2026-12-27, 치명·속도는 효과가 거의 없어 바꿈) / 폭염 받는 회복 −20% / 맑음 없음 (숫자는 시험값)
-- 전투 중 바꾸기 = `Battle.set_weather()` (이벤트 `WEATHER_CHANGED`), 한 번에 하나, 그 전투에서만. 처음 날씨는 `Battle.base_weather`. 홍연 궁극기 핏빛 비가 쓸 자리 (궁극기 게이지가 미정이라 아직 없음)
+- 전투 중 바꾸기 = `Battle.set_weather()` (이벤트 `WEATHER_CHANGED`), 한 번에 하나, 그 전투에서만. 처음 날씨는 `Battle.base_weather`. 홍연 궁극기 핏빛 비가 쓴다 (`SetWeatherEffect`, 아래 "궁극기")
 - 표시: 게시판 "날씨" 줄, 공허 지도의 아는 전투 칸 아이콘·안내 글, 전투 화면 라운드 글 왼쪽 `WeatherIcon`(그림 없으면 첫 글자). F6 시험 전투는 `BattleScreen.test_weather`
 
 ### 화면·해상도 (2026-11-28, 계획 `docs/superpowers/plans/2026-11-28-display-settings.md`)
@@ -118,6 +118,11 @@
 - **무리의 본능** (본능 11종째, link): 다른 아군이 카드로 적을 치면 그 적에게 표식: 출혈 1 (`Filter.ACTOR_IS_OTHER_ALLY`)
 - 덮치기 이동도 UNIT_MOVED 라 야행이 붙는다
 
+### 궁극기 (2026-12-28, 설계 `docs/superpowers/specs/2026-12-28-hongyeon-blood-rain-rules-design.md`)
+- 규칙 = `UnitData.ultimate`(CardData 그릇: 이름·설명·조건·효과만 씀), 연출 = `UnitData.ultimate_performance`. 상태 줄의 ★ 버튼, 자기 차례에 **전투당 한 번**, 비용 없음 (`Battle.use_ultimate`, `BattleUnit.ultimate_used`). 카드 사용이 아니라서 이벤트는 `ULTIMATE_STARTED/ENDED` — 카드에 반응하는 상태·기록에 안 걸림
+- **홍연 = 핏빛 비** (사용자 결정): **혈안(레벨 4)이 되면** 쓸 수 있고, 게이지·지속 턴 없이 **날씨가 핏빛 비로 바뀐다** (`weather/blood_rain.tres`, 전투 끝까지, 원래 날씨는 효과째 없어짐). 노션의 게이지·3턴 유지·즉시 혈안은 안 씀
+  - 피를 머금은 비: 아군의 공격 카드가 적에게 HP 피해를 주면 출혈 1 / 비에 씻긴 상처: 출혈 걸린 적에게 준 피해의 10% 회복(최소 1, 때리기 전에 출혈이 있던 적만) / 피비린내: 아군·적 모두 자기 차례에 출혈 1 (`STANDBY_PHASE` — 있던 출혈이 먼저 터진 뒤 쌓임)
+
 ### 카드
 - 공격 종류: **근접**(같은 행 맨 앞 적 자동, 없으면 사용 불가) / **원거리**(상대 아무 유닛 지정) / **아군**(자신 포함) / **자신**(즉시). 빈 칸은 지정 불가
 - 광역: 기준 유닛으로부터의 `Vector2i` 오프셋 배열. 인스펙터에서 5×5 격자 클릭 편집
@@ -129,6 +134,7 @@
 - **덱 코스트는 없음** (2026-11-25 사용자 결정: 웹 에디터·CardData·카드 화면에서 뺌, 예전 zip 의 cost 는 무시)
 - 적도 같은 카드 규칙 사용. 적만 쓰는 카드는 **적 전용(검정)** 분류 — 플레이어 덱·보상·상점에 나오지 않음
 - **연출** (2026-12-06, 설계 `docs/superpowers/specs/2026-12-06-default-card-performance-design.md`): 카드 전용 연출(`CardData.performance`) → 없으면 카드 분류에 맞는 행위자의 기본 연출(`UnitData.attack_/skill_/special_performance`) → 없으면 제자리 동작(`CardData.animation`)만. 적 전용 카드는 기본 연출 없음 (`CardPerformance.scene_for`). 홍연 = `Scenes/performances/hongyeon/hongyeon_flykick.tscn` (2026-12-26 사용자 결정, 예전 `hongyeon_attack.tscn` 은 지움)
+- **연출 미리보기** (F6 `Scenes/performances/performance_preview.tscn`, 2026-12-28, 설계 `docs/superpowers/specs/2026-12-28-performance-preview-setup-design.md`): 캐릭터·카드·상대·두 칸·배경을 고르면 둘만 선 전투에서 재생. 궁극기 = `UnitData.ultimate_performance`, 왼쪽 상태 줄의 ★ 버튼(사용자 결정) — 미리보기에서는 규칙 없이 늘 눌리고(`BattleScreen.show_ultimate`) 연출만 나옴
 - **히트스톱** (2026-12-07, 설계 `docs/superpowers/specs/2026-12-07-hitstop-freeze-design.md`): hit 순간 `hitstop_freeze` 초 완전 정지 → `hitstop_time` 초 `hitstop_speed` 배속 → 1배속. 공통값 `BattleScreen`(정지 기본 0), 카드별 `CardPerformance`(0 미만 = 공통값). 치명타·처치 강조는 정지·슬로모션 시간 모두 배율. 홍연 공격 = 정지 0.1 → 0.2배속 0.1초
 - **임팩트 프레임** (2026-12-07, 설계 `docs/superpowers/specs/2026-12-07-impact-frame-design.md`): 연출 타임라인 Call Method 키 `impact(time)` → time 초 동안 배경을 `World/ImpactBack`(검은 판)로 덮고 행위자(연출 Actor)·맞은 대상은 실루엣(`impact_silhouette.gdshader`, 색 `BattleScreen.impact_color` 흰색), 나머지 유닛은 검게. 원래 material·modulate 로 되돌림. 연출 화면 독도 막대 시각으로 같은 모양. 설정 "화면 번쩍임"을 끄면 안 나옴. 홍연 공격은 지금 안 씀 (사용자가 키를 뺌), 각성 연출이 씀
 - **순간 이동 잔상** (2026-12-07, 설계 `docs/superpowers/specs/2026-12-07-afterimage-design.md`): 연출 씬 Actor 아래 부품 `Scenes/performances/afterimage.tscn` (`AfterimageDriver`) — 한 프레임에 `min_move`(60px) 이상 움직이면 출발~도착 사이에 이동 직전 모습 반투명 잔상 `count`(3)개, `start_alpha` 0.5 → `fade_time` 0.3초에 사라짐. 잔상은 연출 씬의 부모 층, 행위자 뒤. 홍연 공격에 붙음
@@ -141,6 +147,8 @@
 - **홍연 사혈 연출** (2026-12-28, 설계 `docs/superpowers/specs/2026-12-28-hongyeon-bloodletting-design.md`): `Scenes/performances/hongyeon/hongyeon_bloodlet.tscn` — 동작 `bloodlet` 9장(원본 Aseprite `hongyeon_bloodlet2`), 사혈과 강화 3종의 `performance` (강화별로 다르게 하지 않음 — 사용자 결정). 제자리, 0.22초 심장을 움켜쥐며 왼쪽 눈을 찡그리는 장에 결과(HP 숫자)·붉은 번쩍임·떨림·피 → 0.87초 idle. 리액션은 작게 (사용자 결정). **`hit` 를 쓰지 않는다** — hit 는 카드 대상이 반응해서 수혈을 받는 아군이 움찔한다. 번쩍임·떨림은 `Actor:modulate`·`Actor:position` 트랙. 피는 `Scenes/performances/blood_seep.tscn`(튀었다가 손으로 휘어 돌아오는 꼬리 줄기 15장, `SmokePuff`, 그림은 `Art_src/vfx/make_blood_seep.py`)
 - **홍연 광란 연출** (2026-12-28, 설계 `docs/superpowers/specs/2026-12-28-hongyeon-frenzy-spears-design.md`): `Scenes/performances/hongyeon/hongyeon_frenzy.tscn` — 동작 `frenzy` 13장(원본 Aseprite `hongyeon_frenzy`), 광란과 강화 3종의 `performance`. 심장에서 뿜은 피가 곧장 공중에서 얇은 꼬챙이로 굳어 적 몸 가운데(`SpearAim`)로 **일직선으로** 날아가 한꺼번에 박힌다 (모두 사용자 결정, 바닥 웅덩이는 해 보고 뺌). 꼬챙이 수 = `BloodSpears.count_for`(1 + 잃은 HP 10% 단계), 값은 `PerformanceStep.missing_hp`(카드를 쓴 순간) → `CardPerformance.missing_hp`. `blood_spears.tscn` 은 **`time` 속성 트랙 하나로 그린다** (히트스톱에 같이 멈추고 막대를 끌어도 보임) — 시각은 그 인스펙터에 있고 `hit`·`show_results` 키와 맞출 것. 그림 `Art_src/vfx/make_blood_spear.py` — 돌리면 픽셀이 깨져서 각도 17개(0~64도, 4도 간격)를 미리 그림
 - **홍연 각성 연출** (2026-12-28, 설계 `docs/superpowers/specs/2026-12-28-hongyeon-awakening-design.md`): `Scenes/performances/hongyeon/hongyeon_awaken.tscn` — 광기의 문턱과 강화 3종의 `performance`. **동작 그림 없이 이펙트만** (사용자 결정): 핏줄기가 휘어 모이다 0.40초에 터짐, 2.1초. 그림은 홍연 뒤 `Back`·앞 `Front` 두 겹(44장, `Art_src/vfx/make_awakening.py`), `frame` 키로 넘긴다. `hit` 없음. 홍연에게 비치는 붉은 빛 = `Actor/RedLight`(`red_light.gdshader`), 세기는 `modulate` 알파 키 (불꽃이 꺼진 뒤 천천히 식음 — 사용자 결정)
+- **홍연 궁극기 핏빛 비 연출** (2026-12-28, 설계 `docs/superpowers/specs/2026-12-28-hongyeon-blood-rain-performance-design.md`): `Scenes/performances/hongyeon/hongyeon_blood_rain.tscn` = `UnitData.ultimate_performance`, 동작 `ult` 12장(원본 Aseprite `hongyeon_ult_swing`), 5.7초. 규칙은 위 "궁극기". 비·핏물은 `blood_rain.tscn` 의 `time` 하나로 그리고, 끝나면 `CardPerformance.stay` 로 옅은 비가 남는다 (전투를 새로 시작하면 지워짐). **궁극기가 날씨를 바꾸면 원래 날씨는 효과도 모습도 없어진다** (사용자 결정): 모습은 연출의 `clear_weather(time)` 키(1.42초), 효과는 `Battle.set_weather`. 핏물은 배경 씬의 숨은 Polygon2D `FloorArea`(그룹 `floor_area`) 안에만 — 새 배경에도 넣을 것
+- **궁극기는 본인·대상 유닛 빼고 전부 흐려지고 약간 어두워지며 시작** (2026-12-28 사용자 결정): `Scenes/performances/ultimate_focus.tscn`(`UltimateFocus.amount`)을 연출 씬에 넣는다. UI 층도 같이 흐려짐(그룹 `ultimate_blur_ui`). 밤 배경에서 캐릭터가 묻히면 `Actor/Lift`(조명 안 받는 그림 겹치기)를 쓴다
 - **모여드는 기운은 꼬리 줄기로** (2026-12-28 사용자 결정): 앞이 굵고 밝고 꼬리로 갈수록 가늘고 어두우며 휘어 들어온다. 네모 조각·직선으로 그리지 말 것. 그림은 `Art_src/vfx/stream_brush.py` 의 `stroke` 로, 코드로 그리는 것은 `HealOrbs`·`BloodSpears` 참고
 - **홍연 날아차기 연출** (2026-12-26): `Scenes/performances/hongyeon/hongyeon_flykick.tscn` — 동작 `flykick` 11장, 덮치기와 강화 3종의 `performance`. 웅크린 3번째 장 0.12~0.34초 멈춤 → 0.38초 뜬 장에 대상 앞(180)으로 순간이동 → 0.43초 차는 장에 hit·결과 → 0.63초에 바로 제자리로 복귀해 **제자리에서** 착지 3장 → 1.00초 idle (사용자 결정, 공중 2장 6·7번은 안 씀). **그림은 64×64 칸 안에서 좌우로 움직이지 않고 이동은 연출 씬이 맡는다**, 뜬 높이만 그림에 있음 (사용자 결정). `flykick` 장 길이 = 씬의 frame 키 간격이라 시간을 바꾸면 본체·발광 frames 도 같이 바꿀 것
 - **홍연 덧난 상처 연출** (2026-12-27): `Scenes/performances/hongyeon/hongyeon_wound.tscn` — 동작 `wound` 8장(원본 Aseprite `hongyeon_wound`), 덧난 상처와 강화 3종의 `performance`. 표식처럼 뒤로 돌아 0.24초 손을 펴 뻗음 → 0.31~0.54초 멈춤(시작에 눈빛) → 0.54초 움켜쥐는 장에 hit·결과·피 → 0.60초 당김 → 1.17초 idle. 제자리, `knockback` 0 (손이 닿지 않음). 멈춤이 시작될 때(0.31초) `ScarBurst` 가 달아오르기 시작해 7번 장이 타격과 맞고, 0.54초에 `BloodBurst` 가 홍연 쪽으로 뿜는다 (사용자 결정: X자 흉터 + 피는 파티클). 주먹에는 `FistClench`(`Scenes/performances/hongyeon/fist_clench.tscn`, 그림은 `Art_src/vfx/make_fist_clench.py`) 가 0.41초부터 붉은 기운을 적 쪽에서 빨아들이다 0.54초에 번쩍. 공통 피격 이펙트(흰 고리·불똥)는 `CardPerformance.no_hit_effect` 로 끔 (사용자 결정)
@@ -210,7 +218,7 @@
 - 인스펙터에서 `*_loc` 설명 딕셔너리는 한 줄로 편집한다 (여러 줄 글은 `\n` 으로)
 
 ### 아직 미구현/미정 (구현 전 확인 필요)
-키워드(버리기·연결 등), 덱 장수 제한, 2층 이상·공허 깊이, 이벤트 내용 늘리기, 휴식에서 카드 강화, 엘리트 적 구성·보상, 장비 강화, 궁극기 게이지, 패시브, 흐트러짐 게이지, 친밀도·협공, 장비 숙련도·등급(노말→레어→유니크→유물)
+키워드(버리기·연결 등), 덱 장수 제한, 2층 이상·공허 깊이, 이벤트 내용 늘리기, 휴식에서 카드 강화, 엘리트 적 구성·보상, 장비 강화, 다른 캐릭터의 궁극기, 패시브, 흐트러짐 게이지, 친밀도·협공, 장비 숙련도·등급(노말→레어→유니크→유물)
 
 ## Project Structure
 ```

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://yh6q3i64r1x0"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_p51f3"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_i3v6x"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_qvn38"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_4ou0p"]
+[ext_resource type="Script" uid="uid://c5rd1rublc5ed" path="res://Scripts/cards/effects/apply_status_effect.gd" id="5_e4hky"]
+[ext_resource type="Resource" uid="uid://cyk6ri76lk4mm" path="res://statuses/data/blood.tres" id="6_terhu"]
+
+[sub_resource type="Resource" id="Resource_4cnfe"]
+script = ExtResource("5_e4hky")
+status = ExtResource("6_terhu")
+target = 2
+
+[sub_resource type="Resource" id="Resource_5yu0i"]
+script = ExtResource("3_qvn38")
+event = 6
+filter = 1
+effects = Array[ExtResource("4_4ou0p")]([SubResource("Resource_4cnfe")])
+
+[resource]
+script = ExtResource("2_i3v6x")
+id = "weather_blood_scent"
+name_loc = Dictionary[String, String]({
+"en": "Scent of Blood",
+"ko": "피비린내"
+})
+description_loc = Dictionary[String, String]({
+"en": "Gain 1 Bleed every draw phase",
+"ko": "드로우 턴마다 출혈 1"
+})
+tag = 2
+uses_stacks = false
+triggers = Array[ExtResource("3_qvn38")]([SubResource("Resource_5yu0i")])
+hidden = true

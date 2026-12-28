@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://c0yv8aei0vlpo"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_wiqs2"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_tko2f"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.15, 0.1, 0.8, 0.8, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gu3nk"]
+gradient = SubResource("Gradient_tko2f")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_d5ep8"]
+offsets = PackedFloat32Array(0, 0.2, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.3, 0.25, 0.9, 0.9, 0.05, 0.05, 0.35, 0.6, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_f0xc6"]
+gradient = SubResource("Gradient_d5ep8")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="EyeLight" type="Node2D" unique_id=233443605]
+
+[node name="Streak" type="Sprite2D" parent="." unique_id=1558571358]
+material = SubResource("CanvasItemMaterial_wiqs2")
+scale = Vector2(0.6, 0.06)
+texture = SubResource("GradientTexture2D_gu3nk")
+
+[node name="Glow" type="Sprite2D" parent="." unique_id=84128985]
+material = SubResource("CanvasItemMaterial_wiqs2")
+scale = Vector2(0.3, 0.3)
+texture = SubResource("GradientTexture2D_f0xc6")

@@ -294,7 +294,7 @@ func test_emission_frames_match_body():
 			if et and bt:
 				assert_eq(et.region, bt.region, "%s %d" % [anim, i])
 				# 새 그림이 있는 동작만 자기 시트, 나머지는 idle 시트
-				var own: Dictionary = {&"mark": 1280, &"flykick": 1408, &"harqui": 896, &"wound": 1024, &"rip": 1024, &"yawn": 2048, &"claws": 2560, &"bloodlet": 1152, &"frenzy": 1664}
+				var own: Dictionary = {&"mark": 1280, &"flykick": 1408, &"harqui": 896, &"wound": 1024, &"rip": 1024, &"yawn": 2048, &"claws": 2560, &"bloodlet": 1152, &"frenzy": 1664, &"ult": 1536}
 				var sheet := "hongyeon_%s_emission.png" % (anim if own.has(anim) else "idle")
 				assert_true(et.atlas.resource_path.ends_with(sheet), "%s %d" % [anim, i])
 				assert_eq(et.atlas.get_size(), Vector2(own.get(anim, 512), 128))

@@ -150,3 +150,23 @@ func test_right_click_over_icon_still_cancels():
 	get_viewport().push_input(e, true)
 	assert_false(s.get_node("%BagPanel").visible)
 	assert_ne(_icon(s).mouse_filter, Control.MOUSE_FILTER_IGNORE, "툴팁은 그대로 떠야 한다")
+
+# 날씨를 바꾸는 궁극기: 연출의 clear_weather 키에 지금 날씨의 비와 아이콘이 걷힌다
+func test_performance_clears_weather():
+	var s := _test_screen(_w("rain"))
+	s.get_node("%PerformanceQueue").weather_clear.emit(0.1)
+	assert_almost_eq(_rain(s), 0.3, 0.05, "서서히")
+	await wait_seconds(0.25)
+	assert_eq(_rain(s), 0.0)
+	assert_false(_icon(s).visible)
+
+func test_restart_brings_weather_back_after_clear():
+	var s := _test_screen(_w("rain"))
+	for wait in [0.02, 0.25]:  # 걷히는 도중, 다 걷힌 뒤
+		s.get_node("%PerformanceQueue").weather_clear.emit(0.1)
+		await wait_seconds(wait)
+		s.restart()
+		await wait_seconds(0.2)
+		assert_almost_eq(_rain(s), 0.3, 0.0001)
+		assert_true(_icon(s).visible)
+		assert_eq(_icon(s).modulate.a, 1.0)

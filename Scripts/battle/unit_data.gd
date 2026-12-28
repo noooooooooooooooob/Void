@@ -30,6 +30,11 @@ extends Resource
 @export var skill_performance: PackedScene
 ## 특수 카드의 기본 연출
 @export var special_performance: PackedScene
+## 궁극기 연출 씬 (2026-12-28, 루트 = CardPerformance). 규칙은 아래 ultimate.
+@export var ultimate_performance: PackedScene
+## 궁극기 규칙 (비우면 궁극기 없음). 이름·설명·사용 조건(conditions)·효과(effects)만 쓴다 — SP·대상 등 나머지 카드 칸은 무시.
+## 조건을 만족하면 자기 차례에 전투당 한 번 쓸 수 있다 (사용자 결정 2026-12-28)
+@export var ultimate: CardData
 @export_group("스탯")
 ## 최대 HP
 @export var max_hp: int = 100

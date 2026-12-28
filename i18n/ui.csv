@@ -182,6 +182,7 @@ UI_BATTLE_LOG_WEATHER_NONE,전투 기록 날씨가 없어짐,날씨가 걷혔다
 UI_BATTLE_LOG_WHO_STATUS,전투 기록 행위자 없는 출처,(상태),(Status)
 UI_STATUS_BLOCK,유닛 줄 방어도,방어도 %d,Block %d
 UI_STATUS_STAMINA,유닛 줄 스태미너,스태미너 %d,Stamina %d
+UI_STATUS_ULTIMATE,유닛 줄 ★ 버튼 툴팁,궁극기,Ultimate
 UI_BUILD_BLEED,본능 카드 빌드 출혈,출혈,Bleed
 UI_BUILD_FRENZY,본능 카드 빌드 광폭,광폭,Frenzy
 UI_BUILD_SURVIVAL,본능 카드 빌드 생존,생존,Survival

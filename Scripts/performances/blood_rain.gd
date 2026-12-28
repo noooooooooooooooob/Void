@@ -1,0 +1,246 @@
+@tool
+class_name BloodRain
+extends Node2D
+## 핏빛 비 (홍연 궁극기, 설계 docs/superpowers/specs/2026-12-28-hongyeon-blood-rain-performance-design.md).
+## 흑백 → 핏방울이 투둑투둑 점점 잦게 → 빗줄기 → 폭우 → 옅은 비. 바닥에 핏물이 차오르고 화면에 붉은 기가 돈다.
+##
+## 쓰는 법: 연출 씬 루트 바로 아래, **Actor 다음 순서**에 행위자 발밑(Home)과 같은 자리로 놓고 time 속성 트랙을 0초 = 0 … 로 넣는다.
+## 모든 모습이 time 하나로 정해져서 히트스톱 때 같이 멈춘다. 연출 씬의 stay 에 이 노드를 넣으면 연출이 끝난 뒤에도 옅은 비로 남는다.
+## 핏물이 고이는 자리는 배경 씬의 FloorArea(그룹 floor_area 의 Polygon2D)를 따른다.
+##
+## 자식 순서: Copy1·Shade·Pool (z −2 = 유닛 뒤) / Copy2·Grade (유닛까지 색을 입힘) / Rain·Drops (맨 앞, 색을 안 받음)
+
+## 배경 씬의 바닥 모양이 들어 있는 그룹
+const FLOOR_GROUP := &"floor_area"
+## 그림 1픽셀의 크기 (640×360 격자)
+const DOT := 3.0
+## 바닥이 납작해 보이는 비율 (가로 ÷ 세로)
+const FLAT := 2.6
+const DARK := Color8(128, 12, 32)
+const DEEP := Color8(206, 24, 48)
+const RED := Color8(255, 60, 74)
+const LIGHT := Color8(255, 226, 214)
+
+## 지금 시각 (초). 타임라인이 움직인다
+@export var time := 0.0:
+	set(v):
+		time = v
+		_apply()
+
+@export_group("시각 (초)")
+## 흑백이 되기 시작 (피를 쏜 직후)
+@export var grey_time := 1.47
+## 첫 방울이 떨어짐
+@export var drop_time := 2.52
+## 방울이 빗줄기로 바뀌기 시작
+@export var rain_time := 3.47
+## 폭우
+@export var pour_time := 4.57
+## 옅은 비로 가라앉음
+@export var settle_time := 5.67
+@export_group("세기")
+## 다 내린 뒤 남는 비의 세기 (폭우 = 1)
+@export_range(0.0, 1.0) var rest := 0.18
+## 첫 방울과 다음 방울 사이의 시간 (초). 갈수록 좁아진다
+@export var first_gap := 0.36
+## 핏물이 다 차올랐을 때의 높이 (낮을수록 넓게 고인다)
+@export_range(0.0, 1.0) var pool_level := 0.54
+## 밝은 배경이 어두워지는 비율
+@export_range(0.0, 1.0) var shade := 0.45
+
+var _floor := PackedVector2Array()  # 바닥 모양 (이 노드 기준). 처음 쓸 때 구한다
+var _drops := PackedVector3Array()  # 방울: x, y (이 노드 기준), z = 떨어지는 시각
+var _lingering := false
+
+
+func _ready() -> void:
+	$Drops.draw.connect(_draw_drops)
+	_apply()
+
+
+func _process(delta: float) -> void:
+	if _lingering:
+		time += delta
+
+
+## 연출이 끝난 뒤 남을 때 (PerformanceQueue 가 부름): 스스로 시간을 흘려 옅은 비를 이어 간다
+func linger() -> void:
+	_lingering = true
+
+
+## 비의 세기 (0~1). 천천히 늘어 pour_time 에 폭우, 그 뒤 rest 까지 옅어진다. 셰이더 heavy_at 과 같은 식
+func heaviness(t: float) -> float:
+	var up := pow(clampf((t - rain_time) / (pour_time - rain_time), 0.0, 1.0), 2.2)
+	return up * (1.0 - (1.0 - rest) * smoothstep(pour_time + 0.7, settle_time, t))
+
+
+## 흑백인 정도 (0~1)
+func greyness(t: float) -> float:
+	return smoothstep(grey_time, grey_time + 0.25, t) * (1.0 - smoothstep(rain_time + 0.3, pour_time + 0.2, t))
+
+
+## 붉은 기·바닥 젖음 (0~1)
+func wetness(t: float) -> float:
+	return smoothstep(rain_time, pour_time + 0.4, t)
+
+
+## 바닥 모양 (이 노드 기준). 배경에 FloorArea 가 없으면 발보다 조금 위부터 화면 아래까지 전체
+func floor_polygon() -> PackedVector2Array:
+	if _floor.is_empty():
+		var area := get_tree().get_first_node_in_group(FLOOR_GROUP) as Polygon2D if is_inside_tree() else null
+		if area:
+			_floor = global_transform.affine_inverse() * (area.global_transform * area.polygon)
+		else:
+			_floor = PackedVector2Array([Vector2(-2000, -200), Vector2(2000, -200), Vector2(2000, 900), Vector2(-2000, 900)])
+	return _floor
+
+
+## 바닥과 방울 자리를 다시 구한다 (자리가 바뀌었을 때)
+func reset_floor() -> void:
+	_floor.clear()
+	_drops.clear()
+
+
+## 떨어지는 방울들 (x, y, 떨어지는 시각). 첫 방울은 행위자 발 옆, 나머지는 바닥 위 무작위 (늘 같은 자리)
+func drops() -> PackedVector3Array:
+	if not _drops.is_empty():
+		return _drops
+	var area := floor_polygon()
+	var box := _box(area)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 12
+	_drops.append(Vector3(39, 15, drop_time))
+	var t := drop_time
+	var gap := first_gap
+	while t < pour_time - 0.1 and _drops.size() < 40:
+		t += gap * rng.randf_range(0.75, 1.25)
+		gap = maxf(0.02, gap * 0.8)
+		# 앞의 방울과 멀리 떨어진 자리를 고른다. 아래쪽은 손패에 가려서 뺀다
+		var at := Vector2.ZERO
+		var far := 210.0 if _drops.size() < 8 else 75.0
+		for _try in 99:
+			at = Vector2(rng.randf_range(box.position.x + 100.0, box.end.x - 100.0), rng.randf_range(box.position.y + 30.0, box.position.y + box.size.y * 0.72))
+			if Geometry2D.is_point_in_polygon(at, area) and absf(at.x - _drops[-1].x) > far:
+				break
+		_drops.append(Vector3(at.x, at.y, t))
+	return _drops
+
+
+# 바닥 모양을 둘러싼 네모
+func _box(area: PackedVector2Array) -> Rect2:
+	var box := Rect2(area[0], Vector2.ZERO)
+	for p in area:
+		box = box.expand(p)
+	return box
+
+
+# 지금 시각의 모습을 자식들에 넣는다
+func _apply() -> void:
+	if not is_node_ready() or not is_inside_tree():
+		return
+	var grey := greyness(time)
+	var wet := wetness(time)
+	# 1. 화면 색
+	$Copy1.visible = wet > 0.0
+	$Shade.visible = wet > 0.0
+	$Shade.material.set_shader_parameter(&"strength", shade * wet)
+	$Copy2.visible = grey > 0.0 or wet > 0.0
+	$Grade.visible = $Copy2.visible
+	$Grade.material.set_shader_parameter(&"grey", grey)
+	$Grade.material.set_shader_parameter(&"red", wet)
+	# 2. 핏물과 빗줄기
+	$Pool.visible = time >= drop_time
+	$Rain.visible = time >= rain_time
+	if time >= drop_time:
+		_apply_floor()
+	$Drops.queue_redraw()
+
+
+# 바닥에 고이는 핏물과 비의 값
+func _apply_floor() -> void:
+	var area := floor_polygon()
+	# 픽셀 격자가 배경 그림과 맞게, 배경 좌표로 바꾸는 값
+	var origin := position + (get_parent() as Node2D).position if get_parent() is Node2D else position
+	var box := _box(area)
+	var top := (box.position.y + origin.y) / DOT
+	if $Pool.polygon != area:
+		$Pool.polygon = area
+		var spots := PackedVector4Array()
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 5
+		for d in drops():
+			spots.append(Vector4((d.x + origin.x) / DOT, (d.y + origin.y) / DOT, d.z, 7.0 + 5.0 * rng.randf()))
+		$Pool.material.set_shader_parameter(&"spot_count", spots.size())
+		spots.resize(40)
+		$Pool.material.set_shader_parameter(&"spots", spots)
+	var pool: ShaderMaterial = $Pool.material
+	pool.set_shader_parameter(&"origin", origin)
+	pool.set_shader_parameter(&"top_y", top)
+	pool.set_shader_parameter(&"bottom_y", (box.end.y + origin.y) / DOT)
+	pool.set_shader_parameter(&"time", time)
+	pool.set_shader_parameter(&"level", lerpf(0.92, pool_level, smoothstep(rain_time - 0.1, pour_time + 0.7, time)))
+	var rain: ShaderMaterial = $Rain.material
+	for k: StringName in [&"time", &"rain_time", &"pour_time", &"settle_time", &"rest"]:
+		rain.set_shader_parameter(k, get(k))
+	rain.set_shader_parameter(&"origin", origin)
+	rain.set_shader_parameter(&"top_y", top)
+
+
+# 떨어지는 방울, 닿은 자리의 물결과 튀는 피, 빗속의 작은 물결
+func _draw_drops() -> void:
+	if time < drop_time - 0.2:
+		return
+	var list := drops()
+	for i in list.size():
+		var at := Vector2(list[i].x, list[i].y)
+		var u := time - list[i].z
+		# 1. 떨어지는 중: 화면 위에서 점점 빠르게. 끝이 밝다
+		if u > -0.17 and u < 0.0:
+			var y := lerpf(at.y - 1100.0, at.y, pow((u + 0.17) / 0.17, 1.3))
+			_bar(Vector2(at.x, y - 39.0), 1, 13, RED)
+			_bar(Vector2(at.x, y - 12.0), 2 if i < 9 else 1, 4, LIGHT)
+		# 2. 닿은 뒤: 물결과 튀는 피. 첫 방울이 가장 크다
+		var life := 0.5 if i == 0 else 0.34
+		if u < 0.0 or u >= life:
+			continue
+		u /= life
+		var big := 1.0 if i == 0 else 0.5 if i < 9 else 0.3
+		_ring(at, (3.0 + 70.0 * big * (1.0 - (1.0 - u) * (1.0 - u))), 2 if u < 0.35 else 1, RED if u < 0.45 else DEEP)
+		if i == 0 and u > 0.2:
+			_ring(at, 44.0 * (u - 0.2), 1, DEEP)
+		if u < 0.3:
+			for a: float in [-2.4, -1.9, -1.2, -0.7]:
+				var v := Vector2.from_angle(a) * u * 40.0 * sqrt(big)
+				_bar(at + (v + Vector2(0, u * u * 60.0)) * DOT, 1, 1, LIGHT)
+	# 3. 빗방울이 핏물에 이는 작은 물결
+	var heavy := heaviness(time)
+	if heavy <= 0.05:
+		return
+	var box := _box(floor_polygon())
+	var step := int(time * 30.0)
+	for q in int(30.0 * sqrt(heavy)):
+		var p := box.position + Vector2(_rand(step / 5, q), _rand(step / 5, q + 500)) * box.size
+		if Geometry2D.is_point_in_polygon(p, floor_polygon()):
+			var g := step % 5
+			_ring(p, 1.5 + g * 1.7, 1, Color(DEEP if g > 2 else RED, 0.78 - g * 0.14))
+
+
+# 납작한 고리. r = 가로 반지름, w = 두께 (격자 칸)
+func _ring(at: Vector2, r: float, w: int, color: Color) -> void:
+	var n := maxi(12, int(r * 8.0))
+	var last := Vector2.INF
+	for i in n:
+		var p := ((at / DOT + Vector2.from_angle(TAU * i / n) * Vector2(r, r / FLAT)).round()) * DOT
+		if p != last:
+			$Drops.draw_rect(Rect2(p, Vector2(w, 1) * DOT), color)
+		last = p
+
+
+# w × h 칸의 네모
+func _bar(at: Vector2, w: int, h: int, color: Color) -> void:
+	$Drops.draw_rect(Rect2((at / DOT).round() * DOT, Vector2(w, h) * DOT), color)
+
+
+# 늘 같은 무작위 값 0~1
+func _rand(i: int, salt: int) -> float:
+	return fposmod(sin(i * 12.9898 + salt * 78.233) * 43758.5453, 1.0)

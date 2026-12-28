@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://cmu804proos7q"]
+
+[ext_resource type="Script" uid="uid://bqhjpjbsn0da8" path="res://Scripts/performances/blood_rain.gd" id="1_2gqjp"]
+[ext_resource type="Shader" uid="uid://nmxy6gx0wiy4" path="res://Scripts/performances/blood_rain_shade.gdshader" id="2_sm6nd"]
+[ext_resource type="Shader" uid="uid://dy8blvbjyymec" path="res://Scripts/performances/blood_pool.gdshader" id="3_qwcyu"]
+[ext_resource type="Shader" uid="uid://106k5m4itq8f" path="res://Scripts/performances/blood_grade.gdshader" id="4_xaqvb"]
+[ext_resource type="Shader" uid="uid://b6wvk28ssrrmd" path="res://Scripts/performances/blood_rain.gdshader" id="5_r3yk8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2gqjp"]
+resource_local_to_scene = true
+shader = ExtResource("2_sm6nd")
+shader_parameter/strength = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sm6nd"]
+resource_local_to_scene = true
+shader = ExtResource("3_qwcyu")
+shader_parameter/origin = null
+shader_parameter/dot_size = null
+shader_parameter/top_y = null
+shader_parameter/bottom_y = null
+shader_parameter/time = null
+shader_parameter/level = null
+shader_parameter/spots = null
+shader_parameter/spot_count = null
+shader_parameter/blood = null
+shader_parameter/shine = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qwcyu"]
+resource_local_to_scene = true
+shader = ExtResource("4_xaqvb")
+shader_parameter/grey = null
+shader_parameter/red = null
+shader_parameter/red_tint = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xaqvb"]
+resource_local_to_scene = true
+shader = ExtResource("5_r3yk8")
+shader_parameter/origin = null
+shader_parameter/dot_size = null
+shader_parameter/top_y = null
+shader_parameter/time = null
+shader_parameter/rain_time = null
+shader_parameter/pour_time = null
+shader_parameter/settle_time = null
+shader_parameter/rest = null
+shader_parameter/far_color = null
+shader_parameter/near_color = null
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_r3yk8"]
+light_mode = 1
+
+[node name="BloodRain" type="Node2D" unique_id=879740666]
+script = ExtResource("1_2gqjp")
+
+[node name="Copy1" type="BackBufferCopy" parent="." unique_id=616838055]
+visible = false
+z_index = -2
+copy_mode = 2
+
+[node name="Shade" type="Polygon2D" parent="." unique_id=1402241657]
+visible = false
+z_index = -2
+material = SubResource("ShaderMaterial_2gqjp")
+polygon = PackedVector2Array(-3000, -2000, 3000, -2000, 3000, 2000, -3000, 2000)
+
+[node name="Pool" type="Polygon2D" parent="." unique_id=242744808]
+visible = false
+z_index = -2
+material = SubResource("ShaderMaterial_sm6nd")
+polygon = PackedVector2Array(-3000, -2000, 3000, -2000, 3000, 2000, -3000, 2000)
+
+[node name="Copy2" type="BackBufferCopy" parent="." unique_id=157728156]
+visible = false
+copy_mode = 2
+
+[node name="Grade" type="Polygon2D" parent="." unique_id=1135737812]
+visible = false
+material = SubResource("ShaderMaterial_qwcyu")
+polygon = PackedVector2Array(-3000, -2000, 3000, -2000, 3000, 2000, -3000, 2000)
+
+[node name="Rain" type="Polygon2D" parent="." unique_id=714584196]
+visible = false
+material = SubResource("ShaderMaterial_xaqvb")
+polygon = PackedVector2Array(-3000, -2000, 3000, -2000, 3000, 2000, -3000, 2000)
+
+[node name="Drops" type="Node2D" parent="." unique_id=1505600653]
+material = SubResource("CanvasItemMaterial_r3yk8")

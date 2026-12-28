@@ -379,5 +379,10 @@ texture = SubResource("GradientTexture2D_2vm7y")
 texture_scale = 6.0
 height = 150.0
 
+[node name="FloorArea" type="Polygon2D" parent="." unique_id=621265839 groups=["floor_area"]]
+visible = false
+color = Color(1, 0, 0, 0.35)
+polygon = PackedVector2Array(800, 232, 1120, 232, 1920, 680, 1920, 1080, 0, 1080, 0, 680)
+
 [editable path="Ally Board"]
 [editable path="Enemy Board"]

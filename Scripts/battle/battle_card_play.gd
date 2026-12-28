@@ -121,6 +121,30 @@ func play_card(u: BattleUnit, card: CardData, origin: BattleUnit = null, dash_to
 	return true
 
 
+## u 가 궁극기(UnitData.ultimate)를 쓸 수 있는지: 살아 있음 → 궁극기가 있음 → 이번 전투에 안 씀 → 사용 조건
+func can_use_ultimate(u: BattleUnit) -> bool:
+	if not u.alive or u.data.ultimate == null or u.ultimate_used:
+		return false
+	var ctx := card_context(u, u.data.ultimate)
+	return u.data.ultimate.conditions.all(func(c: CardCondition): return c.check(ctx))
+
+
+## u 가 궁극기를 쓴다. 못 쓰면 false. 비용이 없고 손패·더미·카드 기록과 상관없다 (카드 사용이 아님).
+## 순서: ULTIMATE_STARTED → 효과를 위에서부터 차례로 (대상 = 자신) → ULTIMATE_ENDED
+func use_ultimate(u: BattleUnit) -> bool:
+	if not can_use_ultimate(u):
+		return false
+	u.ultimate_used = true
+	var ult := u.data.ultimate
+	battle.events.emit(BattleEvent.make(BattleTypes.Event.ULTIMATE_STARTED, u, u, 0, ult, ult))
+	var ctx := card_context(u, ult)
+	ctx.targets = [u] as Array[BattleUnit]
+	for effect in ult.effects:
+		effect.apply(ctx)
+	battle.events.emit(BattleEvent.make(BattleTypes.Event.ULTIMATE_ENDED, u, u, 0, ult, ult))
+	return true
+
+
 ## 카드 사용용 실행 정보: 행위자 = 주인 = 사용자, 출처 = 실제로 쓰는 카드
 func card_context(u: BattleUnit, eff: CardData) -> EffectContext:
 	var ctx := EffectContext.new()

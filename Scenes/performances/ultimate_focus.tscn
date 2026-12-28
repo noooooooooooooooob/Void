@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://j6f1iu2h1fyg"]
+
+[ext_resource type="Script" uid="uid://gdbq01tjlqb5" path="res://Scripts/performances/ultimate_focus.gd" id="1_ebj8r"]
+[ext_resource type="Shader" uid="uid://c87gsjfapf2n5" path="res://Scripts/performances/ui_blur.gdshader" id="2_ncnw7"]
+[ext_resource type="Shader" uid="uid://cr1gagtgh12hl" path="res://Scripts/performances/ultimate_focus.gdshader" id="3_vuoj5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ebj8r"]
+resource_local_to_scene = true
+shader = ExtResource("2_ncnw7")
+shader_parameter/amount = null
+shader_parameter/blur = null
+shader_parameter/dim = null
+shader_parameter/dark = null
+shader_parameter/grey = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ncnw7"]
+resource_local_to_scene = true
+shader = ExtResource("3_vuoj5")
+shader_parameter/amount = null
+shader_parameter/blur = null
+shader_parameter/dim = null
+shader_parameter/dark = null
+shader_parameter/grey = null
+
+[node name="UltimateFocus" type="Node2D" unique_id=750538218]
+z_index = -2
+script = ExtResource("1_ebj8r")
+ui_material = SubResource("ShaderMaterial_ebj8r")
+
+[node name="Copy" type="BackBufferCopy" parent="." unique_id=13592902]
+visible = false
+copy_mode = 2
+
+[node name="Veil" type="Polygon2D" parent="." unique_id=57304395]
+visible = false
+material = SubResource("ShaderMaterial_ncnw7")
+polygon = PackedVector2Array(-3000, -2000, 3000, -2000, 3000, 2000, -3000, 2000)

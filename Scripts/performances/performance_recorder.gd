@@ -6,6 +6,7 @@ extends RefCounted
 ## 규칙 (설계 1장):
 ## - BEFORE_CARD_PLAYED 가 오면 카드 단계를 연다. 카드 안에서 또 카드가 쓰이면 바깥 단계에 같이 담는다(깊이로 셈).
 ## - AFTER_CARD_PLAYED 로 깊이가 0 이 되면 유닛 상태를 찍고 단계를 닫는다.
+## - 궁극기(ULTIMATE_STARTED ~ ULTIMATE_ENDED)도 카드 한 장처럼 한 단계로 묶는다.
 ## - 카드 밖의 이벤트는 하나씩 즉시 단계가 된다 (이벤트 직후 상태를 찍음).
 
 ## 기록하는 전투
@@ -34,7 +35,7 @@ func take_steps() -> Array[PerformanceStep]:
 
 func _on_event(e: BattleEvent) -> void:
 	# 1. 카드 시작: 바깥 카드면 새 단계를 연다
-	if e.type == BattleTypes.Event.BEFORE_CARD_PLAYED:
+	if e.type == BattleTypes.Event.BEFORE_CARD_PLAYED or e.type == BattleTypes.Event.ULTIMATE_STARTED:
 		if _depth == 0:
 			_open = PerformanceStep.new()
 			_open.kind = PerformanceStep.Kind.CARD
@@ -50,7 +51,7 @@ func _on_event(e: BattleEvent) -> void:
 	# 2. 카드 안의 이벤트: 열린 단계에 담고, 바깥 카드가 끝나면 닫는다
 	if _depth > 0:
 		_open.events.append(e)
-		if e.type == BattleTypes.Event.AFTER_CARD_PLAYED:
+		if e.type == BattleTypes.Event.AFTER_CARD_PLAYED or e.type == BattleTypes.Event.ULTIMATE_ENDED:
 			_depth -= 1
 			if _depth == 0:
 				_open.snapshot(_battle.units)
