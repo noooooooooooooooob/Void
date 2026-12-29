@@ -1,7 +1,7 @@
 extends Node
-## 게임 설정 autoload (`GameSettings`). 화면 설정(DisplaySettings)·언어(locale)·화면 번쩍임(screen_flash)을 다룬다.
+## 게임 설정 autoload (`GameSettings`). 화면 설정(DisplaySettings)·언어(locale)·화면 번쩍임(screen_flash)·먹 움직임(ink_motion)을 다룬다.
 ## - 시작할 때 `user://settings.cfg` 를 읽어 창에 적용한다. 파일이 없으면 아무것도 적용하지 않는다 (프로젝트 설정 그대로)
-## - 설정 창(SettingsPanel)이 set_mode / set_window_size / set_locale / set_screen_flash 를 부르면 바로 적용하고 바로 저장한다
+## - 설정 창(SettingsPanel)이 set_mode / set_window_size / set_locale / set_screen_flash / set_ink_motion 을 부르면 바로 적용하고 바로 저장한다
 ## 계획 docs/superpowers/plans/2026-11-28-display-settings.md
 
 ## 화면 설정이 바뀌고 적용된 뒤
@@ -28,6 +28,8 @@ var display := DisplaySettings.new()
 var locale := ""
 ## 화면 번쩍임(번개)을 보일지. 빛에 민감한 사람을 위해 끌 수 있다
 var screen_flash := true
+## 화면의 먹이 일렁일지. 끄면 가장자리가 멈추고 화면 전환도 짧게 어두워졌다 밝아진다
+var ink_motion := true
 
 
 func _ready() -> void:
@@ -42,6 +44,7 @@ func _ready() -> void:
 	# 언어는 창 적용(에디터·헤드리스 건너뜀)과 무관하게 항상 적용.
 	# 저장된 값이 없으면 OS 언어 대신 프로젝트 기본(ko) — 대사 표·이름표가 한 언어로 맞게 (기획)
 	TranslationServer.set_locale(locale if locale != "" else DEFAULT_LOCALE)
+	_apply_ink_motion()
 
 
 ## 실행 인자 목록에 넘침 확인 모드 인자(`--loc-pseudo`)가 있으면 true
@@ -59,6 +62,8 @@ func load_settings() -> bool:
 	# 참/거짓이 아닌 값(깨진 파일)은 기본값(켜짐)으로
 	var f = cfg.get_value("effects", "screen_flash", true)
 	screen_flash = f if f is bool else true
+	var m = cfg.get_value("effects", "ink_motion", true)
+	ink_motion = m if m is bool else true
 	return true
 
 
@@ -70,6 +75,7 @@ func save_settings() -> void:
 	if locale != "":
 		cfg.set_value("language", "locale", locale)
 	cfg.set_value("effects", "screen_flash", screen_flash)
+	cfg.set_value("effects", "ink_motion", ink_motion)
 	var err := cfg.save(save_path)
 	if err != OK:
 		push_warning("GameSettings: 설정을 저장하지 못했어요 (%s)" % error_string(err))
@@ -116,6 +122,18 @@ func set_locale(code: String) -> void:
 func set_screen_flash(on: bool) -> void:
 	screen_flash = on
 	save_settings()
+
+
+## 먹 움직임을 켜거나 끈다 → 바로 적용 → 저장
+func set_ink_motion(on: bool) -> void:
+	ink_motion = on
+	_apply_ink_motion()
+	save_settings()
+
+
+# 먹 셰이더(ink.gdshader)가 읽는 전역 값을 넣는다
+func _apply_ink_motion() -> void:
+	RenderingServer.global_shader_parameter_set("ink_motion", 1.0 if ink_motion else 0.0)
 
 
 func _commit() -> void:

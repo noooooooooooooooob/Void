@@ -118,7 +118,7 @@ func activate(index: int) -> void:
 			if office_scene == null:
 				push_warning("TitleScreen: office_scene 이 비어 있어요")
 				return
-			get_tree().change_scene_to_packed(office_scene)
+			ScreenTransition.go(office_scene)
 		Item.SETTINGS:
 			# 설정 창 (화면 모드·창 크기, 2026-11-28)
 			%SettingsPanel.open()

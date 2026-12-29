@@ -10,7 +10,7 @@ global uniform float ink_motion;
 /** 먹의 색 */
 uniform vec4 ink_color : source_color = vec4(0.043, 0.043, 0.055, 1.0);
 
-group_uniforms 모양;
+group_uniforms shape; // 어디에 먹이 있나
 /** 변마다 먹의 두께: 왼쪽, 위, 오른쪽, 아래. 음수면 그 변에는 먹이 없다. */
 uniform vec4 margin = vec4(0.0);
 /** 위쪽 가장자리에 더할 두께 (CurveTexture: 가로 = 화면 왼쪽~오른쪽, 값 = px). 비우면 곧다. */
@@ -26,7 +26,7 @@ uniform float spread = 0.0;
 /** 좌우 변의 거리에 곱하는 값. 1 보다 작으면 좌우에서 더 빨리 닫힌다. */
 uniform float side_weight = 1.0;
 
-group_uniforms 가장자리;
+group_uniforms edge; // 가장자리의 거칠기
 /** 큰 굴곡의 높이(px) */
 uniform float big = 27.0;
 /** 잔 굴곡의 높이(px) */

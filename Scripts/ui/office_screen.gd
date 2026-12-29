@@ -31,7 +31,7 @@ var _dispatch: Control
 var _first: Button
 
 ## 씬을 바꾸는 함수 (테스트에서는 바꿔 끼운다)
-var change_scene: Callable = func(path: String): get_tree().change_scene_to_file(path)
+var change_scene: Callable = func(path: String): ScreenTransition.go_file(path)
 
 var _panels: Array[OfficePanel] = []
 

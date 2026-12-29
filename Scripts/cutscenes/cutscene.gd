@@ -232,7 +232,7 @@ func _finish() -> void:
 				StageRun.story_part = "arrival"
 				next_scene = FirstFloor.STORY
 	if next_scene != "":
-		get_tree().change_scene_to_file.call_deferred(next_scene)
+		ScreenTransition.go_file(next_scene)
 
 func _close_bubble() -> void:
 	if _bubble:

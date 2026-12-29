@@ -354,4 +354,4 @@ func _go(path: String) -> void:
 	# 트리 밖(테스트에서 new() 로 만든 StageRun)이면 씬을 바꾸지 않는다. 자동 로드는 항상 트리 안
 	if not is_inside_tree():
 		return
-	get_tree().change_scene_to_file.call_deferred(path)
+	ScreenTransition.go_file(path)

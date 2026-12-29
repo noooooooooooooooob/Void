@@ -118,3 +118,22 @@ func test_has_pseudo_arg():
 	assert_true(g.has_pseudo_arg(PackedStringArray(["en", "--loc-pseudo"])))
 	assert_false(g.has_pseudo_arg(PackedStringArray(["en"])))
 	assert_false(g.has_pseudo_arg(PackedStringArray()))
+
+
+func test_ink_motion_saved_and_loaded():
+	var g := _settings()
+	assert_true(g.ink_motion, "기본 = 켜짐")
+	g.set_ink_motion(false)
+	var h := _settings()
+	assert_true(h.load_settings())
+	assert_false(h.ink_motion)
+	assert_true(h.screen_flash, "다른 값은 그대로")
+
+
+func test_ink_motion_bad_value_falls_back_to_on():
+	var cfg := ConfigFile.new()
+	cfg.set_value("effects", "ink_motion", 3)
+	cfg.save(PATH)
+	var g := _settings()
+	g.load_settings()
+	assert_true(g.ink_motion)
