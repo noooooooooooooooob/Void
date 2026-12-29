@@ -1,10 +1,23 @@
 [gd_scene format=3 uid="uid://cmu804proos7q"]
 
 [ext_resource type="Script" uid="uid://bqhjpjbsn0da8" path="res://Scripts/performances/blood_rain.gd" id="1_2gqjp"]
+[ext_resource type="Shader" uid="uid://baou3bxwuyk7l" path="res://Scripts/performances/blood_pool_shape.gdshader" id="2_qwcyu"]
 [ext_resource type="Shader" uid="uid://nmxy6gx0wiy4" path="res://Scripts/performances/blood_rain_shade.gdshader" id="2_sm6nd"]
 [ext_resource type="Shader" uid="uid://dy8blvbjyymec" path="res://Scripts/performances/blood_pool.gdshader" id="3_qwcyu"]
 [ext_resource type="Shader" uid="uid://106k5m4itq8f" path="res://Scripts/performances/blood_grade.gdshader" id="4_xaqvb"]
 [ext_resource type="Shader" uid="uid://b6wvk28ssrrmd" path="res://Scripts/performances/blood_rain.gdshader" id="5_r3yk8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r3yk8"]
+resource_local_to_scene = true
+shader = ExtResource("2_qwcyu")
+shader_parameter/shape_from = null
+shader_parameter/shape_size = null
+shader_parameter/top_y = null
+shader_parameter/bottom_y = null
+shader_parameter/time = null
+shader_parameter/level = null
+shader_parameter/spots = null
+shader_parameter/spot_count = null
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2gqjp"]
 resource_local_to_scene = true
@@ -14,16 +27,18 @@ shader_parameter/strength = null
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sm6nd"]
 resource_local_to_scene = true
 shader = ExtResource("3_qwcyu")
+shader_parameter/shape_from = null
 shader_parameter/origin = null
 shader_parameter/dot_size = null
 shader_parameter/top_y = null
-shader_parameter/bottom_y = null
 shader_parameter/time = null
-shader_parameter/level = null
-shader_parameter/spots = null
-shader_parameter/spot_count = null
-shader_parameter/blood = null
+shader_parameter/heavy = null
+shader_parameter/reflect_strength = null
+shader_parameter/thin = null
+shader_parameter/body = null
+shader_parameter/deep = null
 shader_parameter/shine = null
+shader_parameter/ripple = null
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qwcyu"]
 resource_local_to_scene = true
@@ -49,8 +64,20 @@ shader_parameter/near_color = null
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_r3yk8"]
 light_mode = 1
 
-[node name="BloodRain" type="Node2D" unique_id=879740666]
+[node name="BloodRain" type="Node2D" unique_id=879740666 groups=["blood_rain"]]
 script = ExtResource("1_2gqjp")
+
+[node name="Shape" type="SubViewport" parent="." unique_id=72547426]
+disable_3d = true
+use_hdr_2d = true
+size = Vector2i(1320, 700)
+render_target_update_mode = 0
+
+[node name="Thickness" type="ColorRect" parent="Shape" unique_id=155416943]
+material = SubResource("ShaderMaterial_r3yk8")
+offset_right = 1320.0
+offset_bottom = 700.0
+mouse_filter = 2
 
 [node name="Copy1" type="BackBufferCopy" parent="." unique_id=616838055]
 visible = false

@@ -72,7 +72,7 @@ func test_big_drops_cover_the_floor_and_leave_puddles():
 		xs.append(d.x + 860.0)
 	assert_eq(xs.filter(func(x): return x < 640.0).size() >= 2, true, "왼쪽에도")
 	assert_eq(xs.filter(func(x): return x > 1280.0).size() >= 2, true, "오른쪽에도")
-	var spots: PackedVector4Array = r.get_node("Pool").material.get_shader_parameter(&"spots")
+	var spots: PackedVector4Array = r.get_node("Shape/Thickness").material.get_shader_parameter(&"spots")
 	for i in BloodRain.BIG_DROPS:
 		assert_gt(spots[i].w, 15.0, "큰 웅덩이 %d" % i)
 
@@ -105,3 +105,38 @@ func test_cut_corners_stay_empty_when_widened():
 		assert_true(Geometry2D.is_point_in_polygon(at, p), str(at))
 	for at: Vector2 in [Vector2(50, 1050), Vector2(1870, 1050), Vector2(-100, 1000), Vector2(2000, 1000)]:
 		assert_false(Geometry2D.is_point_in_polygon(at, p), "빼 둔 구석 " + str(at))
+
+# 비가 오기 전에는 방울이 떨어진 자리에만 핏물이 있다 (무늬의 가장 높은 곳 1.0 과 튄 방울 여유 0.13 보다 위)
+func test_floor_is_dry_until_it_rains():
+	assert_gt(r.level_at(r.drop_time), 1.13)
+	assert_almost_eq(r.level_at(r.full_time()), r.pool_level, 0.001)
+
+# 핏물 모양은 차오르는 동안만 다시 그리고, 다 차면 그대로 쓴다
+func test_shape_is_drawn_only_while_filling():
+	var shape: SubViewport = r.get_node("Shape")
+	assert_eq(shape.size, BloodRain.SHAPE_SIZE)
+	r.time = 4.0
+	assert_eq(shape.render_target_update_mode, SubViewport.UPDATE_ONCE, "차오르는 중")
+	r.time = r.full_time() + 0.1
+	shape.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	r.time = r.full_time() + 5.0
+	assert_eq(shape.render_target_update_mode, SubViewport.UPDATE_DISABLED, "다 찬 뒤")
+	r.time = 4.0
+	assert_eq(shape.render_target_update_mode, SubViewport.UPDATE_ONCE, "막대를 되돌리면 다시")
+
+func test_has_pool_after_first_drop():
+	r.time = r.drop_time - 0.1
+	assert_false(r.has_pool())
+	r.time = r.drop_time
+	assert_true(r.has_pool())
+
+# 연출이 끝나 다른 곳으로 옮겨지면 그림을 한 번 다시 그린다
+func test_shape_is_redrawn_after_moving():
+	r.time = 8.0
+	var shape: SubViewport = r.get_node("Shape")
+	shape.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	var other := Node2D.new()
+	add_child_autofree(other)
+	r.reparent(other)
+	r.time = 8.1
+	assert_eq(shape.render_target_update_mode, SubViewport.UPDATE_ONCE)
