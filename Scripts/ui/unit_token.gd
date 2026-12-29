@@ -27,6 +27,15 @@ const INTENT_ICON := preload("res://Scenes/ui/battle_screen/intent_icon.tscn")
 
 ## 이 박스가 보여 주는 유닛
 var unit: BattleUnit
+## 조준 중에 어두워진 비율 (0 = 그대로). 행동 예고 아이콘은 그대로 둔다.
+## 피격 번쩍임(그림의 modulate)·쓰러짐(박스의 modulate.a)과 섞이지 않게 self_modulate 의 색에만 넣는다
+var dim := 0.0:
+	set(v):
+		if dim == v:
+			return
+		dim = v
+		if is_node_ready():
+			_apply_dim()
 ## 이 전투에서만 쓰는 그림 묶음. 비어 있으면 유닛 데이터의 그림을 쓴다.
 var stage_frames: SpriteFrames
 ## 이 전투의 그림 한 칸 너비(화면 px). 0이면 유닛의 battle_scale을 따른다.
@@ -37,6 +46,7 @@ var stage_frame_size := 0.0
 @onready var _effect_behind: AnimatedSprite2D = $Sprite/EffectBehind  # 상태 이펙트 (그림 뒤)
 @onready var _effect_front: AnimatedSprite2D = $Sprite/EffectFront    # 상태 이펙트 (그림 앞)
 @onready var _emission: EmissionOverlay = $Sprite/Emission  # 발광 겹침 그림 (유닛의 battle_emission_frames, 조명 무시)
+@onready var _outline: TargetOutline = $Sprite/Outline  # 조준 아웃라인 (그림 뒤)
 @onready var _intent_row: HBoxContainer = %IntentRow  # 머리 위 행동 예고 아이콘 줄 (적만)
 @onready var _base_scale := _sprite.scale    # 씬에 정한 기본 그림 크기 (battle_scale 1 일 때)
 var _highlight := false
@@ -151,7 +161,25 @@ static func _used_rect(tex: Texture2D) -> Rect2:
 	return Rect2(used) if used.has_area() else Rect2(Vector2.ZERO, tex.get_size())
 
 
-## 대상 후보로 강조할지
+## 조준 아웃라인 색을 정한다 (투명 = 없음)
+func set_outline(c: Color) -> void:
+	if _outline.color != c:
+		_outline.show_color(c)
+
+
+## 지금 조준 아웃라인 색 (없으면 투명)
+func outline_color() -> Color:
+	return _outline.color
+
+
+# dim 을 그림·발광·상태 이펙트·편 색 박스에 넣는다. 알파는 발광 세기(EmissionOverlay.strength)라 건드리지 않는다
+func _apply_dim() -> void:
+	var k := 1.0 - dim
+	for n: CanvasItem in [_body, _sprite, _emission, _effect_behind, _effect_front]:
+		n.self_modulate = Color(k, k, k, n.self_modulate.a)
+
+
+## 대상 후보로 강조할지 (그림이 없는 유닛의 편 색 박스를 밝힌다)
 func set_highlight(on: bool) -> void:
 	_highlight = on
 	refresh()

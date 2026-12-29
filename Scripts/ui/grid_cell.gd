@@ -13,8 +13,8 @@ extends Control
 enum Mark {
 	NONE,    ## 표시 없음
 	MOVE,    ## 이동할 수 있는 칸
-	TARGET,  ## 지금 고른 카드의 대상으로 고를 수 있는 유닛이 있는 칸
-	AREA,    ## 대상에 마우스를 올렸을 때 광역 범위에 들어가는 칸
+	TARGET,  ## 적 행동 예고에 마우스를 올렸을 때 그 적의 대상이 있는 칸
+	AREA,    ## 조준 화살표가 닿았을 때 맞는 유닛이 있는 칸
 }
 
 ## 칸이 눌렸을 때. side = BattleTypes.Side, cell = 격자 좌표 (x 열, y 행)
@@ -75,6 +75,7 @@ var cell: Vector2i
 var quad: PackedVector2Array
 
 var _mark_color := Color(0, 0, 0, 0)  # 지금 덧칠 색
+var _lifted := false  # 표시를 조준 판(AimVeil)이 대신 그리는지
 
 
 ## 어느 편의 어느 칸인지 정한다 (복제한 직후 화면이 부른다).
@@ -83,9 +84,10 @@ func setup(cell_side: int, at: Vector2i) -> void:
 	cell = at
 
 
-## 칸 표시를 바꾼다 (Mark 값).
-func set_mark(kind: int) -> void:
+## 칸 표시를 바꾼다 (Mark 값). lifted 면 표시를 칸이 그리지 않는다 — 배경을 덮은 조준 판이 그 위에 그린다 (AimVeil).
+func set_mark(kind: int, lifted := false) -> void:
 	_mark_color = mark_colors.get(kind, Color(0, 0, 0, 0))
+	_lifted = lifted
 	queue_redraw()
 
 
@@ -174,16 +176,12 @@ func _draw_base() -> void:
 	# 2. 칸 그림이 있으면 그림을 펴서 그리고 표시 색을 덧칠한다
 	if cell_texture:
 		draw_colored_polygon(points, fill_color, quad_uvs(), cell_texture)
-		if _mark_color.a > 0.0:
-			draw_colored_polygon(points, _mark_color)
+		if not _lifted:
+			paint_mark(self)
 		return
 	# 3. 없으면 표시 색을 픽셀에 맞춰 채우고, 네 귀퉁이에 그림자와 밝은 표시를 차례로 그린다
-	if _mark_color.a > 0.0:
-		for r in fill_rects(points, _pixel_origin()):
-			draw_rect(r, _mark_color)
-		# 칸마다 안쪽에 밝은 테두리: 옆 칸과 색이 이어져도 몇 칸인지 바로 세어진다 (2026-12-25 사용자 결정)
-		for d in edge_pixels(points, _pixel_origin()):
-			draw_rect(Rect2(d, Vector2.ONE * PIXEL), Color(_mark_color.lightened(EDGE_LIGHTEN), EDGE_ALPHA))
+	if not _lifted:
+		paint_mark(self)
 	if corner_strength <= 0.0:
 		return
 	var dots := corner_pixels(points, _pixel_origin())
@@ -191,6 +189,23 @@ func _draw_base() -> void:
 		draw_rect(Rect2(d + Vector2(0, PIXEL), Vector2.ONE * PIXEL), Color(CORNER_SHADOW, CORNER_SHADOW.a * corner_strength))
 	for d in dots:
 		draw_rect(Rect2(d, Vector2.ONE * PIXEL), Color(fill_color, fill_color.a * corner_strength))
+
+
+## 표시 색을 on 에 그린다 (on 의 그리기 좌표 = 이 칸의 좌표). on 은 이 칸 자신이거나 조준 판(AimVeil)이다.
+## strength: 진하기 (1 = mark_colors 그대로)
+func paint_mark(on: CanvasItem, strength := 1.0) -> void:
+	if _mark_color.a <= 0.0 or not can_fill():
+		return
+	var points := _corners()
+	# 칸 그림이 있으면 모양대로 덧칠만 한다
+	if cell_texture:
+		on.draw_colored_polygon(points, Color(_mark_color, _mark_color.a * strength))
+		return
+	for r in fill_rects(points, _pixel_origin()):
+		on.draw_rect(r, Color(_mark_color, _mark_color.a * strength))
+	# 칸마다 안쪽에 밝은 테두리: 옆 칸과 색이 이어져도 몇 칸인지 바로 세어진다 (2026-12-25 사용자 결정)
+	for d in edge_pixels(points, _pixel_origin()):
+		on.draw_rect(Rect2(d, Vector2.ONE * PIXEL), Color(_mark_color.lightened(EDGE_LIGHTEN), EDGE_ALPHA * strength))
 
 
 ## 배경 씬에서 이 칸이 놓인 자리. 화면이 흔들리는 동안 다시 그려도 표시가 떨리지 않게 전역 좌표 대신 쓴다
