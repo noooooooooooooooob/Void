@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bp6gbf7qqfhhj"]
 
-[ext_resource type="Script" path="res://Scripts/ui/card_gallery.gd" id="1_nnqkx"]
+[ext_resource type="Theme" uid="uid://duclqgolp11xj" path="res://Scenes/ui/void_theme.tres" id="1_bwjqn"]
+[ext_resource type="Script" uid="uid://cwxkx1c4ln6oa" path="res://Scripts/ui/card_gallery.gd" id="1_nnqkx"]
 
 [node name="CardGallery" type="Control" unique_id=1032504302]
 layout_mode = 3
@@ -9,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_bwjqn")
 script = ExtResource("1_nnqkx")
 
 [node name="Background" type="ColorRect" parent="." unique_id=637312246]
@@ -63,8 +65,8 @@ text = "UI_GALLERY_EMPTY"
 unique_name_in_owner = true
 visible = false
 layout_mode = 0
-theme_override_font_sizes/font_size = 18
 theme_override_colors/font_color = Color(0.11372549, 0.105882354, 0.14117648, 1)
+theme_override_font_sizes/font_size = 18
 text = "Deck name (0)"
 
 [node name="CardRowTemplate" type="HFlowContainer" parent="." unique_id=543633597]

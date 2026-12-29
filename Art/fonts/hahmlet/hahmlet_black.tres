@@ -1,0 +1,9 @@
+[gd_resource type="FontVariation" format=3 uid="uid://bpt8ycsermnsk"]
+
+[ext_resource type="FontFile" uid="uid://da7e1lu5mo3mn" path="res://Art/fonts/hahmlet/hahmlet_variable.ttf" id="1_qjcnp"]
+
+[resource]
+base_font = ExtResource("1_qjcnp")
+variation_opentype = {
+2003265652: 900
+}

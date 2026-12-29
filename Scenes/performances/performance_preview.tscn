@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://co0c0f3ps58es"]
 
 [ext_resource type="Script" uid="uid://dngqdsev5bsov" path="res://Scripts/performances/performance_preview.gd" id="1_idxin"]
+[ext_resource type="Theme" uid="uid://duclqgolp11xj" path="res://Scenes/ui/void_theme.tres" id="1_rxv47"]
 [ext_resource type="PackedScene" uid="uid://0v6xwnruplme" path="res://Scenes/ui/battle_screen/battle_screen.tscn" id="2_rxv47"]
 
 [node name="PerformancePreview" type="Control" unique_id=200377226]
@@ -10,6 +11,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_rxv47")
 script = ExtResource("1_idxin")
 
 [node name="BattleScreen" parent="." unique_id=1934429999 instance=ExtResource("2_rxv47")]
@@ -23,6 +25,7 @@ offset_left = 16.0
 offset_top = 320.0
 offset_right = 16.0
 offset_bottom = 320.0
+theme = ExtResource("1_rxv47")
 
 [node name="Rows" type="VBoxContainer" parent="PanelLayer/Panel" unique_id=1004148059]
 layout_mode = 2
