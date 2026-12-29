@@ -133,9 +133,9 @@ func test_result_waits_for_queue():
 	_use(s, "타격")  # 적A 처치 (연출 없음)
 	_use(s, "연출타격")  # 다음 맨 앞 = 적B 처치 → 전투 끝
 	assert_true(s.session.is_finished())
-	assert_false(s.get_node("%ResultOverlay").visible)
+	assert_false(s.get_node("%RewardPanel").visible)
 	await wait_for_signal(_queue(s).drained, 2.0)
-	assert_true(s.get_node("%ResultOverlay").visible)
+	assert_true(s.get_node("%RewardPanel").visible)
 
 func test_two_enemy_cards_show_their_own_hp():
 	var s := _screen(_data(45, _std_perf()))
@@ -528,7 +528,7 @@ func _perf_with(props: Dictionary) -> PackedScene:
 	return ps
 
 func test_card_override_flash_color():
-	var s := _screen(_data(45, null, _perf_with({"flash_color": Color(0, 2, 0)})))
+	var s := _screen(_data(45, null, _perf_with({"flash_color": Color(0, 2, 0), "flash_time": 0.4})))
 	var sprite: AnimatedSprite2D = s._tokens[_unit(s, "적A")].sprite()
 	_use(s, "연출타격")
 	await wait_for_signal(_queue(s).hit, 1.0)
@@ -565,11 +565,12 @@ func test_card_override_hitstop_zero_skips_pause():
 
 func test_hit_flashes_target():
 	var s := _screen()
+	s.flash_time = 0.4   # 컴퓨터가 바빠 한 장이 길어져도 재기 전에 끝나지 않게
 	var sprite: AnimatedSprite2D = s._tokens[_unit(s, "적A")].sprite()
 	_use(s, "연출타격")
 	await wait_for_signal(_queue(s).hit, 1.0)
 	assert_gt(sprite.modulate.r, 1.0)
-	await wait_seconds(0.4)
+	await wait_seconds(0.8)
 	assert_eq(sprite.modulate, Color.WHITE)
 
 func test_knockback_pushes_away_and_returns():

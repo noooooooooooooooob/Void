@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://b0txqykbswe0w"]
+
+[ext_resource type="Script" uid="uid://g1eb76rpd08g" path="res://Scripts/ui/mini_card.gd" id="1_xr7j5"]
+
+[node name="MiniCard" type="Control" unique_id=346874799]
+texture_filter = 1
+custom_minimum_size = Vector2(24, 36)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 24.0
+offset_bottom = 36.0
+mouse_filter = 2
+script = ExtResource("1_xr7j5")
+
+[node name="Edge" type="ColorRect" parent="." unique_id=303421936]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 3.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.043137256, 0.043137256, 0.05490196, 1)
+
+[node name="Paper" type="ColorRect" parent="." unique_id=708234210]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.9098039, 0.8627451, 0.7254902, 1)
+
+[node name="Top" type="ColorRect" parent="." unique_id=1023398067]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.72156864, 0.20784314, 0.17254902, 1)

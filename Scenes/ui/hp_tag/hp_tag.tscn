@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://cgrpu3ajhbcpt"]
+
+[ext_resource type="Script" uid="uid://b5eun2syk45m4" path="res://Scripts/ui/hp_tag.gd" id="1_tv5ph"]
+[ext_resource type="Material" uid="uid://twwukjghando" path="res://Scenes/ui/ink_outline.tres" id="2_fesnd"]
+[ext_resource type="Texture2D" uid="uid://cr10l1vmsf61y" path="res://Art/ui/ink/icons/right.png" id="3_iypye"]
+
+[sub_resource type="Animation" id="Animation_tv5ph"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Next:self_modulate:a")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_fesnd"]
+length = 0.52
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Next:self_modulate:a")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1.0, 0.6]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iypye"]
+_data = {
+&"RESET": SubResource("Animation_tv5ph"),
+&"blink": SubResource("Animation_fesnd")
+}
+
+[node name="HpTag" type="Control" unique_id=419734319]
+texture_filter = 1
+custom_minimum_size = Vector2(96, 51)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 96.0
+offset_bottom = 51.0
+mouse_filter = 2
+script = ExtResource("1_tv5ph")
+
+[node name="Frame" type="ColorRect" parent="." unique_id=1127448023]
+layout_mode = 0
+offset_top = 33.0
+offset_right = 96.0
+offset_bottom = 51.0
+mouse_filter = 2
+color = Color(0.043137256, 0.043137256, 0.05490196, 1)
+
+[node name="Back" type="ColorRect" parent="." unique_id=434122507]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 3.0
+offset_top = 36.0
+offset_right = 93.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.22745098, 0.23921569, 0.27450982, 1)
+
+[node name="Fill" type="ColorRect" parent="." unique_id=1862652589]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 3.0
+offset_top = 36.0
+offset_right = 66.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.4862745, 0.70980394, 0.4, 1)
+
+[node name="Shine" type="ColorRect" parent="Fill" unique_id=85955605]
+layout_mode = 0
+anchor_right = 1.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.67862743, 0.8068628, 0.63647056, 1)
+
+[node name="Next" type="ColorRect" parent="." unique_id=1249070642]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 66.0
+offset_top = 36.0
+offset_right = 75.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.9137255, 0.9254902, 0.9254902, 1)
+
+[node name="Number" type="Label" parent="." unique_id=44943568]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 0
+anchor_right = 1.0
+offset_left = -30.0
+offset_right = 30.0
+offset_bottom = 42.0
+theme_type_variation = &"SceneStrong"
+text = "72"
+horizontal_alignment = 1
+
+[node name="After" type="HBoxContainer" parent="." unique_id=1580744582]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.0
+offset_right = 60.0
+offset_bottom = 42.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="BeforeNumber" type="Label" parent="After" unique_id=694680676]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+theme_type_variation = &"SceneStrong"
+theme_override_colors/font_color = Color(0.6039216, 0.627451, 0.67058825, 1)
+text = "72"
+
+[node name="Arrow" type="TextureRect" parent="After" unique_id=1033261358]
+modulate = Color(0.9137255, 0.9254902, 0.9254902, 1)
+material = ExtResource("2_fesnd")
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_iypye")
+stretch_mode = 3
+
+[node name="AfterNumber" type="Label" parent="After" unique_id=2144126840]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+theme_type_variation = &"SceneStrong"
+theme_override_colors/font_color = Color(1, 0.47843137, 0.41960785, 1)
+text = "66"
+
+[node name="Blink" type="AnimationPlayer" parent="." unique_id=1275485745]
+libraries/ = SubResource("AnimationLibrary_iypye")
+autoplay = &"blink"

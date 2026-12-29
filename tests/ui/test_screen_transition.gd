@@ -127,3 +127,29 @@ func test_plain_fade_when_ink_motion_is_off() -> void:
 	assert_eq(_t.get_node("%AnimationPlayer").current_animation, "close_plain")
 	await wait_for_signal(_t.opened, 3)
 	assert_eq(_now(), "A")
+
+
+# --- 화면을 옮기지 않고 덮인 사이에 모습만 바꾸기 (전투 → 보상, 2026-12-30) ---
+
+func test_swap_changes_in_place_while_covered() -> void:
+	_t.instant = false
+	get_tree().change_scene_to_packed(_scene("Same"))
+	await wait_process_frames(3)
+	var seen := []
+	_t.swap(func(): seen.append(_t.get_node("%Ink").visible))
+	assert_eq(seen, [], "덮이기 전에는 아직")
+	await wait_for_signal(_t.closed, 3)
+	await wait_process_frames(1)
+	assert_eq(seen, [true])
+	assert_ne(get_tree().current_scene.process_mode, Node.PROCESS_MODE_DISABLED, "바꾼 뒤에는 화면이 다시 움직인다")
+	await wait_for_signal(_t.opened, 3)
+	assert_eq(_now(), "Same")
+	assert_false(_t.busy)
+	assert_false(get_tree().root.gui_disable_input)
+
+
+func test_swap_is_immediate_when_instant() -> void:
+	var seen := []
+	_t.swap(func(): seen.append(1))
+	assert_eq(seen, [1], "테스트에서는 그 자리에서 바뀐다")
+	assert_false(_t.busy)

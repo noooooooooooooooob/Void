@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://drgdeb6eronkg"]
+
+[ext_resource type="Shader" uid="uid://dxex5tkup0mdl" path="res://Scripts/ui/shrink_dots.gdshader" id="1_vbvca"]
+[ext_resource type="Texture2D" uid="uid://w7mcldvp2b7r" path="res://Art/ui/ink/things/hp_potion.png" id="2_1ooi8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vbvca"]
+shader = ExtResource("1_vbvca")
+shader_parameter/dots = Vector2(10, 12)
+
+[node name="BagStripSlot" type="Control" unique_id=490637989]
+texture_filter = 1
+custom_minimum_size = Vector2(42, 48)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 42.0
+offset_bottom = 48.0
+mouse_filter = 2
+
+[node name="Edge" type="ColorRect" parent="." unique_id=1623355929]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.22745098, 0.23921569, 0.27450982, 1)
+
+[node name="Back" type="ColorRect" parent="." unique_id=872936406]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -3.0
+mouse_filter = 2
+color = Color(0.10980392, 0.11764706, 0.14117648, 1)
+
+[node name="Picture" type="TextureRect" parent="." unique_id=2000206829]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+material = SubResource("ShaderMaterial_vbvca")
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 36.0
+offset_bottom = 42.0
+mouse_filter = 2
+texture = ExtResource("2_1ooi8")
+expand_mode = 1

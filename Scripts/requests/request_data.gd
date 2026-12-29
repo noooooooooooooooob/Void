@@ -226,6 +226,11 @@ func loc_region() -> String:
 	return Loc.pick(region_loc)
 
 
+## 장소 이름만: 지역 글의 마지막 토막 ("북서부 · 산 신사" → "산 신사"). 지역 글이 없으면 ""
+func loc_place() -> String:
+	return loc_region().split(" · ")[-1]
+
+
 ## 지금 언어의 적 정보 글
 func loc_enemies() -> String:
 	return Loc.pick(enemies_loc)

@@ -11,7 +11,6 @@
 [ext_resource type="Resource" uid="uid://dqyshapm4yul5" path="res://items/consumables/SP 포션.tres" id="6_yp0aa"]
 [ext_resource type="Resource" uid="uid://bwwjccfn24hbc" path="res://items/consumables/분노 포션.tres" id="7_hxvqh"]
 [ext_resource type="Resource" uid="uid://2i21cekyg8p1" path="res://items/consumables/쉴드 포션.tres" id="8_8gv40"]
-[ext_resource type="PackedScene" uid="uid://dcesqstjti4i6" path="res://Scenes/ui/battle_screen/item_slot.tscn" id="8_yl6x5"]
 [ext_resource type="PackedScene" uid="uid://du83awcoweubk" path="res://Scenes/performances/hit_burst.tscn" id="9_yp0aa"]
 [ext_resource type="PackedScene" uid="uid://bvhyciklu7k4t" path="res://Scenes/performances/shield_effect.tscn" id="10_8gv40"]
 [ext_resource type="Script" uid="uid://bolv7ql7aj5gv" path="res://Scripts/ui/aim_veil.gd" id="11_d72ch"]
@@ -32,6 +31,7 @@
 [ext_resource type="Texture2D" uid="uid://c2cwoq7ddak2k" path="res://Art/ui/ink/icons/move.png" id="27_8fdhk"]
 [ext_resource type="Texture2D" uid="uid://ddybiso4pnk37" path="res://Art/ui/ink/icons/star.png" id="28_qskt2"]
 [ext_resource type="PackedScene" uid="uid://doeq8im2jpbwi" path="res://Scenes/ui/battle_screen/pile_button.tscn" id="29_io5r6"]
+[ext_resource type="PackedScene" uid="uid://c0sohqfcpree" path="res://Scenes/ui/battle_screen/reward_panel.tscn" id="31_gro3q"]
 [ext_resource type="Texture2D" uid="uid://b1mjdyj6qwur" path="res://Art/ui/ink/icons/door.png" id="32_oxrrd"]
 [ext_resource type="PackedScene" uid="uid://bb431gadmjr7" path="res://Scenes/ui/battle_screen/instinct_pick.tscn" id="33_gro3q"]
 [ext_resource type="PackedScene" uid="uid://gqw3t7wwufvf" path="res://Scenes/ui/battle_screen/enemy_card.tscn" id="33_l2q53"]
@@ -597,139 +597,10 @@ offset_right = -378.0
 offset_bottom = 288.0
 grow_horizontal = 0
 
-[node name="ResultOverlay" type="ColorRect" parent="OverlayLayer" unique_id=910010746]
+[node name="RewardPanel" parent="OverlayLayer" unique_id=1922253508 instance=ExtResource("31_gro3q")]
 unique_name_in_owner = true
 visible = false
 anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-color = Color(0, 0, 0, 0.6)
-
-[node name="Box" type="VBoxContainer" parent="OverlayLayer/ResultOverlay" unique_id=1968046533]
-layout_mode = 0
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 24
-alignment = 1
-
-[node name="ResultLabel" type="Label" parent="OverlayLayer/ResultOverlay/Box" unique_id=50768377]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 96
-text = "Victory"
-horizontal_alignment = 1
-
-[node name="RewardList" type="VBoxContainer" parent="OverlayLayer/ResultOverlay/Box" unique_id=540267460]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="RewardTemplate" type="Button" parent="OverlayLayer/ResultOverlay/Box/RewardList" unique_id=2047996242]
-unique_name_in_owner = true
-visible = false
-custom_minimum_size = Vector2(480, 64)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-text = "UI_BATTLE_REWARDS"
-
-[node name="DropBox" type="VBoxContainer" parent="OverlayLayer/ResultOverlay/Box" unique_id=1719494287]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="DropLabel" type="Label" parent="OverlayLayer/ResultOverlay/Box/DropBox" unique_id=154083761]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 30
-text = "Your bag is full - pick a slot to swap"
-horizontal_alignment = 1
-
-[node name="DropSlots" type="HBoxContainer" parent="OverlayLayer/ResultOverlay/Box/DropBox" unique_id=1625059042]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 8
-alignment = 1
-
-[node name="Slot0" parent="OverlayLayer/ResultOverlay/Box/DropBox/DropSlots" unique_id=685467998 instance=ExtResource("8_yl6x5")]
-layout_mode = 2
-
-[node name="Slot1" parent="OverlayLayer/ResultOverlay/Box/DropBox/DropSlots" unique_id=993027061 instance=ExtResource("8_yl6x5")]
-layout_mode = 2
-
-[node name="Slot2" parent="OverlayLayer/ResultOverlay/Box/DropBox/DropSlots" unique_id=270287327 instance=ExtResource("8_yl6x5")]
-layout_mode = 2
-
-[node name="Slot3" parent="OverlayLayer/ResultOverlay/Box/DropBox/DropSlots" unique_id=1460131112 instance=ExtResource("8_yl6x5")]
-layout_mode = 2
-
-[node name="Slot4" parent="OverlayLayer/ResultOverlay/Box/DropBox/DropSlots" unique_id=667572604 instance=ExtResource("8_yl6x5")]
-layout_mode = 2
-
-[node name="DropButtons" type="HBoxContainer" parent="OverlayLayer/ResultOverlay/Box/DropBox" unique_id=1960784437]
-layout_mode = 2
-theme_override_constants/separation = 16
-alignment = 1
-
-[node name="SkipButton" type="Button" parent="OverlayLayer/ResultOverlay/Box/DropBox/DropButtons" unique_id=1962193590]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 60)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-text = "UI_COMMON_CANCEL"
-
-[node name="RestartButton" type="Button" parent="OverlayLayer/ResultOverlay/Box" unique_id=696030292]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(280, 72)
-layout_mode = 2
-theme_override_font_sizes/font_size = 30
-text = "UI_BATTLE_RETRY"
-
-[node name="CardPick" type="PanelContainer" parent="OverlayLayer/ResultOverlay" unique_id=1356348610]
-unique_name_in_owner = true
-visible = false
-layout_mode = 0
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Margin" type="MarginContainer" parent="OverlayLayer/ResultOverlay/CardPick" unique_id=612441608]
-layout_mode = 2
-theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 24
-
-[node name="Box" type="VBoxContainer" parent="OverlayLayer/ResultOverlay/CardPick/Margin" unique_id=794888094]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="CardPickTitle" type="Label" parent="OverlayLayer/ResultOverlay/CardPick/Margin/Box" unique_id=620870539]
-layout_mode = 2
-theme_override_font_sizes/font_size = 30
-text = "UI_BATTLE_PICK_CARD"
-horizontal_alignment = 1
-
-[node name="CardPickRow" type="HBoxContainer" parent="OverlayLayer/ResultOverlay/CardPick/Margin/Box" unique_id=1531057949]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 16
-alignment = 1
-
-[node name="CardPickSkip" type="Button" parent="OverlayLayer/ResultOverlay/CardPick/Margin/Box" unique_id=1262200650]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 60)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 26
-text = "UI_BATTLE_SKIP"
 
 [node name="BackButton" type="Button" parent="OverlayLayer" unique_id=1324800908]
 unique_name_in_owner = true
@@ -752,6 +623,10 @@ icon_alignment = 1
 unique_name_in_owner = true
 visible = false
 anchors_preset = 15
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="IntentCard" parent="OverlayLayer" unique_id=544420323 instance=ExtResource("33_l2q53")]
 unique_name_in_owner = true

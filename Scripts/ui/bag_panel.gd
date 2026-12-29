@@ -99,9 +99,7 @@ func _draw_info() -> void:
 	%ItemName.visible = shown != null
 	if shown:
 		%ItemName.text = shown.loc_name()
-		# 설명이 없는 아이템은 효과 줄을 한 줄로
-		var note := shown.loc_description()
-		%ItemText.text = (note if note != "" else shown.describe_lines()).replace("\n", " · ")
+		%ItemText.text = shown.one_line()
 	else:
 		%ItemText.text = tr("UI_BAG_EMPTY" if empty else hint_key)
 

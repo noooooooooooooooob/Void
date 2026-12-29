@@ -155,8 +155,17 @@ def intent():
     save(im, 'intent_tail')
 
 
+def pointer():
+    """열려 있는 줄의 왼쪽에 붙는 세모 뿔 (흰색, 씬에서 물들인다)"""
+    im, d = canvas(6, 11, 0)
+    for j in range(6):
+        box(d, 5 - j, j, 1, 11 - j * 2, '#ffffff')
+    im.save(os.path.join(OUT, '..', 'marks', 'row_pointer.png'))
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
+    pointer()
     intent()
     block('button', WHITE, EDGE)
     block('button_hover', WHITE, EDGE, hover=LAMP)

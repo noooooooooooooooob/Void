@@ -75,3 +75,9 @@ func loc_name() -> String:
 ## 지금 언어의 설명
 func loc_description() -> String:
 	return Loc.pick(description_loc)
+
+
+## 좁은 자리에 쓰는 한 줄 설명 (가방·보상 줄): 설명이 있으면 설명, 없으면 효과 줄들
+func one_line() -> String:
+	var note := loc_description()
+	return (note if note != "" else describe_lines()).replace("\n", " · ")

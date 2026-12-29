@@ -24,7 +24,7 @@ extends Control
 ##
 ## 카드 연출 (설계 docs/superpowers/specs/2026-11-14-card-performance-design.md):
 ## - 전투 계산은 즉시 끝나지만, 화면은 이벤트를 PerformanceRecorder 로 단계별로 모아 PerformanceQueue 에 넘긴다.
-## - 연출 씬이 있는 카드는 연출이 끝날 때까지 결과(숫자·HP)를 미루고, 그동안 입력·적 행동·결과 창도 기다린다.
+## - 연출 씬이 있는 카드는 연출이 끝날 때까지 결과(숫자·HP)를 미루고, 그동안 입력·적 행동·전투가 끝난 화면도 기다린다.
 ## - 연출 씬이 없는 카드·카드 밖 이벤트는 그 자리에서 바로 그린다 (예전과 같음).
 ##
 ## 의뢰 모드: 스테이지 지도에서 전투 노드로 들어오면(StageRun.in_battle()) battle_data 대신 의뢰의 전투 데이터와
@@ -88,7 +88,7 @@ var show_ultimate := false
 ## 의뢰의 일반 전투에서 이겼을 때 소비 아이템 1개가 나올 확률 (0 ~ 1, 전투 공통 값). 보스·시험 전투는 드랍 없음
 @export_range(0.0, 1.0) var item_drop_chance := 0.4
 ## 의뢰의 일반 전투에서 이겼을 때 카드 보상으로 보여 줄 후보 장수 (그중 1장을 고른다). 보스·시험 전투는 카드 보상 없음
-@export var card_reward_count := 3
+@export_range(0, 3) var card_reward_count := 3
 
 @export_group("피격 반응 (공통값)")  # i18n-ignore (인스펙터 묶음 이름)
 ## hit 때 대상 위치에 띄우는 이펙트 씬 (한 번 재생하고 스스로 지워지는 씬). 비우면 이펙트 없음. 카드 연출 씬의 hit_effect 가 있으면 그것
@@ -143,6 +143,13 @@ var show_ultimate := false
 ## 아웃라인 색: 받는 아군
 @export var aim_ally_color := Color("5cc8ff")
 
+@export_group("이긴 뒤")  # i18n-ignore (인스펙터 묶음 이름)
+## 보상 화면에서 장면을 아래로 내리는 거리 (px). 모여 선 사람들 뒤로 앞마당이 보이게 한다. 서는 자리는 보상 화면 씬(reward_panel.tscn)의 Spots
+@export var gather_drop := 90.0
+## 카드를 받은 사람이 뛰는 높이 (px)와 시간 (초)
+@export var hop_height := 9.0
+@export var hop_time := 0.2
+
 @export_group("숫자 색")  # i18n-ignore (인스펙터 묶음 이름)
 ## 피해 숫자 색 (부호 없이 색으로 구분)
 @export var damage_color := Color("ff5a5a")
@@ -190,7 +197,6 @@ const FIELD_ICON := preload("res://Scenes/ui/battle_screen/field_icon.tscn")
 const FLOAT_NUMBER := preload("res://Scenes/ui/battle_screen/float_number.tscn")
 const CARD_VIEW := preload("res://Scenes/ui/card_view/card_view.tscn")
 ## 카드 보상 후보 한 칸의 틀 (상점과 같은 칸: CardView %Card + Button %Button)
-const CARD_OFFER := preload("res://Scenes/ui/shop_screen/shop_card_offer.tscn")
 ## 임팩트 프레임 실루엣 셰이더 (2026-12-07)
 const IMPACT_SILHOUETTE := preload("res://Scripts/performances/impact_silhouette.gdshader")
 
@@ -208,7 +214,7 @@ var selected_item := -1
 var drop_pool_dir := StageRun.ITEM_DIR
 ## 카드 보상 후보 폴더 (하위 폴더 포함, 파티 캐릭터의 카드만 후보). 테스트에서 바꾼다.
 var card_pool_dir := CardPool.DEFAULT_DIR
-## 이번 승리의 보상 (결과 창 보상 목록). 의뢰 전투에서 이겼을 때만 있고, 패배·시험 전투는 null
+## 이번 승리의 보상 (보상 화면의 목록). 의뢰 전투에서 이겼을 때만 있고, 패배·시험 전투는 null
 var reward: BattleReward = null
 
 # --- 씬의 노드 ---
@@ -237,19 +243,7 @@ var reward: BattleReward = null
 @onready var _log: Label = %Log  # 전투 기록. 화면에는 숨겨 둔다 (보이게 하려면 씬에서 Log 의 Visible 을 켠다)
 @onready var _float_layer: Control = %FloatLayer
 @onready var _arrow: TargetArrow = %TargetArrow  # 바닥을 따라가는 화살 (World 안)
-@onready var _result: Control = %ResultOverlay
-@onready var _result_label: Label = %ResultLabel
-@onready var _restart_button: Button = %RestartButton
-@onready var _drop_box: Control = %DropBox
-@onready var _drop_label: Label = %DropLabel    # 바꿀 칸 고르기 안내 (받을 아이템 이름 포함)
-@onready var _drop_slots: HBoxContainer = %DropSlots
-@onready var _reward_list: VBoxContainer = %RewardList     # 결과 창 보상 목록
-@onready var _reward_template: Button = %RewardTemplate     # 보상 한 줄의 틀 (숨김, 복제해서 쓴다)
-@onready var _card_pick: Control = %CardPick                # 카드 보상 고르기 창
-@onready var _card_pick_row: HBoxContainer = %CardPickRow   # 카드 후보 칸들
-@onready var _card_pick_skip: Button = %CardPickSkip        # 카드 고르기 창 닫기 (보상 줄은 남음)
-@onready var _result_box: Control = %ResultOverlay/Box       # 결과 글자·보상 목록·계속 버튼 묶음 (카드 고르기 창이 열리면 숨김)
-@onready var _skip_button: Button = %SkipButton
+@onready var _reward_panel: RewardPanel = %RewardPanel  # 전투가 끝난 뒤의 화면 (보상 / 패배)
 @onready var _enemy_timer: Timer = %EnemyTimer
 @onready var _intent_card: EnemyCard = %IntentCard  # 할 일 딱지에 마우스를 올리면 그 적의 머리 위에 뜨는 카드 (2026-12-08)
 @onready var _hand_reason: Label = %HandReason      # 펼친 카드 위의 "왜 못 쓰는지"
@@ -294,9 +288,9 @@ var _move_hover := Vector3i(-1, -1, -1)  # 이동 모드에서 마우스가 올�
 var _press_pos := Vector2.ZERO
 var _first_expedition := false  # 첫 원정의 전투인지 (안내 글·칸 공격 회피 보상·정해진 전리품)
 var _stage_mode := false  # 의뢰(스테이지) 전투인지. 그러면 결과 버튼이 "다시 하기" 대신 지도로/처음으로 간다
-var _won := false         # 마지막 전투를 이겼는지 (의뢰 모드 결과 버튼용)
+var _won := false         # 마지막 전투를 이겼는지
 var _recorder: PerformanceRecorder  # 이번 전투의 이벤트 → 연출 단계 기록기
-var _pending_winner := -1  # 연출 중에 전투가 끝났으면 이긴 편 (연출이 끝나면 결과 창). 없으면 -1
+var _pending_winner := -1  # 연출 중에 전투가 끝났으면 이긴 편 (연출이 끝나면 이겼다/쓰러졌다). 없으면 -1
 var _lifts := {}  # 손패 카드 노드 → 떠오른 정도 (0 = 내려감, 1 = 다 떠오름). 노드를 유지하므로 다시 그려도 이어진다
 ## 드로우 연출 중인 카드 노드 → 지난 시간(초). 음수 = 아직 덱 뭉치에서 출발 전 (그만큼 기다림)
 var _flights := {}
@@ -348,19 +342,11 @@ func _ready() -> void:
 	_bag_panel.item_released.connect(_on_item_released)
 	_bag_panel.discard_requested.connect(_on_item_discard)
 	_bag_panel.visible = false
-	# 결과 창의 보상: 가방이 가득 찼을 때 바꿀 칸 누르기 / 취소, 카드 고르기 창 넘어가기
-	_skip_button.pressed.connect(skip_drop)
-	_card_pick_skip.pressed.connect(close_card_pick)
 	_instinct_pick.picked.connect(_on_instinct_picked)
 	_instinct_pick.covered.connect(func(): _ui_layer.visible = not _instinct_pick.is_open)
-	_reward_template.visible = false
-	_card_pick.visible = false
-	for i in _drop_slots.get_child_count():
-		var slot := _drop_slots.get_child(i) as ItemSlot
-		slot.index = i
-		slot.pressed.connect(swap_drop)
-	_drop_box.visible = false
-	_restart_button.pressed.connect(_on_result_button)
+	_reward_panel.covered.connect(_gather_party)
+	_reward_panel.card_claimed.connect(_hop)
+	_reward_panel.closed.connect(_on_result_closed)
 	_enemy_timer.timeout.connect(_on_enemy_timer)
 	# 연출 대기열: 연출 씬은 PerformanceLayer 에 띄우고, 유닛 박스는 _tokens 에서 찾는다
 	_queue.layer = _perf_layer
@@ -376,7 +362,7 @@ func _ready() -> void:
 	_queue.weather_clear.connect(_clear_weather)
 	_fx_rng.randomize()
 	_arrow.visible = false
-	_result.visible = false
+	_reward_panel.hide()
 	# 의뢰 지도에서 전투 노드로 들어왔으면 의뢰의 전투 데이터와 파티(HP 유지)를 쓴다
 	_stage_mode = StageRun.in_battle()
 	_first_expedition = _stage_mode and StageRun.expedition != null
@@ -554,13 +540,9 @@ func cancel() -> bool:
 	# 본능 고르기 창은 고를 때까지 닫히지 않는다 (넘기기 없음). ESC 설정 창도 열지 않게 처리한 것으로 친다
 	if _instinct_pick.is_open:
 		return true
-	# 결과 창: 카드 고르기 창 → 바꿀 칸 고르기 순서로 닫는다 (보상 줄은 남음)
-	if _card_pick.visible:
-		close_card_pick()
-		return true
-	if _drop_box.visible:
-		skip_drop()
-		return true
+	# 전투가 끝난 뒤: 큰 글자 넘기기, 왼쪽에 열린 카드·아이템 닫기
+	if _reward_panel.visible:
+		return _reward_panel.cancel()
 	if _move_mode:
 		_move_mode = false
 		refresh()
@@ -593,72 +575,6 @@ func press_end_turn() -> void:
 	session.end_player_turn()
 
 
-## 보상 줄 "공허 조각": 의뢰 지갑에 넣는다 (한 번만).
-func click_shards() -> void:
-	if reward and reward.claim_shards(StageRun.wallet):
-		_draw_rewards()
-		_focus_result()   # 누른 줄이 사라져도 키보드 포커스가 남게
-
-
-## 보상 줄 "아이템": 가방에 빈 칸이 있으면 바로 넣고, 가득 찼으면 바꿀 칸 고르기(DropBox)를 연다.
-func click_item() -> void:
-	if reward == null or reward.item == null:
-		return
-	if reward.claim_item(session.inventory):
-		_close_drop()
-	else:
-		_show_swap()
-
-
-## 가방이 가득 찼을 때: index 칸의 아이템을 버리고 보상 아이템으로 바꾼다.
-func swap_drop(index: int) -> void:
-	if reward == null or not reward.swap_item(session.inventory, index):
-		return
-	_close_drop()
-
-
-## 바꿀 칸 고르기 취소: 아이템 보상 줄은 그대로 남는다.
-func skip_drop() -> void:
-	_close_drop()
-
-
-## 보상 줄 "카드 추가": 카드 후보(승리 때 정한 그대로) 고르기 창을 연다.
-## 칸 하나 = 상점 카드 칸 틀(shop_card_offer.tscn: 카드 + 버튼). 버튼 = "<주인> 덱에 추가"
-## 창이 열린 동안은 결과 묶음(계속·다른 보상 줄·바꿀 칸)을 숨겨, 고르거나 넘어가기 전에는 다른 것을 누를 수 없게 한다.
-func open_card_pick() -> void:
-	if reward == null or reward.cards.is_empty():
-		return
-	_drop_box.visible = false
-	_result_box.visible = false
-	for c in _card_pick_row.get_children():
-		_card_pick_row.remove_child(c)
-		c.queue_free()
-	for i in reward.cards.size():
-		var offer := CARD_OFFER.instantiate()
-		_card_pick_row.add_child(offer)
-		var offer_card: CardView = offer.get_node("%Card")
-		offer_card.set_card(reward.cards[i], reward.card_owners[i].data)
-		var button: Button = offer.get_node("%Button")
-		button.text = tr("UI_BATTLE_ADD_TO_DECK") % reward.card_owners[i].data.loc_name()
-		button.pressed.connect(pick_card.bind(i))
-	_card_pick.visible = true
-	(_card_pick_row.get_child(0).get_node("%Button") as Button).grab_focus()
-
-
-## 카드 후보 index 를 골라 주인의 의뢰 덱에 넣고 창을 닫는다.
-func pick_card(index: int) -> void:
-	if reward and reward.claim_card(index):
-		close_card_pick()
-
-
-## 카드 고르기 창을 닫는다. 고르지 않았으면 카드 보상 줄은 남는다 (다시 열면 같은 후보).
-func close_card_pick() -> void:
-	_card_pick.visible = false
-	_result_box.visible = true
-	_draw_rewards()
-	_focus_result()
-
-
 # --- 본능 고르기 (홍연 3단계 2026-12-05) ---
 # 레벨업으로 고르기 대기가 생기면 연출이 끝난 뒤 먹이 화면을 덮고, 고르는 사람만 자기 칸에 남는다 (InstinctPick).
 # 고를 때까지 다른 입력은 막힌다 (_input_ok 가 세션의 대기를 본다). 대기가 남아 있으면 고른 뒤 다시 열린다.
@@ -680,14 +596,6 @@ func _on_instinct_picked(index: int) -> void:
 func _close_instinct_pick() -> void:
 	_instinct_pick.close()
 	_ui_layer.visible = true
-
-
-## 바꿀 칸 고르기 구역을 닫고 보상 목록·가방을 다시 그린다.
-func _close_drop() -> void:
-	_drop_box.visible = false
-	_draw_rewards()
-	_draw_bag()
-	_focus_result()
 
 
 ## "다시 하기": 같은 전투 데이터로 새 전투 (시드 +1).
@@ -736,12 +644,8 @@ func _start(s: BattleSession) -> void:
 	_round = 0
 	_pending_winner = -1
 	_log_texts.clear()
-	_result.visible = false
 	reward = null
-	_drop_box.visible = false
-	_card_pick.visible = false
-	_result_box.visible = true
-	_draw_rewards()
+	_ungather()
 	_build_board()
 	_recorder = PerformanceRecorder.new(session.battle)
 	session.changed.connect(_on_changed)
@@ -1476,7 +1380,7 @@ func _continue_enemy() -> void:
 		_enemy_timer.start(enemy_delay)
 
 
-## 연출이 다 끝남: 미뤄 둔 다시 그리기·적 진행·결과 창
+## 연출이 다 끝남: 미뤄 둔 다시 그리기·적 진행·전투가 끝난 화면
 func _on_drained() -> void:
 	refresh()
 	if _pending_winner != -1:
@@ -1496,7 +1400,7 @@ func _on_finished(winner: int) -> void:
 	selected_item = -1
 	_dragging_item = false
 	_flush()
-	# 연출 중이면 결과 창은 연출이 끝난 뒤
+	# 연출 중이면 이겼다/쓰러졌다는 연출이 끝난 뒤
 	if _queue.is_busy():
 		_pending_winner = winner
 		return
@@ -1506,25 +1410,70 @@ func _on_finished(winner: int) -> void:
 func _show_result(winner: int) -> void:
 	_pending_winner = -1
 	_won = winner == BattleTypes.Side.ALLY
-	_result_label.text = tr("UI_BATTLE_VICTORY") if _won else tr("UI_BATTLE_DEFEAT")
 	_hints.hide()
+	_bag_panel.hide()
+	%BackButton.hide()
 	if _first_expedition:
-		_bag_panel.hide()
 		StageRun.sound.play("bell" if _won else "omen",-9.)
 		StageRun.sound.cue("frontier")
-	# 의뢰 전투: 이기면 지도로 계속, 지면 의뢰 실패 → 시작 화면 (CLAUDE.md 의뢰 스테이지 규칙)
-	if _stage_mode:
-		_restart_button.text = tr("UI_BATTLE_CONTINUE") if _won else tr("UI_ROOM_RESTART")
-	# 보상: 의뢰 전투에서 이겼을 때만. 결과 창의 보상 줄을 눌러야 챙겨지고, "계속"을 누르면 안 챙긴 건 사라진다
+	# 의뢰 전투에서 이기면 보상 화면, 지면 의뢰 실패. 의뢰 밖의 시험 전투는 다시 하기
 	reward = _roll_reward() if _stage_mode and _won else null
-	if reward and StageRun.expedition:
-		_restart_button.text = tr("UI_HB_TAKE")
-	_drop_box.visible = false
-	_card_pick.visible = false
-	_result_box.visible = true
-	_draw_rewards()
-	_result.visible = true
-	_focus_result()
+	if reward:
+		_reward_panel.open(reward, StageRun.inventory, StageRun.wallet)
+	elif _stage_mode:
+		_reward_panel.finish(false, _lost_line(), tr("UI_RESULT_TO_OFFICE"))
+	else:
+		_reward_panel.finish(_won, "", tr("UI_BATTLE_RETRY"))
+
+
+## 졌을 때의 한 줄: 의뢰 장소의 이름이 있으면 넣는다
+func _lost_line() -> String:
+	var place := StageRun.current_request.loc_place() if StageRun.current_request else ""
+	if place == "":
+		return tr("UI_RESULT_LOST_LINE_PLAIN")
+	return Loc.josa(tr("UI_RESULT_LOST_LINE").format({"place": place}))
+
+
+## 먹이 화면을 다 덮은 사이에: 전투 정보를 걷고, 살아 있는 아군을 앞마당에 모아 세운다.
+## 자리는 보상 화면 씬의 Spots 가 정한다. 왼쪽에 서 있던 사람이 왼쪽에 선다.
+func _gather_party() -> void:
+	_ui_layer.hide()
+	for c: GridCell in _cells.values():
+		c.bare = true
+	# 연출 카메라가 돌아오는 중이면 멈추고, 앞마당이 화면 아래쪽에 오게 장면을 내린다
+	_cam_following = false
+	if _cam_tween:
+		_cam_tween.kill()
+	_set_world_xform(Transform2D(0.0, Vector2(0.0, gather_drop)))
+	var party: Array[BattleUnit] = []
+	for u: BattleUnit in _tokens:
+		_tokens[u].visible = u.alive and u.side == BattleTypes.Side.ALLY
+		if _tokens[u].visible:
+			party.append(u)
+	party.sort_custom(func(a, b): return _feet_of(a).x < _feet_of(b).x)
+	var feet := _reward_panel.gather(party)
+	for i in feet.size():
+		_tokens[party[i]].global_position += feet[i] - _feet_of(party[i])
+
+
+## _gather_party() 로 바꾼 것을 되돌린다 (새 전투를 시작할 때)
+func _ungather() -> void:
+	_reward_panel.hide()
+	for c: GridCell in _cells.values():
+		c.bare = false
+	_ui_layer.show()
+	%BackButton.show()
+	_set_world_xform(Transform2D.IDENTITY)
+
+
+## 카드가 덱에 들어온 u 가 한 번 폴짝 뛴다
+func _hop(u: BattleUnit) -> void:
+	var t: UnitToken = _tokens.get(u)
+	if t == null:
+		return
+	var ground := t.position.y
+	var tw := t.create_tween()
+	tw.tween_method(func(k: float): t.position.y = ground - snappedf(sin(k * PI) * hop_height, UiInk.DOT), 0.0, 1.0, hop_time)
 
 
 ## 이번 승리의 보상을 정한다 (전투 보상 설계 2026-11-19).
@@ -1558,59 +1507,11 @@ func _roll_reward() -> BattleReward:
 	return BattleReward.new(shards, drop, cards, owners)
 
 
-## 결과 창의 보상 목록을 남은 보상만큼 다시 그린다 (줄 = RewardTemplate 복제).
-## 줄 순서: 공허 조각 → 아이템 → 카드 추가. 남은 보상이 없으면 목록을 숨긴다.
-func _draw_rewards() -> void:
-	for c in _reward_list.get_children():
-		if c != _reward_template:
-			_reward_list.remove_child(c)
-			c.queue_free()
-	_reward_list.visible = reward != null and not reward.is_empty()
-	if not _reward_list.visible:
-		return
-	if reward.shards > 0:
-		_add_reward_row(tr("UI_HB_HBAG" if _first_expedition else "UI_SHOP_SHARDS") % reward.shards, click_shards)
-	if reward.item:
-		_add_reward_row(tr("UI_BATTLE_REWARD_ITEM") % reward.item.loc_name(), click_item)
-	if not reward.cards.is_empty():
-		_add_reward_row(tr("UI_BATTLE_REWARD_CARD"), open_card_pick)
-
-
-## 결과 창의 키보드 포커스: 남은 보상 줄이 있으면 첫 줄, 없으면 "계속" 버튼.
-## 스페이스/엔터 한 번에 "계속"이 눌려 안 챙긴 보상이 사라지지 않게 한다 (코드 리뷰 2026-11-19).
-func _focus_result() -> void:
-	for row in _reward_list.get_children():
-		if row != _reward_template and row.visible and _reward_list.visible:
-			(row as Button).grab_focus()
-			return
-	_restart_button.grab_focus()
-
-
-## 보상 줄 하나를 만든다: 템플릿을 복제해 글자를 넣고, 누르면 action 을 부른다.
-func _add_reward_row(text: String, action: Callable) -> void:
-	var row := _reward_template.duplicate() as Button
-	row.text = text
-	row.visible = true
-	row.pressed.connect(action)
-	_reward_list.add_child(row)
-
-
-## 가방이 가득 찼을 때 바꿀 칸 고르기 구역을 연다 (가방 5칸을 보여 준다).
-func _show_swap() -> void:
-	_drop_label.text = tr("UI_BATTLE_DROP_FULL") % reward.item.loc_name()
-	var items := session.inventory.items
-	for i in _drop_slots.get_child_count():
-		(_drop_slots.get_child(i) as ItemSlot).set_item(items[i] if i < items.size() else null)
-	_drop_box.visible = true
-
-
-## 결과 창 버튼: 의뢰 전투면 지도로(승리)/시작 화면으로(패배), 아니면 "다시 하기"
-func _on_result_button() -> void:
+## 전투가 끝난 화면의 버튼을 눌렀다: 의뢰 전투면 지도로(승리) / 사무소로(패배), 아니면 다시 하기
+func _on_result_closed() -> void:
 	if not _stage_mode:
 		restart()
 	elif _won:
-		if StageRun.expedition and reward:
-			reward.claim_shards(StageRun.wallet)
 		StageRun.complete_node()
 	else:
 		StageRun.fail_run()
@@ -1664,7 +1565,7 @@ func _redraw() -> void:
 	# 4. 칸 표시·화살·적의 칸 공격
 	_draw_marks(null)
 	var strikes := _draw_tiles()
-	_hints.visible = _first_expedition and not is_bag_open() and not _result.visible
+	_hints.visible = _first_expedition and not is_bag_open() and not _reward_panel.visible
 	if _first_expedition:
 		_hints.tell(session, strikes, selected != null, _move_mode, _intent != null and _intent.is_tile_strike())
 	# 5. 아래: 지금 차례인 사람, 손패, 카드 더미 (적 차례에는 첫 아군의 것), 버튼
@@ -2317,10 +2218,10 @@ func _use_item(u: BattleUnit) -> bool:
 	return true
 
 
-## TAB(입력 액션 toggle_bag): 가방 열기/닫기. 결과 창이 떠 있으면 무시한다.
+## TAB(입력 액션 toggle_bag): 가방 열기/닫기. 전투가 끝났으면 무시한다.
 ## _unhandled_input 이 아니라 _input 에서 받는다: 버튼에 포커스가 있으면 TAB 을 UI 가 먼저(포커스 이동으로) 써 버린다.
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("toggle_bag") and not _result.visible and not _instinct_pick.is_open:
+	if event.is_action_pressed("toggle_bag") and not _reward_panel.visible and not _instinct_pick.is_open:
 		toggle_bag()
 		get_viewport().set_input_as_handled()
 

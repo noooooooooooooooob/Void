@@ -59,3 +59,12 @@ func test_item_describes_all_lines():
 		_line(ConsumableLine.Type.HEAL_HP, ConsumableLine.Kind.FLAT, 30),
 		_line(ConsumableLine.Type.HEAL_SP, ConsumableLine.Kind.FLAT, 2)])
 	assert_eq(item.describe_lines(), tr("UI_ITEM_HEAL_HP") + " +30\n" + tr("UI_ITEM_HEAL_SP") + " +2")
+
+
+# 좁은 자리에 쓰는 한 줄 설명 (가방·보상 줄): 설명이 있으면 설명, 없으면 효과 줄들을 가운뎃점으로 (2026-12-30)
+func test_one_line_prefers_description():
+	var item := ConsumableData.new()
+	item.lines.assign([_line(ConsumableLine.Type.HEAL_HP, ConsumableLine.Kind.FLAT, 30), _line(ConsumableLine.Type.HEAL_SP, ConsumableLine.Kind.FLAT, 2)])
+	assert_eq(item.one_line(), "%s +30 · %s +2" % [tr("UI_ITEM_HEAL_HP"), tr("UI_ITEM_HEAL_SP")])
+	item.description_loc = {"ko": "첫 줄\n둘째 줄"}
+	assert_eq(item.one_line(), "첫 줄 · 둘째 줄")

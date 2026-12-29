@@ -52,6 +52,12 @@ var corner_strength := 0.5:
 		corner_strength = value
 		queue_redraw()
 
+## 아무 표시도 그리지 않는다 (전투가 끝나 칸이 자리로만 쓰일 때)
+var bare := false:
+	set(value):
+		bare = value
+		queue_redraw()
+
 ## 직접 잡은 네 꼭짓점 (판 기준 좌표, 왼쪽 위부터 시계 방향).
 ## 비어 있거나 4개가 아니면 판의 네 모서리로 자동 계산한다. 격자판 칸에서만 쓴다
 @export var custom_corners: PackedVector2Array:
@@ -163,6 +169,8 @@ func _show_danger() -> void:
 
 
 func _draw() -> void:
+	if bare:
+		return
 	_draw_base()
 	if danger <= 0:
 		return

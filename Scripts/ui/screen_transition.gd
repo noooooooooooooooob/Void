@@ -14,6 +14,9 @@ var instant := DisplayServer.get_name() == "headless"
 ## 전환 중인가. 덮이는 동안 온 요청은 무시한다 (버튼을 두 번 누른 경우)
 var busy := false
 
+# 화면을 옮기지 않고 모습만 바꿨다는 표시 (swap)
+const _IN_PLACE := -1
+
 # 새 화면이 걷히는 동안 온 요청. 다 걷힌 뒤에 이어서 바꾼다
 var _next := Callable()
 var _swapped := false
@@ -27,6 +30,17 @@ func go(scene: PackedScene) -> void:
 ## 이 경로의 씬으로 화면을 바꾼다
 func go_file(path: String) -> void:
 	_request(func(): return get_tree().change_scene_to_file(path))
+
+
+## 화면을 옮기지 않고, 먹이 다 덮은 사이에 change 를 부른다. 같은 화면 안에서 모습이 크게 바뀔 때 쓴다 (전투 → 보상).
+## instant 면 그 자리에서 바로 부른다
+func swap(change: Callable) -> void:
+	if instant and not busy:
+		change.call()
+		closed.emit()
+		opened.emit()
+		return
+	_request(func(): change.call(); return _IN_PLACE)
 
 
 func _request(change: Callable) -> void:
@@ -62,15 +76,18 @@ func _play(change: Callable) -> void:
 	%AnimationPlayer.play("close" + suffix)
 	await %AnimationPlayer.animation_finished
 	closed.emit()
-	# 3. 바꾼다. 씬이 없으면 옛 화면을 다시 움직이게 하고 걷기만 한다
-	if change.call() == OK:
+	# 3. 바꾼다. 모습만 바꿨거나 씬이 없으면 옛 화면을 다시 움직이게 한다
+	var result: int = change.call()
+	if result == OK:
 		await get_tree().scene_changed
-		# 새 화면의 첫 그리기(느릴 수 있다)는 덮인 채로 지나간다
-		await get_tree().process_frame
-		await get_tree().process_frame
-	elif is_instance_valid(old):
-		push_error("ScreenTransition: 화면을 바꾸지 못했어요")
-		old.process_mode = old_mode
+	else:
+		if result != _IN_PLACE:
+			push_error("ScreenTransition: 화면을 바꾸지 못했어요")
+		if is_instance_valid(old):
+			old.process_mode = old_mode
+	# 새 모습의 첫 그리기(느릴 수 있다)는 덮인 채로 지나간다
+	await get_tree().process_frame
+	await get_tree().process_frame
 	_swapped = true
 	# 4. 걷는다
 	%AnimationPlayer.play("open" + suffix)

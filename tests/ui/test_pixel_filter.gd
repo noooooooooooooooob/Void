@@ -24,9 +24,17 @@ var SCENES: Array[PackedScene] = [
 	preload("res://Scenes/ui/battle_screen/instinct_card.tscn"),
 	preload("res://Scenes/ui/battle_screen/instinct_pick.tscn"),
 	preload("res://Scenes/ui/battle_screen/woken_instinct.tscn"),
+	preload("res://Scenes/ui/battle_screen/reward_panel.tscn"),
+	preload("res://Scenes/ui/battle_screen/reward_row.tscn"),
+	preload("res://Scenes/ui/battle_screen/reward_card.tscn"),
+	preload("res://Scenes/ui/battle_screen/swap_choice.tscn"),
+	preload("res://Scenes/ui/battle_screen/bag_strip.tscn"),
+	preload("res://Scenes/ui/hp_tag/hp_tag.tscn"),
+	preload("res://Scenes/ui/flight/flight.tscn"),
+	preload("res://Scenes/ui/card_view/mini_card.tscn"),
 ]
 ## 아직 옛 모습이라 나중 작업에서 바꿀 부분 (그 노드와 아래는 보지 않는다)
-const OLD_PARTS := ["ResultOverlay", "CardPick", "SettingsPanel", "Log"]
+const OLD_PARTS := ["SettingsPanel", "Log"]
 
 
 func test_text_and_pictures_are_drawn_pixel_by_pixel():

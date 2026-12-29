@@ -121,3 +121,14 @@ func test_title_sort_uses_locale():
 	TranslationServer.set_locale("en")
 	assert_eq(_codes(RequestData.sort_for_board(list, PackedStringArray(), RequestData.Sort.TITLE)), ["B", "A"])
 	TranslationServer.set_locale(saved)
+
+
+# 지역 글의 마지막 토막 = 장소 이름 ("북서부 · 산 신사" → "산 신사"). 쓰러졌을 때의 글에 쓴다 (2026-12-30)
+func test_loc_place_is_last_part_of_region() -> void:
+	var r := RequestData.new()
+	r.region_loc = {"ko": "북서부 · 산 신사"}
+	assert_eq(r.loc_place(), "산 신사")
+	r.region_loc = {"ko": "균열"}
+	assert_eq(r.loc_place(), "균열")
+	r.region_loc = {}
+	assert_eq(r.loc_place(), "")

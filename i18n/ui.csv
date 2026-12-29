@@ -162,11 +162,12 @@ UI_BATTLE_END_TURN,차례 종료 버튼,차례 종료,End Turn
 UI_BAG_BUTTON,전투 가방 버튼 ({count} = 든 개수),가방 {count},Bag {count}
 UI_BAG_HINT_USE,가방 아래 안내 (전투),아이템을 유닛에게 끌어다 쓴다,Drag an item onto a unit to use it
 UI_BAG_EMPTY,가방 아래 안내 (아이템이 없을 때),비어 있다,Empty
-UI_BATTLE_VICTORY,결과 창 승리,승리,Victory
-UI_BATTLE_DEFEAT,결과 창 패배,패배,Defeat
-UI_BATTLE_CONTINUE,결과 창 계속 버튼 (의뢰 승리),계속,Continue
-UI_BATTLE_RETRY,결과 창 다시 하기 버튼 (시험 전투),다시 하기,Retry
-UI_BATTLE_REWARDS,결과 창 보상 제목,보상,Rewards
+UI_BAG_COUNT,가방에 든 개수를 괄호 없이 적을 때 (보상 화면. {count}/{max}),가방 {count}/{max},Bag {count}/{max}
+UI_BATTLE_VICTORY,전투에서 이겼을 때의 큰 글자,이겼다,Victory
+UI_BATTLE_DEFEAT,전투에서 졌을 때의 큰 글자,쓰러졌다,Defeated
+UI_BATTLE_CONTINUE,보상 화면의 계속 버튼 (안 받은 것은 두고 간다),계속,Continue
+UI_BATTLE_RETRY,의뢰 밖의 시험 전투가 끝난 뒤의 버튼,다시 하기,Retry
+UI_BATTLE_REWARDS,보상 화면의 오른쪽 제목,보상,Rewards
 UI_BATTLE_REWARD_ITEM,보상 줄 아이템 (%s = 아이템 이름),아이템: %s,Item: %s
 UI_BATTLE_REWARD_CARD,보상 줄 카드 추가,카드 추가,Add a Card
 UI_BATTLE_DROP_FULL,가방이 가득 찼을 때 안내 (%s = 받을 아이템 이름),가방이 가득 찼어요 — [%s] 대신 버릴 칸을 고르세요,Your bag is full - pick a slot to discard in place of [%s]
@@ -344,3 +345,23 @@ UI_HB_FURY,원정,"감시자 Ⅱ   ·   십자 공격","Watcher II   ·   Cross 
 UI_HB_WAKES,원정,"다음 라운드부터 십자 공격","Cross strike next round"
 UI_HB_RISK_TOTAL,원정,"예상 피해 {damage}   ·   방어도 {block}","Incoming {damage}   ·   Block {block}"
 UI_HB_STEP,원정,"M으로 푸른 칸으로 이동","Press M and pick a blue tile"
+UI_REWARD_SHARDS,보상 줄: 공허 조각 (%d = 개수),공허 조각 %d,%d void shards
+UI_REWARD_SHARDS_LINE,보상 줄: 공허 조각이 어디에 쓰이는지,이 의뢰의 상점에서 쓴다,Spent at shops during this request
+UI_REWARD_CARD,보상 줄: 카드,카드 한 장,One card
+UI_REWARD_CARD_LINE,보상 줄: 카드 ({count} = 후보 수),{count}장 중에서 하나를 고른다,Choose one of {count}
+UI_REWARD_TAKEN,받은 줄: 공허 조각,받았다,Taken
+UI_REWARD_IN_BAG,받은 줄: 아이템,가방에 넣었다,Put in the bag
+UI_REWARD_SWAPPED,받은 줄: 가방의 것과 바꿨다 (%s = 버린 아이템),%s을(를) 버리고 받았다,"Taken, %s left behind"
+UI_REWARD_IN_DECK,받은 줄: 카드 (%s = 주인),%s의 덱에 넣었다,Added to %s's deck
+UI_REWARD_PICK_CARD,왼쪽에 카드 세 장이 열렸을 때의 제목,카드 한 장을 고르세요,Choose one card
+UI_REWARD_PICK_SWAP,왼쪽에 버릴 아이템이 열렸을 때의 제목,무엇을 버릴까?,Leave which one?
+UI_REWARD_LATER,왼쪽에 열린 것을 닫는 버튼 (오른쪽에 ESC 가 붙는다),나중에,Later
+UI_REWARD_TO_DECK,카드를 가리킬 때 그 밑의 글 (%s = 주인),%s 덱에 넣기,Add to %s's deck
+UI_REWARD_NO_ROOM,가방이 가득 찼다 (%s = 받을 아이템),%s을(를) 넣을 자리가 없다,No room for %s
+UI_REWARD_SWAP,"버릴 아이템을 가리켰다 ({old} = 버릴 것, {new} = 받을 것)",{old}을(를) 버리고 {new}을(를) 받는다,Leave {old} and take {new}
+UI_REWARD_LEAVE_NOTE,계속 버튼 왼쪽: 아직 안 받은 것이 있다,"안 받은 것은
+두고 간다","What you leave
+stays behind"
+UI_RESULT_LOST_LINE,전투에서 졌을 때 큰 글자 밑의 한 줄 ({place} = 의뢰 장소),공허가 {place}을(를) 다시 덮었다. 챙긴 것은 모두 두고 나왔다,The void covers {place} again. Everything you gathered is left behind
+UI_RESULT_LOST_LINE_PLAIN,장소 이름이 없는 의뢰에서 졌을 때,공허가 다시 덮었다. 챙긴 것은 모두 두고 나왔다,The void closes in again. Everything you gathered is left behind
+UI_RESULT_TO_OFFICE,전투에서 진 뒤의 버튼,사무소로,To the Office

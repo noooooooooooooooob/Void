@@ -206,8 +206,8 @@ func test_result_overlay_on_win():
 	s.click_unit(_enemy(s, "적A"))
 	s.select_card(_index_of(s, "사격"))
 	s.click_unit(_enemy(s, "적B"))
-	assert_true(s.get_node("%ResultOverlay").visible)
-	assert_eq(s.get_node("%ResultLabel").text, tr("UI_BATTLE_VICTORY"))
+	assert_true(s.get_node("%RewardPanel").visible)
+	assert_eq(s.get_node("%RewardPanel").get_node("%Banner").text, tr("UI_BATTLE_VICTORY"))
 
 func test_restart_resets_screen():
 	var s := _screen(_data(1))
@@ -218,7 +218,7 @@ func test_restart_resets_screen():
 	var old := s.session
 	s.restart()
 	assert_ne(s.session, old)
-	assert_false(s.get_node("%ResultOverlay").visible)
+	assert_false(s.get_node("%RewardPanel").visible)
 	for u in s.session.battle.units:
 		assert_eq(u.hp, u.data.max_hp)
 

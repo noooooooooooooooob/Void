@@ -27,7 +27,7 @@ func test_front_on_layer_3():
 	assert_eq(_layer("%FloatLayer"), 3)
 
 func test_overlay_on_layer_4():
-	for p in ["%BagPanel", "%ResultOverlay", "%BackButton", "%Toast", "%InfoTip"]:
+	for p in ["%BagPanel", "%RewardPanel", "%BackButton", "%Toast", "%InfoTip"]:
 		assert_eq(_layer(p), 4, p)
 
 # 화면 흔들기는 뷰포트 canvas_transform 을 흔든다. UI·연출·덮개 층은 그것을 따라가야 같이 흔들린다
