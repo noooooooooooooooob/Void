@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://de8s3vudw7x71" path="res://Scenes/backgrounds/parts/ground_shadow.tscn" id="2_o6ofm"]
 [ext_resource type="PackedScene" uid="uid://bxh1u5ux775ra" path="res://Scenes/ui/battle_screen/emission_overlay.tscn" id="3_0u6lj"]
 [ext_resource type="PackedScene" uid="uid://q3m7kpwrxknk" path="res://Scenes/backgrounds/parts/lantern_shadow.tscn" id="4_mp8ha"]
+[ext_resource type="PackedScene" uid="uid://ctuayhu1b1eny" path="res://Scenes/ui/battle_screen/target_outline.tscn" id="5_f2dnu"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_0u6lj"]
 light_mode = 1
@@ -48,6 +49,8 @@ offset = Vector2(0, -200)
 
 [node name="LanternShadow2" parent="Sprite" unique_id=1439485784 instance=ExtResource("4_mp8ha")]
 lamp_index = 1
+
+[node name="Outline" parent="Sprite" unique_id=79543803 instance=ExtResource("5_f2dnu")]
 
 [node name="EffectBehind" type="AnimatedSprite2D" parent="Sprite" unique_id=1026875407]
 visible = false

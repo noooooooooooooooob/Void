@@ -282,7 +282,7 @@ func test_area_item_marks_area_cells_over_hovered_enemy():
 	s.session.inventory.add(_bomb(area))
 	s.toggle_bag()
 	s.select_item(2)
-	s._draw_marks([], _unit("적A"))
+	s._draw_marks(_unit("적A"))
 	var area_color: Color = s._cells.values()[0].mark_colors[GridCell.Mark.AREA]
 	assert_eq(_cell_color(E, Vector2i(3, 1)), area_color)
 	assert_eq(_cell_color(E, Vector2i(2, 2)), area_color)

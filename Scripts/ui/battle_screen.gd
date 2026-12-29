@@ -121,6 +121,18 @@ var show_ultimate := false
 ## 끝날 때까지 다음 행동을 막는다. 비우면 둘 다 없음
 @export var shield_effect: PackedScene
 
+@export_group("조준 강조")  # i18n-ignore (인스펙터 묶음 이름)
+## 카드·아이템을 조준하는 동안 본인과 맞는 유닛 말고 나머지가 어두워지는 비율 (0 = 끔)
+@export_range(0.0, 1.0, 0.01) var aim_dim := 0.2
+## 어두워지고 돌아오는 데 걸리는 시간 (초)
+@export var aim_fade_time := 0.1
+## 아웃라인 색: 쓰는 본인
+@export var aim_actor_color := Color("fff3d6")
+## 아웃라인 색: 맞는 적
+@export var aim_enemy_color := Color("ff3b3b")
+## 아웃라인 색: 받는 아군
+@export var aim_ally_color := Color("5cc8ff")
+
 @export_group("숫자 색")  # i18n-ignore (인스펙터 묶음 이름)
 ## 피해 숫자 색 (부호 없이 색으로 구분)
 @export var damage_color := Color("ff5a5a")
@@ -225,6 +237,7 @@ var reward: BattleReward = null
 @onready var _intent_card: CardView = %IntentCard  # 적 행동 예고 아이콘 호버 때 마우스 오른쪽에 뜨는 카드 정보 (2026-12-08)
 ## 카드 연출 씬을 띄우는 곳. 월드(0층) 안, 유닛(z 1)보다 위(z 2) — 행위자 복사본도 어둠·조명·노말맵을 받게 (2026-11-27 사용자 결정)
 @onready var _perf_layer: Control = %PerformanceLayer
+@onready var _aim_veil: AimVeil = %AimVeil  # 조준하는 동안 배경을 어둡게 덮는 판 (World 안, 배경 바로 위)
 @onready var _impact_back: ColorRect = %ImpactBack  # 임팩트 프레임 동안 배경을 덮는 판 (World 안, 배경 바로 위)
 ## 피격 이펙트를 띄우는 곳. 앞쪽 층(3층)이라 어둠을 안 받고 밝게 보인다
 @onready var _fx_layer: Control = %EffectLayer
@@ -239,6 +252,8 @@ var reward: BattleReward = null
 @onready var _instinct_title: Label = %InstinctTitle      # "혈안 레벨 N — 본능을 고르세요"
 @onready var _instinct_row: HBoxContainer = %InstinctRow  # 본능 카드 3장 자리
 
+var _aiming := false                    # 카드·아이템을 조준하는 중인지
+var _aim_lit: Array[BattleUnit] = []    # 조준 중에 어두워지지 않는 유닛 (본인 + 맞는 유닛)
 var _cells := {}        # Vector3i(편, 열, 행) → GridCell
 var _tokens := {}       # BattleUnit → UnitToken
 var _rows := {}         # BattleUnit → UnitStatusRow
@@ -1617,7 +1632,7 @@ func _redraw() -> void:
 		t.visible = u.alive
 	for u in _rows:
 		_rows[u].refresh()
-	_draw_marks(targets, null)
+	_draw_marks(null)
 	_draw_intent_targets()
 	var strikes := _draw_tiles()
 	if _danger_hint:
@@ -1829,45 +1844,81 @@ func _place_intent_card() -> void:
 	_intent_card.global_position = pos
 
 
-## 칸 표시: 카드를 골랐으면 대상 칸(빨강)과 마우스 아래 대상의 광역 범위(주황), 이동 모드면 이동 가능 칸(하늘).
-func _draw_marks(targets: Array[BattleUnit], hover: BattleUnit) -> void:
+## 칸 표시와 조준 강조 (설계 docs/superpowers/specs/2026-12-29-aim-focus-design.md).
+## 카드·아이템을 조준하면 본인과 맞는 유닛 전부에 아웃라인, 맞는 유닛의 칸에 범위 색(주황)을 넣고 나머지는 어둡게 한다.
+## 고를 수 있을 뿐인 유닛은 표시하지 않는다 (사용자 결정). 덮치기는 갈 수 있는 칸(하늘)도, 이동 모드면 이동 가능 칸만 보인다.
+## hover: 화살표가 닿은 유닛 (없으면 null), dash_to: 덮치기 카드를 올려 둔 칸.
+func _draw_marks(hover: BattleUnit, dash_to := BattleTypes.NO_CELL) -> void:
 	for k in _cells:
 		_cells[k].set_mark(GridCell.Mark.NONE)
-	if session.active == null:
-		return
-	if selected and _is_dash(selected):
-		# 덮치기: 갈 수 있는 칸 + 마우스가 올라간 칸에 서면 맞을 적
+	var actor := session.active
+	_aiming = actor != null and (selected != null or selected_item >= 0)
+	var hits: Array[BattleUnit] = []
+	if _aiming:
+		hits = _aim_hits(hover, dash_to)
+	# 1. 칸
+	var lifted: Array[GridCell] = []
+	if selected and _aiming and _is_dash(selected):
 		for cell in session.dash_cells(selected):
-			_mark(session.active.side, cell, GridCell.Mark.MOVE)
-		var at := _cell_under(get_global_mouse_position())
-		if at.x == session.active.side and session.dash_cells(selected).has(Vector2i(at.y, at.z)):
-			var hit := session.dash_target(selected, Vector2i(at.y, at.z))
-			if hit:
-				_mark(hit.side, hit.cell, GridCell.Mark.TARGET)
-	elif selected:
-		for u in targets:
-			_mark(u.side, u.cell, GridCell.Mark.TARGET)
-		if hover and targets.has(hover):
-			var eff := session.battle.effective_card(session.active, selected)
-			for u in session.battle.area_targets(hover, eff.area):
-				_mark(u.side, u.cell, GridCell.Mark.AREA)
-	elif selected_item >= 0:
-		# 아이템을 끄는 중: 쓸 수 있는 유닛 위면 범위 칸을 카드 광역처럼 표시한다 (대상 유닛은 박스가 빛난다)
-		if selected_item < session.inventory.items.size():
-			var item := session.inventory.items[selected_item]
-			if hover and session.item_targets(item).has(hover):
-				for u in session.battle.item_affected(item, hover):
-					_mark(u.side, u.cell, GridCell.Mark.AREA)
-	elif _move_mode:
+			_mark(actor.side, cell, GridCell.Mark.MOVE, lifted)
+	elif actor and not _aiming and _move_mode:
 		# 이동 버튼을 눌렀을 때만 이동 칸을 표시한다
 		for cell in session.reachable_cells():
-			_mark(session.active.side, cell, GridCell.Mark.MOVE)
+			_mark(actor.side, cell, GridCell.Mark.MOVE)
+	for u in hits:
+		# 자신에게 쓰는 카드는 본인 아웃라인만으로 충분해서 본인 칸을 칠하지 않는다
+		if not (u == actor and selected and _attack_type(selected) == "self"):
+			_mark(u.side, u.cell, GridCell.Mark.AREA, lifted)
+	_aim_veil.show_cells(lifted)
+	# 2. 아웃라인. 본인이 자기 카드에 맞아도 본인 색을 유지한다
+	_aim_lit = hits.duplicate()
+	if _aiming and not _aim_lit.has(actor):
+		_aim_lit.append(actor)
+	for u in _tokens:
+		var c := Color.TRANSPARENT
+		if _aiming and u == actor:
+			c = aim_actor_color
+		elif hits.has(u):
+			c = aim_enemy_color if u.side == BattleTypes.Side.ENEMY else aim_ally_color
+		_tokens[u].set_outline(c)
 
 
-func _mark(side: int, cell: Vector2i, kind: int) -> void:
+## 지금 조준한 대로 쓰면 맞는 유닛들 (규칙과 같은 함수로 구한다). 화살표가 아직 아무에게도 안 닿았으면 빈 목록
+func _aim_hits(hover: BattleUnit, dash_to: Vector2i) -> Array[BattleUnit]:
+	var none: Array[BattleUnit] = []
+	if selected_item >= 0:
+		if selected_item >= session.inventory.items.size():
+			return none
+		var item := session.inventory.items[selected_item]
+		return session.battle.item_affected(item, hover) if hover and session.item_targets(item).has(hover) else none
+	var eff := session.battle.effective_card(session.active, selected)
+	var origin := hover
+	if eff.dash_range > 0:
+		# 덮치기: 올려 둔 칸에 서면 맞을 적
+		origin = session.dash_target(selected, dash_to) if session.dash_cells(selected).has(dash_to) else null
+	elif eff.attack_type == "self":
+		origin = session.active
+	elif hover == null or not session.targets_for(selected).has(hover):
+		origin = null
+	return session.battle.area_targets(origin, eff.area) if origin else none
+
+
+## 어둡기를 delta 초만큼 옮긴다: 조준 중이면 배경과 _aim_lit 밖의 유닛은 aim_dim 까지, 아니면 0 으로.
+func _step_aim(delta: float) -> void:
+	var step := aim_dim * delta / aim_fade_time if aim_fade_time > 0.0 else 1.0
+	_aim_veil.dim = move_toward(_aim_veil.dim, aim_dim if _aiming else 0.0, step)
+	for u in _tokens:
+		var t: UnitToken = _tokens[u]
+		t.dim = move_toward(t.dim, aim_dim if _aiming and not _aim_lit.has(u) else 0.0, step)
+
+
+## 칸 하나에 표시를 넣는다. lifted 를 주면 그 칸을 목록에 담고, 칸 대신 조준 판이 그리게 한다 (어두워지지 않게).
+func _mark(side: int, cell: Vector2i, kind: int, lifted = null) -> void:
 	var c: GridCell = _cells.get(Vector3i(side, cell.x, cell.y))
 	if c:
-		c.set_mark(kind)
+		c.set_mark(kind, lifted != null)
+		if lifted != null and not lifted.has(c):
+			lifted.append(c)
 
 
 ## 손패: 지금 아군의 카드를 CardView 로 깐다. 손패에서는 대체 카드로 보인다 (CLAUDE.md 카드 대체).
@@ -2200,6 +2251,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	_update_camera()
+	# 아이템 사용·궁극기·차례 종료로 고르기가 풀리면 연출 중이라 refresh() 가 건너뛰어도 조준 강조를 바로 지운다
+	if _aiming and selected == null and selected_item < 0:
+		_draw_marks(null)
+		_update_arrow()
+	_step_aim(delta)
 	if _intent_card.visible:
 		_place_intent_card()
 	if selected or selected_item >= 0:
@@ -2460,7 +2516,7 @@ func _update_arrow() -> void:
 		_arrow.visible = true
 		_arrow.set_points(item_from, get_global_mouse_position())
 		_arrow.set_valid(over != null and session.item_targets(session.inventory.items[selected_item]).has(over))
-		_draw_marks([], over)
+		_draw_marks(over)
 		return
 	# 적 예고 아이콘 호버 (카드·아이템을 조준하지 않을 때): 그 적의 예고 줄 → 지금 대상. 대상이 자신·없음이면 화살표 없음
 	if session and selected == null and _intent:
@@ -2503,7 +2559,7 @@ func _update_arrow() -> void:
 		_arrow.set_points(from, to_cell)
 		_arrow.set_valid(ok)
 		show_aimed_amount(null, Vector2i(at.y, at.z) if ok else BattleTypes.NO_CELL)
-		_draw_marks([], null)
+		_draw_marks(null, Vector2i(at.y, at.z) if ok else BattleTypes.NO_CELL)
 		return
 	var targets := session.targets_for(selected)
 	var hover := _unit_under(get_global_mouse_position())
@@ -2515,7 +2571,7 @@ func _update_arrow() -> void:
 	_arrow.set_points(from, to)
 	_arrow.set_valid(hover != null and targets.has(hover))
 	show_aimed_amount(hover if targets.has(hover) else null)
-	_draw_marks(targets, hover)
+	_draw_marks(hover)
 
 
 ## 고른 카드의 숫자를 지금 올려 둔 대상 기준 결과값으로 바꾼다 (설계 2026-12-27-card-result-number).
@@ -2555,7 +2611,7 @@ func _play(origin: BattleUnit, dash_to := BattleTypes.NO_CELL) -> void:
 	_dragging = false
 	# 조준 화살표·대상 칸 표시는 바로 지운다 — 연출 중에는 refresh() 가 건너뛰어져 남아 있었다 (2026-12-08)
 	_arrow.visible = false
-	_draw_marks([], null)
+	_draw_marks(null)
 	if not session.play(card, origin, dash_to):
 		refresh()
 		return

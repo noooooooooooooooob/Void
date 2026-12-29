@@ -14,11 +14,15 @@
 [ext_resource type="PackedScene" uid="uid://dcesqstjti4i6" path="res://Scenes/ui/battle_screen/item_slot.tscn" id="8_yl6x5"]
 [ext_resource type="PackedScene" uid="uid://du83awcoweubk" path="res://Scenes/performances/hit_burst.tscn" id="9_yp0aa"]
 [ext_resource type="PackedScene" uid="uid://bvhyciklu7k4t" path="res://Scenes/performances/shield_effect.tscn" id="10_8gv40"]
+[ext_resource type="Script" uid="uid://bolv7ql7aj5gv" path="res://Scripts/ui/aim_veil.gd" id="11_d72ch"]
 [ext_resource type="PackedScene" uid="uid://cnx2jt305cjwx" path="res://Scenes/ui/battle_screen/weather_icon.tscn" id="11_hxvqh"]
 [ext_resource type="PackedScene" uid="uid://cctjoo3l04gvq" path="res://Scenes/ui/card_view/card_view.tscn" id="13_ui2py"]
 [ext_resource type="PackedScene" uid="uid://hnrjvqpehfxa" path="res://Scenes/ui/settings_panel/settings_panel.tscn" id="13_yl6x5"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_yl6x5"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_lrg8d"]
 light_mode = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yp0aa"]
@@ -105,6 +109,19 @@ offset_right = 400.0
 offset_bottom = 400.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="AimVeil" type="Control" parent="World" unique_id=1785293778]
+unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_lrg8d")
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -400.0
+offset_right = 400.0
+offset_bottom = 400.0
+mouse_filter = 2
+script = ExtResource("11_d72ch")
 
 [node name="AllyGrid" type="GridContainer" parent="World" unique_id=1490610946]
 unique_name_in_owner = true
