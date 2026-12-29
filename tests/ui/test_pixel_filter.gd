@@ -21,9 +21,12 @@ var SCENES: Array[PackedScene] = [
 	preload("res://Scenes/ui/card_view/card_picture.tscn"),
 	preload("res://Scenes/ui/card_view/card_tip.tscn"),
 	preload("res://Scenes/ui/card_gallery/card_gallery.tscn"),
+	preload("res://Scenes/ui/battle_screen/instinct_card.tscn"),
+	preload("res://Scenes/ui/battle_screen/instinct_pick.tscn"),
+	preload("res://Scenes/ui/battle_screen/woken_instinct.tscn"),
 ]
 ## 아직 옛 모습이라 나중 작업에서 바꿀 부분 (그 노드와 아래는 보지 않는다)
-const OLD_PARTS := ["ResultOverlay", "CardPick", "InstinctPick", "SettingsPanel", "Log"]
+const OLD_PARTS := ["ResultOverlay", "CardPick", "SettingsPanel", "Log"]
 
 
 func test_text_and_pictures_are_drawn_pixel_by_pixel():

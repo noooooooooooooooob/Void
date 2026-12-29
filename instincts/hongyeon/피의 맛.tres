@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="InstinctData" format=3 uid="uid://dlcjkegju6fkn"]
 
 [ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="1_1gqjq"]
+[ext_resource type="Texture2D" uid="uid://dydwhpi1obcmu" path="res://Art/ui/ink/instincts/taste_of_blood.png" id="1_pmod6"]
 [ext_resource type="Resource" uid="uid://c844dltqq8q7v" path="res://statuses/data/instinct_taste_of_blood.tres" id="2_pmod6"]
 
 [resource]
@@ -13,4 +14,5 @@ description_loc = Dictionary[String, String]({
 "ko": "광폭 기준이 40%에서 60%로 오른다"
 })
 build = "frenzy"
+art = ExtResource("1_pmod6")
 status = ExtResource("2_pmod6")

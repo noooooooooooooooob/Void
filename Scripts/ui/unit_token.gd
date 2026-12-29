@@ -36,6 +36,12 @@ var dim := 0.0:
 		dim = v
 		if is_node_ready():
 			_apply_dim()
+## 본능을 고르는 동안 사라진 비율 (0 = 그대로, 1 = 안 보임). 고르는 사람만 남기려고 전투 화면이 움직인다
+var fade := 0.0:
+	set(v):
+		if fade != v:
+			fade = v
+			modulate.a = _shown_alpha * (1.0 - fade)
 ## 예고의 숫자를 알려 주는 함수: 예고(EnemyIntent) → 지금 대상에게 줄 결과값. 전투 화면이 넣는다. 비우면 숫자 없이 그림만
 var amount_of := Callable()
 ## 이 전투에서만 쓰는 그림 묶음. 비어 있으면 유닛 데이터의 그림을 쓴다.
@@ -52,6 +58,7 @@ var stage_frame_size := 0.0
 @onready var _intent_row: HBoxContainer = %IntentRow  # 머리 위 행동 예고 아이콘 줄 (적만)
 @onready var _base_scale := _sprite.scale    # 씬에 정한 기본 그림 크기 (battle_scale 1 일 때)
 var _highlight := false
+var _shown_alpha := 1.0  # 살아 있으면 1, 쓰러졌으면 흐리게
 var _pending_impact := Callable()
 var _used_frames: SpriteFrames  # _used 를 잰 그림 묶음
 var _used := Rect2()            # 그 그림에서 투명하지 않은 부분 (그림 px)
@@ -82,7 +89,7 @@ func refresh() -> void:
 		return
 	var base := ally_color if unit.side == BattleTypes.Side.ALLY else enemy_color
 	_body.color = base.lightened(highlight_boost) if _highlight else base
-	modulate.a = 1.0 if unit.alive else 0.35
+	_show_alive(unit.alive)
 	_refresh_effects()
 	_refresh_intents()
 
@@ -92,7 +99,13 @@ func refresh() -> void:
 func show_state(s: Dictionary) -> void:
 	if unit == null or not is_node_ready():
 		return
-	modulate.a = 1.0 if s.alive else 0.35
+	_show_alive(s.alive)
+
+
+# 쓰러진 유닛은 흐리게
+func _show_alive(alive: bool) -> void:
+	_shown_alpha = 1.0 if alive else 0.35
+	modulate.a = _shown_alpha * (1.0 - fade)
 
 
 ## 전투 그림 노드 (연출이 숨기고, 피격 반응이 흔든다)

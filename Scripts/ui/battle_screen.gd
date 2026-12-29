@@ -134,6 +134,8 @@ var show_ultimate := false
 @export_range(0.0, 1.0, 0.01) var aim_dim := 0.2
 ## 어두워지고 돌아오는 데 걸리는 시간 (초)
 @export var aim_fade_time := 0.1
+## 본능을 고르는 동안 다른 유닛이 사라지고 돌아오는 데 걸리는 시간 (초)
+@export var pick_fade_time := 0.15
 ## 아웃라인 색: 쓰는 본인
 @export var aim_actor_color := Color("fff3d6")
 ## 아웃라인 색: 맞는 적
@@ -189,8 +191,6 @@ const FLOAT_NUMBER := preload("res://Scenes/ui/battle_screen/float_number.tscn")
 const CARD_VIEW := preload("res://Scenes/ui/card_view/card_view.tscn")
 ## 카드 보상 후보 한 칸의 틀 (상점과 같은 칸: CardView %Card + Button %Button)
 const CARD_OFFER := preload("res://Scenes/ui/shop_screen/shop_card_offer.tscn")
-## 본능 고르기 카드 한 장 (홍연 3단계 2026-12-05)
-const INSTINCT_CARD := preload("res://Scenes/ui/battle_screen/instinct_card.tscn")
 ## 임팩트 프레임 실루엣 셰이더 (2026-12-07)
 const IMPACT_SILHOUETTE := preload("res://Scripts/performances/impact_silhouette.gdshader")
 
@@ -266,9 +266,8 @@ var reward: BattleReward = null
 @onready var _queue: PerformanceQueue = %PerformanceQueue
 @onready var _hit_sound: AudioStreamPlayer = %HitSound
 @onready var _draw_sound: AudioStreamPlayer = %DrawSound  # 드로우 연출 출발 소리 (draw_sound)
-@onready var _instinct_pick: Control = %InstinctPick       # 본능 고르기: 회색 반투명 판 (홍연 3단계)
-@onready var _instinct_title: Label = %InstinctTitle      # "혈안 레벨 N — 본능을 고르세요"
-@onready var _instinct_row: HBoxContainer = %InstinctRow  # 본능 카드 3장 자리
+@onready var _instinct_pick: InstinctPick = %InstinctPick  # 본능 고르기 (홍연 3단계)
+@onready var _ui_layer: CanvasLayer = $UiLayer             # 전투 정보 (본능을 고르는 동안 숨긴다)
 
 var _aiming := false                    # 카드·아이템을 조준하는 중인지
 var _focusing := false                  # 조준 중이거나 적의 예고를 보는 중인지 (나머지가 어두워진다)
@@ -352,6 +351,8 @@ func _ready() -> void:
 	# 결과 창의 보상: 가방이 가득 찼을 때 바꿀 칸 누르기 / 취소, 카드 고르기 창 넘어가기
 	_skip_button.pressed.connect(skip_drop)
 	_card_pick_skip.pressed.connect(close_card_pick)
+	_instinct_pick.picked.connect(_on_instinct_picked)
+	_instinct_pick.covered.connect(func(): _ui_layer.visible = not _instinct_pick.is_open)
 	_reward_template.visible = false
 	_card_pick.visible = false
 	for i in _drop_slots.get_child_count():
@@ -551,7 +552,7 @@ func select_item(index: int) -> bool:
 ## 무언가 취소했으면 true, 취소할 게 없었으면 false (ESC 는 이때 설정 창을 연다)
 func cancel() -> bool:
 	# 본능 고르기 창은 고를 때까지 닫히지 않는다 (넘기기 없음). ESC 설정 창도 열지 않게 처리한 것으로 친다
-	if _instinct_pick.visible:
+	if _instinct_pick.is_open:
 		return true
 	# 결과 창: 카드 고르기 창 → 바꿀 칸 고르기 순서로 닫는다 (보상 줄은 남음)
 	if _card_pick.visible:
@@ -659,48 +660,26 @@ func close_card_pick() -> void:
 
 
 # --- 본능 고르기 (홍연 3단계 2026-12-05) ---
-# 레벨업으로 고르기 대기가 생기면 연출이 끝난 뒤 회색 판 위에 본능 카드(후보)를 띄운다.
+# 레벨업으로 고르기 대기가 생기면 연출이 끝난 뒤 먹이 화면을 덮고, 고르는 사람만 자기 칸에 남는다 (InstinctPick).
 # 고를 때까지 다른 입력은 막힌다 (_input_ok 가 세션의 대기를 본다). 대기가 남아 있으면 고른 뒤 다시 열린다.
 
-## 대기가 있으면 창을 열고(이미 열려 있으면 그대로), 없으면 닫는다.
+## 대기가 있으면 열고(이미 열려 있으면 그대로), 없으면 닫는다.
 func _update_instinct_pick() -> void:
 	if not session.pick_pending():
 		_close_instinct_pick()
-		return
-	if _instinct_pick.visible and _instinct_row.get_child_count() > 0:
-		return
-	_open_instinct_pick()
+	elif not _instinct_pick.is_open:
+		_instinct_pick.open(session.active, session.instinct_offers(), _feet_of.bind(session.active))
 
 
-## 후보 수만큼 본능 카드를 만들어 띄운다. 제목에 혈안 레벨 (상태가 없으면 레벨 생략).
-func _open_instinct_pick() -> void:
-	_clear_instinct_row()
-	var offers := session.instinct_offers()
-	for i in offers.size():
-		var card: InstinctCard = INSTINCT_CARD.instantiate()
-		_instinct_row.add_child(card)
-		card.set_instinct(offers[i])
-		card.picked.connect(_on_instinct_picked.bind(i))
-	var eye := session.active.get_status("blood_eye")
-	_instinct_title.text = (tr("UI_BATTLE_PICK_INSTINCT_LEVEL") % eye.level) if eye else tr("UI_BATTLE_PICK_INSTINCT")
-	_instinct_pick.visible = true
-
-
-## 본능 카드 index 를 골랐을 때: 창을 닫고 세션에 알린다 (changed → refresh 에서 남은 대기가 있으면 다시 열림)
+## 본능 카드 index 를 골랐을 때: 닫고 세션에 알린다 (changed → refresh 에서 남은 대기가 있으면 다시 열림)
 func _on_instinct_picked(index: int) -> void:
 	_close_instinct_pick()
 	session.pick_instinct(index)
 
 
 func _close_instinct_pick() -> void:
-	_instinct_pick.visible = false
-	_clear_instinct_row()
-
-
-func _clear_instinct_row() -> void:
-	for c in _instinct_row.get_children():
-		_instinct_row.remove_child(c)
-		c.queue_free()
+	_instinct_pick.close()
+	_ui_layer.visible = true
 
 
 ## 바꿀 칸 고르기 구역을 닫고 보상 목록·가방을 다시 그린다.
@@ -1681,7 +1660,7 @@ func _redraw() -> void:
 		_rows[u].refresh()
 		_rows[u].is_active = u == now
 	for c: GridCell in _cells.values():
-		c.active = now != null and c.side == now.side and c.cell == now.cell
+		c.active = now != null and c.side == now.side and c.cell == now.cell and not _instinct_pick.is_open
 	# 4. 칸 표시·화살·적의 칸 공격
 	_draw_marks(null)
 	var strikes := _draw_tiles()
@@ -1963,7 +1942,9 @@ func _draw_outlines(hits: Array[BattleUnit]) -> void:
 	for u in _tokens:
 		var enemy: bool = u.side == BattleTypes.Side.ENEMY
 		var c := Color.TRANSPARENT
-		if _aiming and u == session.active:
+		if _instinct_pick.is_open:
+			c = UiInk.RED if u == session.active else c
+		elif _aiming and u == session.active:
 			c = aim_actor_color
 		elif hits.has(u):
 			c = aim_enemy_color if enemy else aim_ally_color
@@ -2033,6 +2014,8 @@ func _step_aim(delta: float) -> void:
 	for u in _tokens:
 		var t: UnitToken = _tokens[u]
 		t.dim = move_toward(t.dim, aim_dim if _focusing and not _aim_lit.has(u) else 0.0, step)
+		# 본능을 고르는 동안에는 고르는 사람만 남는다
+		t.fade = move_toward(t.fade, 1.0 if _instinct_pick.is_open and u != session.active else 0.0, delta / pick_fade_time)
 
 
 ## 칸 하나에 표시를 넣는다. lifted 를 주면 그 칸을 목록에 담고, 칸 대신 조준 판이 그리게 한다 (어두워지지 않게).
@@ -2337,7 +2320,7 @@ func _use_item(u: BattleUnit) -> bool:
 ## TAB(입력 액션 toggle_bag): 가방 열기/닫기. 결과 창이 떠 있으면 무시한다.
 ## _unhandled_input 이 아니라 _input 에서 받는다: 버튼에 포커스가 있으면 TAB 을 UI 가 먼저(포커스 이동으로) 써 버린다.
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("toggle_bag") and not _result.visible and not _instinct_pick.visible:
+	if event.is_action_pressed("toggle_bag") and not _result.visible and not _instinct_pick.is_open:
 		toggle_bag()
 		get_viewport().set_input_as_handled()
 

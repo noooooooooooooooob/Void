@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="InstinctData" format=3 uid="uid://bri5728g0pnor"]
 
+[ext_resource type="Texture2D" uid="uid://bnebgsolrcpli" path="res://Art/ui/ink/instincts/hunger.png" id="1_j0lmg"]
 [ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="1_pbka5"]
 [ext_resource type="Resource" uid="uid://jbl6ln04tors" path="res://statuses/data/instinct_hunger.tres" id="2_j0lmg"]
 
@@ -12,4 +13,5 @@ name_loc = Dictionary[String, String]({
 description_loc = Dictionary[String, String]({
 "ko": "적을 쓰러뜨리면 SP +2, 1장 드로우"
 })
+art = ExtResource("1_j0lmg")
 status = ExtResource("2_j0lmg")

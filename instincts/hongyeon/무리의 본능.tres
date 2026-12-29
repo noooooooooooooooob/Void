@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="InstinctData" format=3 uid="uid://bukpeealtiaae"]
 
 [ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="1_8dekw"]
+[ext_resource type="Texture2D" uid="uid://dituqqjuqgyug" path="res://Art/ui/ink/instincts/pack.png" id="1_cnjj8"]
 [ext_resource type="Resource" uid="uid://efro5gkt0apb" path="res://statuses/data/instinct_pack.tres" id="2_cnjj8"]
 
 [resource]
@@ -13,4 +14,5 @@ description_loc = Dictionary[String, String]({
 "ko": "다른 아군이 카드로 적을 공격하면 그 적에게 표식: 출혈 1"
 })
 build = "link"
+art = ExtResource("1_cnjj8")
 status = ExtResource("2_cnjj8")

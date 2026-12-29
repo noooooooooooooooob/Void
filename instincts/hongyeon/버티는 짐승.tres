@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="InstinctData" format=3 uid="uid://tl8xa3qyssd8"]
 
+[ext_resource type="Texture2D" uid="uid://b6mgo8a7gmqw8" path="res://Art/ui/ink/instincts/enduring_beast.png" id="1_6pcvo"]
 [ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="1_mdsaq"]
 [ext_resource type="Resource" uid="uid://twsd2nekatm6" path="res://statuses/data/instinct_enduring_beast.tres" id="2_6pcvo"]
 
@@ -13,4 +14,5 @@ description_loc = Dictionary[String, String]({
 "ko": "광폭 상태에서 받는 피해 -20%"
 })
 build = "frenzy"
+art = ExtResource("1_6pcvo")
 status = ExtResource("2_6pcvo")

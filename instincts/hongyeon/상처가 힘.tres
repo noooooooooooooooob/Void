@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="InstinctData" format=3 uid="uid://cwhijijtkbe0h"]
 
 [ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="1_oigvc"]
+[ext_resource type="Texture2D" uid="uid://c7m01wf1ukaq2" path="res://Art/ui/ink/instincts/wound_power.png" id="1_xwkpx"]
 [ext_resource type="Resource" uid="uid://dvfqrxm7diheu" path="res://statuses/data/instinct_wound_power.tres" id="2_xwkpx"]
 
 [resource]
@@ -13,4 +14,5 @@ description_loc = Dictionary[String, String]({
 "ko": "피격될 때마다 다음 내 턴 공격 피해 +10% (최대 5중첩)"
 })
 build = "frenzy"
+art = ExtResource("1_xwkpx")
 status = ExtResource("2_xwkpx")

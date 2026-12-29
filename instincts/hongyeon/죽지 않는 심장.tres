@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="InstinctData" format=3 uid="uid://cmhlmny267lwf"]
 
+[ext_resource type="Texture2D" uid="uid://cux4itnkt0ca4" path="res://Art/ui/ink/instincts/undying_heart.png" id="1_5j56i"]
 [ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="1_v3k2r"]
 [ext_resource type="Resource" uid="uid://befj3t6y6tb4s" path="res://statuses/data/instinct_undying_heart.tres" id="2_5j56i"]
 
@@ -13,5 +14,6 @@ description_loc = Dictionary[String, String]({
 "ko": "전투당 1회, HP가 0이 되면 1로 버티고 다음 홍연의 턴이 올 때까지 HP가 1 아래로 내려가지 않음"
 })
 build = "frenzy"
+art = ExtResource("1_5j56i")
 status = ExtResource("2_5j56i")
 stacks = 1

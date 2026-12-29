@@ -173,8 +173,7 @@ UI_BATTLE_DROP_FULL,가방이 가득 찼을 때 안내 (%s = 받을 아이템 �
 UI_BATTLE_PICK_CARD,카드 보상 고르기 안내,카드 1장을 고르세요,Choose 1 card
 UI_BATTLE_ADD_TO_DECK,카드 보상 버튼 (%s = 카드 주인 이름),%s 덱에 추가,Add to %s's deck
 UI_BATTLE_SKIP,카드 보상 넘어가기 버튼,넘어가기,Skip
-UI_BATTLE_PICK_INSTINCT,본능 고르기 제목,본능을 고르세요,Choose an instinct
-UI_BATTLE_PICK_INSTINCT_LEVEL,본능 고르기 제목 (%d = 혈안 레벨),혈안 레벨 %d — 본능을 고르세요,Blood Eye Lv. %d - choose an instinct
+UI_BATTLE_PICK_INSTINCT,본능 고르기 제목,본능 하나를 고르세요,Choose one instinct
 UI_BATTLE_LOG_DAMAGE,전투 기록 피해 ({actor} {target} {amount}),{actor} → {target} 피해 {amount},{actor} → {target} damage {amount}
 UI_BATTLE_LOG_BLOCK,전투 기록 방어도 ({name} {amount}),{name} 방어도 +{amount},{name} Block +{amount}
 UI_BATTLE_LOG_HEAL,전투 기록 회복 ({name} {amount}),{name} 회복 +{amount},{name} heal +{amount}
@@ -190,6 +189,8 @@ UI_BATTLE_ALL_BLOCKED,고르는 동안 발밑의 글: 방어도에 다 막힘,�
 UI_BATTLE_SPEED,행동 순서 얼굴의 쪽지 (%d = 속도),속도 %d,Speed %d
 UI_BATTLE_BACK_TIP,전투 오른쪽 위 문 버튼의 쪽지,의뢰를 그만두고 사무소로,Abandon the request and return to the office
 UI_BATTLE_SETTINGS_TIP,전투 오른쪽 위 설정 버튼의 쪽지,설정,Settings
+UI_BATTLE_PICK_WHY,"본능 고르기: 왜 고르는지. {name} = 상태 이름(혈안), {level} = 단계, {line} = 그 단계의 설명",{name} {level}단계 · {line},{name} stage {level} · {line}
+UI_BATTLE_PICK_SO_FAR,본능 고르기: 이 전투에서 이미 깨운 본능들 앞의 말,지금까지,So far
 UI_STATUS_BLOCK,유닛 줄 방어도,방어도 %d,Block %d
 UI_STATUS_STAMINA,유닛 줄 스태미너,스태미너 %d,Stamina %d
 UI_STATUS_ULTIMATE,유닛 줄 ★ 버튼 툴팁,궁극기,Ultimate
@@ -202,11 +203,6 @@ UI_STATUS_COUNT_TIMES,상태 설명: 숫자 = 남은 횟수,%d번 남음,%d uses
 UI_STATUS_LEVEL,상태 설명: 레벨과 코인 (혈안),{level}단계 · 코인 {coins}/{next},Lv {level} · Coins {coins}/{next}
 UI_STATUS_LEVEL_MAX,상태 설명: 마지막 레벨,%d단계,Lv %d
 UI_STATUS_DOWN,유닛 줄: 쓰러진 아군,쓰러짐,Down
-UI_BUILD_BLEED,본능 카드 빌드 출혈,출혈,Bleed
-UI_BUILD_FRENZY,본능 카드 빌드 광폭,광폭,Frenzy
-UI_BUILD_SURVIVAL,본능 카드 빌드 생존,생존,Survival
-UI_BUILD_LINK,본능 카드 빌드 연계,연계,Link
-UI_BUILD_COMMON,본능 카드 빌드 공용,공용,Common
 UI_CUTSCENE_FOUR_YEARS_LATER,튜토리얼 씬 2 도입 시간 자막,4년 후,Four years later
 UI_CUTSCENE_HIDE,컷신 버튼 (말풍선·버튼 감추기),숨기기,Hide
 UI_CUTSCENE_AUTO,컷신 버튼 (대사 자동 진행),자동,Auto

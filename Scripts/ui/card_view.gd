@@ -324,13 +324,18 @@ func _fit_numbers(width: float) -> void:
 
 # 설명 글: 비율과 HP·SP 수치, 이 카드가 거는 상태를 붉게
 func _marked(text: String) -> String:
-	var out := text.replace("[", "[lb]")
 	# 어두운 바탕(못 쓰는 카드)에서는 붉은 글씨가 안 보인다
 	if _dimmed:
-		return out
-	var parts := ["(?:[가-힣A-Za-z]+ )?[+-]?\\d+%", "(?:HP|SP) [+-]?\\d+"]  # i18n-ignore 한글 글자를 찾는 규칙
+		return text.replace("[", "[lb]")
+	var names := PackedStringArray()
 	for s in _numbers.statuses:
 		if s.loc_name() != "":
-			parts.append(s.loc_name().replace("(", "\\(").replace(")", "\\)") + "(?: \\d+)?")
-	var rule := RegEx.create_from_string("|".join(parts))
-	return rule.sub(out, "[color=#%s]$0[/color]" % mark_color.to_html(false), true)
+			names.append(s.loc_name().replace("(", "\\(").replace(")", "\\)") + "(?: \\d+)?")
+	return marked(text, mark_color, names)
+
+
+## 설명 글의 비율(ATK 60%)과 HP·SP 수치를 color 로 칠한 BBCode. more = 더 칠할 말 (정규식). 본능 카드도 쓴다
+static func marked(text: String, color: Color, more := PackedStringArray()) -> String:
+	var parts := PackedStringArray(["(?:[가-힣A-Za-z]+ )?[+-]?\\d+%", "(?:HP|SP) [+-]?\\d+"])  # i18n-ignore 한글 글자를 찾는 규칙
+	parts.append_array(more)
+	return RegEx.create_from_string("|".join(parts)).sub(text.replace("[", "[lb]"), "[color=#%s]$0[/color]" % color.to_html(false), true)
