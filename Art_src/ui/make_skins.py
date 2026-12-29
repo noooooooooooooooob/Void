@@ -6,7 +6,9 @@
 테마(Scenes/ui/ink_theme.tres)의 StyleBoxTexture 가 이 그림을 쓴다. 그림 둘레 2도트는
 마우스를 올렸을 때 나오는 테두리 자리라서 테마에서 expand margin 6 으로 바깥에 그린다.
 """
+import math
 import os
+import random
 from PIL import Image, ImageDraw
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '1x', 'skins')
@@ -105,6 +107,33 @@ def frame(name, c, inner=None):
     im.save(os.path.join(OUT, name + '.png'))
 
 
+def card_edge():
+    """카드 둘레의 먹 1도트 (모서리 1도트는 깎음). 가운데까지 채워서 카드 종이의 바탕이 된다"""
+    im, d = canvas(10, 10, 1)
+    box(d, 1, 0, 10, 12, INK)
+    box(d, 0, 1, 12, 10, INK)
+    im.save(os.path.join(OUT, 'card_edge.png'))
+
+
+def card_blot():
+    """카드 뒷면 가운데의 먹 자국: 가장자리가 거친 둥근 얼룩과 튄 방울"""
+    rnd = random.Random(7)
+    n = 52
+    im = Image.new('RGBA', (n, n), (0, 0, 0, 0))
+    waves = [(k, rnd.uniform(0, 6.28), rnd.uniform(.5, 1.6)) for k in (3, 5, 8, 13, 21)]
+    for y in range(n):
+        for x in range(n):
+            dx, dy = x + .5 - n / 2, y + .5 - n / 2
+            a = math.atan2(dy, dx)
+            r = 17.5 + sum(math.sin(k * a + p) * s for k, p, s in waves)
+            if math.hypot(dx, dy) < r:
+                im.putpixel((x, y), (11, 11, 14, 255))
+    d = ImageDraw.Draw(im)
+    for x, y, s in ((5, 15, 2), (45, 37, 3), (41, 8, 2), (9, 41, 1), (47, 24, 1), (20, 2, 1)):
+        box(d, x, y, s, s, INK)
+    im.save(os.path.join(OUT, '..', 'cards', 'back_blot.png'))
+
+
 def intent():
     """적 머리 위 할 일 딱지: 먹 바탕, 흰 테두리(씬에서 종류 색으로 물들인다), 아래로 뾰족한 꼬리"""
     def save(im, name):
@@ -156,6 +185,8 @@ def main():
     panel('tip_strong', INK, '#5b5f6b')
     frame('select', LAMP, INK)
     frame('select_white', '#fff3d0', INK)
+    card_edge()
+    card_blot()
 
 
 if __name__ == '__main__':

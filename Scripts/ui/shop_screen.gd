@@ -181,7 +181,7 @@ func _draw_cards() -> void:
 			button.text = tr("UI_SHOP_SOLD")
 			button.disabled = true
 			continue
-		view.set_card(card)
+		view.set_card(card, shop.card_owners[i].data)
 		button.text = "%s · %d" % [shop.card_owners[i].data.loc_name(), shop_data.card_price]
 		button.disabled = not StageRun.wallet.can_pay(shop_data.card_price)
 		button.pressed.connect(click_buy_card.bind(i))
@@ -225,7 +225,7 @@ func _draw_deck() -> void:
 		var card := viewing.run_deck[i]
 		var offer := CARD_OFFER.instantiate()
 		_deck_grid.add_child(offer)
-		(offer.get_node("%Card") as CardView).set_card(card)
+		(offer.get_node("%Card") as CardView).set_card(card, viewing.data)
 		var button: Button = offer.get_node("%Button")
 		if mode == Mode.REMOVE:
 			button.text = tr("UI_SHOP_REMOVE_BTN")
@@ -241,7 +241,7 @@ func _draw_upgrades() -> void:
 	for c in upgrade_choices:
 		var offer := CARD_OFFER.instantiate()
 		_upgrade_row.add_child(offer)
-		(offer.get_node("%Card") as CardView).set_card(c)
+		(offer.get_node("%Card") as CardView).set_card(c, viewing.data)
 		var button: Button = offer.get_node("%Button")
 		button.text = tr("UI_SHOP_SELECT")
 		button.pressed.connect(pick_upgrade.bind(c))

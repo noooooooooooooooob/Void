@@ -16,7 +16,6 @@
 [ext_resource type="PackedScene" uid="uid://bvhyciklu7k4t" path="res://Scenes/performances/shield_effect.tscn" id="10_8gv40"]
 [ext_resource type="Script" uid="uid://bolv7ql7aj5gv" path="res://Scripts/ui/aim_veil.gd" id="11_d72ch"]
 [ext_resource type="Script" uid="uid://b0bmdg5kmcbas" path="res://Scripts/ui/unit_ghost.gd" id="13_l2q53"]
-[ext_resource type="PackedScene" uid="uid://cctjoo3l04gvq" path="res://Scenes/ui/card_view/card_view.tscn" id="13_ui2py"]
 [ext_resource type="PackedScene" uid="uid://hnrjvqpehfxa" path="res://Scenes/ui/settings_panel/settings_panel.tscn" id="13_yl6x5"]
 [ext_resource type="Shader" uid="uid://btn3daj58g643" path="res://Scripts/ui/ink.gdshader" id="15_gro3q"]
 [ext_resource type="Script" uid="uid://c7yl5wm6oiqm3" path="res://Scripts/ui/battle_ink.gd" id="16_tfsj1"]
@@ -34,6 +33,7 @@
 [ext_resource type="Texture2D" uid="uid://ddybiso4pnk37" path="res://Art/ui/ink/icons/star.png" id="28_qskt2"]
 [ext_resource type="PackedScene" uid="uid://doeq8im2jpbwi" path="res://Scenes/ui/battle_screen/pile_button.tscn" id="29_io5r6"]
 [ext_resource type="Texture2D" uid="uid://b1mjdyj6qwur" path="res://Art/ui/ink/icons/door.png" id="32_oxrrd"]
+[ext_resource type="PackedScene" uid="uid://gqw3t7wwufvf" path="res://Scenes/ui/battle_screen/enemy_card.tscn" id="33_l2q53"]
 [ext_resource type="PackedScene" uid="uid://beb67ocipats8" path="res://Scenes/ui/toast/toast.tscn" id="34_gr7h5"]
 [ext_resource type="PackedScene" uid="uid://bxxtby7h4avw8" path="res://Scenes/ui/info_tip/info_tip.tscn" id="35_xrib5"]
 [ext_resource type="Script" uid="uid://dbujq00fgqfjk" path="res://Scripts/ui/battle_tips.gd" id="37_5a88a"]
@@ -221,6 +221,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("17_0j4tu")
 
@@ -238,6 +240,7 @@ theme_type_variation = &"SceneText"
 vertical_alignment = 2
 autowrap_mode = 3
 clip_text = true
+language = "ko@lw=phrase"
 
 [node name="Top" type="HBoxContainer" parent="UiLayer" unique_id=1750231056]
 texture_filter = 1
@@ -347,6 +350,7 @@ offset_left = -378.0
 offset_top = 81.0
 offset_right = 0.0
 offset_bottom = 639.0
+grow_horizontal = 0
 
 [node name="FirstHints" type="VBoxContainer" parent="UiLayer" unique_id=1580055571]
 unique_name_in_owner = true
@@ -389,6 +393,7 @@ anchor_top = 1.0
 anchor_bottom = 1.0
 offset_top = -222.0
 offset_right = 510.0
+grow_vertical = 0
 mouse_filter = 2
 script = ExtResource("24_3chkf")
 
@@ -471,6 +476,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -540.0
 offset_top = -222.0
+grow_horizontal = 0
+grow_vertical = 0
 mouse_filter = 2
 
 [node name="ExilePile" parent="UiLayer/BottomRight" unique_id=470758943 instance=ExtResource("29_io5r6")]
@@ -514,13 +521,34 @@ text = "UI_BATTLE_END_TURN"
 
 [node name="Hand" type="Control" parent="UiLayer" unique_id=1029175165]
 unique_name_in_owner = true
+texture_filter = 1
 layout_mode = 3
-anchors_preset = 0
-offset_left = 380.0
-offset_top = 740.0
-offset_right = 1540.0
-offset_bottom = 1060.0
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -552.0
+offset_top = -234.0
+offset_right = 540.0
+offset_bottom = -12.0
 mouse_filter = 2
+
+[node name="HandReason" type="Label" parent="UiLayer" unique_id=1760404441]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+visible = false
+z_index = 3
+texture_filter = 1
+offset_left = 860.0
+offset_top = 700.0
+offset_right = 1080.0
+offset_bottom = 748.0
+theme_type_variation = &"InkLabel"
+theme_override_colors/font_color = Color(1, 0.47843137, 0.41960785, 1)
+text = "SP가 모자랍니다"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="FrontLayer" type="CanvasLayer" parent="." unique_id=1689466342]
 layer = 3
@@ -757,10 +785,9 @@ layout_mode = 2
 theme_override_constants/separation = 32
 alignment = 1
 
-[node name="IntentCard" parent="OverlayLayer" unique_id=1500508533 instance=ExtResource("13_ui2py")]
+[node name="IntentCard" parent="OverlayLayer" unique_id=544420323 instance=ExtResource("33_l2q53")]
 unique_name_in_owner = true
 visible = false
-mouse_filter = 2
 
 [node name="Toast" parent="OverlayLayer" unique_id=613964733 instance=ExtResource("34_gr7h5")]
 unique_name_in_owner = true

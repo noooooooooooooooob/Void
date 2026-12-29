@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://c35ksdlflwst2"]
+
+[ext_resource type="Script" uid="uid://dtb7y8dkep5uq" path="res://Scripts/ui/card_chip.gd" id="1_k1nxg"]
+[ext_resource type="Texture2D" uid="uid://bjlx20laj551u" path="res://Art/ui/ink/icons/atk.png" id="2_qcdj8"]
+[ext_resource type="Texture2D" uid="uid://btvt1fucys56b" path="res://Art/ui/ink/icons/def.png" id="3_hi30m"]
+[ext_resource type="Texture2D" uid="uid://dervl35rmwuwx" path="res://Art/ui/ink/icons/heart.png" id="4_psquq"]
+[ext_resource type="Texture2D" uid="uid://c8fqej07h1c77" path="res://Art/ui/ink/icons/fire.png" id="5_2a8td"]
+[ext_resource type="Texture2D" uid="uid://cmy3ihajnqnf6" path="res://Art/ui/ink/icons/eye.png" id="6_ftoy4"]
+[ext_resource type="Texture2D" uid="uid://devl0pdsx20un" path="res://Art/ui/ink/icons/deck.png" id="7_j62ps"]
+
+[node name="EnemyChip" type="HBoxContainer" unique_id=1731986461]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+texture_filter = 1
+mouse_filter = 2
+theme_override_constants/separation = 9
+script = ExtResource("1_k1nxg")
+icons = Dictionary[int, Texture2D]({
+0: ExtResource("2_qcdj8"),
+1: ExtResource("3_hi30m"),
+2: ExtResource("4_psquq"),
+4: ExtResource("4_psquq"),
+5: ExtResource("5_2a8td"),
+6: ExtResource("6_ftoy4"),
+7: ExtResource("7_j62ps")
+})
+colors = Dictionary[int, Color]({
+1: Color(0.34509805, 0.6509804, 0.84705883, 1),
+2: Color(0.4862745, 0.70980394, 0.4, 1),
+4: Color(0.8862745, 0.28235295, 0.23921569, 1),
+5: Color(1, 0.7254902, 0.23529412, 1),
+7: Color(0.9137255, 0.9254902, 0.9254902, 1)
+})
+styles = Array[StringName]([&"Number", &"Strong", &"", &"Small"])
+
+[node name="Symbol" type="TextureRect" parent="." unique_id=2118447329]
+unique_name_in_owner = true
+modulate = Color(0.8862745, 0.28235295, 0.23921569, 1)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_qcdj8")
+stretch_mode = 2
+
+[node name="Text" type="Label" parent="." unique_id=699234225]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+theme_type_variation = &"Number"
+text = "9"

@@ -133,3 +133,13 @@ func test_cards_without_upgrades_cannot_be_picked_for_upgrade():
 		for i in u.run_deck.size():
 			var b: Button = grid.get_child(i).get_node("%Button")
 			assert_eq(b.disabled, u.run_deck[i].upgrades.is_empty(), u.run_deck[i].loc_name())
+
+func test_cards_show_their_owner():
+	var s := _screen(100)
+	var u: BattleUnit = StageRun.living_party()[0]
+	for i in s.shop.cards.size():
+		var view: CardView = s.get_node("%CardRow").get_child(i).get_node("%Card")
+		assert_true(view.get_node("%Picture/%Pose").texture != null or view.get_node("%Picture/%Art").texture != null, view.card.loc_name())
+	s.open_remove()
+	assert_not_null(s.get_node("%DeckGrid").get_child(0).get_node("%Card").get_node("%Picture/%Pose").texture)
+	assert_eq(s.viewing, u)

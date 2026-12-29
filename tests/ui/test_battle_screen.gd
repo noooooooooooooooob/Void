@@ -78,8 +78,7 @@ func test_hand_shows_active_unit_cards():
 func test_hand_cards_show_computed_amount():
 	var s := _screen()
 	var i := _index_of(s, "방어")
-	var view: CardView = s.get_node("%Hand").get_child(i)
-	assert_eq(view.get_node("%Amount").text, "15")
+	assert_eq(s.get_node("%Hand").get_child(i).number_texts(), ["15"])
 
 func test_turn_queue_shows_session_queue():
 	var s := _screen()
@@ -124,8 +123,7 @@ func test_unplayable_card_cannot_be_selected():
 	s.refresh()
 	assert_false(s.select_card(_index_of(s, "사격")))
 	assert_null(s.selected)
-	var view: CardView = s.get_node("%Hand").get_child(0)
-	assert_lt(view.modulate.v, 1.0)
+	assert_true(s.get_node("%Hand").get_child(0).is_dimmed())
 
 func test_input_ignored_during_enemy_turn():
 	var s := _screen()
@@ -240,7 +238,7 @@ func test_same_card_copies_are_selected_separately():
 	s._update_hand_lift(10.0, -1)
 	var raised := 0
 	for v in s.get_node("%Hand").get_children():
-		if v.position.y == 0.0:  # 고른 카드만 손패 줄 맨 위
+		if v.selected:  # 고른 카드만 테두리
 			raised += 1
 	assert_eq(raised, 1)
 	assert_eq(s.selected_index, 1)
@@ -353,43 +351,6 @@ func test_real_test_battle_plays_through_with_hongyeon_and_bram():
 	assert_true(s.session.is_finished())
 	assert_true(acted.has("브람 웰번"), str(acted.keys()))
 	assert_true(acted.has("홍연"), str(acted.keys()))
-
-# 손패: 평소엔 아래로 내려가 있고, 마우스를 올린 카드만 떠오른다.
-func _card_top(s: BattleScreen, i: int) -> float:
-	return s.get_node("%Hand").get_child(i).position.y
-
-func test_hand_cards_sit_low():
-	var s := _screen()
-	await wait_frames(2)
-	s._update_hand_lift(10.0, -1)
-	var hand: Control = s.get_node("%Hand")
-	var v: Control = hand.get_child(0)
-	assert_almost_eq(_card_top(s, 0), hand.size.y - v.size.y + s.hand_sink, 0.5)
-
-func test_hovered_card_rises():
-	var s := _screen()
-	await wait_frames(2)
-	s._update_hand_lift(10.0, 2)
-	var hand: Control = s.get_node("%Hand")
-	var v: Control = hand.get_child(2)
-	assert_almost_eq(_card_top(s, 2), hand.size.y - v.size.y, 0.5)
-	assert_almost_eq(_card_top(s, 0), hand.size.y - v.size.y + s.hand_sink, 0.5)
-
-func test_hover_rises_gradually():
-	var s := _screen()
-	await wait_frames(2)
-	s._update_hand_lift(10.0, -1)
-	var low := _card_top(s, 1)
-	s._update_hand_lift(0.016, 1)
-	assert_lt(_card_top(s, 1), low)
-	assert_gt(_card_top(s, 1), low - s.hand_sink)
-
-func test_selected_card_stays_up_without_hover():
-	var s := _screen()
-	s.select_card(_index_of(s, "사격"))
-	await wait_frames(2)
-	s._update_hand_lift(10.0, -1)
-	assert_eq(_card_top(s, s.selected_index), 0.0)
 
 func test_drag_released_off_target_returns_card():
 	var s := _screen()
@@ -511,7 +472,7 @@ func test_dash_drop_on_bad_cell_cancels():
 # --- 카드 결과값 (2026-12-27) ---
 
 func _amount(s: BattleScreen, i: int) -> String:
-	return (s.get_node("%Hand").get_child(i) as CardView).amount_label.text
+	return s.get_node("%Hand").get_child(i).number_texts()[0]
 
 func _prey(s: BattleScreen, u: BattleUnit) -> void:
 	s.session.battle.apply_status(u, load("res://statuses/data/prey_mark.tres"), 1, u)
@@ -541,10 +502,10 @@ func test_intent_card_updates_while_open():
 	var s := _screen()
 	var foe := s.session.battle.living(E)[0]
 	s.show_intent(foe, foe.intents[0])
-	var card: CardView = s.get_node("%IntentCard")
-	var before := int(card.amount_label.text)
+	var card: EnemyCard = s.get_node("%IntentCard")
+	var before := int(card.number_text())
 	_prey(s, s.session.active)
-	assert_eq(int(card.amount_label.text), floori(before * 1.2))
+	assert_eq(int(card.number_text()), floori(before * 1.2))
 
 # 마우스 아래에 대상이 오면 숫자가 바뀐다 (대상·칸을 마우스 자리로 옮겨 확인)
 func test_mouse_over_target_changes_the_number():

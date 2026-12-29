@@ -9,6 +9,11 @@ extends CardEffect
 @export var count: int = 1
 
 
+func add_numbers(_ctx: EffectContext, out: CardNumbers) -> void:
+	if count > 0:
+		out.add(CardNumbers.Kind.DRAW, "+%d" % count)
+
+
 func apply(ctx: EffectContext) -> void:
 	if count <= 0:
 		return

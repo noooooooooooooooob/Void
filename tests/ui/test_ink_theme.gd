@@ -2,9 +2,9 @@ extends GutTest
 ## 먹과 양피지 테마: 글꼴·크기·버튼 상태·색이 한 벌로 맞는지
 
 const THEME := preload("res://Scenes/ui/ink_theme.tres")
-const SIZES := [24, 30, 36, 45, 54, 78, 102, 198]
+const SIZES := [24, 30, 36, 45, 48, 54, 78, 102, 198]
 const LABELS := ["Small", "Strong", "Title45", "Title54", "Title78", "Title102", "Title198",
-	"PaperSmall", "PaperText", "PaperStrong", "PaperTitle45", "PaperTitle54", "PaperTitle78"]
+	"PaperSmall", "PaperText", "PaperStrong", "PaperTitle45", "PaperTitle54", "PaperTitle78", "Number", "PaperNumber"]
 const BUTTONS := ["LampButton", "SmallButton", "QuietButton", "SegButton", "TagButton", "TagLampButton", "ClearButton"]
 const BARS := ["AllyHpBar", "EnemyHpBar", "StaminaBar"]
 

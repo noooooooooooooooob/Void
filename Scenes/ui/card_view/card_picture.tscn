@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bvjsvota7v4u3"]
+
+[ext_resource type="Script" uid="uid://btysgledmsjd5" path="res://Scripts/ui/card_picture.gd" id="1_15rkp"]
+
+[node name="CardPicture" type="Control" unique_id=1340844296]
+texture_filter = 1
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 198.0
+offset_bottom = 102.0
+mouse_filter = 2
+script = ExtResource("1_15rkp")
+
+[node name="Pose" type="TextureRect" parent="." unique_id=1060698138]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 3.0
+offset_top = -18.0
+offset_right = 195.0
+offset_bottom = 174.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Art" type="TextureRect" parent="." unique_id=316048223]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1426775229]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.043137256, 0.043137256, 0.05490196, 0.78)

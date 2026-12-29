@@ -91,6 +91,7 @@ text = "UI_BAG_DISCARD"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
+language = "ko@lw=phrase"
 
 [node name="Info" type="HBoxContainer" parent="Box" unique_id=1417324474]
 custom_minimum_size = Vector2(0, 42)

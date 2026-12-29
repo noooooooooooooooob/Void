@@ -86,3 +86,17 @@ func test_sections_are_copies_of_scene_templates():
 	assert_eq(titles.size(), 3)
 	assert_eq(titles[0].get_theme_font_size("font_size"), title_template.get_theme_font_size("font_size"))
 	assert_eq(g.card_views().size(), 4)
+
+# 카드 디자인을 볼 때 쓰는 화면이라 게임에서 보이는 모습과 같아야 한다
+func test_cards_look_like_in_the_game():
+	var g := _gallery()
+	g.data_dir = "res://cards/data"
+	var plain: CardView = preload("res://Scenes/ui/card_view/card_view.tscn").instantiate()
+	add_child_autofree(plain)
+	var seen := 0
+	for v in g.card_views():
+		assert_eq(v.get_node("%Name").get_theme_font("font", &"PaperStrong"), plain.get_node("%Name").get_theme_font("font", &"PaperStrong"))
+		if v.card.loc_name() in ["할퀴기", "돌주먹", "타격"]:
+			seen += 1
+			assert_not_null(v.get_node("%Picture/%Pose").texture, v.card.loc_name() + ": 카드 주인의 동작 그림")
+	assert_gte(seen, 3)

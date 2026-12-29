@@ -229,6 +229,33 @@ func targets_for(card: CardData) -> Array[BattleUnit]:
 	return out
 
 
+## 지금 아군이 card 를 쓸 수 없는 까닭. 쓸 수 있으면 "".
+## "sp" SP 모자람 / "sealed" 봉인 / "melee_target" 같은 행에 적 없음 / "origin" 고를 대상 없음 / "condition" 조건 불만족 /
+## 비용은 CardCost.lack() 의 값("hp"·"block"·"status"·"cost") / "turn" 아군 차례가 아님
+func why_not(card: CardData) -> String:
+	if active == null or _finished:
+		return "turn"
+	var eff := battle.effective_card(active, card)
+	var reason := "origin"
+	if eff.dash_range > 0 or eff.attack_type in ["melee", "self"]:
+		reason = battle.can_play(active, card)
+	else:
+		# 대상을 고르는 카드: 한 유닛에게라도 쓸 수 있으면 된다. 아니면 대상 말고 다른 까닭을 먼저 알려 준다
+		for u in battle.living_all():
+			var r := battle.can_play(active, card, u)
+			if r == "":
+				return ""
+			if r != "origin":
+				reason = r
+	if reason != "cost":
+		return reason
+	var ctx := battle.card_play.card_context(active, eff)
+	for cost in eff.costs:
+		if not cost.can_pay(ctx):
+			return cost.lack()
+	return reason
+
+
 ## 덮치기 카드로 지금 아군이 갈 수 있는 칸들 (지금 칸 포함). 덮치기 카드가 아니거나 지금 쓸 수 없으면 빈 목록.
 func dash_cells(card: CardData) -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
@@ -286,6 +313,21 @@ func card_preview_for(who: BattleUnit, card: CardData, target: BattleUnit = null
 ## 적 u 의 예고 intent 가 지금 대상에게 줄 결과값. 대상이 없으면(빈 칸 등) 주는 쪽까지만.
 func intent_preview(u: BattleUnit, intent: EnemyIntent) -> int:
 	return _preview(u, intent.card, battle.intent_targets(u, intent), battle.intent_origin(u, intent))
+
+
+## 손패 카드의 그림 아래에 적을 숫자들. origin·dash_to 는 card_preview 와 같고, 첫 숫자는 card_preview 와 같은 값이다
+func card_numbers(card: CardData, origin: BattleUnit = null, dash_to := BattleTypes.NO_CELL) -> CardNumbers:
+	var who := active if active else _pending
+	if who == null:
+		return CardNumbers.of_card(card)
+	var eff := battle.effective_card(who, card)
+	var aim := _aim(who, eff, origin, dash_to)
+	return CardNumbers.of_card(eff, _context(who, eff, aim.targets, aim.origin, aim.dashed))
+
+
+## 적 u 의 예고 intent 카드에 적을 숫자들 (지금 대상 기준)
+func intent_numbers(u: BattleUnit, intent: EnemyIntent) -> CardNumbers:
+	return CardNumbers.of_card(intent.card, _context(u, intent.card, battle.intent_targets(u, intent), battle.intent_origin(u, intent)))
 
 
 ## 지금 아군이 card 를 이대로 쓰면 유닛마다 어떻게 되는지 (조준 표시용). origin·dash_to 는 card_preview 와 같다.

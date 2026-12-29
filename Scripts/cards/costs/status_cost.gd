@@ -22,6 +22,10 @@ func can_pay(ctx: EffectContext) -> bool:
 	return have >= (min_stacks if consume_all else amount)
 
 
+func lack() -> String:
+	return "status"
+
+
 func pay(ctx: EffectContext) -> void:
 	var paid := ctx.actor.stacks_of(status_id) if consume_all else amount
 	ctx.battle.change_stacks(ctx.actor, status_id, -paid)

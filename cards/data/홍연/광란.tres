@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://bubrtaft5lcun" path="res://Scripts/cards/effects/damage_effect.gd" id="5_y35xu"]
 [ext_resource type="PackedScene" uid="uid://cw27dxxaistfi" path="res://Scenes/performances/hongyeon/hongyeon_frenzy.tscn" id="6_y35xu"]
 [ext_resource type="Script" uid="uid://c5rd1rublc5ed" path="res://Scripts/cards/effects/apply_status_effect.gd" id="7_ereg4"]
+[ext_resource type="Script" uid="uid://kisxlddil2ft" path="res://Scripts/cards/card_pose.gd" id="7_qsovy"]
 [ext_resource type="Resource" uid="uid://cyk6ri76lk4mm" path="res://statuses/data/blood.tres" id="8_qsovy"]
 [ext_resource type="Script" uid="uid://dtjli7ufk8b1m" path="res://Scripts/cards/values/recorded_value.gd" id="9_g73jo"]
 [ext_resource type="Script" uid="uid://dy2thmqqbuwhh" path="res://Scripts/cards/effects/heal_effect.gd" id="10_nggc0"]
@@ -20,6 +21,12 @@ script = ExtResource("5_y35xu")
 percent = 70.0
 multiplier = SubResource("Resource_txxfw")
 
+[sub_resource type="Resource" id="Resource_g73jo"]
+script = ExtResource("7_qsovy")
+animation = &"frenzy"
+frame = 10
+top = 6
+
 [sub_resource type="Resource" id="Resource_15yif"]
 script = ExtResource("4_pws4a")
 per_step = 0.15
@@ -28,6 +35,12 @@ per_step = 0.15
 script = ExtResource("5_y35xu")
 percent = 70.0
 multiplier = SubResource("Resource_15yif")
+
+[sub_resource type="Resource" id="Resource_nggc0"]
+script = ExtResource("7_qsovy")
+animation = &"frenzy"
+frame = 7
+top = 6
 
 [sub_resource type="Resource" id="Resource_dcjjb"]
 script = ExtResource("4_wdu5i")
@@ -41,6 +54,7 @@ keywords = PackedStringArray()
 build = "frenzy"
 effects = Array[ExtResource("3_d01xj")]([SubResource("Resource_ifppm")])
 performance = ExtResource("6_y35xu")
+pose = SubResource("Resource_nggc0")
 
 [sub_resource type="Resource" id="Resource_70xyc"]
 script = ExtResource("4_pws4a")
@@ -60,6 +74,12 @@ script = ExtResource("7_ereg4")
 status = ExtResource("8_qsovy")
 multiplier = SubResource("Resource_t2upd")
 
+[sub_resource type="Resource" id="Resource_2f8bg"]
+script = ExtResource("7_qsovy")
+animation = &"frenzy"
+frame = 9
+top = 6
+
 [sub_resource type="Resource" id="Resource_l6qaf"]
 script = ExtResource("4_wdu5i")
 name_loc = Dictionary[String, String]({
@@ -73,6 +93,7 @@ keywords = PackedStringArray()
 build = "bleed"
 effects = Array[ExtResource("3_d01xj")]([SubResource("Resource_sb20t"), SubResource("Resource_2hmds")])
 performance = ExtResource("6_y35xu")
+pose = SubResource("Resource_2f8bg")
 
 [sub_resource type="Resource" id="Resource_cprld"]
 script = ExtResource("4_pws4a")
@@ -94,6 +115,12 @@ use_flat = true
 flat = 1
 target = 1
 
+[sub_resource type="Resource" id="Resource_4vweu"]
+script = ExtResource("7_qsovy")
+animation = &"frenzy"
+frame = 11
+top = 6
+
 [sub_resource type="Resource" id="Resource_pws4a"]
 script = ExtResource("4_wdu5i")
 name_loc = Dictionary[String, String]({
@@ -107,6 +134,7 @@ keywords = PackedStringArray()
 build = "survival"
 effects = Array[ExtResource("3_d01xj")]([SubResource("Resource_thox4"), SubResource("Resource_jao2f")])
 performance = ExtResource("6_y35xu")
+pose = SubResource("Resource_4vweu")
 
 [resource]
 script = ExtResource("4_wdu5i")
@@ -123,3 +151,4 @@ upgrades = Array[ExtResource("4_wdu5i")]([SubResource("Resource_dcjjb"), SubReso
 build = "frenzy"
 effects = Array[ExtResource("3_d01xj")]([SubResource("Resource_w8hys")])
 performance = ExtResource("6_y35xu")
+pose = SubResource("Resource_g73jo")

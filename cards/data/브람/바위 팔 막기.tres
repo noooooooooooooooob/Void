@@ -5,16 +5,25 @@
 [ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="3_tykfh"]
 [ext_resource type="Script" uid="uid://c7o0uvntceaq8" path="res://Scripts/cards/effects/block_effect.gd" id="4_bsvbr"]
 [ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="4_fi3cd"]
+[ext_resource type="Script" uid="uid://kisxlddil2ft" path="res://Scripts/cards/card_pose.gd" id="5_tykfh"]
 
 [sub_resource type="Resource" id="Resource_bsvbr"]
 script = ExtResource("4_bsvbr")
 percent = 150.0
 target = 1
 
+[sub_resource type="Resource" id="Resource_fi3cd"]
+script = ExtResource("5_tykfh")
+animation = &"idle"
+
 [sub_resource type="Resource" id="Resource_tykfh"]
 script = ExtResource("4_bsvbr")
 percent = 200.0
 target = 1
+
+[sub_resource type="Resource" id="Resource_rj0y2"]
+script = ExtResource("5_tykfh")
+animation = &"idle"
 
 [sub_resource type="Resource" id="Resource_obans"]
 script = ExtResource("4_fi3cd")
@@ -28,6 +37,7 @@ category = "skill"
 attack_type = "self"
 keywords = PackedStringArray()
 effects = Array[ExtResource("3_tykfh")]([SubResource("Resource_tykfh")])
+pose = SubResource("Resource_rj0y2")
 
 [resource]
 script = ExtResource("4_fi3cd")
@@ -45,3 +55,4 @@ keywords = PackedStringArray()
 upgrades = Array[ExtResource("4_fi3cd")]([SubResource("Resource_obans")])
 effects = Array[ExtResource("3_tykfh")]([SubResource("Resource_bsvbr")])
 animation = &"guard"
+pose = SubResource("Resource_fi3cd")

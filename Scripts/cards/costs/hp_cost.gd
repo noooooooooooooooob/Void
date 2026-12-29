@@ -14,9 +14,17 @@ func can_pay(ctx: EffectContext) -> bool:
 	return ctx.actor.hp > amount
 
 
+func lack() -> String:
+	return "hp"
+
+
 func pay(ctx: EffectContext) -> void:
 	ctx.battle.lose_hp(ctx.actor, amount, ctx.source)
 
 
 func forecast(ctx: EffectContext, out: BattleForecast) -> void:
 	out.lose_hp(ctx.actor, amount)
+
+
+func add_numbers(_ctx: EffectContext, out: CardNumbers) -> void:
+	out.add(CardNumbers.Kind.LOSE_HP, "-%d" % amount)

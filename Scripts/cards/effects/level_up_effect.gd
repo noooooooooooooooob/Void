@@ -21,6 +21,12 @@ extends CardEffect
 @export var free: bool = false
 
 
+# 카드로 거저 오르는 레벨만 (눈뜨는 피)
+func add_numbers(_ctx: EffectContext, out: CardNumbers) -> void:
+	if free:
+		out.add(CardNumbers.Kind.LEVEL, "+1")
+
+
 func apply(ctx: EffectContext) -> void:
 	var u := ctx.owner
 	if u == null:

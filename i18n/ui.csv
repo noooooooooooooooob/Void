@@ -138,11 +138,15 @@ UI_ROOM_RESTART,의뢰 성공 후 버튼,처음으로,Back to Start
 UI_GALLERY_ALL,카드 갤러리 전체 탭,전체,All
 UI_GALLERY_COMMON,카드 갤러리 공용 덱 이름,공용,Common
 UI_GALLERY_EMPTY,카드 갤러리 카드 없음 안내,카드가 없어요. 프로젝트 → 도구 → 카드 가져오기... 로 먼저 가져오세요.,No cards yet. Import them first with Project → Tools → Import Cards...
-UI_CARD_BADGE_MELEE,카드 공격 종류 배지 (한 글자) 근접,근,M
-UI_CARD_BADGE_RANGED,카드 공격 종류 배지 (한 글자) 원거리,원,R
-UI_CARD_BADGE_ALLY,카드 공격 종류 배지 (한 글자) 아군,아,A
-UI_CARD_BADGE_SELF,카드 공격 종류 배지 (한 글자) 자신,자,S
 UI_CARD_NO_DESC,키워드 설명이 없을 때,설명 없음,No description
+UI_CARD_WHY_SP,못 쓰는 카드에 마우스를 올렸을 때: SP 부족,SP가 모자랍니다,Not enough SP
+UI_CARD_WHY_HP,못 쓰는 카드: HP 비용 부족,HP가 모자랍니다,Not enough HP
+UI_CARD_WHY_BLOCK,못 쓰는 카드: 쉴드 비용 부족,쉴드가 있어야 합니다,Needs a shield
+UI_CARD_WHY_COST,못 쓰는 카드: 그 밖의 비용 부족,비용이 모자랍니다,Can't pay the cost
+UI_CARD_WHY_SEALED,못 쓰는 카드: 봉인됨,봉인되어 쓸 수 없습니다,Sealed
+UI_CARD_WHY_MELEE,못 쓰는 카드: 근접인데 같은 줄에 적 없음,같은 줄에 적이 없습니다,No enemy in this row
+UI_CARD_WHY_TARGET,못 쓰는 카드: 고를 대상 없음,고를 대상이 없습니다,No target
+UI_CARD_WHY_CONDITION,못 쓰는 카드: 조건 불만족,아직 쓸 수 없습니다,Can't be used yet
 UI_BAG_TITLE,가방 제목 ({count}/{max}),가방 ({count}/{max}),Bag ({count}/{max})
 UI_BAG_DISCARD,가방 버리기 칸,버리기,Discard
 UI_BAG_DISCARD_TIP,가방 버리기 칸 툴팁,아이템을 끌어 여기에 놓으면 버린다,Drag an item here to discard it

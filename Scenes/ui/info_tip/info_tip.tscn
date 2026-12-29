@@ -59,6 +59,7 @@ custom_minimum_size = Vector2(552, 0)
 layout_mode = 2
 text = "본능 코인이 쌓이면 내 차례 시작에 레벨이 오른다. 레벨은 전투마다 0부터."
 autowrap_mode = 3
+language = "ko@lw=phrase"
 
 [node name="NotesBox" type="VBoxContainer" parent="Box" unique_id=2139510050]
 unique_name_in_owner = true

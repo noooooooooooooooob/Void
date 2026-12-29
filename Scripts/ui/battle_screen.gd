@@ -48,10 +48,16 @@ var show_ultimate := false
 @export var drag_play_height := 120.0
 ## 전투 기록에 남길 줄 수
 @export var log_lines := 8
-## 손패 카드가 평소에 내려가 있는 거리 (픽셀). 화면 아래로 이만큼 묻히고, 마우스를 올린 카드만 떠오른다
-@export var hand_sink := 150.0
-## 손패 카드가 떠오르고 내려가는 빠르기 (클수록 빠름, 1초에 남은 거리의 대략 이 배수만큼)
+@export_group("손패")  # i18n-ignore (인스펙터 묶음 이름)
+## 접힌 손패 카드의 아래쪽이 화면 밖으로 묻히는 길이 (px). 마우스를 올린 카드만 설명까지 펼쳐진다
+@export var hand_sink := 96.0
+## 펼쳐지는 카드가 이만큼 아래에서 떠오른다 (px)
+@export var hand_rise := 36.0
+## 떠오르고 미끄러지는 빠르기 (클수록 빠름, 1초에 남은 거리의 대략 이 배수만큼)
 @export var hand_rise_speed := 14.0
+## 펼친 카드와 화면 양 끝 사이에 남기는 거리 (px)
+@export var hand_edge := 12.0
+@export_group("")
 @export_group("드로우 연출")  # i18n-ignore (인스펙터 묶음 이름)
 ## 뽑힌 카드가 덱 뭉치에서 한 장씩 출발하는 간격 (초)
 @export var draw_interval := 0.07
@@ -245,7 +251,8 @@ var reward: BattleReward = null
 @onready var _result_box: Control = %ResultOverlay/Box       # 결과 글자·보상 목록·계속 버튼 묶음 (카드 고르기 창이 열리면 숨김)
 @onready var _skip_button: Button = %SkipButton
 @onready var _enemy_timer: Timer = %EnemyTimer
-@onready var _intent_card: CardView = %IntentCard  # 적 행동 예고 아이콘 호버 때 마우스 오른쪽에 뜨는 카드 정보 (2026-12-08)
+@onready var _intent_card: EnemyCard = %IntentCard  # 할 일 딱지에 마우스를 올리면 그 적의 머리 위에 뜨는 카드 (2026-12-08)
+@onready var _hand_reason: Label = %HandReason      # 펼친 카드 위의 "왜 못 쓰는지"
 ## 카드 연출 씬을 띄우는 곳. 월드(0층) 안, 유닛(z 1)보다 위(z 2) — 행위자 복사본도 어둠·조명·노말맵을 받게 (2026-11-27 사용자 결정)
 @onready var _perf_layer: Control = %PerformanceLayer
 @onready var _aim_veil: AimVeil = %AimVeil  # 조준하는 동안 배경을 어둡게 덮는 판 (World 안, 배경 바로 위)
@@ -274,8 +281,8 @@ var _tokens := {}       # BattleUnit → UnitToken
 var _rows := {}         # BattleUnit → UnitStatusRow
 var _intent_unit: BattleUnit = null    # 호버 중인 예고 아이콘의 주인 (없으면 null)
 var _intent: EnemyIntent = null        # 호버 중인 예고 (대상 강조·카드 정보가 이것을 따른다)
-## 예고 카드 정보 창과 마우스 사이 간격 (px)
-@export var intent_card_gap := Vector2(24, -40)
+## 적의 카드와 그 적(할 일 딱지) 사이의 간격 (px). x = 옆에 둘 때, y = 위에 둘 때
+@export var intent_card_gap := Vector2(18, 12)
 var _round := 0         # 라운드 번호 (ROUND_START 를 셈)
 var _rain: Rain                    # 배경의 비 부품 (없으면 null)
 var _no_weather_rain := 0.0        # 날씨가 없을 때의 비 세기
@@ -296,7 +303,11 @@ var _lifts := {}  # 손패 카드 노드 → 떠오른 정도 (0 = 내려감, 1 
 var _flights := {}
 var _hand_owner: BattleUnit = null  # 지금 손패 노드들의 주인 (바뀌면 노드를 모두 새로 만든다)
 var _hand_reset := false            # 새 차례가 열렸다 — 다음에 손패를 그릴 때 노드를 모두 새로 만든다
-const HAND_GAP := 8.0               # 손패 카드 사이 간격 (px, 넘치면 겹침)
+const HAND_GAP := 9.0               # 손패 카드 사이 간격 (px, 넘치면 겹침)
+var _opened: CardView = null        # 지금 설명까지 펼친 손패 카드 (없으면 null)
+## 못 쓰는 까닭(BattleSession.why_not) → 보여 줄 글의 키. 여기 없는 까닭은 UI_CARD_WHY_COST
+const WHY_KEYS := {"sp": "UI_CARD_WHY_SP", "hp": "UI_CARD_WHY_HP", "block": "UI_CARD_WHY_BLOCK", "sealed": "UI_CARD_WHY_SEALED",
+	"melee_target": "UI_CARD_WHY_MELEE", "origin": "UI_CARD_WHY_TARGET", "condition": "UI_CARD_WHY_CONDITION"}
 ## 묘지로 날아가는 중인 카드 노드 → 그 카드의 주인 (도착하면 빠짐 — 묘지 장수는 도착한 것만 센다)
 var _to_pile := {}
 var _zoom_tween: Tween  # 지금 돌아오는 중인 줌 펀치 (줌이 겹치면 앞의 것을 멈추려고 기억)
@@ -625,8 +636,7 @@ func open_card_pick() -> void:
 		var offer := CARD_OFFER.instantiate()
 		_card_pick_row.add_child(offer)
 		var offer_card: CardView = offer.get_node("%Card")
-		offer_card.set_card(reward.cards[i])
-		_dress_card(offer_card)
+		offer_card.set_card(reward.cards[i], reward.card_owners[i].data)
 		var button: Button = offer.get_node("%Button")
 		button.text = tr("UI_BATTLE_ADD_TO_DECK") % reward.card_owners[i].data.loc_name()
 		button.pressed.connect(pick_card.bind(i))
@@ -1769,15 +1779,14 @@ func _kick_leaves(at: Vector2, dir: Vector2, power: float) -> void:
 
 # --- 적 행동 예고 호버 (2026-12-08, 설계 docs/superpowers/specs/2026-12-08-enemy-intent-design.md) ---
 
-## 적 u 의 예고 intent 아이콘에 마우스가 올라왔을 때: 마우스 오른쪽에 그 카드(그 적의 지금 스탯으로 계산한 수치)를
+## 적 u 의 할 일 딱지에 마우스가 올라왔을 때: 그 적의 머리 위에 카드(그 적의 지금 스탯으로 계산한 수치)를
 ## 띄우고, 그 행동이 지금 맞힐 유닛(대상 + 광역)을 강조한다. 마우스를 올리지 않으면 타겟팅은 보이지 않는다 (사용자 결정).
 func show_intent(u: BattleUnit, intent: EnemyIntent) -> void:
 	if u == null or intent == null or intent.card == null:
 		return
 	_intent_unit = u
 	_intent = intent
-	_intent_card.set_card(intent.card)
-	_intent_card.show_amount(session.intent_preview(u, intent))
+	_intent_card.show_card(intent.card, u.data, _frames_of(u), session.intent_numbers(u, intent))
 	_intent_card.visible = true
 	_place_intent_card()
 	_look_at(u)
@@ -1844,19 +1853,59 @@ func _check_intent() -> void:
 		_intent = null
 		_intent_card.visible = false
 		return
-	_intent_card.show_amount(session.intent_preview(_intent_unit, _intent))
+	_intent_card.show_numbers(session.intent_numbers(_intent_unit, _intent))
 
 
-## 예고 카드 정보 창을 마우스 오른쪽에 둔다. 화면 오른쪽을 넘으면 마우스 왼쪽으로, 위아래는 화면 안으로.
+## 적의 카드를 그 적의 머리 위에 둔다: 그 적과 가까이 선 다른 적의 할 일 딱지도 가리지 않는 높이.
+## 뒷줄이 화면 위쪽인 배경이라 자리가 모자라면 그림을 빼서 낮게 하고, 설명이 길어 그래도 안 되면 옆에 둔다
 func _place_intent_card() -> void:
-	var mouse := get_global_mouse_position()
-	var card_size := _intent_card.get_combined_minimum_size().max(_intent_card.size)
-	var view := get_viewport_rect().size
-	var pos := mouse + intent_card_gap
-	if pos.x + card_size.x > view.x:
-		pos.x = mouse.x - intent_card_gap.x - card_size.x
-	pos.y = clampf(pos.y, 0.0, maxf(0.0, view.y - card_size.y))
-	_intent_card.global_position = pos
+	var mine := _intent_area(_intent_unit)
+	var left := 402.0  # 아군 줄 오른쪽
+	var right := _enemy_panel.get_global_rect().position.x - 6.0
+	if _bag_panel.visible:
+		right = minf(right, _bag_panel.get_global_rect().position.x - 6.0)
+	# 1. 머리 위. 그림이 있는 채로, 없는 채로
+	for picture in [true, false]:
+		_intent_card.with_picture = picture
+		var x := clampf(mine.get_center().x - _intent_card.size.x / 2.0, left, right - _intent_card.size.x)
+		var bottom := mine.position.y
+		for u in session.battle.living(BattleTypes.Side.ENEMY):
+			var area := _intent_area(u)
+			if area.end.x > x and area.position.x < x + _intent_card.size.x:
+				bottom = minf(bottom, area.position.y)
+		var y := bottom - intent_card_gap.y - _intent_card.size.y
+		if y >= _free_top(x, _intent_card.size.x):
+			_intent_card.global_position = Vector2(x, y).round()
+			return
+	# 2. 옆. 오른쪽 먼저, 자리가 없거나 맞을 유닛을 가리면 왼쪽
+	var card_size := _intent_card.size
+	var hit := session.battle.intent_targets(_intent_unit, _intent).map(func(t): return _tokens[t].body_rect())
+	var at := func(x: float) -> Vector2:
+		var top := _free_top(x, card_size.x)
+		return Vector2(x, clampf(mine.position.y, top, maxf(top, _hand.global_position.y - card_size.y)))
+	var spots := [at.call(mine.end.x + intent_card_gap.x), at.call(mine.position.x - intent_card_gap.x - card_size.x)]
+	var fit := spots.filter(func(p: Vector2): return p.x >= left and p.x + card_size.x <= right)
+	var clear := fit.filter(func(p: Vector2): return not hit.any(func(r: Rect2): return r.intersects(Rect2(p, card_size))))
+	_intent_card.global_position = (clear + fit + [spots[1]])[0].round()
+
+
+## 화면 위쪽에서 카드를 둘 수 있는 가장 높은 자리 (y): 위쪽 정보 줄 아래, 첫 원정 안내 글이 그 자리에 있으면 글 아래
+func _free_top(x: float, width: float) -> float:
+	var top := 87.0
+	if _hints.visible:
+		for l: Control in _hints.get_children():
+			var r := l.get_global_rect()
+			if l.visible and r.end.x > x and r.position.x < x + width:
+				top = maxf(top, r.end.y + 6.0)
+	return top
+
+
+## 적 u 의 그림과 할 일 딱지를 합친 자리 (화면 좌표). 할 일 딱지가 없으면 그림만
+func _intent_area(u: BattleUnit) -> Rect2:
+	var t: UnitToken = _tokens[u]
+	var area := t.body_rect()
+	var row: Control = t.get_node("%IntentRow")
+	return area.merge(row.get_global_rect()) if row.get_child_count() > 0 else area
 
 
 ## 칸 표시와 조준 강조 (설계 docs/superpowers/specs/2026-12-29-aim-focus-design.md).
@@ -1996,7 +2045,7 @@ func _mark(side: int, cell: Vector2i, kind: int, lifted = null) -> void:
 
 
 ## 손패: 지금 아군의 카드를 CardView 로 깐다. 손패에서는 대체 카드로 보인다 (CLAUDE.md 카드 대체).
-## 계산된 수치를 크게 표시하고, 쓸 수 없는 카드는 어둡게 한다. 자리·높이는 매 프레임 _update_hand_lift 가 정한다.
+## 카드는 접힌 모습(이름과 계산된 큰 숫자)이고, 쓸 수 없는 카드는 어둡다. 자리와 펼침은 매 프레임 _update_hand_lift 가 정한다.
 ## 드로우 연출 (설계 2026-12-09-card-draw-animation-design.md): 카드 노드를 지우지 않고 새 손패와 순서대로 짝짓는다.
 ##   짝지은 노드 = 그대로 두고 내용만 다시, 짝 없는 새 카드 = 뽑힌 카드 → 덱 뭉치에서 날아옴, 짝 없는 옛 노드 = 바로 지움.
 ##   손패 주인이 바뀌거나 새 차례가 열리면 옛 노드는 모두 지우고 새 손패는 모두 날아온다.
@@ -2025,10 +2074,11 @@ func _draw_hand() -> void:
 			kept[v] = true
 		else:
 			v = CARD_VIEW.instantiate()
+			v.compact = true
+			v.tips_on_hover = false  # 쪽지는 카드가 다 펼쳐진 자리에서 _open_card 가 띄운다
 			v.set_meta("hand_card", hero.hand[i])
 			_hand.add_child(v)
-			v.reset_size()
-			v.pivot_offset = v.size / 2.0
+			v.pivot_offset = v.compact_size / 2.0
 			v.gui_input.connect(_on_card_input.bind(v))
 			_lifts[v] = 0.0
 			if draw_fly_time > 0.0:
@@ -2047,21 +2097,16 @@ func _draw_hand() -> void:
 		var v := views[i]
 		_hand.move_child(v, i)
 		var card := hero.hand[i]
-		v.set_card(session.battle.effective_card(hero, card))
-		v.show_amount(session.card_preview(card))
+		v.set_card(session.battle.effective_card(hero, card), hero.data, _frames_of(hero))
+		v.show_numbers(session.card_numbers(card))
 		v.set_dimmed(not _can_aim(card))
-		_dress_card(v)
+	if _opened:
+		_explain_opened()
 	# 5. 연출 없는 새 카드는 바로 제자리에 (연출 중인 카드는 _update_hand_lift 가 옮긴다)
 	var xs := _hand_xs()
 	for i in views.size():
 		if not _flights.has(views[i]) and views[i].position == Vector2.ZERO:
 			views[i].position = Vector2(xs[i], _hand_low_y(views[i]))
-
-
-## 카드 그림이 없는 카드에, 이 배경에서만 쓰는 그림이 있으면 넣는다
-func _dress_card(v: CardView) -> void:
-	if _presentation:
-		v.art_rect.texture = _presentation.card_picture(v.card, v.art_rect.texture)
 
 
 ## 손패 노드를 모두 뺀다 (주인이 바뀜·새 차례·전투 다시 시작). old_owner 의 묘지로 간 카드는 차례대로 날아간다
@@ -2078,6 +2123,11 @@ func _clear_hand(old_owner: BattleUnit) -> void:
 func _release_card(n: Node, owner: BattleUnit, delay: float) -> bool:
 	var v := n as CardView
 	var card = n.get_meta("hand_card", null)
+	# 펼친 채로 쓴 카드는 접어서 보낸다 (보이는 자리의 가운데는 그대로)
+	if v == _opened:
+		_open_card(null)
+	if v:
+		v.selected = false
 	var to_discard: bool = owner != null and v != null and owner.discard.has(card)
 	var to_exile: bool = owner != null and v != null and owner.exiled.has(card)
 	if discard_fly_time <= 0.0 or not (to_discard or to_exile):
@@ -2157,13 +2207,13 @@ func _launch_wait() -> float:
 ## 손패 카드마다 목표 왼쪽 x (자식 순서대로, HandLayout.xs)
 func _hand_xs() -> Array[float]:
 	var n := _hand.get_child_count()
-	var w: float = (_hand.get_child(0) as Control).size.x if n > 0 else 0.0
-	return HandLayout.xs(n, w, _hand.size.x, HAND_GAP)
+	var w: float = (_hand.get_child(0) as CardView).compact_size.x if n > 0 else 0.0
+	return HandLayout.xs(n, w, _hand.size.x, HAND_GAP, UiInk.DOT)
 
 
-## 손패 카드의 내려간 높이 (y): 손패 줄 아래에 붙은 위치에서 hand_sink 만큼 더 내려감
-func _hand_low_y(v: Control) -> float:
-	return _hand.size.y - v.size.y + hand_sink
+## 접힌 카드의 높이 (y): 손패 줄 아래에 붙은 위치에서 hand_sink 만큼 더 내려감
+func _hand_low_y(v: CardView) -> float:
+	return _hand.size.y - v.compact_size.y + hand_sink
 
 
 ## 손패 index 번 카드가 드로우 연출 중인지 (덱 뭉치에서 출발 전·날아오는 중·뒤집히는 중). 그동안은 마우스로 못 고른다
@@ -2196,14 +2246,13 @@ func _deck_pile_center() -> Vector2:
 
 
 func _on_card_input(event: InputEvent, view: CardView) -> void:
-	# 노드는 손패가 바뀌어도 남으므로 번호는 누를 때 자식 순서로 구한다. 날아오는 카드는 못 고른다
-	var index := view.get_index()
+	# 날아오는 카드는 못 고른다
 	if _flights.has(view):
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			_press_pos = get_global_mouse_position()
-			_dragging = select_card(index) and selected != null
+			_dragging = select_card(_clicked_index(view, _press_pos)) and selected != null
 		elif _dragging:
 			_release_drag(get_global_mouse_position())
 
@@ -2488,48 +2537,116 @@ func _set_world_xform(x: Transform2D) -> void:
 
 
 ## 마우스 아래의 손패 카드 번호 (없으면 -1).
-## 카드 가로 범위 × (그 카드의 지금 윗변 ~ 화면 아래) 로 본다: 실제로 보이는 카드에 닿아야 올린 것으로 친다.
-## (손패 줄 위쪽부터 보면 내려가 있는 카드보다 한참 위의 빈 곳에서도 반응한다 — 2026-11-15 수정)
-## 카드는 올리면 위로만 움직이므로 마우스는 계속 카드 안에 남아 깜빡이지 않는다.
+## 펼친 카드가 옆 카드를 덮고 있으므로 먼저 본다. 나머지는 접힌 카드의 자리(가로는 다음 카드 앞까지, 세로는 윗변 ~ 화면 아래)로 보므로
+## 카드가 펼쳐지고 접히는 동안에도 마우스 아래의 카드가 바뀌지 않는다.
 func _hand_index_under(pos: Vector2) -> int:
-	# 뒤에서부터: 겹친 손패에서는 나중 카드가 위에 그려지고 클릭(gui_input)도 그 카드로 간다
-	for i in range(_hand.get_child_count() - 1, -1, -1):
-		if _flights.has(_hand.get_child(i)):
-			continue  # 드로우 연출 중인 카드는 못 고른다
-		var r: Rect2 = _hand.get_child(i).get_global_rect()
-		if pos.x >= r.position.x and pos.x < r.end.x and pos.y >= r.position.y:
+	if _opened:
+		var big := _opened.get_global_rect()
+		big.end.y = maxf(big.end.y, get_viewport_rect().size.y)
+		if big.has_point(pos):
+			return _opened.get_index()
+	# 겹친 손패에서는 나중 카드가 위에 그려지므로 뒤에서부터 본다
+	var at := pos - _hand.global_position
+	var xs := _hand_xs()
+	for i in range(xs.size() - 1, -1, -1):
+		var v: CardView = _hand.get_child(i)
+		var end := xs[i + 1] if i + 1 < xs.size() else xs[i] + v.compact_size.x
+		if not _flights.has(v) and at.x >= xs[i] and at.x < end and at.y >= _hand_low_y(v):
 			return i
 	return -1
 
 
-## 손패 카드 자리: 가로는 HandLayout.xs 목표로 미끄러지고(손패가 늘고 줄 때), 높이는 고른 카드는 맨 위,
-## 마우스를 올린 카드(hover)는 떠오르고, 나머지는 hand_sink 만큼 내려간다. delta 초만큼 목표 쪽으로 부드럽게.
-## 드로우 연출 중인 카드는 _fly_card 가 움직인다.
-func _update_hand_lift(delta: float, hover: int) -> void:
-	var n := _hand.get_child_count()
+## 손패 카드 view 를 눌렀을 때 고를 번호. 펼친 카드가 옆 카드를 덮고 있으면 클릭은 아래의 노드로 가므로 보이는 카드로 바꾼다
+func _clicked_index(view: CardView, mouse: Vector2) -> int:
+	var i := _hand_index_under(mouse)
+	return i if i >= 0 else view.get_index()
+
+
+## 지금 설명까지 펼친 손패 카드의 번호 (없으면 -1)
+func opened_card() -> int:
+	return _opened.get_index() if _opened else -1
+
+
+## 손패 카드의 자리와 펼침. 평소에는 접힌 카드가 아래에 걸쳐 있고, 마우스를 올린 카드(hover)만 설명까지 펼쳐진다.
+## 고른 카드는 손패 위에서는 펼쳐져 있다가, 겨누려고 끌어 올리면(mouse 가 손패보다 위) 장면을 가리지 않게 접힌다.
+## 가로는 HandLayout.xs 로 미끄러진다(손패가 늘고 줄 때). delta 초만큼 목표 쪽으로 부드럽게. 드로우 연출 중인 카드는 _fly_card 가 움직인다
+func _update_hand_lift(delta: float, hover: int, mouse := get_global_mouse_position()) -> void:
+	# 1. 펼칠 카드
+	var want := hover
+	if selected:
+		want = selected_index if mouse.y >= _hand.global_position.y else -1
+	elif session and session.pick_pending():
+		want = -1
+	var view: CardView = _hand.get_child(want) if want >= 0 and want < _hand.get_child_count() else null
+	_open_card(null if view and _flights.has(view) else view)
+	# 2. 자리
 	var xs := _hand_xs()
 	var k := minf(1.0, delta * hand_rise_speed)
 	var launched := false
-	for i in n:
+	for i in xs.size():
 		var v: CardView = _hand.get_child(i)
 		if _flights.has(v):
 			launched = _fly_card(v, delta, Vector2(xs[i], _hand_low_y(v))) or launched
 			continue
-		var target := 1.0 if i == hover or i == selected_index else 0.0
+		var target := 1.0 if v == _opened else 0.0
 		var lift: float = lerpf(_lifts.get(v, 0.0), target, k)
 		if absf(lift - target) < 0.001:
 			lift = target
 		_lifts[v] = lift
+		v.selected = v == _opened or (selected != null and i == selected_index)
+		if v == _opened:
+			v.position = Vector2(_opened_x(v, xs[i]), _hand.size.y - v.size.y + hand_rise * (1.0 - lift))
+			continue
 		v.position.x = lerpf(v.position.x, xs[i], k)
 		if absf(v.position.x - xs[i]) < 0.5:
 			v.position.x = xs[i]
-		# 고른 카드는 손패 줄 맨 위, 나머지는 맨 아래 기준에서 내려간 만큼
-		if i == selected_index:
-			v.position.y = 0.0
-		else:
-			v.position.y = _hand.size.y - v.size.y + hand_sink * (1.0 - lift)
+		v.position.y = _hand_low_y(v) - hand_rise * lift
+	# 3. 못 쓰는 까닭은 펼친 카드를 따라간다
+	if _hand_reason.visible and _opened:
+		var r := _opened.get_global_rect()
+		_hand_reason.global_position = Vector2(r.get_center().x - _hand_reason.size.x / 2.0, r.position.y - _hand_reason.size.y - 9.0).round()
 	if launched and session:
 		_update_deck_pile(_hand_owner)
+
+
+## 펼친 카드의 왼쪽 x (손패 줄 안의 자리): 접힌 자리의 가운데에서 양옆으로 넓어지고, 화면 밖으로 나가지 않는다
+func _opened_x(v: CardView, slot_x: float) -> float:
+	var x := slot_x - (v.size.x - v.compact_size.x) / 2.0 + _hand.global_position.x
+	return clampf(x, hand_edge, get_viewport_rect().size.x - hand_edge - v.size.x) - _hand.global_position.x
+
+
+## 설명까지 펼칠 손패 카드를 바꾼다 (null = 모두 접음)
+func _open_card(v: CardView) -> void:
+	if v == _opened:
+		return
+	if _opened and is_instance_valid(_opened):
+		# 접기: 접힌 카드의 자리로 돌아가고 옆 카드 밑으로
+		var middle := _opened.position.x + _opened.size.x / 2.0
+		_opened.compact = true
+		_opened.selected = false
+		_opened.position.x = middle - _opened.size.x / 2.0
+		_opened.z_index = 0
+		_opened.hide_tips()
+	_opened = v
+	if v:
+		v.compact = false
+		v.z_index = 2
+	_explain_opened()
+
+
+## 펼친 카드에 덧붙이는 것: 쓸 수 있으면 거는 상태의 뜻(쪽지), 못 쓰면 그 까닭
+func _explain_opened() -> void:
+	_hand_reason.visible = false
+	if _opened == null:
+		return
+	var reason := session.why_not(_opened.get_meta("hand_card")) if session.active == _hand_owner else ""
+	if reason == "" or reason == "turn":
+		_opened.show_tips()
+		return
+	_opened.hide_tips()
+	_hand_reason.text = tr(WHY_KEYS.get(reason, "UI_CARD_WHY_COST"))
+	_hand_reason.visible = true
+	_hand_reason.size = Vector2(0, 48)
 
 
 ## 드로우 연출 한 프레임: 출발 전(음수 시간)엔 숨김 → 출발 때 덱 뭉치 가운데에서 작고 기울어진 뒷면으로 나타나 소리 →
@@ -2645,7 +2762,7 @@ func _point_intent() -> void:
 func show_aimed_amount(origin: BattleUnit, dash_to := BattleTypes.NO_CELL) -> void:
 	var view := _selected_view()
 	if selected and view:
-		view.show_amount(session.card_preview(selected, origin, dash_to))
+		view.show_numbers(session.card_numbers(selected, origin, dash_to))
 
 
 func _selected_view() -> CardView:

@@ -37,3 +37,4 @@ size_flags_horizontal = 3
 theme_override_colors/font_color = Color(1, 0.7254902, 0.23529412, 1)
 text = "반개: 공격 +10%"
 autowrap_mode = 3
+language = "ko@lw=phrase"

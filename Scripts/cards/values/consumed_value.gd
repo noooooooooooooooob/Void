@@ -17,3 +17,7 @@ func _init(id: String = "") -> void:
 
 func evaluate(ctx: EffectContext) -> float:
 	return float(ctx.values.get("consumed:" + status_id, 0)) * percent / 100.0
+
+
+func outside_percent() -> float:
+	return percent

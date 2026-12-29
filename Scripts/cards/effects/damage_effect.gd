@@ -63,6 +63,17 @@ func _amount_on(ctx: EffectContext, hit: BattleUnit) -> int:
 	return ctx.battle.damage_result(ctx.owner if act_as_owner else ctx.actor, hit, amount, bonus) if ctx.battle else amount
 
 
+func add_numbers(ctx: EffectContext, out: CardNumbers) -> void:
+	if ctx == null:
+		var share := CardNumbers.share_text(percent, use_flat, flat, multiplier)
+		if share != "":
+			out.add(CardNumbers.Kind.DAMAGE, share)
+		return
+	var amount := preview_amount(ctx)
+	if amount >= 0:
+		out.add(CardNumbers.Kind.DAMAGE, str(amount))
+
+
 func forecast(ctx: EffectContext, out: BattleForecast) -> void:
 	var actor: BattleUnit = ctx.owner if act_as_owner else ctx.actor
 	for t in resolve_targets(ctx):

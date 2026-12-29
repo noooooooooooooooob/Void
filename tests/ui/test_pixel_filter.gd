@@ -12,10 +12,18 @@ var SCENES: Array[PackedScene] = [
 	preload("res://Scenes/ui/battle_screen/bag_panel.tscn"),
 	preload("res://Scenes/ui/battle_screen/sp_flames.tscn"),
 	preload("res://Scenes/ui/battle_screen/pile_button.tscn"),
+	preload("res://Scenes/ui/battle_screen/enemy_card.tscn"),
+	preload("res://Scenes/ui/battle_screen/enemy_chip.tscn"),
 	preload("res://Scenes/ui/info_tip/info_tip.tscn"),
+	preload("res://Scenes/ui/info_tip/info_tip_line.tscn"),
+	preload("res://Scenes/ui/card_view/card_view.tscn"),
+	preload("res://Scenes/ui/card_view/card_chip.tscn"),
+	preload("res://Scenes/ui/card_view/card_picture.tscn"),
+	preload("res://Scenes/ui/card_view/card_tip.tscn"),
+	preload("res://Scenes/ui/card_gallery/card_gallery.tscn"),
 ]
 ## 아직 옛 모습이라 나중 작업에서 바꿀 부분 (그 노드와 아래는 보지 않는다)
-const OLD_PARTS := ["Hand", "IntentCard", "ResultOverlay", "CardPick", "InstinctPick", "SettingsPanel", "Log"]
+const OLD_PARTS := ["ResultOverlay", "CardPick", "InstinctPick", "SettingsPanel", "Log"]
 
 
 func test_text_and_pictures_are_drawn_pixel_by_pixel():
@@ -24,6 +32,19 @@ func test_text_and_pictures_are_drawn_pixel_by_pixel():
 		var bad: Array[String] = []
 		_check(root, root, bad)
 		assert_eq(bad, [] as Array[String], "%s: Texture Filter 가 Nearest 가 아닌 글자·그림" % scene.resource_path.get_file())
+		root.free()
+
+
+## 한글은 그냥 두면 낱말 가운데서도 줄이 바뀐다. 글 노드의 Language 를 이 값으로 두면 띄어쓰기에서만 바뀐다
+func test_long_text_breaks_between_words():
+	for scene in SCENES:
+		var root: Node = scene.instantiate()
+		var bad := []
+		for node: Node in root.find_children("*", "Label", true, false) + root.find_children("*", "RichTextLabel", true, false):
+			var old := OLD_PARTS.any(func(part): return str(root.get_path_to(node)).split("/").has(part))
+			if not old and (node is RichTextLabel or node.autowrap_mode != TextServer.AUTOWRAP_OFF) and node.language != "ko@lw=phrase":
+				bad.append(str(root.get_path_to(node)))
+		assert_eq(bad, [], "%s: Language 가 ko@lw=phrase 가 아닌 여러 줄 글" % scene.resource_path.get_file())
 		root.free()
 
 

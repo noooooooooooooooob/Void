@@ -22,6 +22,13 @@ extends CardEffect
 @export var double: bool = false
 
 
+# 카드에는 "2배" 만 적는다 (줄이거나 조금 늘리는 것은 상태의 내부 동작이라 안 보인다)
+func add_numbers(_ctx: EffectContext, out: CardNumbers) -> void:
+	if double and not halve:
+		out.mention(StatusData.find(status_id))
+		out.add(CardNumbers.Kind.STATUS, "×2", StatusData.find(status_id))
+
+
 # 늘어나는 수치만 적는다 (줄어드는 것은 숨긴 비용이라 따로 안 보인다)
 func forecast(ctx: EffectContext, out: BattleForecast) -> void:
 	if halve:

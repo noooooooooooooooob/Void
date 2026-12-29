@@ -63,6 +63,9 @@ extends Resource
 ## 이 카드를 쓸 때 재생할 연출 씬 (루트 = CardPerformance). 비우면 연출 없이 결과를 바로 보여 준다.
 ## 이동 좌표·시간·피격 반응 변경 등은 전부 연출 씬 안에서 정한다. Godot 담당 칸이라 카드 가져오기가 덮어쓰지 않는다.
 @export var performance: PackedScene
+## 카드 그림으로 쓸 동작 한 장 (주인의 전투 그림에서 고른다). 위의 art 에 그림이 있으면 그 그림이 먼저다.
+## 비우면 공격 카드는 공격 동작의 마지막 장, 나머지는 서 있는 모습. 공용 카드는 유닛마다 UnitData.card_poses 에서 고른다.
+@export var pose: CardPose
 
 
 ## 지금 언어의 이름

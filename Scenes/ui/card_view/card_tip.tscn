@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://gwiqaf43cm40"]
+
+[ext_resource type="Script" uid="uid://dasmo1yjth0li" path="res://Scripts/ui/info_tip.gd" id="1_msgi0"]
+[ext_resource type="Texture2D" uid="uid://cmy3ihajnqnf6" path="res://Art/ui/ink/icons/eye.png" id="2_i1gt4"]
+
+[node name="CardTip" type="PanelContainer" unique_id=913878529]
+z_index = 5
+texture_filter = 1
+custom_minimum_size = Vector2(336, 0)
+mouse_filter = 2
+script = ExtResource("1_msgi0")
+text_width = 294.0
+
+[node name="Box" type="VBoxContainer" parent="." unique_id=728827116]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 9
+
+[node name="Head" type="HBoxContainer" parent="Box" unique_id=96609946]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Symbol" type="TextureRect" parent="Box/Head" unique_id=1458151964]
+unique_name_in_owner = true
+modulate = Color(0.8862745, 0.28235295, 0.23921569, 1)
+custom_minimum_size = Vector2(33, 33)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_i1gt4")
+stretch_mode = 3
+
+[node name="Title" type="Label" parent="Box/Head" unique_id=55081061]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+theme_type_variation = &"Strong"
+text = "혈안"
+
+[node name="Count" type="Label" parent="Box/Head" unique_id=346488609]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8862745, 0.627451, 1)
+text = "1단계 · 코인 2/4"
+
+[node name="Kind" type="Label" parent="Box/Head" unique_id=1217190992]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6039216, 0.627451, 0.67058825, 1)
+text = "타고난 것"
+horizontal_alignment = 2
+
+[node name="Body" type="Label" parent="Box" unique_id=1203920630]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+custom_minimum_size = Vector2(552, 0)
+layout_mode = 2
+text = "본능 코인이 쌓이면 내 차례 시작에 레벨이 오른다. 레벨은 전투마다 0부터."
+autowrap_mode = 3
+language = "ko@lw=phrase"
+
+[node name="NotesBox" type="VBoxContainer" parent="Box" unique_id=2139510050]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 9
+
+[node name="Rule" type="ColorRect" parent="Box/NotesBox" unique_id=1836023961]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Notes" type="VBoxContainer" parent="Box/NotesBox" unique_id=1621590613]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3

@@ -12,3 +12,7 @@ extends ValueSource
 func evaluate(ctx: EffectContext) -> float:
 	var who := ctx.actor if ctx.actor else ctx.owner
 	return who.block * percent / 100.0
+
+
+func outside_percent() -> float:
+	return percent

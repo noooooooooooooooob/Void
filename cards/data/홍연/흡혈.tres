@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://dad2j14vp834v" path="res://Scripts/cards/values/stack_count_value.gd" id="5_d0es6"]
 [ext_resource type="Script" uid="uid://dy2thmqqbuwhh" path="res://Scripts/cards/effects/heal_effect.gd" id="6_5rvp4"]
 [ext_resource type="PackedScene" uid="uid://dlh024ffnejmo" path="res://Scenes/performances/hongyeon/hongyeon_drain.tscn" id="7_5rvp4"]
+[ext_resource type="Script" uid="uid://kisxlddil2ft" path="res://Scripts/cards/card_pose.gd" id="8_pc5f7"]
 [ext_resource type="Script" uid="uid://c5rd1rublc5ed" path="res://Scripts/cards/effects/apply_status_effect.gd" id="8_tiu80"]
 [ext_resource type="Resource" uid="uid://bwohnuoj6d7pu" path="res://statuses/data/boiling_blood.tres" id="9_pc5f7"]
 [ext_resource type="PackedScene" uid="uid://dvk0yt7mdh3vh" path="res://Scenes/performances/hongyeon/hongyeon_rip.tscn" id="9_tiu80"]
@@ -29,6 +30,12 @@ use_flat = true
 flat = 1
 target = 1
 
+[sub_resource type="Resource" id="Resource_h6lvo"]
+script = ExtResource("8_pc5f7")
+animation = &"rip"
+frame = 2
+top = 6
+
 [sub_resource type="Resource" id="Resource_e3at7"]
 script = ExtResource("4_2lrt3")
 percent = 60.0
@@ -45,6 +52,12 @@ use_flat = true
 flat = 1
 target = 1
 
+[sub_resource type="Resource" id="Resource_kuoja"]
+script = ExtResource("8_pc5f7")
+animation = &"rip"
+frame = 1
+top = 6
+
 [sub_resource type="Resource" id="Resource_a0a0v"]
 script = ExtResource("4_3u55t")
 name_loc = Dictionary[String, String]({
@@ -57,6 +70,7 @@ keywords = PackedStringArray()
 build = "survival"
 effects = Array[ExtResource("3_dtcjc")]([SubResource("Resource_e3at7"), SubResource("Resource_pvdwe")])
 performance = ExtResource("7_5rvp4")
+pose = SubResource("Resource_kuoja")
 
 [sub_resource type="Resource" id="Resource_ugeoh"]
 script = ExtResource("5_d0es6")
@@ -67,6 +81,12 @@ of = 2
 script = ExtResource("4_2lrt3")
 percent = 60.0
 final_bonus = SubResource("Resource_ugeoh")
+
+[sub_resource type="Resource" id="Resource_1grq5"]
+script = ExtResource("8_pc5f7")
+animation = &"rip"
+frame = 3
+top = 6
 
 [sub_resource type="Resource" id="Resource_2lrt3"]
 script = ExtResource("4_3u55t")
@@ -80,6 +100,7 @@ keywords = PackedStringArray()
 build = "bleed"
 effects = Array[ExtResource("3_dtcjc")]([SubResource("Resource_u721w")])
 performance = ExtResource("9_tiu80")
+pose = SubResource("Resource_1grq5")
 
 [sub_resource type="Resource" id="Resource_rcgaj"]
 script = ExtResource("4_2lrt3")
@@ -97,6 +118,12 @@ status = ExtResource("9_pc5f7")
 multiplier = SubResource("Resource_f36wr")
 target = 1
 
+[sub_resource type="Resource" id="Resource_h8cng"]
+script = ExtResource("8_pc5f7")
+animation = &"rip"
+frame = 5
+top = 6
+
 [sub_resource type="Resource" id="Resource_d0es6"]
 script = ExtResource("4_3u55t")
 name_loc = Dictionary[String, String]({
@@ -109,6 +136,7 @@ keywords = PackedStringArray()
 build = "frenzy"
 effects = Array[ExtResource("3_dtcjc")]([SubResource("Resource_rcgaj"), SubResource("Resource_1joo0")])
 performance = ExtResource("9_tiu80")
+pose = SubResource("Resource_h8cng")
 
 [resource]
 script = ExtResource("4_3u55t")
@@ -125,3 +153,4 @@ upgrades = Array[ExtResource("4_3u55t")]([SubResource("Resource_a0a0v"), SubReso
 build = "survival"
 effects = Array[ExtResource("3_dtcjc")]([SubResource("Resource_fm2yy"), SubResource("Resource_p7nyh")])
 performance = ExtResource("7_5rvp4")
+pose = SubResource("Resource_h6lvo")

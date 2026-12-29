@@ -40,6 +40,20 @@ func _base_preview(ctx: EffectContext) -> int:
 	return maxi(final_amount(who.get_stat(BattleTypes.Stat.DEFENSE) * percent / 100.0 * mult), minimum)
 
 
+func add_numbers(ctx: EffectContext, out: CardNumbers) -> void:
+	if ctx == null:
+		var share := CardNumbers.share_text(percent, use_flat, flat, multiplier)
+		# 그때그때 다른 값이면 최소 방어도라도 적는다 (피의 막)
+		if share == "" and min_percent > 0.0:
+			share = "%d%%" % roundi(min_percent)
+		if share != "":
+			out.add(CardNumbers.Kind.BLOCK, share)
+		return
+	var amount := preview_amount(ctx)
+	if amount >= 0:
+		out.add(CardNumbers.Kind.BLOCK, str(amount))
+
+
 func forecast(ctx: EffectContext, out: BattleForecast) -> void:
 	for t in resolve_targets(ctx):
 		out.add_block(t, _amount(ctx))

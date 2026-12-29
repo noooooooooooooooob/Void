@@ -4,6 +4,9 @@ extends RefCounted
 ## 스크립트에서 상태에 따라 색을 바꿔야 할 때(지금 차례, 모자란 값, 좋은·나쁜 효과)만 여기 값을 쓴다.
 ## 값을 바꾸면 테마도 같이 바꾼다 (`tests/ui/test_ink_theme.gd` 가 확인).
 
+## 화면의 한 점 (1080p 기준 px). 그림과 글꼴이 640×360 을 3배로 키운 것이라 자리도 이 배수로 맞춘다
+const DOT := 3.0
+
 ## 공허의 먹, 밝은 버튼 위 글자
 const INK := Color("0b0b0e")
 ## 먹 위 본문, 밝은 버튼
@@ -48,3 +51,10 @@ const ENEMY := Color("2b2d34")
 ## 스태미너 막대 / 그 숫자
 const STAMINA := Color("a7a8ab")
 const STAMINA_TEXT := Color("b4b5b8")
+
+
+## 길이 px 를 홀수 점(3·9·15…)으로 올린 값.
+## 높이가 다른 것들을 한 줄에 가운데로 맞출 때, 높이가 모두 홀수 점이면 어느 것도 반 점씩 어긋나지 않는다
+static func odd_dots(px: float) -> float:
+	var dots := ceili(px / DOT)
+	return (dots + 1 - dots % 2) * DOT

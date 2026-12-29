@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://cw0q6wcvie4d1"]
 
 [ext_resource type="SpriteFrames" uid="uid://vspoagxgjoob" path="res://entities/units/wes_brandt/wes_brandt_frames.tres" id="1_27e0f"]
+[ext_resource type="Script" uid="uid://kisxlddil2ft" path="res://Scripts/cards/card_pose.gd" id="2_aambf"]
 [ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="2_u0fje"]
 [ext_resource type="Resource" uid="uid://bcro5bq723igu" path="res://cards/data/common/타격.tres" id="3_eoo6c"]
 [ext_resource type="Resource" uid="uid://hgxecy5umc0r" path="res://cards/data/common/방어.tres" id="4_gx3ip"]
@@ -11,6 +12,30 @@
 [ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="8_u0fje"]
 [ext_resource type="Script" uid="uid://d1mc58d4xcsay" path="res://Scripts/battle/unit_data.gd" id="9_airmd"]
 
+[sub_resource type="Resource" id="Resource_yn8qs"]
+script = ExtResource("2_aambf")
+animation = &"attack"
+frame = 4
+
+[sub_resource type="Resource" id="Resource_ifd1y"]
+script = ExtResource("2_aambf")
+animation = &"idle"
+
+[sub_resource type="Resource" id="Resource_0b6at"]
+script = ExtResource("2_aambf")
+animation = &"attack"
+frame = 2
+
+[sub_resource type="Resource" id="Resource_tvlxh"]
+script = ExtResource("2_aambf")
+animation = &"attack"
+frame = 6
+
+[sub_resource type="Resource" id="Resource_mbs24"]
+script = ExtResource("2_aambf")
+animation = &"attack"
+frame = 3
+
 [resource]
 script = ExtResource("9_airmd")
 name_loc = Dictionary[String, String]({
@@ -20,3 +45,10 @@ battle_frames = ExtResource("1_27e0f")
 battle_scale = 20.0
 battle_pixel_art = true
 deck = Array[ExtResource("2_u0fje")]([ExtResource("3_eoo6c"), ExtResource("4_gx3ip"), ExtResource("5_785on"), ExtResource("6_k8mu6"), ExtResource("3_eoo6c"), ExtResource("4_gx3ip"), ExtResource("5_785on"), ExtResource("6_k8mu6")])
+card_poses = Dictionary[String, ExtResource("2_aambf")]({
+"12ti4nm7cblpn3dv610s": SubResource("Resource_0b6at"),
+"3b7asor29yhlmm7jreze": SubResource("Resource_ifd1y"),
+"b5ll0v6dcxe70z83n1zs": SubResource("Resource_tvlxh"),
+"hb_skill_2": SubResource("Resource_mbs24"),
+"klparn54qzko5aq3rn1l": SubResource("Resource_yn8qs")
+})

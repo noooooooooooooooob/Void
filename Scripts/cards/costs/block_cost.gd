@@ -11,6 +11,10 @@ func can_pay(ctx: EffectContext) -> bool:
 	return ctx.actor.block >= 1
 
 
+func lack() -> String:
+	return "block"
+
+
 func pay(ctx: EffectContext) -> void:
 	ctx.values["consumed:block"] = ctx.battle.clear_block(ctx.actor, ctx.source)
 

@@ -61,6 +61,12 @@ func forecast(_ctx: EffectContext, _out: BattleForecast) -> void:
 	pass
 
 
+## 카드 그림 아래의 큰 숫자 줄에 적을 것을 out 에 더한다. ctx 가 null 이면 전투 밖(덱 보기·상점)이라 비율(%)로 적는다.
+## 숫자로 보여 줄 것이 없는 효과는 비워 둔다.
+func add_numbers(_ctx: EffectContext, _out: CardNumbers) -> void:
+	pass
+
+
 ## 숫자를 계산할 때 이 효과가 닿을 유닛 하나. 아직 모르거나 여럿이라 하나로 못 정하면 null.
 ## 카드 대상이면 기준 유닛(preview_unit), 범위에 기준 유닛이 없으면 범위 안 첫 유닛.
 func preview_target(ctx: EffectContext) -> BattleUnit:

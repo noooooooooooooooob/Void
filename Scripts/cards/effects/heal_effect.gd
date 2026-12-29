@@ -43,6 +43,17 @@ func _base_preview(ctx: EffectContext) -> int:
 	return final_amount(who.get_stat(BattleTypes.Stat.ATTACK) * percent / 100.0 * mult)
 
 
+func add_numbers(ctx: EffectContext, out: CardNumbers) -> void:
+	if ctx == null:
+		var share := "%d%%" % roundi(max_hp_percent) if max_hp_percent > 0.0 else CardNumbers.share_text(percent, use_flat, flat, multiplier)
+		if share != "":
+			out.add(CardNumbers.Kind.HEAL, "+" + share)
+		return
+	var amount := preview_amount(ctx)
+	if amount > 0:
+		out.add(CardNumbers.Kind.HEAL, "+%d" % amount)
+
+
 func forecast(ctx: EffectContext, out: BattleForecast) -> void:
 	for t in resolve_targets(ctx):
 		out.heal(t, _amount_on(ctx, t))

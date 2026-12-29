@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bubrtaft5lcun" path="res://Scripts/cards/effects/damage_effect.gd" id="4_pwm3k"]
 [ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="4_qtbsq"]
 [ext_resource type="Script" uid="uid://cty3mion0opii" path="res://Scripts/cards/effects/pull_effect.gd" id="5_qtbsq"]
+[ext_resource type="Script" uid="uid://kisxlddil2ft" path="res://Scripts/cards/card_pose.gd" id="6_qtbsq"]
 
 [sub_resource type="Resource" id="Resource_pwm3k"]
 script = ExtResource("4_pwm3k")
@@ -14,12 +15,22 @@ percent = 60.0
 [sub_resource type="Resource" id="Resource_qtbsq"]
 script = ExtResource("5_qtbsq")
 
+[sub_resource type="Resource" id="Resource_vsnjp"]
+script = ExtResource("6_qtbsq")
+animation = &"uppercut"
+frame = 1
+
 [sub_resource type="Resource" id="Resource_b8gsr"]
 script = ExtResource("4_pwm3k")
 percent = 90.0
 
 [sub_resource type="Resource" id="Resource_l0rpp"]
 script = ExtResource("5_qtbsq")
+
+[sub_resource type="Resource" id="Resource_b5kon"]
+script = ExtResource("6_qtbsq")
+animation = &"uppercut"
+frame = 1
 
 [sub_resource type="Resource" id="Resource_aikvw"]
 script = ExtResource("4_qtbsq")
@@ -32,6 +43,7 @@ description_loc = Dictionary[String, String]({
 attack_type = "ranged"
 keywords = PackedStringArray()
 effects = Array[ExtResource("3_pwm3k")]([SubResource("Resource_b8gsr"), SubResource("Resource_l0rpp")])
+pose = SubResource("Resource_b5kon")
 
 [resource]
 script = ExtResource("4_qtbsq")
@@ -48,3 +60,4 @@ keywords = PackedStringArray()
 upgrades = Array[ExtResource("4_qtbsq")]([SubResource("Resource_aikvw")])
 effects = Array[ExtResource("3_pwm3k")]([SubResource("Resource_pwm3k"), SubResource("Resource_qtbsq")])
 animation = &"punch"
+pose = SubResource("Resource_vsnjp")

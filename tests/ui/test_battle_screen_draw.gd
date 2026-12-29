@@ -67,11 +67,13 @@ func test_cards_land_face_up_within_a_second():
 	await wait_seconds(1.0)
 	var views := _views(s)
 	var hand: Control = s.get_node("%Hand")
-	var xs := HandLayout.xs(views.size(), views[0].size.x, hand.size.x, 8.0)
+	var xs := HandLayout.xs(views.size(), views[0].size.x, hand.size.x, BattleScreen.HAND_GAP)
 	for i in views.size():
 		assert_false(s.is_card_flying(i), "카드 %d" % i)
 		assert_false(views[i].is_face_down())
-		assert_almost_eq(views[i].position.x, xs[i], 1.0)
+		# 한 점(3px) 자리에 맞춰 놓으므로 계산보다 조금 옆일 수 있다
+		assert_almost_eq(views[i].position.x, xs[i], 1.6)
+		assert_almost_eq(fposmod(views[i].position.x, 3.0), 0.0, 0.01, "카드 %d" % i)
 
 func test_flying_card_ignores_mouse():
 	var s := _screen()

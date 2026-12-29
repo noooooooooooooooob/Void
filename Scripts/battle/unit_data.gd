@@ -72,6 +72,9 @@ extends Resource
 @export var is_boss: bool = false
 ## 전투에 들고 가는 카드들
 @export var deck: Array[CardData] = []
+## 공용 카드(타격·방어 …)의 그림으로 쓸 동작: 카드 id → 이 캐릭터의 동작 한 장 (CardPose).
+## 이 캐릭터만 쓰는 카드는 여기 말고 카드 쪽(CardData.pose)에 둔다
+@export var card_poses: Dictionary[String, CardPose] = {}
 
 @export_group("패시브·장비")
 ## 전투 시작 시 붙는 패시브 상태들

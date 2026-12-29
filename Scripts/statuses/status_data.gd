@@ -111,6 +111,21 @@ enum CountKind { STACKS, TURNS, TIMES }
 @export var effect_front: SpriteFrames
 
 
+# 상태 id → StatusData. find() 가 처음 쓰일 때 폴더를 한 번 훑어 채운다
+static var _by_id := {}
+
+
+## id 로 상태 데이터를 찾는다 (파일 이름은 id 와 다를 수 있다). 없으면 null.
+## 상태를 id 로만 아는 효과(출혈 2배 등)가 카드에 그 상태의 기호를 보일 때 쓴다.
+static func find(status_id: String) -> StatusData:
+	if _by_id.is_empty():
+		for path in ResDir.tres_paths("res://statuses/data"):
+			var data := load(path) as StatusData
+			if data:
+				_by_id[data.id] = data
+	return _by_id.get(status_id)
+
+
 ## 지금 언어의 이름
 func loc_name() -> String:
 	return Loc.pick(name_loc)

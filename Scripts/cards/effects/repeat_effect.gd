@@ -19,6 +19,11 @@ func preview_amount(ctx: EffectContext) -> int:
 	return -1
 
 
+# 전투 밖에서는 몇 번인지 몰라 1회분만 적는다
+func add_numbers(ctx: EffectContext, out: CardNumbers) -> void:
+	out.add_repeated(effects, ctx, floori(count.evaluate(ctx)) if ctx and count else 1)
+
+
 func forecast(ctx: EffectContext, out: BattleForecast) -> void:
 	for i in floori(count.evaluate(ctx)) if count else 1:
 		if not ctx.targets.is_empty() and not ctx.targets.any(out.survives):
