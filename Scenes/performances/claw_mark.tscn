@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://bgu81708k7bjk"]
+
+[ext_resource type="Shader" uid="uid://c6vpngvbkq283" path="res://Scripts/performances/hdr_glow.gdshader" id="1_pwo7q"]
+[ext_resource type="Texture2D" uid="uid://diw71fqrsl5tq" path="res://Art/vfx/claw_mark_burst.png" id="2_o7py2"]
+[ext_resource type="Texture2D" uid="uid://d3tcwh0fy1t0e" path="res://Art/vfx/claw_mark.png" id="3_5gf26"]
+[ext_resource type="Script" uid="uid://c63w1n3djyguh" path="res://Scripts/performances/claw_mark.gd" id="4_wk7jv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pwo7q"]
+shader = ExtResource("1_pwo7q")
+shader_parameter/boost = 1.6
+shader_parameter/from = 0.55
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o7py2"]
+atlas = ExtResource("2_o7py2")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5gf26"]
+atlas = ExtResource("2_o7py2")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wk7jv"]
+atlas = ExtResource("2_o7py2")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_72es6"]
+atlas = ExtResource("2_o7py2")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lugvx"]
+atlas = ExtResource("2_o7py2")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ndll2"]
+atlas = ExtResource("2_o7py2")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1hyp3"]
+atlas = ExtResource("3_5gf26")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1kqh"]
+atlas = ExtResource("3_5gf26")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7at3h"]
+atlas = ExtResource("3_5gf26")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dhm3e"]
+atlas = ExtResource("3_5gf26")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0x4w"]
+atlas = ExtResource("3_5gf26")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_76mvu"]
+atlas = ExtResource("3_5gf26")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vrou8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o7py2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5gf26")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wk7jv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_72es6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lugvx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ndll2")
+}],
+"loop": 0,
+"name": &"burst",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1hyp3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p1kqh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7at3h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dhm3e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r0x4w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_76mvu")
+}],
+"loop": 0,
+"name": &"mark",
+"speed": 30.0
+}]
+
+[node name="ClawMark" type="AnimatedSprite2D" unique_id=1770622843]
+texture_filter = 1
+material = SubResource("ShaderMaterial_pwo7q")
+sprite_frames = SubResource("SpriteFrames_vrou8")
+animation = &"mark"
+frame = 4
+script = ExtResource("4_wk7jv")

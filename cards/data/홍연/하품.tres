@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://bnh0ympppx7jt" path="res://Scripts/cards/conditions/has_status_condition.gd" id="5_588l6"]
 [ext_resource type="Script" uid="uid://piubhm5skpgw" path="res://Scripts/cards/effects/draw_effect.gd" id="6_mdaic"]
 [ext_resource type="Script" uid="uid://qpoi5nbu362n" path="res://Scripts/cards/effects/conditional_effect.gd" id="7_jiaum"]
+[ext_resource type="PackedScene" uid="uid://bc55kaoego1c2" path="res://Scenes/performances/hongyeon/hongyeon_yawn.tscn" id="8_588l6"]
 [ext_resource type="Script" uid="uid://dyjdqe87pr1to" path="res://Scripts/cards/values/enemy_stacks_sum_value.gd" id="9_vxpwd"]
 
 [sub_resource type="Resource" id="Resource_tmcal"]
@@ -60,6 +61,7 @@ attack_type = "self"
 keywords = PackedStringArray()
 build = "survival"
 effects = Array[ExtResource("3_isqm4")]([SubResource("Resource_bexws"), SubResource("Resource_kvy8f")])
+performance = ExtResource("8_588l6")
 
 [sub_resource type="Resource" id="Resource_6mexk"]
 script = ExtResource("9_vxpwd")
@@ -100,6 +102,7 @@ attack_type = "self"
 keywords = PackedStringArray()
 build = "bleed"
 effects = Array[ExtResource("3_isqm4")]([SubResource("Resource_klsah"), SubResource("Resource_2q8bt")])
+performance = ExtResource("8_588l6")
 
 [sub_resource type="Resource" id="Resource_y6156"]
 script = ExtResource("4_xfh1v")
@@ -132,6 +135,7 @@ attack_type = "ally"
 keywords = PackedStringArray()
 build = "link"
 effects = Array[ExtResource("3_isqm4")]([SubResource("Resource_y6156"), SubResource("Resource_yubms")])
+performance = ExtResource("8_588l6")
 
 [resource]
 script = ExtResource("4_x7duc")
@@ -149,3 +153,4 @@ keywords = PackedStringArray()
 upgrades = Array[ExtResource("4_x7duc")]([SubResource("Resource_cp7m2"), SubResource("Resource_xfh1v"), SubResource("Resource_588l6")])
 build = "survival"
 effects = Array[ExtResource("3_isqm4")]([SubResource("Resource_tmcal"), SubResource("Resource_u4j57")])
+performance = ExtResource("8_588l6")

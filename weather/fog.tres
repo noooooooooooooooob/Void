@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeatherData" format=3 uid="uid://bes0t8u78lr2u"]
+
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="1_5afnp"]
+[ext_resource type="Resource" uid="uid://fqam2o8yl3m3" path="res://statuses/data/weather_fog.tres" id="2_hbixa"]
+[ext_resource type="Script" uid="uid://ca2p2p884mb7r" path="res://Scripts/battle/weather_data.gd" id="3_hf4kj"]
+
+[resource]
+script = ExtResource("3_hf4kj")
+id = "fog"
+name_loc = Dictionary[String, String]({
+"en": "Fog",
+"ko": "안개"
+})
+description_loc = Dictionary[String, String]({
+"en": "All units: Block gained −20%",
+"ko": "모든 유닛 얻는 방어도 −20%"
+})
+ally_statuses = Array[ExtResource("1_5afnp")]([ExtResource("2_hbixa")])
+enemy_statuses = Array[ExtResource("1_5afnp")]([ExtResource("2_hbixa")])

@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="3_crr15"]
 [ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="4_5ty48"]
 [ext_resource type="Script" uid="uid://clhux6ouuwy68" path="res://Scripts/cards/effects/gain_sp_effect.gd" id="5_e0fcj"]
+[ext_resource type="PackedScene" uid="uid://cmc6113attvxo" path="res://Scenes/performances/hongyeon/hongyeon_bloodlet.tscn" id="6_b4l5a"]
 [ext_resource type="Script" uid="uid://c20xkjptgjv78" path="res://Scripts/cards/effects/level_up_effect.gd" id="7_b4l5a"]
 [ext_resource type="Script" uid="uid://c5rd1rublc5ed" path="res://Scripts/cards/effects/apply_status_effect.gd" id="7_sivpc"]
 [ext_resource type="Resource" uid="uid://dbu2ye4sdmhk5" path="res://statuses/data/next_turn_sp.tres" id="8_b4l5a"]
@@ -41,6 +42,7 @@ keywords = PackedStringArray()
 build = "frenzy"
 costs = Array[ExtResource("2_ueyt6")]([SubResource("Resource_w3pw5")])
 effects = Array[ExtResource("3_crr15")]([SubResource("Resource_h1t32")])
+performance = ExtResource("6_b4l5a")
 
 [sub_resource type="Resource" id="Resource_1cu8m"]
 script = ExtResource("3_2b3mi")
@@ -66,6 +68,7 @@ keywords = PackedStringArray()
 build = "common"
 costs = Array[ExtResource("2_ueyt6")]([SubResource("Resource_1cu8m")])
 effects = Array[ExtResource("3_crr15")]([SubResource("Resource_rk5ee")])
+performance = ExtResource("6_b4l5a")
 
 [sub_resource type="Resource" id="Resource_0q66i"]
 script = ExtResource("3_2b3mi")
@@ -90,6 +93,7 @@ keywords = PackedStringArray()
 build = "link"
 costs = Array[ExtResource("2_ueyt6")]([SubResource("Resource_0q66i")])
 effects = Array[ExtResource("3_crr15")]([SubResource("Resource_qbtbe")])
+performance = ExtResource("6_b4l5a")
 
 [resource]
 script = ExtResource("4_5ty48")
@@ -109,3 +113,4 @@ upgrades = Array[ExtResource("4_5ty48")]([SubResource("Resource_2b3mi"), SubReso
 build = "common"
 costs = Array[ExtResource("2_ueyt6")]([SubResource("Resource_y2oj6")])
 effects = Array[ExtResource("3_crr15")]([SubResource("Resource_8rgah")])
+performance = ExtResource("6_b4l5a")

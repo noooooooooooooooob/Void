@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://bc55kaoego1c2"]
+
+[ext_resource type="Script" uid="uid://b60ttgo8hxj7t" path="res://Scripts/performances/card_performance.gd" id="1_7j08h"]
+[ext_resource type="Texture2D" uid="uid://cuh46q166wrwo" path="res://Art/characters/hongyeon/idle/hongyeon_idle_canvas.tres" id="2_w36h7"]
+[ext_resource type="SpriteFrames" uid="uid://clsjvjhaikvkc" path="res://entities/units/hongyeon/hongyeon_frames.tres" id="3_w2xy0"]
+[ext_resource type="PackedScene" uid="uid://bxh1u5ux775ra" path="res://Scenes/ui/battle_screen/emission_overlay.tscn" id="4_n1abb"]
+[ext_resource type="PackedScene" uid="uid://dnx00e1bacyfj" path="res://Scenes/performances/smoke_puff.tscn" id="5_5so5g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ncuat"]
+atlas = ExtResource("2_w36h7")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="Animation" id="Animation_8dre2"]
+length = 2.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Actor:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.12),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"yawn", &"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Actor:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.11, 0.22, 0.3, 0.66, 0.79, 0.86, 0.99, 1.1, 1.23, 1.36, 1.49, 1.62, 1.75, 1.95, 2.04, 2.12),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"show_results"
+}]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SmokePuff")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.86),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"puff"
+}]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SmokePuff2")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.86),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"puff"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_p4tr5"]
+_data = {
+&"perform": SubResource("Animation_8dre2")
+}
+
+[node name="HongyeonYawn" type="Node2D" unique_id=183093424]
+script = ExtResource("1_7j08h")
+
+[node name="Home" type="Marker2D" parent="." unique_id=55925058]
+
+[node name="Target" type="Marker2D" parent="." unique_id=489938427]
+position = Vector2(260, 0)
+
+[node name="Preview" type="Sprite2D" parent="Target" unique_id=355672911]
+modulate = Color(1, 0.6, 0.6, 0.5)
+texture_filter = 1
+scale = Vector2(1.4, 1.4)
+texture = SubResource("AtlasTexture_ncuat")
+offset = Vector2(0, -64)
+flip_h = true
+
+[node name="Actor" type="AnimatedSprite2D" parent="." unique_id=1446891782]
+unique_name_in_owner = true
+texture_filter = 1
+scale = Vector2(1.4, 1.4)
+sprite_frames = ExtResource("3_w2xy0")
+animation = &"yawn"
+offset = Vector2(0, -64)
+
+[node name="Emission" parent="Actor" unique_id=1215798384 instance=ExtResource("4_n1abb")]
+
+[node name="Camera" type="Camera2D" parent="." unique_id=114868931]
+position = Vector2(130, -60)
+enabled = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=287398905]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_p4tr5")
+
+[node name="SmokePuff" parent="." unique_id=1675756758 instance=ExtResource("5_5so5g")]
+position = Vector2(-80, 0)
+scale = Vector2(1.4, 1.4)
+
+[node name="SmokePuff2" parent="." unique_id=163214114 instance=ExtResource("5_5so5g")]
+position = Vector2(80, 0)
+scale = Vector2(1.4, 1.4)
+flip_h = true

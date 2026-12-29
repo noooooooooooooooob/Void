@@ -676,6 +676,9 @@ func _source_time() -> float:
 
 ## 피격 반응 값: 연출 씬 루트의 카드별 값이 있으면 그것, 아니면 전투 화면 공통값
 func _reaction(key: StringName) -> Variant:
+	# 카드가 피격 이펙트를 끈 연출 (CardPerformance.no_hit_effect, 2026-12-27)
+	if key == &"hit_effect" and _source and _source.get(&"no_hit_effect") == true:
+		return null
 	# 처음이거나, 코드가 바뀌어 새 이름이 생겼으면(독이 열린 채 스크립트 갱신) 다시 읽는다
 	if _defaults.is_empty() or not _defaults.has(key):
 		var bs: Node = load(BATTLE_SCREEN).instantiate()
@@ -764,6 +767,10 @@ func _play_hit_events(t: float) -> void:
 		_on_play_hit(ap)
 	if _crit_check.button_pressed and _crossed(method_times(anim, &"show_results"), from, t):
 		_on_play_crit(ap)
+	# 피 튀기기(BloodBurst, 2026-12-27): 무작위 파티클이라 시간으로 그릴 수 없어, 키를 지나는 순간 한 번 뿜는다
+	for n in _mirror.find_children("*", "Node2D", true, false):
+		if n is BloodBurst and _last_puff_key(anim, String(_mirror.get_path_to(n)), t) > from:
+			(n as BloodBurst).puff()
 
 
 ## times 중 하나가 (from, to] 사이에 있는지

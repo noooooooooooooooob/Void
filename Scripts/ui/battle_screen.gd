@@ -28,6 +28,14 @@ extends Control
 ## 의뢰 모드: 스테이지 지도에서 전투 노드로 들어오면(StageRun.in_battle()) battle_data 대신 의뢰의 전투 데이터와
 ## 파티(HP 유지)를 쓰고, 결과 버튼이 "계속"(승리 → 지도) / "처음으로"(패배 → 의뢰 실패) 가 된다.
 
+## 카드로 준 피해 숫자를 하나 띄웠다 (연타 연출은 타격마다, 나머지는 대상마다 합쳐서 한 번)
+signal damage_shown(unit: BattleUnit, amount: int)
+## 아군 상태 줄의 ★ 궁극기 버튼을 눌렀다 (show_ultimate 가 켜져 있을 때만)
+signal ultimate_requested(unit: BattleUnit)
+
+## 켜면 아군 상태 줄의 ★ 궁극기 버튼을 규칙과 상관없이 늘 보이고, 누르면 ultimate_requested 만 알린다 (연출 미리보기용, 2026-12-28)
+var show_ultimate := false
+
 ## 플레이할 전투 데이터 (기본: battles/test_battle.tres)
 @export var battle_data: BattleData
 ## 적 행동 사이 간격 (초). 0 이면 자동으로 진행하지 않는다 (테스트에서 직접 step_enemy 를 부름).
@@ -67,6 +75,8 @@ extends Control
 @export_group("")
 ## 시험용 아이템: 의뢰 밖에서(F6 시험 전투) 가방에 넣어 두는 소비 아이템. "다시 하기" 때도 다시 채운다. 의뢰 전투에서는 쓰지 않는다
 @export var test_items: Array[ConsumableData] = []
+## 의뢰가 아닌 시험 전투(F6)의 날씨 (weather/*.tres). 비우면 날씨 없음 — 비는 배경 씬에 저장된 값 그대로
+@export var test_weather: WeatherData
 ## 의뢰의 일반 전투에서 이겼을 때 소비 아이템 1개가 나올 확률 (0 ~ 1, 전투 공통 값). 보스·시험 전투는 드랍 없음
 @export_range(0.0, 1.0) var item_drop_chance := 0.4
 ## 의뢰의 일반 전투에서 이겼을 때 카드 보상으로 보여 줄 후보 장수 (그중 1장을 고른다). 보스·시험 전투는 카드 보상 없음
@@ -107,6 +117,9 @@ extends Control
 @export var squash := Vector2(1.15, 0.85)
 ## 찌그러진 그림이 원래 크기로 돌아오는 시간 (초). 카드 연출 씬의 squash_return 이 0 이상이면 그것
 @export var squash_return := 0.25
+## 에너지 쉴드 이펙트 씬 (루트 ShieldEffect, 2026-12-28). 쉴드를 얻을 때와 쉴드가 피해를 막을 때 띄우고,
+## 끝날 때까지 다음 행동을 막는다. 비우면 둘 다 없음
+@export var shield_effect: PackedScene
 
 @export_group("숫자 색")  # i18n-ignore (인스펙터 묶음 이름)
 ## 피해 숫자 색 (부호 없이 색으로 구분)
@@ -234,6 +247,9 @@ var _intent: EnemyIntent = null        # 호버 중인 예고 (대상 강조·�
 ## 예고 카드 정보 창과 마우스 사이 간격 (px)
 @export var intent_card_gap := Vector2(24, -40)
 var _round := 0         # 라운드 번호 (ROUND_START 를 셈)
+var _rain: Rain                    # 배경의 비 부품 (없으면 null)
+var _no_weather_rain := 0.0        # 날씨가 없을 때의 비 세기
+var _weather_tween: Tween          # 날씨를 걷는 중 (_clear_weather)
 var _log_texts: Array[String] = []
 var _dragging := false  # 손패 카드를 누른 채 끌고 있는지
 var _dragging_item := false  # 가방 칸을 누른 채 끌고 있는지 (카드의 _dragging 과 같은 역할)
@@ -252,6 +268,10 @@ const HAND_GAP := 8.0               # 손패 카드 사이 간격 (px, 넘치면
 ## 묘지로 날아가는 중인 카드 노드 → 그 카드의 주인 (도착하면 빠짐 — 묘지 장수는 도착한 것만 센다)
 var _to_pile := {}
 var _zoom_tween: Tween  # 지금 돌아오는 중인 줌 펀치 (줌이 겹치면 앞의 것을 멈추려고 기억)
+var _shields := {}  # 지금 떠 있는 에너지 쉴드 (BattleUnit → ShieldEffect)
+var _combo_step: PerformanceStep  # 타격마다 숫자를 띄우는 중인 연타 단계
+var _combo_shown := 0            # 그중 숫자를 이미 띄운 타격 수
+var _hit_step: PerformanceStep  # hit 키가 나온 단계 (막는 쉴드를 결과 때 또 띄우지 않게)
 var _impact_saved: Array = []  # 임팩트 프레임 동안 바꾼 값: [노드, 속성 이름, 원래 값] — 끝나면 되돌림
 var _impact_gen := 0  # 임팩트 번호 — 겹치면 마지막 임팩트가 끝날 때만 되돌림
 var _cam_perf: CardPerformance  # 마지막으로 카메라를 따라간 연출
@@ -291,12 +311,16 @@ func _ready() -> void:
 	_enemy_timer.timeout.connect(_on_enemy_timer)
 	# 연출 대기열: 연출 씬은 PerformanceLayer 에 띄우고, 유닛 박스는 _tokens 에서 찾는다
 	_queue.layer = _perf_layer
+	# 궁극기가 시작될 때 흐려질 UI 층들 (UltimateFocus)
+	for l: CanvasLayer in [$UiLayer, $OverlayLayer]:
+		l.add_to_group(UltimateFocus.UI_GROUP)
 	_queue.token_of = func(u): return _tokens.get(u)
 	_queue.step_results.connect(_on_step_results)
 	_queue.drained.connect(_on_drained)
 	_queue.hit.connect(_on_hit)
 	_queue.zoom.connect(_on_zoom)
 	_queue.impact.connect(_on_impact)
+	_queue.weather_clear.connect(_clear_weather)
 	_fx_rng.randomize()
 	_arrow.visible = false
 	_result.visible = false
@@ -320,11 +344,10 @@ func _ready() -> void:
 		if _stage_mode:
 			for m in bg.find_children("*", "BattleMood", true, false):
 				(m as BattleMood).time_of_day = randf() * 24.0
-			# 날씨: 의뢰가 정한 비 세기 (시험 전투는 배경에 저장된 값 그대로)
-			var rain := StageRun.battle_rain()
-			if rain >= 0.0:
-				for r in bg.find_children("*", "Rain", true, false):
-					(r as Rain).amount = rain
+		# 배경의 비 부품. 날씨가 없을 때의 세기: 의뢰 전투는 0, 그 밖은 배경에 저장된 값
+		for r in bg.find_children("*", "Rain", true, false):
+			_rain = r
+			_no_weather_rain = 0.0 if StageRun.current_request else _rain.amount
 	if battle_data == null:
 		push_warning("BattleScreen: battle_data 가 비어 있어요")
 		return
@@ -654,6 +677,15 @@ var _turn_pointer: Label
 
 func _start(s: BattleSession) -> void:
 	_enemy_timer.stop()
+	# 지난 전투의 쉴드와 그 기다림을 버린다
+	for fx in _shields.values():
+		if is_instance_valid(fx):
+			fx.queue_free()
+	_shields.clear()
+	_hit_step = null
+	_combo_step = null
+	_queue.drop_holds()
+	_queue.clear_stay()
 	session = s
 	session.battle.strike_evaded.connect(_dodge_notice)
 	if _stage_mode and StageRun.expedition:
@@ -688,10 +720,13 @@ func _start(s: BattleSession) -> void:
 	if _stage_mode:
 		session.inventory = StageRun.inventory
 		session.battle.field_statuses = StageRun.field_statuses()
+		session.battle.base_weather = StageRun.battle_weather()
 	else:
 		session.inventory = Inventory.new()
 		for item in test_items:
 			session.inventory.add(item)
+		session.battle.base_weather = test_weather
+	_show_weather(session.battle.base_weather)
 	selected = null
 	selected_index = -1
 	selected_item = -1
@@ -713,7 +748,8 @@ func _start(s: BattleSession) -> void:
 	session.finished.connect(_on_finished)
 	session.start()
 	_flush()
-	refresh()
+	# 시작하자마자 쉴드를 얻으면(철벽 결정) 막을 기다리는 중이지만, 화면이 비어 보이지 않게 한 번 그린다
+	_redraw()
 
 
 ## 격자 칸·유닛 박스·상태 줄을 데이터 크기만큼 새로 깐다.
@@ -752,7 +788,35 @@ func _build_board() -> void:
 		row.set_unit(u)
 		if _presentation:
 			_presentation.configure_row(row)
+		if u.side == BattleTypes.Side.ALLY:
+			if show_ultimate:
+				row.show_ultimate()
+				row.ultimate_pressed.connect(func(unit): ultimate_requested.emit(unit))
+			else:
+				row.ultimate_pressed.connect(use_ultimate)
 		_rows[u] = row
+
+
+## ★ 를 누름: u 의 차례이고 지금 쓸 수 있으면 궁극기를 쓴다 (연출은 카드와 같이 대기열이 재생)
+func use_ultimate(u: BattleUnit) -> void:
+	if not _input_ok() or session.active != u or not session.can_use_ultimate():
+		return
+	# 고르던 카드·아이템은 놓는다
+	selected = null
+	selected_index = -1
+	selected_item = -1
+	_dragging_item = false
+	session.use_ultimate()
+	_update_ultimates()
+
+
+# 아군 상태 줄의 ★ 를 지금 쓸 수 있는지에 맞춘다 (연출 미리보기에서는 늘 켜 둠)
+func _update_ultimates() -> void:
+	if show_ultimate:
+		return
+	for u: BattleUnit in _rows:
+		if u.side == BattleTypes.Side.ALLY:
+			_rows[u].update_ultimate(u == session.active and _input_ok() and session.can_use_ultimate())
 
 
 ## 배경 씬 안의 아군·적 격자판 칸을 이번 전투 크기에 맞게 켜고 _cells 에 넣는다.
@@ -838,12 +902,19 @@ func _on_step_results(step: PerformanceStep) -> void:
 					"protagonist": StageRun.sound.play("rush",-13.,1.3)
 		# 판정과 상태 갱신은 즉시 처리하고, 타격 표시만 무기가 닿는 장에 맞춘다.
 		if not has_perf and token and step.card.animation == &"attack":
-			token.on_attack_contact(_show_card_impact.bind(step, false))
+			# 무기가 닿을 때 막는 쉴드가 뜨므로, 그 사이에 다음 카드를 못 쓰게 미리 잡아 둔다
+			var wait := _queue.hold() if shield_effect and not step.blocked_units().is_empty() else 0
+			token.on_attack_contact(func():
+				_show_card_impact(step, false)
+				if wait:
+					_queue.release(wait))
 		else:
 			_show_card_impact(step, has_perf)
 		# 연출이 있는 카드만: 쓰러뜨림·치명타는 결과가 보이는 순간 한 번 더 강조 (설계 5-1 의 6·7)
 		if has_perf:
 			_emphasize(step)
+	else:
+		_show_block_shields(step)
 	# 2. 나머지 이벤트: 숫자·기록 (카드의 피해 숫자는 위에서 합쳐 띄웠으므로 기록만)
 	for e in step.events:
 		_show_event(e, not is_card)
@@ -856,10 +927,45 @@ func _on_step_results(step: PerformanceStep) -> void:
 		_place_token(t, u.side, step.state[u].cell)
 		if _rows.has(u):
 			_rows[u].show_state(step.state[u])
+	# 4. 얻은 쉴드의 막 (자리를 옮긴 뒤의 유닛 위에)
+	_show_gain_shields(step)
+
+
+## 연타 단계의 타격 숫자를 last 번째(0부터)까지 띄운다. 이미 띄운 타격은 건너뛴다
+func _pop_hits(step: PerformanceStep, last: int) -> void:
+	if _combo_step != step:
+		_combo_step = step
+		_combo_shown = 0
+	var hits := step.hits()
+	while _combo_shown <= last and _combo_shown < hits.size():
+		for e: BattleEvent in hits[_combo_shown]:
+			_pop_damage(e.target, e.amount, e.crit)
+		_combo_shown += 1
+
+
+# 피해 숫자 하나 (클수록, 치명이면 더 크게)
+func _pop_damage(u: BattleUnit, amount: int, crit: bool) -> void:
+	_pop(u, str(amount), damage_color, number_scale(amount, u.get_stat(BattleTypes.Stat.HP), crit))
+	damage_shown.emit(u, amount)
 
 
 func _show_card_impact(step: PerformanceStep, has_perf: bool) -> void:
 	var totals := step.damage_totals()
+	# 연타 연출: 타격 숫자는 hit 키마다 떴으니 남은 것만 띄우고, 여기서는 타격이 아닌 피해(반격 등)만 합쳐 띄운다
+	var perf := _queue.current_performance()
+	if has_perf and perf and perf.is_combo():
+		var hits := step.hits()
+		_pop_hits(step, hits.size() - 1)
+		for h in hits:
+			for e: BattleEvent in h:
+				if e.type == BattleTypes.Event.DAMAGE_TAKEN:
+					totals[e.target] -= e.amount
+		for u in totals.keys():
+			if totals[u] <= 0:
+				totals.erase(u)
+	# 막는 쉴드는 hit 키마다 뜬다. hit 키가 없던 카드는 여기서
+	if _hit_step != step:
+		_show_block_shields(step)
 	if not has_perf:
 		# 연출 씬이 없으면 hit 키도 없으므로, 피해를 받은 유닛의 맞는 동작을 여기서 튼다 (2026-11-25).
 		# 쓴 유닛 자신은 빼서 공격 동작을 끊지 않는다
@@ -883,15 +989,15 @@ func _show_card_impact(step: PerformanceStep, has_perf: bool) -> void:
 			StageRun.sound.play("impact",-11.,.84 if skin == "void_hound" else 1.1)
 	var crits := step.crit_targets()
 	for u in totals:
-		var crit := crits.has(u)
-		_pop(u, str(totals[u]), damage_color,
-			number_scale(totals[u], u.get_stat(BattleTypes.Stat.HP), crit))
+		_pop_damage(u, totals[u], crits.has(u))
 
 
 ## 연출의 hit 키: 대상들의 맞는 반응 (설계 5장 — 캐릭터 그림·화면 흔들림, 피격 이펙트, 효과음).
-## 숫자는 띄우지 않는다 (결과는 show_results 때). 카드 연출 씬에 값이 있으면 공통값 대신 그것을 쓴다.
+## 숫자는 띄우지 않는다 (결과는 show_results 때). 연타 연출만 타격마다 그 숫자를 띄우고, 마무리가 아니면 약하게 (2026-12-28). 카드 연출 씬에 값이 있으면 공통값 대신 그것을 쓴다.
 func _on_hit(step: PerformanceStep, perf: CardPerformance) -> void:
 	var fx: PackedScene = perf.hit_effect if perf.hit_effect else hit_effect
+	if perf.no_hit_effect:
+		fx = null
 	var snd: AudioStream = perf.hit_sound if perf.hit_sound else hit_sound
 	var screen := perf.hit_shake if perf.hit_shake >= 0.0 else hit_shake
 	var stop := perf.hitstop_time if perf.hitstop_time >= 0.0 else hitstop_time
@@ -906,6 +1012,19 @@ func _on_hit(step: PerformanceStep, perf: CardPerformance) -> void:
 	var f_color := perf.flash_color if perf.flash_color.a > 0.0 else flash_color
 	var f_time := perf.flash_time if perf.flash_time >= 0.0 else flash_time
 	var jitter := perf.pitch_jitter if perf.pitch_jitter >= 0.0 else pitch_jitter
+	# 연타: 이 타격의 숫자. 마무리가 아니면 반응을 줄이고 멈추지 않는다
+	var cam_push := perf.camera_push if perf.camera_push >= 0.0 else camera_push
+	if perf.is_combo():
+		_pop_hits(step, perf.hit_index)
+		if not perf.is_last_hit():
+			var k := perf.combo_strength
+			screen *= k
+			unit_shake *= k
+			push *= k
+			cam_push *= k
+			sq = Vector2.ONE.lerp(sq, k)
+			stop = 0.0
+			freeze = 0.0
 	var from: UnitToken = _tokens.get(step.actor)
 	# 1. 대상마다: 캐릭터 그림 흔들림, 대상 위치에 이펙트
 	for u in step.hit_targets():
@@ -928,10 +1047,12 @@ func _on_hit(step: PerformanceStep, perf: CardPerformance) -> void:
 			_fx_layer.add_child(e)
 			if e is Node2D or e is Control:
 				e.global_position = t.sprite_center()  # 캐릭터 그림 가운데 (2026-12-09)
+	_hit_step = step
+	_show_block_shields(step, perf.hit_index if perf.is_combo() else -1)
 	# 2. 화면 전체 흔들림 (공격 방향으로 밀렸다 되튐)
 	var dir := hit_direction(step)
 	_shake_screen(screen, s_time, dir)
-	_push_screen(dir, perf.camera_push if perf.camera_push >= 0.0 else camera_push, camera_push_time)
+	_push_screen(dir, cam_push, camera_push_time)
 	# 3. 효과음 (음높이는 매번 조금씩 다르게)
 	if not snd and not step.hit_targets().is_empty():
 		StageRun.sound.play("impact",-12.)
@@ -1081,7 +1202,8 @@ func is_impact_active() -> bool:
 ## time 초 동안 배경을 검은 판으로 덮고, 행위자(연출 씬 Actor)·맞은 대상 그림은 impact_color 실루엣, 나머지 유닛 그림은 검게.
 ## 원래 material·modulate 는 기억했다가 되돌린다 (Smear 가 붙인 material 도 그 객체 그대로). 겹치면 끝 시각만 늦춘다.
 func _on_impact(step: PerformanceStep, time: float) -> void:
-	if time <= 0.0:
+	# 설정의 "화면 번쩍임"을 끄면 화면이 뒤집히는 임팩트 프레임도 안 나온다
+	if time <= 0.0 or not GameSettings.screen_flash:
 		return
 	_impact_gen += 1
 	var gen := _impact_gen
@@ -1177,6 +1299,57 @@ func _emphasize(step: PerformanceStep) -> void:
 			_hitstop(perf, step.hit_targets(), stop * crit_hitstop_boost, slow, freeze * crit_hitstop_boost)
 
 
+## 이 단계에서 쉴드를 얻은 유닛마다 막이 켜진다 (여러 번 얻어도 한 번)
+func _show_gain_shields(step: PerformanceStep) -> void:
+	for u in step.block_gained_units():
+		var fx := _spawn_shield(u)
+		if fx:
+			fx.play_gain(_shield_size(u))
+
+
+## 이 단계에서 쉴드가 피해를 막은 유닛마다 맞은 쪽 막이 비친다. hit 가 0 이상이면 그 번째 타격이 막힌 유닛만 (연타)
+func _show_block_shields(step: PerformanceStep, hit := -1) -> void:
+	for u in step.blocked_units(hit):
+		var fx := _spawn_shield(u)
+		if fx:
+			fx.play_block(_shield_size(u), _shield_side(step.actor, u))
+
+
+# 유닛 그림 가운데에 쉴드 이펙트를 띄우고, 지워질 때까지 대기열을 잡아 둔다. 떠 있던 막은 새것으로 바꾼다
+func _spawn_shield(u: BattleUnit) -> ShieldEffect:
+	var t: UnitToken = _tokens.get(u)
+	if shield_effect == null or t == null or not t.is_inside_tree():
+		return null
+	var fx: ShieldEffect = shield_effect.instantiate()
+	_fx_layer.add_child(fx)
+	fx.global_position = t.body_rect().get_center()
+	_queue.hold_until_freed(fx)
+	var old = _shields.get(u)
+	if is_instance_valid(old):
+		old.queue_free()
+	_shields[u] = fx
+	# 임팩트 프레임 중에 뜨면 같이 숨겼다가 끝날 때 보인다
+	if _impact_back.visible:
+		_impact_saved.append([fx, &"modulate", fx.modulate])
+		fx.modulate = Color.TRANSPARENT
+	return fx
+
+
+# 유닛 그림 크기 (이펙트 층 좌표 px)
+func _shield_size(u: BattleUnit) -> Vector2:
+	return _tokens[u].body_rect().size / _fx_layer.get_global_transform().get_scale().abs()
+
+
+# 맞은 쪽 (1 오른쪽, −1 왼쪽) = 때린 유닛이 있는 쪽. 때린 유닛이 없거나(출혈 등) 자신이면 상대 진영 쪽
+func _shield_side(actor: BattleUnit, u: BattleUnit) -> float:
+	var from: UnitToken = _tokens.get(actor)
+	if from and actor != u:
+		var dx: float = from.get_global_rect().get_center().x - _tokens[u].get_global_rect().get_center().x
+		if absf(dx) > 1.0:
+			return signf(dx)
+	return 1.0 if u.side == BattleTypes.Side.ALLY else -1.0
+
+
 ## 이벤트 하나를 떠오르는 숫자·전투 기록·라운드 번호로 보여 준다. pop_damage 가 false 면 피해 숫자는 안 띄운다.
 func _show_event(e: BattleEvent, pop_damage: bool) -> void:
 	var E := BattleTypes.Event
@@ -1204,6 +1377,36 @@ func _show_event(e: BattleEvent, pop_damage: bool) -> void:
 		E.ITEM_USED:
 			StageRun.sound.play("droplet",-9.)
 			_add_log(tr("UI_BATTLE_LOG_ITEM").format({"item": e.source.loc_name(), "target": e.target.data.loc_name()}))
+		E.WEATHER_CHANGED:
+			# 앞 날씨를 부른 연출이 남긴 것(핏빛 비)도 걷는다
+			_queue.clear_stay()
+			_show_weather(e.source)
+			if e.source:
+				_add_log(tr("UI_BATTLE_LOG_WEATHER") % e.source.loc_name())
+			else:
+				_add_log(tr("UI_BATTLE_LOG_WEATHER_NONE"))
+
+
+## 날씨 아이콘과 배경의 비를 weather 에 맞춘다 (null = 날씨 없음). 배경에 비 부품이 없으면 아이콘만
+func _show_weather(weather: WeatherData) -> void:
+	if _weather_tween:
+		_weather_tween.kill()
+	%WeatherIcon.modulate.a = 1.0
+	%WeatherIcon.set_weather(weather)
+	if _rain:
+		_rain.amount = weather.rain if weather else _no_weather_rain
+
+
+## 연출의 clear_weather 키: 아이콘과 배경의 비를 time 초에 걸쳐 걷는다 (흐린 하늘·번개·빗소리도 비를 따라 사라짐).
+## 다음에 날씨가 바뀌거나 전투를 새로 시작하면 _show_weather 가 다시 맞춘다
+func _clear_weather(time: float) -> void:
+	if _weather_tween:
+		_weather_tween.kill()
+	_weather_tween = create_tween().set_parallel()
+	_weather_tween.tween_property(%WeatherIcon, ^"modulate:a", 0.0, time)
+	if _rain:
+		_weather_tween.tween_property(_rain, ^"amount", 0.0, time)
+	_weather_tween.chain().tween_callback(%WeatherIcon.set_weather.bind(null))
 
 
 func _on_changed() -> void:
@@ -1376,7 +1579,12 @@ func _on_result_button() -> void:
 func refresh() -> void:
 	if session == null or _queue.is_busy():
 		return
+	_redraw()
+
+
+func _redraw() -> void:
 	_update_instinct_pick()
+	_update_ultimates()
 	var bt := session.battle
 	var hero := session.active
 	# 이동 모드는 이동할 수 없게 되면(적 차례·전투 끝·이동력 0) 저절로 꺼진다
@@ -1484,7 +1692,7 @@ func show_intent(u: BattleUnit, intent: EnemyIntent) -> void:
 	_intent_unit = u
 	_intent = intent
 	_intent_card.set_card(intent.card)
-	_intent_card.show_amount(session.card_preview_for(u, intent.card))
+	_intent_card.show_amount(session.intent_preview(u, intent))
 	_intent_card.visible = true
 	_place_intent_card()
 	refresh()
@@ -1511,10 +1719,9 @@ func _draw_tiles() -> Dictionary:
 	var shown_amounts := {}
 	for enemy in session.battle.living(BattleTypes.Side.ENEMY):
 		for plan in enemy.intents:
-			var raw := maxi(0,session.card_preview_for(enemy,plan.card))
 			for at in plan.locked_tiles:
 				var ally := session.battle.unit_at(BattleTypes.Side.ALLY,at)
-				var value := session.battle.damage_after_modifiers(enemy,ally,raw) if ally else DamageCalc.percent(raw,enemy.status_sum(&"damage_dealt_percent"),0.)
+				var value := maxi(0,session.card_preview_for(enemy,plan.card,ally))
 				danger[at] = danger.get(at,0) + 1
 				amounts[at] = amounts.get(at,0) + value
 				if plan == _intent:
@@ -1602,6 +1809,8 @@ func _draw_intent_targets() -> void:
 		_intent = null
 		_intent_card.visible = false
 		return
+	# 대상이 실시간이라 카드의 결과값도 다시 계산한다
+	_intent_card.show_amount(session.intent_preview(_intent_unit, _intent))
 	for u in session.battle.intent_targets(_intent_unit, _intent):
 		if _tokens.has(u):
 			_tokens[u].set_highlight(true)
@@ -2293,6 +2502,7 @@ func _update_arrow() -> void:
 		_arrow.visible = true
 		_arrow.set_points(from, to_cell)
 		_arrow.set_valid(ok)
+		show_aimed_amount(null, Vector2i(at.y, at.z) if ok else BattleTypes.NO_CELL)
 		_draw_marks([], null)
 		return
 	var targets := session.targets_for(selected)
@@ -2304,7 +2514,17 @@ func _update_arrow() -> void:
 	_arrow.visible = true
 	_arrow.set_points(from, to)
 	_arrow.set_valid(hover != null and targets.has(hover))
+	show_aimed_amount(hover if targets.has(hover) else null)
 	_draw_marks(targets, hover)
+
+
+## 고른 카드의 숫자를 지금 올려 둔 대상 기준 결과값으로 바꾼다 (설계 2026-12-27-card-result-number).
+## origin: 마우스 아래의 쓸 수 있는 대상, dash_to: 덮치기 카드를 올려 둔 칸. 비우면 대상을 정하기 전 값.
+## 고르기를 풀면 손패를 다시 그리면서(_draw_hand) 원래 값으로 돌아간다.
+func show_aimed_amount(origin: BattleUnit, dash_to := BattleTypes.NO_CELL) -> void:
+	var view := _selected_view()
+	if selected and view:
+		view.show_amount(session.card_preview(selected, origin, dash_to))
 
 
 func _selected_view() -> CardView:

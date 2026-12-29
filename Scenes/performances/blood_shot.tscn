@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b6qway608oj7"]
+
+[ext_resource type="Script" uid="uid://iud0hrg0i6ww" path="res://Scripts/performances/blood_shot.gd" id="1_tselm"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_tselm"]
+light_mode = 1
+
+[node name="BloodShot" type="Node2D" unique_id=871720211]
+material = SubResource("CanvasItemMaterial_tselm")
+script = ExtResource("1_tselm")

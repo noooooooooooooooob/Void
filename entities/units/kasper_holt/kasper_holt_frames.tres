@@ -2,38 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://dywvj8ajnhm07" path="res://Art/expedition/holt.png" id="1_sheet"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_idle_0"]
-atlas = ExtResource("1_sheet")
-region = Rect2(0, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_idle_1"]
-atlas = ExtResource("1_sheet")
-region = Rect2(64, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_idle_2"]
-atlas = ExtResource("1_sheet")
-region = Rect2(128, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_idle_3"]
-atlas = ExtResource("1_sheet")
-region = Rect2(192, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_idle_4"]
-atlas = ExtResource("1_sheet")
-region = Rect2(256, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_idle_5"]
-atlas = ExtResource("1_sheet")
-region = Rect2(320, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_idle_6"]
-atlas = ExtResource("1_sheet")
-region = Rect2(384, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_idle_7"]
-atlas = ExtResource("1_sheet")
-region = Rect2(448, 0, 64, 64)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_attack_0"]
 atlas = ExtResource("1_sheet")
 region = Rect2(0, 64, 64, 64)
@@ -90,6 +58,38 @@ region = Rect2(256, 128, 64, 64)
 atlas = ExtResource("1_sheet")
 region = Rect2(320, 128, 64, 64)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_4"]
+atlas = ExtResource("1_sheet")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_5"]
+atlas = ExtResource("1_sheet")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_6"]
+atlas = ExtResource("1_sheet")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_7"]
+atlas = ExtResource("1_sheet")
+region = Rect2(448, 0, 64, 64)
+
 [resource]
 animations = [{
 "frames": [{
@@ -108,10 +108,10 @@ animations = [{
 "duration": 0.55,
 "texture": SubResource("AtlasTexture_attack_4")
 }, {
-"duration": 0.70,
+"duration": 0.7,
 "texture": SubResource("AtlasTexture_attack_5")
 }, {
-"duration": 0.70,
+"duration": 0.7,
 "texture": SubResource("AtlasTexture_attack_6")
 }, {
 "duration": 0.65,
@@ -128,13 +128,13 @@ animations = [{
 "duration": 0.65,
 "texture": SubResource("AtlasTexture_hit_1")
 }, {
-"duration": 0.50,
+"duration": 0.5,
 "texture": SubResource("AtlasTexture_hit_2")
 }, {
 "duration": 0.65,
 "texture": SubResource("AtlasTexture_hit_3")
 }, {
-"duration": 0.60,
+"duration": 0.6,
 "texture": SubResource("AtlasTexture_hit_4")
 }, {
 "duration": 0.45,

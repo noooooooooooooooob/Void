@@ -1,7 +1,7 @@
 extends GutTest
 # 브람 돌주먹 시험 연출 씬: 타임라인 규약(Home·Target·Actor·Camera·AnimationPlayer·perform)을 지키고, hit→결과→끝 순서로 재생된다.
 
-const SCENE := "res://Scenes/performances/bram_stone_fist.tscn"
+const SCENE := "res://Scenes/performances/bram_welburn/bram_stone_fist.tscn"
 
 func test_card_uses_stone_fist_performance():
 	var card: CardData = load("res://cards/data/브람/돌주먹.tres")

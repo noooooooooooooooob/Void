@@ -157,3 +157,90 @@ func test_purify_later_and_ask_again():
 func test_back_button_is_above_the_map():
 	var m := _map()
 	assert_gt(m.get_node("%BackButton").get_index(), m.get_node("%MapArea").get_index())
+
+# --- 날씨 (2026-12-27) ---
+
+const RAIN_LINE := "비: 모든 유닛 공격력 −10%"
+
+func _weather_icon(m: StageMap, i: int) -> WeatherIcon:
+	return m.views[i].get_node("%Weather")
+
+# 모르는 전투 칸 하나의 번호 (결정·핵은 처음부터 보이므로 전투·엘리트에서 고른다)
+func _unknown_battle() -> int:
+	var progress := StageRun.progress
+	for i in progress.nodes.size():
+		if progress.nodes[i].kind in [K.BATTLE, K.ELITE] and not progress.is_known(i):
+			return i
+	return -1
+
+func test_known_battle_cell_shows_weather():
+	var i := _neighbor_as(K.BATTLE)
+	StageRun.progress.nodes[i].weather = load("res://weather/rain.tres")
+	var hidden := _unknown_battle()
+	StageRun.progress.nodes[hidden].weather = load("res://weather/rain.tres")
+	var m := _map()
+	assert_true(_weather_icon(m, i).visible)
+	assert_eq(_weather_icon(m, i).mouse_filter, Control.MOUSE_FILTER_IGNORE, "칸 클릭을 막지 않는다")
+	assert_false(_weather_icon(m, hidden).visible, "모르는 칸의 날씨는 새지 않는다")
+	m.hover(i)
+	assert_string_contains(m.get_node("%Hint").text, RAIN_LINE)
+	m.hover(hidden)
+	assert_false(m.get_node("%Hint").text.contains(RAIN_LINE))
+
+func test_far_crystal_still_explains_weather():
+	var progress := StageRun.progress
+	for i in progress.nodes.size():
+		if progress.nodes[i].kind == K.CRYSTAL and progress.route_to(i).is_empty():
+			progress.nodes[i].weather = load("res://weather/rain.tres")
+			var m := _map()
+			m.hover(i)
+			assert_eq(m.get_node("%Hint").text, RAIN_LINE)
+			return
+	fail_test("길이 없는 결정이 있어야 한다")
+
+func test_clear_weather_has_text_but_no_icon():
+	var i := _neighbor_as(K.BATTLE)
+	StageRun.progress.nodes[i].weather = load("res://weather/clear.tres")
+	var m := _map()
+	assert_false(_weather_icon(m, i).visible)
+	m.hover(i)
+	assert_string_contains(m.get_node("%Hint").text, "맑음: 효과 없음")
+
+func test_finished_cell_hides_weather():
+	var i := _neighbor_as(K.BATTLE)
+	StageRun.progress.nodes[i].weather = load("res://weather/rain.tres")
+	StageRun.progress.nodes[i].cleared = true
+	var m := _map()
+	assert_false(_weather_icon(m, i).visible)
+	m.hover(i)
+	assert_false(m.get_node("%Hint").text.contains(RAIN_LINE))
+
+func test_fight_question_tells_weather():
+	var i := _neighbor_as(K.BATTLE)
+	StageRun.progress.nodes[i].weather = load("res://weather/rain.tres")
+	var m := _map()
+	await m.walk_to(i)
+	assert_string_contains(m.get_node("%PanelBody").text, tr("UI_STAGE_BATTLE_BODY"))
+	assert_string_contains(m.get_node("%PanelBody").text, RAIN_LINE)
+
+# 정화하면 물결이 닿을 때 날씨 아이콘도 칸 그림과 같이 사라진다 (먼저 사라지지 않는다)
+func test_purify_hides_weather_when_the_wave_arrives():
+	_at_beaten_crystal()
+	var progress := StageRun.progress
+	var far := -1
+	for i in progress.nodes.size():
+		if progress.nodes[i].zone == "west" and progress.nodes[i].kind in [K.BATTLE, K.ELITE]:
+			far = i
+	assert_gt(far, -1)
+	progress.nodes[far].weather = load("res://weather/rain.tres")
+	var view: StageNodeView = load("res://Scenes/ui/stage_map/stage_node_view.tscn").instantiate()
+	add_child_autofree(view)
+	view.set_node(progress.nodes[far], 80.0, "")
+	view.show_state(true, false, false)
+	var icon: WeatherIcon = view.get_node("%Weather")
+	assert_true(icon.visible)
+	progress.nodes[far].cleared = true
+	view.show_state(true, true, false, 0.2)
+	assert_true(icon.visible, "물결이 아직 안 왔다")
+	await wait_seconds(0.35)
+	assert_false(icon.visible)

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://ba1tbobdbl0u1"]
+
+[ext_resource type="Script" uid="uid://koo6l7luwblt" path="res://Scripts/performances/heal_orbs.gd" id="1_eo0ff"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_c4a7e"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_nwxj6"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_o7hj8"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(1, 0.6, 0.5, 0.95, 1, 0.12, 0.15, 0.55, 0.6, 0, 0.05, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_us4j8"]
+gradient = SubResource("Gradient_o7hj8")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="HealOrbs" type="Node2D" unique_id=2145555007]
+material = SubResource("CanvasItemMaterial_c4a7e")
+script = ExtResource("1_eo0ff")
+
+[node name="Orb" type="Node2D" parent="." unique_id=2011091542]
+visible = false
+
+[node name="Halo" type="Sprite2D" parent="Orb" unique_id=363614477]
+material = SubResource("CanvasItemMaterial_nwxj6")
+scale = Vector2(0.6, 0.6)
+texture = SubResource("GradientTexture2D_us4j8")

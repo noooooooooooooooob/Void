@@ -1,0 +1,10 @@
+[gd_resource type="CanvasTexture" format=3 uid="uid://c1k0vfh0ygfsq"]
+
+[ext_resource type="Texture2D" uid="uid://chxy464dka6au" path="res://Art/characters/hongyeon/frenzy/hongyeon_frenzy.png" id="1_743iw"]
+[ext_resource type="Texture2D" uid="uid://d1psw02pcmt2a" path="res://Art/characters/hongyeon/frenzy/hongyeon_frenzy_normal.png" id="2_toa7j"]
+[ext_resource type="Texture2D" uid="uid://bdvtsnop5s1dw" path="res://Art/characters/hongyeon/frenzy/hongyeon_frenzy_specular.png" id="3_uxx6j"]
+
+[resource]
+diffuse_texture = ExtResource("1_743iw")
+normal_texture = ExtResource("2_toa7j")
+specular_texture = ExtResource("3_uxx6j")

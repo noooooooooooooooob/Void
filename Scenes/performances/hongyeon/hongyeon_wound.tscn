@@ -1,0 +1,218 @@
+[gd_scene format=3 uid="uid://b0t2mnhoxhwmu"]
+
+[ext_resource type="Script" uid="uid://b60ttgo8hxj7t" path="res://Scripts/performances/card_performance.gd" id="1_q2rjn"]
+[ext_resource type="PackedScene" uid="uid://dyp4bagwlmfgx" path="res://Scenes/performances/scar_burst.tscn" id="2_onxdn"]
+[ext_resource type="PackedScene" uid="uid://cnrnll1tvbmxg" path="res://Scenes/performances/blood_burst.tscn" id="3_63jqo"]
+[ext_resource type="Texture2D" uid="uid://cuh46q166wrwo" path="res://Art/characters/hongyeon/idle/hongyeon_idle_canvas.tres" id="3_beim0"]
+[ext_resource type="PackedScene" uid="uid://elecxslkn8ci" path="res://Scenes/performances/hongyeon/fist_clench.tscn" id="4_63jqo"]
+[ext_resource type="PackedScene" uid="uid://c34p5shpyemml" path="res://Scenes/performances/glint_burst.tscn" id="4_n763m"]
+[ext_resource type="SpriteFrames" uid="uid://clsjvjhaikvkc" path="res://entities/units/hongyeon/hongyeon_frames.tres" id="4_ouhb8"]
+[ext_resource type="PackedScene" uid="uid://bxh1u5ux775ra" path="res://Scenes/ui/battle_screen/emission_overlay.tscn" id="5_7nwpb"]
+[ext_resource type="PackedScene" uid="uid://c0bs60prf3nl" path="res://Scenes/performances/eye_glare.tscn" id="6_k5tiv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ncuat"]
+atlas = ExtResource("3_beim0")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="Animation" id="Animation_1kwpp"]
+length = 1.27
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Actor:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.17),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"wound", &"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Actor:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.17, 0.24, 0.31, 0.54, 0.6, 0.67, 1.17),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 0]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.54),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"hit"
+}]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.54),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"show_results"
+}]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EyeGlare")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.31),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"puff"
+}]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("ScarBurst")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.31),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"puff"
+}]
+}
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("BloodBurst")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.54),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"puff"
+}]
+}
+tracks/7/type = "method"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("FistClench")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.41),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"puff"
+}]
+}
+tracks/8/type = "method"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("ScarGlint")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.54),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"puff"
+}]
+}
+tracks/9/type = "method"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("FistGlint")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.54),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"puff"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8qfmb"]
+_data = {
+&"perform": SubResource("Animation_1kwpp")
+}
+
+[node name="HongyeonWound" type="Node2D" unique_id=183093424]
+script = ExtResource("1_q2rjn")
+no_hit_effect = true
+knockback = 0.0
+
+[node name="ScarBurst" parent="." unique_id=1917966010 instance=ExtResource("2_onxdn")]
+position = Vector2(260, 0)
+scale = Vector2(1.4, 1.4)
+
+[node name="BloodBurst" parent="." unique_id=299619108 instance=ExtResource("3_63jqo")]
+position = Vector2(260, -80)
+scale = Vector2(1.4, 1.4)
+
+[node name="FistGlint" parent="." unique_id=889612839 instance=ExtResource("4_n763m")]
+position = Vector2(51, -93)
+scale = Vector2(0.7, 0.7)
+
+[node name="ScarGlint" parent="." unique_id=327438995 instance=ExtResource("4_n763m")]
+position = Vector2(260, -80)
+scale = Vector2(1.4, 1.4)
+
+[node name="FistClench" parent="." unique_id=1975224001 instance=ExtResource("4_63jqo")]
+position = Vector2(51, -93)
+scale = Vector2(1.4, 1.4)
+
+[node name="Home" type="Marker2D" parent="." unique_id=55925058]
+
+[node name="Target" type="Marker2D" parent="." unique_id=489938427]
+position = Vector2(260, 0)
+
+[node name="Preview" type="Sprite2D" parent="Target" unique_id=355672911]
+modulate = Color(1, 0.6, 0.6, 0.5)
+texture_filter = 1
+scale = Vector2(1.4, 1.4)
+texture = SubResource("AtlasTexture_ncuat")
+offset = Vector2(0, -64)
+flip_h = true
+
+[node name="Actor" type="AnimatedSprite2D" parent="." unique_id=1446891782]
+unique_name_in_owner = true
+texture_filter = 1
+scale = Vector2(1.4, 1.4)
+sprite_frames = ExtResource("4_ouhb8")
+animation = &"idle"
+offset = Vector2(0, -64)
+
+[node name="Emission" parent="Actor" unique_id=1215798384 instance=ExtResource("5_7nwpb")]
+
+[node name="EyeGlare" parent="." unique_id=990894162 instance=ExtResource("6_k5tiv")]
+position = Vector2(18, -124)
+
+[node name="Camera" type="Camera2D" parent="." unique_id=114868931]
+position = Vector2(130, -60)
+enabled = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=287398905]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_8qfmb")

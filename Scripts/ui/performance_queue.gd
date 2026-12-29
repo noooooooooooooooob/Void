@@ -17,7 +17,9 @@ signal hit(step: PerformanceStep, perf: CardPerformance)
 signal zoom(step: PerformanceStep, strength: float, time: float)
 ## 연출의 impact 키 (임팩트 프레임, time 초 — 2026-12-07)
 signal impact(step: PerformanceStep, time: float)
-## 바빴던 대기열이 다 비었을 때 (연출이 하나라도 있었을 때만)
+## 연출의 clear_weather 키 (지금 날씨의 모습을 time 초에 걸쳐 걷기 — 2026-12-28)
+signal weather_clear(time: float)
+## 바빴던 대기열이 다 비었을 때 (연출이나 기다릴 이펙트가 하나라도 있었을 때만)
 signal drained()
 
 ## 연출이 끝난 뒤 원래 칸으로 돌아가는 기본 시간 (초). 연출 씬의 return_time 이 0 이상이면 그 값
@@ -42,6 +44,9 @@ var _perf: CardPerformance               # 재생 중인 연출 씬
 var _sprite: AnimatedSprite2D            # 연출 동안 숨긴 행위자 박스의 그림
 var _sprite_was_visible := false
 var _shown := false                      # 이 단계의 결과를 이미 보여 줬는지
+var _holds := {}                         # 끝나기를 기다리는 이펙트들 (번호 → true)
+var _next_hold := 0                      # 다음 hold 번호
+var _left: Node2D                         # 앞 연출이 남긴 노드 (CardPerformance.stay)
 ## 지금 움직이는 복귀 tween (히트스톱 때 멈추려고 기억)
 var return_tween: Tween
 
@@ -49,13 +54,46 @@ var return_tween: Tween
 ## 단계들을 대기열 뒤에 붙이고, 놀고 있으면 바로 처리를 시작한다.
 func push(steps: Array[PerformanceStep]) -> void:
 	_steps.append_array(steps)
-	if not _busy:
+	if not is_busy():
 		_run()
 
 
-## 연출 씬을 재생 중인지 (이 동안 전투 화면은 입력·적 행동·결과 창을 미룬다)
+## 연출 씬을 재생 중이거나 기다리는 이펙트가 있는지 (이 동안 전투 화면은 입력·적 행동·결과 창을 미룬다)
 func is_busy() -> bool:
-	return _busy
+	return _busy or not _holds.is_empty()
+
+
+## 연출 씬 밖의 이펙트(에너지 쉴드 등)가 끝날 때까지 바쁜 상태로 둔다 (2026-12-28). 돌려받은 번호로 release 한다
+func hold() -> int:
+	_next_hold += 1
+	_holds[_next_hold] = true
+	return _next_hold
+
+
+## hold 를 푼다. 노드가 지워지는 도중에도 불리므로 실제 처리는 그 프레임 끝에 한다
+func release(id: int) -> void:
+	_release.call_deferred(id)
+
+
+## node 가 지워질 때까지 기다린다
+func hold_until_freed(node: Node) -> void:
+	node.tree_exited.connect(release.bind(hold()))
+
+
+## 기다림을 전부 버린다 (전투를 새로 시작할 때). 연출 중이 아니면 밀려 있던 지난 전투의 단계도 버린다
+func drop_holds() -> void:
+	_holds.clear()
+	if not _busy:
+		_steps.clear()
+
+
+# 다 풀렸으면 밀린 단계를 이어서 처리하고, 할 일이 없으면 drained
+func _release(id: int) -> void:
+	if not _holds.erase(id) or not is_inside_tree() or is_busy():
+		return
+	_run()
+	if not is_busy():
+		drained.emit()
 
 
 ## 지금 재생 중인 연출 씬 (없으면 null)
@@ -71,8 +109,9 @@ static func scene_of(step: PerformanceStep) -> PackedScene:
 
 
 ## 연출 씬이 나올 때까지 단계를 바로바로 처리한다. 연출 씬을 만나면 재생을 시작하고 멈춘다.
+## 결과를 보여 주다 기다릴 이펙트가 생기면 뒤 단계는 그 이펙트가 끝난 뒤에 한다.
 func _run() -> void:
-	while not _steps.is_empty():
+	while not _steps.is_empty() and _holds.is_empty():
 		var step: PerformanceStep = _steps.pop_front()
 		if step.kind == PerformanceStep.Kind.CARD and scene_of(step):
 			_start(step)
@@ -125,13 +164,15 @@ func _start(step: PerformanceStep) -> void:
 	_perf.results_requested.connect(_show_results)
 	_perf.zoom_requested.connect(func(s, t): zoom.emit(_step, s, t))
 	_perf.impact_requested.connect(func(t): impact.emit(_step, t))
+	_perf.weather_clear_requested.connect(func(t): weather_clear.emit(t))
 	_perf.done.connect(_on_done)
 	# 행위자의 그림 묶음과 발광 그림 묶음 (발광은 연출 씬 Actor 아래 Emission 이 있을 때만 쓰임)
 	var frames: SpriteFrames = step.actor.data.battle_frames if step.actor else null
 	if token and token.stage_frames:
 		frames = token.stage_frames
+	_perf.missing_hp = step.missing_hp
 	_perf.play(frames,
-			step.actor.data.battle_emission_frames if step.actor else null)
+			step.actor.data.battle_emission_frames if step.actor else null, step.hits().size())
 
 
 ## show_results 키: 처음 한 번만 결과를 보여 준다
@@ -159,6 +200,7 @@ func _on_done() -> void:
 func _finish() -> void:
 	if _sprite and is_instance_valid(_sprite):
 		_sprite.visible = _sprite_was_visible
+	_leave_behind()
 	_perf.queue_free()
 	_perf = null
 	_sprite = null
@@ -166,5 +208,25 @@ func _finish() -> void:
 	return_tween = null
 	_busy = false
 	_run()
-	if not _busy:
+	if not is_busy():
 		drained.emit()
+
+
+## 연출이 남긴 노드를 지운다 (전투를 새로 시작할 때, 다음 연출이 또 남길 때)
+func clear_stay() -> void:
+	if is_instance_valid(_left):
+		_left.queue_free()
+	_left = null
+
+
+# 연출의 stay 노드를 연출 층 맨 뒤로 옮겨 남긴다 (화면 자리는 그대로)
+func _leave_behind() -> void:
+	var node := _perf.get_node_or_null(_perf.stay) as Node2D if _perf.stay else null
+	if node == null:
+		return
+	clear_stay()
+	_left = node
+	node.reparent(layer)
+	layer.move_child(node, 0)
+	if node.has_method(&"linger"):
+		node.call(&"linger")

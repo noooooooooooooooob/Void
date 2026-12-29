@@ -124,3 +124,27 @@ func test_unit_token_has_one_behind_shadow():
 	assert_eq(rs.size(), 1)
 	if rs.size() == 1:
 		assert_lt(rs[0].get_index(), ss[0].get_index(), "그림자보다 뒤")
+
+
+# 젖은 바닥이 없는 배경에서도 핏빛 비의 핏물에는 비친다 (첫 방울이 떨어진 뒤부터)
+func test_reflects_in_blood_pool_without_wet_floor():
+	var rain: BloodRain = load("res://Scenes/performances/blood_rain.tscn").instantiate()
+	add_child_autofree(rain)
+	var r := _with_reflection(_unit())
+	rain.time = 1.0
+	r.sync()
+	assert_false(r.visible)
+	rain.time = 6.0
+	r.sync()
+	assert_true(r.visible)
+	var m := r.material as ShaderMaterial
+	assert_eq(m.get_shader_parameter(&"blood_shape"), rain.shape_texture())
+	assert_almost_eq(float(m.get_shader_parameter(&"blood_strength")), rain.unit_reflection, 0.001)
+
+
+# 핏빛 비가 없으면 핏물 반사는 꺼진다
+func test_no_blood_reflection_on_plain_wet_floor():
+	_floor()
+	var r := _with_reflection(_unit())
+	r.sync()
+	assert_eq(float((r.material as ShaderMaterial).get_shader_parameter(&"blood_strength")), 0.0)

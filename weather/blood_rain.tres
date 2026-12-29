@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="WeatherData" format=3 uid="uid://ciieqp4u3mi55"]
+
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="1_4t7um"]
+[ext_resource type="Resource" uid="uid://bk7hx0rvjfi3h" path="res://statuses/data/weather_blood_rain_ally.tres" id="2_kbocm"]
+[ext_resource type="Resource" uid="uid://yh6q3i64r1x0" path="res://statuses/data/weather_blood_scent.tres" id="3_isdj1"]
+[ext_resource type="Script" uid="uid://ca2p2p884mb7r" path="res://Scripts/battle/weather_data.gd" id="4_b3m0a"]
+
+[resource]
+script = ExtResource("4_b3m0a")
+id = "blood_rain"
+name_loc = Dictionary[String, String]({
+"en": "Blood Rain",
+"ko": "핏빛 비"
+})
+description_loc = Dictionary[String, String]({
+"en": "Ally attacks that deal HP damage apply 1 Bleed
+Allies heal 10% of damage dealt to bleeding enemies
+All units gain 1 Bleed every draw phase",
+"ko": "아군의 공격이 적에게 HP 피해를 주면 출혈 1
+출혈 걸린 적에게 준 피해의 10%만큼 공격한 아군이 회복
+모든 유닛의 드로우 턴에 출혈 1"
+})
+ally_statuses = Array[ExtResource("1_4t7um")]([ExtResource("2_kbocm"), ExtResource("3_isdj1")])
+enemy_statuses = Array[ExtResource("1_4t7um")]([ExtResource("3_isdj1")])

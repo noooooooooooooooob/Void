@@ -262,6 +262,25 @@ func test_hit_spawns_effect_on_target():
 	var foe_center: Vector2 = s._tokens[_unit(s, "적A")].get_global_rect().get_center()
 	assert_almost_eq(layer.get_child(layer.get_child_count() - 1).global_position, foe_center, Vector2(1, 1))
 
+# 전용 이펙트가 있는 연출은 공통 피격 이펙트를 끌 수 있다 (2026-12-27)
+func test_no_hit_effect_skips_common_effect():
+	var fx := Node2D.new()
+	var fx_scene := PackedScene.new()
+	fx_scene.pack(fx)
+	fx.free()
+	var ps := _perf([[0.1, "hit", []]], 0.2)
+	var p: CardPerformance = ps.instantiate()
+	p.no_hit_effect = true
+	ps.pack(p)
+	p.free()
+	var s := _screen(_data(45, null, ps))
+	s.hit_effect = fx_scene
+	var layer := s.get_node("%EffectLayer")
+	_use(s, "연출타격")
+	var before := layer.get_child_count()
+	await wait_for_signal(_queue(s).hit, 1.0)
+	assert_eq(layer.get_child_count(), before)
+
 func test_hitstop_pauses_performance_and_target():
 	var s := _screen()
 	s.hitstop_time = 0.1

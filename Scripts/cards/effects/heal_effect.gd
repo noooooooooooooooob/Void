@@ -19,15 +19,22 @@ extends CardEffect
 @export var max_hp_percent: float = 0.0
 
 
-## 손패 표시용 회복 수치. 배율 0 이하면 0, 최대 HP % 방식이거나 스탯 주인이 없으면 -1 (대상마다 다름).
+## 카드에 보일 회복 수치: 아래 계산값에 받는 유닛의 받는 회복 % 까지 적용한 값 (최대 HP 에서 멈추기 전). 모르면 -1.
 func preview_amount(ctx: EffectContext) -> int:
+	var amount := _base_preview(ctx)
+	return ctx.battle.heal_result(preview_target(ctx), amount) if ctx.battle else amount
+
+
+# 배율 0 이하면 0, 스탯 주인이 없거나 최대 HP % 방식인데 대상을 모르면 -1.
+func _base_preview(ctx: EffectContext) -> int:
 	if preview_unknown(multiplier):
 		return -1
 	var mult := scale_of(ctx, multiplier)
 	if mult <= 0.0:
 		return 0
 	if max_hp_percent > 0.0:
-		return -1
+		var who_heals := preview_target(ctx)
+		return final_amount(who_heals.get_stat(BattleTypes.Stat.HP) * max_hp_percent / 100.0 * mult) if who_heals else -1
 	if use_flat:
 		return final_amount(flat * mult)
 	var who := stat_unit(ctx)

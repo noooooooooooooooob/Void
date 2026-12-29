@@ -5,11 +5,14 @@ extends Sprite2D
 ## 카드 연출의 Actor(연출 큐가 붙임). 원점 = 발밑이라 세로로 뒤집으면 발밑에 붙어 비친다.
 ##
 ## 그리기 바로 전에 본체의 지금 장을 복사하므로 공격·피격 동작도 그대로 비친다.
-## 배경에 WetFloor 가 있을 때만, 그 마스크(웅덩이·젖은 돌) 안에서만 보인다. 발광(눈빛)은 비치지 않는다.
+## 배경에 WetFloor 가 있으면 그 마스크(웅덩이·젖은 돌) 안에서, 핏빛 비(BloodRain)가 내렸으면 고인 핏물 안에서도 보인다. 발광(눈빛)은 비치지 않는다.
 ## 설계 docs/superpowers/specs/2026-12-22-wet-floor-reflection-design.md
 
 ## 임팩트 프레임 실루엣 셰이더 — 본체에 씌워진 동안은 숨긴다 (검은 판 위에 반사가 뜨지 않게)
 const IMPACT_SILHOUETTE := preload("res://Scripts/performances/impact_silhouette.gdshader")
+
+## 젖은 바닥이 없는 배경에서 핏물에 비친 상이 번지는 폭 (px). WetFloor 가 있으면 그 값을 따른다
+const BLOOD_BLUR := 9.0
 
 var _floor: WetFloor  # 찾아 둔 젖은 바닥 (빠지면 다시 찾음)
 
@@ -25,13 +28,16 @@ func _exit_tree() -> void:
 		RenderingServer.frame_pre_draw.disconnect(sync)
 
 
-## 본체의 지금 그림과 젖은 바닥의 값을 맞춘다. 젖은 바닥이나 그림이 없거나 임팩트 프레임 중이면 숨긴다
+## 본체의 지금 그림과 젖은 바닥의 값을 맞춘다. 젖은 바닥도 핏물도 없거나, 그림이 없거나, 임팩트 프레임 중이면 숨긴다
 func sync() -> void:
 	var body := get_parent() as AnimatedSprite2D
 	if not is_instance_valid(_floor) or not _floor.is_inside_tree():
 		_floor = get_tree().get_first_node_in_group(WetFloor.GROUP) as WetFloor
 	texture = _frame_of(body)
-	visible = _floor != null and texture != null and not _under_impact(body)
+	var blood := get_tree().get_first_node_in_group(BloodRain.GROUP) as BloodRain
+	if blood and not blood.has_pool():
+		blood = null
+	visible = (_floor != null or blood != null) and texture != null and not _under_impact(body)
 	if not visible:
 		return
 	# 1. 본체 복사
@@ -44,6 +50,16 @@ func sync() -> void:
 	set_instance_shader_parameter(&"top_y", offset.y - h * 0.5 if centered else offset.y)
 	# 2. 바닥 값 (재질은 모든 유닛 반사가 같이 쓴다)
 	var m := material as ShaderMaterial
+	m.set_shader_parameter(&"blood_strength", blood.unit_reflection if blood else 0.0)
+	if blood:
+		m.set_shader_parameter(&"blood_shape", blood.shape_texture())
+		m.set_shader_parameter(&"blood_from", Vector2(BloodRain.SHAPE_FROM))
+		m.set_shader_parameter(&"blood_offset", blood.floor_origin() - blood.global_position)
+	if _floor == null:
+		m.set_shader_parameter(&"puddle_strength", 0.0)
+		m.set_shader_parameter(&"stone_strength", 0.0)
+		m.set_shader_parameter(&"blur", BLOOD_BLUR)
+		return
 	var r := _floor.mask_rect()
 	m.set_shader_parameter(&"mask", _floor.texture)
 	m.set_shader_parameter(&"mask_pos", r.position)

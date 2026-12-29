@@ -68,3 +68,32 @@ func test_seed_repeats_and_seeds_differ():
 	for s in range(8, 20):
 		different = different or _kinds(s) != _kinds(7)
 	assert_true(different)
+
+# --- 날씨 (2026-12-27): 전투 칸마다 의뢰의 날씨 목록에서 하나 ---
+
+func _weathers() -> Array[WeatherData]:
+	return [load("res://weather/clear.tres"), load("res://weather/rain.tres"), load("res://weather/fog.tres")]
+
+func test_battle_cells_get_a_listed_weather():
+	var seen := {}
+	for s in range(1, 21):
+		for n in StageGenerator.new(s).generate(_weathers()):
+			if n.is_battle():
+				assert_true(n.weather in _weathers(), "seed %d %s" % [s, n.cell])
+				seen[n.weather] = true
+			else:
+				assert_null(n.weather)
+	assert_eq(seen.size(), 3, "목록의 날씨가 모두 나온다")
+
+func test_weather_repeats_with_seed():
+	var pick := func(): return StageGenerator.new(7).generate(_weathers()).map(func(n): return n.weather)
+	assert_eq(pick.call(), pick.call())
+
+func test_weather_does_not_change_the_map():
+	for s in range(1, 21):
+		var shape := func(nodes): return nodes.map(func(n): return [n.kind, n.gives_lamp])
+		assert_eq(shape.call(StageGenerator.new(s).generate(_weathers())), shape.call(StageGenerator.new(s).generate()))
+
+func test_no_list_means_no_weather():
+	for n in StageGenerator.new(3).generate():
+		assert_null(n.weather)

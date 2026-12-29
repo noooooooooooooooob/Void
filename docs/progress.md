@@ -1,8 +1,101 @@
 # Project Void 개발 진행 상황
 
-마지막 갱신: 2026-12-26
+마지막 갱신: 2026-12-29
 
 코드 구조 관계도 (Figma): https://www.figma.com/design/tQfd1uNHyAqbmYuwPUHkan — 카드 데이터 흐름 / 데이터 구조 / 전투 런타임, 구현됨·예정 색 구분
+
+## 홍연 궁극기 핏빛 비 연출 (2026-12-28)
+
+- F6 연출 미리보기에서 홍연을 고르고 ★ 를 누르면 나온다 (5.7초). 본인·대상 빼고 흐려지고 어두워짐 → 가슴에 피가 모임 → 멈추고 눈 번쩍 → 하늘로 쏨 → 흑백 정적 → 한 방울씩 투둑, 점점 폭우 → 팔을 휘둘러 내림. 끝나면 옅은 비와 핏물이 남는다. 원래 날씨의 비와 아이콘은 하늘로 쏠 때 걷힌다. [설계](superpowers/specs/2026-12-28-hongyeon-blood-rain-performance-design.md)
+- 그림은 새 동작 `ult` 12장(`Art/characters/hongyeon/ult/`). 핏물은 배경 씬 8개의 `FloorArea` 안에만 깔린다.
+- 다른 캐릭터 궁극기도 쓸 부품: `ultimate_focus.tscn`(흐려지는 시작), `CardPerformance.stay`(연출 뒤에 남길 노드).
+- 규칙 (설계 `docs/superpowers/specs/2026-12-28-hongyeon-blood-rain-rules-design.md`): 혈안(레벨 4)이 되면 상태 줄의 ★ 로 전투에 한 번. 날씨가 핏빛 비로 바뀌어 전투 끝까지 간다. 게이지·지속 턴은 없다 (사용자 결정).
+  - 피를 머금은 비(아군 공격이 HP 피해를 주면 출혈 1)·비에 씻긴 상처(출혈 걸린 적에게 준 피해의 10% 회복)·피비린내(모두 자기 차례에 출혈 1).
+- 핏물 웅덩이 고침: 연출이 끝나는 순간 비와 핏물이 통째로 옆으로 튀던 것(남긴 노드가 자리 맞추기를 두 번 받음), 배경 8개의 `FloorArea` 를 바닥 그림에 맞춰 다시 잡음(받침대·돌무더기·앞쪽 바위와 통은 뺌), 16:9 가 아닌 화면에서 끝이 잘리던 것. 첫 큰 방울은 웅덩이로 남는다.
+- 핏물 웅덩이 다듬음 (2026-12-29): 빨간 가로줄 대신 두께가 있는 고인 피, 배경·유닛이 은은하게 비침(사용자 결정), 잔물결은 핏물 위에만. 반사 세기·넓이는 `blood_rain.tscn` 인스펙터. [설계](superpowers/specs/2026-12-29-blood-pool-quality-design.md)
+- 남은 것: 소리, 날씨 아이콘 그림. 산 신사에서 비가 오던 중에 쓰면 새·단풍잎 같은 맑은 날 부품이 다시 나올 수 있다.
+
+## 연출 미리보기에서 무대 고르기·궁극기 버튼 (2026-12-28)
+
+- F6 연출 미리보기(`Scenes/performances/performance_preview.tscn`)에서 캐릭터·카드·상대·내 칸·상대 칸·배경을 고른다. 고른 둘만 선다. [설계](superpowers/specs/2026-12-28-performance-preview-setup-design.md)
+- 덮치기가 미리보기에서 재생되지 않던 것을 고쳤다 (상대와 같은 행으로 옮겨 가 친다).
+- 궁극기: 유닛 데이터의 `ultimate_performance` 에 연출 씬을 넣으면 왼쪽 상태 줄의 ★ 로 재생한다. 실제 전투에는 궁극기 규칙(`UnitData.ultimate`)이 있는 아군만 ★ 가 보인다.
+
+## 각성 연출, 모여드는 기운을 꼬리 줄기로 (2026-12-28)
+
+- 광기의 문턱과 강화 3종(열린 문턱·피의 문턱·버티는 문턱)이 전용 연출을 쓴다: 핏줄기가 휘어 몸으로 모이다 0.40초에 검붉게 터지고, 불꽃과 번개가 남는다. 그동안 홍연도 붉은 빛으로 물들었다가 천천히 식는다. 전체 2.1초, 동작 그림 없이 이펙트만. [설계](superpowers/specs/2026-12-28-hongyeon-awakening-design.md)
+- 덧난 상처의 주먹, 사혈의 피, 흡혈의 회복 알갱이, 광란의 핏줄기도 앞이 굵고 꼬리가 가는 줄기로 바꿨다.
+- 설정의 "화면 번쩍임"을 끄면 임팩트 프레임(화면이 까맣게 뒤집히는 것)도 안 나온다.
+- F6 연출 미리보기에서 사용 조건이 있는 카드도 바로 볼 수 있다.
+- 이제 홍연 카드는 모두 전용 연출이 있다.
+
+## 광란 연출: 피 꼬챙이 (2026-12-28)
+
+- 광란과 강화 3종(광분·피의 광란·굶주린 광란)이 전용 연출을 쓴다: 심장을 움켜쥐면 피가 뿜어 나와 공중에서 얇은 꼬챙이로 굳고, 내리그으면 적 몸 가운데로 똑바로 날아가 한꺼번에 박힌다(0.8초, 피해 숫자) → 깨짐. 전체 1.32초. [설계](superpowers/specs/2026-12-28-hongyeon-frenzy-spears-design.md)
+- 꼬챙이 수 = 1 + 잃은 HP 10% 단계 (1~10개). 카드를 쓴 순간의 HP 로 정해서 굶주린 광란의 회복에 흔들리지 않는다. 전투 계산은 그대로다.
+
+## 사혈 연출 (2026-12-28)
+
+- 사혈과 강화 3종(피를 쏟다·눈뜨는 피·수혈)이 전용 연출을 쓴다: 고개를 숙이고 힘을 주다 왼손으로 심장을 움켜쥐며 왼쪽 눈을 찡그림. 그 순간 HP 가 깎이고 홍연만 붉게 번쩍인다. 수혈을 받는 아군은 반응하지 않는다.
+
+## 본능의 발톱 연타 연출 (2026-12-28)
+
+- 연출을 시작·가운데·마무리 구간으로 나눠 짜면, 카드가 때리는 횟수만큼 이어 재생하고 타격마다 숫자를 띄우는 기능을 만들었다. [설계](superpowers/specs/2026-12-28-instinct-claws-combo-design.md) · [계획](superpowers/plans/2026-12-28-instinct-claws-combo.md)
+- 적이 중간에 쓰러질 피해여도 정해진 횟수를 끝까지 때리고 마무리에서 쓰러진다. 전투 계산은 그대로다.
+- 본능의 발톱과 강화 3종이 전용 연출 `Scenes/performances/hongyeon/hongyeon_claws.tscn` 을 쓴다: 네발로 웅크려 달려듦 → 오른손·왼손 번갈아 할퀴기 → 뛰어올라 양손으로 내리찢고 네발 착지. 1회 1.3초, 6회 약 2초.
+- 할퀴기 잔상과 눈이 빛난다 (잔상 둘레 빛무리 `Emit_Glow`, 산 신사에서는 화면 번짐까지)
+- 할퀼 때마다 적 몸에 붉은 발톱 자국이 쌓이고 마무리에 한꺼번에 터진다.
+- 그림은 새 동작 `claws` 20장(`Art/characters/hongyeon/claws/`), 원본은 Aseprite `hongyeon_claws` (붉은 잔상은 `smear` 레이어). 이 동작 동안에는 눈이 계속 붉게 빛난다.
+- F6 연출 미리보기에 "혈안" 목록이 생겼다. 레벨 + 1 번 때린다.
+
+## 에너지 쉴드 이펙트 (2026-12-28)
+
+- 쉴드를 얻으면 빛나는 파란 외곽선의 육각 무늬 막이 발밑부터 켜졌다 흩어지고(0.8초), 쉴드가 피해를 막으면 맞은 쪽만 또렷한 막이 비친다(0.25초). 모든 유닛·카드 공통. [설계](superpowers/specs/2026-12-28-energy-shield-effect-design.md)
+- 막이 끝날 때까지 다음 카드·차례 끝내기·적 행동이 기다린다. 길이는 `Scenes/performances/shield_effect.tscn` 인스펙터에서 고친다.
+
+## 홍연 하품 연출: 이불 덮고 낮잠 (2026-12-27)
+
+- 하품과 강화 3종(웅크린 잠·피의 막·잠꼬대)이 전용 연출 `Scenes/performances/hongyeon/hongyeon_yawn.tscn` 을 쓴다: 하품하며 이불을 두름(0.30초에 쉴드 숫자) → 풀썩 엎드려 잠(먼지) → 콧방울이 커지다 터지면 벌떡 일어남 → 2.12초 idle.
+- 잠꼬대도 홍연만 자고, 고른 아군에게는 쉴드 숫자만 뜬다.
+- 그림은 새 동작 `yawn` 16장(`Art/characters/hongyeon/yawn/`, 기본·노말·스페큘러·발광). 원본은 Aseprite `hongyeon_yawn`, 콧방울·Z 는 `fx` 레이어.
+
+## 홍연 카드에 연출 연결 (2026-12-27)
+
+- 본능의 발톱과 강화 3종은 할퀴기 연출(2026-12-28 전용 연출로 바뀜), 핏빛 표식과 강화 3종은 표식 연출을 쓴다. 피 냄새의 이동은 표식 연출이 끝난 뒤에 보인다.
+
+## 홍연 흡혈 연출: 찌르고 확 뽑기 (2026-12-27)
+
+- 흡혈과 강화 3종이 전용 연출을 쓴다: 적 앞으로 순간이동해 손을 찔러 넣고(0.37초) 잠깐 멈췄다가 0.56초에 확 뽑는다. 피해 숫자는 뽑을 때 뜬다.
+- 동작은 네 장이 똑같다. 회복이 있는 흡혈·탐식(`hongyeon_drain.tscn`)만 제자리로 돌아온 뒤 적에게서 빛나는 붉은 알갱이들이 날아 들어온다. 회복이 없는 피 터뜨리기·들끓는 피는 `hongyeon_rip.tscn`.
+- 새 공용 부품: `heal_orbs.tscn`(날아오는 회복 알갱이), `heal_glow.tscn`(회복 빛). 그림은 새 동작 `rip` 8장, 원본은 Aseprite `hongyeon_rip`.
+
+## 덧난 상처: X자 흉터와 피 파티클 (2026-12-27)
+
+- 할퀴기 이펙트를 빌려 쓰던 것을 전용으로 바꿨다: 손을 뻗고 멈춘 동안 대상 몸에 X자 흉터가 달아오르고(`scar_burst.tscn`), 움켜쥐는 순간 터지며 피가 홍연 쪽으로 튄다(`blood_burst.tscn`, Godot 파티클이라 매번 다르게 튐). 강화 3종도 같다.
+- 주먹에도 이펙트가 있다(`hongyeon/fist_clench.tscn`): 붉은 기운이 빨려 들다가 쥐는 순간 번쩍인다. 이 연출에서는 공통 피격 이펙트(흰 고리·불똥)를 끈다(`CardPerformance.no_hit_effect`).
+- 터지는 순간 X자와 주먹이 반짝인다(`glint_burst.tscn`: 붉은 빛무리 + 십자별). 그림의 밝은 픽셀은 HDR 로 올려 산 신사에서는 빛이 번진다(다른 배경에는 빛 번짐이 없음).
+- 피의 양·속도·방향은 `blood_burst.tscn` 의 Jets·Drops 인스펙터에서 고친다. 번지는 상처도 이펙트는 고른 대상에만 나온다.
+
+## 연출 폴더 정리 (2026-12-27)
+
+- 유닛 전용 카드 연출 씬을 유닛 폴더로 옮겼다: `Scenes/performances/hongyeon/`(4개), `Scenes/performances/bram_welburn/`(돌주먹). 연기·번짐·적중 같은 공용 부품은 `Scenes/performances/` 바로 아래 그대로.
+
+## 홍연 덧난 상처 연출 (2026-12-27)
+
+- 덧난 상처와 강화 3종(곪은 상처·번지는 상처·딱지)이 전용 연출 `Scenes/performances/hongyeon/hongyeon_wound.tscn` 을 쓴다. 표식처럼 뒤로 돌아 손을 펴 뻗고 멈춤 → 0.54초 움켜쥐며 타격·결과 → 주먹을 당김 → 1.17초 idle.
+- 피 이펙트는 위 "X자 흉터와 피 파티클"로 바꿨다. 번지는 상처도 맞는 반응은 고른 대상에만 나온다.
+- 그림은 64px 원본을 2배로 키운 8장(`Art/characters/hongyeon/wound/`, 기본·노말·스페큘러·발광). 원본은 Aseprite `hongyeon_wound`.
+
+## 카드에 결과값 보이기 (2026-12-27)
+
+- 카드 숫자가 실제로 들어갈 값이다: 주는·받는 피해 %, 피 터뜨리기, 대신 맞기, 얻는 방어도 %, 받는 회복 % 까지. 원거리·덮치기 카드는 대상에 올리면 그 대상 기준으로 바뀐다. 적 예고 카드도 같다. 치명과 적의 방어도는 넣지 않는다. [설계](superpowers/specs/2026-12-27-card-result-number-design.md)
+- 남은 것: 딱지는 앞 효과의 결과로 정해져서 숫자가 안 보인다. 덮치기 이동으로 켜지는 야행(+20%)은 미리 못 넣는다.
+
+## 전투 날씨 (2026-12-27)
+
+- 전투마다 의뢰의 날씨 목록에서 하나가 뽑혀 모든 유닛에게 실제 효과를 준다: 비(공격력 −10%)·안개(얻는 방어도 −20%)·강풍(이동력 −1)·폭염(받는 회복 −20%)·맑음(없음). 숫자는 시험값. [설계](superpowers/specs/2026-12-27-battle-weather-design.md)
+- 게시판·공허 지도·전투 화면에 날씨가 보인다. 산 신사의 비는 이제 비를 뽑은 전투에서만 온다.
+- 전투 중에 날씨를 바꾸는 `Battle.set_weather()` 까지 있다. 다음: 날씨 아이콘 그림, 다른 배경의 비와 안개·강풍·폭염 연출.
 
 ## 홍연 할퀴기 새 그림 (2026-12-26)
 
@@ -11,7 +104,7 @@
 
 ## 홍연 날아차기 연출 (2026-12-26)
 
-- 덮치기와 강화 3종(몰아세우기·달려들기·무리 사냥)이 전용 연출 `Scenes/performances/hongyeon_flykick.tscn` 을 쓴다. 웅크려 멈춤 → 뜬 채로 대상 앞에 순간이동 → 0.43초 타격 → 0.63초에 바로 제자리로 돌아와 착지 → 1.00초 idle (그림 11장 중 공중 2장은 안 씀).
+- 덮치기와 강화 3종(몰아세우기·달려들기·무리 사냥)이 전용 연출 `Scenes/performances/hongyeon/hongyeon_flykick.tscn` 을 쓴다. 웅크려 멈춤 → 뜬 채로 대상 앞에 순간이동 → 0.43초 타격 → 0.63초에 바로 제자리로 돌아와 착지 → 1.00초 idle (그림 11장 중 공중 2장은 안 씀).
 - 홍연의 기본 공격 연출(`UnitData.attack_performance`)도 이것으로 바꿨다. 전용 연출이 없는 공격 카드(타격 등)에 나온다. 예전 공격 연출 `hongyeon_attack.tscn` 은 지웠다.
 - 그림은 64px 원본을 2배로 키운 11장(`Art/characters/hongyeon/flykick/`, 기본·노말·스페큘러·발광). 원본은 Aseprite `hongyeon_flykick`. 주먹(`hongyeon_punch`)은 그림만 있고 아직 게임에 없다.
 
@@ -97,12 +190,12 @@
 | 깊이 안개 — 신사 정원·산 신사 (2026-12-23) | 먼 바닥·난간·도리이에 공기 색을 살짝 섞어 유닛이 앞으로 떨어져 보임. 뎁스맵으로 거리를 정하고, 산 신사는 석등을 발밑 바닥 거리로 물리고 바닥이 안쪽으로 갈수록 더 멀어지게 함. 배경만 0.25, 유닛엔 안 검 — 사용자 결정 | `Scripts/backgrounds/battle_mood.gd`, `Scenes/backgrounds/parts/depth_fog.gdshader`, 설계 `docs/superpowers/specs/2026-12-23-depth-fog-design.md` |
 | 번개 — 산 신사, 화면 번쩍임 설정 (2026-12-23) | 비가 올 때만 20~40초마다 침, 세기 0.3 — 사용자 결정. 설정 창 "화면 번쩍임" 으로 끌 수 있음. 언어를 바꾸면 설정 창 언어 줄이 어긋나던 것도 고침. 천둥소리는 아직 | `Scripts/backgrounds/lightning.gd`, `Scripts/settings/game_settings.gd`, 설계 `docs/superpowers/specs/2026-12-23-lightning-design.md` |
 | 공중 입자 — 신사 정원·산 신사 (2026-12-23) | 낮엔 단풍잎, 밤엔 하얀 반딧불 (해 질 녘에 서서히 바뀜). 양은 둘 다 0.4 — 사용자 결정. 산 신사는 단풍잎만, 비가 오면 줄어듦. 인스펙터에서 양·색·시각 조절 | `Scripts/backgrounds/air_particles.gd`, `Scenes/backgrounds/parts/falling_leaves.tscn`·`fireflies.tscn`, 설계 `docs/superpowers/specs/2026-12-23-air-particles-design.md` |
-| 비 부품 — 산 신사 (2026-12-22, 사용자 확인 대기) | `Rain` 노드 인스펙터에서 세기(`amount`, 기본 0 = 비 없음, 산 신사 0.3). 비는 의뢰마다 `RequestData.rain` 으로 정함(산 신사 의뢰 0.3, 나머지 맑음)·비 색·흐린 정도·흐린 색 조절. 빗줄기 두 겹·튀는 물방울·웅덩이 물결, 바닥이 젖고 하늘이 흐려짐. 센 비(0.6~)의 밤에 격자선이 어두운 문제 남음 | `Scenes/backgrounds/parts/rain.tscn`, `Scripts/backgrounds/rain.gd`, 설계 `docs/superpowers/specs/2026-12-22-rain-design.md` |
+| 비 부품 — 산 신사 (2026-12-22, 사용자 확인 대기) | `Rain` 노드 인스펙터에서 세기(`amount`, 기본 0 = 비 없음, 산 신사 0.3). 비는 그 전투의 날씨가 정함(`WeatherData.rain`, 2026-12-27)·비 색·흐린 정도·흐린 색 조절. 빗줄기 두 겹·튀는 물방울·웅덩이 물결, 바닥이 젖고 하늘이 흐려짐. 센 비(0.6~)의 밤에 격자선이 어두운 문제 남음 | `Scenes/backgrounds/parts/rain.tscn`, `Scripts/backgrounds/rain.gd`, 설계 `docs/superpowers/specs/2026-12-22-rain-design.md` |
 | 젖은 바닥 반사 — 산 신사 (2026-12-22, 사용자 확인 대기) | 웅덩이 3개에 배경(석등·하늘·나무)이 실시간으로 비침. 거울처럼 또렷하지 않게 조금 번짐(`WetFloor.blur` 3, 사용자 결정). 돌바닥과 유닛은 `WetFloor.wetness`(젖음)만큼 비침 — 산 신사는 평소 0.35 로 살짝(사용자 결정), 비를 넣을 때 1 로 올림. 유닛 반사는 공격·피격 동작과 카드 연출도 따라 함. 산 신사 격자는 웅덩이와 안 겹쳐서 유닛은 돌바닥에만 비침 | `Scenes/backgrounds/parts/wet_floor.tscn`·`unit_reflection.tscn`, `Scripts/backgrounds/`, 설계 `docs/superpowers/specs/2026-12-22-wet-floor-reflection-design.md` |
 | 배경 흔들림 시험 후 뺌 — 산 신사 (2026-12-22) | 마스크(깃발·잎·웅덩이) + 셰이더로 640×360 칸 단위 정수 칸만 가로로 옮겨 봤으나, 줄 단위로 미는 방식이라 천은 찢어지듯·잎은 떨리듯·웅덩이는 깨지듯 보여 전부 뺌 (사용자 결정). 움직임은 나중에 손그림 애니메이션으로. 기록: 설계 `docs/superpowers/specs/2026-12-22-background-sway-design.md` | — |
 | 배경 노멀맵 시험 — 산 신사 테라스 (2026-12-22) | Gemini(나노바나나 3)로 테라스 그림의 노멀맵을 만들어(2688×1512) 640×360 으로 줄이고 원본 알파로 자름. 위치 어긋남 0px, 오른쪽 아래 Gemini 워터마크 자리는 원본 밝기에서 노멀을 계산해 다시 그림. Terrace 텍스처를 `CanvasTexture`(diffuse + normal, Nearest)로, 석등 두 곳에 `lantern_light.tscn`(높이 100·범위 3) 추가. 석등 빛이 뒤 하늘·구름을 밝히지 않게 Sky·Clouds 의 light_mask 0 (봉우리는 원래 0). 발광: 석등 불창 색(#fff0c4·#ffffff·#e2b875·#f6c772)만 뽑은 `_e.png` 를 Terrace 자식 `Emission`(UNSHADED, self_modulate 1.5 — 1 이면 석등 빛 받은 것보다 오히려 어두워지고 2 면 창 모양이 번져 뭉개짐)으로 겹침 | `Art/backgrounds/battle/mountain_shrine/mountain_shrine_4_terrace_n.png`, `Scenes/backgrounds/mountain_shrine.tscn` |
 | 배경 픽셀화·유닛 폴더 정리 (2026-12-22) | 산 신사 배경 5층을 640×360 픽셀 그림으로(테라스·봉우리는 신사 정원 그림과 같아 그대로, 하늘·구름·공허 테두리는 줄이고 색 줄임), Nearest. 산 신사·신사 정원 빛줄기 뺌. 산 신사 격자판 수평·좌우 대칭. 적 행동 예고 아이콘이 배경 어둠을 안 받게(UNSHADED). 유닛 데이터를 유닛마다 폴더로(`entities/units/<이름>/`, `enemies/<배경>/<이름>/`), 적 그림 가져오기도 같은 모양으로 만듦 | `Art/backgrounds/battle/mountain_shrine/`, `Scenes/backgrounds/mountain_shrine.tscn`, `Scenes/ui/battle_screen/unit_token.tscn`, `entities/units/`, `addons/card_importer/enemy_frames_builder.gd` |
-| 홍연 할퀴기 동작 + 노말·발광 맵 (2026-12-13) | Aseprite `hongyeon_harqui` 에 기존 공격과 같은 맵 레이어(`Normal`·`Emission{Hair,Tie,Cuffs,Gold}`·`Maps{Specular,AO,PartMask}`)를 만들고, 스미어용 `Emit_Smear`·`SmearMask` 를 더함(스미어 노말은 평평하게). 스미어는 스미어에만 쓰인 색(#f9c5c8·#fdfcfb)으로 가르고 바깥선에 둘러싸인 허벅지는 몸으로 남김, 팔 든 장은 가장 큰 머리색 덩어리를 머리로. Godot: `harqui` 태그(2~8장) 7장을 그림·노말·스페큘러 시트 + `CanvasTexture` 로 `hongyeon_frames` 의 `harqui` 애니메이션(10fps, 장 길이 0.9·0.9·1.1·0.5·0.5·0.6·0.9, 반복 없음)에. 연출 `Scenes/performances/hongyeon_harqui.tscn`(공격 연출 바탕: 웅크린 장에서 멈춤 + 눈빛 0.18초, 0.44초 순간이동 + 대상 발밑 할퀴기 적중 이펙트, 0.49초 타격, 1.05초 복귀)을 할퀴기 카드와 강화 3종에 연결. 맵 스크립트는 Aseprite 폴더 `hongyeon/attack/backup/gen_harqui_maps.py`·`build_harqui.lua`. `test_hongyeon_mark.gd` 2개 실패는 이전부터(표식 연출 씬이 테스트와 다름) | `Art/characters/hongyeon/harqui/`, `entities/units/hongyeon_frames.tres`, `Scenes/performances/hongyeon_harqui.tscn`, `cards/data/홍연/할퀴기.tres`, `tests/data/test_hongyeon_lit_frames.gd`, `tests/performances/test_hongyeon_harqui.gd` |
+| 홍연 할퀴기 동작 + 노말·발광 맵 (2026-12-13) | Aseprite `hongyeon_harqui` 에 기존 공격과 같은 맵 레이어(`Normal`·`Emission{Hair,Tie,Cuffs,Gold}`·`Maps{Specular,AO,PartMask}`)를 만들고, 스미어용 `Emit_Smear`·`SmearMask` 를 더함(스미어 노말은 평평하게). 스미어는 스미어에만 쓰인 색(#f9c5c8·#fdfcfb)으로 가르고 바깥선에 둘러싸인 허벅지는 몸으로 남김, 팔 든 장은 가장 큰 머리색 덩어리를 머리로. Godot: `harqui` 태그(2~8장) 7장을 그림·노말·스페큘러 시트 + `CanvasTexture` 로 `hongyeon_frames` 의 `harqui` 애니메이션(10fps, 장 길이 0.9·0.9·1.1·0.5·0.5·0.6·0.9, 반복 없음)에. 연출 `Scenes/performances/hongyeon/hongyeon_harqui.tscn`(공격 연출 바탕: 웅크린 장에서 멈춤 + 눈빛 0.18초, 0.44초 순간이동 + 대상 발밑 할퀴기 적중 이펙트, 0.49초 타격, 1.05초 복귀)을 할퀴기 카드와 강화 3종에 연결. 맵 스크립트는 Aseprite 폴더 `hongyeon/attack/backup/gen_harqui_maps.py`·`build_harqui.lua`. `test_hongyeon_mark.gd` 2개 실패는 이전부터(표식 연출 씬이 테스트와 다름) | `Art/characters/hongyeon/harqui/`, `entities/units/hongyeon_frames.tres`, `Scenes/performances/hongyeon/hongyeon_harqui.tscn`, `cards/data/홍연/할퀴기.tres`, `tests/data/test_hongyeon_lit_frames.gd`, `tests/performances/test_hongyeon_harqui.gd` |
 | 할퀴기 적중 이펙트 (2026-12-13) | PXF 에서 만든 **대상 자리** 이펙트(홍연 모션 궤적이 아니라 맞는 적 위치에 뜸): 혈조 색 발톱 3줄이 적 왼쪽 무릎 높이에서 발목을 얕은 U자로 스치고 오른쪽 위로 찢어 올라가며, 줄 간격이 6px → 20px 로 벌어짐. 섬광·불똥 없음. 256×128 11장 40fps(0.275초), 원점 = 대상 발밑 가운데. `SmokePuff` 라 연출 씬에 놓고 `puff` 키. 홍연 할퀴기 연출에서 씀 | `Scenes/performances/claw_hit.tscn`, `Art/vfx/claw_hit.png`, PXF 그래프 `Art_src/vfx/claw_hit.pxf.json` |
 |---|---|---|
 | 탑다운 사무소 (2026-12-15) | 왼쪽 메뉴 대신 위에서 본 방을 걸어 다니며 물건을 써서 패널을 연다. 시험판(옆으로 걷기 포함)은 버리고 정식 코드로 새로 만듦. 방·가구 그림과 4방향 걷기 그림은 아직 (색 상자·콩 뛰기) | `Scenes/ui/office_screen/office_room.tscn`, `Scripts/ui/office_room.gd`·`office_prop.gd`·`office_floor.gd` |
@@ -160,7 +253,7 @@
 | 전투 격자판 (2026-11-10) | 편마다 5×5 칸 판(`battle_board.tscn`)을 배경 씬에 아군용·적용으로 하나씩 넣고 칸 위치·크기·모양을 에디터에서 꾸민다. 전투가 시작되면 맞닿는 쪽 열·가운데 행부터 전투 크기만큼만 켜고 나머지는 숨김. 판이 없는 배경은 기존 정사각형 격자. 2026-11-11: 칸을 원근 사각형으로. 보드 네 모서리(`corners`)를 바닥에 맞추면 25칸이 자동으로 나뉘고, 필요한 칸만 꼭짓점(`custom_corners`)을 직접 조정. 색·표시·클릭 판정이 칸 모양을 따름. 에디터 2D 화면에서 핸들로 드래그 | `Scenes/ui/battle_screen/battle_board.tscn`, `Scripts/ui/battle_board.gd`, `Scripts/ui/grid_cell.gd`, `Scripts/ui/board_shape.gd`, `addons/board_shape_editor/`, 설계 `docs/superpowers/specs/2026-11-11-board-cell-shape-design.md` |
 | 전투 격자판 늘리기·넓은 배경 (2026-11-25) | 격자판 인스펙터 **판 늘리기**: `row_stretch`(세로)·`col_stretch`(가로) 칸을 끌면 판이 가운데 기준으로 바로 늘었다 줄었다 함 — 화면을 늘리는 게 아니라 원근 평면에서 판이 덮는 바닥을 넓혀서 원근·가운데 점 유지, Ctrl+Z 됨, 아군·적 같은 값이면 대칭 유지 (`BoardShape.stretch`). 뒤 줄 캐릭터가 앞 줄에 가리던 문제(줄 간격 약 60px vs 홍연 256px)로 산중 신사 판을 세로 1.5배. 캐릭터 크기는 그대로(사용자 결정: 작아지면 안 됨), 원근 크기·연출 줌은 나중에. 배경을 넓은 판(같은 픽셀 크기, 더 멀리서 본 구도)으로 교체: `Art/backgrounds/` 5장 같은 이름으로 교체 + `mountain_shrine_terrace.png`(전투 배경)·`amethyst_mine_forge.png` 새로. 같은 날 폴더 나눔: 전투 배경 `Art/backgrounds/battle/` 7장(`golden_vortex_void` → `void_mirror_expanse`, `misty_castle_garden` → `lilac_castle_courtyard`), 화면 배경 `Art/backgrounds/screens/` 4장(`title`·`title_void`·`office`·`office_void`) | `Scripts/ui/battle_board.gd`, `Scripts/ui/board_shape.gd`, `Scenes/backgrounds/mountain_shrine.tscn`, `Art/backgrounds/` |
 | 전투 스프라이트 (2026-11-13) | 유닛마다 `UnitData.battle_frames`(SpriteFrames)를 두고 유닛 박스의 `Sprite`(AnimatedSprite2D)가 `idle` 을 반복. 카드를 쓰면 `CardData.animation` 이름의 동작을 한 번 재생하고 idle 로 돌아옴(강화본은 칸이 비면 원래 카드 이름). 지금은 브람만, 동작마다 그림 1장(placeholder): punch·uppercut·guard·victory_pose. 묶음이 없는 유닛은 색 박스 그대로 | `entities/units/bram_frames.tres`, `Art/characters/bram_welburn/bram_*.png`, `Scripts/ui/unit_token.gd` |
-| 카드 연출 (2026-11-14) | 카드마다 연출 씬(`CardData.performance`, 루트 `CardPerformance`)의 AnimationPlayer `perform` 타임라인으로 이동·동작·이펙트를 정하고, Call Method 키 `move(x, y, 시간)`(대상 칸 기준)·`hit()`(맞는 반응, 여러 번)·`show_results()`(결과 한 번에)·`zoom(세기, 시간)` 을 찍는다. 연출 끝나면 자동 복귀. 계산은 즉시, 화면은 `PerformanceRecorder`→`PerformanceQueue` 로 단계별 재생하고 연출 중엔 입력·적 행동·결과 창 대기. hit 반응: 캐릭터 그림·화면·캐릭터 UI 랜덤 흔들림, 피격 이펙트, 효과음(음높이 무작위), 히트스톱, 번쩍임, 넉백. 결과: 숫자는 부호 없이 색으로 구분(피해 빨강·회복 초록·방어도 파랑)하고 매번 조금씩 다른 방향으로 떠오름, 피해 클수록·치명타면 큰 숫자, 처치·치명 때 추가 흔들림. 공통값은 BattleScreen, 카드별 변경은 연출 씬 루트. 시험: 브람 돌주먹. HP 바 잔상은 HP 바가 생긴 뒤 | `Scripts/performances/`, `Scripts/ui/performance_queue.gd`, `Scripts/ui/shaker.gd`, `Scenes/performances/bram_stone_fist.tscn`, 설계 `docs/superpowers/specs/2026-11-14-card-performance-design.md` |
+| 카드 연출 (2026-11-14) | 카드마다 연출 씬(`CardData.performance`, 루트 `CardPerformance`)의 AnimationPlayer `perform` 타임라인으로 이동·동작·이펙트를 정하고, Call Method 키 `move(x, y, 시간)`(대상 칸 기준)·`hit()`(맞는 반응, 여러 번)·`show_results()`(결과 한 번에)·`zoom(세기, 시간)` 을 찍는다. 연출 끝나면 자동 복귀. 계산은 즉시, 화면은 `PerformanceRecorder`→`PerformanceQueue` 로 단계별 재생하고 연출 중엔 입력·적 행동·결과 창 대기. hit 반응: 캐릭터 그림·화면·캐릭터 UI 랜덤 흔들림, 피격 이펙트, 효과음(음높이 무작위), 히트스톱, 번쩍임, 넉백. 결과: 숫자는 부호 없이 색으로 구분(피해 빨강·회복 초록·방어도 파랑)하고 매번 조금씩 다른 방향으로 떠오름, 피해 클수록·치명타면 큰 숫자, 처치·치명 때 추가 흔들림. 공통값은 BattleScreen, 카드별 변경은 연출 씬 루트. 시험: 브람 돌주먹. HP 바 잔상은 HP 바가 생긴 뒤 | `Scripts/performances/`, `Scripts/ui/performance_queue.gd`, `Scripts/ui/shaker.gd`, `Scenes/performances/bram_welburn/bram_stone_fist.tscn`, 설계 `docs/superpowers/specs/2026-11-14-card-performance-design.md` |
 | 연출 타임라인 (2026-11-19) | 연출 씬을 **에디터 ▶ 로 그대로 미리 보며** 유니티 Timeline 처럼 짠다. 씬은 **게임 화면 크기**로 짠다(좌표 1 = 화면 1px, Actor·대상 미리보기 그림에 유닛 그림 배율 0.2 를 직접 넣음 → Camera 사각형 = 실제 전투 화면 범위). 규약 노드: `Home`(행위자 자리)·`Target`(대상 자리, 자식 미리보기 그림은 실행 때 숨김)·`Actor`·`Camera`(Camera2D, enabled 끔)·`AnimationPlayer`(`perform`). 동작 전환은 속성 트랙 `Actor:animation`, 이동·카메라는 Bezier 트랙(`Actor:position`, `Camera:position`·`zoom`·회전), 효과음은 Audio Playback 트랙, 이펙트는 속성 트랙. `move()` 키는 없앰 — 전투 화면 반응(`hit`·`show_results`·`zoom`)만 Call Method 키. 실행 땐 Home→행위자 그림, Target→대상 그림 자리로 맞추고(`PerformanceSpace`, Home→Target 직선에서 벗어난 높이는 그대로). 2026-11-21 **가까운 쪽 기준**: Target 쪽 1/3 에 찍은 위치는 실제 대상에서 같은 픽셀(대상 앞 50px → 어느 칸이든 대상 앞 50px), Home 쪽 1/3 은 실제 행위자에서 같은 픽셀, 가운데 1/3 만 섞어 이음. 브람 돌주먹은 이동을 **순간이동**(`Actor:position` 값 트랙 Discrete: 0초 Home → 0.15초 대상 앞 50px → 0.6초 Home)으로, 끝나면 `return_time` 동안 Home 으로 복귀. 카메라는 전투 화면의 월드 묶음(`%World` 배경·격자, `%WorldFront` 연출·숫자)만 움직이고 UI 는 고정, 끝나면 원위치. **연출 미리보기**: `Scenes/performances/performance_preview.tscn` 에서 F6 → 카드·대상 고르고(행위자는 카드 주인으로 자동, 2026-11-21) ▶ 재생·반복·속도(0.25~1×), 피격 반응·숫자·카메라까지 실제 전투와 같음 (인스펙터 `card` 로 기본 카드). 에디터 ▶ 에서는 hit·결과·줌 펀치 반응은 안 보임 → 미리보기 씬에서 | `Scripts/performances/` (`card_performance.gd`, `performance_space.gd`, `camera_math.gd`, `performance_preview.gd`), `Scripts/ui/performance_queue.gd`, `Scripts/ui/battle_screen.gd`, `Scenes/performances/`, 설계 `docs/superpowers/specs/2026-11-19-performance-timeline-design.md` |
 | 연출 화면 창 (2026-11-19) | 에디터 플러그인 `addons/performance_stage_view` (프로젝트 설정에서 켜짐). 연출 씬(루트 `CardPerformance`)을 열면 하단 **"연출 화면"** 탭에 시험 전투의 배경·격자판·아군·**적 하나**가 깔리고, 애니메이션 패널 막대를 끌거나 ▶ 하면 **그 프레임을 실제 전투 화면처럼**(실제 칸 거리로 늘린 위치·카메라 구도) 보여 줌. 위 줄에서 행위자 고르기(기본 = 이 연출 카드의 주인). 2026-11-21: 위 줄 **배경** 목록(`Scenes/backgrounds/` 의 씬, 고른 배경은 에디터를 다시 켜도 기억 — 칸 크기·자리는 계속 시험 전투)과, 유닛은 **행위자 하나 + 적 하나**, 격자 칸도 **그 둘이 선 칸 하나씩**만 보이게. 행위자 목록은 없앰(연출 카드 주인으로 자동). **적 목록**(`entities/units/` 아래 유닛 전부, 기본 = 시험 전투 첫 적, 기억함. **내 칸·적 칸** 목록으로 서는 칸을 고름(기본 = 시험 전투 자리, 기억함). 아군 캐릭터 — `battles/` 전투들의 적으로 나온 적 없는 유닛 — 를 고르면 좌우 반전). 유닛은 그림만, 그림 묶음 없는 유닛만 편 색 박스로 (설계 `docs/superpowers/specs/2026-11-21-stage-view-background-pick-design.md`). 배치·카메라 식은 게임과 공용(`PerformanceSpace.root_scale/root_position/map_point`, `CameraMath.world_xform`). 피격 반응·숫자·UI 는 없음 → F6 미리보기. 주의: 막대를 옮긴 채 씬을 저장하면 그 상태가 씬에 남음(게임은 0초 키로 시작하므로 영향 없음) | `addons/performance_stage_view/`, 설계 `docs/superpowers/specs/2026-11-19-performance-stage-view-design.md` |
 | 피격 반응 미리보기·슬로우모션 (2026-11-21) | 게임: hit 키 때 대상 그림 묶음에 **`hit` 애니메이션**이 있으면 한 번 재생 → idle (지금은 어느 유닛에도 없음, 반복 없이 넣으면 됨). **히트스톱은 정지 대신 슬로우모션**: `hitstop_speed`(기본 0.2배속) × `hitstop_time`(기본 0.15초), 카드별 값은 연출 씬 루트 — **피격 반응 값 전부 카드별로 바꿀 수 있음**(수치 -1·색 알파 0 = 공통값). 결과 강조도 슬로우모션: 쓰러뜨림 = 흔들림·슬로우 시간 × `kill_boost`(1.8), 치명타 = 흔들림 × `crit_shake_boost`(1.3)·슬로우 시간 × `crit_hitstop_boost`(1.3), 기준값은 카드별 값 우선. 연출 화면 탭: 막대 끌기·▶ 모두 적의 번쩍임·넉백·흔들림·hit 애니메이션, ▶ 재생 중 hit 키를 지나면 효과음·화면 흔들림·슬로우모션, 위 줄 **치명타** 체크를 켜면 ▶ 중 결과 키 때 치명타 강조(화면 흔들림·슬로우모션)도(연출 씬 AnimationPlayer 배속을 잠깐 바꿈 — 저장 직전·창 숨김 때 되돌림). 피격 이펙트는 연출 씬 안에 노드+트랙으로 직접 짬(Target 기준 자리) | `Scripts/ui/battle_screen.gd`(`_hitstop`), `Scripts/ui/unit_token.gd`(`play_hit`), `Scripts/performances/card_performance.gd`(`set_speed`, `hitstop_speed`), `addons/performance_stage_view/`, 설계 `docs/superpowers/specs/2026-11-21-hit-reaction-preview-design.md` |
@@ -300,6 +393,7 @@ Figma `Project Void UI Wireframes` › **v6 · 연보라 사이드 패널** 기�
 - **배경 640×360 · 캐릭터 한 칸 64×64 고정** (2026-12-18 결정, 신사 정원에 적용). 홍연의 현재 그림과 조명용 맵은 기준으로 보존한다. 나머지 배경·캐릭터와 128px 기준 이펙트의 전환, 연출 씬의 오프셋과 정수 배율(1080p 3배·1440p 4배·4K 6배) 점검이 남아 있다.
 - **전투 배경 꾸미기 다음 단계** (2026-12-22, 유튜브 분석): 웅덩이 반사는 끝냄. 비·번개도 끝냄. 신사 정원·산 신사 공중 입자도 끝냄. 두 신사의 깊이 안개도 끝냄. 신사 정원은 산 신사로 합침. 산 신사 석등 그림자·빗소리·천둥소리도 끝냄, 앞 전경은 해 보고 뺌. 추천 순서 = 나머지 6개 배경에 시간대·후처리·입자·깊이 안개 → 상태별 배경 교체. 자세한 내용·색 값·작업 방법은 `docs/notes/2026-12-22-background-polish-ideas.md`
 - 탑다운 사무소·큰 칸 지도 다음 단계 (2026-12-15): 방·가구·칸 그림, 주인공 4방향 걷기 그림, 결정·잠식 상태 아이콘, 밸런스(결정 하나만 정화해도 이득이 되는지), 휴식에서 카드 강화, 엘리트·수호자 전용 적
+- **의뢰 진행 방식 검토** (2026-12-28, 제안만 해 둠 — 정한 것 없음): 지금은 핵으로 직행하는 게 가장 좋은 플레이 (봇 40판씩, 의뢰 8개 모두 100% 성공). 핵만 세게 하면 지금 지도 그대로도 정화할수록 유리해진다. 추천 = 산 신사 의뢰 하나를 먼저 완성형으로 (일반·엘리트·수호자·핵 전투를 따로). 자세히: `docs/notes/2026-12-28-request-flow-review.md`
 - 소비 아이템 다음 단계: 스탯 버프 아이템, 의뢰 밖(사무소) 인벤토리, 아이템 그림·전용 연출
 - 상점 다음 단계: 장비 강화, 이벤트에서 얻는 공허 조각, 상점 그림·연출.
 

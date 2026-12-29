@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://fqam2o8yl3m3"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_0mgkg"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_ilou8"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_87ik7"]
+
+[resource]
+script = ExtResource("2_ilou8")
+id = "weather_fog"
+name_loc = Dictionary[String, String]({
+"en": "Fog",
+"ko": "안개"
+})
+description_loc = Dictionary[String, String]({
+"en": "All units: Block gained −20%",
+"ko": "모든 유닛 얻는 방어도 −20%"
+})
+tag = 2
+uses_stacks = false
+block_gained_percent = -20.0
+hidden = true

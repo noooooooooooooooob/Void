@@ -83,10 +83,10 @@ func is_active() -> bool:
 
 
 ## 새 의뢰를 시작한다: 지도를 새로 만들고 파티를 가득 찬 체력으로 새로 만든다.
-## seed_value: 0 이면 매번 다른 지도
-func start_run(seed_value: int = 0) -> void:
+## seed_value: 0 이면 매번 다른 지도. weathers: 전투 칸에 나올 수 있는 날씨 (비면 없음)
+func start_run(seed_value: int = 0, weathers: Array[WeatherData] = []) -> void:
 	expedition = null
-	progress = StageProgress.new(StageGenerator.new(seed_value).generate(), EXPLORE.start_lamp)
+	progress = StageProgress.new(StageGenerator.new(seed_value).generate(weathers), EXPLORE.start_lamp)
 	current_request = null
 	party.clear()
 	inventory = Inventory.new()
@@ -98,7 +98,10 @@ func start_run(seed_value: int = 0) -> void:
 
 ## 의뢰 게시판의 "의뢰 수락": 그 의뢰를 기억하고 새 의뢰를 시작한 뒤 스테이지 지도로 (2026-11-24)
 func start_request(request: RequestData, seed_value: int = 0) -> void:
-	start_run(seed_value)
+	var weathers: Array[WeatherData] = []
+	if request:
+		weathers = request.weathers
+	start_run(seed_value, weathers)
 	current_request = request
 	if request and request.code == FirstFloor.CODE:
 		expedition = FirstFloor.new()
@@ -276,9 +279,9 @@ func battle_background(data: BattleData) -> PackedScene:
 	return data.background if data else null
 
 
-## 전투에 내릴 비의 세기 (0~1). 의뢰가 없으면 -1 = 배경 씬에 저장된 값 그대로
-func battle_rain() -> float:
-	return current_request.rain if current_request else -1.0
+## 지금 들어가 있는 전투 칸의 날씨. 전투 중이 아니거나 날씨가 없는 의뢰면 null
+func battle_weather() -> WeatherData:
+	return progress.entering.weather if in_battle() else null
 
 
 ## 전투에 나갈 파티: 살아 있는 파티원만 (HP 0 이면 남은 전투에서 빠진다)

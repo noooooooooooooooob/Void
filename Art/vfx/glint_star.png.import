@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bafc7ppxpexth"
-path="res://.godot/imported/chunggyuk.png-d9de4bccaff7c848d7d7e1848f6ecea3.ctex"
+uid="uid://dx40rd0l78yya"
+path="res://.godot/imported/glint_star.png-e13fc6b7679dfd366fe8a1a536ed2cd8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scenes/performances/chunggyuk.png"
-dest_files=["res://.godot/imported/chunggyuk.png-d9de4bccaff7c848d7d7e1848f6ecea3.ctex"]
+source_file="res://Art/vfx/glint_star.png"
+dest_files=["res://.godot/imported/glint_star.png-e13fc6b7679dfd366fe8a1a536ed2cd8.ctex"]
 
 [params]
 

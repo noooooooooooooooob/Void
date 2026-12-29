@@ -1,0 +1,471 @@
+[gd_scene format=3 uid="uid://wbt23eoxdftj"]
+
+[ext_resource type="Script" uid="uid://b60ttgo8hxj7t" path="res://Scripts/performances/card_performance.gd" id="1_g11t2"]
+[ext_resource type="PackedScene" uid="uid://dnx00e1bacyfj" path="res://Scenes/performances/smoke_puff.tscn" id="2_e54ot"]
+[ext_resource type="Texture2D" uid="uid://cuh46q166wrwo" path="res://Art/characters/hongyeon/idle/hongyeon_idle_canvas.tres" id="5_jeymj"]
+[ext_resource type="Shader" uid="uid://c6vpngvbkq283" path="res://Scripts/performances/hdr_glow.gdshader" id="6_gcm28"]
+[ext_resource type="SpriteFrames" uid="uid://clsjvjhaikvkc" path="res://entities/units/hongyeon/hongyeon_frames.tres" id="6_vr851"]
+[ext_resource type="PackedScene" uid="uid://bxh1u5ux775ra" path="res://Scenes/ui/battle_screen/emission_overlay.tscn" id="7_gftiv"]
+[ext_resource type="PackedScene" uid="uid://dvi6gn50js0fm" path="res://Scenes/performances/smear.tscn" id="9_6l5c2"]
+[ext_resource type="PackedScene" uid="uid://b8gmsjvyjttal" path="res://Scenes/performances/afterimage.tscn" id="11_kxm1x"]
+[ext_resource type="PackedScene" uid="uid://c0bs60prf3nl" path="res://Scenes/performances/eye_glare.tscn" id="13_ojq8y"]
+[ext_resource type="PackedScene" uid="uid://bgu81708k7bjk" path="res://Scenes/performances/claw_mark.tscn" id="15_is5ix"]
+[ext_resource type="PackedScene" uid="uid://crveo7qmepgx5" path="res://Scenes/performances/claw_rip.tscn" id="16_1grcu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v0pd2"]
+atlas = ExtResource("5_jeymj")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gcm28"]
+shader = ExtResource("6_gcm28")
+shader_parameter/boost = 2.2
+shader_parameter/from = 0.55
+
+[sub_resource type="Animation" id="Animation_k03y0"]
+length = 0.18
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Actor:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"claws"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Actor:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.054, 0.126),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [4, 5, 6]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Actor:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.054),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(180, 0), Vector2(184, 0)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MarkRight")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.054),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"puff"
+}]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.054),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"hit"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_05nm6"]
+length = 0.18
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Actor:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"claws"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Actor:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.054, 0.126),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [7, 8, 9]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Actor:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.054),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(180, 0), Vector2(184, 0)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MarkLeft")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.054),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"puff"
+}]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.054),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"hit"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_tn7ly"]
+length = 1.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Actor:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.88),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"claws", &"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Actor:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.24, 0.27, 0.39, 0.44, 0.5, 0.56, 0.7, 0.79, 0.88),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 1, 0, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Actor:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.27, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2(180, 0), Vector2(188, 0), Vector2(0, 0)]
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Camera:zoom:x")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(1.08, -0.05, 0, 0.05, 0, 1.18, -0.05, 0, 0.05, 0, 1, -0.05, 0, 0.05, 0),
+"times": PackedFloat32Array(0, 0.27, 0.95)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Camera:zoom:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(1.08, -0.05, 0, 0.05, 0, 1.18, -0.05, 0, 0.05, 0, 1, -0.05, 0, 0.05, 0),
+"times": PackedFloat32Array(0, 0.27, 0.95)
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("ClawRip")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.27),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"puff"
+}]
+}
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("MarkRight")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.27),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"burst"
+}]
+}
+tracks/7/type = "method"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("MarkLeft")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.27),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"burst"
+}]
+}
+tracks/8/type = "method"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("SmokePuff2")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.44),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"puff"
+}]
+}
+tracks/9/type = "method"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath(".")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.27),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"hit"
+}]
+}
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.27),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"show_results"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_mt0mv"]
+length = 0.38
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Actor:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"claws"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Actor:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.12, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Actor:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(90, 0)]
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Camera:zoom:x")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(1, -0.05, 0, 0.05, 0, 1.08, -0.05, 0, 0.05, 0),
+"times": PackedFloat32Array(0, 0.38)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Camera:zoom:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(1, -0.05, 0, 0.05, 0, 1.08, -0.05, 0, 0.05, 0),
+"times": PackedFloat32Array(0, 0.38)
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("EyeGlare")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.06),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"puff"
+}]
+}
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("SmokePuff")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"puff"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_g11t2"]
+_data = {
+&"combo_1": SubResource("Animation_k03y0"),
+&"combo_2": SubResource("Animation_05nm6"),
+&"combo_finish": SubResource("Animation_tn7ly"),
+&"combo_start": SubResource("Animation_mt0mv")
+}
+
+[node name="HongyeonClaws" type="Node2D" unique_id=1162827995]
+script = ExtResource("1_g11t2")
+no_hit_effect = true
+hit_shake = 30.0
+hitstop_time = 0.1
+hitstop_freeze = 0.1
+camera_push = 40.0
+knockback = 80.0
+shake_time = 0.3
+
+[node name="SmokePuff" parent="." unique_id=1675756758 instance=ExtResource("2_e54ot")]
+position = Vector2(-60, 0)
+scale = Vector2(1.4, 1.4)
+frame_progress = 0.60625017
+
+[node name="SmokePuff2" parent="." unique_id=2036549298 instance=ExtResource("2_e54ot")]
+position = Vector2(150, 0)
+scale = Vector2(1.4, 1.4)
+frame_progress = 0.60625017
+flip_h = true
+
+[node name="Home" type="Marker2D" parent="." unique_id=1714064167]
+
+[node name="Target" type="Marker2D" parent="." unique_id=188498202]
+position = Vector2(260, 0)
+
+[node name="Preview" type="Sprite2D" parent="Target" unique_id=412276131]
+modulate = Color(1, 0.6, 0.6, 0.5)
+texture_filter = 1
+scale = Vector2(1.4, 1.4)
+texture = SubResource("AtlasTexture_v0pd2")
+offset = Vector2(0, -64)
+flip_h = true
+
+[node name="Actor" type="AnimatedSprite2D" parent="." unique_id=1442586773]
+unique_name_in_owner = true
+texture_filter = 1
+scale = Vector2(1.4, 1.4)
+sprite_frames = ExtResource("6_vr851")
+animation = &"claws"
+offset = Vector2(0, -64)
+
+[node name="Emission" parent="Actor" unique_id=1215798384 instance=ExtResource("7_gftiv")]
+material = SubResource("ShaderMaterial_gcm28")
+
+[node name="Smear" parent="Actor" unique_id=1086841631 instance=ExtResource("9_6l5c2")]
+
+[node name="Afterimage" parent="Actor" unique_id=117391313 instance=ExtResource("11_kxm1x")]
+
+[node name="EyeGlare" parent="." unique_id=990894162 instance=ExtResource("13_ojq8y")]
+position = Vector2(45, -46)
+
+[node name="Camera" type="Camera2D" parent="." unique_id=743398880]
+position = Vector2(130, -60)
+enabled = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=839223062]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_g11t2")
+
+[node name="MarkRight" parent="." unique_id=1770622843 instance=ExtResource("15_is5ix")]
+position = Vector2(264, -84)
+scale = Vector2(1.4, 1.4)
+
+[node name="MarkLeft" parent="." unique_id=135075783 instance=ExtResource("15_is5ix")]
+position = Vector2(256, -72)
+scale = Vector2(1.4, 1.4)
+flip_h = true
+
+[node name="ClawRip" parent="." unique_id=959015332 instance=ExtResource("16_1grcu")]
+position = Vector2(262, -84)
+scale = Vector2(1.4, 1.4)

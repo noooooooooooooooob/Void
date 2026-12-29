@@ -25,6 +25,10 @@ var rng := RandomNumberGenerator.new()
 var stamina_break_status: StatusData = null
 ## 전투 밖에서 온 상태들 (공허 지도의 결정·잠식). start_battle 전에 넣으면 전투 시작 때 그 편 전원에게 걸린다
 var field_statuses: Array[FieldStatus] = []
+## 이 전투가 시작할 때의 날씨 (null = 날씨 없음). start_battle 전에 넣는다. 전투 중 날씨가 바뀌어도 그대로 남는다
+var base_weather: WeatherData = null
+## 지금 날씨 (null = 없음). 바꿀 때는 set_weather() 로
+var weather: WeatherData = null
 ## 격자 행 수 (양쪽 편 공통)
 var grid_rows: int = BattleTypes.DEFAULT_GRID_ROWS
 ## 이번 라운드의 행동 순서 (속도 순, 행동 단위)
@@ -54,6 +58,9 @@ var current: BattleUnit = null
 var current_speed: int = 0
 ## 전투 종료 이벤트를 이미 냈는지 (한 번만 내기 위해)
 var _ended := false
+# 날씨를 바꾸는 중인지, 그동안 들어온 다음 날씨들 (set_weather)
+var _changing_weather := false
+var _weather_queue: Array[WeatherData] = []
 ## 키워드 데이터 폴더. 카드의 키워드 id 로 키워드의 규칙 부품(예: 소멸 → 사용 후 제외)을 찾는다.
 var keyword_dir := "res://cards/keywords"
 ## 키워드 id → KeywordData. 한 번 읽은 키워드를 담아 둔다 (테스트에서는 직접 채워 넣는다).
@@ -102,7 +109,8 @@ func _init(battle_units: Array[BattleUnit], battle_seed: int = 0,
 ## 4. 남은 장비 상태의 트리거를 이 전투의 이벤트에 새로 연결한다 (지난 전투의 구독 id 는 버린다).
 ## 5. 패시브 상태를 새로 붙인다 (건 유닛 = 자신, 수치 0 — 쌓는 패시브가 0 부터 세도록).
 ## 6. 공허 지도에서 온 상태(field_statuses: 결정·잠식)를 그 편 전원에게 건다.
-## 7. BATTLE_START → 첫 라운드
+## 7. 이 전투의 날씨(base_weather)를 건다. 지난 전투에서 바뀐 날씨는 3번에서 이미 떨어졌다.
+## 8. BATTLE_START → 첫 라운드
 func start_battle() -> void:
 	history.clear()
 	for u in units:
@@ -110,6 +118,7 @@ func start_battle() -> void:
 	for u in units:
 		u.stamina = u.get_stat(BattleTypes.Stat.STAMINA)
 		u.block = 0
+		u.ultimate_used = false
 		u.pending_instinct_picks = 0
 		u.instinct_offers.clear()
 		u.picked_instincts.clear()
@@ -126,8 +135,54 @@ func start_battle() -> void:
 		for field in field_statuses:
 			if field.side == u.side:
 				apply_status(u, field.status, field.stacks, u)
+	_weather_queue.clear()
+	_changing_weather = true
+	weather = base_weather
+	_apply_weather()
+	_run_weather_queue()
 	events.emit(BattleEvent.make(BattleTypes.Event.BATTLE_START))
 	start_round()
+
+
+## 전투 중에 날씨를 바꾼다 (null = 날씨 없음). 이 전투에서만 유지된다. 지금과 같은 날씨면 아무 일 없음.
+## 바꾸는 도중의 반응(상태가 붙고 떨어질 때 등)이 또 부르면, 앞의 변경이 끝난 뒤 차례로 바꾼다 (상태가 섞이지 않게)
+func set_weather(next: WeatherData) -> void:
+	_weather_queue.append(next)
+	if not _changing_weather:
+		_run_weather_queue()
+
+
+# 줄 선 날씨 변경을 차례로 처리한다
+func _run_weather_queue() -> void:
+	_changing_weather = true
+	while not _weather_queue.is_empty():
+		_change_weather(_weather_queue.pop_front())
+	_changing_weather = false
+
+
+# 날씨 한 번 바꾸기
+# 1. 지금 날씨의 상태를 모두에게서 뗀다.
+# 2. 새 날씨의 상태를 살아 있는 유닛에게 건다.
+# 3. WEATHER_CHANGED 발행 (화면의 아이콘·비 갱신용)
+func _change_weather(next: WeatherData) -> void:
+	if next == weather:
+		return
+	if weather:
+		for u in units:
+			for status in weather.statuses_for(u.side):
+				remove_status(u, status.id)
+	weather = next
+	_apply_weather()
+	events.emit(BattleEvent.make(BattleTypes.Event.WEATHER_CHANGED, null, null, 0, next))
+
+
+# 지금 날씨의 상태를 살아 있는 유닛 전원에게 건다. 건 유닛 = 자신 (공허 지도의 상태와 같음)
+func _apply_weather() -> void:
+	if weather == null:
+		return
+	for u in living_all():
+		for status in weather.statuses_for(u.side):
+			apply_status(u, status, 0, u)
 
 
 ## 새 라운드를 연다.
@@ -507,6 +562,16 @@ func play_card(u: BattleUnit, card: CardData, origin: BattleUnit = null, dash_to
 	return card_play.play_card(u, card, origin, dash_to)
 
 
+## u 가 지금 궁극기를 쓸 수 있는지 (전투에 한 번, 사용 조건). 누구 차례인지는 BattleSession 이 본다.
+func can_use_ultimate(u: BattleUnit) -> bool:
+	return card_play.can_use_ultimate(u)
+
+
+## u 가 궁극기를 쓴다. 쓸 수 없으면 아무것도 바꾸지 않고 false.
+func use_ultimate(u: BattleUnit) -> bool:
+	return card_play.use_ultimate(u)
+
+
 ## u 의 card 를 제외 더미로 보낸다 (이번 전투에서 다시 돌아오지 않음). 키워드 규칙이 부른다.
 func exile_card(u: BattleUnit, card: CardData) -> void:
 	card_play.exile_card(u, card)
@@ -527,16 +592,11 @@ func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = n
 
 	# 피해 계산 단계 ⑥~⑨ (①~⑤ 는 DamageEffect, 이름·순서는 DamageCalc)
 	# ⑥ 대신 맞기: 상대의 공격이면 상태를 건 유닛이 대신 받는다. 이후 처리는 전부 대신 맞는 유닛 기준.
+	# ⑦ 피해 % · ⑧ 최종 피해 추가까지 damage_result 가 계산한다 (카드에 보이는 숫자와 같은 함수).
 	var guard := _guard_of(actor, target)
+	amount = damage_result(actor, target, amount, bonus)
 	if guard:
-		amount = DamageCalc.guard(amount, guard.data.guard_reduction)
 		target = guard.applier
-
-	# ⑦ 피해 % (버프 상태 설계 2026-12-02): 주는 쪽(약화·광폭) 합과 받는 쪽(보호·취약) 합을 각각 곱한다.
-	#    행위자가 없으면(상태로 생긴 피해) 주는 쪽은 1. 내림, 최소 1.
-	amount = damage_after_modifiers(actor, target, amount)
-	# ⑧ 최종 피해 추가 (피 터뜨리기): 배율을 다 곱한 뒤, 방어도 앞
-	amount = DamageCalc.final_bonus(amount, bonus)
 
 	# ⑨ 방어도가 먼저 막고, 남은 만큼 HP 가 깎인다.
 	var blocked := DamageCalc.blocked(amount, target.block)
@@ -570,10 +630,12 @@ func apply_damage(actor: BattleUnit, target: BattleUnit, amount: int, source = n
 	var dealt := BattleEvent.make(BattleTypes.Event.DAMAGE_DEALT, actor, target, amount, source, null, applier)
 	dealt.crit = crit
 	dealt.hp_damage = hp_damage
+	dealt.blocked = blocked
 	events.emit(dealt)
 	var taken := BattleEvent.make(BattleTypes.Event.DAMAGE_TAKEN, actor, target, amount, source, null, applier)
 	taken.crit = crit
 	taken.hp_damage = hp_damage
+	taken.blocked = blocked
 	events.emit(taken)
 
 	# 5. 사망 (죽인 유닛 = 행위자. 상태 피해면 없음)
@@ -605,9 +667,32 @@ func _death_prevented(target: BattleUnit, undying: StatusInstance) -> void:
 	change_stacks(target, undying.data.id, -1)
 
 
+## 피해 계산 단계 ⑥~⑧: 방어도에 막히기 전 최종 피해량. 실제 피해(apply_damage)와 카드에 보이는 숫자가 같이 쓴다.
+## ⑥ 대신 맞기: 상태를 건 유닛이 줄여서 대신 받는다 (이후 받는 % 는 그 유닛 기준)
+## ⑦ 피해 % (버프 상태 설계 2026-12-02): 주는 쪽(약화·광폭) 합과 받는 쪽(보호·취약) 합을 각각 곱한다
+## ⑧ 최종 피해 추가 bonus (피 터뜨리기)
+## target 이 null 이면(카드 대상이 아직 안 정해짐) 주는 쪽 % 만 적용한다. 아무것도 바꾸지 않는다.
+func damage_result(actor: BattleUnit, target: BattleUnit, amount: int, bonus := 0) -> int:
+	var guard := _guard_of(actor, target) if target else null
+	if guard:
+		amount = DamageCalc.guard(amount, guard.data.guard_reduction)
+		target = guard.applier
+	return DamageCalc.final_bonus(damage_after_modifiers(actor, target, amount), bonus)
+
+
+## target 이 방어도 amount 를 얻을 때 실제로 얻는 양 (얻는 방어도 %). 카드 숫자도 같이 쓴다. null 이면 그대로
+func block_result(target: BattleUnit, amount: int) -> int:
+	return _scaled(amount, target.status_sum(&"block_gained_percent")) if target and amount > 0 else amount
+
+
+## target 이 amount 를 회복할 때의 양 (받는 회복 %, 최대 HP 에서 멈추기 전). 카드 숫자도 같이 쓴다. null 이면 그대로
+func heal_result(target: BattleUnit, amount: int) -> int:
+	return _scaled(amount, target.status_sum(&"heal_received_percent")) if target and amount > 0 else amount
+
+
 ## 피해 계산 단계 ⑦ (DamageCalc.PERCENT): 주는·받는 피해 % 를 모아 적용한 피해량.
 ## amount × (1 + 행위자 주는 피해 % 합/100) × (1 + 대상 받는 피해 % 합/100), 내림, 최소 1.
-## 행위자가 없으면 주는 쪽 배율은 1 (상태로 생긴 피해는 아무도 준 것이 아님).
+## 행위자가 없으면 주는 쪽 배율은 1 (상태로 생긴 피해는 아무도 준 것이 아님). 대상이 없으면 받는 쪽 배율은 1.
 func damage_after_modifiers(actor: BattleUnit, target: BattleUnit, amount: int) -> int:
 	var dealt := actor.status_sum(&"damage_dealt_percent") if actor != null else 0.0
 	# 대상 상태별 주는 피해 % (충혈 — 출혈 걸린 적에게 +20%)
@@ -617,12 +702,12 @@ func damage_after_modifiers(actor: BattleUnit, target: BattleUnit, amount: int) 
 			if not actor.rules_active(inst):
 				continue
 			var id: String = inst.data.bonus_vs_status_id
-			if id != "" and target.get_status(id) != null:
+			if id != "" and target != null and target.get_status(id) != null:
 				dealt += inst.data.bonus_vs_status_percent
 			dealt += inst.stacks * inst.data.damage_dealt_percent_per_stack
-	var taken := target.status_sum(&"damage_taken_percent")
+	var taken := target.status_sum(&"damage_taken_percent") if target != null else 0.0
 	# 공격받는 피해 % (사냥감) — 행위자가 있는 피해에만
-	if actor != null:
+	if actor != null and target != null:
 		taken += target.status_sum(&"damage_taken_percent_attacks")
 	return DamageCalc.percent(amount, dealt, taken)
 
@@ -642,7 +727,7 @@ func heal(target: BattleUnit, amount: int, source = null) -> void:
 	# HP 0 인 유닛은 회복하지 않는다 (사망 처리 직전의 유닛이 되살아나지 않게, 코드 리뷰 2026-12-02)
 	if amount <= 0 or target == null or not target.alive or target.hp <= 0:
 		return
-	amount = _scaled(amount, target.status_sum(&"heal_received_percent"))
+	amount = heal_result(target, amount)
 	var max_hp := target.get_stat(BattleTypes.Stat.HP)
 	var gained := mini(amount, max_hp - target.hp)
 	target.hp += gained
@@ -673,7 +758,7 @@ func lose_hp(target: BattleUnit, amount: int, source = null) -> void:
 func add_block(target: BattleUnit, amount: int, source = null) -> void:
 	if amount <= 0 or target == null or not target.alive:
 		return
-	amount = _scaled(amount, target.status_sum(&"block_gained_percent"))
+	amount = block_result(target, amount)
 	target.block += amount
 	events.emit(BattleEvent.make(BattleTypes.Event.BLOCK_GAINED, null, target, amount, source))
 

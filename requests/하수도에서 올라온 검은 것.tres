@@ -8,6 +8,10 @@
 [ext_resource type="Resource" uid="uid://b1mvfbsokntdu" path="res://entities/units/bram_welburn/bram_welburn.tres" id="5_sxb0i"]
 [ext_resource type="Resource" uid="uid://b0dqweeokxjet" path="res://entities/units/hongyeon/hongyeon.tres" id="6_0a6ia"]
 [ext_resource type="Resource" uid="uid://bwufsyync5wwf" path="res://entities/units/protagonist/protagonist.tres" id="7_1i113"]
+[ext_resource type="Script" uid="uid://ca2p2p884mb7r" path="res://Scripts/battle/weather_data.gd" id="9_4mw2a"]
+[ext_resource type="Resource" uid="uid://cj2thgak2j4tk" path="res://weather/clear.tres" id="10_akain"]
+[ext_resource type="Resource" uid="uid://rgles0kqm3x4" path="res://weather/rain.tres" id="11_gvap4"]
+[ext_resource type="Resource" uid="uid://bes0t8u78lr2u" path="res://weather/fog.tres" id="12_tmf7b"]
 
 [sub_resource type="Resource" id="Resource_4mw2a"]
 script = ExtResource("4_8dnwm")
@@ -63,6 +67,7 @@ reward_text_loc = Dictionary[String, String]({
 })
 difficulty = 3
 background = ExtResource("1_q1wd8")
+weathers = Array[ExtResource("9_4mw2a")]([ExtResource("10_akain"), ExtResource("11_gvap4"), ExtResource("12_tmf7b")])
 battle = ExtResource("2_mja4x")
 boss_battle = ExtResource("3_1stvi")
 party = Array[ExtResource("4_8dnwm")]([SubResource("Resource_4mw2a"), SubResource("Resource_akain"), SubResource("Resource_gvap4")])

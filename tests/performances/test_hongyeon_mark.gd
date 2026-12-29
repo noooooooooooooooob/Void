@@ -1,7 +1,7 @@
 extends GutTest
 # 홍연 표식 연출 (2026-12-11): mark 동작 재생 → 손가락을 다 뻗는 8번 장(0.51초)에 표식·결과 → 끝나기 직전 idle.
 
-const SCENE := "res://Scenes/performances/hongyeon_mark.tscn"
+const SCENE := "res://Scenes/performances/hongyeon/hongyeon_mark.tscn"
 
 func test_timeline_mark_then_puff_at_point():
 	var p: CardPerformance = load(SCENE).instantiate()

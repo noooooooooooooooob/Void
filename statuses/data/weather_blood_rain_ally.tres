@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://bk7hx0rvjfi3h"]
+
+[ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_41d6b"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_6wwtc"]
+[ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_o87cb"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_i5aug"]
+[ext_resource type="Script" uid="uid://b62ah8q6oubwm" path="res://Scripts/cards/card_condition.gd" id="5_vnvc7"]
+[ext_resource type="Script" uid="uid://bnh0ympppx7jt" path="res://Scripts/cards/conditions/has_status_condition.gd" id="6_mkk0l"]
+[ext_resource type="Script" uid="uid://ddpylucaasb2q" path="res://Scripts/cards/values/event_amount_value.gd" id="7_qt6a2"]
+[ext_resource type="Script" uid="uid://dy2thmqqbuwhh" path="res://Scripts/cards/effects/heal_effect.gd" id="8_sgr8y"]
+[ext_resource type="Script" uid="uid://qpoi5nbu362n" path="res://Scripts/cards/effects/conditional_effect.gd" id="9_d3jwl"]
+[ext_resource type="Script" uid="uid://c5rd1rublc5ed" path="res://Scripts/cards/effects/apply_status_effect.gd" id="10_wryh3"]
+[ext_resource type="Resource" uid="uid://cyk6ri76lk4mm" path="res://statuses/data/blood.tres" id="11_xmw46"]
+
+[sub_resource type="Resource" id="Resource_luj2x"]
+script = ExtResource("6_mkk0l")
+of = 2
+status_id = "bleed"
+
+[sub_resource type="Resource" id="Resource_wvv2b"]
+script = ExtResource("7_qt6a2")
+percent = 10.0
+
+[sub_resource type="Resource" id="Resource_74tu7"]
+script = ExtResource("8_sgr8y")
+multiplier = SubResource("Resource_wvv2b")
+use_flat = true
+flat = 1
+target = 2
+
+[sub_resource type="Resource" id="Resource_jh1rj"]
+script = ExtResource("9_d3jwl")
+conditions = Array[ExtResource("5_vnvc7")]([SubResource("Resource_luj2x")])
+effects = Array[ExtResource("4_i5aug")]([SubResource("Resource_74tu7")])
+
+[sub_resource type="Resource" id="Resource_yyean"]
+script = ExtResource("3_o87cb")
+event = 13
+filter = 1
+effects = Array[ExtResource("4_i5aug")]([SubResource("Resource_jh1rj")])
+
+[sub_resource type="Resource" id="Resource_m61x2"]
+script = ExtResource("10_wryh3")
+status = ExtResource("11_xmw46")
+
+[sub_resource type="Resource" id="Resource_mpo4x"]
+script = ExtResource("3_o87cb")
+event = 13
+filter = 1
+source_category = "attack"
+only_hp_damage = true
+only_card_source = true
+effects = Array[ExtResource("4_i5aug")]([SubResource("Resource_m61x2")])
+
+[resource]
+script = ExtResource("2_6wwtc")
+id = "weather_blood_rain_ally"
+name_loc = Dictionary[String, String]({
+"en": "Blood Rain (Allies)",
+"ko": "핏빛 비 (아군)"
+})
+description_loc = Dictionary[String, String]({
+"en": "Attack cards that deal HP damage apply 1 Bleed. Heal 10% of damage dealt to bleeding enemies",
+"ko": "공격 카드가 적에게 HP 피해를 주면 출혈 1. 출혈 걸린 적에게 준 피해의 10%만큼 회복"
+})
+tag = 2
+uses_stacks = false
+triggers = Array[ExtResource("3_o87cb")]([SubResource("Resource_yyean"), SubResource("Resource_mpo4x")])
+hidden = true

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeatherData" format=3 uid="uid://cj2thgak2j4tk"]
+
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="1_apssk"]
+[ext_resource type="Script" uid="uid://ca2p2p884mb7r" path="res://Scripts/battle/weather_data.gd" id="2_ksvg3"]
+
+[resource]
+script = ExtResource("2_ksvg3")
+id = "clear"
+name_loc = Dictionary[String, String]({
+"en": "Clear",
+"ko": "맑음"
+})
+description_loc = Dictionary[String, String]({
+"en": "No effect",
+"ko": "효과 없음"
+})

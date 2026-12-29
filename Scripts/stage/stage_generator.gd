@@ -6,6 +6,7 @@ extends RefCounted
 ##   - 칸 모양과 입구·결정 3개·공허핵 자리는 항상 같고, 나머지 칸의 종류는 판마다 섞는다
 ##   - 공허핵 둘레 6칸은 전투·엘리트끼리만 섞어서 항상 핵을 막는다
 ##   - 칸마다 가장 가까운 결정의 구역에 든다 (공허핵은 구역 없음)
+##   - 전투 칸마다 의뢰의 날씨 목록에서 하나를 뽑아 둔다 (물러났다 와도 같은 날씨, 2026-12-27)
 
 const K := StageNode.Kind
 
@@ -37,8 +38,9 @@ func _init(seed_value: int = 0) -> void:
 		_rng.seed = seed_value
 
 
-## 지도 한 장을 만든다. 순서는 LAYOUT 에 적힌 순서
-func generate() -> Array[StageNode]:
+## 지도 한 장을 만든다. 순서는 LAYOUT 에 적힌 순서.
+## weathers = 이 의뢰에 나올 수 있는 날씨 (비면 날씨 없음)
+func generate(weathers: Array[WeatherData] = []) -> Array[StageNode]:
 	# 1. 칸을 만들고 이웃끼리 잇는다
 	var nodes: Array[StageNode] = []
 	var index := {}
@@ -60,6 +62,11 @@ func generate() -> Array[StageNode]:
 		if node.kind == K.LOOT:
 			node.gives_lamp = lamp
 			lamp = not lamp
+	# 4. 전투 칸의 날씨. 맨 끝에 뽑아야 같은 시드의 칸 배치가 날씨 목록과 상관없이 같다
+	if not weathers.is_empty():
+		for node in nodes:
+			if node.is_battle():
+				node.weather = weathers[_rng.randi_range(0, weathers.size() - 1)]
 	return nodes
 
 

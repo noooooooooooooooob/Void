@@ -37,9 +37,15 @@ extends CardEffect
 @export var final_bonus: ValueSource
 
 
-## 손패 표시용 피해 수치: 단계 ①~③·⑤ (치명 제외 — 대상 쪽 단계 ⑥~⑨ 도 대상을 모르니 제외).
+## 카드에 보일 피해 수치: 단계 ①~⑧ 에서 치명(④)만 뺀 값. 방어도(⑨)는 빼지 않는다 (사용자 승인 2026-12-27).
+## ⑥~⑧ 은 실제 피해와 같은 Battle.damage_result 로 계산하고, 대상을 아직 모르면 주는 피해 % 까지만.
 ## 카드 피해 보너스(②, 들끓는 피)도 실제 피해처럼 넣는다 (2026-12-10). 배율 0 이하면 0, 스탯 주인이 없으면 -1.
 func preview_amount(ctx: EffectContext) -> int:
+	return _amount_on(ctx, preview_target(ctx))
+
+
+# hit 에게 들어갈 피해 수치 (치명·방어도 빼고). 배율 0 이하면 0, 스탯 주인이 없으면 -1
+func _amount_on(ctx: EffectContext, hit: BattleUnit) -> int:
 	var mult := scale_of(ctx, multiplier)
 	if mult <= 0.0:
 		return 0
@@ -48,7 +54,26 @@ func preview_amount(ctx: EffectContext) -> int:
 		return -1
 	var attack := who.get_stat(BattleTypes.Stat.ATTACK) if who else 0
 	var value := DamageCalc.card_bonus(DamageCalc.base(attack, percent, use_flat, flat), ctx.actor)
-	return DamageCalc.round_hit(DamageCalc.multiply(value, mult))
+	var amount := DamageCalc.round_hit(DamageCalc.multiply(value, mult))
+	var bonus := 0
+	if final_bonus and hit:
+		ctx.current_target = hit
+		bonus = floori(final_bonus.evaluate(ctx))
+		ctx.current_target = null
+	return ctx.battle.damage_result(ctx.owner if act_as_owner else ctx.actor, hit, amount, bonus) if ctx.battle else amount
+
+
+## 카드 대상이 이미 쓰러져 이 피해가 들어가지 않을 때, 들어갔을 수치를 HIT_SKIPPED 로 알리기만 한다.
+## 전투는 아무것도 바뀌지 않는다. 연타 연출이 정해진 횟수를 끝까지 보여 주는 데 쓴다 (본능의 발톱 2026-12-28)
+func skip(ctx: EffectContext) -> void:
+	if ctx.battle == null or ctx.actor == null or target != BattleTypes.Target.TARGETS:
+		return
+	for t in ctx.targets:
+		if t == null or t.alive:
+			continue
+		var amount := _amount_on(ctx, t)
+		if amount > 0:
+			ctx.battle.events.emit(BattleEvent.make(BattleTypes.Event.HIT_SKIPPED, ctx.actor, t, amount, ctx.source))
 
 
 func apply(ctx: EffectContext) -> void:
@@ -65,7 +90,10 @@ func apply(ctx: EffectContext) -> void:
 	var base := DamageCalc.base(who.get_stat(BattleTypes.Stat.ATTACK) if who else 0, percent, use_flat, flat)
 	# ② 카드 피해 보너스 (들끓는 피): 카드를 쓴 유닛이 있을 때만 — 반격·상태 피해에는 없음
 	base = DamageCalc.card_bonus(base, ctx.actor)
-	for t in resolve_targets(ctx):
+	var hit_units := resolve_targets(ctx)
+	if hit_units.is_empty():
+		skip(ctx)
+	for t in hit_units:
 		# ③ 배율
 		var value := DamageCalc.multiply(base, mult)
 		var crit := false

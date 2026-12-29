@@ -3,7 +3,7 @@ extends GutTest
 # 뜬 첫 장(0.38초)에 대상 앞으로 순간이동 → 차는 장(0.43초)에 타격·결과 → 0.63초에 바로 제자리로 돌아와 착지 3장 → 1.00초 idle.
 # 덮치기와 강화 3종이 쓴다. 뜬 높이는 그림 안에 있어서 Actor 의 세로 위치는 늘 0.
 
-const SCENE := "res://Scenes/performances/hongyeon_flykick.tscn"
+const SCENE := "res://Scenes/performances/hongyeon/hongyeon_flykick.tscn"
 const CARD := "res://cards/data/홍연/덮치기.tres"
 ## 연출이 쓰는 장의 시작 시각과 장 번호 (그림은 11장이고, 차는 장 뒤 공중 2장 6·7번은 안 쓴다)
 const STARTS := [0.0, 0.06, 0.12, 0.34, 0.38, 0.43, 0.63, 0.69, 0.75]

@@ -46,6 +46,7 @@ func _screen(data := _data()) -> BattleScreen:
 	var s: BattleScreen = load("res://Scenes/ui/battle_screen/battle_screen.tscn").instantiate()
 	s.battle_data = data
 	s.enemy_delay = 0.0
+	s.shield_effect = null  # 쉴드 막이 끝나길 기다리지 않고 바로 결과를 본다 (쉴드는 test_battle_screen_shield.gd)
 	add_child_autofree(s)
 	return s
 

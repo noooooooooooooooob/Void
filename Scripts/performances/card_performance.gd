@@ -1,6 +1,6 @@
 class_name CardPerformance
 extends Node2D
-## 카드 연출 씬의 루트. 카드마다 Scenes/performances/<이름>.tscn 하나를 만들고 CardData.performance 에 넣는다.
+## 카드 연출 씬의 루트. 카드마다 Scenes/performances/<유닛>/<이름>.tscn 하나를 만들고 CardData.performance 에 넣는다.
 ## 전투 화면의 PerformanceQueue 가 이 씬을 띄우고 play() 한다.
 ## (설계 docs/superpowers/specs/2026-11-19-performance-timeline-design.md 1·2장 — 유니티 Timeline 처럼 에디터 ▶ 로 보며 짠다)
 ##
@@ -13,6 +13,8 @@ extends Node2D
 ##   동작 전환은 속성 트랙 Actor:animation, 이동은 Actor:position (Bezier 트랙 권장)
 ## - Camera (Camera2D, enabled 끔): 위치·zoom·회전 트랙으로 카메라 무빙. 전투 화면이 값을 읽어 월드를 움직인다
 ## - 이펙트·효과음 노드는 자유 (속성 트랙, Audio Playback 트랙)
+## - 연타 연출(2026-12-28): perform 대신 combo_start / combo_1, combo_2 … / combo_finish 로 나눠 짠다.
+##   때린 횟수만큼 가운데 구간을 번갈아 이어 재생한다 (설계 docs/superpowers/specs/2026-12-28-instinct-claws-combo-design.md)
 ## - %AnimationPlayer: 애니메이션 "perform" 하나. 전투 화면이 반응해야 하는 것만 Call Method 트랙(경로 ".")으로
 ##   hit / show_results / zoom 을 부른다
 ##
@@ -28,17 +30,24 @@ signal results_requested()
 signal zoom_requested(strength: float, time: float)
 ## 타임라인 impact 키: time 초 동안 임팩트 프레임(배경 검게, 행위자·맞은 대상 실루엣)을 보여 달라 (2026-12-07)
 signal impact_requested(time: float)
+## 타임라인 clear_weather 키: time 초에 걸쳐 지금 날씨의 모습(비·아이콘)을 걷어 달라 (2026-12-28)
+signal weather_clear_requested(time: float)
 ## perform 이 끝났다 (perform 이 없으면 play 직후)
 signal done()
 
 ## 재생할 애니메이션 이름
 const PERFORM := &"perform"
+## 연타 연출의 시작·마무리 구간. 가운데 구간은 combo_1, combo_2 … (있는 만큼 번갈아 쓴다)
+const COMBO_START := &"combo_start"
+const COMBO_FINISH := &"combo_finish"
 
 @export_group("카드별 변경 (비우면 공통값)")
 ## 연출이 끝난 뒤 원래 칸으로 돌아가는 시간 (초). 0 미만이면 전투 화면의 공통값
 @export var return_time := -1.0
 ## 피격 이펙트 씬 (한 번 재생하고 스스로 지워지는 씬). 비우면 공통값
 @export var hit_effect: PackedScene
+## 켜면 피격 이펙트(공통 흰 고리·불똥 포함)를 띄우지 않는다. 대상 자리에 전용 이펙트가 있는 연출용
+@export var no_hit_effect := false
 ## 피격 효과음. 비우면 공통값
 @export var hit_sound: AudioStream
 ## hit 때 화면 흔들림 세기 (픽셀). 0 미만이면 공통값
@@ -70,6 +79,24 @@ const PERFORM := &"perform"
 ## 피격 효과음 음높이가 무작위로 흔들리는 폭 (0.08 = ±8%). 0 미만이면 공통값
 @export var pitch_jitter := -1.0
 
+@export_group("끝난 뒤")
+## 연출이 끝나도 화면에 남길 노드 (루트의 직계 자식, 예: 핏빛 비). 비우면 모두 지운다.
+## 유닛 앞 연출 층 맨 뒤로 옮겨지고 linger() 가 있으면 부른다. 다른 연출이 또 남기거나 전투를 새로 시작하면 지워진다
+@export var stay: NodePath
+
+@export_group("연타 (combo_start 가 있는 연출만)")
+## 가운데 타격 하나의 길이: 첫 타 (초). 구간 애니메이션을 이 길이에 맞춰 배속한다
+@export var combo_first_time := 0.18
+## 가운데 타격 하나의 길이: 마지막 타 (초). 첫 타에서 여기까지 고르게 빨라진다
+@export var combo_last_time := 0.12
+## 마무리가 아닌 타격의 흔들림·넉백·찌그러짐·카메라 밀기 배율 (히트스톱은 아예 없다)
+@export_range(0.0, 1.0) var combo_strength := 0.4
+
+## 카드를 쓴 순간 행위자의 잃은 HP 비율 (0~1). 연출 대기열이 play 전에 넣는다. 0 미만 = 모름 (에디터 미리보기)
+var missing_hp := -1.0
+## 지금까지 나온 hit 키 번호 (0 = 첫 타격, 아직 없으면 −1)
+var hit_index := -1
+
 @onready var _actor: AnimatedSprite2D = %Actor
 @onready var _player: AnimationPlayer = %AnimationPlayer
 
@@ -77,15 +104,20 @@ var _running := false            # play() 뒤로 매 프레임 진행·자리 �
 var _real_home := Vector2.ZERO   # 실제 행위자 자리 (루트 로컬). set_stage 전에는 Home 그대로
 var _real_target := Vector2.ZERO # 실제 기준 대상 자리 (루트 로컬). set_stage 전에는 Target 그대로
 var _staged := false             # set_stage 를 불렀는지
+var _clips: Array[StringName] = []  # 이어 재생할 구간들 (연타가 아니면 perform 하나)
+var _clip := 0                   # 지금 재생 중인 구간 번호
+var _next_clip := false          # 구간이 끝나 다음 것으로 넘어가야 하는지
 var _authored := {}              # 노드 → 애니메이션이 쓴 원래 위치 (화면 위치와 분리해서 기억)
 
 
 ## 카드를 쓸 때 재생할 연출 씬을 고른다 (설계 docs/superpowers/specs/2026-12-06-default-card-performance-design.md).
 ## 1. 카드 전용 연출(CardData.performance) → 2. 카드 분류에 맞는 행위자의 기본 연출 → 3. 없으면 null (제자리 동작만).
-## 적 전용 분류는 기본 연출이 없다. card 가 null 이면 null.
+## 행위자의 궁극기(UnitData.ultimate)면 늘 궁극기 연출. 적 전용 분류는 기본 연출이 없다. card 가 null 이면 null.
 static func scene_for(card: CardData, actor: UnitData) -> PackedScene:
 	if card == null:
 		return null
+	if actor and card == actor.ultimate:
+		return actor.ultimate_performance
 	if card.performance:
 		return card.performance
 	if actor == null:
@@ -161,11 +193,51 @@ func set_actor_authored(p: Vector2) -> void:
 	_authored[_actor] = p
 
 
+## 연타 연출인지 (시작·마무리 구간이 다 있음)
+func is_combo() -> bool:
+	var p := get_node(^"%AnimationPlayer") as AnimationPlayer
+	return p.has_animation(COMBO_START) and p.has_animation(COMBO_FINISH)
+
+
+## 지금 hit 이 마지막 타격인지 (연타가 아니면 늘 true)
+func is_last_hit() -> bool:
+	return not is_combo() or (_clip < _clips.size() and _clips[_clip] == COMBO_FINISH)
+
+
+## 모두 hits 번 때릴 때 가운데 i 번째(0부터) 타격의 길이 (초)
+func combo_time(i: int, hits: int) -> float:
+	var last := hits - 2
+	return lerpf(combo_first_time, combo_last_time, float(i) / last) if last > 0 else combo_first_time
+
+
+# 때린 횟수에 맞는 구간 순서: 시작 → 가운데를 번갈아 (횟수 − 1)번 → 마무리
+func _combo_clips(hits: int) -> Array[StringName]:
+	var middle: Array[StringName] = []
+	while _player.has_animation("combo_%d" % (middle.size() + 1)):
+		middle.append(StringName("combo_%d" % (middle.size() + 1)))
+	var out: Array[StringName] = [COMBO_START]
+	if not middle.is_empty():
+		for i in hits - 1:
+			out.append(middle[i % middle.size()])
+	out.append(COMBO_FINISH)
+	return out
+
+
+# _clip 번째 구간을 재생한다. 가운데 타격은 정한 길이에 맞춰 배속한다 (히트스톱 배속과는 따로 곱해짐)
+func _play_clip() -> void:
+	var clip := _clips[_clip]
+	var speed := 1.0
+	if clip != PERFORM and clip != COMBO_START and clip != COMBO_FINISH:
+		speed = _player.get_animation(clip).length / maxf(combo_time(_clip - 1, _clips.size() - 1), 0.01)
+	_player.play(clip, -1, speed)
+
+
 ## 연출을 시작한다. frames 가 있으면 Actor 의 그림 묶음을 그것으로 바꾼다.
 ## emission_frames = 행위자의 발광 그림 (UnitData.battle_emission_frames). Actor 아래 Emission(EmissionOverlay)이
 ## 있으면 넣는다 — 없으면(null) 발광을 숨긴다. Emission 노드가 없는 씬은 무시.
+## hits = 카드가 때린 횟수 (연타 연출만 씀, 1 미만이면 1).
 ## perform 이 끝나면 done 을 낸다. perform 이 없으면 다음 프레임에 바로 done.
-func play(frames: SpriteFrames, emission_frames: SpriteFrames = null) -> void:
+func play(frames: SpriteFrames, emission_frames: SpriteFrames = null, hits := 1) -> void:
 	if frames:
 		_actor.sprite_frames = frames
 		# 기준점은 발밑 — 유닛 박스 그림과 같은 규약 (SpritePivot). Home 에 행위자의 두 발 가운데가 선다
@@ -188,17 +260,21 @@ func play(frames: SpriteFrames, emission_frames: SpriteFrames = null) -> void:
 	_running = true
 	# 진행은 _process 에서 직접 한다 (진행 → 자리 맞추기 순서를 지키려고)
 	_player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
-	if not _player.has_animation(PERFORM):
+	hit_index = -1
+	_clip = 0
+	_clips = _combo_clips(maxi(hits, 1)) if is_combo() else ([PERFORM] as Array[StringName])
+	if not _player.has_animation(_clips[0]):
 		done.emit.call_deferred()
 		return
 	# perform 이 반복(loop)으로 저장돼 있으면 끝나지 않아 전투가 멈추므로 한 번만 재생한다
-	var anim := _player.get_animation(PERFORM)
-	if anim.loop_mode != Animation.LOOP_NONE:
-		push_warning("CardPerformance %s: perform 이 반복으로 설정돼 있어 한 번만 재생해요" % scene_file_path)
-		anim.loop_mode = Animation.LOOP_NONE
+	for clip in _clips:
+		var anim := _player.get_animation(clip)
+		if anim.loop_mode != Animation.LOOP_NONE:
+			push_warning("CardPerformance %s: %s 이 반복으로 설정돼 있어 한 번만 재생해요" % [scene_file_path, clip])
+			anim.loop_mode = Animation.LOOP_NONE
 	if not _player.animation_finished.is_connected(_on_finished):
 		_player.animation_finished.connect(_on_finished)
-	_player.play(PERFORM)
+	_play_clip()
 	# 첫 프레임 값을 바로 실제 칸 자리로 맞춰 둔다. 안 그러면 같은 프레임에 먼저 도는 전투 화면이
 	# 맞추기 전 카메라 자세를 시작 자세로 기억해 월드가 어긋난다
 	_sync(0.0)
@@ -220,9 +296,18 @@ func _sync(delta: float) -> void:
 	# 끝난 뒤에 advance 하면 마지막 키 값을 다시 써서 복귀(set_actor_authored)를 덮으므로 재생 중일 때만
 	if _player.is_playing():
 		_player.advance(delta)
+	# 연타: 구간이 끝났으면 같은 프레임에 다음 구간의 첫 자세로 (빈 프레임이 끼지 않게)
+	if _next_clip:
+		_next_clip = false
+		_clip += 1
+		_play_clip()
+		_player.advance(0.0)
 	var home := home_position()
 	var target := target_position()
 	for n in nodes:
+		# 방금 연출이 끝나 바깥에 남겨진 노드(stay)는 이미 제자리다. 또 옮기면 끝나는 순간 옆으로 튄다
+		if n.get_parent() != self:
+			continue
 		_authored[n] = n.position
 		n.position = PerformanceSpace.map_point(n.position, home, target, _stage_home(), _stage_target())
 
@@ -260,6 +345,7 @@ func set_speed(s: float) -> void:
 
 ## 대상들이 맞는 반응을 보인다. 여러 번 찍어도 된다.
 func hit() -> void:
+	hit_index += 1
 	hit_reached.emit()
 
 
@@ -278,6 +364,16 @@ func impact(time: float) -> void:
 	impact_requested.emit(time)
 
 
+## 지금 날씨의 모습(배경의 비·날씨 아이콘)을 time 초에 걸쳐 걷는다. 날씨를 바꾸는 궁극기가 새 날씨를 보여 주기 전에 부른다.
+## 화면만 바꾼다 — 날씨의 효과를 떼는 것은 전투 규칙(Battle.set_weather)이 한다
+func clear_weather(time: float) -> void:
+	weather_clear_requested.emit(time)
+
+
 func _on_finished(anim: StringName) -> void:
-	if anim == PERFORM:
+	if _clips.is_empty() or anim != _clips[_clip]:
+		return
+	if _clip < _clips.size() - 1:
+		_next_clip = true
+	else:
 		done.emit()

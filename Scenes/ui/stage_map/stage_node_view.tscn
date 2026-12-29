@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b3upgdn2pg7rl" path="res://Scripts/ui/stage_node_view.gd" id="1_ahcln"]
 [ext_resource type="SpriteFrames" uid="uid://2hu63x2qu2gp" path="res://entities/units/enemies/void_mirror/void_hound/void_hound_frames.tres" id="2_dy60r"]
 [ext_resource type="SpriteFrames" uid="uid://r6cgfq17mssy" path="res://entities/units/enemies/void_mirror/rift_watcher/rift_watcher_frames.tres" id="3_10fxr"]
+[ext_resource type="PackedScene" uid="uid://cnx2jt305cjwx" path="res://Scenes/ui/battle_screen/weather_icon.tscn" id="4_10fxr"]
 
 [node name="StageNodeView" type="Node2D" unique_id=1005420538]
 script = ExtResource("1_ahcln")
@@ -209,3 +210,13 @@ theme_override_colors/font_outline_color = Color(0.08235294, 0.07450981, 0.16470
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 22
 horizontal_alignment = 1
+
+[node name="Weather" parent="." unique_id=1767571855 instance=ExtResource("4_10fxr")]
+unique_name_in_owner = true
+visible = false
+offset_left = 21.0
+offset_top = -38.0
+offset_right = 53.0
+offset_bottom = -6.0
+scale = Vector2(0.72, 0.72)
+mouse_filter = 2

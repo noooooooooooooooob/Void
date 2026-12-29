@@ -2,7 +2,7 @@ extends GutTest
 # 에디터 "연출 화면" 창: 시험 전투 무대 위에 편집 중인 연출 씬의 지금 상태를 실제 게임과 같은 배치·카메라로 그린다.
 
 const VIEW := "res://addons/performance_stage_view/stage_view.tscn"
-const FIST := "res://Scenes/performances/bram_stone_fist.tscn"
+const FIST := "res://Scenes/performances/bram_welburn/bram_stone_fist.tscn"
 const BATTLE := "res://battles/test_battle.tres"
 const PerfBuild := preload("res://tests/performances/test_card_performance.gd")
 const EPS := Vector2(1, 1)
@@ -443,9 +443,9 @@ func test_scrub_is_repeatable():
 
 # 행위자 동작 장: 에디터에선 AnimatedSprite2D 가 돌지 않으므로 Actor:animation 키에서 지난 시간으로 장을 정한다 (2026-12-07)
 # 홍연 연출 예시 = 날아차기 (기본 공격, 2026-12-26)
-const HONG_KICK := "res://Scenes/performances/hongyeon_flykick.tscn"
+const HONG_KICK := "res://Scenes/performances/hongyeon/hongyeon_flykick.tscn"
 # 카드가 쓰지 않는 연출 (기본 연출로 행위자를 찾는지 볼 때)
-const UNUSED_PERF := "res://Scenes/performances/hongyeon_mark.tscn"
+const UNUSED_PERF := "res://Scenes/performances/hit_spark.tscn"
 
 func _hong_source(v: PerformanceStageView) -> Node:
 	var src: Node = load(HONG_KICK).instantiate()
@@ -852,11 +852,28 @@ func test_playing_through_hit_spawns_burst_at_enemy():
 		assert_almost_eq(bursts[0].get_node("Sparks").direction, dir, Vector2(0.001, 0.001))
 	vs[0].release_slowmo()
 
+func test_no_hit_effect_spawns_no_burst():
+	var vs := _with_source()
+	vs[1].set(&"no_hit_effect", true)
+	_play_across(vs[0], vs[1], HIT - 0.02, HIT + 0.01)
+	assert_eq(vs[0].world().get_children().filter(func(c): return c is HitBurst).size(), 0)
+	vs[0].release_slowmo()
+
 func test_scrubbing_through_hit_spawns_no_burst():
 	var vs := _with_source()
 	vs[1].set(&"hit_effect", load("res://Scenes/performances/hit_burst.tscn"))
 	_scrub(vs[0], vs[1], HIT + 0.05)
 	assert_eq(vs[0].world().get_children().filter(func(c): return c is HitBurst).size(), 0)
+
+# 피 튀기기 (BloodBurst, 2026-12-27): 무작위 파티클이라 ▶ 로 puff 키를 지날 때만, 막대를 끌 때는 없음
+func test_playing_through_blood_key_bursts_once():
+	var v := _view()
+	var src := _puff_source(v, "res://Scenes/performances/blood_burst.tscn")
+	var bloods := func(): return v.world().find_children("*", "BloodBurst", true, false).filter(func(c): return c.get_children().any(func(p): return p.emitting))
+	_scrub(v, src, 0.25)
+	assert_eq(bloods.call().size(), 0, "막대 끌기")
+	_play_across(v, src, 0.15, 0.21)
+	assert_eq(bloods.call().size(), 1)
 
 # 그림 s 의 원래 자리 가운데 (창의 World 좌표 — 피격 반응의 넉백·흔들림은 뺌)
 func _sprite_center_in_world(v: PerformanceStageView, s: AnimatedSprite2D) -> Vector2:

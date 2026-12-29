@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bn01pdw3v6blp"]
+
+[ext_resource type="Script" uid="uid://b62ah8q6oubwm" path="res://Scripts/cards/card_condition.gd" id="1_ixhej"]
+[ext_resource type="Script" uid="uid://bnh0ympppx7jt" path="res://Scripts/cards/conditions/has_status_condition.gd" id="2_k7drn"]
+[ext_resource type="Script" uid="uid://dr8coel3mswww" path="res://Scripts/cards/card_cost.gd" id="3_410h1"]
+[ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_7a2j0"]
+[ext_resource type="Script" uid="uid://mnf67e4ffrkb" path="res://Scripts/cards/effects/set_weather_effect.gd" id="5_cvadm"]
+[ext_resource type="Resource" uid="uid://ciieqp4u3mi55" path="res://weather/blood_rain.tres" id="6_ddqvq"]
+[ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="7_a3djr"]
+
+[sub_resource type="Resource" id="Resource_jjy25"]
+script = ExtResource("2_k7drn")
+status_id = "hyeoran"
+min_stacks = 0
+
+[sub_resource type="Resource" id="Resource_d45xd"]
+script = ExtResource("5_cvadm")
+weather = ExtResource("6_ddqvq")
+
+[resource]
+script = ExtResource("7_a3djr")
+id = "hongyeon_ultimate"
+name_loc = Dictionary[String, String]({
+"en": "Blood Rain",
+"ko": "핏빛 비"
+})
+description_loc = Dictionary[String, String]({
+"en": "Once per battle, at Blood Eye level 4
+The weather becomes Blood Rain
+· Ally attacks that deal HP damage apply 1 Bleed
+· Allies heal 10% of damage dealt to bleeding enemies
+· All units gain 1 Bleed every draw phase",
+"ko": "혈안(레벨 4)이 되면 전투에 한 번
+날씨가 핏빛 비로 바뀐다
+· 아군의 공격이 적에게 HP 피해를 주면 출혈 1
+· 출혈 걸린 적에게 준 피해의 10%만큼 공격한 아군이 회복
+· 모든 유닛의 드로우 턴에 출혈 1"
+})
+sp = 0
+category = "special"
+attack_type = "self"
+keywords = PackedStringArray()
+conditions = Array[ExtResource("1_ixhej")]([SubResource("Resource_jjy25")])
+effects = Array[ExtResource("4_7a2j0")]([SubResource("Resource_d45xd")])

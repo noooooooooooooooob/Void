@@ -232,3 +232,18 @@ func test_card_shapes():
 	assert_true(locked.get_node("%PlateLocked").visible)
 	assert_false(locked.get_node("%Title").visible)
 	assert_eq(locked.size.y, 92.0)
+
+# 날씨 줄 (2026-12-27): 나올 수 있는 날씨 목록, 날씨가 없는 의뢰면 줄째로 숨김
+func test_detail_lists_weathers():
+	var with := _req("W")
+	with.weathers = [load("res://weather/clear.tres"), load("res://weather/rain.tres"), load("res://weather/fog.tres")]
+	var without := _req("X")
+	var b := _board([with, without] as Array[RequestData])
+	b.select(with)
+	assert_eq(b.get_node("%Weather").text, "맑음 · 비 · 안개")
+	assert_string_contains(b.get_node("%Weather").tooltip_text, "비: 모든 유닛 공격력 −10%")
+	for n in ["%Weather", "%WeatherKey", "%WeatherLine"]:
+		assert_true(b.get_node(n).visible, n)
+	b.select(without)
+	for n in ["%Weather", "%WeatherKey", "%WeatherLine"]:
+		assert_false(b.get_node(n).visible, n)

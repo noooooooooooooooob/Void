@@ -20,44 +20,100 @@ layer = 10
 
 [node name="Panel" type="PanelContainer" parent="PanelLayer" unique_id=2008041832]
 offset_left = 16.0
-offset_top = 16.0
+offset_top = 320.0
 offset_right = 16.0
-offset_bottom = 16.0
+offset_bottom = 320.0
 
-[node name="Row" type="HBoxContainer" parent="PanelLayer/Panel" unique_id=280008477]
+[node name="Rows" type="VBoxContainer" parent="PanelLayer/Panel" unique_id=1004148059]
+layout_mode = 2
+
+[node name="ActorRow" type="HBoxContainer" parent="PanelLayer/Panel/Rows" unique_id=711881280]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="CardLabel" type="Label" parent="PanelLayer/Panel/Row" unique_id=393823324]
+[node name="ActorLabel" type="Label" parent="PanelLayer/Panel/Rows/ActorRow" unique_id=1480878041]
+layout_mode = 2
+text = "캐릭터"
+
+[node name="ActorList" type="OptionButton" parent="PanelLayer/Panel/Rows/ActorRow" unique_id=1323803213]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CardLabel" type="Label" parent="PanelLayer/Panel/Rows/ActorRow" unique_id=393823324]
 layout_mode = 2
 text = "카드"
 
-[node name="CardList" type="OptionButton" parent="PanelLayer/Panel/Row" unique_id=1310005059]
+[node name="CardList" type="OptionButton" parent="PanelLayer/Panel/Rows/ActorRow" unique_id=1310005059]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="TargetLabel" type="Label" parent="PanelLayer/Panel/Row" unique_id=1010881004]
+[node name="ActorCellLabel" type="Label" parent="PanelLayer/Panel/Rows/ActorRow" unique_id=2076766010]
 layout_mode = 2
-text = "대상"
+text = "내 칸"
 
-[node name="TargetList" type="OptionButton" parent="PanelLayer/Panel/Row" unique_id=277416689]
+[node name="ActorCellList" type="OptionButton" parent="PanelLayer/Panel/Rows/ActorRow" unique_id=1335162571]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="PlayButton" type="Button" parent="PanelLayer/Panel/Row" unique_id=1897321504]
+[node name="TargetRow" type="HBoxContainer" parent="PanelLayer/Panel/Rows" unique_id=806700098]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TargetLabel" type="Label" parent="PanelLayer/Panel/Rows/TargetRow" unique_id=1010881004]
+layout_mode = 2
+text = "상대"
+
+[node name="TargetList" type="OptionButton" parent="PanelLayer/Panel/Rows/TargetRow" unique_id=277416689]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TargetCellLabel" type="Label" parent="PanelLayer/Panel/Rows/TargetRow" unique_id=1753790508]
+layout_mode = 2
+text = "상대 칸"
+
+[node name="TargetCellList" type="OptionButton" parent="PanelLayer/Panel/Rows/TargetRow" unique_id=1917024263]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BackgroundLabel" type="Label" parent="PanelLayer/Panel/Rows/TargetRow" unique_id=2047310498]
+layout_mode = 2
+text = "배경"
+
+[node name="BackgroundList" type="OptionButton" parent="PanelLayer/Panel/Rows/TargetRow" unique_id=338803900]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Row" type="HBoxContainer" parent="PanelLayer/Panel/Rows" unique_id=280008477]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LevelLabel" type="Label" parent="PanelLayer/Panel/Rows/Row" unique_id=1290559959]
+layout_mode = 2
+text = "혈안"
+
+[node name="LevelList" type="OptionButton" parent="PanelLayer/Panel/Rows/Row" unique_id=793401004]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="PanelLayer/Panel/Rows/Row" unique_id=1897321504]
 unique_name_in_owner = true
 layout_mode = 2
 text = "▶ 재생"
 
-[node name="LoopCheck" type="CheckBox" parent="PanelLayer/Panel/Row" unique_id=1460856002]
+[node name="LoopCheck" type="CheckBox" parent="PanelLayer/Panel/Rows/Row" unique_id=1460856002]
 unique_name_in_owner = true
 layout_mode = 2
 text = "반복"
 
-[node name="SpeedLabel" type="Label" parent="PanelLayer/Panel/Row" unique_id=72053776]
+[node name="SpeedLabel" type="Label" parent="PanelLayer/Panel/Rows/Row" unique_id=72053776]
 layout_mode = 2
 text = "속도"
 
-[node name="SpeedList" type="OptionButton" parent="PanelLayer/Panel/Row" unique_id=2068657094]
+[node name="SpeedList" type="OptionButton" parent="PanelLayer/Panel/Rows/Row" unique_id=2068657094]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="Notice" type="Label" parent="PanelLayer/Panel/Rows/Row" unique_id=2044316089]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.35, 1)

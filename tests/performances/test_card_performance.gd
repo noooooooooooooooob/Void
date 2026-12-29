@@ -137,6 +137,7 @@ func test_overrides_default_to_unset():
 	var p := CardPerformance.new()
 	assert_eq([p.return_time, p.hit_shake, p.hitstop_time, p.hitstop_speed, p.knockback], [-1.0, -1.0, -1.0, -1.0, -1.0])
 	assert_null(p.hit_effect)
+	assert_false(p.no_hit_effect)
 	assert_null(p.hit_sound)
 	# 2026-11-21: 피격 반응 값 전부 카드별로 (수치 -1 = 공통값, 색은 알파 0 = 공통값)
 	assert_eq([p.hit_unit_shake, p.shake_time, p.flash_time, p.knockback_return, p.pitch_jitter], [-1.0, -1.0, -1.0, -1.0, -1.0])

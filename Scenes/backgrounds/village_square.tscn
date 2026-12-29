@@ -1,23 +1,25 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bbqb325732qbf"]
 
-[ext_resource type="Texture2D" path="res://Art/expedition/square.png" id="1"]
-[ext_resource type="Script" path="res://Scripts/ui/village_style.gd" id="2"]
-[ext_resource type="PackedScene" path="res://Scenes/ui/battle_screen/battle_board.tscn" id="7_20d21"]
+[ext_resource type="Texture2D" uid="uid://dutc41oti74h7" path="res://Art/expedition/square.png" id="1"]
+[ext_resource type="Script" uid="uid://d2ry4wl6gp6gs" path="res://Scripts/ui/village_style.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://c5yxjecsyp5ug" path="res://Scenes/ui/battle_screen/battle_board.tscn" id="7_20d21"]
 
-[node name="VillageSquare" type="Control"]
+[node name="VillageSquare" type="Control" unique_id=1746200486]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 
-[node name="Square" type="Sprite2D" parent="."]
+[node name="Square" type="Sprite2D" parent="." unique_id=1925444689]
 texture_filter = 1
+scale = Vector2(3, 3)
 texture = ExtResource("1")
 centered = false
-scale = Vector2(3, 3)
 
-[node name="Presentation" type="Node" parent="."]
+[node name="Presentation" type="Node" parent="." unique_id=1427940215]
 script = ExtResource("2")
 
 [node name="Ally Board" parent="." unique_id=1544493984 instance=ExtResource("7_20d21")]
@@ -38,3 +40,8 @@ offset_bottom = 762.0
 side = 1
 corners = PackedVector2Array(-105, 422, 630, 422, 934, 804, 112, 804)
 cell_gap = 0.06
+
+[node name="FloorArea" type="Polygon2D" parent="." unique_id=195522504 groups=["floor_area"]]
+visible = false
+color = Color(1, 0, 0, 0.35)
+polygon = PackedVector2Array(0, 632, 1920, 632, 1920, 1080, 0, 1080)
