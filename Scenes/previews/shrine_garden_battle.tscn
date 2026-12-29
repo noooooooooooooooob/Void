@@ -1,10 +1,30 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dbhkudris16kl"]
 
-[ext_resource type="PackedScene" path="res://Scenes/ui/battle_screen/battle_screen.tscn" id="1_screen"]
-[ext_resource type="Script" path="res://Scripts/ui/shrine_garden_preview.gd" id="2_script"]
+[ext_resource type="PackedScene" uid="uid://0v6xwnruplme" path="res://Scenes/ui/battle_screen/battle_screen.tscn" id="1_screen"]
+[ext_resource type="Script" uid="uid://bwuf5gwes4nop" path="res://Scripts/ui/shrine_garden_preview.gd" id="2_script"]
 [ext_resource type="Resource" uid="uid://blwdtpgpp3b1y" path="res://requests/신사 정원의 꺼진 등롱.tres" id="3_request"]
 
-[node name="ShrineGardenBattle" instance=ExtResource("1_screen")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vymok"]
+resource_local_to_scene = true
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.9843137, 0.98039216, 0.96862745, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.7647059, 0.25490198, 0.22745098, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="ShrineGardenBattle" unique_id=695408952 instance=ExtResource("1_screen")]
 script = ExtResource("2_script")
-battle_seed = 3
 request = ExtResource("3_request")
+battle_seed = 3
+
+[node name="IntentCard" parent="OverlayLayer" parent_id_path=PackedInt32Array(1324711204) index="5" unique_id=1500508533]
+theme_override_styles/panel = SubResource("StyleBoxFlat_vymok")
