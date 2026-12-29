@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://cuv4v14vss7h5"]
 
+[ext_resource type="Texture2D" uid="uid://c2i3mwckpwh1y" path="res://Art/ui/ink/icons/sbreak.png" id="1_6licf"]
 [ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_r2cv8"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_6licf"]
 [ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_lcur3"]
@@ -30,3 +31,6 @@ description_loc = Dictionary[String, String]({
 tag = 1
 triggers = Array[ExtResource("3_lcur3")]([SubResource("Resource_t60x8")])
 block_gained_percent = -50.0
+icon = ExtResource("1_6licf")
+icon_color = Color(0.56078434, 0.7058824, 0.8392157, 1)
+count_kind = 1

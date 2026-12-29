@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="1_apssk"]
 [ext_resource type="Script" uid="uid://ca2p2p884mb7r" path="res://Scripts/battle/weather_data.gd" id="2_ksvg3"]
+[ext_resource type="Texture2D" uid="uid://bsd3wlnoo8mbw" path="res://Art/ui/ink/icons/sun.png" id="3_ksvg3"]
 
 [resource]
 script = ExtResource("2_ksvg3")
@@ -14,3 +15,5 @@ description_loc = Dictionary[String, String]({
 "en": "No effect",
 "ko": "효과 없음"
 })
+symbol = ExtResource("3_ksvg3")
+symbol_color = Color(1, 0.7254902, 0.23529412, 1)

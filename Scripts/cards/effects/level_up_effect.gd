@@ -58,6 +58,17 @@ func apply(ctx: EffectContext) -> void:
 	ctx.battle.queue_instinct_pick(u)
 
 
+## 이 상태가 다음 레벨로 오르는 데 필요한 코인. 마지막 레벨이거나 레벨이 없는 상태면 -1 (설명 쪽지가 쓴다)
+static func next_cost(inst: StatusInstance) -> int:
+	for t in inst.data.triggers:
+		if t == null:
+			continue
+		for e in t.effects:
+			if e is LevelUpEffect and not e.start and inst.level + 1 < e.steps.size() and e.steps[inst.level + 1]:
+				return e.steps[inst.level + 1].coins_needed
+	return -1
+
+
 ## 쓸 레벨 표: steps 가 있으면 그것, 비었으면 상태 트리거 안의 (start 아닌) 레벨업 효과의 표
 func _table(inst: StatusInstance) -> Array[LevelStep]:
 	if not steps.is_empty():

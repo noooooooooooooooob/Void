@@ -1,38 +1,79 @@
+@tool
 class_name TargetArrow
 extends Node2D
-## 대상을 고르는 카드를 집었을 때 카드에서 마우스(또는 고정 대상)까지 이어지는 휜 화살표 (슬레이 더 스파이어 방식, 사용자 결정 2026-11-05).
-## 전투 화면(battle_screen.tscn)에 하나 들어 있고, 화면 스크립트가 set_points() 로 시작·끝 점만 바꾼다.
-## 모양(굵기·색)은 target_arrow.tscn 의 Line / Head 노드에서 편집한다.
+## 누가 누구를 노리는지 바닥에 그리는 곧은 화살 (`target_arrow.tscn`). 전투 화면의 World 안에 하나 있다.
+## 줄기는 유닛 아래, 촉(Head 노드)은 유닛 위에 그려서 앞사람 얼굴을 가리지 않는다.
+## 배경과 같은 도트 크기로 그린다. 전투 화면이 set_points() 로 두 끝과 색만 바꾼다.
+## (예전의 카드에서 나오는 휜 화살은 2026-12-30 먹과 양피지 UI 에서 바꿈)
 
-## 고를 수 있는 대상 위에 있을 때 색
-@export var valid_color := Color("ff5a5a")
-## 대상이 아닌 곳에 있을 때 색
-@export var idle_color := Color("e8e2f0")
-## 곡선이 위로 휘는 정도 (두 점 거리 대비 비율)
-@export var bend := 0.35
-## 곡선을 이루는 점 개수
-@export var segments := 24
-
-@onready var _line: Line2D = $Line      # 곡선 몸통
-@onready var _head: Polygon2D = $Head   # 끝의 화살촉 (원점이 끝, +x 방향을 향하게 그려 둔 삼각형)
-
-
-## 화살표를 from → to 로 다시 그린다 (화면 좌표).
-## 2차 베지어: 조절점은 두 점의 가운데에서 위쪽으로 거리 × bend 만큼 올린 곳.
-func set_points(from: Vector2, to: Vector2) -> void:
-	var mid := (from + to) * 0.5 + Vector2(0, -from.distance_to(to) * bend)
-	var pts := PackedVector2Array()
-	for i in segments + 1:
-		var t := float(i) / segments
-		pts.append(from.lerp(mid, t).lerp(mid.lerp(to, t), t))
-	_line.points = pts
-	_head.position = to
-	# 화살촉 방향 = 곡선 끝의 진행 방향
-	_head.rotation = (to - pts[pts.size() - 2]).angle() if pts.size() > 1 else 0.0
+## 색 (고르는 중 = 등불색, 적이 할 일 = 붉은색)
+@export var color := Color("ffb93c"):
+	set(v):
+		color = v
+		_redraw()
+## 줄기 굵기 (px)
+@export var width := 9.0
+## 둘레의 먹 테두리 굵기 (px)
+@export var edge := 3.0
+## 촉의 길이와 폭의 절반 (px)
+@export var head_length := 24.0
+@export var head_half := 21.0
+## 두 끝이 이보다 가까우면 그리지 않는다 (px)
+@export var min_length := 30.0
+## 시작과 끝 (이 노드 기준 px)
+@export var from := Vector2.ZERO:
+	set(v):
+		from = v
+		_redraw()
+@export var to := Vector2(240, 0):
+	set(v):
+		to = v
+		_redraw()
 
 
-## 지금 마우스가 고를 수 있는 대상 위인지에 따라 색을 바꾼다.
-func set_valid(on: bool) -> void:
-	var c := valid_color if on else idle_color
-	_line.default_color = c
-	_head.color = c
+func _ready() -> void:
+	$Head.draw.connect(_draw_head)
+	_redraw()
+
+
+## 화살을 from → to 로 다시 그린다 (화면 좌표)
+func set_points(start: Vector2, end: Vector2, tint: Color) -> void:
+	color = tint
+	from = to_local(start)
+	to = to_local(end)
+
+
+func _redraw() -> void:
+	if is_node_ready():
+		queue_redraw()
+		$Head.queue_redraw()
+
+
+func _draw() -> void:
+	var length := from.distance_to(to)
+	if length < min_length:
+		return
+	var dir := (to - from) / length
+	var side := dir.orthogonal()
+	# 줄기는 촉이 시작되는 곳까지만
+	var stop := to - dir * head_length
+	for layer in [[width * 0.5 + edge, UiInk.INK], [width * 0.5, color]]:
+		var w: Vector2 = side * layer[0]
+		_fill(self, PackedVector2Array([from - w, stop - w, stop + w, from + w]), layer[1])
+
+
+# 촉: 유닛보다 위에 그리도록 Head 노드에
+func _draw_head() -> void:
+	var length := from.distance_to(to)
+	if length < min_length:
+		return
+	var dir := (to - from) / length
+	var side := dir.orthogonal()
+	var base := to - dir * head_length
+	_fill($Head, PackedVector2Array([to + dir * edge * 2.0, base - side * (head_half + edge * 2.0) - dir * edge, base + side * (head_half + edge * 2.0) - dir * edge]), UiInk.INK)
+	_fill($Head, PackedVector2Array([to, base - side * head_half, base + side * head_half]), color)
+
+
+func _fill(on: CanvasItem, points: PackedVector2Array, tint: Color) -> void:
+	for r in GridCell.fill_rects(points, Vector2.ZERO):
+		on.draw_rect(r, tint)

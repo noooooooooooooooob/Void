@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://cy8fqhxaxkkp8"]
 
 [ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_1y84c"]
+[ext_resource type="Texture2D" uid="uid://2uqmnd0cem0k" path="res://Art/ui/ink/icons/cover.png" id="1_3yf4b"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_3yf4b"]
 [ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_fjj5w"]
 [ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_bx0j5"]
@@ -30,3 +31,5 @@ description_loc = Dictionary[String, String]({
 guarded_by_applier = true
 guard_reduction = 30.0
 triggers = Array[ExtResource("3_fjj5w")]([SubResource("Resource_2fery")])
+icon = ExtResource("1_3yf4b")
+icon_color = Color(1, 0.8862745, 0.627451, 1)

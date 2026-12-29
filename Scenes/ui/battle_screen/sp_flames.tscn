@@ -1,0 +1,190 @@
+[gd_scene format=3 uid="uid://gqmqpiyjoj6t"]
+
+[ext_resource type="Script" uid="uid://bcny254cr5wv" path="res://Scripts/ui/sp_flames.gd" id="1_lxfht"]
+[ext_resource type="Texture2D" uid="uid://caurldgps3tnk" path="res://Art/ui/ink/marks/big_flame_on.png" id="2_x4cod"]
+[ext_resource type="Texture2D" uid="uid://cxkcga3xxvuuj" path="res://Art/ui/ink/marks/big_flame_off.png" id="3_2rhsd"]
+
+[sub_resource type="Animation" id="Animation_lxfht"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:spend_dark")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_x4cod"]
+length = 0.44
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:spend_dark")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.22),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2rhsd"]
+_data = {
+&"RESET": SubResource("Animation_lxfht"),
+&"spend": SubResource("Animation_x4cod")
+}
+
+[sub_resource type="Animation" id="Animation_fmo0i"]
+length = 0.51
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Poor:visible")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.07, 0.14, 0.21, 0.28, 0.35, 0.42, 0.49, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true, false, true, false, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pl17g"]
+_data = {
+&"poor": SubResource("Animation_fmo0i")
+}
+
+[node name="SpFlames" type="Control" unique_id=1430855090]
+texture_filter = 1
+custom_minimum_size = Vector2(252, 48)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 252.0
+offset_bottom = 48.0
+mouse_filter = 2
+script = ExtResource("1_lxfht")
+lit_texture = ExtResource("2_x4cod")
+unlit_texture = ExtResource("3_2rhsd")
+
+[node name="Flames" type="Control" parent="." unique_id=1942224656]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Flame1" type="TextureRect" parent="Flames" unique_id=1000456441]
+layout_mode = 0
+offset_right = 36.0
+offset_bottom = 42.0
+mouse_filter = 2
+texture = ExtResource("2_x4cod")
+
+[node name="Flame2" type="TextureRect" parent="Flames" unique_id=960806964]
+layout_mode = 0
+offset_left = 42.0
+offset_right = 78.0
+offset_bottom = 42.0
+mouse_filter = 2
+texture = ExtResource("2_x4cod")
+
+[node name="Flame3" type="TextureRect" parent="Flames" unique_id=1540833754]
+layout_mode = 0
+offset_left = 84.0
+offset_right = 120.0
+offset_bottom = 42.0
+mouse_filter = 2
+texture = ExtResource("3_2rhsd")
+
+[node name="Flame4" type="TextureRect" parent="Flames" unique_id=859205484]
+visible = false
+layout_mode = 0
+offset_left = 126.0
+offset_right = 162.0
+offset_bottom = 42.0
+mouse_filter = 2
+texture = ExtResource("3_2rhsd")
+
+[node name="Flame5" type="TextureRect" parent="Flames" unique_id=1716637583]
+visible = false
+layout_mode = 0
+offset_left = 168.0
+offset_right = 204.0
+offset_bottom = 42.0
+mouse_filter = 2
+texture = ExtResource("3_2rhsd")
+
+[node name="Flame6" type="TextureRect" parent="Flames" unique_id=1434302918]
+visible = false
+layout_mode = 0
+offset_left = 210.0
+offset_right = 246.0
+offset_bottom = 42.0
+mouse_filter = 2
+texture = ExtResource("3_2rhsd")
+
+[node name="Flame7" type="TextureRect" parent="Flames" unique_id=404640632]
+visible = false
+layout_mode = 0
+offset_left = 252.0
+offset_right = 288.0
+offset_bottom = 42.0
+mouse_filter = 2
+texture = ExtResource("3_2rhsd")
+
+[node name="Flame8" type="TextureRect" parent="Flames" unique_id=2028594911]
+visible = false
+layout_mode = 0
+offset_left = 294.0
+offset_right = 330.0
+offset_bottom = 42.0
+mouse_filter = 2
+texture = ExtResource("3_2rhsd")
+
+[node name="Many" type="HBoxContainer" parent="." unique_id=1426536250]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 42.0
+mouse_filter = 2
+theme_override_constants/separation = 9
+
+[node name="Flame" type="TextureRect" parent="Many" unique_id=486429027]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_x4cod")
+stretch_mode = 3
+
+[node name="Count" type="Label" parent="Many" unique_id=1129265164]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+theme_type_variation = &"Strong"
+text = "9"
+
+[node name="Poor" type="ColorRect" parent="." unique_id=1642415363]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = -3.0
+offset_top = 48.0
+offset_right = 123.0
+offset_bottom = 51.0
+mouse_filter = 2
+color = Color(0.8862745, 0.28235295, 0.23921569, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1398500287]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_2rhsd")
+
+[node name="PoorPlayer" type="AnimationPlayer" parent="." unique_id=619093419]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_pl17g")

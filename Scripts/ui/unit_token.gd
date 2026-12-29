@@ -36,6 +36,8 @@ var dim := 0.0:
 		dim = v
 		if is_node_ready():
 			_apply_dim()
+## 예고의 숫자를 알려 주는 함수: 예고(EnemyIntent) → 지금 대상에게 줄 결과값. 전투 화면이 넣는다. 비우면 숫자 없이 그림만
+var amount_of := Callable()
 ## 이 전투에서만 쓰는 그림 묶음. 비어 있으면 유닛 데이터의 그림을 쓴다.
 var stage_frames: SpriteFrames
 ## 이 전투의 그림 한 칸 너비(화면 px). 0이면 유닛의 battle_scale을 따른다.
@@ -323,9 +325,15 @@ func _refresh_intents() -> void:
 		icon.unhovered.connect(func(): intent_unhovered.emit())
 		_intent_row.add_child(icon)
 	for i in shown.size():
-		(_intent_row.get_child(i) as IntentIcon).set_intent(unit, shown[i])
+		(_intent_row.get_child(i) as IntentIcon).set_intent(unit, shown[i], amount_of.call(shown[i]) if amount_of.is_valid() else 0)
 	_place_intent_row()
 	_refreshing_intents = false
+
+
+## 예고 which 의 딱지만 테두리를 등불색으로 (null = 모두 원래대로)
+func light_intent(which: EnemyIntent) -> void:
+	for icon: IntentIcon in _intent_row.get_children():
+		icon.set_lit(which != null and icon.intent == which)
 
 
 ## 예고 줄을 그림 꼭대기(그림이 없으면 박스 위) 위 가운데로 옮긴다.

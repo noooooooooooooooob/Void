@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="1_5afnp"]
 [ext_resource type="Resource" uid="uid://fqam2o8yl3m3" path="res://statuses/data/weather_fog.tres" id="2_hbixa"]
 [ext_resource type="Script" uid="uid://ca2p2p884mb7r" path="res://Scripts/battle/weather_data.gd" id="3_hf4kj"]
+[ext_resource type="Texture2D" uid="uid://cy3wv0nrnygk4" path="res://Art/ui/ink/icons/fog.png" id="4_hbixa"]
 
 [resource]
 script = ExtResource("3_hf4kj")
@@ -15,5 +16,7 @@ description_loc = Dictionary[String, String]({
 "en": "All units: Block gained −20%",
 "ko": "모든 유닛 얻는 방어도 −20%"
 })
+symbol = ExtResource("4_hbixa")
+symbol_color = Color(0.5411765, 0.5686275, 0.6156863, 1)
 ally_statuses = Array[ExtResource("1_5afnp")]([ExtResource("2_hbixa")])
 enemy_statuses = Array[ExtResource("1_5afnp")]([ExtResource("2_hbixa")])

@@ -107,16 +107,16 @@ func _queue(s: BattleScreen) -> PerformanceQueue:
 func test_card_without_performance_is_immediate():
 	var s := _screen()
 	_use(s, "타격")
-	assert_eq(_hp_text(s, _unit(s, "적A")), "35/45")
+	assert_eq(_hp_text(s, _unit(s, "적A")), "35")
 	assert_false(_queue(s).is_busy())
 
 func test_hp_waits_for_show_results():
 	var s := _screen()
 	_use(s, "연출타격")
 	assert_true(_queue(s).is_busy())
-	assert_eq(_hp_text(s, _unit(s, "적A")), "45/45")
+	assert_eq(_hp_text(s, _unit(s, "적A")), "45")
 	await wait_for_signal(_queue(s).drained, 2.0)
-	assert_eq(_hp_text(s, _unit(s, "적A")), "35/45")
+	assert_eq(_hp_text(s, _unit(s, "적A")), "35")
 
 func test_input_ignored_while_playing():
 	var s := _screen()
@@ -150,16 +150,16 @@ func test_two_enemy_cards_show_their_own_hp():
 	await wait_for_signal(_queue(s).drained, 3.0)
 	assert_eq(seen.size(), 2)
 	for e in seen:
-		assert_eq(e[0], "%d/%d" % [e[1], hero.get_stat(BattleTypes.Stat.HP)])
+		assert_eq(e[0], str(e[1]))
 		assert_eq(e[2], e[0])  # 옆 상태 패널도 같은 단계 값
 	assert_gt(seen[0][1], seen[1][1])
 
 func test_no_show_results_key_shows_at_end():
 	var s := _screen(_data(45, null, _perf([[0.1, "hit", []]], 0.2)))
 	_use(s, "연출타격")
-	assert_eq(_hp_text(s, _unit(s, "적A")), "45/45")
+	assert_eq(_hp_text(s, _unit(s, "적A")), "45")
 	await wait_for_signal(_queue(s).drained, 2.0)
-	assert_eq(_hp_text(s, _unit(s, "적A")), "35/45")
+	assert_eq(_hp_text(s, _unit(s, "적A")), "35")
 
 func test_auto_return_after_move():
 	var s := _screen(_data(45, null, _perf_x([[0.0, 0.0], [0.05, 200.0]], 0.15)))
@@ -940,9 +940,9 @@ func test_card_without_performance_uses_actor_attack_performance():
 	var s := _screen(d)
 	_use(s, "타격")
 	assert_true(_queue(s).is_busy())
-	assert_eq(_hp_text(s, _unit(s, "적A")), "45/45")
+	assert_eq(_hp_text(s, _unit(s, "적A")), "45")
 	await wait_for_signal(_queue(s).drained, 2.0)
-	assert_eq(_hp_text(s, _unit(s, "적A")), "35/45")
+	assert_eq(_hp_text(s, _unit(s, "적A")), "35")
 
 
 # 카드를 쓰면 연출 중에도 조준 화살표·대상 칸 표시가 바로 사라진다 (2026-12-08 사용자 요청)

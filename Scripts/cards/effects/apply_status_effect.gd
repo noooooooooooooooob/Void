@@ -17,6 +17,12 @@ extends CardEffect
 @export var by_applier: bool = false
 
 
+func forecast(ctx: EffectContext, out: BattleForecast) -> void:
+	if status:
+		for t in resolve_targets(ctx):
+			out.add_status(t, status, floori(stacks * scale_of(ctx, multiplier)))
+
+
 func apply(ctx: EffectContext) -> void:
 	if status == null:
 		return

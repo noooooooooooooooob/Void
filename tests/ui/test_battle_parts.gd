@@ -89,12 +89,14 @@ func test_unit_token_click_emits_unit():
 	assert_signal_emitted_with_parameters(t, "pressed", [u])
 
 func test_turn_portrait_current_and_speed():
-	var p: TurnPortrait = _scene("res://Scenes/ui/battle_screen/turn_portrait.tscn")
-	p.set_entry(_unit(), 7, true)
-	assert_eq(p.get_node("%Speed").text, "7")
-	assert_true(p.is_current)
-	p.set_entry(_unit(A), 3, false)
-	assert_false(p.is_current)
+	var now: TurnPortrait = _scene("res://Scenes/ui/battle_screen/turn_portrait_now.tscn")
+	now.set_entry(_unit(), 7)
+	assert_eq(now.speed, 7)
+	assert_true(now.is_current)
+	var next: TurnPortrait = _scene("res://Scenes/ui/battle_screen/turn_portrait.tscn")
+	next.set_entry(_unit(A), 3)
+	assert_eq(next.speed, 3)
+	assert_false(next.is_current)
 
 func test_status_row_shows_hp_and_statuses():
 	var r: UnitStatusRow = _scene("res://Scenes/ui/battle_screen/unit_status_row.tscn")
@@ -103,7 +105,7 @@ func test_status_row_shows_hp_and_statuses():
 	st.name_loc = {"ko": "출혈"}
 	u.add_status(st, 3, u)
 	r.set_unit(u)
-	assert_eq(r.get_node("%Hp").text, "45/45")
+	assert_eq(r.get_node("%Hp").text, "45")
 	var icons: Node = r.get_node("%StatusIcons")
 	assert_eq(icons.get_child_count(), 1)
 	assert_true(icons.get_child(0) is StatusIcon)
@@ -306,49 +308,3 @@ func test_status_row_skips_hidden_status():
 	u.add_status(Fixture.status("bleed"), 2, u)
 	r.set_unit(u)
 	assert_eq(r.get_node("%StatusIcons").get_child_count(), 1)
-
-func test_tooltip_highlights_current_note():
-	var icon: StatusIcon = _scene("res://Scenes/ui/battle_screen/status_icon.tscn")
-	var u := _unit()
-	var st := Fixture.status("eye")
-	st.tag = BattleTypes.StatusTag.PASSIVE
-	var inst := u.add_status(st, 2, u)
-	inst.notes = PackedStringArray(["미몽 — a", "반개 — b"])
-	inst.highlighted_note = 1
-	icon.set_status(st, 2, u)
-	var tip: Control = icon._make_custom_tooltip("")
-	add_child_autofree(tip)
-	var notes: RichTextLabel = tip.get_node("%Notes")
-	var text := notes.text
-	assert_string_contains(text, "미몽 — a")
-	assert_true(text.find("[color=") > text.find("미몽 — a"))
-	assert_true(text.find("[color=") < text.find("반개 — b"))
-
-func test_tooltip_escapes_brackets_in_notes():
-	var icon: StatusIcon = _scene("res://Scenes/ui/battle_screen/status_icon.tscn")
-	var u := _unit()
-	var st := Fixture.status("eye")
-	var inst := u.add_status(st, 1, u)
-	inst.notes = PackedStringArray(["[b]x"])
-	icon.set_status(st, 1, u)
-	var tip: Control = icon._make_custom_tooltip("")
-	add_child_autofree(tip)
-	assert_eq(tip.get_node("%Notes").get_parsed_text(), "[b]x")
-
-
-# ★ 궁극기 버튼 (2026-12-28): 켜 달라고 할 때만 보이고, 궁극기 연출이 없는 유닛은 못 누른다
-func test_status_row_ultimate_button():
-	var r: UnitStatusRow = _scene("res://Scenes/ui/battle_screen/unit_status_row.tscn")
-	var u := _unit()
-	r.set_unit(u)
-	var b: Button = r.get_node("%UltimateButton")
-	assert_false(b.visible, "기본은 숨김")
-	r.show_ultimate()
-	assert_true(b.visible)
-	assert_true(b.disabled, "궁극기 연출이 없음")
-	u.data.ultimate_performance = PackedScene.new()
-	r.show_ultimate()
-	assert_false(b.disabled)
-	watch_signals(r)
-	b.pressed.emit()
-	assert_signal_emitted_with_parameters(r, "ultimate_pressed", [u])

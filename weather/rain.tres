@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="1_2jdbk"]
 [ext_resource type="Resource" uid="uid://dccpi3gvmd2o5" path="res://statuses/data/weather_rain.tres" id="2_e0jps"]
 [ext_resource type="Script" uid="uid://ca2p2p884mb7r" path="res://Scripts/battle/weather_data.gd" id="3_6s53j"]
+[ext_resource type="Texture2D" uid="uid://rtpvi0cspwh4" path="res://Art/ui/ink/icons/rain.png" id="4_e0jps"]
 
 [resource]
 script = ExtResource("3_6s53j")
@@ -15,6 +16,8 @@ description_loc = Dictionary[String, String]({
 "en": "All units: Attack −10%",
 "ko": "모든 유닛 공격력 −10%"
 })
+symbol = ExtResource("4_e0jps")
+symbol_color = Color(0.34509805, 0.6509804, 0.84705883, 1)
 ally_statuses = Array[ExtResource("1_2jdbk")]([ExtResource("2_e0jps")])
 enemy_statuses = Array[ExtResource("1_2jdbk")]([ExtResource("2_e0jps")])
 rain = 0.3

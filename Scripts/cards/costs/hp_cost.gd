@@ -16,3 +16,7 @@ func can_pay(ctx: EffectContext) -> bool:
 
 func pay(ctx: EffectContext) -> void:
 	ctx.battle.lose_hp(ctx.actor, amount, ctx.source)
+
+
+func forecast(ctx: EffectContext, out: BattleForecast) -> void:
+	out.lose_hp(ctx.actor, amount)

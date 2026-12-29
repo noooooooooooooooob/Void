@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://dyfa8tr0akvqk"]
 
 [ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_1rtpj"]
+[ext_resource type="Texture2D" uid="uid://dg6v8l74at6jm" path="res://Art/ui/ink/icons/atkup.png" id="1_ivajm"]
 [ext_resource type="Script" uid="uid://dad2j14vp834v" path="res://Scripts/cards/values/stack_count_value.gd" id="2_ivajm"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="3_cxhht"]
 [ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="4_r021n"]
@@ -44,3 +45,5 @@ description_loc = Dictionary[String, String]({
 })
 triggers = Array[ExtResource("4_r021n")]([SubResource("Resource_e24jm")])
 modifiers = Array[ExtResource("1_1rtpj")]([SubResource("Resource_yr1mg")])
+icon = ExtResource("1_ivajm")
+icon_color = Color(1, 0.6039216, 0.54901963, 1)

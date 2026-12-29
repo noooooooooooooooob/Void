@@ -25,6 +25,15 @@ func preview_amount(ctx: EffectContext) -> int:
 	return -1
 
 
+func forecast(ctx: EffectContext, out: BattleForecast) -> void:
+	for cond in conditions:
+		if cond and not cond.check(ctx):
+			return
+	for effect in effects:
+		if effect:
+			effect.forecast(ctx, out)
+
+
 func apply(ctx: EffectContext) -> void:
 	for cond in conditions:
 		if cond and not cond.check(ctx):

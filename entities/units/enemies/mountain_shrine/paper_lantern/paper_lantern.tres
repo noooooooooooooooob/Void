@@ -16,6 +16,7 @@ name_loc = Dictionary[String, String]({
 })
 battle_frames = ExtResource("1_rjx31")
 battle_scale = 2.7
+portrait_shift = Vector2i(-2, 12)
 max_hp = 45
 attack = 9
 defense = 6

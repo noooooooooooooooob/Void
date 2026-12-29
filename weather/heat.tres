@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="1_1h811"]
 [ext_resource type="Resource" uid="uid://d4coy38ibol05" path="res://statuses/data/weather_heat.tres" id="2_m8ged"]
 [ext_resource type="Script" uid="uid://ca2p2p884mb7r" path="res://Scripts/battle/weather_data.gd" id="3_mc5ow"]
+[ext_resource type="Texture2D" uid="uid://dfi77hpybpsmm" path="res://Art/ui/ink/icons/heat.png" id="4_m8ged"]
 
 [resource]
 script = ExtResource("3_mc5ow")
@@ -15,5 +16,7 @@ description_loc = Dictionary[String, String]({
 "en": "All units: Healing received −20%",
 "ko": "모든 유닛 받는 회복 −20%"
 })
+symbol = ExtResource("4_m8ged")
+symbol_color = Color(1, 0.6039216, 0.36078432, 1)
 ally_statuses = Array[ExtResource("1_1h811")]([ExtResource("2_m8ged")])
 enemy_statuses = Array[ExtResource("1_1h811")]([ExtResource("2_m8ged")])

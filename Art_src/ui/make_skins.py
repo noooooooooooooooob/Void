@@ -105,8 +105,30 @@ def frame(name, c, inner=None):
     im.save(os.path.join(OUT, name + '.png'))
 
 
+def intent():
+    """적 머리 위 할 일 딱지: 먹 바탕, 흰 테두리(씬에서 종류 색으로 물들인다), 아래로 뾰족한 꼬리"""
+    def save(im, name):
+        im.save(os.path.join(OUT, '..', 'battle', name + '.png'))
+    im, d = canvas(9, 9, 0)
+    box(d, 1, 0, 7, 9, INK)
+    box(d, 0, 1, 9, 7, INK)
+    save(im, 'intent_back')
+    im, d = canvas(9, 9, 0)
+    for r in ((2, 1, 5, 1), (2, 7, 5, 1), (1, 2, 1, 5), (7, 2, 1, 5)):
+        box(d, *r, '#ffffff')
+    save(im, 'intent_edge')
+    im, d = canvas(5, 3, 0)
+    box(d, 0, 0, 5, 1, '#ffffff')
+    box(d, 1, 0, 3, 2, '#ffffff')
+    box(d, 2, 2, 1, 1, '#ffffff')
+    box(d, 1, 0, 3, 1, INK)
+    box(d, 2, 1, 1, 1, INK)
+    save(im, 'intent_tail')
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
+    intent()
     block('button', WHITE, EDGE)
     block('button_hover', WHITE, EDGE, hover=LAMP)
     block('button_pressed', WHITE, EDGE, hover=LAMP, down=True)

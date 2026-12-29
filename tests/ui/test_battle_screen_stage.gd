@@ -251,7 +251,7 @@ func test_full_bag_click_item_offers_swap():
 	assert_false(s.get_node("%DropBox").visible)
 	s.click_item()
 	assert_true(s.get_node("%DropBox").visible)
-	assert_eq(s.get_node("%DropSlots").get_child(2).get_node("%Name").text, "헌약2")
+	assert_eq(s.get_node("%DropSlots").get_child(2).item.loc_name(), "헌약2")
 	assert_eq(StageRun.inventory.items.size(), 5)
 	s.get_node("%DropSlots").get_child(2).pressed.emit(2)   # 바꿀 칸을 누름
 	assert_null(s.reward.item)

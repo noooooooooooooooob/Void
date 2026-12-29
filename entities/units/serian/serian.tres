@@ -19,4 +19,5 @@ name_loc = Dictionary[String, String]({
 battle_frames = ExtResource("1_ov1k5")
 battle_scale = 10.0
 battle_pixel_art = true
+portrait_shift = Vector2i(12, 6)
 deck = Array[ExtResource("2_8rrgk")]([ExtResource("3_v85xy"), ExtResource("4_es5im"), ExtResource("5_rlgns"), ExtResource("6_7ejb7"), ExtResource("3_v85xy"), ExtResource("4_es5im"), ExtResource("5_rlgns"), ExtResource("6_7ejb7")])

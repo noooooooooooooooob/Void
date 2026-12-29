@@ -14,6 +14,10 @@ extends Resource
 @export var description_loc: Dictionary[String, String] = {}
 ## 날씨 아이콘 그림 (정사각형). 비우면 색 네모 + 이름 첫 글자로 보인다
 @export var icon: Texture2D
+## 전투 화면 위와 의뢰 게시판에서 이름 앞에 붙는 기호 (흰 도트 그림, Art/ui/ink/icons). 색은 symbol_color
+@export var symbol: Texture2D
+## 기호 색
+@export var symbol_color := Color.WHITE
 ## 이 날씨 동안 아군에게 거는 상태. 면역이 막지 않게 PASSIVE, 상태 칸에 안 보이게 hidden 으로 만든다
 @export var ally_statuses: Array[StatusData] = []
 ## 이 날씨 동안 적에게 거는 상태. 규칙은 ally_statuses 와 같다

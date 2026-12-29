@@ -16,9 +16,10 @@ func _layer(path: String) -> int:
 
 func test_world_stays_on_base_canvas():
 	assert_eq(_layer("%World"), 0)
+	assert_eq(_layer("%TargetArrow"), 0, "화살은 바닥에 그린다")
 
 func test_ui_on_layer_2():
-	for p in ["%RoundLabel", "%TurnQueue", "%TurnBanner", "%AllyPanel", "%EnemyPanel", "%Log", "%Hand", "UiLayer/BottomLeft", "UiLayer/BottomRight"]:
+	for p in ["%RoundLabel", "%TurnQueue", "%InkFrame", "%AllyPanel", "%EnemyPanel", "%Log", "%Hand", "UiLayer/BottomLeft", "UiLayer/BottomRight"]:
 		assert_eq(_layer(p), 2, p)
 
 func test_front_on_layer_3():
@@ -26,7 +27,7 @@ func test_front_on_layer_3():
 	assert_eq(_layer("%FloatLayer"), 3)
 
 func test_overlay_on_layer_4():
-	for p in ["%BagPanel", "%TargetArrow", "%ResultOverlay", "%BackButton"]:
+	for p in ["%BagPanel", "%ResultOverlay", "%BackButton", "%Toast", "%InfoTip"]:
 		assert_eq(_layer(p), 4, p)
 
 # 화면 흔들기는 뷰포트 canvas_transform 을 흔든다. UI·연출·덮개 층은 그것을 따라가야 같이 흔들린다

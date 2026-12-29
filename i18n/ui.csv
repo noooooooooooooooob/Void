@@ -148,16 +148,16 @@ UI_BAG_DISCARD,가방 버리기 칸,버리기,Discard
 UI_BAG_DISCARD_TIP,가방 버리기 칸 툴팁,아이템을 끌어 여기에 놓으면 버린다,Drag an item here to discard it
 UI_ITEM_HEAL_HP,소비 아이템 효과 줄 HP,HP 회복,Restore HP
 UI_ITEM_HEAL_SP,소비 아이템 효과 줄 SP,SP 회복,Restore SP
-UI_BATTLE_ROUND,전투 위 라운드 (%d = 라운드),라운드 %d,Round %d
-UI_BATTLE_TURN_ALLY,전투 차례 배너 아군 (%s = 이름),내 차례 · %s,Your turn · %s
-UI_BATTLE_TURN_ENEMY,전투 차례 배너 적,적 차례 · %s,Enemy turn · %s
-UI_BATTLE_DECK,덱 뭉치 장수,덱 %d,Deck %d
-UI_BATTLE_GRAVE,묘지 뭉치 장수,묘지 %d,Graveyard %d
-UI_BATTLE_EXILE,제외 더미 장수,제외 %d,Exile %d
-UI_BATTLE_MOVE_LEFT,남은 이동력,이동력 %d,Move %d
-UI_BATTLE_MOVE,이동 버튼,이동,Move
+UI_BATTLE_ROUND,전투 위 라운드 (%d = 라운드),%d라운드,Round %d
+UI_BATTLE_TURN_ENEMY,적 차례에 왼쪽 아래와 차례 종료 버튼,적 차례,Enemy Turn
+UI_BATTLE_DECK,덱 장수 옆,덱,Deck
+UI_BATTLE_GRAVE,묘지 장수 옆,묘지,Grave
+UI_BATTLE_EXILE,제외 장수 옆,제외,Exile
+UI_BATTLE_MOVE,이동 버튼 (%d = 남은 이동력),이동 %d,Move %d
 UI_BATTLE_END_TURN,차례 종료 버튼,차례 종료,End Turn
-UI_BAG_BUTTON,전투 가방 버튼 ({count}/{max}),가방 {count}/{max},Bag {count}/{max}
+UI_BAG_BUTTON,전투 가방 버튼 ({count} = 든 개수),가방 {count},Bag {count}
+UI_BAG_HINT_USE,가방 아래 안내 (전투),아이템을 유닛에게 끌어다 쓴다,Drag an item onto a unit to use it
+UI_BAG_EMPTY,가방 아래 안내 (아이템이 없을 때),비어 있다,Empty
 UI_BATTLE_VICTORY,결과 창 승리,승리,Victory
 UI_BATTLE_DEFEAT,결과 창 패배,패배,Defeat
 UI_BATTLE_CONTINUE,결과 창 계속 버튼 (의뢰 승리),계속,Continue
@@ -180,9 +180,24 @@ UI_BATTLE_LOG_ITEM,전투 기록 아이템 ({item} {target}),아이템: {item} �
 UI_BATTLE_LOG_WEATHER,전투 기록 날씨 바뀜 (%s = 날씨 이름),날씨가 바뀌었다: %s,The weather changed: %s
 UI_BATTLE_LOG_WEATHER_NONE,전투 기록 날씨가 없어짐,날씨가 걷혔다,The weather passed
 UI_BATTLE_LOG_WHO_STATUS,전투 기록 행위자 없는 출처,(상태),(Status)
+UI_BATTLE_ULTIMATE,전투 궁극기 버튼,궁극기,Ultimate
+UI_BATTLE_ULTIMATE_USED,궁극기를 이미 쓴 뒤 버튼을 눌렀을 때,이번 전투에서 이미 썼습니다,Already used in this battle
+UI_BATTLE_ALL_BLOCKED,고르는 동안 발밑의 글: 방어도에 다 막힘,막힘,Blocked
+UI_BATTLE_SPEED,행동 순서 얼굴의 쪽지 (%d = 속도),속도 %d,Speed %d
+UI_BATTLE_BACK_TIP,전투 오른쪽 위 문 버튼의 쪽지,의뢰를 그만두고 사무소로,Abandon the request and return to the office
+UI_BATTLE_SETTINGS_TIP,전투 오른쪽 위 설정 버튼의 쪽지,설정,Settings
 UI_STATUS_BLOCK,유닛 줄 방어도,방어도 %d,Block %d
 UI_STATUS_STAMINA,유닛 줄 스태미너,스태미너 %d,Stamina %d
 UI_STATUS_ULTIMATE,유닛 줄 ★ 버튼 툴팁,궁극기,Ultimate
+UI_STATUS_KIND_BAD,상태 설명: 디버프,나쁜 효과,Harmful
+UI_STATUS_KIND_GOOD,상태 설명: 버프,좋은 효과,Helpful
+UI_STATUS_KIND_PASSIVE,상태 설명: 패시브,타고난 것,Innate
+UI_STATUS_COUNT_STACKS,상태 설명: 숫자 = 수치,수치 %d,Amount %d
+UI_STATUS_COUNT_TURNS,상태 설명: 숫자 = 남은 차례,%d차례 남음,%d turns left
+UI_STATUS_COUNT_TIMES,상태 설명: 숫자 = 남은 횟수,%d번 남음,%d uses left
+UI_STATUS_LEVEL,상태 설명: 레벨과 코인 (혈안),{level}단계 · 코인 {coins}/{next},Lv {level} · Coins {coins}/{next}
+UI_STATUS_LEVEL_MAX,상태 설명: 마지막 레벨,%d단계,Lv %d
+UI_STATUS_DOWN,유닛 줄: 쓰러진 아군,쓰러짐,Down
 UI_BUILD_BLEED,본능 카드 빌드 출혈,출혈,Bleed
 UI_BUILD_FRENZY,본능 카드 빌드 광폭,광폭,Frenzy
 UI_BUILD_SURVIVAL,본능 카드 빌드 생존,생존,Survival

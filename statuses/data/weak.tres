@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://de1gkrusn3m2m"]
 
+[ext_resource type="Texture2D" uid="uid://bo1itd4d5o0iy" path="res://Art/ui/ink/icons/swbreak.png" id="1_b2dpv"]
 [ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_jyx7d"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_b2dpv"]
 [ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_m5pk5"]
@@ -29,3 +30,6 @@ description_loc = Dictionary[String, String]({
 tag = 1
 triggers = Array[ExtResource("3_m5pk5")]([SubResource("Resource_g3b65")])
 damage_dealt_percent = -25.0
+icon = ExtResource("1_b2dpv")
+icon_color = Color(0.7882353, 0.80784315, 0.83137256, 1)
+count_kind = 1

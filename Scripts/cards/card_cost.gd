@@ -21,3 +21,8 @@ func pay(_ctx: EffectContext) -> void:
 ## 손패 수치 표시용: 지금 쓴다면 ctx.values 에 기록될 값만 적는다. 실제로 지불하지는 않는다.
 func preview(_ctx: EffectContext) -> void:
 	pass
+
+
+## 이 비용을 내면 어떻게 되는지 out 에 적는다 (조준 표시용). HP·방어도를 쓰지 않는 비용은 비워 둔다.
+func forecast(_ctx: EffectContext, _out: BattleForecast) -> void:
+	pass

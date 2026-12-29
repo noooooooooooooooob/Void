@@ -1,5 +1,5 @@
 extends "res://Scripts/ui/garden_style.gd"
-## 신사 정원에서 만든 전투 UI를 공유하고 첫 원정 그림과 카드만 추가한다.
+## 첫 원정 전용 그림: 신사 정원의 칸 무늬·카드 그림에 일행과 적의 그림, 원정 기술 카드의 그림을 더한다.
 
 func setup(screen: Control) -> void:
 	super.setup(screen)
@@ -18,9 +18,9 @@ func configure_token(token: UnitToken,u: BattleUnit) -> void:
 		token.stage_frame_size = 256.0
 
 
-func configure_card(v: CardView) -> void:
-	super.configure_card(v)
-	v.art_rect.texture = _art(v.card)
+## 첫 원정의 카드는 자기 그림이 있어도 원정 그림으로 통일한다
+func card_picture(c: CardData, _own: Texture2D) -> Texture2D:
+	return _art(c)
 
 
 func _art(c: CardData) -> Texture2D:

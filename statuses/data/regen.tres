@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://btj2s8k3bkfa0"]
 
 [ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_8mu0g"]
+[ext_resource type="Texture2D" uid="uid://cnyy0qwsncofl" path="res://Art/ui/ink/icons/sprout.png" id="1_28efy"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_28efy"]
 [ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_1ypgk"]
 [ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_45glh"]
@@ -41,3 +42,5 @@ description_loc = Dictionary[String, String]({
 "ko": "차례 시작 시 수치만큼 HP 회복, 그 뒤 수치 1 감소"
 })
 triggers = Array[ExtResource("3_1ypgk")]([SubResource("Resource_46sd4")])
+icon = ExtResource("1_28efy")
+icon_color = Color(0.65882355, 0.8627451, 0.57254905, 1)

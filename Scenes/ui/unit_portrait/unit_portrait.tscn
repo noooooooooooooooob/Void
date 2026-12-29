@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://q71w541a8rmj"]
+
+[ext_resource type="Script" uid="uid://bi35xv2af7d33" path="res://Scripts/ui/unit_portrait.gd" id="1_fk2i2"]
+[ext_resource type="Texture2D" uid="uid://cuh46q166wrwo" path="res://Art/characters/hongyeon/idle/hongyeon_idle_canvas.tres" id="2_vik08"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jamgu"]
+atlas = ExtResource("2_vik08")
+region = Rect2(0, 0, 128, 128)
+
+[node name="UnitPortrait" type="Control" unique_id=2083718948]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 90.0
+offset_bottom = 78.0
+mouse_filter = 2
+script = ExtResource("1_fk2i2")
+
+[node name="Frame" type="ColorRect" parent="." unique_id=1771828375]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 3.0
+offset_bottom = 3.0
+mouse_filter = 2
+
+[node name="Back" type="ColorRect" parent="." unique_id=1582249195]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Face" type="TextureRect" parent="Back" unique_id=2074877015]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -51.0
+offset_top = -24.0
+offset_right = 141.0
+offset_bottom = 168.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_jamgu")
+expand_mode = 1

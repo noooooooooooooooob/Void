@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://d3y5dyu4hpqga"]
+
+[ext_resource type="Script" uid="uid://cs2upvbgltnd2" path="res://Scripts/ui/aim_note.gd" id="1_cx7p3"]
+[ext_resource type="Material" uid="uid://twwukjghando" path="res://Scenes/ui/ink_outline.tres" id="2_qgwjx"]
+[ext_resource type="Texture2D" uid="uid://iw5ktb6j2ck0" path="res://Art/ui/ink/icons/skull.png" id="3_y2gag"]
+[ext_resource type="Texture2D" uid="uid://btvt1fucys56b" path="res://Art/ui/ink/icons/def.png" id="4_xbvbb"]
+
+[node name="AimNote" type="HBoxContainer" unique_id=404572459]
+texture_filter = 1
+mouse_filter = 2
+theme_override_constants/separation = 9
+alignment = 1
+script = ExtResource("1_cx7p3")
+
+[node name="Skull" type="TextureRect" parent="." unique_id=1660616350]
+unique_name_in_owner = true
+visible = false
+modulate = Color(1, 0.7254902, 0.23529412, 1)
+material = ExtResource("2_qgwjx")
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_y2gag")
+stretch_mode = 3
+
+[node name="Shield" type="TextureRect" parent="." unique_id=1874897259]
+unique_name_in_owner = true
+visible = false
+modulate = Color(0.34509805, 0.6509804, 0.84705883, 1)
+material = ExtResource("2_qgwjx")
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("4_xbvbb")
+stretch_mode = 3
+
+[node name="Lost" type="Label" parent="." unique_id=684705411]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+theme_type_variation = &"SceneTitle"
+text = "-4"
+
+[node name="GainIcon" type="TextureRect" parent="." unique_id=1315055351]
+unique_name_in_owner = true
+visible = false
+modulate = Color(0.34509805, 0.6509804, 0.84705883, 1)
+material = ExtResource("2_qgwjx")
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("4_xbvbb")
+stretch_mode = 3
+
+[node name="Gain" type="Label" parent="." unique_id=2011126480]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+visible = false
+layout_mode = 2
+theme_type_variation = &"SceneTitle"
+text = "+10"
+
+[node name="Statuses" type="HBoxContainer" parent="." unique_id=2010807906]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 9

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://crdocjtkydgfj"]
 
 [ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_5cipb"]
+[ext_resource type="Texture2D" uid="uid://bwqmaxuwcpeyq" path="res://Art/ui/ink/icons/turn.png" id="1_rgy57"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_rgy57"]
 [ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_qbpyb"]
 [ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_f8fv2"]
@@ -42,3 +43,6 @@ description_loc = Dictionary[String, String]({
 "ko": "지속 시간 동안 근접 공격을 받으면 공격한 적에게 ATK 50%로 반격"
 })
 triggers = Array[ExtResource("3_qbpyb")]([SubResource("Resource_u8cqc"), SubResource("Resource_jv5nf")])
+icon = ExtResource("1_rgy57")
+icon_color = Color(0.9137255, 0.9254902, 0.9254902, 1)
+count_kind = 1

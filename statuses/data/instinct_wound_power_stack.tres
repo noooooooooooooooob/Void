@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://3xvt07aya54m"]
 
+[ext_resource type="Texture2D" uid="uid://bvs2pohpt4tdv" path="res://Art/ui/ink/icons/scar.png" id="1_44dw8"]
 [ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_yssek"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_44dw8"]
 [ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_veflv"]
@@ -28,3 +29,5 @@ description_loc = Dictionary[String, String]({
 max_stacks = 5
 triggers = Array[ExtResource("3_veflv")]([SubResource("Resource_ahjg2")])
 damage_dealt_percent_per_stack = 10.0
+icon = ExtResource("1_44dw8")
+icon_color = Color(1, 0.8862745, 0.627451, 1)

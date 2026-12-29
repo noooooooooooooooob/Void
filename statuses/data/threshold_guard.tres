@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://bcfcwmmkg55b0"]
 
 [ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_args1"]
+[ext_resource type="Texture2D" uid="uid://b7ekvi2dexd6q" path="res://Art/ui/ink/icons/gate.png" id="1_fpevg"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_fpevg"]
 [ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_vjv2e"]
 [ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_wpkx7"]
@@ -33,3 +34,5 @@ description_loc = Dictionary[String, String]({
 "ko": "이번 전투 동안 내 차례 시작 시 쉴드(방어력의 50%, 수치만큼)"
 })
 triggers = Array[ExtResource("3_vjv2e")]([SubResource("Resource_lpvjo")])
+icon = ExtResource("1_fpevg")
+icon_color = Color(0.49803922, 0.7529412, 0.91764706, 1)

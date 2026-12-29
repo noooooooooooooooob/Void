@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://d20v7b5pu5p6y"]
 
+[ext_resource type="Texture2D" uid="uid://djewitkahpy7o" path="res://Art/ui/ink/icons/nocure.png" id="1_tn3b7"]
 [ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_wcgfk"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_tn3b7"]
 [ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_p4jfn"]
@@ -30,3 +31,6 @@ description_loc = Dictionary[String, String]({
 tag = 1
 triggers = Array[ExtResource("3_p4jfn")]([SubResource("Resource_cm6v1")])
 heal_received_percent = -50.0
+icon = ExtResource("1_tn3b7")
+icon_color = Color(1, 0.6039216, 0.54901963, 1)
+count_kind = 1

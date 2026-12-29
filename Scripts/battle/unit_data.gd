@@ -22,6 +22,10 @@ extends Resource
 ## 발광 그림 묶음 (2026-12-21, 없어도 됨). 조명을 무시하고 전투 그림 위에 겹쳐 그린다 (EmissionOverlay).
 ## 동작 이름·장 수·장 길이는 battle_frames 와 같게 맞추고 그림만 발광 시트로. 없는 동작이면 그동안 발광을 숨긴다.
 @export var battle_emission_frames: SpriteFrames
+
+## 얼굴 칸(상태 줄·순서·명부)에서 보일 자리를 옮기는 양 (도트, +x = 오른쪽, +y = 아래).
+## 얼굴 칸은 전투 그림의 머리를 저절로 찾는데, 망치처럼 머리보다 높은 것이 있는 그림만 이 값으로 맞춘다
+@export var portrait_shift: Vector2i = Vector2i.ZERO
 ## 기본 연출 (2026-12-06): 연출 씬이 없는 카드를 쓰면 카드 분류에 맞는 이 씬을 재생한다 (루트 = CardPerformance).
 ## 비우면 그 분류는 연출 없이 카드의 animation 만 제자리에서 재생. 적 전용 카드는 기본 연출 없음.
 ## 공격 카드의 기본 연출

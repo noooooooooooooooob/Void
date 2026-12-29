@@ -1,22 +1,24 @@
 class_name BattleScreen
 extends Control
 ## 전투 화면 (시험판). battle_screen.tscn 의 스크립트. 씬을 열고 F6 → battle_data 로 전투 한 판을 직접 플레이한다.
-## 설계: docs/superpowers/specs/2026-11-05-battle-screen-design.md (배치는 Figma 와이어프레임 08-A 전투 HUD 기준)
+## 설계: docs/superpowers/specs/2026-11-05-battle-screen-design.md, 화면의 모습은 docs/superpowers/specs/2026-12-30-ink-and-parchment-ui-design.md
 ##
 ## 역할 나눔:
 ## - 진행·규칙은 BattleSession / Battle 이 한다. 이 스크립트는 세션 상태를 그리고, 마우스 입력을 세션 호출로 바꾸기만 한다.
-## - 노드 배치·스타일은 씬에서 편집한다. 여기서 만드는 노드는 데이터 개수만큼 복제하는 부품(칸, 유닛 박스, 초상화, 상태 줄, 손패 카드, 떠오르는 숫자)뿐이다.
+## - 노드 배치·스타일은 씬에서 편집한다. 여기서 만드는 노드는 데이터 개수만큼 복제하는 부품(칸, 유닛 박스, 유닛 줄, 손패 카드, 떠오르는 숫자)뿐이다.
+## - 왼쪽 아래(ActivePanel) · 행동 순서(TurnOrderRow) · 발밑의 글(AimNotes) · 설명 쪽지(BattleTips) · 가장자리의 먹(BattleInk) · 첫 원정 안내(ExpeditionHints)는
+##   각자의 스크립트가 그린다. 이 스크립트는 값만 넘긴다.
 ##
 ## 조작 (설계 4장):
-## - 원거리·아군 카드: 카드를 누른 채 끌면 휜 화살표가 마우스를 따라온다 → 대상 유닛 위에서 손을 떼면 사용.
-## - 근접 카드: 화살표가 자동 대상에 고정 → 대상 위에서 손을 떼면 사용.
+## - 원거리·아군 카드: 카드를 누른 채 끌면 지금 차례인 유닛의 발밑에서 나온 화살이 마우스를 따라온다 → 대상 유닛 위에서 손을 떼면 사용.
+## - 근접 카드: 화살이 자동 대상에 고정 → 대상 위에서 손을 떼면 사용.
 ## - 자신 카드: 손패 위로 끌어 올려 놓으면 사용.
 ## - 쓸 수 없는 곳에서 떼거나, 끌지 않고 그냥 클릭했다 떼면 카드가 손패로 돌아간다 (2026-11-15).
 ## - 우클릭 / ESC: 취소.
 ## - 이동 (2026-11-17, 설계 docs/superpowers/specs/2026-11-17-move-button-design.md):
 ##   이동 버튼을 눌러 이동 모드를 켜야 갈 수 있는 칸이 빛나고, 그 칸을 누르면 이동한 뒤 모드가 꺼진다.
 ## - 소비 아이템 (설계 docs/superpowers/specs/2026-11-17-consumable-items-design.md):
-##   TAB 또는 가방 버튼으로 가방을 열고, 아이템 칸을 누른 채 끌어 아군 위에서 떼면 사용 (카드와 같은 화살표).
+##   TAB 또는 가방 버튼으로 가방을 열고, 아이템 칸을 누른 채 끌어 아군 위에서 떼면 사용 (화살 대신 아이템 그림이 마우스를 따라온다).
 ##   그 밖에서 떼면(제자리 클릭도) 취소. 아군 차례의 카드 사용 페이즈에만 쓸 수 있고 비용은 없다.
 ## - 적 차례는 enemy_delay 초 간격으로 자동 진행. 그동안 입력은 무시한다.
 ##
@@ -30,10 +32,10 @@ extends Control
 
 ## 카드로 준 피해 숫자를 하나 띄웠다 (연타 연출은 타격마다, 나머지는 대상마다 합쳐서 한 번)
 signal damage_shown(unit: BattleUnit, amount: int)
-## 아군 상태 줄의 ★ 궁극기 버튼을 눌렀다 (show_ultimate 가 켜져 있을 때만)
+## 왼쪽 아래의 궁극기 버튼을 눌렀다 (show_ultimate 가 켜져 있을 때만)
 signal ultimate_requested(unit: BattleUnit)
 
-## 켜면 아군 상태 줄의 ★ 궁극기 버튼을 규칙과 상관없이 늘 보이고, 누르면 ultimate_requested 만 알린다 (연출 미리보기용, 2026-12-28)
+## 켜면 왼쪽 아래의 궁극기 버튼을 규칙과 상관없이 늘 보이고, 누르면 ultimate_requested 만 알린다 (연출 미리보기용, 2026-12-28)
 var show_ultimate := false
 
 ## 플레이할 전투 데이터 (기본: battles/test_battle.tres)
@@ -140,6 +142,8 @@ var show_ultimate := false
 @export var heal_color := Color("7ee08a")
 ## 방어도 숫자 색
 @export var block_color := Color("7fb8ff")
+## "회피"와 그때 받는 것의 글자 색
+@export var dodge_color := Color("77dfc7")
 
 @export_group("강조 (공통값)")  # i18n-ignore (인스펙터 묶음 이름)
 ## 피해 숫자 크기: 1 + (피해 / 대상 최대 HP, 최대 1) × 이 값. 최대 HP 를 한 번에 깎으면 1 + 이 값 배
@@ -168,8 +172,13 @@ var show_ultimate := false
 
 const GRID_CELL := preload("res://Scenes/ui/battle_screen/grid_cell.tscn")
 const UNIT_TOKEN := preload("res://Scenes/ui/battle_screen/unit_token.tscn")
-const TURN_PORTRAIT := preload("res://Scenes/ui/battle_screen/turn_portrait.tscn")
-const STATUS_ROW := preload("res://Scenes/ui/battle_screen/unit_status_row.tscn")
+## 유닛 줄. 적의 줄은 좌우를 뒤집은 상속 씬이다
+const STATUS_ROWS := {
+	BattleTypes.Side.ALLY: preload("res://Scenes/ui/battle_screen/unit_status_row.tscn"),
+	BattleTypes.Side.ENEMY: preload("res://Scenes/ui/battle_screen/unit_status_row_enemy.tscn"),
+}
+## 위쪽의 결정·잠식 기호 하나
+const FIELD_ICON := preload("res://Scenes/ui/battle_screen/field_icon.tscn")
 const FLOAT_NUMBER := preload("res://Scenes/ui/battle_screen/float_number.tscn")
 const CARD_VIEW := preload("res://Scenes/ui/card_view/card_view.tscn")
 ## 카드 보상 후보 한 칸의 틀 (상점과 같은 칸: CardView %Card + Button %Button)
@@ -181,7 +190,7 @@ const IMPACT_SILHOUETTE := preload("res://Scripts/performances/impact_silhouette
 
 ## 지금 진행 중인 세션
 var session: BattleSession
-## 이 배경에서만 쓸 전투 그림과 UI가 있으면 연결한다. 없으면 공용 화면을 그대로 쓴다.
+## 이 배경에서만 쓸 유닛·칸·카드 그림이 있으면 연결한다 (garden_style.gd). 없으면 공용 그림을 그대로 쓴다.
 var _presentation: Node
 ## 지금 고른 카드 (없으면 null)
 var selected: CardData = null
@@ -199,27 +208,29 @@ var reward: BattleReward = null
 # --- 씬의 노드 ---
 @onready var _bg_layer: Control = %BackgroundLayer
 @onready var _round_label: Label = %RoundLabel
-@onready var _banner: Label = %TurnBanner
-@onready var _turn_queue: HBoxContainer = %TurnQueue
-@onready var _ally_panel: VBoxContainer = %AllyPanel
-@onready var _enemy_panel: VBoxContainer = %EnemyPanel
+@onready var _order: TurnOrderRow = %Order            # 위 가운데: 행동 순서
+@onready var _ally_panel: StatusColumn = %AllyPanel    # 왼쪽: 아군 줄
+@onready var _enemy_panel: StatusColumn = %EnemyPanel  # 오른쪽: 적 줄
+@onready var _active_panel: ActivePanel = $UiLayer/BottomLeft  # 왼쪽 아래: 지금 차례인 사람
+@onready var _ink: BattleInk = %InkFrame               # 가장자리의 먹
+@onready var _notes: AimNotes = %AimNotes              # 고르는 동안 발밑의 글
+@onready var _tips: BattleTips = %Tips                 # 설명 쪽지
+@onready var _toast: Toast = %Toast                    # 위쪽의 짧은 알림
+@onready var _hints: ExpeditionHints = %FirstHints     # 첫 원정 안내
+@onready var _ghost: UnitGhost = %DashGhost            # 덮치기로 고른 칸에 비치는 유닛
 @onready var _ally_grid: GridContainer = %AllyGrid
 @onready var _enemy_grid: GridContainer = %EnemyGrid
 @onready var _hand: Control = %Hand
-@onready var _sp_label: Label = %SpLabel
-@onready var _move_label: Label = %MoveLabel
-@onready var _deck_label: Label = %DeckLabel
-@onready var _deck_pile: Control = %DeckPile  # 왼쪽 아래 덱 뭉치 (뒷면 Panel 들 + 장수 글자 DeckLabel)
-@onready var _discard_label: Label = %DiscardLabel
-@onready var _discard_pile: Control = %DiscardPile  # 오른쪽 묘지 뭉치 (뒷면 Panel 들 + 장수 글자 DiscardLabel)
-@onready var _exile_label: Label = %ExileLabel
+@onready var _deck_pile: PileButton = %DeckPile        # 오른쪽 아래 덱 장수 (뽑힌 카드가 여기서 나온다)
+@onready var _discard_pile: PileButton = %DiscardPile  # 오른쪽 아래 묘지 장수 (쓴 카드가 여기로 간다)
+@onready var _exile_pile: PileButton = %ExilePile      # 제외 장수 (있을 때만 보인다)
 @onready var _end_turn: Button = %EndTurnButton
 @onready var _bag_button: Button = %BagButton
 @onready var _move_button: Button = %MoveButton
 @onready var _bag_panel: BagPanel = %BagPanel
-@onready var _log: Label = %Log
+@onready var _log: Label = %Log  # 전투 기록. 화면에는 숨겨 둔다 (보이게 하려면 씬에서 Log 의 Visible 을 켠다)
 @onready var _float_layer: Control = %FloatLayer
-@onready var _arrow: TargetArrow = %TargetArrow
+@onready var _arrow: TargetArrow = %TargetArrow  # 바닥을 따라가는 화살 (World 안)
 @onready var _result: Control = %ResultOverlay
 @onready var _result_label: Label = %ResultLabel
 @onready var _restart_button: Button = %RestartButton
@@ -253,6 +264,10 @@ var reward: BattleReward = null
 @onready var _instinct_row: HBoxContainer = %InstinctRow  # 본능 카드 3장 자리
 
 var _aiming := false                    # 카드·아이템을 조준하는 중인지
+var _focusing := false                  # 조준 중이거나 적의 예고를 보는 중인지 (나머지가 어두워진다)
+var _looked: BattleUnit = null          # 화면 어딘가에서 마우스로 보고 있는 유닛 (_look_at)
+var _forecast_key := []                 # 지금 보여 주는 예상이 무엇에 대한 것인지. 마우스를 움직일 때마다 다시 세지 않으려고
+var _field_shown := []                  # 위쪽에 그려 둔 결정·잠식 [[상태, 수치], …]
 var _aim_lit: Array[BattleUnit] = []    # 조준 중에 어두워지지 않는 유닛 (본인 + 맞는 유닛)
 var _cells := {}        # Vector3i(편, 열, 행) → GridCell
 var _tokens := {}       # BattleUnit → UnitToken
@@ -269,7 +284,9 @@ var _log_texts: Array[String] = []
 var _dragging := false  # 손패 카드를 누른 채 끌고 있는지
 var _dragging_item := false  # 가방 칸을 누른 채 끌고 있는지 (카드의 _dragging 과 같은 역할)
 var _move_mode := false  # 이동 버튼을 눌러 이동 칸을 고르는 중인지
+var _move_hover := Vector3i(-1, -1, -1)  # 이동 모드에서 마우스가 올라간 칸 (편, 열, 행)
 var _press_pos := Vector2.ZERO
+var _first_expedition := false  # 첫 원정의 전투인지 (안내 글·칸 공격 회피 보상·정해진 전리품)
 var _stage_mode := false  # 의뢰(스테이지) 전투인지. 그러면 결과 버튼이 "다시 하기" 대신 지도로/처음으로 간다
 var _won := false         # 마지막 전투를 이겼는지 (의뢰 모드 결과 버튼용)
 var _recorder: PerformanceRecorder  # 이번 전투의 이벤트 → 연출 단계 기록기
@@ -307,7 +324,16 @@ func _ready() -> void:
 	_bag_button.pressed.connect(toggle_bag)
 	# "← 사무소로": 확인 없이 의뢰를 끝내고 사무소로 (F6 시험 전투에서도 사무소로)
 	%BackButton.pressed.connect(StageRun.leave_run)
+	%SettingsButton.pressed.connect(%SettingsPanel.open)
 	_move_button.pressed.connect(toggle_move)
+	%UltimateButton.pressed.connect(_on_ultimate_pressed)
+	# 설명 쪽지, 그리고 순서의 얼굴에 마우스를 올리면 그 유닛을 짚어 준다
+	_tips.watch_field(%WeatherIcon)
+	_tips.watch_order(_order)
+	_order.hovered.connect(func(face: TurnPortrait): _look_at(face.unit))
+	_order.unhovered.connect(_look_at.bind(null))
+	# 창 비율이 바뀌면 칸의 자리도 바뀐다
+	resized.connect(func(): _clear_ink.call_deferred())
 	_bag_panel.item_pressed.connect(_on_item_pressed)
 	_bag_panel.item_released.connect(_on_item_released)
 	_bag_panel.discard_requested.connect(_on_item_discard)
@@ -341,6 +367,7 @@ func _ready() -> void:
 	_result.visible = false
 	# 의뢰 지도에서 전투 노드로 들어왔으면 의뢰의 전투 데이터와 파티(HP 유지)를 쓴다
 	_stage_mode = StageRun.in_battle()
+	_first_expedition = _stage_mode and StageRun.expedition != null
 	if _stage_mode:
 		battle_data = StageRun.battle_data()
 		# 전투마다 새 시드. 씬 기본값(0)을 그대로 쓰면 모든 전투의 첫 손패·행동 순서가 같아진다
@@ -434,7 +461,7 @@ func click_cell(side: int, cell: Vector2i) -> bool:
 	if not session.move(cell):
 		refresh()
 		return false
-	if _danger_hint and token:
+	if _first_expedition and token:
 		# 판정은 즉시 끝낸다. 표시만 새 칸까지 이어서 움직인다.
 		var prior: Tween = token.get_meta("walk",null) if token.has_meta("walk") else null
 		if prior and prior.is_valid():
@@ -599,10 +626,8 @@ func open_card_pick() -> void:
 		_card_pick_row.add_child(offer)
 		var offer_card: CardView = offer.get_node("%Card")
 		offer_card.set_card(reward.cards[i])
+		_dress_card(offer_card)
 		var button: Button = offer.get_node("%Button")
-		if _danger_hint:
-			_presentation.configure_card(offer_card)
-			_presentation._button(button)
 		button.text = tr("UI_BATTLE_ADD_TO_DECK") % reward.card_owners[i].data.loc_name()
 		button.pressed.connect(pick_card.bind(i))
 	_card_pick.visible = true
@@ -684,12 +709,6 @@ func restart() -> void:
 
 # --- 세션 연결 ---
 
-var _danger_hint: Label
-var _pattern_hint: Label
-var _boss_fury := false
-var _turn_pointer: Label
-
-
 func _start(s: BattleSession) -> void:
 	_enemy_timer.stop()
 	# 지난 전투의 쉴드와 그 기다림을 버린다
@@ -703,34 +722,12 @@ func _start(s: BattleSession) -> void:
 	_queue.clear_stay()
 	session = s
 	session.battle.strike_evaded.connect(_dodge_notice)
-	if _stage_mode and StageRun.expedition:
+	if _first_expedition:
 		session.battle.dodge_rewards = true
 		session.battle.teach_dodge = StageRun.expedition.fights == 0
 		session.battle.clean_escape.connect(_reward_escape)
-		_boss_fury = false
-		session.battle.events.subscribe(BattleTypes.Event.UNIT_MOVED,StageRun.expedition.count_move)
-		if not _danger_hint:
-			# 다섯 칸과 버리기 버튼을 모두 보이게 하고 전투 격자는 비워 둔다.
-			var backdrop := ExpeditionUI.box(ExpeditionUI.INK,ExpeditionUI.GOLD,2)
-			backdrop.set_content_margin_all(12)
-			_bag_panel.add_theme_stylebox_override("panel",backdrop)
-			_bag_panel.position = Vector2(505,218)
-			_bag_panel.size = Vector2(910,156)
-			# 전투 기록이 왼쪽 끝의 공격 예고와 대원을 가리지 않게 마지막 행동만 위에 표시한다.
-			log_lines = 1
-			_log.set_anchors_preset(Control.PRESET_TOP_LEFT)
-			_log.autowrap_mode = TextServer.AUTOWRAP_OFF
-			_log.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-			_log.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			_log.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-			_log.position = Vector2(532,237)
-			_log.size = Vector2(856,32)
-			_log.add_theme_stylebox_override("normal",ExpeditionUI.box(Color("121122c0")))
-			_danger_hint = ExpeditionUI.label($UiLayer, "", Rect2(495,149,930,40), 18, ExpeditionUI.GOLD, true)
-			_danger_hint.add_theme_stylebox_override("normal", ExpeditionUI.box())
-			_pattern_hint = ExpeditionUI.label($UiLayer,"",Rect2(506,194,908,36),17,ExpeditionUI.PAPER,true)
-			_pattern_hint.add_theme_stylebox_override("normal",ExpeditionUI.box(Color("181220de")))
-			_turn_pointer = ExpeditionUI.label($UiLayer,"▼",Rect2(0,0,48,35),24,ExpeditionUI.JADE,true)
+		session.battle.events.subscribe(BattleTypes.Event.UNIT_MOVED, StageRun.expedition.count_move)
+		_hints.begin()
 	# 가방: 의뢰 전투면 의뢰의 가방(전투가 끝나도 남음), 시험 전투면 test_items 로 채운 임시 가방
 	if _stage_mode:
 		session.inventory = StageRun.inventory
@@ -746,6 +743,7 @@ func _start(s: BattleSession) -> void:
 	selected_index = -1
 	selected_item = -1
 	_dragging_item = false
+	_looked = null
 	_round = 0
 	_pending_winner = -1
 	_log_texts.clear()
@@ -788,31 +786,88 @@ func _build_board() -> void:
 	_enemy_grid.visible = not use_boards
 	if not use_boards:
 		_build_default_grids(bt)
-	# 3. 유닛 박스·상태 줄
+	# 3. 유닛 박스
 	for u in bt.units:
 		var t: UnitToken = UNIT_TOKEN.instantiate()
 		if _presentation:
 			_presentation.configure_token(t, u)
+		t.amount_of = func(intent: EnemyIntent): return session.intent_preview(u, intent)
 		t.set_unit(u)
 		t.pressed.connect(func(unit): click_unit(unit))
+		t.mouse_entered.connect(_look_at.bind(u))
+		t.mouse_exited.connect(_look_at.bind(null))
 		t.intent_hovered.connect(show_intent)
 		t.intent_unhovered.connect(hide_intent)
 		_tokens[u] = t
-		var row: UnitStatusRow = STATUS_ROW.instantiate()
+	# 4. 유닛 줄: 서 있는 행 순서대로, 같은 행이면 앞사람부터. 쓰러지거나 움직여도 순서는 그대로 둔다
+	var order := bt.units.duplicate()
+	order.sort_custom(func(a: BattleUnit, b: BattleUnit): return a.cell.x > b.cell.x if a.cell.y == b.cell.y else a.cell.y < b.cell.y)
+	for u: BattleUnit in order:
+		var row: UnitStatusRow = STATUS_ROWS[u.side].instantiate()
 		(_ally_panel if u.side == BattleTypes.Side.ALLY else _enemy_panel).add_child(row)
-		row.set_unit(u)
-		if _presentation:
-			_presentation.configure_row(row)
-		if u.side == BattleTypes.Side.ALLY:
-			if show_ultimate:
-				row.show_ultimate()
-				row.ultimate_pressed.connect(func(unit): ultimate_requested.emit(unit))
-			else:
-				row.ultimate_pressed.connect(use_ultimate)
+		row.set_unit(u, _frames_of(u))
+		row.hovered.connect(_look_at)
+		row.unhovered.connect(func(_unit): _look_at(null))
+		_tips.watch_row(row)
 		_rows[u] = row
+	_ally_panel.arrange(true)
+	_enemy_panel.arrange(true)
+	# 5. 먹이 칸을 가리지 않게 (기본 격자는 이 프레임 끝에야 칸 자리가 정해진다)
+	_clear_ink.call_deferred()
 
 
-## ★ 를 누름: u 의 차례이고 지금 쓸 수 있으면 궁극기를 쓴다 (연출은 카드와 같이 대기열이 재생)
+## 이 전투에서만 쓰는 u 의 그림 (없으면 null = 유닛 데이터의 그림)
+func _frames_of(u: BattleUnit) -> SpriteFrames:
+	return _tokens[u].stage_frames if _tokens.has(u) else null
+
+
+## u 의 발밑 (화면 좌표). 흔들리는 중이면 원래 자리
+func _feet_of(u: BattleUnit) -> Vector2:
+	var t: UnitToken = _tokens[u]
+	return t.get_global_transform() * Shaker.origin(t.sprite())
+
+
+## 칸 at(편, 열, 행)에 유닛이 서면 발이 놓일 자리 (화면 좌표)
+func _cell_feet(at: Vector3i) -> Vector2:
+	var c: GridCell = _cells[at]
+	var t: UnitToken = _tokens.values()[0]
+	return c.get_global_transform() * (c.center() - t.custom_minimum_size * 0.5 + Shaker.origin(t.sprite()))
+
+
+## 가장자리의 먹에게 칸들의 자리를 알린다
+func _clear_ink() -> void:
+	var points := PackedVector2Array()
+	for c: GridCell in _cells.values():
+		if c.is_visible_in_tree():
+			points.append_array(c.get_global_transform() * c.corners())
+	_ink.keep_clear(points)
+
+
+## 화면 어딘가(유닛 줄·순서의 얼굴·장면의 유닛)에서 u 를 보고 있다: 나머지 두 곳에서도 같은 유닛을 짚어 준다 (null = 아무도)
+func _look_at(u: BattleUnit) -> void:
+	_looked = u
+	_order.mark(u)
+	if not _focusing:
+		_draw_outlines([])
+
+
+## 왼쪽 아래의 궁극기 버튼: 쓸 수 있으면 쓰고, 아니면 왜 못 쓰는지 알린다. 연출 미리보기에서는 눌렀다고만 알린다
+func _on_ultimate_pressed() -> void:
+	var u := session.active
+	if show_ultimate:
+		ultimate_requested.emit(u)
+	elif not _input_ok():
+		return
+	elif session.can_use_ultimate():
+		use_ultimate(u)
+	elif u.ultimate_used:
+		_toast.say(tr("UI_BATTLE_ULTIMATE_USED"))
+	else:
+		# 궁극기 설명의 첫 줄 = 언제 쓸 수 있는지
+		_toast.say(u.data.ultimate.loc_description().get_slice("\n", 0))
+
+
+## u 의 차례이고 지금 쓸 수 있으면 궁극기를 쓴다 (연출은 카드와 같이 대기열이 재생)
 func use_ultimate(u: BattleUnit) -> void:
 	if not _input_ok() or session.active != u or not session.can_use_ultimate():
 		return
@@ -822,16 +877,7 @@ func use_ultimate(u: BattleUnit) -> void:
 	selected_item = -1
 	_dragging_item = false
 	session.use_ultimate()
-	_update_ultimates()
-
-
-# 아군 상태 줄의 ★ 를 지금 쓸 수 있는지에 맞춘다 (연출 미리보기에서는 늘 켜 둠)
-func _update_ultimates() -> void:
-	if show_ultimate:
-		return
-	for u: BattleUnit in _rows:
-		if u.side == BattleTypes.Side.ALLY:
-			_rows[u].update_ultimate(u == session.active and _input_ok() and session.can_use_ultimate())
+	_draw_active()
 
 
 ## 배경 씬 안의 아군·적 격자판 칸을 이번 전투 크기에 맞게 켜고 _cells 에 넣는다.
@@ -991,7 +1037,7 @@ func _show_card_impact(step: PerformanceStep, has_perf: bool) -> void:
 				var by: UnitToken = _tokens.get(step.actor)
 				_kick_leaves(hit_token.sprite().global_position,
 					effect_direction(by.get_global_rect().get_center(), hit_token.get_global_rect().get_center()) if by else Vector2.ZERO, 1.4)
-				if _danger_hint:
+				if _first_expedition:
 					_flash(hit_token.sprite(),flash_color,.09)
 					Shaker.shake(hit_token.sprite(),5.,.13,_fx_rng)
 					_shake_screen(3.5,.1)
@@ -1472,13 +1518,9 @@ func _show_result(winner: int) -> void:
 	_pending_winner = -1
 	_won = winner == BattleTypes.Side.ALLY
 	_result_label.text = tr("UI_BATTLE_VICTORY") if _won else tr("UI_BATTLE_DEFEAT")
-	if _danger_hint:
-		_presentation._button(_restart_button,true)
-		_result_label.add_theme_color_override("font_color", ExpeditionUI.GOLD)
+	_hints.hide()
+	if _first_expedition:
 		_bag_panel.hide()
-		_danger_hint.hide()
-		_pattern_hint.hide()
-		_turn_pointer.hide()
 		StageRun.sound.play("bell" if _won else "omen",-9.)
 		StageRun.sound.cue("frontier")
 	# 의뢰 전투: 이기면 지도로 계속, 지면 의뢰 실패 → 시작 화면 (CLAUDE.md 의뢰 스테이지 규칙)
@@ -1538,7 +1580,7 @@ func _draw_rewards() -> void:
 	if not _reward_list.visible:
 		return
 	if reward.shards > 0:
-		_add_reward_row(tr("UI_HB_HBAG" if _danger_hint else "UI_SHOP_SHARDS") % reward.shards, click_shards)
+		_add_reward_row(tr("UI_HB_HBAG" if _first_expedition else "UI_SHOP_SHARDS") % reward.shards, click_shards)
 	if reward.item:
 		_add_reward_row(tr("UI_BATTLE_REWARD_ITEM") % reward.item.loc_name(), click_item)
 	if not reward.cards.is_empty():
@@ -1559,8 +1601,6 @@ func _focus_result() -> void:
 func _add_reward_row(text: String, action: Callable) -> void:
 	var row := _reward_template.duplicate() as Button
 	row.text = text
-	if _danger_hint:
-		_presentation._button(row)
 	row.visible = true
 	row.pressed.connect(action)
 	_reward_list.add_child(row)
@@ -1598,65 +1638,108 @@ func refresh() -> void:
 
 
 func _redraw() -> void:
+	_forecast_key = []
 	_update_instinct_pick()
-	_update_ultimates()
 	var bt := session.battle
 	var hero := session.active
 	# 이동 모드는 이동할 수 없게 되면(적 차례·전투 끝·이동력 0) 저절로 꺼진다
 	if _move_mode and not _can_move():
 		_move_mode = false
+	# 1. 위: 라운드, 모두에게 걸린 것, 행동 순서
 	_round_label.text = tr("UI_BATTLE_ROUND") % _round
-	if hero:
-		_banner.text = tr("UI_BATTLE_TURN_ALLY") % hero.data.loc_name()
-	elif session.is_enemy_turn():
-		_banner.text = tr("UI_BATTLE_TURN_ENEMY") % session.pending_enemy().data.loc_name()
-	else:
-		_banner.text = ""
-	_draw_queue()
-	# 유닛 박스: 서 있는 칸으로 옮기고 다시 그림 / 상태 줄
+	_draw_field()
+	_order.show_queue(session.turn_queue(), _frames_of)
+	# 2. 고른 아이템·보고 있던 예고가 아직 있는지 (가방이 바뀌었거나 적이 이미 썼으면 푼다)
+	if selected_item >= session.inventory.items.size():
+		selected_item = -1
 	var targets: Array[BattleUnit] = []
 	if selected:
 		targets = session.targets_for(selected)
-	# 아이템을 골랐으면 쓸 수 있는 아군을 강조한다 (가방이 바뀌어 그 칸이 없어졌으면 고르기를 푼다)
-	if selected_item >= session.inventory.items.size():
-		selected_item = -1
-	var item_targets: Array[BattleUnit] = []
-	if selected_item >= 0:
-		item_targets = session.item_targets(session.inventory.items[selected_item])
-		if item_targets.is_empty():
+	elif selected_item >= 0:
+		targets = session.item_targets(session.inventory.items[selected_item])
+		if targets.is_empty():
 			selected_item = -1
+	_check_intent()
+	# 3. 유닛 박스: 서 있는 칸으로 옮기고 다시 그림 / 유닛 줄
+	var now := hero if hero else session.pending_enemy()
 	for u in _tokens:
 		var t: UnitToken = _tokens[u]
 		_place_token(t, u.side, u.cell)
-		t.set_highlight(targets.has(u) or item_targets.has(u))
+		t.set_highlight(targets.has(u))
 		t.visible = u.alive
 	for u in _rows:
 		_rows[u].refresh()
+		_rows[u].is_active = u == now
+	for c: GridCell in _cells.values():
+		c.active = now != null and c.side == now.side and c.cell == now.cell
+	# 4. 칸 표시·화살·적의 칸 공격
 	_draw_marks(null)
-	_draw_intent_targets()
 	var strikes := _draw_tiles()
-	if _danger_hint:
-		_draw_danger(strikes)
+	_hints.visible = _first_expedition and not is_bag_open() and not _result.visible
+	if _first_expedition:
+		_hints.tell(session, strikes, selected != null, _move_mode, _intent != null and _intent.is_tile_strike())
+	# 5. 아래: 지금 차례인 사람, 손패, 카드 더미 (적 차례에는 첫 아군의 것), 버튼
+	_draw_active()
 	_draw_hand()
-	# 아래쪽 숫자: 지금 아군(없으면 첫 아군) 기준
-	var who := hero if hero else (bt.living(BattleTypes.Side.ALLY)[0] if not bt.living(BattleTypes.Side.ALLY).is_empty() else null)
+	var who := hero if hero else _first_living_ally()
 	if who:
-		_sp_label.text = "SP %d / %d" % [who.sp, who.get_stat(BattleTypes.Stat.SP)]
-		_move_label.text = tr("UI_BATTLE_MOVE_LEFT") % who.move_left
 		_update_deck_pile(who)
 		_update_discard_pile(who)
-		_exile_label.text = tr("UI_BATTLE_EXILE") % who.exiled.size()
-	_end_turn.disabled = not _input_ok()
-	_move_button.disabled = not _can_move()
-	_move_button.set_pressed_no_signal(_move_mode)
+		_exile_pile.count = who.exiled.size()
+		_exile_pile.visible = _exile_pile.count > 0
 	_draw_bag()
 	_update_arrow()
+
+
+## 위쪽의 결정·잠식 기호를 지금 걸린 것에 맞춘다. 잠식이 깊을수록 가장자리의 먹이 안쪽으로 번진다
+func _draw_field() -> void:
+	var now := session.battle.field_statuses.map(func(f: FieldStatus): return [f.status, f.stacks])
+	if now == _field_shown:
+		return
+	_field_shown = now
+	for old in %FieldIcons.get_children():
+		%FieldIcons.remove_child(old)
+		old.queue_free()
+	var erosion := 0
+	for f in session.battle.field_statuses:
+		var icon: FieldIcon = FIELD_ICON.instantiate()
+		%FieldIcons.add_child(icon)
+		icon.set_status(f.status, f.stacks)
+		_tips.watch_field(icon)
+		if f.status.id == "erosion":
+			erosion = f.stacks
+	_ink.erosion = erosion
+
+
+## 왼쪽 아래(얼굴·SP·이동·궁극기)와 차례 종료 버튼. 카드를 쓰는 순간에도 바로 부른다 — 연출이 끝나기 전에 SP 가 꺼지고 버튼이 잠기게
+func _draw_active() -> void:
+	var u := session.active
+	var enemy := session.pending_enemy()
+	if u:
+		_active_panel.show_ally(u, _frames_of(u))
+		_active_panel.set_move(_can_move(), _move_mode)
+		if show_ultimate:
+			_active_panel.always_ultimate(u.data.ultimate_performance != null)
+		else:
+			_active_panel.set_ultimate(u.data.ultimate, _input_ok() and session.can_use_ultimate())
+		# 고른 카드에 들 SP 만큼 불꽃이 깜빡인다
+		%SpFlames.set_spend(session.battle.effective_card(u, selected).sp if selected else 0)
+	elif enemy:
+		_active_panel.show_enemy(enemy, _frames_of(enemy))
+	else:
+		_active_panel.hide()
+	# 쓸 수 있는 카드가 없으면 차례 종료가 지금 할 일이다 (등불색)
+	var ok := _input_ok()
+	_end_turn.disabled = not ok
+	_end_turn.text = tr("UI_BATTLE_TURN_ENEMY") if session.is_enemy_turn() else tr("UI_BATTLE_END_TURN")
+	_end_turn.theme_type_variation = &"LampButton" if ok and not u.hand.any(_can_aim) else &""
 
 
 ## 가방 버튼의 개수와 가방 패널의 칸들을 다시 그린다. 쓸 수 없는 때(적 차례·연출 중·전투 끝)는 아이템이 어둡다.
 func _draw_bag() -> void:
 	var items := session.inventory.items
 	_bag_button.text = tr("UI_BAG_BUTTON").format({"count": items.size(), "max": Inventory.CAPACITY})
+	_bag_button.set_pressed_no_signal(_bag_panel.visible)
 	_bag_panel.show_items(items, _input_ok(), selected_item)
 
 
@@ -1684,19 +1767,6 @@ func _kick_leaves(at: Vector2, dir: Vector2, power: float) -> void:
 	get_tree().call_group(GroundLeaves.GROUP, &"kick", at, dir, power)
 
 
-func _draw_queue() -> void:
-	for c in _turn_queue.get_children():
-		_turn_queue.remove_child(c)
-		c.queue_free()
-	var q := session.turn_queue()
-	for i in q.size():
-		var p: TurnPortrait = TURN_PORTRAIT.instantiate()
-		_turn_queue.add_child(p)
-		p.set_entry(q[i].unit, q[i].speed, i == 0)
-		if _presentation:
-			_presentation.configure_portrait(p, q[i].unit)
-
-
 # --- 적 행동 예고 호버 (2026-12-08, 설계 docs/superpowers/specs/2026-12-08-enemy-intent-design.md) ---
 
 ## 적 u 의 예고 intent 아이콘에 마우스가 올라왔을 때: 마우스 오른쪽에 그 카드(그 적의 지금 스탯으로 계산한 수치)를
@@ -1710,6 +1780,7 @@ func show_intent(u: BattleUnit, intent: EnemyIntent) -> void:
 	_intent_card.show_amount(session.intent_preview(u, intent))
 	_intent_card.visible = true
 	_place_intent_card()
+	_look_at(u)
 	refresh()
 
 
@@ -1718,20 +1789,18 @@ func hide_intent() -> void:
 	_intent_unit = null
 	_intent = null
 	_intent_card.visible = false
+	_look_at(null)
 	refresh()
 
 
-## 호버 중인 예고의 지금 대상들을 강조한다 (유닛 박스 + 칸). 대상은 실시간이라 다시 그릴 때마다 다시 계산한다.
-## 예고가 이미 쓰였거나(아이콘이 사라짐) 주인이 죽었으면 호버를 푼다.
 ## 마우스를 올린 예고가 칸 공격이면 그 공격이 치는 아군 칸만 붉게 칠하고, 예상 피해(방어도 빼기 전)와 횟수를 적는다.
 ## 마우스를 올리지 않으면 붉은 칸은 없다 (2026-12-24 사용자 결정). 모든 전투에서 쓴다.
 ## 돌려주는 값은 마우스와 상관없이 모든 적의 합계 (첫 원정 안내 글용): {"count": {칸: 횟수}, "damage": {칸: 피해}}
 func _draw_tiles() -> Dictionary:
 	var danger := {}
 	var amounts := {}
-	# 마우스를 올린 공격 하나의 칸별 횟수·피해 (화면에 칠할 것)
+	# 마우스를 올린 공격 하나의 칸별 횟수 (화면에 칠할 것)
 	var shown := {}
-	var shown_amounts := {}
 	for enemy in session.battle.living(BattleTypes.Side.ENEMY):
 		for plan in enemy.intents:
 			for at in plan.locked_tiles:
@@ -1741,82 +1810,33 @@ func _draw_tiles() -> Dictionary:
 				amounts[at] = amounts.get(at,0) + value
 				if plan == _intent:
 					shown[at] = shown.get(at,0) + 1
-					shown_amounts[at] = shown_amounts.get(at,0) + value
 	for key in _cells:
 		if key.x == BattleTypes.Side.ALLY:
 			var pos := Vector2i(key.y,key.z)
-			_cells[key].set_danger(shown.get(pos,0),shown_amounts.get(pos,0))
+			_cells[key].set_danger(shown.get(pos,0))
 	return {"count": danger, "damage": amounts}
-
-
-## 첫 원정에서만 보이는 안내 글 (위험 안내·보스 공격 모양·차례 표시). strikes = _draw_tiles 의 결과
-func _draw_danger(strikes: Dictionary) -> void:
-	var danger: Dictionary = strikes.count
-	var amounts: Dictionary = strikes.damage
-	var threatened := danger.keys().any(func(at): return session.battle.unit_at(BattleTypes.Side.ALLY,at) != null)
-	_pattern_hint.hide()
-	for foe in session.battle.living(BattleTypes.Side.ENEMY):
-		var pattern: String = foe.data.get_meta("sweep","")
-		if pattern == "":
-			continue
-		_pattern_hint.show()
-		if foe.data.is_boss:
-			var furious := foe.hp * 2 <= foe.get_stat(BattleTypes.Stat.HP)
-			if not _boss_fury and furious:
-				_boss_fury = true
-				StageRun.sound.play("omen",-12.)
-			var key := "UI_HB_PHASE"
-			if furious:
-				key = "UI_HB_FURY" if foe.get_meta("fury_round",false) else "UI_HB_WAKES"
-			_pattern_hint.text = tr(key)
-			_pattern_hint.add_theme_color_override("font_color",ExpeditionUI.RED if furious else ExpeditionUI.GOLD)
-		else:
-			_pattern_hint.text = tr({"row":"UI_HB_SWEEP_WEST","column":"UI_HB_SWEEP_EAST","alternate":"UI_HB_SWEEP_NORTH"}[pattern])
-		break
-	var active := session.active
-	_turn_pointer.visible = active != null
-	if active:
-		var token: UnitToken = _tokens[active]
-		_turn_pointer.position = token.sprite().global_position - Vector2(24,223)
-	_danger_hint.text = tr("UI_HB_RISK") if threatened else tr("UI_HB_SAFE")
-	if danger.is_empty() or selected:
-		_danger_hint.text = tr("UI_HB_GUIDE")
-	elif _move_mode:
-		_danger_hint.text = tr("UI_HB_PICK_TILE")
-	elif active and danger.has(active.cell):
-		_danger_hint.text = tr("UI_HB_RISK_TOTAL").format({"damage": amounts[active.cell], "block": active.block})
-		if active.move_left > 0:
-			_danger_hint.text += "   ·   " + tr("UI_HB_STEP")
-		if active.move_left > 0 and session.battle.escape_ready.has(active):
-			_danger_hint.text += "   ·   " + tr("UI_HB_WIND" if StageRun.expedition.charm == "feather" else "UI_HB_DRAW")
-	if _intent and _intent.is_tile_strike():
-		_danger_hint.text = tr("UI_HB_FOCUS")
 
 
 func _reward_escape(u: BattleUnit) -> void:
 	StageRun.expedition.escapes += 1
-	var text := tr("UI_HB_WIND" if StageRun.expedition.charm == "feather" else "UI_HB_DRAW")
+	var text := tr(ExpeditionHints.escape_key())
 	_add_log(u.data.loc_name()+"  ·  "+text)
-	_pop(u,text,ExpeditionUI.JADE,.75)
+	_pop(u, text, dodge_color, .75)
 	StageRun.sound.play("glass",-11.,1.12)
 
 
 ## 칸 공격이 빗나갔을 때 그 칸 위에 "회피" 를 띄운다. 회피 횟수는 첫 원정만 센다 (정산 화면용).
 func _dodge_notice(enemy: BattleUnit, at: Vector2i) -> void:
-	if _stage_mode and StageRun.expedition:
+	if _first_expedition:
 		StageRun.expedition.dodges += 1
 	_add_log(enemy.data.loc_name() + "  ·  " + tr("UI_HB_DODGE"))
-	var tile: GridCell = _cells[Vector3i(BattleTypes.Side.ALLY,at.x,at.y)]
-	var p := tile.global_position + tile.center() - Vector2(72,50)
-	var note := ExpeditionUI.label($UiLayer,tr("UI_HB_DODGE"),Rect2(p,Vector2(144,42)),26,ExpeditionUI.JADE,true)
-	var tw := create_tween().set_parallel()
-	tw.tween_property(note,"position:y",p.y-54,.62)
-	tw.tween_property(note,"modulate:a",0.,.38).set_delay(.34)
-	tw.chain().tween_callback(note.queue_free)
+	var tile: GridCell = _cells[Vector3i(BattleTypes.Side.ALLY, at.x, at.y)]
+	_pop_at(tile.get_global_transform() * tile.center() - Vector2(0, 50), tr("UI_HB_DODGE"), dodge_color)
 	StageRun.sound.play("slash",-15.,1.32)
 
 
-func _draw_intent_targets() -> void:
+## 보고 있던 예고가 이미 쓰였거나 주인이 쓰러졌으면 그만 본다. 아니면 카드의 결과값을 다시 센다 (대상이 실시간이라)
+func _check_intent() -> void:
 	if _intent == null:
 		return
 	if not _intent_unit.alive or not _intent_unit.intents.has(_intent):
@@ -1824,12 +1844,7 @@ func _draw_intent_targets() -> void:
 		_intent = null
 		_intent_card.visible = false
 		return
-	# 대상이 실시간이라 카드의 결과값도 다시 계산한다
 	_intent_card.show_amount(session.intent_preview(_intent_unit, _intent))
-	for u in session.battle.intent_targets(_intent_unit, _intent):
-		if _tokens.has(u):
-			_tokens[u].set_highlight(true)
-		_mark(u.side, u.cell, GridCell.Mark.TARGET)
 
 
 ## 예고 카드 정보 창을 마우스 오른쪽에 둔다. 화면 오른쪽을 넘으면 마우스 왼쪽으로, 위아래는 화면 안으로.
@@ -1847,40 +1862,99 @@ func _place_intent_card() -> void:
 ## 칸 표시와 조준 강조 (설계 docs/superpowers/specs/2026-12-29-aim-focus-design.md).
 ## 카드·아이템을 조준하면 본인과 맞는 유닛 전부에 아웃라인, 맞는 유닛의 칸에 범위 색(주황)을 넣고 나머지는 어둡게 한다.
 ## 고를 수 있을 뿐인 유닛은 표시하지 않는다 (사용자 결정). 덮치기는 갈 수 있는 칸(하늘)도, 이동 모드면 이동 가능 칸만 보인다.
-## hover: 화살표가 닿은 유닛 (없으면 null), dash_to: 덮치기 카드를 올려 둔 칸.
+## 적의 예고에 마우스를 올린 동안에는 그 적과 맞을 아군이 같은 방식으로 도드라진다.
+## 그대로 했을 때 생길 일(HP·출혈 등)은 유닛 줄의 막대와 발밑의 글로 보여 준다.
+## hover: 화살이 닿은 유닛 (없으면 null), dash_to: 덮치기 카드를 올려 둔 칸.
 func _draw_marks(hover: BattleUnit, dash_to := BattleTypes.NO_CELL) -> void:
 	for k in _cells:
 		_cells[k].set_mark(GridCell.Mark.NONE)
 	var actor := session.active
 	_aiming = actor != null and (selected != null or selected_item >= 0)
+	_focusing = _aiming or _intent != null
 	var hits: Array[BattleUnit] = []
 	if _aiming:
 		hits = _aim_hits(hover, dash_to)
+	elif _intent:
+		hits = session.battle.intent_targets(_intent_unit, _intent)
 	# 1. 칸
 	var lifted: Array[GridCell] = []
-	if selected and _aiming and _is_dash(selected):
-		for cell in session.dash_cells(selected):
-			_mark(actor.side, cell, GridCell.Mark.MOVE, lifted)
-	elif actor and not _aiming and _move_mode:
+	if _aiming:
+		# 지금 차례인 유닛의 칸도 어두워지지 않게
+		_mark(actor.side, actor.cell, GridCell.Mark.NONE, lifted)
+		if selected and _is_dash(selected):
+			for cell in session.dash_cells(selected):
+				_mark(actor.side, cell, GridCell.Mark.PICK if cell == dash_to else GridCell.Mark.MOVE, lifted)
+	elif actor and _move_mode:
 		# 이동 버튼을 눌렀을 때만 이동 칸을 표시한다
 		for cell in session.reachable_cells():
-			_mark(actor.side, cell, GridCell.Mark.MOVE)
+			_mark(actor.side, cell, GridCell.Mark.PICK if Vector3i(actor.side, cell.x, cell.y) == _move_hover else GridCell.Mark.MOVE)
 	for u in hits:
 		# 자신에게 쓰는 카드는 본인 아웃라인만으로 충분해서 본인 칸을 칠하지 않는다
 		if not (u == actor and selected and _attack_type(selected) == "self"):
-			_mark(u.side, u.cell, GridCell.Mark.AREA, lifted)
+			_mark(u.side, u.cell, GridCell.Mark.AREA if _aiming else GridCell.Mark.TARGET, lifted)
 	_aim_veil.show_cells(lifted)
-	# 2. 아웃라인. 본인이 자기 카드에 맞아도 본인 색을 유지한다
+	# 2. 덮치기: 고른 칸에 서게 될 모습
+	if _aiming and dash_to != BattleTypes.NO_CELL and dash_to != actor.cell:
+		_ghost.stand(_tokens[actor].sprite(), _cell_feet(Vector3i(actor.side, dash_to.x, dash_to.y)))
+	else:
+		_ghost.hide()
+	# 3. 어두워지지 않는 유닛과 아웃라인
 	_aim_lit = hits.duplicate()
-	if _aiming and not _aim_lit.has(actor):
-		_aim_lit.append(actor)
+	var by := actor if _aiming else _intent_unit
+	if _focusing and not _aim_lit.has(by):
+		_aim_lit.append(by)
+	_draw_outlines(hits)
+	# 4. 이대로 하면 생길 일
+	_draw_forecast(hover, dash_to, not hits.is_empty())
+
+
+## 유닛들의 아웃라인: 쓰는 본인(크림색), 맞는 유닛(적 빨강 · 아군 하늘색), 아무것도 안 고를 때는 마우스로 보고 있는 유닛.
+## 본인이 자기 카드에 맞아도 본인 색을 유지한다. 맞는 유닛과 보고 있는 유닛의 줄은 얼굴 테두리가 희다
+func _draw_outlines(hits: Array[BattleUnit]) -> void:
 	for u in _tokens:
+		var enemy: bool = u.side == BattleTypes.Side.ENEMY
 		var c := Color.TRANSPARENT
-		if _aiming and u == actor:
+		if _aiming and u == session.active:
 			c = aim_actor_color
 		elif hits.has(u):
-			c = aim_enemy_color if u.side == BattleTypes.Side.ENEMY else aim_ally_color
+			c = aim_enemy_color if enemy else aim_ally_color
+		elif u == _looked and not _aiming or _intent and u == _intent_unit:
+			c = aim_enemy_color if enemy else UiInk.WHITE
 		_tokens[u].set_outline(c)
+		_tokens[u].light_intent(_intent if u == _intent_unit else null)
+	for u in _rows:
+		_rows[u].looked = u == _looked or hits.has(u)
+
+
+## 고른 카드·아이템 또는 보고 있는 적의 예고대로 하면 생길 일을 보여 준다. on 이 false 면 지운다
+func _draw_forecast(hover: BattleUnit, dash_to: Vector2i, on: bool) -> void:
+	# 같은 것을 가리키고 있으면 다시 세지 않는다
+	var key := [selected_index, selected_item, _intent, hover, dash_to, on]
+	if key == _forecast_key:
+		return
+	_forecast_key = key
+	var f: BattleForecast = null
+	if on and selected:
+		f = session.card_forecast(selected, hover, dash_to)
+	elif on and selected_item >= 0:
+		f = session.item_forecast(session.inventory.items[selected_item], hover)
+	elif on:
+		f = session.intent_forecast(_intent_unit, _intent)
+	for u in _rows:
+		var c: BattleForecast.Change = f.changes.get(u) if f else null
+		if c:
+			_rows[u].preview(c.hp, c.stamina, c.block_gain)
+		else:
+			_rows[u].clear_preview()
+	if f:
+		_notes.show_forecast(f, _feet_of)
+	else:
+		_notes.clear()
+
+
+## 유닛 u 의 발밑에 적힌 예상 (없으면 null)
+func note_of(u: BattleUnit) -> AimNote:
+	return _notes.note_of(u)
 
 
 ## 지금 조준한 대로 쓰면 맞는 유닛들 (규칙과 같은 함수로 구한다). 화살표가 아직 아무에게도 안 닿았으면 빈 목록
@@ -1903,13 +1977,13 @@ func _aim_hits(hover: BattleUnit, dash_to: Vector2i) -> Array[BattleUnit]:
 	return session.battle.area_targets(origin, eff.area) if origin else none
 
 
-## 어둡기를 delta 초만큼 옮긴다: 조준 중이면 배경과 _aim_lit 밖의 유닛은 aim_dim 까지, 아니면 0 으로.
+## 어둡기를 delta 초만큼 옮긴다: 조준 중이거나 적의 예고를 보는 중이면 배경과 _aim_lit 밖의 유닛은 aim_dim 까지, 아니면 0 으로.
 func _step_aim(delta: float) -> void:
 	var step := aim_dim * delta / aim_fade_time if aim_fade_time > 0.0 else 1.0
-	_aim_veil.dim = move_toward(_aim_veil.dim, aim_dim if _aiming else 0.0, step)
+	_aim_veil.dim = move_toward(_aim_veil.dim, aim_dim if _focusing else 0.0, step)
 	for u in _tokens:
 		var t: UnitToken = _tokens[u]
-		t.dim = move_toward(t.dim, aim_dim if _aiming and not _aim_lit.has(u) else 0.0, step)
+		t.dim = move_toward(t.dim, aim_dim if _focusing and not _aim_lit.has(u) else 0.0, step)
 
 
 ## 칸 하나에 표시를 넣는다. lifted 를 주면 그 칸을 목록에 담고, 칸 대신 조준 판이 그리게 한다 (어두워지지 않게).
@@ -1976,13 +2050,18 @@ func _draw_hand() -> void:
 		v.set_card(session.battle.effective_card(hero, card))
 		v.show_amount(session.card_preview(card))
 		v.set_dimmed(not _can_aim(card))
-		if _presentation:
-			_presentation.configure_card(v)
+		_dress_card(v)
 	# 5. 연출 없는 새 카드는 바로 제자리에 (연출 중인 카드는 _update_hand_lift 가 옮긴다)
 	var xs := _hand_xs()
 	for i in views.size():
 		if not _flights.has(views[i]) and views[i].position == Vector2.ZERO:
 			views[i].position = Vector2(xs[i], _hand_low_y(views[i]))
+
+
+## 카드 그림이 없는 카드에, 이 배경에서만 쓰는 그림이 있으면 넣는다
+func _dress_card(v: CardView) -> void:
+	if _presentation:
+		v.art_rect.texture = _presentation.card_picture(v.card, v.art_rect.texture)
 
 
 ## 손패 노드를 모두 뺀다 (주인이 바뀜·새 차례·전투 다시 시작). old_owner 의 묘지로 간 카드는 차례대로 날아간다
@@ -2017,7 +2096,7 @@ func _release_card(n: Node, owner: BattleUnit, delay: float) -> bool:
 		tw.tween_callback(v.queue_free)
 		return false
 	_to_pile[v] = owner
-	var to := _pile_top_center(_discard_pile) - v.size / 2.0
+	var to := _discard_pile.mouth() - v.size / 2.0
 	tw.tween_interval(delay)
 	tw.set_parallel(true)
 	tw.tween_property(v, "global_position", to, discard_fly_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
@@ -2041,7 +2120,7 @@ func cards_flying_to_pile() -> int:
 	return _to_pile.size()
 
 
-## 묘지 뭉치 표시: who 의 버린 더미 장수에서 아직 날아가는 중인 그 유닛 카드를 뺀 수. 0 장이면 뒷면을 숨긴다
+## 묘지 장수: who 의 버린 더미에서 아직 날아가는 중인 그 유닛 카드를 뺀 수
 func _update_discard_pile(who: BattleUnit) -> void:
 	var n := 0
 	if who:
@@ -2049,11 +2128,7 @@ func _update_discard_pile(who: BattleUnit) -> void:
 		for owner in _to_pile.values():
 			if owner == who:
 				n -= 1
-	n = maxi(0, n)
-	_discard_label.text = tr("UI_BATTLE_GRAVE") % n
-	for c in _discard_pile.get_children():
-		if c is Panel:
-			c.visible = n > 0
+	_discard_pile.count = maxi(0, n)
 
 
 ## 아래 숫자들이 기준으로 삼는 유닛: 살아 있는 첫 아군 (없으면 null)
@@ -2110,27 +2185,14 @@ func deck_count_shown(fallback: BattleUnit = null) -> int:
 	return who.deck.size() + waiting
 
 
-## 덱 뭉치 표시: 장수 글자, 0 장이면 뒷면을 숨긴다. who = 손패 주인이 없을 때 보여 줄 유닛
+## 덱 장수. who = 손패 주인이 없을 때 보여 줄 유닛
 func _update_deck_pile(who: BattleUnit) -> void:
-	var n := deck_count_shown(who)
-	_deck_label.text = tr("UI_BATTLE_DECK") % n
-	for c in _deck_pile.get_children():
-		if c is Panel:
-			c.visible = n > 0
+	_deck_pile.count = deck_count_shown(who)
 
 
-## 덱 뭉치 맨 위 뒷면의 가운데 (손패 줄 좌표). 날아오는 카드가 여기서 출발한다
+## 뽑힌 카드가 나오는 자리 (손패 줄 좌표)
 func _deck_pile_center() -> Vector2:
-	return _hand.get_global_transform().affine_inverse() * _pile_top_center(_deck_pile)
-
-
-## 뭉치(덱·묘지)의 맨 위 뒷면 가운데 (화면 좌표)
-func _pile_top_center(pile: Control) -> Vector2:
-	var top: Control = pile
-	for c in pile.get_children():
-		if c is Panel:
-			top = c
-	return top.get_global_rect().get_center()
+	return _hand.get_global_transform().affine_inverse() * _deck_pile.mouth()
 
 
 func _on_card_input(event: InputEvent, view: CardView) -> void:
@@ -2260,6 +2322,12 @@ func _process(delta: float) -> void:
 		_place_intent_card()
 	if selected or selected_item >= 0:
 		_update_arrow()
+	elif _move_mode:
+		# 이동할 칸 위의 마우스를 따라 그 칸의 색을 바꾼다
+		var over := _cell_under(get_global_mouse_position())
+		if over != _move_hover:
+			_move_hover = over
+			_draw_marks(null)
 	_update_hand_lift(delta, _hand_index_under(get_global_mouse_position()))
 
 
@@ -2503,75 +2571,72 @@ func _fly_card(v: CardView, delta: float, to: Vector2) -> bool:
 	return just_launched
 
 
-## 화살표: 원거리·아군·근접 카드를 골랐을 때 고른 카드 위쪽 가운데 → 마우스(근접은 자동 대상)
-## 아이템을 골랐을 때는 그 가방 칸 위쪽 가운데 → 마우스. 쓸 수 있는 아군 위면 유효 색.
+## 화살과 조준 표시를 지금 마우스 자리에 맞춘다. 화살은 바닥을 따라 곧게: 지금 차례인 유닛의 발밑 → 노리는 유닛의 발밑.
+## 근접은 자동 대상까지, 덮치기는 서게 될 칸에서 맞을 적까지, 원거리·아군은 대상을 정하기 전에는 마우스까지.
+## 적의 예고에 마우스를 올리면 그 적 → 지금 대상 (붉은색). 아이템은 화살 없이 그림이 마우스를 따라온다 (BagPanel).
 func _update_arrow() -> void:
-	if session and selected_item >= 0:
-		if session.active == null or not is_bag_open() or selected_item >= session.inventory.items.size():
-			_arrow.visible = false
-			return
-		var slot := _bag_panel.slots()[selected_item]
-		var item_from := slot.get_global_rect().get_center() - Vector2(0, slot.size.y * 0.5)
-		var over := _unit_under(get_global_mouse_position())
-		_arrow.visible = true
-		_arrow.set_points(item_from, get_global_mouse_position())
-		_arrow.set_valid(over != null and session.item_targets(session.inventory.items[selected_item]).has(over))
-		_draw_marks(over)
+	_arrow.visible = false
+	if session == null:
 		return
-	# 적 예고 아이콘 호버 (카드·아이템을 조준하지 않을 때): 그 적의 예고 줄 → 지금 대상. 대상이 자신·없음이면 화살표 없음
-	if session and selected == null and _intent:
-		if _intent.is_tile_strike():
-			# 아군이 피한 뒤에도 예고 아이콘에서 실제로 타격할 빈 칸까지 가리킨다.
-			var at := _intent.locked_cell
-			var tile: GridCell = _cells[Vector3i(BattleTypes.Side.ALLY,at.x,at.y)]
-			var icons: Control = _tokens[_intent_unit].get_node("%IntentRow")
-			_arrow.visible = true
-			_arrow.set_points(icons.get_global_rect().get_center(),tile.global_position+tile.center())
-			_arrow.set_valid(false)
-			return
+	var mouse := get_global_mouse_position()
+	# 1. 아이템: 마우스 아래 유닛에게 쓰면 어떻게 될지만 보여 준다
+	if selected_item >= 0:
+		if session.active and is_bag_open() and selected_item < session.inventory.items.size():
+			_draw_marks(_unit_under(mouse))
+		return
+	if selected == null:
+		if _intent:
+			_point_intent()
+		return
+	var actor := session.active
+	if actor == null:
+		return
+	# 2. 카드: 누구를 노리고 어디에 서게 되는지
+	var kind := _attack_type(selected)
+	var hover: BattleUnit = null
+	var from := _feet_of(actor)
+	if _is_dash(selected):
+		var at := _cell_under(mouse)
+		var cell := Vector2i(at.y, at.z)
+		if at.x != actor.side or not session.dash_cells(selected).has(cell):
+			cell = BattleTypes.NO_CELL
+		show_aimed_amount(null, cell)
+		_draw_marks(null, cell)
+		if cell != BattleTypes.NO_CELL:
+			hover = session.dash_target(selected, cell)
+			from = _cell_feet(at)
+	else:
+		var targets := session.targets_for(selected)
+		if kind == "melee":
+			hover = targets[0] if not targets.is_empty() else null
+		elif kind != "self" and targets.has(_unit_under(mouse)):
+			hover = _unit_under(mouse)
+		show_aimed_amount(hover)
+		_draw_marks(hover)
+	# 3. 화살. 자기 발밑에서 자기에게는 그리지 않는다
+	if hover and hover != actor:
+		var to := _feet_of(hover)
+		var way := 1.0 if to.x >= from.x else -1.0
+		var up := Vector2(0, -6 if hover.side == BattleTypes.Side.ENEMY else -60)
+		_arrow.visible = true
+		_arrow.set_points(from + Vector2(36 * way, 0) + up, to - Vector2(72 * way, 0) + up, UiInk.LAMP)
+	elif hover == null and (kind == "ranged" or kind == "ally") and not _is_dash(selected) and mouse.y < _hand.global_position.y:
+		_arrow.visible = true
+		_arrow.set_points(from + Vector2(30, -72), mouse, UiInk.LAMP)
+
+
+# 보고 있는 적의 예고: 그 적 → 지금 대상. 칸 공격은 아군이 피한 뒤에도 실제로 칠 칸까지. 대상이 자신·없음이면 화살 없음
+func _point_intent() -> void:
+	var to: Vector2
+	if _intent.is_tile_strike():
+		to = _cell_feet(Vector3i(BattleTypes.Side.ALLY, _intent.locked_cell.x, _intent.locked_cell.y))
+	else:
 		var target := session.battle.intent_origin(_intent_unit, _intent)
 		if target == null or target == _intent_unit or not _tokens.has(target):
-			_arrow.visible = false
 			return
-		var row: Control = _tokens[_intent_unit].get_node("%IntentRow")
-		_arrow.visible = true
-		_arrow.set_points(row.get_global_rect().get_center(), _tokens[target].get_global_rect().get_center())
-		_arrow.set_valid(true)
-		return
-	var kind := _attack_type(selected) if selected else ""
-	if session == null or session.active == null or kind == "" or kind == "self":
-		_arrow.visible = false
-		return
-	var view := _selected_view()
-	if view == null:
-		_arrow.visible = false
-		return
-	var from := view.get_global_rect().get_center() - Vector2(0, view.size.y * 0.5)
-	# 덮치기: 화살표는 마우스가 올라간 칸 가운데로 (갈 수 있는 칸이면 유효)
-	if _is_dash(selected):
-		var at := _cell_under(get_global_mouse_position())
-		var ok := at.x == session.active.side and session.dash_cells(selected).has(Vector2i(at.y, at.z))
-		var to_cell := get_global_mouse_position()
-		if ok:
-			var gc: GridCell = _cells[at]
-			to_cell = gc.get_global_transform() * gc.center()
-		_arrow.visible = true
-		_arrow.set_points(from, to_cell)
-		_arrow.set_valid(ok)
-		show_aimed_amount(null, Vector2i(at.y, at.z) if ok else BattleTypes.NO_CELL)
-		_draw_marks(null, Vector2i(at.y, at.z) if ok else BattleTypes.NO_CELL)
-		return
-	var targets := session.targets_for(selected)
-	var hover := _unit_under(get_global_mouse_position())
-	var to := get_global_mouse_position()
-	if kind == "melee" and not targets.is_empty():
-		to = _tokens[targets[0]].get_global_rect().get_center()
-		hover = targets[0]
+		to = _feet_of(target)
 	_arrow.visible = true
-	_arrow.set_points(from, to)
-	_arrow.set_valid(hover != null and targets.has(hover))
-	show_aimed_amount(hover if targets.has(hover) else null)
-	_draw_marks(hover)
+	_arrow.set_points(_feet_of(_intent_unit) + Vector2(-48, -78), to + Vector2(60, -72), UiInk.RED)
 
 
 ## 고른 카드의 숫자를 지금 올려 둔 대상 기준 결과값으로 바꾼다 (설계 2026-12-27-card-result-number).
@@ -2615,6 +2680,7 @@ func _play(origin: BattleUnit, dash_to := BattleTypes.NO_CELL) -> void:
 	if not session.play(card, origin, dash_to):
 		refresh()
 		return
+	_draw_active()
 	# 묘지 연출 (사용자 결정 A): 쓴 카드는 공격 연출을 기다리지 않고 바로 손패에서 빠져 묘지로 (제외면 흐려짐).
 	# 연출 중에는 refresh 가 손패를 다시 그리지 않으므로 여기서 직접 뺀다. 남은 카드는 _update_hand_lift 가 미끄러뜨린다
 	# 같은 카드가 여러 장이면 장수로 본다: 이 카드의 손패 노드가 손패에 남은 장수보다 많으면 쓴 장이 빠진 것
@@ -2664,12 +2730,15 @@ func _who(e: BattleEvent) -> String:
 
 func _pop(u: BattleUnit, text: String, color: Color, size_scale := 1.0) -> void:
 	var t: UnitToken = _tokens.get(u)
-	if t == null or not t.is_inside_tree():
-		return
+	if t and t.is_inside_tree():
+		_pop_at(t.get_global_rect().get_center() - Vector2(0, 70), text, color, size_scale)
+
+
+## 화면 자리 at 을 가운데로 글자를 띄운다. 가로 가운데 맞춤·흩어짐은 FloatNumber.pop 이 한다
+func _pop_at(at: Vector2, text: String, color: Color, size_scale := 1.0) -> void:
 	var f: FloatNumber = FLOAT_NUMBER.instantiate()
 	_float_layer.add_child(f)
-	# 박스 위쪽 가운데. 가로 가운데 맞춤·흩어짐은 FloatNumber.pop 이 한다
-	f.global_position = t.get_global_rect().get_center() - Vector2(0, 70)
+	f.global_position = at
 	f.pop(text, color, size_scale)
 
 
@@ -2678,5 +2747,3 @@ func _add_log(line: String) -> void:
 	while _log_texts.size() > log_lines:
 		_log_texts.pop_front()
 	_log.text = "\n".join(_log_texts)
-	if _danger_hint:
-		_log.visible = not _log.text.is_empty()

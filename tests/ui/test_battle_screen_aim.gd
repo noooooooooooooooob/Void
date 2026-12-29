@@ -162,7 +162,8 @@ func test_dim_takes_fade_time():
 func test_range_cells_are_painted_over_the_veil():
 	_aim(_card("ranged"), other)
 	var cell: GridCell = s._cells[Vector3i(E, 2, 2)]
-	assert_eq(s.get_node("%AimVeil").cells, [cell] as Array[GridCell])
+	var own: GridCell = s._cells[Vector3i(A, hero.cell.x, hero.cell.y)]
+	assert_eq(s.get_node("%AimVeil").cells, [own, cell] as Array[GridCell], "본인 칸과 맞는 칸")
 	s.cancel()
 	assert_true(s.get_node("%AimVeil").cells.is_empty())
 

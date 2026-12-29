@@ -2,46 +2,124 @@
 
 [ext_resource type="Script" uid="uid://dfgy5fwg8m8ri" path="res://Scripts/ui/bag_panel.gd" id="1_rpr8o"]
 [ext_resource type="PackedScene" uid="uid://dcesqstjti4i6" path="res://Scenes/ui/battle_screen/item_slot.tscn" id="2_qtgkb"]
+[ext_resource type="Texture2D" uid="uid://w7mcldvp2b7r" path="res://Art/ui/ink/things/hp_potion.png" id="3_qtgkb"]
 
-[node name="BagPanel" type="PanelContainer" unique_id=1869143465]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qtgkb"]
+content_margin_left = 21.0
+content_margin_top = 15.0
+content_margin_right = 21.0
+content_margin_bottom = 15.0
+bg_color = Color(0.043137256, 0.043137256, 0.05490196, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.22745098, 0.23921569, 0.27450982, 1)
+anti_aliasing = false
+
+[node name="BagPanel" type="PanelContainer" unique_id=90832477]
+texture_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_qtgkb")
 script = ExtResource("1_rpr8o")
 
-[node name="Box" type="VBoxContainer" parent="." unique_id=769886529]
+[node name="Box" type="VBoxContainer" parent="." unique_id=678082375]
 layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 9
+
+[node name="Title" type="Label" parent="Box" unique_id=256849118]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6039216, 0.627451, 0.67058825, 1)
+text = "가방 (1/5)"
+
+[node name="Slots" type="HBoxContainer" parent="Box" unique_id=1145921675]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 6
 
-[node name="Title" type="Label" parent="Box" unique_id=818241855]
+[node name="Slot0" parent="Box/Slots" unique_id=1967859336 instance=ExtResource("2_qtgkb")]
+layout_mode = 2
+
+[node name="Slot1" parent="Box/Slots" unique_id=333576948 instance=ExtResource("2_qtgkb")]
+layout_mode = 2
+
+[node name="Slot2" parent="Box/Slots" unique_id=1093516626 instance=ExtResource("2_qtgkb")]
+layout_mode = 2
+
+[node name="Slot3" parent="Box/Slots" unique_id=793953176 instance=ExtResource("2_qtgkb")]
+layout_mode = 2
+
+[node name="Slot4" parent="Box/Slots" unique_id=266051598 instance=ExtResource("2_qtgkb")]
+layout_mode = 2
+
+[node name="DiscardZone" type="Control" parent="Box/Slots" unique_id=1400939449]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "Bag (0/5)"
-horizontal_alignment = 1
-
-[node name="Slots" type="HBoxContainer" parent="Box" unique_id=1609968389]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="Slot0" parent="Box/Slots" unique_id=685467998 instance=ExtResource("2_qtgkb")]
-layout_mode = 2
-
-[node name="Slot1" parent="Box/Slots" unique_id=1741202257 instance=ExtResource("2_qtgkb")]
-layout_mode = 2
-
-[node name="Slot2" parent="Box/Slots" unique_id=646855065 instance=ExtResource("2_qtgkb")]
-layout_mode = 2
-
-[node name="Slot3" parent="Box/Slots" unique_id=1913021852 instance=ExtResource("2_qtgkb")]
-layout_mode = 2
-
-[node name="Slot4" parent="Box/Slots" unique_id=949023374 instance=ExtResource("2_qtgkb")]
-layout_mode = 2
-
-[node name="DiscardZone" type="Button" parent="Box/Slots" unique_id=1890457709]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(96, 0)
+custom_minimum_size = Vector2(96, 102)
 layout_mode = 2
 tooltip_text = "UI_BAG_DISCARD_TIP"
-focus_mode = 0
-theme_override_font_sizes/font_size = 20
+mouse_filter = 1
+
+[node name="DiscardEdge" type="ColorRect" parent="Box/Slots/DiscardZone" unique_id=1389018769]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.22745098, 0.23921569, 0.27450982, 1)
+
+[node name="Back" type="ColorRect" parent="Box/Slots/DiscardZone" unique_id=1952345659]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -3.0
+mouse_filter = 2
+color = Color(0.043137256, 0.043137256, 0.05490196, 1)
+
+[node name="Word" type="Label" parent="Box/Slots/DiscardZone" unique_id=1161427560]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_type_variation = &"Small"
+theme_override_colors/font_color = Color(0.6039216, 0.627451, 0.67058825, 1)
 text = "UI_BAG_DISCARD"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Info" type="HBoxContainer" parent="Box" unique_id=1417324474]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="ItemName" type="Label" parent="Box/Info" unique_id=1280609381]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+theme_type_variation = &"Strong"
+text = "HP 포션"
+
+[node name="ItemText" type="Label" parent="Box/Info" unique_id=1515373364]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6039216, 0.627451, 0.67058825, 1)
+text = "HP를 25% 회복한다"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Held" type="TextureRect" parent="." unique_id=191373171]
+unique_name_in_owner = true
+visible = false
+top_level = true
+z_index = 20
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_qtgkb")

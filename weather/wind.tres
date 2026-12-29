@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="1_gqa7b"]
 [ext_resource type="Resource" uid="uid://cru3pft10kwv1" path="res://statuses/data/weather_wind.tres" id="2_6q22l"]
 [ext_resource type="Script" uid="uid://ca2p2p884mb7r" path="res://Scripts/battle/weather_data.gd" id="3_phkfu"]
+[ext_resource type="Texture2D" uid="uid://djwgfoydochd1" path="res://Art/ui/ink/icons/wind.png" id="4_6q22l"]
 
 [resource]
 script = ExtResource("3_phkfu")
@@ -15,5 +16,7 @@ description_loc = Dictionary[String, String]({
 "en": "All units: Move −1",
 "ko": "모든 유닛 이동력 −1"
 })
+symbol = ExtResource("4_6q22l")
+symbol_color = Color(0.65882355, 0.8627451, 0.57254905, 1)
 ally_statuses = Array[ExtResource("1_gqa7b")]([ExtResource("2_6q22l")])
 enemy_statuses = Array[ExtResource("1_gqa7b")]([ExtResource("2_6q22l")])

@@ -209,17 +209,15 @@ func test_ultimate_button_plays_only_with_performance():
 	await wait_process_frames(2)
 	var s := _screen(p)
 	var actor: BattleUnit = s.session.battle.units[0]
-	var foe: BattleUnit = s.session.battle.units[1]
-	var button: Button = s._rows[actor].get_node("%UltimateButton")
+	var button: Button = s.get_node("%UltimateButton")
 	assert_true(button.visible)
 	assert_eq(button.disabled, actor.data.ultimate_performance == null)
-	assert_false(s._rows[foe].get_node("%UltimateButton").visible, "적 줄에는 없음")
 	# 궁극기 연출이 있는 캐릭터 (아직 아무도 없어서 다른 연출을 빌린다). 원본 대신 복사본
 	var u: UnitData = p.actor_unit().duplicate()
 	u.ultimate_performance = load("res://Scenes/performances/hongyeon/hongyeon_awaken.tscn")
 	p.set_actor(u)
 	s = _screen(p)
-	button = s._rows[s.session.battle.units[0]].get_node("%UltimateButton")
+	button = s.get_node("%UltimateButton")
 	assert_false(button.disabled)
 	watch_signals(p)
 	button.pressed.emit()
@@ -230,13 +228,6 @@ func test_ultimate_button_plays_only_with_performance():
 	assert_eq(q.current_performance(), perf, "재생 중 다시 누르면 무시")
 	await wait_for_signal(p.preview_finished, 6.0)
 	assert_signal_emitted(p, "preview_finished")
-
-# 실제 전투 화면의 ★ 는 궁극기 규칙이 있는 아군에게만 (2026-12-28)
-func test_battle_screen_shows_ultimate_only_with_rule():
-	var s: BattleScreen = load("res://Scenes/ui/battle_screen/battle_screen.tscn").instantiate()
-	add_child_autofree(s)
-	for u in s._rows:
-		assert_eq(s._rows[u].get_node("%UltimateButton").visible, u.side == BattleTypes.Side.ALLY and u.data.ultimate != null)
 
 # 재생 중에 고른 것을 바꾸면 앞 연출이 화면에 남지 않는다
 func test_change_while_playing_clears_old_performance():
@@ -252,13 +243,13 @@ func test_change_while_playing_clears_old_performance():
 	await wait_for_signal(p.preview_finished, 5.0)
 	assert_signal_emitted(p, "preview_finished")
 
-# 도구 창이 ★ 버튼을 가리지 않는다 (신사 정원은 상태 줄 자리가 다르다)
+# 도구 창이 왼쪽 아래의 궁극기 버튼을 가리지 않는다
 func test_panel_does_not_cover_ultimate_button():
 	for bg in ["castle", "shrine_garden"]:
 		var p := _preview(SCRATCH)
 		_pick(p, "%BackgroundList", bg)
 		await wait_process_frames(3)
 		var s := _screen(p)
-		var button: Button = s._rows[s.session.battle.units[0]].get_node("%UltimateButton")
+		var button: Button = s.get_node("%UltimateButton")
 		var panel: Control = p.get_node("PanelLayer/Panel")
 		assert_false(panel.get_global_rect().intersects(button.get_global_rect()), bg)

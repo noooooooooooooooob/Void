@@ -8,3 +8,8 @@ extends CardEffect
 func apply(ctx: EffectContext) -> void:
 	for t in resolve_targets(ctx):
 		ctx.battle.clear_block(t, ctx.source)
+
+
+func forecast(ctx: EffectContext, out: BattleForecast) -> void:
+	for t in resolve_targets(ctx):
+		out.of(t).block = 0

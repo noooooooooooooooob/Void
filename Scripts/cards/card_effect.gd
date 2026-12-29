@@ -55,6 +55,12 @@ func preview_amount(_ctx: EffectContext) -> int:
 	return -1
 
 
+## 이 효과를 지금 쓰면 어떻게 되는지 out 에 적는다 (조준 표시용, BattleForecast). 전투는 바꾸지 않는다.
+## HP·방어도·상태에 드러나지 않는 효과(드로우 등)는 비워 둔다.
+func forecast(_ctx: EffectContext, _out: BattleForecast) -> void:
+	pass
+
+
 ## 숫자를 계산할 때 이 효과가 닿을 유닛 하나. 아직 모르거나 여럿이라 하나로 못 정하면 null.
 ## 카드 대상이면 기준 유닛(preview_unit), 범위에 기준 유닛이 없으면 범위 안 첫 유닛.
 func preview_target(ctx: EffectContext) -> BattleUnit:

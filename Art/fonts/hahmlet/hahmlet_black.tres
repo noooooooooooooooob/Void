@@ -7,3 +7,4 @@ base_font = ExtResource("1_qjcnp")
 variation_opentype = {
 2003265652: 900
 }
+variation_embolden = 0.2

@@ -1,52 +1,45 @@
 [gd_scene format=3 uid="uid://db4won733656r"]
 
-[ext_resource type="Script" path="res://Scripts/ui/turn_portrait.gd" id="1_eqiqp"]
+[ext_resource type="Script" uid="uid://b77ryrqljj5ce" path="res://Scripts/ui/turn_portrait.gd" id="1_eqiqp"]
+[ext_resource type="PackedScene" uid="uid://q71w541a8rmj" path="res://Scenes/ui/unit_portrait/unit_portrait.tscn" id="2_fid03"]
+[ext_resource type="Texture2D" uid="uid://cr10l1vmsf61y" path="res://Art/ui/ink/icons/right.png" id="3_1h4sl"]
 
-[node name="TurnPortrait" type="Control" unique_id=1322484203]
-custom_minimum_size = Vector2(64, 80)
+[node name="TurnPortrait" type="Control" unique_id=1828531071]
+texture_filter = 1
+custom_minimum_size = Vector2(75, 84)
 layout_mode = 3
 anchors_preset = 0
-mouse_filter = 2
+offset_right = 75.0
+offset_bottom = 84.0
+mouse_filter = 1
 script = ExtResource("1_eqiqp")
 
-[node name="CurrentMark" type="ColorRect" parent="." unique_id=219257758]
+[node name="Portrait" parent="." unique_id=936647168 instance=ExtResource("2_fid03")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 3.0
+offset_top = 12.0
+offset_right = 69.0
+offset_bottom = 66.0
+
+[node name="Mark" type="ColorRect" parent="." unique_id=1056885473]
 unique_name_in_owner = true
 visible = false
 layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -3.0
-offset_top = -3.0
-offset_right = 3.0
-offset_bottom = 3.0
-color = Color(0.7882353, 0.654902, 1, 1)
+offset_top = 72.0
+offset_right = 72.0
+offset_bottom = 78.0
+mouse_filter = 2
+color = Color(1, 0.7254902, 0.23529412, 1)
 
-[node name="Body" type="ColorRect" parent="." unique_id=1181867413]
+[node name="Arrow" type="TextureRect" parent="." unique_id=480496970]
 unique_name_in_owner = true
+visible = false
+modulate = Color(1, 0.7254902, 0.23529412, 1)
 layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-color = Color(0.18431373, 0.43529412, 0.41568628, 1)
-
-[node name="Box" type="VBoxContainer" parent="." unique_id=1187028690]
-layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-alignment = 1
-
-[node name="Name" type="Label" parent="Box" unique_id=499994290]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 11
-text = "Name"
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 3
-
-[node name="Speed" type="Label" parent="Box" unique_id=2015655499]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "0"
-horizontal_alignment = 1
-vertical_alignment = 1
+offset_left = 99.0
+offset_top = 30.0
+offset_right = 114.0
+offset_bottom = 57.0
+mouse_filter = 2
+texture = ExtResource("3_1h4sl")

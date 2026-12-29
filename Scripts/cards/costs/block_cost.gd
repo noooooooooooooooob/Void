@@ -17,3 +17,7 @@ func pay(ctx: EffectContext) -> void:
 
 func preview(ctx: EffectContext) -> void:
 	ctx.values["consumed:block"] = ctx.actor.block
+
+
+func forecast(ctx: EffectContext, out: BattleForecast) -> void:
+	out.of(ctx.actor).block = 0

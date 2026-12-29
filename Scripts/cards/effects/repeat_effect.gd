@@ -19,6 +19,15 @@ func preview_amount(ctx: EffectContext) -> int:
 	return -1
 
 
+func forecast(ctx: EffectContext, out: BattleForecast) -> void:
+	for i in floori(count.evaluate(ctx)) if count else 1:
+		if not ctx.targets.is_empty() and not ctx.targets.any(out.survives):
+			return
+		for e in effects:
+			if e:
+				e.forecast(ctx, out)
+
+
 func apply(ctx: EffectContext) -> void:
 	var n := floori(count.evaluate(ctx)) if count else 1
 	for i in n:

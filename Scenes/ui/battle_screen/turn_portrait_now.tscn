@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dxe5q5n8xhfhk"]
+
+[ext_resource type="Script" uid="uid://b77ryrqljj5ce" path="res://Scripts/ui/turn_portrait.gd" id="1_gt0d6"]
+[ext_resource type="PackedScene" uid="uid://q71w541a8rmj" path="res://Scenes/ui/unit_portrait/unit_portrait.tscn" id="2_fmrnq"]
+[ext_resource type="Texture2D" uid="uid://cr10l1vmsf61y" path="res://Art/ui/ink/icons/right.png" id="3_ukvfv"]
+
+[node name="TurnPortraitNow" type="Control" unique_id=1828531071]
+texture_filter = 1
+custom_minimum_size = Vector2(126, 84)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 126.0
+offset_bottom = 84.0
+mouse_filter = 1
+script = ExtResource("1_gt0d6")
+is_current = true
+
+[node name="Portrait" parent="." unique_id=936647168 instance=ExtResource("2_fmrnq")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 3.0
+offset_top = 9.0
+offset_right = 87.0
+offset_bottom = 81.0
+frame_color = Color(1, 0.7254902, 0.23529412, 1)
+
+[node name="Mark" type="ColorRect" parent="." unique_id=1056885473]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_top = 81.0
+offset_right = 90.0
+offset_bottom = 84.0
+mouse_filter = 2
+color = Color(1, 0.7254902, 0.23529412, 1)
+
+[node name="Arrow" type="TextureRect" parent="." unique_id=480496970]
+unique_name_in_owner = true
+modulate = Color(1, 0.7254902, 0.23529412, 1)
+layout_mode = 0
+offset_left = 99.0
+offset_top = 30.0
+offset_right = 114.0
+offset_bottom = 57.0
+mouse_filter = 2
+texture = ExtResource("3_ukvfv")

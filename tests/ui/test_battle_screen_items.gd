@@ -83,7 +83,7 @@ func test_bag_button_shows_count_and_toggles_panel():
 	s.toggle_bag()
 	assert_true(s.is_bag_open())
 	assert_true(s.get_node("%BagPanel").visible)
-	assert_eq(_slot_view(0).get_node("%Name").text, "회복약")
+	assert_eq(_slot_view(0).item.loc_name(), "회복약")
 	s.toggle_bag()
 	assert_false(s.is_bag_open())
 
@@ -114,7 +114,7 @@ func test_use_sp_item_goes_over_max_and_shows_it():
 	assert_true(s.select_item(1))
 	assert_true(s.click_unit(hero))
 	assert_eq(hero.sp, 5)
-	assert_eq(s.get_node("%SpLabel").text, "SP 5 / 3")
+	assert_eq(s.get_node("%SpFlames").lit(), 5, "최대 3을 넘은 불꽃도 보인다")
 
 func test_item_use_costs_no_sp_and_keeps_the_turn():
 	var hero := s.session.active
@@ -167,14 +167,15 @@ func test_plain_click_on_item_does_not_use_it():
 	assert_eq(s.selected_item, -1)
 	assert_eq(s.session.inventory.items.size(), 2)
 
-func test_arrow_shows_while_item_is_selected_and_hides_after():
+func test_selected_item_follows_the_mouse_instead_of_an_arrow():
 	s.toggle_bag()
 	s.select_item(0)
 	s._update_arrow()
-	assert_true(s.get_node("%TargetArrow").visible)
-	s.cancel()
-	s._update_arrow()
+	var held: Control = s.get_node("%BagPanel").get_node("%Held")
+	assert_true(held.visible)
 	assert_false(s.get_node("%TargetArrow").visible)
+	s.cancel()
+	assert_false(held.visible)
 
 func test_selected_item_highlights_ally_and_marks_slot():
 	s.toggle_bag()

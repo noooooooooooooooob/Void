@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://be3w0c53ktkg1"]
+
+[ext_resource type="Script" uid="uid://csc8h1wpwpn2d" path="res://Scripts/ui/status_column.gd" id="1_8sv08"]
+
+[node name="StatusColumn" type="Control" unique_id=771288046]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 378.0
+offset_bottom = 558.0
+mouse_filter = 2
+script = ExtResource("1_8sv08")

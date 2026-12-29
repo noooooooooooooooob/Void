@@ -36,11 +36,11 @@ func test_hover_shows_card_and_highlights_targets():
 	assert_true(card.visible)
 	assert_eq(card.card, intent.card)
 	for t in s.session.battle.intent_targets(u, intent):
-		assert_true(s._tokens[t]._highlight, t.data.loc_name())
+		assert_eq(s._tokens[t].outline_color(), s.aim_ally_color if t.side == BattleTypes.Side.ALLY else s.aim_enemy_color, t.data.loc_name())
 	s.hide_intent()
 	assert_false(card.visible)
 	for t in s.session.battle.intent_targets(u, intent):
-		assert_false(s._tokens[t]._highlight)
+		assert_eq(s._tokens[t].outline_color(), Color.TRANSPARENT)
 
 func test_icon_hover_signal_reaches_screen():
 	var u := _enemy()

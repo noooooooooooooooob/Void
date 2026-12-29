@@ -541,6 +541,11 @@ func force_move(u: BattleUnit, to: Vector2i) -> bool:
 	return movement.force_move(u, to)
 
 
+## 카드 효과로 u 를 to 칸으로 옮길 수 있는지 (바꾸지 않고 확인만)
+func can_force_move(u: BattleUnit, to: Vector2i) -> bool:
+	return movement.can_force_move(u, to)
+
+
 # --- 카드 ---
 # 카드 사용 규칙은 battle_card_play.gd 에 있다. 여기는 다른 코드(화면, 적 행동, 키워드 규칙)가
 # Battle 하나만 보고 쓸 수 있게 이어 주는 창구.
@@ -678,6 +683,12 @@ func damage_result(actor: BattleUnit, target: BattleUnit, amount: int, bonus := 
 		amount = DamageCalc.guard(amount, guard.data.guard_reduction)
 		target = guard.applier
 	return DamageCalc.final_bonus(damage_after_modifiers(actor, target, amount), bonus)
+
+
+## actor 가 target 을 치면 실제로 맞는 유닛 (대신 맞아 주는 유닛이 있으면 그 유닛)
+func damage_receiver(actor: BattleUnit, target: BattleUnit) -> BattleUnit:
+	var guard := _guard_of(actor, target)
+	return guard.applier if guard else target
 
 
 ## target 이 방어도 amount 를 얻을 때 실제로 얻는 양 (얻는 방어도 %). 카드 숫자도 같이 쓴다. null 이면 그대로

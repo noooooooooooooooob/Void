@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://befj3t6y6tb4s"]
 
+[ext_resource type="Texture2D" uid="uid://dervl35rmwuwx" path="res://Art/ui/ink/icons/heart.png" id="1_kgwuv"]
 [ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_pdtti"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_kgwuv"]
 [ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_d230c"]
@@ -30,3 +31,6 @@ description_loc = Dictionary[String, String]({
 })
 triggers = Array[ExtResource("3_d230c")]([SubResource("Resource_cmw14")])
 prevents_death = true
+icon = ExtResource("1_kgwuv")
+icon_color = Color(1, 0.6901961, 0.6431373, 1)
+count_kind = 2

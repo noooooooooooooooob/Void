@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://djb1gwwlyajmm" path="res://Scripts/items/consumable_line.gd" id="2_ixlvq"]
 [ext_resource type="Script" uid="uid://d10njdpn0uhn0" path="res://Scripts/items/consumable_data.gd" id="3_e8n88"]
 [ext_resource type="Resource" uid="uid://dyfa8tr0akvqk" path="res://statuses/data/rage_potion.tres" id="3_k33nv"]
+[ext_resource type="Texture2D" uid="uid://cey0ucy73p1jb" path="res://Art/ui/ink/things/rage_potion.png" id="4_k33nv"]
 
 [sub_resource type="Resource" id="Resource_olon1"]
 script = ExtResource("2_e8n88")
@@ -17,4 +18,5 @@ name_loc = Dictionary[String, String]({
 "ko": "분노 포션"
 })
 keywords = PackedStringArray()
+icon = ExtResource("4_k33nv")
 effects = Array[ExtResource("1_scon2")]([SubResource("Resource_olon1")])

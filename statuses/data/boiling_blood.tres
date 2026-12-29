@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://bwohnuoj6d7pu"]
 
+[ext_resource type="Texture2D" uid="uid://dk5ah45fu7bu4" path="res://Art/ui/ink/icons/boil.png" id="1_a7ytn"]
 [ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_tm3td"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_a7ytn"]
 [ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_45q5u"]
@@ -34,3 +35,5 @@ description_loc = Dictionary[String, String]({
 })
 triggers = Array[ExtResource("3_45q5u")]([SubResource("Resource_1l64j")])
 card_damage_bonus_per_stack = 1.0
+icon = ExtResource("1_a7ytn")
+icon_color = Color(1, 0.47843137, 0.41960785, 1)

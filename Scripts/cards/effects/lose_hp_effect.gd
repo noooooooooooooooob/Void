@@ -9,9 +9,18 @@ extends CardEffect
 @export var max_hp_percent: float = 5.0
 
 
+func forecast(ctx: EffectContext, out: BattleForecast) -> void:
+	for t in resolve_targets(ctx):
+		out.lose_hp(t, _amount_on(t))
+
+
 func apply(ctx: EffectContext) -> void:
 	if max_hp_percent <= 0.0:
 		return
 	for t in resolve_targets(ctx):
-		var n := maxi(1, floori(t.get_stat(BattleTypes.Stat.HP) * max_hp_percent / 100.0))
-		ctx.battle.lose_hp(t, n, ctx.source)
+		ctx.battle.lose_hp(t, _amount_on(t), ctx.source)
+
+
+# t 가 잃을 HP. 0 이하로 정해 두면 0
+func _amount_on(t: BattleUnit) -> int:
+	return maxi(1, floori(t.get_stat(BattleTypes.Stat.HP) * max_hp_percent / 100.0)) if max_hp_percent > 0.0 else 0

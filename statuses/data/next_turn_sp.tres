@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://dbu2ye4sdmhk5"]
 
+[ext_resource type="Texture2D" uid="uid://boi6kkd21c5r" path="res://Art/ui/ink/icons/spup.png" id="1_8vvc0"]
 [ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_g8xd3"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_8vvc0"]
 [ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_1i3o6"]
@@ -44,3 +45,5 @@ description_loc = Dictionary[String, String]({
 "ko": "다음 차례 시작 시 SP +수치"
 })
 triggers = Array[ExtResource("3_1i3o6")]([SubResource("Resource_kbmio")])
+icon = ExtResource("1_8vvc0")
+icon_color = Color(1, 0.7254902, 0.23529412, 1)

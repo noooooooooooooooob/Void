@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://twwukjghando"]
+
+[ext_resource type="Shader" uid="uid://dp737pfyqj2tc" path="res://Scripts/ui/pixel_outline.gdshader" id="1_4oyon"]
+
+[resource]
+shader = ExtResource("1_4oyon")
+shader_parameter/line_color = null
+shader_parameter/dot = null
+shader_parameter/thickness = null

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://dvfqrxm7diheu"]
 
 [ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_6yyd5"]
+[ext_resource type="Texture2D" uid="uid://bvs2pohpt4tdv" path="res://Art/ui/ink/icons/scar.png" id="1_m4341"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_m4341"]
 [ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_mrcq1"]
 [ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_irr7a"]
@@ -30,3 +31,5 @@ description_loc = Dictionary[String, String]({
 })
 uses_stacks = false
 triggers = Array[ExtResource("3_mrcq1")]([SubResource("Resource_6rn48")])
+icon = ExtResource("1_m4341")
+icon_color = Color(1, 0.6901961, 0.6431373, 1)

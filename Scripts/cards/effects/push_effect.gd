@@ -21,3 +21,15 @@ func apply(ctx: EffectContext) -> void:
 			if effect:
 				effect.apply(ctx)
 		ctx.targets.assign(saved)
+
+
+# 뒤가 막혀 있을 때의 효과만 적는다 (밀리는 것은 HP·상태에 안 드러난다)
+func forecast(ctx: EffectContext, out: BattleForecast) -> void:
+	for t in resolve_targets(ctx):
+		if out.survives(t) and not ctx.battle.can_force_move(t, t.cell + Vector2i(-1, 0)):
+			var saved := ctx.targets.duplicate()
+			ctx.targets.assign([t])
+			for effect in blocked_effects:
+				if effect:
+					effect.forecast(ctx, out)
+			ctx.targets.assign(saved)

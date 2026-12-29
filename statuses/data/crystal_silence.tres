@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://dieu8nr5a6hgt"]
 
+[ext_resource type="Texture2D" uid="uid://cnwffjqjlkqfk" path="res://Art/ui/ink/icons/hush.png" id="1_nduk0"]
 [ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_q1adc"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_nduk0"]
 [ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_u6jvr"]
@@ -18,3 +19,6 @@ description_loc = Dictionary[String, String]({
 tag = 2
 uses_stacks = false
 draw_change = -1
+hidden = true
+icon = ExtResource("1_nduk0")
+icon_color = Color(0.7058824, 0.64705884, 0.8352941, 1)

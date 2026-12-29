@@ -17,6 +17,8 @@ uniform vec4 margin = vec4(0.0);
 uniform sampler2D top_shape : hint_default_black, filter_linear, repeat_disable;
 /** 아래쪽 가장자리에 더할 두께 */
 uniform sampler2D bottom_shape : hint_default_black, filter_linear, repeat_disable;
+/** 아래쪽 먹을 통째로 얇게 하는 정도(px). 아래쪽이 무언가를 가리지 않게 할 때 쓴다. */
+uniform float bottom_lift = 0.0;
 /** 뚫린 타원: 가운데 x, y, 반지름 가로, 세로. 반지름 0 = 없음 */
 uniform vec4 hole = vec4(0.0);
 /** 둘째 타원. 둘 다 있으면 합친 모양이 뚫린다. */
@@ -75,7 +77,7 @@ void fragment() {
 	if (margin.x >= 0.0) d = min(d, (p.x - margin.x) * side_weight);
 	if (margin.z >= 0.0) d = min(d, (size.x - margin.z - p.x) * side_weight);
 	if (margin.y >= 0.0) d = min(d, p.y - margin.y - texture(top_shape, vec2(u, 0.5)).r);
-	if (margin.w >= 0.0) d = min(d, size.y - margin.w - p.y - texture(bottom_shape, vec2(u, 0.5)).r);
+	if (margin.w >= 0.0) d = min(d, size.y - margin.w - p.y - texture(bottom_shape, vec2(u, 0.5)).r + bottom_lift);
 	if (hole.z > 0.0 || hole_b.z > 0.0) d = min(d, max(ellipse(p, hole), ellipse(p, hole_b)));
 	float v = d - spread;
 	v += big * (noise(dot_at / 17.0, 5.0) * cos(t * 0.5) + noise(dot_at / 17.0, 105.0) * sin(t * 0.5));
