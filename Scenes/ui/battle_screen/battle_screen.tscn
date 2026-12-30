@@ -517,6 +517,7 @@ offset_left = 174.0
 offset_top = 87.0
 offset_right = 510.0
 offset_bottom = 189.0
+grow_horizontal = 0
 focus_mode = 0
 text = "UI_BATTLE_END_TURN"
 
@@ -600,7 +601,8 @@ grow_horizontal = 0
 [node name="RewardPanel" parent="OverlayLayer" unique_id=1922253508 instance=ExtResource("31_gro3q")]
 unique_name_in_owner = true
 visible = false
-anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="BackButton" type="Button" parent="OverlayLayer" unique_id=1324800908]
 unique_name_in_owner = true
@@ -622,9 +624,6 @@ icon_alignment = 1
 [node name="InstinctPick" parent="OverlayLayer" unique_id=1540008728 instance=ExtResource("33_gro3q")]
 unique_name_in_owner = true
 visible = false
-anchors_preset = 15
-offset_right = 0.0
-offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -653,6 +652,7 @@ layer = 10
 
 [node name="SettingsPanel" parent="SettingsLayer" unique_id=1102423267 instance=ExtResource("13_yl6x5")]
 unique_name_in_owner = true
+anchors_preset = 15
 pause_game = true
 
 [node name="Tips" type="Node" parent="." unique_id=2082670627 node_paths=PackedStringArray("tip")]
