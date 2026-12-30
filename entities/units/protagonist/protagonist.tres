@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="8_phio5"]
 [ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="8_we7ju"]
 [ext_resource type="Script" uid="uid://d1mc58d4xcsay" path="res://Scripts/battle/unit_data.gd" id="9_7ikeh"]
+[ext_resource type="Texture2D" uid="uid://buf7j6xuob4bm" path="res://Art/characters/protagonist/protagonist_face.png" id="9_ys0eq"]
 [ext_resource type="Texture2D" uid="uid://047uyxryb5eu" path="res://Art/ui/ink/people/protagonist.png" id="11_nf2eb"]
 [ext_resource type="Texture2D" uid="uid://b7tjwoy8oiog3" path="res://Art/ui/ink/people/protagonist_small.png" id="12_ys0eq"]
 
@@ -49,6 +50,7 @@ intro_loc = Dictionary[String, String]({
 })
 photo = ExtResource("11_nf2eb")
 photo_small = ExtResource("12_ys0eq")
+face = ExtResource("9_ys0eq")
 battle_frames = ExtResource("1_dnr57")
 battle_scale = 20.0
 battle_pixel_art = true

@@ -85,7 +85,7 @@
   - 먹(`BattleInk`)은 평소 위와 아래 구석에만 얇게, **옆의 먹은 잠식이 있을 때만** (`side_margin`). 먹 없는 곳에 놓이는 글은 `SceneStrong`·`SceneText`·`SceneSmall`, 기호는 `ink_outline.tres`
   - 덱·묘지를 누르면 `PileView`(탭 덱/묘지/제외, 뽑을 순서는 숨김, 보는 동안 일시정지)
   - **장면(`World`·`WorldFront`)은 1920×1080 한 덩어리**이고 창에 맞춰 통째로 커진다 (`BattleScreen.world_fit`). 장면을 옮기는 코드는 `_rest()` 로 되돌릴 것(IDENTITY 아님), 장면 안의 점을 화면 자리로 바꿀 때는 `get_global_transform() *` 로
-  - 상태 그림은 `StatusData.icon`(흰 도트)·`icon_color`·`count_kind`(숫자의 뜻)·`show_level`, 날씨는 `symbol`·`symbol_color`, 소비 아이템은 `icon`. 얼굴 자리는 `UnitData.portrait_shift`
+  - 상태 그림은 `StatusData.icon`(흰 도트)·`icon_color`·`count_kind`(숫자의 뜻)·`show_level`, 날씨는 `symbol`·`symbol_color`, 소비 아이템은 `icon`. 얼굴 칸(`UnitPortrait`)은 일러스트 얼굴 `UnitData.face`(`make_people.py` 의 `FACES`, 사용자 결정)가 먼저, 없으면 전투 그림의 머리(자리는 `UnitData.portrait_shift`)
 - **맞을 피해 미리 보기** `BattleForecast` (`BattleSession.card_forecast`·`item_forecast`·`intent_forecast`): **새 카드 효과·비용을 만들면 `forecast()` 와 `add_numbers()`(카드에 적히는 큰 숫자, `CardNumbers`)를, 비용은 `lack()`(못 쓰는 까닭)도 채운다**. 치명·반응 상태는 세지 않는다
 - **카드**: 양피지, 강화 카드는 금빛 종이. 손패는 작게 있다가 가리키면 펼쳐진다. 그림 = 카드의 그림 → 없으면 동작 한 장(`CardData.pose`, 공용 카드는 `UnitData.card_poses`) → 분류 색. 공격 종류·5×5 범위 그림은 카드에 없음(조준하면 바닥에 보임)
 - **보상** `RewardPanel`: 줄을 눌러 받고, 카드와 버릴 아이템은 왼쪽에서 고른다. 첫 원정도 눌러야 받는다 (사용자 결정: 자동으로 받지 않음). 모이는 자리는 씬의 `Spots`

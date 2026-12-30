@@ -16,6 +16,7 @@
 [ext_resource type="Resource" uid="uid://8oqvejn2onrd" path="res://instincts/hongyeon/선혈.tres" id="11_cf473"]
 [ext_resource type="Resource" uid="uid://bs7gidwik6tuw" path="res://statuses/data/blood_eye.tres" id="11_wsoff"]
 [ext_resource type="Script" uid="uid://c8h6cb4oavceo" path="res://Scripts/statuses/equipment_data.gd" id="12_dat57"]
+[ext_resource type="Texture2D" uid="uid://dvhs3whxmmlww" path="res://Art/characters/hongyeon/hongyeon_face.png" id="12_gqnbm"]
 [ext_resource type="Resource" uid="uid://dlcjkegju6fkn" path="res://instincts/hongyeon/피의 맛.tres" id="12_pqdb5"]
 [ext_resource type="Resource" uid="uid://cwhijijtkbe0h" path="res://instincts/hongyeon/상처가 힘.tres" id="13_6tskh"]
 [ext_resource type="Resource" uid="uid://e7iwe4eets7q" path="res://statuses/equipment/test_sword.tres" id="13_pqdb5"]
@@ -65,6 +66,7 @@ intro_loc = Dictionary[String, String]({
 })
 photo = ExtResource("28_ojxnv")
 photo_small = ExtResource("29_gqnbm")
+face = ExtResource("12_gqnbm")
 battle_frames = ExtResource("1_b6ncs")
 battle_scale = 10.0
 battle_pixel_art = true

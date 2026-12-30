@@ -7,6 +7,7 @@
 [ext_resource type="Resource" uid="uid://dksjkgy47rcwc" path="res://cards/data/파빌라/불티.tres" id="5_5h8ml"]
 [ext_resource type="Script" uid="uid://c8h6cb4oavceo" path="res://Scripts/statuses/equipment_data.gd" id="6_wbej5"]
 [ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="7_3vhbo"]
+[ext_resource type="Texture2D" uid="uid://fcapf4c4mfu3" path="res://Art/characters/favilla/favilla_face.png" id="7_yv0q2"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="8_cy6f4"]
 [ext_resource type="Texture2D" uid="uid://c8gyowlpwe5kl" path="res://Art/ui/ink/people/favilla.png" id="9_vqjwa"]
 [ext_resource type="Texture2D" uid="uid://b7hibxq3bvt68" path="res://Art/ui/ink/people/favilla_small.png" id="10_we4eh"]
@@ -23,4 +24,5 @@ intro_loc = Dictionary[String, String]({
 })
 photo = ExtResource("9_vqjwa")
 photo_small = ExtResource("10_we4eh")
+face = ExtResource("7_yv0q2")
 deck = Array[ExtResource("2_yv0q2")]([ExtResource("3_ya184"), ExtResource("3_ya184"), ExtResource("4_4qm5d"), ExtResource("4_4qm5d"), ExtResource("5_5h8ml")])

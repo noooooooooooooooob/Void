@@ -1,5 +1,5 @@
 extends GutTest
-# 얼굴 칸: 전투 그림(idle 첫 장)의 머리를 저절로 찾아 도트 크기 그대로 보인다
+# 얼굴 칸: 일러스트 얼굴이 있으면 그것, 없으면 전투 그림(idle 첫 장)의 머리를 저절로 찾아 도트 크기 그대로 보인다
 
 const SCENE := "res://Scenes/ui/unit_portrait/unit_portrait.tscn"
 
@@ -66,3 +66,24 @@ func test_real_units_show_something_opaque_in_the_middle():
 			im.decompress()
 		var at := (Vector2(45, 45) - face.position) / face.size * Vector2(im.get_size())
 		assert_gt(im.get_pixelv(Vector2i(at)).a, 0.5, path)
+
+func test_illustrated_face_fills_the_cell():
+	var d := _data(64)
+	d.face = PlaceholderTexture2D.new()
+	var p := _portrait(Vector2(60, 60))
+	p.set_unit(d, true, d.battle_frames)   # 배경이 입힌 그림이 있어도 일러스트가 먼저
+	var face: TextureRect = p.get_node("%Face")
+	assert_eq(face.texture, d.face)
+	assert_eq(face.get_rect(), Rect2(0, 0, 60, 60))
+	assert_eq(face.texture_filter, CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS)
+	assert_eq(face.stretch_mode, TextureRect.STRETCH_KEEP_ASPECT_COVERED, "네모가 아닌 칸에서도 안 찌그러진다")
+	# 같은 칸에 일러스트가 없는 유닛이 오면 다시 도트로
+	p.set_unit(_data(64), false)
+	assert_eq(face.size, Vector2(192, 192))
+	assert_eq(face.texture_filter, CanvasItem.TEXTURE_FILTER_NEAREST)
+
+func test_every_illustrated_unit_has_a_face():
+	for u: UnitData in (load("res://entities/roster.tres") as RosterData).units:
+		var id := u.resource_path.get_file().get_basename()
+		var drawn := ResourceLoader.exists("res://Art/characters/%s/%s_illust.png" % [id, id])
+		assert_eq(u.face != null, drawn, id)

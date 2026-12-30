@@ -17,6 +17,9 @@ extends Resource
 @export var photo: Texture2D
 ## 사진 벽의 작은 사진 (48×48 도트)
 @export var photo_small: Texture2D
+## 얼굴 칸(전투의 상태 줄·순서, 공허 지도)에 보이는 일러스트 얼굴 (240×240, 배경 없음). `Art_src/ui/make_people.py` 가 만든다.
+## 비우면 전투 그림의 머리를 보인다
+@export var face: Texture2D
 
 @export_group("전투 그림")
 ## 전투 타일 위에서 쓰는 애니메이션 묶음 (SpriteFrames).

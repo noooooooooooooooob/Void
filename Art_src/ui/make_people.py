@@ -5,6 +5,7 @@
   <이름>.png        348×360  오른쪽 종이에 붙는 큰 사진
   <이름>_small.png  144×144  사진 벽의 작은 사진
 결과: Art/ui/ink/people/  (다른 화면 그림과 달리 upscale.py 를 거치지 않는다)
+화면의 얼굴 칸(배경 없음): Art/characters/<이름>/<이름>_face.png
 일러스트(Art/characters/<이름>/<이름>_illust.png)를 바꾸면 다시 돌린다.
 컷신 말풍선에 나오는 사람(TALKERS)은 말풍선용 그림도 만든다: Art/characters/<이름>/<이름>_talk.png
 (말풍선에서 보이는 높이 320 의 꼭 두 배. 원본을 그대로 쓰면 5분의 1로 줄어 지글거리거나 흐려진다)
@@ -21,6 +22,7 @@ ART = os.path.join(HERE, '..', '..', 'Art')
 OUT = os.path.join(ART, 'ui', 'ink', 'people')
 BIG, SMALL = (348, 360), (144, 144)
 TALKERS, TALK_HEIGHT = ['protagonist'], 640
+FACE = 240                         # 얼굴 그림의 한 변 (화면에서는 60~84)
 WALL_DARK = (0x4a, 0x3b, 0x2c)     # 사진 배경은 위로 갈수록 이 색에 가까워진다
 
 # 이름: (머리 가운데 x, 머리 가운데 y, 머리 높이, 사진 배경색). 앞의 셋은 일러스트 크기에 대한 비율
@@ -35,6 +37,19 @@ PEOPLE = {
     'julian_marceu': (.51, .075, .145, '6f6750'),
     'cheongun': (.52, .10, .175, '978a6c'),
     'mo_liang': (.49, .075, .145, '7c7358'),
+}
+# 얼굴 칸: (얼굴 가운데 x, y, 자를 한 변). x 는 너비, y 와 한 변은 높이에 대한 비율. 머리카락보다 눈·코·입이 크게 보이게
+FACES = {
+    'hongyeon': (.485, .15, .23),
+    'protagonist': (.47, .165, .235),
+    'serian': (.455, .115, .18),
+    'bram_welburn': (.53, .085, .14),
+    'favilla': (.487, .125, .18),
+    'hayeon': (.53, .165, .23),
+    'edmund': (.55, .125, .195),
+    'julian_marceu': (.53, .085, .135),
+    'cheongun': (.53, .13, .15),
+    'mo_liang': (.50, .085, .135),
 }
 # 일러스트가 아직 없는 사람: 첫 원정의 단체 그림(Art/expedition/crew.png, 도트)에서 자를 자리.
 # 이름: (작은 사진 x, y, 큰 사진 x, y). 도트가 깨지지 않게 작은 사진은 2배, 큰 사진은 3배로만 키운다
@@ -68,6 +83,16 @@ def portrait(name, w, h, head, drop):
     return out.convert('RGB')
 
 
+def face(name):
+    """배경 없는 얼굴. 얼굴 칸의 바탕색이 비쳐 보인다"""
+    x, y, side = FACES[name]
+    im = cutout(name, round(FACE / side))
+    out = Image.new('RGBA', (FACE, FACE))
+    left, top = round(im.width * x) - FACE // 2, round(im.height * y) - FACE // 2
+    out.alpha_composite(im, (max(0, -left), max(0, -top)), (max(0, left), max(0, top)))
+    return out
+
+
 def crew(name, big):
     """단체 그림에서 자른 사진"""
     sx, sy, bx, by = CREW[name]
@@ -93,6 +118,8 @@ def main():
         old_photo(big, .10, (1.03, .99, .92)).save(os.path.join(OUT, name + '.png'))
         old_photo(small, .18, (1.04, .98, .88)).save(os.path.join(OUT, name + '_small.png'))
         print(name)
+    for name in FACES:
+        face(name).save(os.path.join(ART, 'characters', name, name + '_face.png'))
     for name in TALKERS:
         cutout(name, TALK_HEIGHT).save(os.path.join(ART, 'characters', name, name + '_talk.png'))
 
