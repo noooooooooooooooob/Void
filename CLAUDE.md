@@ -26,8 +26,8 @@
 
 ### 의뢰 스테이지 (1층)
 - 월드맵의 모든 노드는 **의뢰**. 진입 시 큰 칸 공허 지도 진행
-- **탑다운 사무소** (2026-12-15 확정, 설계 `docs/superpowers/specs/2026-12-15-topdown-office-big-cell-map-design.md`): `Scenes/ui/office_screen/office_room.tscn`(11×8칸, 한 칸 128px)을 WASD·방향키로 한 칸씩 걷고, 바라보는 물건(`OfficeProp.panel_index`)을 E·스페이스·엔터로 쓰면 사무소 패널이 열림. 숫자키 1~7 도 됨. 왼쪽 레일 메뉴는 없앰. 패널·설정 창이 열려 있으면 못 걸음. 방·가구는 색 상자, 걷기는 콩 뛰기 (그림은 아직). 방은 `z_index` −100 이라 패널 아래에 그려짐
-- **의뢰 게시판** (사무소 01, 2026-11-24, 설계 `docs/superpowers/specs/2026-11-24-request-board-design.md`): 의뢰 데이터 `requests/*.tres`(`RequestData`). 종류 탭(전체/본편/사이드/반복)·수락 보기(모두/수락함/미수락)·정렬(기본/난이도/번호/제목), 카드 목록 스크롤. **"의뢰 수락" = 수락 표시만** (`StageRun.accepted_codes`, 수락한 의뢰가 맨 앞, 2026-12-03). 시작은 **공허 지도**(사무소 02 패널)에서 수락한 의뢰 핀 → "공허로 진입" → `StageRun.start_request` → 스테이지 지도. 성공하면 수락에서 빠짐. 잠긴 의뢰(`locked`)는 고를 수 없음. 지금은 어떤 의뢰든 같은 공허 지도 규칙, 전투 배경과 적만 의뢰마다 다름(`RequestData.background`, 비면 전투 데이터의 배경 — 예시 의뢰 8개 = 배경 8개에 하나씩, 2026-12-04. 적은 `RequestData.battle`(일반·엘리트)·`boss_battle` → `battles/requests/<적 폴더>[_boss].tres`, 배경의 적 3마리. 신사 정원은 산 신사 적, 보스는 지금 같은 3마리에 조각 50. 비면 시험 전투). 파티도 의뢰마다 `RequestData.party`(BattleSlot 목록, 비면 시험 전투 아군 — 2026-12-05): 성 = 홍연·브람, 광산 = 주인공·카스퍼·웨스·이네스(첫 사무소, 이 의뢰에만), 나머지는 홍연·브람·세리안·주인공을 섞음. 공허 지도 핀은 `map_position` 에 흩어져 놓임. 등급·지역·보상·목표는 글만
+- **탑다운 사무소** (2026-12-15 확정, 2026-12-30 새 모습): `Scenes/ui/office_screen/office_room.tscn`(방 그림 `Art/expedition/office.png` 에 맞춘 13×8칸, 한 칸 126px)을 WASD·방향키로 한 칸씩 걷고, 바라보는 물건(`OfficeProp.panel_index`, 이름표 = 자식 `Tag`)을 E·스페이스·엔터로 쓰거나 이름표를 누르면 보드(`OfficePanel`, 화면 가득)가 열림. 숫자키 1~7 도 됨. 보드가 없을 때 ESC 는 설정 창. 보드·설정 창이 열려 있으면 못 걸음. 직원(`OfficePerson`, 말은 `line_key`)은 마우스로 누르면 말풍선. 게시판 이름표의 붉은 수 = 아직 수락하지 않은 의뢰 수. 걷기는 콩 뛰기 (걷는 그림은 아직)
+- **의뢰 게시판** (사무소 01, 2026-11-24, 설계 `docs/superpowers/specs/2026-11-24-request-board-design.md`): 의뢰 데이터 `requests/*.tres`(`RequestData`). 종류 탭(전체/본편/사이드/반복)·수락 보기(모두/수락함/미수락)·정렬(기본/난이도/번호/제목), 보드에 꽂힌 쪽지(아홉 장이 넘으면 아래로 굴림)와 오른쪽 의뢰서 (사진 `photo`·`note_photo`, `Art_src/ui/make_photos.py`). **"의뢰 수락" = 수락 표시만** (`StageRun.accepted_codes`, 수락한 의뢰가 맨 앞, 2026-12-03). 시작은 **공허 지도**(사무소 02 보드, `VoidMap`: 수락하지 않은 곳은 먹에 잠겨 보이고, 끝낸 곳은 색이 돌아옴)에서 수락한 의뢰 → "공허로 들어간다" → `StageRun.start_request` → 스테이지 지도. 성공하면 수락에서 빠지고 "끝냄" 도장 (`StageRun.finished_codes`, 저장이 없어 게임을 켠 동안만). 잠긴 의뢰(`locked`)는 고를 수 없음. 지금은 어떤 의뢰든 같은 공허 지도 규칙, 전투 배경과 적만 의뢰마다 다름(`RequestData.background`, 비면 전투 데이터의 배경 — 예시 의뢰 8개 = 배경 8개에 하나씩, 2026-12-04. 적은 `RequestData.battle`(일반·엘리트)·`boss_battle` → `battles/requests/<적 폴더>[_boss].tres`, 배경의 적 3마리. 신사 정원은 산 신사 적, 보스는 지금 같은 3마리에 조각 50. 비면 시험 전투). 파티도 의뢰마다 `RequestData.party`(BattleSlot 목록, 비면 시험 전투 아군 — 2026-12-05): 성 = 홍연·브람, 광산 = 주인공·카스퍼·웨스·이네스(첫 사무소, 이 의뢰에만), 나머지는 홍연·브람·세리안·주인공을 섞음. 공허 지도 핀은 `map_position` 에 흩어져 놓임. 등급·지역·보상·목표는 글만
 - **큰 칸 공허 지도** (2026-12-15 사용자 결정. 슬더스식 5열×8층 지도를 대체, 같은 설계 문서): 육각 25칸 (`Scripts/stage/stage_generator.gd` 의 `LAYOUT`). 입구·결정 3개·공허핵(보스) 자리는 고정, 나머지는 판마다 섞음 (핵 둘레 6칸은 전투·엘리트끼리만). 전투 6·엘리트 2·이벤트 3·상점 2·휴식 3·버려진 짐 4
   - 끝낸 칸은 지나갈 수 있고 안 끝낸 칸에서 멈춤. 이웃 칸만 무엇인지 보임 (결정·핵은 처음부터)
   - **등불** 7, 한 칸에 1 (정화한 구역은 공짜). 0 이면 대신 **잠식** +1 → 적이 주는 피해 +5%씩
@@ -40,7 +40,7 @@
 - 보스 승리 = 성공(노드 클리어), 패배/도주 = 실패(사무소 복귀). 스테이지 지도·전투 화면의 **"← 사무소로"** 버튼 = 확인 없이 도주 (2026-11-21, `StageRun.leave_run`). 의뢰 전투 승리 시 결과 창에 **보상 목록**(2026-11-19, 설계 `docs/superpowers/specs/2026-11-19-battle-rewards-design.md`): 줄을 클릭해야 챙겨지고, "계속"은 언제든 누를 수 있으며 안 챙긴 보상은 사라진다 (`BattleReward`)
   - 공허 조각 `BattleData.shard_reward` (일반·보스)
   - 소비 아이템: 일반 전투만, 확률(기본 40%, `BattleScreen.item_drop_chance`)로 1개 (`items/consumables/` 중 무작위). 가방이 가득 차면 바꿀 칸 고르기 / 취소(줄 남음)
-  - 카드 추가: 일반 전투만, 살아 있는 파티원 캐릭터의 카드(공용·적 전용 제외)에서 겹치지 않게 3장(`BattleScreen.card_reward_count`) → 1장 골라 그 카드 주인의 의뢰 덱으로, 넘어가기면 줄 남음(다시 열면 같은 3장). 후보가 없으면 줄 없음
+  - 카드 추가: 일반 전투만, 살아 있는 파티원 캐릭터의 카드(공용·적 전용·그 사람의 급에 아직 안 열린 것 제외)에서 겹치지 않게 3장(`BattleScreen.card_reward_count`, 0~3) → 1장 골라 그 카드 주인의 의뢰 덱으로, 넘어가기면 줄 남음(다시 열면 같은 3장). 후보가 없으면 줄 없음
   - 보스는 조각만 (이기면 의뢰가 끝나므로)
 
 ### 소비 아이템 (시험판, 2026-11-17)
@@ -55,7 +55,7 @@
 
 ### 공허 조각·상점 (시험판, 2026-11-17, 설계 `docs/superpowers/specs/2026-11-17-shop-design.md`)
 - **공허 조각**: 의뢰 안 재화 (`StageRun.wallet`), 의뢰가 끝나면 0. 의뢰 전투 승리(일반·보스)마다 보상 목록에 `BattleData.shard_reward` (일반 20, 보스 50 — 보스 노드는 `battles/boss_battle.tres`). 이벤트·버려진 짐에서도 얻음
-- **상점** (상점 노드 → `Scenes/ui/shop_screen/`): 진열 = 살아 있는 파티원 캐릭터의 카드(공용·적 전용 제외) 5장 + 소비 아이템 3개, 각각 겹치지 않게. 서비스 = 카드 제거, 카드 강화(그 카드의 원래 카드 `upgrades` 중 지금 카드를 뺀 것에서 최대 3개 중 택1). **가격 고정**(오르지 않음), 값·개수는 `shop/shop_data.tres`. 조각이 모자라면 버튼 비활성. 나가면 노드 클리어
+- **상점** (상점 노드 → `Scenes/ui/shop_screen/`): 진열 = 살아 있는 파티원 캐릭터의 카드(공용·적 전용 제외) 5장 + 소비 아이템 3개, 각각 겹치지 않게. 서비스 = 카드 제거, 카드 강화(그 카드의 원래 카드 `upgrades` 중 지금 카드를 뺀 것에서 최대 3개 중 택1). **가격 고정**(오르지 않음), 값·개수는 `shop/shop_data.tres`. 조각이 모자라면 눌러도 안 사지고 까닭을 알림. 카드 빼기·강화는 한 상점에서 여러 번 됨. 나가면 노드 클리어. 화면 (2026-12-30): 진열대의 카드(`ShopCard`)·물건(`ShopThing`)을 가리키면 펼쳐지고, 덱에서 고르기 `DeckPick` → 강화 견주기 `UpgradePick`(달라지는 것 `CardChange`)
 - 산 카드는 그 카드 캐릭터의 **의뢰 덱**(`BattleUnit.run_deck`)으로. 구매·제거·강화는 의뢰 덱에만, `UnitData.deck` 원본은 절대 안 바꿈. HP 0 으로 빠진 파티원은 상점에서도 빠짐
 - 가방 아이템은 끌어서 가방의 **버리기** 칸에 놓으면 버림 (전투에서는 아이템을 쓸 수 있을 때만)
 - 장비 강화는 아직 없음
@@ -69,7 +69,26 @@
 ### 화면·해상도 (2026-11-28, 계획 `docs/superpowers/plans/2026-11-28-display-settings.md`)
 - 배치 기준 1920×1080, `canvas_items` + `expand` (다른 비율은 화면이 더 보임). 그림은 전부 픽셀 아트로 갈 예정, 1440p 등 정수가 아닌 배율은 별도 처리 없이 둠 (샤프 업스케일 시험해 봤지만 차이 없음)
 - **픽셀 기준 640×360 결정** (2026-12-18 사용자 결정, **전투 배경은 전부 적용**(2026-12-22), 캐릭터·이펙트·컷신·타이틀은 아직): 배경·이펙트 그림은 640×360 격자(1080p 3배·1440p 4배·4K 6배 — 모두 정수 배율), 캐릭터 전투 그림은 64×64 캔버스로 간다. 960×540+128·960×540+64·640×360+128 과 성 배경·실제 격자로 비교해서 고름 (캐릭터와 칸 크기가 가장 잘 맞음). 남은 그림(1672×941 컷신·타이틀 배경, 128 캐릭터, 128 기준 이펙트)은 옮기기 전까지 예전 기준
-- **설정 창** (타이틀 "설정"·사무소 설정 버튼·**전투 ESC** — 취소할 것(카드·아이템·이동·가방·보상 창)이 없을 때만, 우클릭은 안 엶. 전투에선 창이 떠 있는 동안 일시정지): 화면 모드 창/전체화면 + 창 크기 16:9 — 1280×720·1366×768·1440×810·1536×864·1600×900·1920×1080 (모니터 해상도에 들어가는 것만 — 1080p 에서도 1920×1080 창, 넘치면 제목 표시줄이 보이게 맨 위에 붙고 아래는 작업 표시줄에 조금 가려짐). 바로 적용·저장 `user://settings.cfg` (autoload `GameSettings`). 파일이 없으면 아무것도 적용 안 함
+- **설정 창** (타이틀 "설정"·사무소 설정 버튼과 ESC·방과 상점의 ESC·**전투 ESC** — 취소할 것(카드·아이템·이동·가방·보상 창)이 없을 때만, 우클릭은 안 엶. 전투에선 창이 떠 있는 동안 일시정지): 화면 모드 창/전체화면 + 창 크기 16:9 — 1280×720·1366×768·1440×810·1536×864·1600×900·1920×1080 (모니터 해상도에 들어가는 것만 — 1080p 에서도 1920×1080 창, 넘치면 제목 표시줄이 보이게 맨 위에 붙고 아래는 작업 표시줄에 조금 가려짐). 바로 적용·저장 `user://settings.cfg` (autoload `GameSettings`). 파일이 없으면 아무것도 적용 안 함
+
+### 화면 모습 — 먹과 양피지 (2026-12-30 사용자 승인, 설계 `docs/superpowers/specs/2026-12-30-ink-and-parchment-ui-design.md`)
+- **뜻이 정해져 있다**: 밝은 덩어리 = 누를 수 있는 것 / 등불색(`ffb93c`) = 지금·고른 것·가장 중요한 버튼 / 먹(`0b0b0e`) = 공허. 게임 안은 먹, 사무소 보드는 나무와 양피지, 카드·쪽지는 양피지. 색은 `UiInk`(`Scripts/ui/ui_ink.gd`)와 테마에서만
+- **테마** `Scenes/ui/ink_theme.tres`: 새 모양은 Type Variation 으로만 더한다(`LampButton`·`TagButton`·`PaperText`·`SpeechBox` …). 옛 테마(`void_theme`·`office_theme`)는 칸 지도와 첫 원정 만화 장면만 쓴다 — 옛 테마를 단 노드 밑에 새 부품을 넣으면 글꼴이 바뀐다
+- **1도트 = 3px** (`UiInk.DOT`). 크기·자리는 3의 배수. 글꼴은 작은 글 Galmuri, 큰 글 Hahmlet. 도트가 아닌 일러스트만 Linear
+- CanvasLayer 는 Texture Filter·테마를 물려주지 않는다 → 층마다 맨 위 노드에 Nearest 와 테마. 새 화면 씬은 `tests/ui/test_pixel_filter.gd` 의 `SCENES` 에 넣는다
+- 여러 줄 글 노드의 Language 는 `ko@lw=phrase` (한글이 낱말 가운데서 끊기지 않게). 씬에 놓는 예시 글은 노드의 에디터 설명이 "예시"로 시작해야 한다 (번역 검사가 봐줌)
+- 화면 가득한 씬의 루트는 앵커 전체 + 추가 크기 0 (`tests/ui/test_scene_roots.gd`). 자르는 창(clip) 안의 노드는 자기 네모가 창 밖이면 통째로 안 그려지므로 네모를 넉넉히
+- **화면 이동은 `ScreenTransition.go`/`go_file`**, 같은 화면 안에서 모습이 크게 바뀔 때는 `swap` (먹이 덮은 사이에 바꿈). `change_scene_*` 를 직접 부르지 않는다. 설정 **"먹 움직임"**(`GameSettings.ink_motion`)을 끄면 짧은 어두워짐 — 새 먹 연출도 이 값을 볼 것
+- 먹 가장자리 = `ink.gdshader` ColorRect (`margin` 왼·위·오·아래, `hole` 남길 원, `spread` 번짐). 움직임은 AnimationPlayer 로
+- 글쇠로도 고를 수 있어야 한다: 화면을 열면 첫 단추를 `grab_focus(true)`(테두리 숨김)로 잡고, `KeyFocus.in_use` 로 글쇠를 쓰는 중인지 본다. 조사는 `Loc.josa`. `call_deferred` 에 self 를 잡는 익명 함수를 넣지 않는다 (화면이 지워지면 오류)
+- **전투**: 왼쪽 아군·오른쪽 적 줄(`UnitStatusRow`: 얼굴·HP·방어도·상태 기호), 위에 라운드·날씨·결정과 잠식·순서 얼굴, 아래에 지금 사람·손패·덱과 묘지·차례 종료. 상태 설명은 `InfoTip` 하나. 전투 기록·차례 배너는 숨겨 둠(노드는 남음). ★ 궁극기는 왼쪽 아래, 못 쓸 때 누르면 까닭
+  - 상태 그림은 `StatusData.icon`(흰 도트)·`icon_color`·`count_kind`(숫자의 뜻)·`show_level`, 날씨는 `symbol`·`symbol_color`, 소비 아이템은 `icon`. 얼굴 자리는 `UnitData.portrait_shift`
+- **맞을 피해 미리 보기** `BattleForecast` (`BattleSession.card_forecast`·`item_forecast`·`intent_forecast`): **새 카드 효과·비용을 만들면 `forecast()` 와 `add_numbers()`(카드에 적히는 큰 숫자, `CardNumbers`)를, 비용은 `lack()`(못 쓰는 까닭)도 채운다**. 치명·반응 상태는 세지 않는다
+- **카드**: 양피지, 강화 카드는 금빛 종이. 손패는 작게 있다가 가리키면 펼쳐진다. 그림 = 카드의 그림 → 없으면 동작 한 장(`CardData.pose`, 공용 카드는 `UnitData.card_poses`) → 분류 색. 공격 종류·5×5 범위 그림은 카드에 없음(조준하면 바닥에 보임)
+- **보상** `RewardPanel`: 줄을 눌러 받고, 카드와 버릴 아이템은 왼쪽에서 고른다. 첫 원정도 눌러야 받는다 (사용자 결정: 자동으로 받지 않음). 모이는 자리는 씬의 `Spots`
+- **방** (`Scenes/ui/room_screen/`): 이벤트·버려진 짐·휴식마다 `room_screen.tscn` 을 상속한 씬 하나, 고를 것은 `RoomChoice` 노드. 사람 자리는 `Party` 의 `Spots`. 끝은 `clear_screen.tscn` + `RequestData.cleared_loc`(임시 글)
+- **사원 명부·급**: `entities/roster.tres`(`RosterData`). 급 = `UnitData.grade`(수습 → 5급 … 1급 → 기사), 카드의 해금 급 = `CardData.unlock_grade` — **보상과 상점은 열린 카드만** (시작 덱·강화는 상관없음). 값은 전부 시험값이고 급을 올리는 방법은 아직 없음, 다 열고 시험하려면 grade 를 기사로. 파빌라·하연·에드몽·율리안·청운·모량은 명부에만 있는 기본값 유닛
+- 타이틀은 켜자마자 메뉴(아무 키나 누르기 없음), 제목 그림은 언어마다(`make_logo.py`). 음악 저작자 표시(CC BY)는 설정 창 닫기 옆 — 빼지 말 것
 
 ### 상태 (2026-12-02, 설계 `docs/superpowers/specs/2026-12-02-buff-statuses-design.md`)
 - 노션 버프 상태 DB 를 `statuses/data/<id>.tres` 로 (탈진 제외, 혈안은 아래 "홍연 2단계", 혈갑은 2026-12-10 데이터·이펙트째 지움). 상태를 거는 카드는 아직 없음
@@ -104,7 +123,7 @@
 ### 홍연 3단계 — 본능 (2026-12-05, 설계 `docs/superpowers/specs/2026-12-05-hongyeon-instincts-design.md`)
 - **카드 빌드** `CardData.build` (none/bleed 출혈/frenzy 광폭/survival 생존/link 연계/common 공용) — 웹 에디터엔 없는 Godot 칸 (사용자 결정 (b)), 홍연 카드 40종에 채움. 전투에서 쓴 카드의 빌드는 전투 기록(`Battle.history.build_counts`)으로 센다
 - **본능 고르기**: 혈안 레벨이 오를 때마다(코인 레벨업·눈뜨는 피) 3장 중 1장. 후보 1장은 가장 많이 쓴 빌드에서, 나머지 무작위, **레벨별 깊이 제한 없음** (사용자 결정). 고른 본능은 그 전투에서 다시 안 나옴, 넘기기 없음
-- 화면: 전투 화면 위 **회색 반투명 판 + 본능 카드 3장** (사용자 결정), 클릭으로 고름. 고를 때까지 카드·이동·아이템·차례 끝내기·ESC 설정 창이 막힘 (`BattleSession.pick_pending` — 로직에서도 막음)
+- 화면 (2026-12-30 새 모습, `InstinctPick`): 먹이 화면을 덮고 고르는 사람 둘레만 남으며, 아래에 본능 카드 3장. 클릭·글쇠로 고름. 고를 때까지 카드·이동·아이템·차례 끝내기·ESC 설정 창이 막힘 (`BattleSession.pick_pending` — 로직에서도 막음). 그림은 `Art_src/ui/make_instincts.py`
 - 데이터: `InstinctData` (`instincts/hongyeon/<이름>.tres`, 걸 상태 `statuses/data/instinct_*.tres`), 풀 = `UnitData.instincts`. 적은 화면 없이 무작위
 - 본능 10종: 송곳니·혈향·선혈·피의 맛(광폭 문턱 60%)·상처가 힘(**카드 공격**에 맞을 때 중첩, 다음 내 차례 끝에 사라짐)·버티는 짐승·죽지 않는 심장(불굴 1회 + 다음 내 차례 시작까지 HP 1 버팀)·털 곤두섬(카드 공격이면 근접·원거리 모두 반격 30%)·야행(이동 뒤 첫 공격 카드 +20%)·굶주림(처치 시, 출혈 처치 제외). 무리의 본능은 4단계 (아래)
 - 본능의 발톱 = (혈안 레벨 + 1)회 (`RepeatEffect` + `StatusLevelValue`), 대상이 죽으면 남은 회 버림. 하품 계열 "미몽이면 드로우" = 수치 0 미몽도 걸린 것으로 (`HasStatusCondition.min_stacks` 0). 눈뜨는 피 = 코인 없이 레벨업 (`LevelUpEffect.free`), 레벨 4 면 HP 만 씀
@@ -165,9 +184,9 @@
 - **방향 있는 화면 흔들림** (2026-12-07, 설계 `docs/superpowers/specs/2026-12-07-directional-shake-design.md`): hit·쓰러뜨림·치명타 흔들림은 공격 방향(행위자 → 맞은 대상 평균, `BattleScreen.hit_direction`)으로 세기만큼 밀렸다가 그 축으로 `shake_cycles`번 왕복하며 줄어듦, 옆은 세기 × `shake_side` (스크립트 기본 1·0.1, 사용자가 씬에서 shake_side 0.3 으로) — 둘 다 전투 화면 씬 `BattleScreen` 인스펙터 값. **카메라 밀어 주기**: hit 때 화면 전체가 공격 방향으로 `camera_push` px 쏠렸다(앞 20%) 돌아옴, `camera_push_time` 0.25초. 카드별 `CardPerformance.camera_push`(0 미만 = 공통값, 공통 기본 0 = 끔). 홍연 공격 = 40
 - **피격 찌그러짐** (2026-12-09, 설계 `docs/superpowers/specs/2026-12-09-hit-squash-design.md`): hit 때 맞은 대상(행위자 제외) 그림이 발밑 기준 `BattleScreen.squash` (1.15, 0.85) 배 → `squash_return` 0.25초 elastic out 으로 원래 크기 (`squash_at`, 독도 같은 곡선). 카드별 `CardPerformance.squash`(0 이하 = 공통값)·`squash_return`(음수 = 공통값). 히트스톱 영향 없음
 - **홍연 공격 준비 동작 완급** (2026-12-07, 사용자 선택 A): 3번 0 → 4번 0.06 → 5번(가드) 0.12~0.36초 멈춤 → 0.36초 6번 장에서 순간 이동 → 7번 0.39 → 8번 0.42 → 9번 0.45(타격). 타격 시각은 그대로. 방향 없으면 예전처럼 무작위. 연출 화면 독도 같음
-- **적 행동 예고 화면** (2026-12-08): 적 머리 위 아이콘(`UnitToken` 의 `IntentRow`, 종류 = `EnemyIntent.kind_of` 공격>방어>이동>기타, 그림 `Art/ui/intent/` 임시) → 마우스를 올렸을 때만 마우스 오른쪽 카드 정보(`IntentCard`) + 지금 대상 강조 + 예고 줄 → 대상 화살표(`TargetArrow` 공용, 카드·아이템 조준 중이 아닐 때, 대상이 자신이면 없음)
+- **적 행동 예고 화면** (2026-12-08): 적 머리 위 아이콘(`UnitToken` 의 `IntentRow`, 종류 = `EnemyIntent.kind_of` 공격>방어>이동>기타, 그림 `Art/ui/ink/icons/`, 옆에 맞을 피해) → 마우스를 올렸을 때만 적 머리 위 카드(`EnemyCard`, 좁으면 옆) + 지금 대상 강조 + 맞은 뒤의 HP + 적 → 대상 바닥 화살표(`TargetArrow` 공용, 카드·아이템 조준 중이 아닐 때, 대상이 자신이면 없음)
 - **조준 강조** (2026-12-29, 설계 `docs/superpowers/specs/2026-12-29-aim-focus-design.md`, 모두 사용자 결정): 카드·아이템을 조준하는 동안 본인(크림색)과 **맞는 유닛 전부**(적 빨강·아군 하늘색)에 아웃라인, 배경과 나머지 유닛은 20% 어둡게(흐림 없음). 범위 칸은 **화살표가 닿은 뒤에만** — 고를 수 있을 뿐인 유닛·칸은 미리 표시하지 않는다 (덮치기의 갈 칸은 미리 보임). 맞는 유닛은 `BattleScreen._aim_hits` 한 곳에서 규칙과 같은 함수로 구한다. 부품: `TargetOutline`(유닛 박스 `Sprite/Outline`, 화면에서 늘 3px), `UnitToken.dim`(`self_modulate` 의 색만), `AimVeil`(`World` 안, 배경 위·유닛 아래, 범위 칸을 그 위에 다시 그려 밤에도 보임)
-- **드로우 연출** (2026-12-10, 설계 `docs/superpowers/specs/2026-12-09-card-draw-animation-design.md`): 뽑힌 카드가 왼쪽 아래 덱 뭉치(`%DeckPile`)에서 뒷면으로 `draw_interval` 0.07초 간격 출발 → `draw_fly_time` 0.25초 감속 비행 → `draw_flip_time` 0.1초 뒤집기 (`BattleScreen` 인스펙터 "드로우 연출", `draw_fly_time` 0 이하 = 끔, `draw_sound` 비어 있음). 손패(`%Hand`, 일반 Control)는 카드 노드를 지우지 않고 새 손패와 순서대로 짝지음(`HandLayout.pair_up`), 늘고 줄면 미끄러짐. 날아오는 카드는 마우스로 못 고름. 새 차례·주인 바뀜이면 노드 전부 새로. 덱 뭉치 장수 = 실제 덱 + 아직 출발 안 한 장. 헤드리스로 `battle_screen.tscn` 을 pack 하면 `IntentCard` 에 card_view 의 local_to_scene 스타일 덮어쓰기가 생기므로 지울 것
+- **드로우 연출** (덱·묘지 뭉치는 2026-12-30 부터 둘 다 오른쪽 아래. 2026-12-10, 설계 `docs/superpowers/specs/2026-12-09-card-draw-animation-design.md`): 뽑힌 카드가 덱 뭉치(`%DeckPile`)에서 뒷면으로 `draw_interval` 0.07초 간격 출발 → `draw_fly_time` 0.25초 감속 비행 → `draw_flip_time` 0.1초 뒤집기 (`BattleScreen` 인스펙터 "드로우 연출", `draw_fly_time` 0 이하 = 끔, `draw_sound` 비어 있음). 손패(`%Hand`, 일반 Control)는 카드 노드를 지우지 않고 새 손패와 순서대로 짝지음(`HandLayout.pair_up`), 늘고 줄면 미끄러짐. 날아오는 카드는 마우스로 못 고름. 새 차례·주인 바뀜이면 노드 전부 새로. 덱 뭉치 장수 = 실제 덱 + 아직 출발 안 한 장. 헤드리스로 `battle_screen.tscn` 을 pack 하면 `IntentCard` 에 card_view 의 local_to_scene 스타일 덮어쓰기가 생기므로 지울 것
 - **묘지 연출** (2026-12-10, 사용자 결정 A): 쓴 카드는 공격 연출을 기다리지 않고 **놓는 즉시** 손패에서 빠져 오른쪽 묘지 뭉치(`%DiscardPile`, "묘지 N" — 예전 "버린 카드 N")로 `discard_fly_time` 0.3초 날아감(작아지며 기울어짐), 남은 카드는 미끄러짐. 차례 끝 손패도 `discard_interval` 0.04초 간격으로 묘지로. 제외(소멸) 카드는 그 자리에서 흐려지며 사라짐. 묘지 숫자는 도착한 장만 셈. 손패에서 빠진 카드는 `_release_card` 가 정함(`BattleScreen` 인스펙터 "묘지 연출")
 - 카드 대체: **손패에 있는 동안만** 대체 카드로 보이고 사용됨. 사용 후 묘지(버린 더미)·제외로 갈 때는 원래 카드로 돌아감 (2026-11-04)
 - 키워드: 카드에 마우스를 올리면 카드 오른쪽에 키워드 이름과 설명이 뜬다 (웹 에디터와 같은 동작). 데이터는 `CardData.keywords`(id) → `cards/keywords/<키워드 이름>.tres`(KeywordData, 겹치면 `_<id>`). 찾을 때는 `KeywordData.find(dir, id)` 로 파일 안의 id 기준
@@ -196,11 +215,11 @@
 - **대사 표** `dialogue/<이름>.csv`, 열 = `keys,_speaker,_expression,_memo,ko,en`. `_` 로 시작하는 열은 Godot 번역이 무시하고 우리 표 읽기(`DialogueTable`)가 씀 (말하는 사람 id·표정·메모). 이름은 `dialogue/names.csv` (`NAME_HERO` 등)
 - 새 CSV 는 가져오기 후 생긴 `.translation` 을 project.godot 번역 목록(`internationalization/locale/translations`)에 등록. **en 열이 비어 있으면 Godot 이 `.en.translation` 을 만들지 않음** — 영어를 채운 뒤 다시 가져오기 하고 en 파일도 등록
 - 언어: `ko`·`en` (`GameSettings.LANGUAGES`, `GameSettings.locale` 저장 `user://settings.cfg` [language]). 번역이 비면 **fallback ko**, 칸이 비면 경고(`Cutscene.last_warning`). 언어 줄은 **타이틀 설정 창에만** (`SettingsPanel.show_language`, 사무소·전투 설정엔 없음)
-- **컷신 씬 만드는 법** (`Scripts/cutscenes/`): 루트 `Cutscene`(`dialogue_csv`·`next_scene`) / 배우 `CutsceneActor`(`speaker_id`·`bubble_offset` 기본 (0, −150)) / `%AnimationPlayer` 의 애니메이션 `play` / `%BubbleLayer`(CanvasLayer) / `play` 에 Call Method 트랙 `say(키)`. 트랙 순서는 상관없음 (재생기가 멈춤을 다음 프레임으로 미루고, 같은 프레임의 say 는 줄 세움). 끝나면 `finished` → `next_scene`
+- **컷신 씬 만드는 법** (`Scripts/cutscenes/`): 루트 `Cutscene`(`dialogue_csv`·`next_scene`) / 배우 `CutsceneActor`(`speaker_id`·`bubble_offset` 기본 (0, −150)) / `%AnimationPlayer` 의 애니메이션 `play` / `%BubbleLayer`(CanvasLayer) / `play` 에 Call Method 트랙 `say(키)` / `Camera`(Camera2D, 960·540 — 16:9 가 아닌 창에서 그림을 가운데로) / `Frame`(`Scenes/ui/cutscene_controls/cutscene_frame.tscn`, 위아래 먹). 트랙 순서는 상관없음 (재생기가 멈춤을 다음 프레임으로 미루고, 같은 프레임의 say 는 줄 세움). 끝나면 `finished` → `next_scene`
 - **SpeakerData** `dialogue/speakers/<id>.tres` (`name_key`·`portraits`): portraits 가 비면 일반 말풍선, 있으면 일러스트 말풍선(표정 키로 고름)
-- **말풍선** (`Scenes/ui/speech_bubble/`): 한 글자씩 찍힘. 클릭·스페이스·엔터 = 찍는 중이면 끝까지 보임, 다 찍혔으면 다음 (▼ 표시). 배우 머리 위, 화면 밖으로 안 나가게 맞춤
+- **말풍선** (`Scenes/ui/speech_bubble/`): 한 글자씩 찍힘. 클릭·스페이스·엔터 = 찍는 중이면 끝까지 보임, 다 찍혔으면 다음 (▼ 표시). 흰 상자 안에 이름과 말, 폭은 고정(`plain_text_width`·`portrait_text_width`)이고 높이만 줄 수를 따름. 배우 머리 위, 화면 밖으로 안 나가게 맞춤
 - **숨기기·자동·기록·건너뛰기** (2026-12-12): 컷신 씬 루트 아래에 `Scenes/ui/cutscene_controls/cutscene_controls.tscn` 을 이름 `Controls`·고유 이름(%)으로 넣으면 됨 (새 컷신에도 넣을 것, 없어도 재생은 됨). 숨기기 = 말풍선·버튼 감춤, 아무 클릭·키로 되돌림(그 입력은 대사를 안 넘김). 자동 = 다 찍힌 뒤 `auto_delay` 1초 + 글자당 0.04초 뒤 넘김(`Cutscene` 인스펙터), 숨긴 동안은 멈춤. 기록 = 지난 대사 창(열린 동안 게임 일시정지, ESC 로 닫음). 건너뛰기 = 확인 없이 바로 끝
-- **튜토리얼 씬 1~3** (2026-12-12, 대사 확정본): `scene_01_orphanage`(22줄) · `scene_02_first_office`(19줄, 앞에 "4년 후" 자막 `UI_CUTSCENE_FOUR_YEARS_LATER`, 거리 → 사무소 → 방) · `scene_03_train`(14줄). **서로 이어지지 않고** 하나가 끝나면 사무소로. 배경 그림은 `Art/backgrounds/cutscenes/` (2026-12-12, 1920×1080 에 맞춰 늘림), 씬 1 창문 불은 `window_light.gdshader` 조각이 끔, 씬 2 거리 그림엔 주인공이 그려져 있어 그동안 `Actors/Hero` 를 숨기고 말풍선은 `Outside/PaintedHero` 위에 뜸 (같은 화자가 둘이면 보이는 배우 우선). 아이·간식 카트 그림은 임시. **보는 곳은 사무소 일지(07)뿐** (2026-12-12 사용자 결정: 테스트할 때마다 뜨지 않게, 새 게임은 바로 사무소로) — 목록 `Scenes/ui/office_screen/story_list.tscn` 에 `StoryRow` 를 더하고 번호·제목 키·컷신을 채우면 늘어남, 다 보면 일지가 열린 채 돌아옴(`OfficeScreen.reopen_index`). 저장이 없어 전부 열려 있음. 화자 id: `hero`·`kid_a`(네드)·`kid_b`(토비)·`holt`·`brandt`·`ines`
+- **튜토리얼 씬 1~3** (2026-12-12, 대사 확정본): `scene_01_orphanage`(22줄) · `scene_02_first_office`(19줄, 앞에 "4년 후" 자막 `UI_CUTSCENE_FOUR_YEARS_LATER`, 거리 → 사무소 → 방) · `scene_03_train`(14줄). **서로 이어지지 않고** 하나가 끝나면 사무소로. 배경 그림은 `Art/backgrounds/cutscenes/` (2026-12-12, 1920×1080 에 맞춰 늘림), 씬 1 창문 불은 `window_light.gdshader` 조각이 끔, 씬 2 거리 그림엔 주인공이 그려져 있어 그동안 `Actors/Hero` 를 숨기고 말풍선은 `Outside/PaintedHero` 위에 뜸 (같은 화자가 둘이면 보이는 배우 우선). 아이·간식 카트 그림은 임시. **보는 곳은 사무소 일지(07)뿐** (2026-12-12 사용자 결정: 테스트할 때마다 뜨지 않게, 새 게임은 바로 사무소로) — `Scenes/ui/office_screen/journal.tscn` 의 사진(`JournalPhoto`)에 제목 키·컷신을 채우면 열림(비면 먹에 잠긴 사진), 다 보면 일지가 열린 채 돌아옴(`OfficeScreen.reopen_index`). 저장이 없어 전부 열려 있음. 화자 id: `hero`·`kid_a`(네드)·`kid_b`(토비)·`holt`·`brandt`·`ines`
 - 대사 안의 `{player_name}` 은 주인공 이름으로 바뀐다 (`Cutscene.line_text`). 이름 입력이 아직 없어 지금은 `NAME_HERO`
 - 표정 이름(`_expression`): neutral·smile·happy·embarrassed·worried·angry·sad·surprised. 그 표정 그림이 없으면 기본(`""`) 그림
 - 컷신 배경 판(ColorRect·TextureRect)은 Mouse Filter 를 Ignore 로 (아니면 클릭으로 대사가 안 넘어감)
@@ -214,7 +233,7 @@
 - **카드 가져오기**: zip 의 언어 묶음을 그대로 `*_loc` 에 담는다. **다시 가져오면 묶음 통째로 교체** — Godot 에만 넣은 추가 언어(예: ja)는 zip 에 없으면 사라짐. **내보내기**는 `ko`+`en` 만 씀
 - **긴 글 시험**: 실행 인자 `-- --loc-pseudo` (`--` 뒤) = 데이터 글은 긴 가짜 글로(`Loc.pseudo`), 화면 글자는 엔진 의사 번역(40% 길게)으로 늘림 — 넘침·줄바꿈 확인용 (`GameSettings._ready`)
 - 데이터(카드·의뢰 등)의 영어는 아직 거의 없음 → 영어로 바꾸면 한글로 fallback. 화면 글자 영어(`ui.csv` en)는 구현하며 채움, 사용자 검토 대상
-- 미룬 것: 가방 창 버리기 칸이 오른쪽 밖으로 나감(ko 에서도, 기존 레이아웃 버그), 가짜 글에서 의뢰 게시판 탭이 80px 보다 넓어짐, 가짜 글에서만 "Discard 0"/묘지 라벨이 오른쪽 끝에서 잘림
+- 미룬 것: 가짜 글에서만 의뢰 게시판 탭이 닫기 꼬리표와 겹치고 전투의 "이동" 버튼 글이 잘림
 - 가짜 글 모드는 코드가 `tr()` 로 넣은 글을 두 번 의사 번역할 수 있음 (길이가 실제보다 과장됨)
 - 인스펙터에서 `*_loc` 설명 딕셔너리는 한 줄로 편집한다 (여러 줄 글은 `\n` 으로)
 
@@ -249,7 +268,8 @@ res://
     backgrounds/ #   전투 배경 씬 (루트 Control, 겹·패럴랙스는 씬 안에서). BattleData.background 가 가리킴. 격자판(battle_board.tscn)을 아군·적용으로 넣으면 그 칸을 씀. 칸 모양은 에디터 2D 화면 핸들로 맞춤: 보드를 고르면 네 모서리(원근 자동 분할), 칸을 고르면 그 칸의 꼭짓점(`addons/board_shape_editor`)
   Art/           # 게임에 들어가는 그림 (.png) — 종류별 폴더, 캐릭터·적은 이름별로
     characters/<이름>/  enemies/<이름>/  ui/  backgrounds/  vfx/  fonts/<글꼴>/ (OFL.txt 라이선스 같이)
-    backgrounds/battle/ (전투 배경 그림)  backgrounds/screens/ (타이틀·사무소 등 화면 배경, 씬 이름으로: title, office, `_void` = 공허판)
+    backgrounds/battle/ (전투 배경 그림)  backgrounds/screens/ (타이틀 등 화면 배경)
+    ui/ink/<묶음>/ (화면 그림 — `Art_src/ui/make_*.py` 가 1배로 그려 3배로 키워 둠. 직접 고치지 말고 스크립트나 `Art_src/ui/1x/` 를 고칠 것)
   Art_src/       # 원본 작업 파일 (.aseprite, .psd) — .gdignore 로 Godot 이 무시
   addons/        # 플러그인 (GUT, Godot AI, card_importer) — 플러그인 스크립트는 여기 그대로
   tests/         # GUT 테스트 (Scripts/ 와 같은 기능별 폴더)
