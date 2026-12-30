@@ -1,7 +1,6 @@
 class_name UnitStatusRow
 extends Control
-## 전투 화면 양옆의 유닛 한 줄: 먹 붓질 위에 얼굴 · HP 막대와 숫자 · 방어도 · 스태미너 막대 · 상태 기호.
-## 이름은 줄이나 장면의 유닛에 마우스를 올린 동안만 줄 옆에 뜬다 (배경이 더 보이게 — 사용자 결정 2026-12-30).
+## 전투 화면 양옆의 유닛 한 줄: 먹 붓질 위에 얼굴 · 이름 · HP 막대와 숫자 · 방어도 · 스태미너 막대 · 상태 기호.
 ## 아군은 `unit_status_row.tscn`, 적은 그것을 좌우로 뒤집은 `unit_status_row_enemy.tscn`.
 ## 전투 화면이 유닛 수만큼 복제해 StatusColumn 에 넣는다. 높이와 자리는 StatusColumn 이 정한다.
 
@@ -28,12 +27,12 @@ const LOW_HP := 0.3
 
 ## 이 줄이 보여 주는 유닛
 var unit: BattleUnit
-## 지금 차례인 유닛의 줄인가 (얼굴 테두리가 등불색)
+## 지금 차례인 유닛의 줄인가 (이름과 얼굴 테두리가 등불색)
 var is_active := false:
 	set(on):
 		is_active = on
 		_paint()
-## 화면 어딘가에서 이 유닛을 보고 있는가 (장면의 유닛에 마우스를 올림·카드로 겨눔). 얼굴 테두리가 희고 이름이 뜬다
+## 화면 어딘가에서 이 유닛을 보고 있는가 (장면의 유닛에 마우스를 올림·카드로 겨눔). 얼굴 테두리가 희다
 var looked := false:
 	set(on):
 		if looked != on:
@@ -43,7 +42,6 @@ var looked := false:
 var opened := false
 
 var _hover := false
-var _on_icon := false  # 상태 기호를 가리키는 중 (설명 쪽지가 이름 자리에 뜬다)
 var _max_lines := 1
 var _shown := {}      # 지금 보여 주는 값 {hp, block, stamina, statuses, alive}
 var _next := {}       # 고르는 동안의 값 {hp, stamina, block}. 비면 없음
@@ -155,7 +153,6 @@ func _flow(list: Array[StatusIcon], max_lines: int) -> Array:
 func _on_hover(on: bool) -> void:
 	_hover = on
 	if not on:
-		_on_icon = false   # 가리키던 기호가 사라졌으면 나갔다는 신호가 안 온다
 		_open(false)
 	_paint()
 	if unit:
@@ -163,15 +160,6 @@ func _on_hover(on: bool) -> void:
 			hovered.emit(unit)
 		else:
 			unhovered.emit(unit)
-
-
-func _on_icon_hover(icon: StatusIcon, on: bool) -> void:
-	_on_icon = on
-	_paint()
-	if on:
-		status_hovered.emit(icon)
-	else:
-		status_unhovered.emit()
 
 
 func _open(on: bool) -> void:
@@ -229,8 +217,8 @@ func _draw_statuses(statuses: Array) -> void:
 	while box.get_child_count() < list.size():
 		var icon: StatusIcon = STATUS_ICON.instantiate()
 		box.add_child(icon)
-		icon.mouse_entered.connect(_on_icon_hover.bind(icon, true))
-		icon.mouse_exited.connect(_on_icon_hover.bind(icon, false))
+		icon.mouse_entered.connect(func(): status_hovered.emit(icon))
+		icon.mouse_exited.connect(func(): status_unhovered.emit())
 	while box.get_child_count() > list.size():
 		# remove_child 먼저 — queue_free 는 프레임 끝이라 개수가 바로 안 줄어듦
 		var extra := box.get_child(box.get_child_count() - 1)
@@ -283,8 +271,9 @@ func _numbers() -> void:
 	%Block.visible = block > 0 and alive
 	%BlockIcon.visible = %Block.visible
 	%BlockFrame.visible = %Block.visible
-	# 4. 이름
-	%NameTag.text = unit.data.loc_name()
+	# 4. 이름: HP 막대 위 (사용자 결정 2026-12-30). 길면 작은 글씨
+	%Name.text = unit.data.loc_name()
+	_fit_name()
 	# 5. 쓰러짐
 	%Down.visible = not alive
 	%Bars.visible = alive
@@ -297,12 +286,20 @@ func _place_part(part: Control, bar: Range, from: int, to: int) -> void:
 	part.anchor_right = to / bar.max_value
 
 
+# 이름이 칸에 안 들어가면 작은 글씨로
+func _fit_name() -> void:
+	var l: Label = %Name
+	l.theme_type_variation = &"SceneText"
+	if l.get_theme_font("font").get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x > l.size.x:
+		l.theme_type_variation = &"SceneSmall"
+
+
 # 지금 차례·마우스·쓰러짐에 따른 색
 func _paint() -> void:
 	if not is_node_ready():
 		return
 	var alive: bool = _shown.get("alive", true)
 	%Stroke.self_modulate.a = stroke_alpha.z if opened else stroke_alpha.y if is_active or _hover or looked else stroke_alpha.x
-	%NameTag.visible = (_hover or looked) and not _on_icon
+	%Name.add_theme_color_override("font_color", UiInk.GREY if not alive else UiInk.LAMP if is_active else UiInk.WHITE)
 	%Portrait.frame_color = UiInk.LAMP if is_active and alive else UiInk.WHITE if _hover or looked else Color.BLACK
 	%Portrait.modulate = Color.WHITE if alive else Color(0.4, 0.4, 0.42)

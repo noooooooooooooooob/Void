@@ -206,29 +206,25 @@ func test_preview_colors_on_the_ally_side():
 func test_active_row_is_marked_with_lamp_color():
 	var r := _row()
 	r.set_unit(_unit())
-	assert_ne(r.get_node("%Portrait").frame_color, UiInk.LAMP)
+	assert_ne(r.get_node("%Name").get_theme_color("font_color"), UiInk.LAMP)
 	r.is_active = true
+	assert_eq(r.get_node("%Name").get_theme_color("font_color"), UiInk.LAMP)
 	assert_eq(r.get_node("%Portrait").frame_color, UiInk.LAMP)
 
-func test_name_shows_only_while_looking():
+func test_name_sits_above_the_hp_bar():
 	for side in [A, E]:
 		var r := _row(side)
-		var u := _unit(side, 1)
-		u.data.name_loc = {"ko": "아주아주 길고 긴 이름의 유닛"}
+		var u := _unit(side)
+		u.data.name_loc = {"ko": "이름"}
 		r.set_unit(u)
-		var tag: Label = r.get_node("%NameTag")
-		assert_false(tag.visible)
-		r.looked = true
+		var l: Label = r.get_node("%Name")
+		assert_eq(l.text, "이름")
+		assert_true(l.is_visible_in_tree())
+		assert_lte(l.get_global_rect().end.y, r.get_node("%HpBar").get_global_rect().position.y)
+		assert_eq(l.theme_type_variation, &"SceneText")
+		# 길면 작은 글씨. 칸 밖으로 나가지 않는다
+		u.data.name_loc = {"ko": "아주아주 길고 긴 이름의 유닛"}
+		r.refresh()
 		await wait_process_frames(2)
-		assert_true(tag.visible)
-		assert_eq(tag.text, u.data.loc_name())
-		# 줄을 덮지 않고 화면 안쪽으로 뻗는다
-		assert_false(tag.get_rect().intersects(Rect2(Vector2.ZERO, r.size)))
-		assert_eq(tag.position.x > 0.0, side == A)
-		# 상태 설명이 같은 자리에 뜨므로 그동안은 비킨다
-		r.icons()[0].mouse_entered.emit()
-		assert_false(tag.visible)
-		r.icons()[0].mouse_exited.emit()
-		assert_true(tag.visible)
-		r.looked = false
-		assert_false(tag.visible)
+		assert_eq(l.theme_type_variation, &"SceneSmall")
+		assert_lte(l.size.x, r.get_node("%Info").size.x)
