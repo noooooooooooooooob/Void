@@ -6,7 +6,7 @@
 texture_filter = 1
 layout_mode = 3
 anchors_preset = 0
-offset_right = 378.0
+offset_right = 318.0
 offset_bottom = 558.0
 mouse_filter = 2
 script = ExtResource("1_8sv08")

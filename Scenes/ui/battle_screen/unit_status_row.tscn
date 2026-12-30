@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dt5rbw43avfu1" path="res://Art/ui/ink/battle/stroke_left_c.png" id="4_qplvv"]
 [ext_resource type="PackedScene" uid="uid://q71w541a8rmj" path="res://Scenes/ui/unit_portrait/unit_portrait.tscn" id="5_6y3yp"]
 [ext_resource type="Texture2D" uid="uid://iop2c6j0rat" path="res://Art/ui/ink/icons/defs.png" id="6_6ylao"]
+[ext_resource type="Material" uid="uid://twwukjghando" path="res://Scenes/ui/ink_outline.tres" id="6_61lmw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x83la"]
 bg_color = Color(1, 1, 1, 0)
@@ -76,8 +77,8 @@ _data = {
 texture_filter = 1
 layout_mode = 3
 anchors_preset = 0
-offset_right = 378.0
-offset_bottom = 72.0
+offset_right = 318.0
+offset_bottom = 108.0
 mouse_filter = 1
 script = ExtResource("1_h1bts")
 strokes = Array[Texture2D]([ExtResource("2_x83la"), ExtResource("3_61lmw"), ExtResource("4_qplvv")])
@@ -86,8 +87,8 @@ strokes = Array[Texture2D]([ExtResource("2_x83la"), ExtResource("3_61lmw"), ExtR
 unique_name_in_owner = true
 self_modulate = Color(0.043137256, 0.043137256, 0.05490196, 0.87)
 layout_mode = 0
-anchor_bottom = 1.0
-offset_right = 450.0
+offset_right = 318.0
+offset_bottom = 72.0
 texture = ExtResource("2_x83la")
 patch_margin_top = 27
 patch_margin_bottom = 27
@@ -97,8 +98,8 @@ axis_stretch_vertical = 1
 unique_name_in_owner = true
 self_modulate = Color(0.5568628, 0.1254902, 0.09411765, 0)
 layout_mode = 0
-anchor_bottom = 1.0
-offset_right = 450.0
+offset_right = 318.0
+offset_bottom = 72.0
 texture = ExtResource("2_x83la")
 patch_margin_top = 27
 patch_margin_bottom = 27
@@ -115,23 +116,25 @@ offset_bottom = 66.0
 [node name="Info" type="Control" parent="." unique_id=1411752333]
 unique_name_in_owner = true
 anchors_preset = 0
-offset_left = 84.0
-offset_right = 372.0
-offset_bottom = 36.0
+offset_left = 78.0
+offset_right = 315.0
+offset_bottom = 72.0
 mouse_filter = 2
 
 [node name="Head" type="HBoxContainer" parent="Info" unique_id=1100189898]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 186.0
-offset_right = 288.0
-offset_bottom = 33.0
+offset_left = 165.0
+offset_top = 18.0
+offset_right = 237.0
+offset_bottom = 54.0
 mouse_filter = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 3
 
 [node name="BlockIcon" type="TextureRect" parent="Info/Head" unique_id=1294539773]
 unique_name_in_owner = true
 modulate = Color(0.34509805, 0.6509804, 0.84705883, 1)
+material = ExtResource("6_61lmw")
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("6_6ylao")
@@ -140,20 +143,21 @@ stretch_mode = 3
 [node name="Block" type="Label" parent="Info/Head" unique_id=1960700502]
 unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"SceneText"
 text = "5"
 
 [node name="Bars" type="Control" parent="Info" unique_id=732614051]
 unique_name_in_owner = true
 anchors_preset = 0
-offset_top = 9.0
-offset_right = 108.0
-offset_bottom = 33.0
+offset_top = 24.0
+offset_right = 90.0
+offset_bottom = 48.0
 mouse_filter = 2
 
 [node name="HpBar" type="ProgressBar" parent="Info/Bars" unique_id=1572497772]
 unique_name_in_owner = true
 layout_mode = 0
-offset_right = 108.0
+offset_right = 90.0
 offset_bottom = 15.0
 mouse_filter = 2
 theme_type_variation = &"AllyHpBar"
@@ -186,7 +190,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_x83la")
 unique_name_in_owner = true
 layout_mode = 0
 offset_top = 18.0
-offset_right = 108.0
+offset_right = 90.0
 offset_bottom = 24.0
 mouse_filter = 2
 theme_type_variation = &"StaminaBar"
@@ -205,10 +209,10 @@ mouse_filter = 2
 [node name="Hp" type="Label" parent="Info" unique_id=1390639950]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 114.0
-offset_top = -3.0
-offset_right = 180.0
-offset_bottom = 36.0
+offset_left = 96.0
+offset_top = 15.0
+offset_right = 162.0
+offset_bottom = 54.0
 theme_type_variation = &"Strong"
 text = "72"
 
@@ -216,18 +220,19 @@ text = "72"
 unique_name_in_owner = true
 visible = false
 layout_mode = 0
-offset_right = 288.0
-offset_bottom = 33.0
+offset_top = 18.0
+offset_right = 237.0
+offset_bottom = 54.0
 theme_override_colors/font_color = Color(1, 0.47843137, 0.41960785, 1)
 text = "UI_STATUS_DOWN"
 
 [node name="Strip" type="Control" parent="." unique_id=359891715]
 unique_name_in_owner = true
 anchors_preset = 0
-offset_left = 84.0
-offset_top = 36.0
-offset_right = 372.0
-offset_bottom = 72.0
+offset_left = 12.0
+offset_top = 72.0
+offset_right = 306.0
+offset_bottom = 108.0
 mouse_filter = 2
 
 [node name="StatusIcons" type="HFlowContainer" parent="Strip" unique_id=1454245577]
@@ -271,9 +276,9 @@ unique_name_in_owner = true
 editor_description = "예시 글: 실행하면 스크립트가 바꾼다"
 visible = false
 layout_mode = 0
-offset_left = 459.0
+offset_left = 327.0
 offset_top = 12.0
-offset_right = 549.0
+offset_right = 417.0
 offset_bottom = 57.0
 theme_type_variation = &"InkLabel"
 text = "홍연"

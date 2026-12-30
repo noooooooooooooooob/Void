@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://owjdiyboiiwf"]
 
 [ext_resource type="Script" uid="uid://dltretw455ht4" path="res://Scripts/ui/status_icon.gd" id="1_p1ts7"]
+[ext_resource type="Material" uid="uid://twwukjghando" path="res://Scenes/ui/ink_outline.tres" id="2_4pd1u"]
 [ext_resource type="Texture2D" uid="uid://ch6ys1c84rldo" path="res://Art/ui/ink/icons/blood.png" id="2_xpmf1"]
 
 [node name="StatusIcon" type="MarginContainer" unique_id=1351139307]
@@ -33,6 +34,7 @@ theme_override_constants/separation = 3
 unique_name_in_owner = true
 modulate = Color(0.8862745, 0.28235295, 0.23921569, 1)
 texture_filter = 1
+material = ExtResource("2_4pd1u")
 custom_minimum_size = Vector2(0, 27)
 layout_mode = 2
 size_flags_vertical = 0
@@ -62,7 +64,7 @@ vertical_alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 0
-theme_type_variation = &"Small"
+theme_type_variation = &"SceneSmall"
 text = "4"
 
 [node name="Line" type="ColorRect" parent="." unique_id=1503491783]

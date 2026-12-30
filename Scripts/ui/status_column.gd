@@ -5,18 +5,18 @@ extends Control
 ## 기호가 가장 많은 줄부터 한 줄씩 더 접는다.
 
 ## 기호 줄을 뺀 한 사람의 높이 (px)
-@export var base_height := 36
-## 사람 사이 (px). 붓질이 한 덩어리로 붙지 않게 띄운다 (사용자 결정 2026-12-30)
-@export var gap := 24
+@export var base_height := 72
+## 사람 사이 (px). 앞사람의 상태 기호와 다음 사람의 붓질이 한 덩어리로 붙지 않게 띄운다 (사용자 결정 2026-12-30)
+@export var gap := 18
 ## 기호 한 줄의 높이 (px)
 @export var line_height := 36
 ## 한 사람의 기호를 몇 줄까지 보일지. +N 에 마우스를 올리면 그 줄만 전부 펼친다
-@export var max_lines := 1
+@export var max_lines := 2
 @export_group("사람이 많을 때")  # i18n-ignore (인스펙터 묶음 이름)
 ## 이 수부터 촘촘하게 쌓는다
-@export var many := 6
+@export var many := 5
 ## 촘촘할 때 사람 사이 (px)
-@export var many_gap := 6
+@export var many_gap := 3
 @export_group("움직임")  # i18n-ignore (인스펙터 묶음 이름)
 ## 줄이 새 자리로 따라가는 시간 (초). 작을수록 빠르다
 @export var follow_time := 0.045
@@ -81,8 +81,7 @@ func arrange(instant := false) -> void:
 			r.layout_changed.connect(_on_layout_changed)
 		if r.visible:
 			shown.append(r)
-			# 기호가 없어도 한 줄은 비워 둔다 (얼굴이 들어가고, 상태가 붙어도 줄들이 안 밀리게)
-			needed.append(maxi(r.needed_lines(), 1))
+			needed.append(r.needed_lines())
 	# 2. 넘치면 접는다. 펼친 줄은 전부 보인다
 	var between := many_gap if shown.size() >= many else gap
 	var short := PackedInt32Array()

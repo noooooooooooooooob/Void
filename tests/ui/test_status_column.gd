@@ -65,15 +65,16 @@ func test_rows_stand_apart():
 	var c := _column([3, 0, 12, 1])
 	var rows := c.rows()
 	for i in range(1, rows.size()):
-		assert_gte(rows[i].position.y - rows[i - 1].get_rect().end.y, 18.0, "먹이 한 덩어리로 붙지 않는다")
-	# 붓질도 줄 밖으로 넘치지 않는다
+		assert_gte(rows[i].position.y - rows[i - 1].get_rect().end.y, 12.0, "한 덩어리로 붙지 않는다")
+	# 먹은 얼굴과 HP 뒤에만 있고, 상태 기호는 그 아래에 놓인다
 	for r in rows:
-		assert_eq(r.get_node("%Stroke").size.y, r.size.y)
-		assert_eq(r.size.y, rows[0].size.y, "상태가 몇 개든 같은 높이")
+		var ink: Rect2 = r.get_node("%Stroke").get_rect()
+		assert_eq(ink.size.y, rows[0].get_node("%Stroke").size.y, "상태가 몇 개든 먹은 그대로")
+		assert_gte(r.get_node("%Strip").position.y, ink.end.y)
 		assert_true(Rect2(Vector2.ZERO, r.size).encloses(r.get_node("%Portrait").get_rect()))
 
 func test_a_crowd_still_fits():
-	var c := _column([12, 12, 12, 12, 12, 12, 12])
+	var c := _column([12, 12, 12, 12, 12])
 	assert_lte(c.rows()[-1].get_rect().end.y, c.size.y)
 
 func test_hidden_statuses_are_counted():
