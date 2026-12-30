@@ -129,7 +129,8 @@ func press_number(n: int) -> void:
 	if not %Page.is_visible_in_tree():
 		return
 	var list: Array = rows() if _choice == Choice.NONE else _choices()
-	if n >= 1 and n <= list.size():
+	# 아직 나타나지 않은 카드·아이템은 고르지 않는다
+	if n >= 1 and n <= list.size() and list[n - 1].visible:
 		list[n - 1].pressed.emit()
 
 

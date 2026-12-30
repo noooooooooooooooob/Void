@@ -311,10 +311,22 @@ func test_number_keys_receive_rows_then_pick_cards() -> void:
 	assert_eq(_purse.shards, 20)
 	p.press_number(3)
 	assert_eq(p.choice(), RewardPanel.Choice.CARDS)
+	await wait_until(func(): return p.offers()[1].visible, 2.0)
 	p.press_number(2)
 	assert_eq(_owner_b.run_deck.size(), 1)
 	p.press_number(9)
 	assert_eq(p.choice(), RewardPanel.Choice.NONE)
+
+
+# 카드가 아직 안 보이는데 숫자를 또 누르면 보지도 않은 카드가 골라지지 않게
+func test_number_keys_wait_until_choices_are_shown() -> void:
+	var p := _open(_reward())
+	p.press_number(3)
+	for c in p.offers():
+		c.hide()
+	p.press_number(2)
+	assert_eq(p.choice(), RewardPanel.Choice.CARDS)
+	assert_eq(_owner_b.run_deck.size(), 0)
 
 
 # --- 큰 글자 → 보상 ---
