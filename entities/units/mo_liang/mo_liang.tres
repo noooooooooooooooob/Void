@@ -1,10 +1,11 @@
 [gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://dlmdhke3edlc0"]
 
-[ext_resource type="Texture2D" uid="uid://fofhcwfh6q8i" path="res://Art/characters/mo_liang/mo_liang_bust.png" id="1_etarh"]
+[ext_resource type="Texture2D" uid="uid://fofhcwfh6q8i" path="res://Art/characters/mo_liang/mo_liang_bust.png" id="1_ls7hd"]
 [ext_resource type="Script" uid="uid://kisxlddil2ft" path="res://Scripts/cards/card_pose.gd" id="1_xh4e5"]
 [ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="2_etarh"]
 [ext_resource type="Script" uid="uid://c8h6cb4oavceo" path="res://Scripts/statuses/equipment_data.gd" id="3_ls7hd"]
 [ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="4_2q8wy"]
+[ext_resource type="Texture2D" uid="uid://bncrc2gjrxkg0" path="res://Art/characters/mo_liang/mo_liang_face.png" id="4_etarh"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="5_qo4nl"]
 [ext_resource type="Texture2D" uid="uid://drg3isuocxqgh" path="res://Art/ui/ink/people/mo_liang.png" id="6_u5n8i"]
 [ext_resource type="Texture2D" uid="uid://bnsg5s1jch1sn" path="res://Art/ui/ink/people/mo_liang_small.png" id="7_lb2bu"]
@@ -18,4 +19,5 @@ name_loc = Dictionary[String, String]({
 grade = 2
 photo = ExtResource("6_u5n8i")
 photo_small = ExtResource("7_lb2bu")
-bust = ExtResource("1_etarh")
+bust = ExtResource("1_ls7hd")
+face = ExtResource("4_etarh")

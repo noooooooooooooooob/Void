@@ -6,7 +6,7 @@
 [ext_resource type="SpriteFrames" uid="uid://dst3h74a34jsb" path="res://entities/units/hongyeon/hongyeon_emission_frames.tres" id="2_dat57"]
 [ext_resource type="Resource" uid="uid://bcro5bq723igu" path="res://cards/data/common/타격.tres" id="3_4xdjw"]
 [ext_resource type="Script" uid="uid://kisxlddil2ft" path="res://Scripts/cards/card_pose.gd" id="4_3l1sn"]
-[ext_resource type="Texture2D" uid="uid://c0mgt8vhxaoij" path="res://Art/characters/hongyeon/hongyeon_bust.png" id="4_gqnbm"]
+[ext_resource type="Texture2D" uid="uid://c0mgt8vhxaoij" path="res://Art/characters/hongyeon/hongyeon_bust.png" id="4_p1xrd"]
 [ext_resource type="Resource" uid="uid://hgxecy5umc0r" path="res://cards/data/common/방어.tres" id="4_wsoff"]
 [ext_resource type="Resource" uid="uid://vjp3d22oqhak" path="res://cards/data/홍연/할퀴기.tres" id="6_5n5g0"]
 [ext_resource type="Resource" uid="uid://drerr65kixt0m" path="res://cards/data/홍연/덮치기.tres" id="7_cf473"]
@@ -17,6 +17,7 @@
 [ext_resource type="Resource" uid="uid://8oqvejn2onrd" path="res://instincts/hongyeon/선혈.tres" id="11_cf473"]
 [ext_resource type="Resource" uid="uid://bs7gidwik6tuw" path="res://statuses/data/blood_eye.tres" id="11_wsoff"]
 [ext_resource type="Script" uid="uid://c8h6cb4oavceo" path="res://Scripts/statuses/equipment_data.gd" id="12_dat57"]
+[ext_resource type="Texture2D" uid="uid://dvhs3whxmmlww" path="res://Art/characters/hongyeon/hongyeon_face.png" id="12_gqnbm"]
 [ext_resource type="Resource" uid="uid://dlcjkegju6fkn" path="res://instincts/hongyeon/피의 맛.tres" id="12_pqdb5"]
 [ext_resource type="Resource" uid="uid://cwhijijtkbe0h" path="res://instincts/hongyeon/상처가 힘.tres" id="13_6tskh"]
 [ext_resource type="Resource" uid="uid://e7iwe4eets7q" path="res://statuses/equipment/test_sword.tres" id="13_pqdb5"]
@@ -66,7 +67,8 @@ intro_loc = Dictionary[String, String]({
 })
 photo = ExtResource("28_ojxnv")
 photo_small = ExtResource("29_gqnbm")
-bust = ExtResource("4_gqnbm")
+bust = ExtResource("4_p1xrd")
+face = ExtResource("12_gqnbm")
 battle_frames = ExtResource("1_b6ncs")
 battle_scale = 10.0
 battle_pixel_art = true
