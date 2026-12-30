@@ -815,7 +815,7 @@ func test_camera_zoom_scales_world_not_ui():
 	await wait_process_frames(2)
 	_use(s, "연출타격")
 	await wait_seconds(0.25)
-	assert_almost_eq(s.get_node("%World").scale, Vector2(2, 2), Vector2(0.05, 0.05))
+	assert_almost_eq(s.get_node("%World").scale, BattleScreen.world_fit(s.size).get_scale() * 2.0, Vector2(0.05, 0.05))
 	assert_eq(s.get_node("%Hand").get_global_transform().get_scale(), Vector2.ONE)
 
 func test_world_returns_after_performance():
@@ -824,15 +824,17 @@ func test_world_returns_after_performance():
 	_use(s, "연출타격")
 	await wait_for_signal(_queue(s).drained, 2.0)
 	await wait_seconds(0.4)
-	assert_almost_eq(s.get_node("%World").scale, Vector2.ONE, Vector2(0.01, 0.01))
-	assert_almost_eq(s.get_node("%World").position, Vector2.ZERO, Vector2(0.5, 0.5))
+	var rest := BattleScreen.world_fit(s.size)
+	assert_almost_eq(s.get_node("%World").scale, rest.get_scale(), Vector2(0.01, 0.01))
+	assert_almost_eq(s.get_node("%World").position, rest.origin, Vector2(0.5, 0.5))
 
 func test_no_camera_world_untouched():
 	var s := _screen()
 	_use(s, "연출타격")
 	await wait_seconds(0.15)
-	assert_eq(s.get_node("%World").scale, Vector2.ONE)
-	assert_eq(s.get_node("%World").position, Vector2.ZERO)
+	var rest := BattleScreen.world_fit(s.size)
+	assert_almost_eq(s.get_node("%World").scale, rest.get_scale(), Vector2(0.001, 0.001))
+	assert_almost_eq(s.get_node("%World").position, rest.origin, Vector2(0.01, 0.01))
 
 
 # 카메라가 Home·Target 중간(w=0.5)에 있고 실제 거리가 에디터와 달라도, 시작하자마자 월드가 어긋나지 않는다
@@ -841,7 +843,7 @@ func test_camera_start_does_not_shift_world():
 	await wait_process_frames(2)
 	_use(s, "연출타격")
 	await wait_process_frames(4)
-	assert_almost_eq(s.get_node("%World").position, Vector2.ZERO, Vector2(1, 1))
+	assert_almost_eq(s.get_node("%World").position, BattleScreen.world_fit(s.size).origin, Vector2(1, 1))
 
 # 자신 카드는 대상이 자기라도 에디터 모양 그대로 움직인다 (설계 2장: 실제Target = 실제Home + d)
 func test_self_card_keeps_editor_shape():

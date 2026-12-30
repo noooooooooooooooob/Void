@@ -1,6 +1,7 @@
 class_name BattleInk
 extends ColorRect
-## 전투 화면의 가장자리를 덮는 먹 (`battle_screen.tscn` 의 InkFrame). 위아래 띠가 글자의 바탕이 된다.
+## 전투 화면의 가장자리를 덮는 먹 (`battle_screen.tscn` 의 InkFrame). 평소에는 위와 아래 구석에만 얇게 있고,
+## 잠식이 오르면 옆에서도 밀려든다 (사용자 결정 2026-12-30).
 ## 두께·거칠기·모양은 재질(ink.gdshader)의 인스펙터에서 고친다. 이 스크립트는 두 가지만 한다:
 ##   1. 잠식이 오를수록 안쪽으로 번지게 하기
 ##   2. 격자 칸을 가리지 않게 얇게 하기 (배경마다 칸 자리가 달라서) — keep_clear
@@ -9,6 +10,8 @@ extends ColorRect
 @export var spread_per_erosion := 9.0
 ## 잠식 1 마다 가장자리가 더 거칠어지는 정도 (px)
 @export var rough_per_erosion := 3.0
+## 잠식이 있을 때 양옆에 생기는 먹의 두께 (px). 잠식이 없으면 옆에는 먹이 없다
+@export var side_margin := 6.0
 ## 이보다 큰 잠식은 이것과 같은 모양
 @export var max_erosion := 3
 
@@ -52,6 +55,9 @@ func _fit() -> void:
 	var reach: float = spread + big + _param("small") + _param("grain") + _param("soft")
 	# 3. 옆: 먹의 두께를 줄이고, 그래도 닿으면 그 변에는 먹을 두지 않는다
 	var margin := _margin
+	if level > 0:
+		margin.x = side_margin
+		margin.z = side_margin
 	var lift := 0.0
 	var bottom: CurveTexture = _param("bottom_shape")
 	for p in _keep:

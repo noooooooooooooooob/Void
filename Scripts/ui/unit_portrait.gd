@@ -1,6 +1,6 @@
 class_name UnitPortrait
 extends Control
-## 얼굴 칸 (`Scenes/ui/unit_portrait/unit_portrait.tscn`). 전투 화면의 상태 줄·순서·왼쪽 아래, 사원 명부가 쓴다.
+## 얼굴 칸 (`Scenes/ui/unit_portrait/unit_portrait.tscn`). 전투 화면의 상태 줄·순서, 사원 명부가 쓴다.
 ## 얼굴 그림을 따로 그리지 않고 전투 그림(idle 첫 장)의 머리를 저절로 찾아(PixelFigure) 배경과 같은 도트 크기로 보인다.
 ## 그래서 캐릭터 그림을 바꾸면 얼굴도 저절로 바뀐다. 자리가 어긋나는 유닛은 UnitData.portrait_shift 로 맞춘다.
 

@@ -77,7 +77,7 @@ texture_filter = 1
 layout_mode = 3
 anchors_preset = 0
 offset_right = 378.0
-offset_bottom = 141.0
+offset_bottom = 72.0
 mouse_filter = 1
 script = ExtResource("1_abgmd")
 strokes = Array[Texture2D]([ExtResource("2_3tk4p"), ExtResource("3_fps7g"), ExtResource("4_sgjoj")])
@@ -87,11 +87,11 @@ unique_name_in_owner = true
 self_modulate = Color(0.043137256, 0.043137256, 0.05490196, 0.87)
 layout_mode = 0
 anchor_bottom = 1.0
-offset_left = -90.0
+offset_left = -72.0
 offset_right = 378.0
 texture = ExtResource("2_3tk4p")
-patch_margin_top = 48
-patch_margin_bottom = 48
+patch_margin_top = 27
+patch_margin_bottom = 27
 axis_stretch_vertical = 1
 
 [node name="Flash" type="NinePatchRect" parent="." unique_id=117151785]
@@ -99,46 +99,37 @@ unique_name_in_owner = true
 self_modulate = Color(0.5568628, 0.1254902, 0.09411765, 0)
 layout_mode = 0
 anchor_bottom = 1.0
-offset_left = -90.0
+offset_left = -72.0
 offset_right = 378.0
 texture = ExtResource("2_3tk4p")
-patch_margin_top = 48
-patch_margin_bottom = 48
+patch_margin_top = 27
+patch_margin_bottom = 27
 axis_stretch_vertical = 1
 
 [node name="Portrait" parent="." unique_id=2083718948 instance=ExtResource("5_ky885")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 273.0
-offset_top = 12.0
-offset_right = 363.0
-offset_bottom = 90.0
+offset_left = 306.0
+offset_top = 6.0
+offset_right = 366.0
+offset_bottom = 66.0
 
 [node name="Info" type="Control" parent="." unique_id=1411752333]
 unique_name_in_owner = true
 anchors_preset = 0
-offset_left = 21.0
-offset_right = 258.0
-offset_bottom = 99.0
+offset_left = 6.0
+offset_right = 294.0
+offset_bottom = 36.0
 mouse_filter = 2
 
 [node name="Head" type="HBoxContainer" parent="Info" unique_id=1100189898]
 unique_name_in_owner = true
 layout_mode = 0
-offset_top = 3.0
-offset_right = 237.0
-offset_bottom = 36.0
+offset_right = 102.0
+offset_bottom = 33.0
 mouse_filter = 2
 theme_override_constants/separation = 6
-
-[node name="Name" type="Label" parent="Info/Head" unique_id=1565739872]
-unique_name_in_owner = true
-editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
-layout_mode = 2
-size_flags_horizontal = 3
-text = "원령 무녀"
-clip_text = true
-text_overrun_behavior = 1
+alignment = 2
 
 [node name="BlockIcon" type="TextureRect" parent="Info/Head" unique_id=1294539773]
 unique_name_in_owner = true
@@ -156,16 +147,17 @@ text = "5"
 [node name="Bars" type="Control" parent="Info" unique_id=732614051]
 unique_name_in_owner = true
 anchors_preset = 0
-offset_top = 36.0
-offset_right = 162.0
-offset_bottom = 69.0
+offset_left = 108.0
+offset_top = 9.0
+offset_right = 216.0
+offset_bottom = 33.0
 mouse_filter = 2
 
 [node name="HpBar" type="ProgressBar" parent="Info/Bars" unique_id=1572497772]
 unique_name_in_owner = true
 layout_mode = 0
-offset_right = 162.0
-offset_bottom = 18.0
+offset_right = 108.0
+offset_bottom = 15.0
 mouse_filter = 2
 theme_type_variation = &"EnemyHpBar"
 value = 72.0
@@ -196,9 +188,9 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_x83la")
 [node name="StaminaBar" type="ProgressBar" parent="Info/Bars" unique_id=116587205]
 unique_name_in_owner = true
 layout_mode = 0
-offset_top = 24.0
-offset_right = 162.0
-offset_bottom = 33.0
+offset_top = 18.0
+offset_right = 108.0
+offset_bottom = 24.0
 mouse_filter = 2
 theme_type_variation = &"StaminaBar"
 value = 64.0
@@ -216,43 +208,31 @@ mouse_filter = 2
 [node name="Hp" type="Label" parent="Info" unique_id=1390639950]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 168.0
-offset_top = 33.0
-offset_right = 237.0
-offset_bottom = 75.0
+offset_left = 222.0
+offset_top = -3.0
+offset_right = 288.0
+offset_bottom = 36.0
 theme_type_variation = &"Strong"
 text = "72"
-horizontal_alignment = 2
-
-[node name="Stamina" type="Label" parent="Info" unique_id=1777040811]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 168.0
-offset_top = 72.0
-offset_right = 237.0
-offset_bottom = 99.0
-theme_type_variation = &"Small"
-theme_override_colors/font_color = Color(0.7058824, 0.70980394, 0.72156864, 1)
-text = "64"
 horizontal_alignment = 2
 
 [node name="Down" type="Label" parent="Info" unique_id=526009741]
 unique_name_in_owner = true
 visible = false
 layout_mode = 0
-offset_top = 42.0
-offset_right = 237.0
-offset_bottom = 75.0
+offset_right = 288.0
+offset_bottom = 33.0
 theme_override_colors/font_color = Color(1, 0.47843137, 0.41960785, 1)
 text = "UI_STATUS_DOWN"
+horizontal_alignment = 2
 
 [node name="Strip" type="Control" parent="." unique_id=359891715]
 unique_name_in_owner = true
 anchors_preset = 0
-offset_left = 24.0
-offset_top = 105.0
-offset_right = 363.0
-offset_bottom = 141.0
+offset_left = 6.0
+offset_top = 36.0
+offset_right = 294.0
+offset_bottom = 72.0
 mouse_filter = 2
 
 [node name="StatusIcons" type="HFlowContainer" parent="Strip" unique_id=1454245577]
@@ -263,20 +243,18 @@ anchor_bottom = 1.0
 mouse_filter = 2
 theme_override_constants/h_separation = 12
 theme_override_constants/v_separation = 3
+alignment = 2
 
 [node name="More" type="Label" parent="Strip" unique_id=2131632985]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(51, 30)
 layout_mode = 0
-anchor_left = 1.0
 anchor_top = 1.0
-anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -51.0
 offset_top = -36.0
+offset_right = 51.0
 offset_bottom = -6.0
-grow_horizontal = 0
 mouse_filter = 1
 theme_type_variation = &"Small"
 theme_override_styles/normal = SubResource("StyleBoxFlat_61lmw")
@@ -290,3 +268,16 @@ libraries/ = SubResource("AnimationLibrary_6ylao")
 [node name="Blink" type="AnimationPlayer" parent="." unique_id=1710867121]
 libraries/ = SubResource("AnimationLibrary_6ylao")
 autoplay = &"blink"
+
+[node name="NameTag" type="Label" parent="." unique_id=948482685]
+unique_name_in_owner = true
+editor_description = "예시 글: 실행하면 스크립트가 바꾼다"
+visible = false
+layout_mode = 0
+offset_left = -261.0
+offset_top = 12.0
+offset_right = -81.0
+offset_bottom = 57.0
+grow_horizontal = 0
+theme_type_variation = &"InkLabel"
+text = "원령 무녀"

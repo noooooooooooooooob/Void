@@ -50,7 +50,7 @@ var show_ultimate := false
 @export var log_lines := 8
 @export_group("손패")  # i18n-ignore (인스펙터 묶음 이름)
 ## 접힌 손패 카드의 아래쪽이 화면 밖으로 묻히는 길이 (px). 마우스를 올린 카드만 설명까지 펼쳐진다
-@export var hand_sink := 96.0
+@export var hand_sink := 132.0
 ## 펼쳐지는 카드가 이만큼 아래에서 떠오른다 (px)
 @export var hand_rise := 36.0
 ## 떠오르고 미끄러지는 빠르기 (클수록 빠름, 1초에 남은 거리의 대략 이 배수만큼)
@@ -195,7 +195,10 @@ const STATUS_ROWS := {
 ## 위쪽의 결정·잠식 기호 하나
 const FIELD_ICON := preload("res://Scenes/ui/battle_screen/field_icon.tscn")
 const FLOAT_NUMBER := preload("res://Scenes/ui/battle_screen/float_number.tscn")
-const CARD_VIEW := preload("res://Scenes/ui/card_view/card_view.tscn")
+## 장면(배경·격자·유닛)의 크기. 배경 그림과 격자 칸의 좌표가 이 크기에 맞춰져 있다
+const WORLD_SIZE := Vector2(1920, 1080)
+## 손패의 카드 한 장 (손패 수만큼 복제). 접힌 그림의 높이는 이 씬에서
+const CARD_VIEW := preload("res://Scenes/ui/battle_screen/hand_card.tscn")
 ## 카드 보상 후보 한 칸의 틀 (상점과 같은 칸: CardView %Card + Button %Button)
 ## 임팩트 프레임 실루엣 셰이더 (2026-12-07)
 const IMPACT_SILHOUETTE := preload("res://Scripts/performances/impact_silhouette.gdshader")
@@ -313,6 +316,7 @@ var _impact_gen := 0  # 임팩트 번호 — 겹치면 마지막 임팩트가 �
 var _cam_perf: CardPerformance  # 마지막으로 카메라를 따라간 연출
 var _cam_following := false  # 연출 카메라를 따라가는 중인지 (연출이 지워지면 _cam_perf 가 null 처럼 보여서 따로 기억)
 var _cam0 := Transform2D.IDENTITY  # 그 연출의 시작 카메라 자세
+var _world_drop := 0.0  # 장면을 아래로 내린 거리 (화면 px). 보상 화면에서 모여 설 때만
 var _cam_base := Transform2D.IDENTITY  # 그 연출이 시작할 때의 월드 변환 (앞 연출이 덜 돌아왔어도 튀지 않게)
 var _cam_return := 0.2  # 그 연출이 끝난 뒤 카메라가 돌아오는 시간 (초)
 var _cam_tween: Tween  # 카메라 복귀 tween
@@ -340,7 +344,10 @@ func _ready() -> void:
 	_order.hovered.connect(func(face: TurnPortrait): _look_at(face.unit))
 	_order.unhovered.connect(_look_at.bind(null))
 	# 창 비율이 바뀌면 칸의 자리도 바뀐다
-	resized.connect(func(): _clear_ink.call_deferred())
+	resized.connect(func():
+		_fit_world()
+		_clear_ink.call_deferred())
+	_fit_world()
 	_bag_panel.item_pressed.connect(_on_item_pressed)
 	_bag_panel.item_released.connect(_on_item_released)
 	_bag_panel.discard_requested.connect(_on_item_discard)
@@ -1000,7 +1007,7 @@ func _on_hit(step: PerformanceStep, perf: CardPerformance) -> void:
 		_flash(t.sprite(), f_color, f_time)
 		t.play_hit()
 		if from and u != step.actor:
-			_kick_leaves(Shaker.origin(t.sprite()) + t.global_position,
+			_kick_leaves(t.get_global_transform() * Shaker.origin(t.sprite()),
 				effect_direction(from.get_global_rect().get_center(), t.get_global_rect().get_center()), 1.4)
 			_knockback(t.sprite(), signf(t.get_global_rect().get_center().x - from.get_global_rect().get_center().x), push, push_back)
 			_squash(t.sprite(), sq, sq_back)
@@ -1455,7 +1462,8 @@ func _gather_party() -> void:
 	_cam_following = false
 	if _cam_tween:
 		_cam_tween.kill()
-	_set_world_xform(Transform2D(0.0, Vector2(0.0, gather_drop)))
+	_world_drop = gather_drop
+	_fit_world()
 	var party: Array[BattleUnit] = []
 	for u: BattleUnit in _tokens:
 		_tokens[u].visible = u.alive and u.side == BattleTypes.Side.ALLY
@@ -1474,7 +1482,8 @@ func _ungather() -> void:
 		c.bare = false
 	_ui_layer.show()
 	%BackButton.show()
-	_set_world_xform(Transform2D.IDENTITY)
+	_world_drop = 0.0
+	_fit_world()
 
 
 ## 카드가 덱에 들어온 u 가 한 번 폴짝 뛴다
@@ -1615,9 +1624,8 @@ func _draw_field() -> void:
 ## 왼쪽 아래(얼굴·SP·이동·궁극기)와 차례 종료 버튼. 카드를 쓰는 순간에도 바로 부른다 — 연출이 끝나기 전에 SP 가 꺼지고 버튼이 잠기게
 func _draw_active() -> void:
 	var u := session.active
-	var enemy := session.pending_enemy()
 	if u:
-		_active_panel.show_ally(u, _frames_of(u))
+		_active_panel.show_ally(u)
 		_active_panel.set_move(_can_move(), _move_mode)
 		if show_ultimate:
 			_active_panel.always_ultimate(u.data.ultimate_performance != null)
@@ -1625,8 +1633,6 @@ func _draw_active() -> void:
 			_active_panel.set_ultimate(u.data.ultimate, _input_ok() and session.can_use_ultimate())
 		# 고른 카드에 들 SP 만큼 불꽃이 깜빡인다
 		%SpFlames.set_spend(session.battle.effective_card(u, selected).sp if selected else 0)
-	elif enemy:
-		_active_panel.show_enemy(enemy, _frames_of(enemy))
 	else:
 		_active_panel.hide()
 	# 쓸 수 있는 카드가 없으면 차례 종료가 지금 할 일이다 (등불색)
@@ -1969,7 +1975,6 @@ func _draw_hand() -> void:
 			kept[v] = true
 		else:
 			v = CARD_VIEW.instantiate()
-			v.compact = true
 			v.tips_on_hover = false  # 쪽지는 카드가 다 펼쳐진 자리에서 _open_card 가 띄운다
 			v.set_meta("hand_card", hero.hand[i])
 			_hand.add_child(v)
@@ -2306,7 +2311,7 @@ func _return_camera() -> void:
 	_cam_following = false
 	var from := _world.get_transform()
 	_cam_tween = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
-	_cam_tween.tween_method(func(k: float): _set_world_xform(from.interpolate_with(Transform2D.IDENTITY, k)),
+	_cam_tween.tween_method(func(k: float): _set_world_xform(from.interpolate_with(_rest(), k)),
 		0.0, 1.0, maxf(_cam_return, 0.01))
 
 
@@ -2420,6 +2425,26 @@ func _exit_tree() -> void:
 	_push_off = Vector2.ZERO
 	if moved:
 		get_viewport().canvas_transform = Transform2D.IDENTITY
+
+
+## 장면(1920×1080 한 덩어리)이 screen 크기의 창을 빈 곳 없이 채우는 변환: 비율을 지켜 키우고 가운데에 둔다.
+## 배경 그림만 창을 따라 커지면 격자 칸과 유닛이 바닥 그림에서 어긋난다
+static func world_fit(screen: Vector2) -> Transform2D:
+	if screen.x <= 0.0 or screen.y <= 0.0:
+		return Transform2D.IDENTITY
+	var k := maxf(screen.x / WORLD_SIZE.x, screen.y / WORLD_SIZE.y)
+	return Transform2D(0.0, Vector2(k, k), 0.0, (screen - WORLD_SIZE * k) / 2.0)
+
+
+# 연출 카메라가 없을 때 장면이 있을 자리
+func _rest() -> Transform2D:
+	return Transform2D(0.0, Vector2(0.0, _world_drop)) * world_fit(size)
+
+
+## 장면을 제자리에 둔다 (창 크기가 바뀌었을 때도). 연출 카메라가 움직이는 중이면 그 연출이 끝나며 맞춰진다
+func _fit_world() -> void:
+	if not _cam_following:
+		_set_world_xform(_rest())
 
 
 ## 월드 묶음 둘(World·WorldFront)에 같은 변환을 넣는다

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cl48itk1y7gew" path="res://Scripts/ui/pile_button.gd" id="1_mtfan"]
 [ext_resource type="Texture2D" uid="uid://devl0pdsx20un" path="res://Art/ui/ink/icons/deck.png" id="2_dlfcj"]
+[ext_resource type="Material" uid="uid://twwukjghando" path="res://Scenes/ui/ink_outline.tres" id="2_ksmo0"]
 
 [node name="PileButton" type="MarginContainer" unique_id=470758943]
 texture_filter = 1
@@ -28,6 +29,7 @@ mouse_filter = 2
 [node name="Icon" type="TextureRect" parent="Row" unique_id=38298873]
 unique_name_in_owner = true
 modulate = Color(0.9137255, 0.9254902, 0.9254902, 1)
+material = ExtResource("2_ksmo0")
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
@@ -38,11 +40,12 @@ stretch_mode = 3
 unique_name_in_owner = true
 editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
 layout_mode = 2
-theme_type_variation = &"Strong"
+theme_type_variation = &"SceneStrong"
 text = "6"
 
 [node name="Word" type="Label" parent="Row" unique_id=1610921680]
 unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"SceneText"
 theme_override_colors/font_color = Color(0.6039216, 0.627451, 0.67058825, 1)
 text = "UI_BATTLE_DECK"

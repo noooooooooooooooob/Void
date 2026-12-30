@@ -178,7 +178,7 @@ UI_BAG_DISCARD_TIP,가방 버리기 칸 툴팁,아이템을 끌어 여기에 놓
 UI_ITEM_HEAL_HP,소비 아이템 효과 줄 HP,HP 회복,Restore HP
 UI_ITEM_HEAL_SP,소비 아이템 효과 줄 SP,SP 회복,Restore SP
 UI_BATTLE_ROUND,전투 위 라운드 (%d = 라운드),%d라운드,Round %d
-UI_BATTLE_TURN_ENEMY,적 차례에 왼쪽 아래와 차례 종료 버튼,적 차례,Enemy Turn
+UI_BATTLE_TURN_ENEMY,적 차례에 차례 종료 버튼,적 차례,Enemy Turn
 UI_BATTLE_DECK,덱 장수 옆,덱,Deck
 UI_BATTLE_GRAVE,묘지 장수 옆,묘지,Grave
 UI_BATTLE_EXILE,제외 장수 옆,제외,Exile

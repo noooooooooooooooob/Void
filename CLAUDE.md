@@ -74,14 +74,17 @@
 ### 화면 모습 — 먹과 양피지 (2026-12-30 사용자 승인, 설계 `docs/superpowers/specs/2026-12-30-ink-and-parchment-ui-design.md`)
 - **뜻이 정해져 있다**: 밝은 덩어리 = 누를 수 있는 것 / 등불색(`ffb93c`) = 지금·고른 것·가장 중요한 버튼 / 먹(`0b0b0e`) = 공허. 게임 안은 먹, 사무소 보드는 나무와 양피지, 카드·쪽지는 양피지. 색은 `UiInk`(`Scripts/ui/ui_ink.gd`)와 테마에서만
 - **테마** `Scenes/ui/ink_theme.tres`: 새 모양은 Type Variation 으로만 더한다(`LampButton`·`TagButton`·`PaperText`·`SpeechBox` …). 옛 테마(`void_theme`·`office_theme`)는 칸 지도와 첫 원정 만화 장면만 쓴다 — 옛 테마를 단 노드 밑에 새 부품을 넣으면 글꼴이 바뀐다
-- **1도트 = 3px** (`UiInk.DOT`). 크기·자리는 3의 배수. 글꼴은 작은 글 Galmuri, 큰 글 Hahmlet. 도트가 아닌 일러스트만 Linear
+- **1도트 = 3px** (`UiInk.DOT`). 크기·자리는 3의 배수. 글꼴은 작은 글 Galmuri, 큰 글 Hahmlet. 도트가 아닌 일러스트만 Linear. 일러스트는 도트로 깎지 않고 보이는 크기에 맞춰 만든다 (명부 사진·말풍선 그림 = `Art_src/ui/make_people.py`, Mipmaps 켬)
 - CanvasLayer 는 Texture Filter·테마를 물려주지 않는다 → 층마다 맨 위 노드에 Nearest 와 테마. 새 화면 씬은 `tests/ui/test_pixel_filter.gd` 의 `SCENES` 에 넣는다
 - 여러 줄 글 노드의 Language 는 `ko@lw=phrase` (한글이 낱말 가운데서 끊기지 않게). 씬에 놓는 예시 글은 노드의 에디터 설명이 "예시"로 시작해야 한다 (번역 검사가 봐줌)
 - 화면 가득한 씬의 루트는 앵커 전체 + 추가 크기 0 (`tests/ui/test_scene_roots.gd`). 자르는 창(clip) 안의 노드는 자기 네모가 창 밖이면 통째로 안 그려지므로 네모를 넉넉히
 - **화면 이동은 `ScreenTransition.go`/`go_file`**, 같은 화면 안에서 모습이 크게 바뀔 때는 `swap` (먹이 덮은 사이에 바꿈). `change_scene_*` 를 직접 부르지 않는다. 설정 **"먹 움직임"**(`GameSettings.ink_motion`)을 끄면 짧은 어두워짐 — 새 먹 연출도 이 값을 볼 것
 - 먹 가장자리 = `ink.gdshader` ColorRect (`margin` 왼·위·오·아래, `hole` 남길 원, `spread` 번짐). 움직임은 AnimationPlayer 로
 - 글쇠로도 고를 수 있어야 한다: 화면을 열면 첫 단추를 `grab_focus(true)`(테두리 숨김)로 잡고, `KeyFocus.in_use` 로 글쇠를 쓰는 중인지 본다. 조사는 `Loc.josa`. `call_deferred` 에 self 를 잡는 익명 함수를 넣지 않는다 (화면이 지워지면 오류)
-- **전투**: 왼쪽 아군·오른쪽 적 줄(`UnitStatusRow`: 얼굴·HP·방어도·상태 기호), 위에 라운드·날씨·결정과 잠식·순서 얼굴, 아래에 지금 사람·손패·덱과 묘지·차례 종료. 상태 설명은 `InfoTip` 하나. 전투 기록·차례 배너는 숨겨 둠(노드는 남음). ★ 궁극기는 왼쪽 아래, 못 쓸 때 누르면 까닭
+- **전투** (2026-12-30 사용자 결정: 배경이 더 보이게 UI 를 줄임): 왼쪽 아군·오른쪽 적 줄(`UnitStatusRow`: 얼굴·HP·방어도·스태미너 막대·상태 기호 한 줄, 나머지는 +N). **줄마다 먹 한 획이고 서로 떨어져 있다** (`StatusColumn.gap` 24, 획은 `Art_src/ui/make_strokes.py`). 이름은 가리킨 동안만 줄 옆에(`%NameTag`), 스태미너 숫자는 없음. 위에 라운드·날씨·결정과 잠식·순서 얼굴, 왼쪽 아래 SP·이동·★, 가운데 손패(`hand_card.tscn`), 오른쪽 아래 덱·묘지·차례 종료. 누구 차례인지는 순서와 줄의 얼굴 테두리. 상태 설명은 `InfoTip` 하나. 전투 기록·차례 배너는 숨겨 둠(노드는 남음). ★ 궁극기는 못 쓸 때 누르면 까닭
+  - 먹(`BattleInk`)은 평소 위와 아래 구석에만 얇게, **옆의 먹은 잠식이 있을 때만** (`side_margin`). 먹 없는 곳에 놓이는 글은 `SceneStrong`·`SceneText`, 기호는 `ink_outline.tres`
+  - 덱·묘지를 누르면 `PileView`(탭 덱/묘지/제외, 뽑을 순서는 숨김, 보는 동안 일시정지)
+  - **장면(`World`·`WorldFront`)은 1920×1080 한 덩어리**이고 창에 맞춰 통째로 커진다 (`BattleScreen.world_fit`). 장면을 옮기는 코드는 `_rest()` 로 되돌릴 것(IDENTITY 아님), 장면 안의 점을 화면 자리로 바꿀 때는 `get_global_transform() *` 로
   - 상태 그림은 `StatusData.icon`(흰 도트)·`icon_color`·`count_kind`(숫자의 뜻)·`show_level`, 날씨는 `symbol`·`symbol_color`, 소비 아이템은 `icon`. 얼굴 자리는 `UnitData.portrait_shift`
 - **맞을 피해 미리 보기** `BattleForecast` (`BattleSession.card_forecast`·`item_forecast`·`intent_forecast`): **새 카드 효과·비용을 만들면 `forecast()` 와 `add_numbers()`(카드에 적히는 큰 숫자, `CardNumbers`)를, 비용은 `lack()`(못 쓰는 까닭)도 채운다**. 치명·반응 상태는 세지 않는다
 - **카드**: 양피지, 강화 카드는 금빛 종이. 손패는 작게 있다가 가리키면 펼쳐진다. 그림 = 카드의 그림 → 없으면 동작 한 장(`CardData.pose`, 공용 카드는 `UnitData.card_poses`) → 분류 색. 공격 종류·5×5 범위 그림은 카드에 없음(조준하면 바닥에 보임)

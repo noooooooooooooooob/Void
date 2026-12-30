@@ -26,7 +26,6 @@
 [ext_resource type="PackedScene" uid="uid://be3w0c53ktkg1" path="res://Scenes/ui/battle_screen/status_column.tscn" id="22_vslpq"]
 [ext_resource type="Script" uid="uid://yf1t6xkl7o7v" path="res://Scripts/ui/expedition_hints.gd" id="23_xelx6"]
 [ext_resource type="Script" uid="uid://bm83xx3opwbir" path="res://Scripts/ui/active_panel.gd" id="24_3chkf"]
-[ext_resource type="PackedScene" uid="uid://q71w541a8rmj" path="res://Scenes/ui/unit_portrait/unit_portrait.tscn" id="25_u3s6a"]
 [ext_resource type="PackedScene" uid="uid://gqmqpiyjoj6t" path="res://Scenes/ui/battle_screen/sp_flames.tscn" id="26_elqvk"]
 [ext_resource type="Texture2D" uid="uid://c2cwoq7ddak2k" path="res://Art/ui/ink/icons/move.png" id="27_8fdhk"]
 [ext_resource type="Texture2D" uid="uid://ddybiso4pnk37" path="res://Art/ui/ink/icons/star.png" id="28_qskt2"]
@@ -46,39 +45,39 @@ light_mode = 1
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_lrg8d"]
 light_mode = 1
 
-[sub_resource type="Curve" id="Curve_l2q53"]
-_limits = [0.0, 300.0, 0.0, 1.0]
-_data = [Vector2(0, 237), 0.0, -115.38461, 1, 1, Vector2(0.156, 219), -115.38461, -574.4682, 1, 1, Vector2(0.203, 192), -574.4682, 0.0, 1, 1, Vector2(0.781, 192), 0.0, 480.00046, 1, 1, Vector2(0.831, 216), 480.00046, 124.26034, 1, 1, Vector2(1, 237), 124.26034, 0.0, 1, 1]
-point_count = 6
+[sub_resource type="Curve" id="Curve_gro3q"]
+_limits = [-60.0, 300.0, 0.0, 1.0]
+_data = [Vector2(0, 114), 0.0, -79.99999, 1, 1, Vector2(0.15, 102), -79.99999, -700.0002, 1, 1, Vector2(0.21, 60), -700.0002, -266.6666, 1, 1, Vector2(0.3, 36), -266.6666, 0.0, 1, 1, Vector2(0.7, 36), 0.0, 333.3332, 1, 1, Vector2(0.79, 66), 333.3332, 1320.0012, 1, 1, Vector2(0.84, 132), 1320.0012, 56.24999, 1, 1, Vector2(1, 141), 56.24999, 0.0, 1, 1]
+point_count = 8
 
-[sub_resource type="CurveTexture" id="CurveTexture_gro3q"]
+[sub_resource type="CurveTexture" id="CurveTexture_tfsj1"]
 width = 640
 texture_mode = 1
-curve = SubResource("Curve_l2q53")
+curve = SubResource("Curve_gro3q")
 
-[sub_resource type="Curve" id="Curve_tfsj1"]
-_limits = [0.0, 300.0, 0.0, 1.0]
-_data = [Vector2(0, 66), 0.0, -12.820513, 1, 1, Vector2(0.234, 63), -12.820513, -500.0, 1, 1, Vector2(0.306, 27), -500.0, 319.149, 1, 1, Vector2(0.353, 42), 319.149, 163.26529, 1, 1, Vector2(0.5, 66), 163.26529, -139.53488, 1, 1, Vector2(0.672, 42), -139.53488, -137.61464, 1, 1, Vector2(0.781, 27), -137.61464, 1047.6196, 1, 1, Vector2(0.8125, 60), 1047.6196, 137.93102, 1, 1, Vector2(0.856, 66), 137.93102, 0.0, 1, 1, Vector2(1, 66), 0.0, 0.0, 1, 1]
+[sub_resource type="Curve" id="Curve_0j4tu"]
+_limits = [-60.0, 300.0, 0.0, 1.0]
+_data = [Vector2(0, 51), 0.0, -16.666666, 1, 1, Vector2(0.18, 48), -16.666666, -1257.143, 1, 1, Vector2(0.25, -40), -1257.143, 124.99997, 1, 1, Vector2(0.33, -30), 124.99997, 1440.0005, 1, 1, Vector2(0.38, 42), 1440.0005, 0.0, 1, 1, Vector2(0.62, 42), 0.0, -1439.9996, 1, 1, Vector2(0.67, -30), -1439.9996, -90.909134, 1, 1, Vector2(0.78, -40), -90.909134, 1466.6666, 1, 1, Vector2(0.84, 48), 1466.6666, 18.749996, 1, 1, Vector2(1, 51), 18.749996, 0.0, 1, 1]
 point_count = 10
 
-[sub_resource type="CurveTexture" id="CurveTexture_0j4tu"]
+[sub_resource type="CurveTexture" id="CurveTexture_a8igu"]
 width = 640
 texture_mode = 1
-curve = SubResource("Curve_tfsj1")
+curve = SubResource("Curve_0j4tu")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_a8igu"]
 resource_local_to_scene = true
 shader = ExtResource("15_gro3q")
 shader_parameter/ink_color = null
-shader_parameter/margin = Vector4(9, 0, 12, 0)
-shader_parameter/top_shape = SubResource("CurveTexture_0j4tu")
-shader_parameter/bottom_shape = SubResource("CurveTexture_gro3q")
+shader_parameter/margin = Vector4(-1, 0, -1, 0)
+shader_parameter/top_shape = SubResource("CurveTexture_a8igu")
+shader_parameter/bottom_shape = SubResource("CurveTexture_tfsj1")
 shader_parameter/bottom_lift = 0.0
 shader_parameter/hole = null
 shader_parameter/hole_b = null
 shader_parameter/spread = 0.0
 shader_parameter/side_weight = null
-shader_parameter/big = 12.0
+shader_parameter/big = 9.0
 shader_parameter/small = 9.0
 shader_parameter/grain = 3.6
 shader_parameter/soft = 12.0
@@ -102,8 +101,8 @@ shake_side = 0.3
 [node name="World" type="Control" parent="." unique_id=499999937]
 unique_name_in_owner = true
 anchors_preset = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
 mouse_filter = 2
 
 [node name="Background" type="ColorRect" parent="World" unique_id=27910543]
@@ -215,6 +214,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("16_tfsj1")
+spread_per_erosion = 15.0
+rough_per_erosion = 6.0
 
 [node name="AimNotes" type="Control" parent="UiLayer" unique_id=499532775]
 unique_name_in_owner = true
@@ -257,7 +258,7 @@ theme_override_constants/separation = 27
 unique_name_in_owner = true
 editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
 layout_mode = 2
-theme_type_variation = &"Strong"
+theme_type_variation = &"SceneStrong"
 text = "1라운드"
 
 [node name="WeatherIcon" parent="UiLayer/Top" unique_id=698521570 instance=ExtResource("18_a8igu")]
@@ -300,7 +301,7 @@ offset_left = 600.0
 offset_top = 18.0
 offset_right = 660.0
 offset_bottom = 63.0
-theme_type_variation = &"Strong"
+theme_type_variation = &"SceneStrong"
 text = "+2"
 
 [node name="BagButton" type="Button" parent="UiLayer" unique_id=1345766326]
@@ -340,8 +341,8 @@ icon_alignment = 1
 
 [node name="AllyPanel" parent="UiLayer" unique_id=771288046 instance=ExtResource("22_vslpq")]
 unique_name_in_owner = true
-offset_top = 81.0
-offset_bottom = 639.0
+offset_top = 99.0
+offset_bottom = 657.0
 
 [node name="EnemyPanel" parent="UiLayer" unique_id=2045816150 instance=ExtResource("22_vslpq")]
 unique_name_in_owner = true
@@ -349,9 +350,9 @@ anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -378.0
-offset_top = 81.0
+offset_top = 99.0
 offset_right = 0.0
-offset_bottom = 639.0
+offset_bottom = 657.0
 grow_horizontal = 0
 
 [node name="FirstHints" type="VBoxContainer" parent="UiLayer" unique_id=1580055571]
@@ -399,55 +400,22 @@ grow_vertical = 0
 mouse_filter = 2
 script = ExtResource("24_3chkf")
 
-[node name="ActivePortrait" parent="UiLayer/BottomLeft" unique_id=2083718948 instance=ExtResource("25_u3s6a")]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 30.0
-offset_top = 12.0
-offset_right = 138.0
-offset_bottom = 120.0
-frame_color = Color(1, 0.7254902, 0.23529412, 1)
-
-[node name="ActiveName" type="Label" parent="UiLayer/BottomLeft" unique_id=1538323320]
-unique_name_in_owner = true
-editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
-layout_mode = 0
-offset_left = 162.0
-offset_top = -9.0
-offset_right = 492.0
-offset_bottom = 57.0
-theme_type_variation = &"Title54"
-text = "홍연"
-clip_text = true
-text_overrun_behavior = 1
-
-[node name="EnemyTurn" type="Label" parent="UiLayer/BottomLeft" unique_id=1077015200]
-unique_name_in_owner = true
-visible = false
-layout_mode = 0
-offset_left = 162.0
-offset_top = 66.0
-offset_right = 492.0
-offset_bottom = 102.0
-theme_override_colors/font_color = Color(1, 0.47843137, 0.41960785, 1)
-text = "UI_BATTLE_TURN_ENEMY"
-
 [node name="SpFlames" parent="UiLayer/BottomLeft" unique_id=1430855090 instance=ExtResource("26_elqvk")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 159.0
-offset_top = 72.0
-offset_right = 411.0
-offset_bottom = 120.0
+offset_left = 27.0
+offset_top = 108.0
+offset_right = 279.0
+offset_bottom = 156.0
 
 [node name="MoveButton" type="Button" parent="UiLayer/BottomLeft" unique_id=940630477]
 unique_name_in_owner = true
 editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
 layout_mode = 0
-offset_left = 27.0
-offset_top = 135.0
-offset_right = 189.0
-offset_bottom = 183.0
+offset_left = 24.0
+offset_top = 162.0
+offset_right = 186.0
+offset_bottom = 210.0
 focus_mode = 0
 theme_type_variation = &"SmallButton"
 toggle_mode = true
@@ -458,10 +426,10 @@ alignment = 0
 [node name="UltimateButton" type="Button" parent="UiLayer/BottomLeft" unique_id=2121109048]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 198.0
-offset_top = 135.0
-offset_right = 366.0
-offset_bottom = 183.0
+offset_left = 192.0
+offset_top = 162.0
+offset_right = 360.0
+offset_bottom = 210.0
 focus_mode = 0
 theme_type_variation = &"DimSmallButton"
 text = "UI_BATTLE_ULTIMATE"
@@ -486,40 +454,41 @@ mouse_filter = 2
 unique_name_in_owner = true
 visible = false
 layout_mode = 0
-offset_left = 6.0
-offset_top = 24.0
-offset_right = 156.0
-offset_bottom = 72.0
+offset_left = 84.0
+offset_top = 78.0
+offset_right = 228.0
+offset_bottom = 126.0
 word = "UI_BATTLE_EXILE"
 icon_color = Color(0.5411765, 0.5686275, 0.6156863, 1)
 
 [node name="DeckPile" parent="UiLayer/BottomRight" unique_id=1382083391 instance=ExtResource("29_io5r6")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 168.0
-offset_top = 24.0
-offset_right = 306.0
-offset_bottom = 72.0
+offset_left = 234.0
+offset_top = 78.0
+offset_right = 372.0
+offset_bottom = 126.0
 
 [node name="DiscardPile" parent="UiLayer/BottomRight" unique_id=1899079194 instance=ExtResource("29_io5r6")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 324.0
-offset_top = 24.0
-offset_right = 486.0
-offset_bottom = 72.0
+offset_left = 378.0
+offset_top = 78.0
+offset_right = 522.0
+offset_bottom = 126.0
 word = "UI_BATTLE_GRAVE"
 icon_color = Color(0.5411765, 0.5686275, 0.6156863, 1)
 
 [node name="EndTurnButton" type="Button" parent="UiLayer/BottomRight" unique_id=1583755320]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 174.0
-offset_top = 87.0
-offset_right = 510.0
-offset_bottom = 189.0
+offset_left = 276.0
+offset_top = 132.0
+offset_right = 516.0
+offset_bottom = 210.0
 grow_horizontal = 0
 focus_mode = 0
+theme_override_font_sizes/font_size = 45
 text = "UI_BATTLE_END_TURN"
 
 [node name="Hand" type="Control" parent="UiLayer" unique_id=1029175165]
@@ -562,9 +531,9 @@ follow_viewport_enabled = true
 [node name="WorldFront" type="Control" parent="FrontLayer" unique_id=1623109874]
 unique_name_in_owner = true
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
