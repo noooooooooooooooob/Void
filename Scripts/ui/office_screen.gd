@@ -8,7 +8,7 @@ extends Control
 ## - 방 위의 것(%Hud): 자금, 하루 마치기(아직 "준비 중"), 설정, 첫 원정·이야기 버튼, 처음 한 번만 뜨는 조작 안내
 ## - 의뢰 게시판(%RequestsBoard): "의뢰 수락" = 수락 표시만, "지도에서 보기" → 공허 지도 보드를 열고 그 의뢰 핀을 고름
 ## - 공허 지도(%VoidMapView): 수락한 의뢰 핀 → "공허로 들어간다" → StageRun.start_request
-## - 일지(%StoryList): 고른 컷신 하나만 재생하고, 끝나면 일지가 열린 채로 돌아온다
+## - 일지(%Journal): 고른 컷신 하나만 재생하고, 끝나면 일지가 열린 채로 돌아온다
 
 ## 의뢰 게시판·공허 지도 보드 번호 (0 부터)
 const REQUESTS_INDEX := 0
@@ -54,7 +54,7 @@ func _ready() -> void:
 	# 3. 보드 안의 것들
 	%RequestsBoard.map_requested.connect(_on_map_requested)
 	%VoidMapView.board_requested.connect(open_panel.bind(REQUESTS_INDEX))
-	%StoryList.story_picked.connect(_on_story_picked)
+	%Journal.story_picked.connect(_on_story_picked)
 	StageRun.accepted_changed.connect(_count_requests)
 	_count_requests()
 	# 4. 자금 (원정에서 받은 돈까지)과 돌아온 소식

@@ -230,20 +230,16 @@ func test_nothing_in_the_room_takes_the_keyboard():
 	for b: BaseButton in o.get_node("%Hud").find_children("*", "BaseButton", true, false) + _room(o).find_children("*", "BaseButton", true, false):
 		assert_eq(b.focus_mode, Control.FOCUS_NONE, b.name)
 
-func test_journal_lists_stories_and_plays_only_the_picked_one():
+func test_journal_plays_only_the_picked_story_and_comes_back():
 	var o := _office()
-	var list: StoryList = o.get_node("%StoryList")
-	assert_true(_panels(o)[6].is_ancestor_of(list), "일지 보드 안")
-	assert_false(_panels(o)[6].show_placeholder)
-	var paths := list.rows().map(func(r): return r.cutscene)
-	assert_eq(paths, ["res://Scenes/cutscenes/scene_01_orphanage.tscn",
-		"res://Scenes/cutscenes/scene_02_first_office.tscn", "res://Scenes/cutscenes/scene_03_train.tscn"])
-	assert_eq(list.rows().map(func(r): return r.title_key), ["UI_STORY_01", "UI_STORY_02", "UI_STORY_03"])
+	var journal: Journal = o.get_node("%Journal")
+	assert_same(_panels(o)[6], journal)
+	assert_false(journal.show_placeholder)
 	var went := []
 	o.change_scene = func(p): went.append(p)
 	o.open_panel(6)
-	list.rows()[1].pressed.emit()
-	assert_eq(went, [paths[1]])
+	journal.photos()[1].pressed.emit()
+	assert_eq(went, ["res://Scenes/cutscenes/scene_02_first_office.tscn"])
 	# 다 보고 돌아오면 일지가 열려 있고, 그다음부터는 평소처럼 닫혀 있다
 	assert_eq(_office().open_index, 6)
 	assert_eq(_office().open_index, -1)

@@ -5,7 +5,7 @@ const THEME := preload("res://Scenes/ui/ink_theme.tres")
 const SIZES := [24, 30, 36, 45, 48, 54, 78, 102, 198]
 const LABELS := ["Small", "PlateTitle", "Strong", "Title45", "Title54", "Title78", "Title102", "Title198",
 	"PaperSmall", "PaperText", "PaperStrong", "PaperTitle45", "PaperTitle54", "PaperTitle78", "Number", "PaperNumber", "WaxLabel"]
-const BUTTONS := ["LampButton", "SmallButton", "QuietButton", "SegButton", "TagButton", "TagLampButton", "TagNearButton", "ClearButton"]
+const BUTTONS := ["LampButton", "SmallButton", "QuietButton", "SegButton", "TagButton", "TagLampButton", "TagNearButton", "ClearButton", "SideButton"]
 const BARS := ["AllyHpBar", "EnemyHpBar", "StaminaBar"]
 
 
@@ -111,6 +111,6 @@ func test_tag_heights_are_whole_dots():
 
 ## 보드의 이름판, 딱지, 사진의 흰 테두리, 지도 이름표, 명부의 칸들은 PanelContainer 의 변형
 func test_board_parts():
-	for v in ["BoardPlate", "Badge", "PhotoPaper", "PhotoPaperSmall", "MapTag", "MapTagHover", "MapTagOn", "LadderStep", "LadderStepOn", "EquipBox", "EquipBoxWorn", "CountTag"]:
+	for v in ["BoardPlate", "Badge", "PhotoPaper", "PhotoPaperSmall", "MapTag", "MapTagHover", "MapTagOn", "LadderStep", "LadderStepOn", "EquipBox", "EquipBoxWorn", "CountTag", "LampTag"]:
 		assert_eq(THEME.get_type_variation_base(v), &"PanelContainer", v)
 		assert_true(THEME.has_stylebox("panel", v), v)

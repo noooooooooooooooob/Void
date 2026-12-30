@@ -13,6 +13,11 @@ extends Control
 	set(v):
 		to = v
 		queue_redraw()
+## 실의 끝을 맨 노드 (없으면 위의 자리 그대로). 에디터에서 그 노드를 옮기면 실이 따라간다
+@export var from_node: Control
+@export var to_node: Control
+## 맨 노드의 왼쪽 위에서 핀까지 (px)
+@export var node_point := Vector2(285, 12)
 ## 가운데가 처지는 깊이 (px)
 @export var sag := 42.0:
 	set(v):
@@ -32,6 +37,28 @@ extends Control
 	set(v):
 		shade_offset = v
 		queue_redraw()
+
+
+func _ready() -> void:
+	set_process(Engine.is_editor_hint())
+	_follow()
+
+
+# 에디터에서 핀을 옮기는 동안 따라간다
+func _process(_delta: float) -> void:
+	_follow()
+
+
+# 실의 끝을 맨 노드의 핀 자리로. 두 노드는 같은 부모의 좌표를 쓴다고 본다 (둘 다 돌리거나 키우지 않는다)
+func _follow() -> void:
+	if from_node and from != _pin_of(from_node):
+		from = _pin_of(from_node)
+	if to_node and to != _pin_of(to_node):
+		to = _pin_of(to_node)
+
+
+func _pin_of(node: Control) -> Vector2:
+	return get_global_transform().affine_inverse() * (node.get_global_transform() * node_point)
 
 
 ## 실을 이루는 네모들. 한 점씩 나아가고, 가파른 곳은 앞 네모에 닿게 길어진다

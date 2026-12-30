@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://pltad7wklrlt"]
 
-[ext_resource type="Theme" uid="uid://bg60h8oud1q" path="res://Scenes/ui/office_theme.tres" id="1_nnimy"]
 [ext_resource type="Script" uid="uid://bcxx2tgl5obbd" path="res://Scripts/ui/office_screen.gd" id="1_r4vve"]
 [ext_resource type="Texture2D" uid="uid://fgn7iquavndi" path="res://Art/ui/ink/icons/gear.png" id="3_d33an"]
 [ext_resource type="PackedScene" uid="uid://hdafmwwkxdgd" path="res://Scenes/ui/office_screen/office_room.tscn" id="3_mraar"]
@@ -9,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://d2xagdew48uhn" path="res://Scenes/ui/office_screen/requests_board.tscn" id="5_q3eep"]
 [ext_resource type="PackedScene" uid="uid://3infvfg4a5l6" path="res://Scenes/ui/office_screen/void_map.tscn" id="7_ldpts"]
 [ext_resource type="PackedScene" uid="uid://cacumcrglnwlq" path="res://Scenes/ui/office_screen/roster.tscn" id="7_okekv"]
-[ext_resource type="PackedScene" uid="uid://cw5i1ejrw2l0e" path="res://Scenes/ui/office_screen/story_list.tscn" id="8_ggube"]
+[ext_resource type="PackedScene" uid="uid://qayk2qhih6p6" path="res://Scenes/ui/office_screen/journal.tscn" id="9_d33an"]
 [ext_resource type="PackedScene" uid="uid://beb67ocipats8" path="res://Scenes/ui/toast/toast.tscn" id="10_6l8h4"]
 [ext_resource type="PackedScene" uid="uid://hnrjvqpehfxa" path="res://Scenes/ui/settings_panel/settings_panel.tscn" id="18_mraar"]
 
@@ -237,27 +236,12 @@ grow_horizontal = 2
 grow_vertical = 2
 title_key = "UI_OFFICE_MENU_STORAGE"
 
-[node name="Journal" parent="Panels" unique_id=697764401 instance=ExtResource("5_4hiev")]
+[node name="Journal" parent="Panels" unique_id=1621277187 instance=ExtResource("9_d33an")]
+unique_name_in_owner = true
 visible = false
 layout_mode = 1
-anchors_preset = 15
 grow_horizontal = 2
 grow_vertical = 2
-title_key = "UI_OFFICE_MENU_JOURNAL"
-show_placeholder = false
-
-[node name="StoryList" parent="Panels/Journal" unique_id=340290682 instance=ExtResource("8_ggube")]
-unique_name_in_owner = true
-layout_mode = 0
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -652.0
-offset_top = -368.0
-offset_right = 652.0
-offset_bottom = -84.0
-theme = ExtResource("1_nnimy")
 
 [node name="Toast" parent="." unique_id=613964733 instance=ExtResource("10_6l8h4")]
 unique_name_in_owner = true

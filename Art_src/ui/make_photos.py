@@ -1,12 +1,17 @@
 # -*- coding: utf-8 -*-
-"""의뢰 게시판·공허 지도에 붙는 장소 사진을 전투 배경과 적 그림으로 만든다 (원래 크기, 도트 하나 = 1픽셀).
+"""보드에 붙는 사진을 게임 그림으로 만든다 (원래 크기, 도트 하나 = 1픽셀).
+
+1. 의뢰 게시판·공허 지도의 장소 사진: 전투 배경과 적 그림으로 (PHOTOS)
+2. 일지의 지나온 장면 사진: 컷신 배경으로 (SCENES)
 
 의뢰마다 두 장:
   <장소>.png       210×128  그 장소의 바닥에 적들이 서 있는 사진 (의뢰서와 장소 쪽지, 아래쪽이 늘 보인다)
   <장소>_note.png   96×36   멀리서 본 풍경 (게시판의 쪽지)
 결과: Art_src/ui/1x/requests/  →  upscale.py 가 3배로 키워 Art/ui/ink/requests/ 에 넣는다.
 배경이나 적 그림을 바꾸면 다시 돌리고, 새 의뢰는 PHOTOS 에 한 줄을 더한 뒤 의뢰 데이터(RequestData)의 사진 칸에 넣는다.
-실행: python Art_src/ui/make_photos.py  그다음 python Art_src/ui/upscale.py requests
+
+장면마다 한 장: Art_src/ui/1x/journal/<장면>.png 176×99 → 일지(journal.tscn)의 사진 칸(picture)에 넣는다.
+실행: python Art_src/ui/make_photos.py  그다음 python Art_src/ui/upscale.py requests journal
 """
 import os
 from PIL import Image, ImageDraw, ImageFilter
@@ -14,6 +19,7 @@ from PIL import Image, ImageDraw, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__))
 ART = os.path.join(HERE, '..', '..', 'Art')
 OUT = os.path.join(HERE, '1x', 'requests')
+JOURNAL = os.path.join(HERE, '1x', 'journal')
 W, H = 640, 360           # 배경 한 장 (도트)
 BIG, NOTE = (210, 128), (96, 36)
 FOOT = 150                # 사진 띠에서 적의 발이 닿는 높이
@@ -48,6 +54,9 @@ PHOTOS = {
     'village': (['../../expedition/square'], 92,
                 ('expedition/void_hound', 'expedition/rift_watcher', 'expedition/void_hound'), False, (100, 0, 535, 190)),
 }
+
+# 일지의 사진: 컷신 배경 그림
+SCENES = {'orphanage': 'orphanage_night', 'first_office': 'first_office_inside', 'train': 'train_carriage'}
 
 
 def art(path):
@@ -116,7 +125,11 @@ def main():
         # 풍경: 넓게 잘라 줄이고 도트를 또렷하게
         small = back.crop(view).convert('RGB').resize((NOTE[0], 42), Image.BOX).filter(ImageFilter.UnsharpMask(1, 60, 0))
         print_paper(small.crop((0, 3, NOTE[0], 39)), .3).save(os.path.join(OUT, key + '_note.png'))
-    print('사진', len(PHOTOS) * 2)
+    os.makedirs(JOURNAL, exist_ok=True)
+    for key, name in SCENES.items():
+        im = art('backgrounds/cutscenes/' + name).convert('RGB').resize((176, 99), Image.BOX).filter(ImageFilter.UnsharpMask(1, 50, 0))
+        print_paper(im, .3).save(os.path.join(JOURNAL, key + '.png'))
+    print('사진', len(PHOTOS) * 2 + len(SCENES))
 
 
 if __name__ == '__main__':

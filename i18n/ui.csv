@@ -409,3 +409,7 @@ UI_DECK_LOCKED_NOTE,잠긴 카드 설명,승급하면 열린다,Unlocked by prom
 UI_DECK_LOCKED_UNTIL,잠긴 카드가 열리는 급,%s에 해금,At %s class
 UI_DECK_NO_CARDS,카드가 하나도 없는 사람,아직 카드가 없다,No cards yet
 UI_DECK_NO_CARDS_HINT,카드가 하나도 없는 사람,이 사람의 카드를 만들면 여기에 꽂힌다,Cards made for this person will be pinned here
+UI_JOURNAL_HINT,일지의 이름판 옆 안내,지나온 장면을 골라 다시 봅니다. 옆으로 밀면 더 있습니다,Pick a scene to watch it again. Drag sideways for more
+UI_JOURNAL_AGAIN,고른 장면의 딱지,다시 보기,Replay
+UI_JOURNAL_LOCKED,아직 겪지 않은 장면의 종이,아직 겪지 않은 장면,Still to come
+UI_JOURNAL_NOT_YET,아직 겪지 않은 장면을 눌렀을 때,아직 겪지 않은 장면입니다,That scene is still to come

@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://n64lsla8yt1s"]
+
+[ext_resource type="Script" uid="uid://ceadmjagt1j1b" path="res://Scripts/ui/page_strip.gd" id="1_sf48g"]
+[ext_resource type="PackedScene" uid="uid://cqqs65lt126lj" path="res://Scenes/ui/office_screen/page_dot.tscn" id="2_0qnw0"]
+
+[node name="PageStrip" type="Control" unique_id=543595003]
+texture_filter = 1
+custom_minimum_size = Vector2(564, 42)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 564.0
+offset_bottom = 42.0
+mouse_filter = 2
+script = ExtResource("1_sf48g")
+
+[node name="Bar" type="ColorRect" parent="." unique_id=475021871]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.078431375, 0.039215688, 0.02745098, 0.78)
+
+[node name="Window" type="ColorRect" parent="." unique_id=324075480]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 15.0
+offset_top = 3.0
+offset_right = 189.0
+offset_bottom = 39.0
+mouse_filter = 2
+color = Color(1, 0.7254902, 0.23529412, 1)
+
+[node name="Dots" type="Control" parent="." unique_id=959371681]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Dot1" parent="Dots" unique_id=428237938 instance=ExtResource("2_0qnw0")]
+layout_mode = 0
+offset_left = 12.0
+offset_top = -9.0
+offset_right = 72.0
+offset_bottom = 51.0
+
+[node name="Dot2" parent="Dots" unique_id=151298488 instance=ExtResource("2_0qnw0")]
+layout_mode = 0
+offset_left = 72.0
+offset_top = -9.0
+offset_right = 132.0
+offset_bottom = 51.0
+
+[node name="Dot3" parent="Dots" unique_id=1440014604 instance=ExtResource("2_0qnw0")]
+layout_mode = 0
+offset_left = 132.0
+offset_top = -9.0
+offset_right = 192.0
+offset_bottom = 51.0
+
+[node name="Dot4" parent="Dots" unique_id=289292796 instance=ExtResource("2_0qnw0")]
+layout_mode = 0
+offset_left = 192.0
+offset_top = -9.0
+offset_right = 252.0
+offset_bottom = 51.0
+
+[node name="Dot5" parent="Dots" unique_id=438379586 instance=ExtResource("2_0qnw0")]
+layout_mode = 0
+offset_left = 252.0
+offset_top = -9.0
+offset_right = 312.0
+offset_bottom = 51.0
+
+[node name="Dot6" parent="Dots" unique_id=1558526211 instance=ExtResource("2_0qnw0")]
+layout_mode = 0
+offset_left = 312.0
+offset_top = -9.0
+offset_right = 372.0
+offset_bottom = 51.0
+
+[node name="Dot7" parent="Dots" unique_id=1271274862 instance=ExtResource("2_0qnw0")]
+layout_mode = 0
+offset_left = 372.0
+offset_top = -9.0
+offset_right = 432.0
+offset_bottom = 51.0
+
+[node name="Dot8" parent="Dots" unique_id=179490741 instance=ExtResource("2_0qnw0")]
+layout_mode = 0
+offset_left = 432.0
+offset_top = -9.0
+offset_right = 492.0
+offset_bottom = 51.0
+
+[node name="Dot9" parent="Dots" unique_id=703792298 instance=ExtResource("2_0qnw0")]
+layout_mode = 0
+offset_left = 492.0
+offset_top = -9.0
+offset_right = 552.0
+offset_bottom = 51.0

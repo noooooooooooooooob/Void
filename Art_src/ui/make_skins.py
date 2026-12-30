@@ -117,6 +117,17 @@ def dashes(name, c, full=False):
     im.save(os.path.join(OUT, name + '.png'))
 
 
+def side(name, fill, edge, hover=None):
+    """화면 가장자리의 넘기기 버튼: 종이 조각 + 아래 2도트 + 그림자. 왼쪽·위 1도트, 오른쪽·아래 2도트가 둘레 여백"""
+    im, d = canvas(19, 19, 0)
+    box(d, 2, 2, 16, 16, (20, 10, 7, 187))
+    if hover:
+        box(d, 0, 0, 18, 18, hover)
+    box(d, 1, 1, 16, 16, fill)
+    box(d, 1, 15, 16, 2, edge)
+    im.save(os.path.join(OUT, name + '.png'))
+
+
 def card_edge():
     """카드 둘레의 먹 1도트 (모서리 1도트는 깎음). 가운데까지 채워서 카드 종이의 바탕이 된다"""
     im, d = canvas(10, 10, 1)
@@ -253,6 +264,9 @@ def main():
     flat('map_tag', '#e8dcb9', '#a8916a')
     flat('map_tag_hover', '#e8dcb9', '#a8916a', hover=WHITE, thin=True)
     flat('map_tag_on', LAMP, LAMP3)
+    # 일지의 넘기기 버튼: 평소 / 올림
+    side('side', '#dcc89a', '#a8916a')
+    side('side_hover', LAMP, LAMP3, hover=WHITE)
     # 사원 명부의 장비 칸: 비었음 / 착용함
     dashes('dashes', '#8a6d42')
     dashes('dashes_full', '#8a6d42', full=True)
