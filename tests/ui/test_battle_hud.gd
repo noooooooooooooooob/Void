@@ -132,6 +132,35 @@ func test_ink_grows_with_erosion():
 	ink.erosion = 0
 	assert_eq(ink.material.get_shader_parameter("spread"), before)
 
+func test_side_ink_comes_only_with_erosion():
+	_simple()
+	var ink: BattleInk = s.get_node("%InkFrame")
+	var sides := func(): var m: Vector4 = ink.material.get_shader_parameter("margin"); return [m.x >= 0.0, m.z >= 0.0]
+	assert_eq(sides.call(), [false, false], "평소에는 옆이 트여 있다")
+	ink.erosion = 1
+	assert_eq(sides.call(), [true, true])
+	ink.erosion = 0
+	assert_eq(sides.call(), [false, false])
+
+# --- 창 비율: 장면은 16:9 한 덩어리로 창을 채운다 ---
+
+func test_world_covers_any_window_and_stays_centered():
+	for screen in [Vector2(1920, 1080), Vector2(2071, 1080), Vector2(1920, 1200), Vector2(2560, 1080)]:
+		var r: Rect2 = BattleScreen.world_fit(screen) * Rect2(0, 0, 1920, 1080)
+		assert_true(r.grow(0.1).encloses(Rect2(Vector2.ZERO, screen)), "빈 곳이 없다 %s" % screen)
+		assert_almost_eq(r.get_center(), screen / 2.0, Vector2(0.01, 0.01), "가운데 %s" % screen)
+	assert_eq(BattleScreen.world_fit(Vector2(1920, 1080)), Transform2D.IDENTITY)
+
+func test_world_follows_the_window():
+	_simple()
+	assert_almost_eq(s.get_node("%World").scale, BattleScreen.world_fit(s.size).get_scale(), Vector2(0.001, 0.001), "열자마자 맞아 있다")
+	s.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	s.size = Vector2(2071, 1080)
+	for p in ["%World", "%WorldFront"]:
+		assert_almost_eq(s.get_node(p).get_transform().origin.x, 0.0, 0.01, p)
+		assert_almost_eq(s.get_node(p).scale.x, 2071.0 / 1920.0, 0.001, p)
+		assert_eq(s.get_node(p).size, Vector2(1920, 1080), p)
+
 func test_erosion_reaches_the_ink():
 	_simple()
 	s.session.battle.field_statuses.assign([FieldStatus.new(_status("erosion"), ENEMY, 3)])
@@ -142,20 +171,17 @@ func test_erosion_reaches_the_ink():
 
 func test_active_unit_panel():
 	_simple()
-	assert_eq(s.get_node("%ActiveName").text, "홍", "아군은 이름만")
-	assert_eq(s.get_node("%ActivePortrait").data, hero.data)
 	assert_eq(s.get_node("%SpFlames").lit(), hero.sp)
-	assert_false(s.get_node("%EnemyTurn").visible)
+	assert_true(s.get_node("%MoveButton").is_visible_in_tree())
+	assert_true(s._rows[hero].is_active, "누구 차례인지는 옆줄과 순서가 알린다")
 
 func test_enemy_turn_panel():
 	_simple()
 	s.session._pending = foe
 	s.session.active = null
 	s.refresh()
-	assert_eq(s.get_node("%ActiveName").text, "원령 무녀")
-	assert_true(s.get_node("%EnemyTurn").visible)
-	assert_false(s.get_node("%SpFlames").visible)
-	assert_false(s.get_node("%MoveButton").visible)
+	assert_false(s.get_node("%SpFlames").is_visible_in_tree())
+	assert_false(s.get_node("%MoveButton").is_visible_in_tree())
 	assert_true(s.get_node("%EndTurnButton").disabled)
 	assert_eq(s.get_node("%EndTurnButton").text, tr("UI_BATTLE_TURN_ENEMY"))
 
@@ -300,3 +326,34 @@ func test_first_expedition_hints_are_in_the_scene():
 	for p in ["%DangerHint", "%PatternHint"]:
 		assert_true(root.get_node("%FirstHints").is_ancestor_of(root.get_node(p)), p)
 	root.free()
+
+
+# --- 왼쪽 아래의 상반신 ---
+
+func test_bust_follows_the_active_ally():
+	var a := _slot("가", 9, Vector2i(0, 0))
+	var b := _slot("나", 8, Vector2i(1, 0))
+	a.unit.bust = PlaceholderTexture2D.new()
+	b.unit.bust = PlaceholderTexture2D.new()
+	await _open([a, b], [_slot("적", 1, Vector2i(0, 0))])
+	var bust: TextureRect = s.get_node("%Bust")
+	assert_true(bust.visible)
+	assert_eq(bust.texture, a.unit.bust)
+	assert_eq(bust.mouse_filter, Control.MOUSE_FILTER_IGNORE, "뒤의 것을 누르는 데 걸리지 않는다")
+	assert_lt(bust.get_index(), s.get_node("%InkFrame").get_index(), "아래쪽이 먹에 잠긴다")
+	s.session.end_player_turn()
+	s.refresh()
+	await wait_process_frames(2)
+	assert_eq(bust.texture, b.unit.bust)
+
+
+func test_no_bust_without_a_picture_or_on_the_enemy_turn():
+	var a := _slot("가", 9, Vector2i(0, 0))
+	await _open([a], [_slot("적", 1, Vector2i(0, 0))])
+	var bust: TextureRect = s.get_node("%Bust")
+	assert_false(bust.visible, "그림이 없는 사람")
+	a.unit.bust = PlaceholderTexture2D.new()
+	s.refresh()
+	assert_true(bust.visible)
+	s.get_node("UiLayer/BottomLeft").hide()
+	assert_false(bust.visible, "적 차례")

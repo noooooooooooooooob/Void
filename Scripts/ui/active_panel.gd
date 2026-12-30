@@ -1,37 +1,43 @@
 class_name ActivePanel
 extends Control
-## 전투 화면 왼쪽 아래: 지금 차례인 사람의 얼굴 · 이름 · SP 불꽃 · 이동 · 궁극기 (`battle_screen.tscn` 의 BottomLeft).
-## 적 차례에는 그 적의 얼굴과 이름, "적 차례"만 보인다. 버튼을 누른 뒤의 일은 전투 화면이 한다.
+## 전투 화면 왼쪽 아래: 지금 차례인 아군의 상반신 · SP 불꽃 · 이동 · 궁극기 (`battle_screen.tscn` 의 BottomLeft).
+## 상반신(%Bust)은 먹 뒤에 있어서 아래쪽이 먹에 잠긴다. 적 차례에는 통째로 숨는다. 버튼을 누른 뒤의 일은 전투 화면이 한다.
 
 ## 버튼 모양: 평소 / 지금 고른 것·지금 할 일
 @export var calm_button := &"SmallButton"
 @export var lit_button := &"LampSmallButton"
 
+var _who: UnitData   # 상반신이 보이는 사람
 
-## 아군 u 의 차례. frames 를 주면 얼굴을 그 그림에서 찾는다
-func show_ally(u: BattleUnit, frames: SpriteFrames = null) -> void:
+
+func _ready() -> void:
+	visibility_changed.connect(_on_visibility)
+
+
+## 아군 u 의 차례. 누구 차례인지는 위의 순서와 옆줄의 얼굴 테두리가 알린다
+func show_ally(u: BattleUnit) -> void:
 	show()
-	%ActivePortrait.set_unit(u.data, true, frames)
-	# 성까지 있는 이름은 앞 낱말만 ("홍 길동" → "홍") — 큰 글씨라 길면 손패를 덮는다
-	%ActiveName.text = u.data.loc_name().get_slice(" ", 0)
-	%ActiveName.theme_type_variation = &"Title54"
-	%EnemyTurn.hide()
-	%SpFlames.show()
+	_show_bust(u.data)
 	%SpFlames.set_sp(u.sp, u.get_stat(BattleTypes.Stat.SP))
-	%MoveButton.show()
 	%MoveButton.text = tr("UI_BATTLE_MOVE") % u.move_left
 
 
-## 적 u 의 차례
-func show_enemy(u: BattleUnit, frames: SpriteFrames = null) -> void:
-	show()
-	%ActivePortrait.set_unit(u.data, false, frames)
-	%ActiveName.text = u.data.loc_name()
-	%ActiveName.theme_type_variation = &"Strong"
-	%EnemyTurn.show()
-	%SpFlames.hide()
-	%MoveButton.hide()
-	%UltimateButton.hide()
+# 사람이 바뀔 때만 새로 밀려 들어온다
+func _show_bust(d: UnitData) -> void:
+	%Bust.visible = d.bust != null
+	if _who == d:
+		return
+	_who = d
+	%Bust.texture = d.bust
+	if d.bust:
+		%BustMove.stop()
+		%BustMove.play(&"come")
+
+
+func _on_visibility() -> void:
+	if not visible:
+		%Bust.hide()
+		_who = null
 
 
 ## 이동 버튼: 누를 수 있는지, 이동할 칸을 고르는 중인지

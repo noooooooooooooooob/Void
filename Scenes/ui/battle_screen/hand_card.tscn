@@ -1,0 +1,261 @@
+[gd_scene format=3 uid="uid://dgixoitlut2hb"]
+
+[ext_resource type="Script" uid="uid://c1kppjq0ggvof" path="res://Scripts/ui/card_view.gd" id="1_sy8pa"]
+[ext_resource type="Texture2D" uid="uid://cx32oti22vy2i" path="res://Art/ui/ink/skins/select.png" id="2_hdf2r"]
+[ext_resource type="Texture2D" uid="uid://by44j68bahvd8" path="res://Art/ui/ink/skins/card_edge.png" id="3_n85k7"]
+[ext_resource type="Texture2D" uid="uid://bi5o41oej6jm1" path="res://Art/ui/ink/cards/card_sheet.png" id="4_jto0c"]
+[ext_resource type="PackedScene" uid="uid://bvjsvota7v4u3" path="res://Scenes/ui/card_view/card_picture.tscn" id="5_c156m"]
+[ext_resource type="Texture2D" uid="uid://dr1nv1lqa14hy" path="res://Art/ui/ink/marks/flame_on.png" id="6_d0q18"]
+[ext_resource type="PackedScene" uid="uid://invgekuff86v" path="res://Scenes/ui/card_view/card_chip.tscn" id="7_6g81g"]
+[ext_resource type="Texture2D" uid="uid://cf75haajcfub3" path="res://Art/ui/ink/cards/back_blot.png" id="8_vupy2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p6ovt"]
+bg_color = Color(0.043137256, 0.043137256, 0.05490196, 1)
+anti_aliasing = false
+
+[node name="HandCard" type="Control" unique_id=214984525]
+texture_filter = 1
+custom_minimum_size = Vector2(300, 405)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 300.0
+offset_bottom = 405.0
+script = ExtResource("1_sy8pa")
+compact = true
+compact_picture = 66.0
+
+[node name="Select" type="NinePatchRect" parent="." unique_id=161888570]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -6.0
+offset_top = -6.0
+offset_right = 6.0
+offset_bottom = 6.0
+texture = ExtResource("2_hdf2r")
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+
+[node name="Edge" type="NinePatchRect" parent="." unique_id=301393169]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 3.0
+offset_bottom = 3.0
+texture = ExtResource("3_n85k7")
+patch_margin_left = 9
+patch_margin_top = 9
+patch_margin_right = 9
+patch_margin_bottom = 9
+
+[node name="Sheet" type="NinePatchRect" parent="." unique_id=1108520431]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("4_jto0c")
+patch_margin_left = 30
+patch_margin_top = 30
+patch_margin_right = 30
+patch_margin_bottom = 30
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Dark" type="ColorRect" parent="." unique_id=751631680]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.2901961, 0.26666668, 0.21960784, 1)
+
+[node name="Picture" parent="." unique_id=1340844296 instance=ExtResource("5_c156m")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 294.0
+offset_bottom = 150.0
+
+[node name="Cost" type="PanelContainer" parent="." unique_id=74189168]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 48.0
+offset_bottom = 45.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_p6ovt")
+
+[node name="Pad" type="MarginContainer" parent="Cost" unique_id=1325059817]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 9
+theme_override_constants/margin_bottom = -3
+
+[node name="Line" type="HBoxContainer" parent="Cost/Pad" unique_id=935565554]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Flames" type="HBoxContainer" parent="Cost/Pad/Line" unique_id=861636003]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Flame1" type="TextureRect" parent="Cost/Pad/Line/Flames" unique_id=1431084649]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("6_d0q18")
+stretch_mode = 3
+
+[node name="Flame2" type="TextureRect" parent="Cost/Pad/Line/Flames" unique_id=2037675487]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("6_d0q18")
+stretch_mode = 3
+
+[node name="Flame3" type="TextureRect" parent="Cost/Pad/Line/Flames" unique_id=1436895774]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("6_d0q18")
+stretch_mode = 3
+
+[node name="Flame4" type="TextureRect" parent="Cost/Pad/Line/Flames" unique_id=1177125780]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("6_d0q18")
+stretch_mode = 3
+
+[node name="Flame5" type="TextureRect" parent="Cost/Pad/Line/Flames" unique_id=1550855685]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("6_d0q18")
+stretch_mode = 3
+
+[node name="CostText" type="Label" parent="Cost/Pad/Line" unique_id=944628972]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+visible = false
+layout_mode = 2
+theme_type_variation = &"Strong"
+text = "0"
+
+[node name="Body" type="Control" parent="." unique_id=1310958840]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+offset_top = 144.0
+offset_bottom = 405.0
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Body" unique_id=1619635503]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 0
+offset_left = 18.0
+offset_top = 15.0
+offset_right = 288.0
+offset_bottom = 57.0
+theme_type_variation = &"PaperStrong"
+text = "할퀴기"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Numbers" type="HBoxContainer" parent="Body" unique_id=1774574325]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 81)
+layout_mode = 0
+offset_left = 18.0
+offset_top = 39.0
+offset_right = 218.0
+offset_bottom = 120.0
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="예시1" parent="Body/Numbers" unique_id=1731986461 instance=ExtResource("7_6g81g")]
+layout_mode = 2
+
+[node name="예시2" parent="Body/Numbers" unique_id=147608467 instance=ExtResource("7_6g81g")]
+layout_mode = 2
+
+[node name="Text" type="RichTextLabel" parent="Body" unique_id=563148014]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 0
+offset_left = 18.0
+offset_top = 117.0
+offset_right = 282.0
+offset_bottom = 237.0
+mouse_filter = 2
+theme_type_variation = &"PaperRich"
+bbcode_enabled = true
+text = "맨 앞 적과 그 뒤 1칸에 [color=#a8281c]ATK 60%[/color], [color=#a8281c]출혈 3[/color]"
+scroll_active = false
+language = "ko@lw=phrase"
+
+[node name="Back" type="Control" parent="." unique_id=602354150]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Paper" type="NinePatchRect" parent="Back" unique_id=1223593861]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("4_jto0c")
+patch_margin_left = 30
+patch_margin_top = 30
+patch_margin_right = 30
+patch_margin_bottom = 30
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Blot" type="TextureRect" parent="Back" unique_id=256692564]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -78.0
+offset_top = -78.0
+offset_right = 78.0
+offset_bottom = 78.0
+mouse_filter = 2
+texture = ExtResource("8_vupy2")
+
+[node name="Tips" type="VBoxContainer" parent="." unique_id=1017624769]
+unique_name_in_owner = true
+visible = false
+top_level = true
+z_index = 20
+texture_filter = 1
+layout_mode = 0
+offset_left = 318.0
+offset_top = 120.0
+offset_right = 654.0
+offset_bottom = 270.0
+mouse_filter = 2
+theme_override_constants/separation = 9

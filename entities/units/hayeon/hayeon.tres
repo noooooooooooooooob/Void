@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://drosts2fjrpjs"]
 
 [ext_resource type="Script" uid="uid://kisxlddil2ft" path="res://Scripts/cards/card_pose.gd" id="1_cuqgm"]
+[ext_resource type="Texture2D" uid="uid://yipufys23oe5" path="res://Art/characters/hayeon/hayeon_bust.png" id="1_o7pux"]
 [ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="2_gf2td"]
 [ext_resource type="Script" uid="uid://c8h6cb4oavceo" path="res://Scripts/statuses/equipment_data.gd" id="3_o7pux"]
 [ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="4_afs0i"]
+[ext_resource type="Texture2D" uid="uid://dgvtahjfb7qo0" path="res://Art/characters/hayeon/hayeon_face.png" id="4_gf2td"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="5_sux8n"]
 [ext_resource type="Texture2D" uid="uid://dbj2fu7id7yjy" path="res://Art/ui/ink/people/hayeon.png" id="6_hoxwx"]
 [ext_resource type="Texture2D" uid="uid://doxhbbys3gdvk" path="res://Art/ui/ink/people/hayeon_small.png" id="7_gfmux"]
@@ -20,3 +22,5 @@ intro_loc = Dictionary[String, String]({
 })
 photo = ExtResource("6_hoxwx")
 photo_small = ExtResource("7_gfmux")
+bust = ExtResource("1_o7pux")
+face = ExtResource("4_gf2td")

@@ -31,7 +31,7 @@ var _can_pick := Callable()
 
 func _ready() -> void:
 	hide()
-	%Tabs.picked.connect(func(i: int): _show_unit(_party[i]))
+	%Tabs.picked.connect(_on_tab)
 	%CloseButton.pressed.connect(close)
 	%Player.animation_finished.connect(_on_covered.unbind(1))
 
@@ -48,6 +48,11 @@ func open(title_key: String, party: Array[BattleUnit], can_pick: Callable) -> vo
 			tabs[i].text = party[i].data.loc_name()
 	%Tabs.selected = 0
 	_show_unit(party[0])
+	_appear()
+
+
+# 먹이 덮으며 나타난다
+func _appear() -> void:
 	show()
 	%Player.play(&"open")
 	%Player.advance(0.0 if GameSettings.ink_motion else %Player.current_animation_length)
@@ -78,18 +83,28 @@ func _on_covered() -> void:
 	covered.emit()
 
 
+# 위의 탭을 골랐다
+func _on_tab(index: int) -> void:
+	_show_unit(_party[index])
+
+
 # 이 사람의 의뢰 덱을 늘어놓는다
 func _show_unit(who: BattleUnit) -> void:
 	unit = who
+	_lay_out(who.run_deck)
+
+
+# 카드 묶음을 늘어놓는다 (unit 의 카드로 그린다)
+func _lay_out(deck: Array[CardData]) -> void:
 	_close_card()
 	for old in %Cards.get_children():
 		%Cards.remove_child(old)
 		old.queue_free()
 	# 1. 같은 카드끼리 모은다 (카드 → 처음 놓인 칸)
 	var first := {}
-	for i in who.run_deck.size():
-		if not first.has(who.run_deck[i]):
-			first[who.run_deck[i]] = i
+	for i in deck.size():
+		if not first.has(deck[i]):
+			first[deck[i]] = i
 	# 2. 분류 → 덱에 놓인 순서
 	var list := first.keys()
 	list.sort_custom(func(a, b): return [ORDER.find(a.category), first[a]] < [ORDER.find(b.category), first[b]])
@@ -97,7 +112,7 @@ func _show_unit(who: BattleUnit) -> void:
 	for card: CardData in list:
 		var c: DeckPickCard = CARD.instantiate()
 		%Cards.add_child(c)
-		c.set_card(card, who.run_deck.count(card), first[card], who.data, _can_pick.call(card))
+		c.set_card(card, deck.count(card), first[card], unit.data, _can_pick.call(card))
 		c.pressed.connect(_pick.bind(c))
 		c.looked.connect(_on_looked.bind(c))
 	%Empty.visible = list.is_empty()

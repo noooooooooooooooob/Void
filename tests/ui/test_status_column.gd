@@ -61,6 +61,22 @@ func test_rows_are_stacked_without_overlap_and_stay_above_the_grid():
 			y = r.position.y + r.size.y
 		assert_lte(y, c.size.y, "격자 첫 행 위에서 멈춘다 %s" % str(counts))
 
+func test_rows_stand_apart():
+	var c := _column([3, 0, 12, 1])
+	var rows := c.rows()
+	for i in range(1, rows.size()):
+		assert_gte(rows[i].position.y - rows[i - 1].get_rect().end.y, 12.0, "한 덩어리로 붙지 않는다")
+	# 먹은 얼굴과 HP 뒤에만 있고, 상태 기호는 그 아래에 놓인다
+	for r in rows:
+		var ink: Rect2 = r.get_node("%Stroke").get_rect()
+		assert_eq(ink.size.y, rows[0].get_node("%Stroke").size.y, "상태가 몇 개든 먹은 그대로")
+		assert_gte(r.get_node("%Strip").position.y, ink.end.y)
+		assert_true(Rect2(Vector2.ZERO, r.size).encloses(r.get_node("%Portrait").get_rect()))
+
+func test_a_crowd_still_fits():
+	var c := _column([12, 12, 12, 12, 12])
+	assert_lte(c.rows()[-1].get_rect().end.y, c.size.y)
+
 func test_hidden_statuses_are_counted():
 	var c := _column([12, 12, 12, 12])
 	for r in c.rows():
@@ -70,7 +86,7 @@ func test_hidden_statuses_are_counted():
 		assert_eq(r.get_node("%More").text, "+%d" % (12 - shown))
 
 func test_few_statuses_do_not_fold():
-	var c := _column([5, 1, 0])
+	var c := _column([3, 1, 0])
 	for r in c.rows():
 		assert_false(r.get_node("%More").visible)
 
@@ -121,7 +137,6 @@ func test_row_shows_hp_block_and_stamina():
 	u.stamina = 60
 	r.set_unit(u)
 	assert_eq(r.get_node("%Hp").text, str(u.hp))
-	assert_eq(r.get_node("%Stamina").text, "60")
 	assert_eq(r.get_node("%StaminaBar").value, 60.0)
 	assert_true(r.get_node("%BlockIcon").visible)
 	assert_eq(r.get_node("%Block").text, "7")
@@ -166,12 +181,13 @@ func test_preview_shows_what_will_be_left():
 	r.preview(u.hp - 12, 80, 0)
 	assert_eq(r.get_node("%Hp").text, str(u.hp - 12))
 	assert_eq(r.get_node("%Hp").get_theme_color("font_color"), UiInk.LAMP)
-	assert_eq(r.get_node("%Stamina").text, "80")
+	assert_eq(r.get_node("%StaminaBar").value, 80.0)
+	assert_true(r.get_node("%StaminaNext").visible)
 	assert_true(r.get_node("%HpNext").visible)
 	r.clear_preview()
 	assert_eq(r.get_node("%Hp").text, str(u.hp))
 	assert_false(r.get_node("%HpNext").visible)
-	assert_eq(r.get_node("%Stamina").text, "100")
+	assert_eq(r.get_node("%StaminaBar").value, 100.0)
 
 func test_preview_colors_on_the_ally_side():
 	var r := _row()
@@ -195,17 +211,20 @@ func test_active_row_is_marked_with_lamp_color():
 	assert_eq(r.get_node("%Name").get_theme_color("font_color"), UiInk.LAMP)
 	assert_eq(r.get_node("%Portrait").frame_color, UiInk.LAMP)
 
-func test_long_name_gets_the_small_font_and_stays_inside():
-	var r := _row()
-	var u := _unit()
-	r.set_unit(u)
-	u.data.name_loc = {"ko": "이름"}
-	r.refresh()
-	assert_eq(r.get_node("%Name").theme_type_variation, &"")
-	u.data.name_loc = {"ko": "아주아주 길고 긴 이름의 유닛"}
-	u.block = 12
-	r.refresh()
-	await wait_process_frames(2)
-	assert_eq(r.get_node("%Name").theme_type_variation, &"Small")
-	var info: Control = r.get_node("%Info")
-	assert_lte(r.get_node("%Head").size.x, info.size.x)
+func test_name_sits_above_the_hp_bar():
+	for side in [A, E]:
+		var r := _row(side)
+		var u := _unit(side)
+		u.data.name_loc = {"ko": "이름"}
+		r.set_unit(u)
+		var l: Label = r.get_node("%Name")
+		assert_eq(l.text, "이름")
+		assert_true(l.is_visible_in_tree())
+		assert_lte(l.get_global_rect().end.y, r.get_node("%HpBar").get_global_rect().position.y)
+		assert_eq(l.theme_type_variation, &"SceneText")
+		# 길면 작은 글씨. 칸 밖으로 나가지 않는다
+		u.data.name_loc = {"ko": "아주아주 길고 긴 이름의 유닛"}
+		r.refresh()
+		await wait_process_frames(2)
+		assert_eq(l.theme_type_variation, &"SceneSmall")
+		assert_lte(l.size.x, r.get_node("%Info").size.x)

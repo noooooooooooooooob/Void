@@ -1,6 +1,6 @@
 class_name UnitStatusRow
 extends Control
-## 전투 화면 양옆의 유닛 한 줄: 먹 붓질 위에 얼굴 · 이름 · 방어도 · HP 막대와 숫자 · 스태미너 막대 · 상태 기호.
+## 전투 화면 양옆의 유닛 한 줄: 먹 붓질 위에 얼굴 · 이름 · HP 막대와 숫자 · 방어도 · 스태미너 막대 · 상태 기호.
 ## 아군은 `unit_status_row.tscn`, 적은 그것을 좌우로 뒤집은 `unit_status_row_enemy.tscn`.
 ## 전투 화면이 유닛 수만큼 복제해 StatusColumn 에 넣는다. 높이와 자리는 StatusColumn 이 정한다.
 
@@ -263,9 +263,7 @@ func _numbers() -> void:
 	%StaminaNext.visible = st_after < st and alive
 	if %StaminaNext.visible:
 		_place_part(%StaminaNext, %StaminaBar, st_after, st)
-	%Stamina.text = str(st_after if st_after < st else st)
-	%Stamina.add_theme_color_override("font_color", UiInk.LAMP_LIGHT if st_after < st else UiInk.STAMINA_TEXT)
-	# 3. 방어도: 이름 줄 오른쪽 끝. 있으면 HP 막대 테두리도 파랗게
+	# 3. 방어도: HP 숫자 옆. 있으면 HP 막대 테두리도 파랗게
 	var gain: int = _next.get("block", 0)
 	var block: int = _shown.block + gain
 	%Block.text = str(block)
@@ -273,14 +271,13 @@ func _numbers() -> void:
 	%Block.visible = block > 0 and alive
 	%BlockIcon.visible = %Block.visible
 	%BlockFrame.visible = %Block.visible
-	# 4. 이름: 길면 작은 글씨
+	# 4. 이름: HP 막대 위 (사용자 결정 2026-12-30). 길면 작은 글씨
 	%Name.text = unit.data.loc_name()
 	_fit_name()
 	# 5. 쓰러짐
 	%Down.visible = not alive
 	%Bars.visible = alive
 	%Hp.visible = alive
-	%Stamina.visible = alive
 
 
 # 막대 bar 의 from ~ to 값 자리에 조각 part 를 놓는다
@@ -289,15 +286,12 @@ func _place_part(part: Control, bar: Range, from: int, to: int) -> void:
 	part.anchor_right = to / bar.max_value
 
 
-# 방어도를 뺀 자리에 이름이 안 들어가면 작은 글씨로
+# 이름이 칸에 안 들어가면 작은 글씨로
 func _fit_name() -> void:
 	var l: Label = %Name
-	l.theme_type_variation = &""
-	var room: float = %Info.size.x
-	if %Block.visible:
-		room -= %Block.get_combined_minimum_size().x + %BlockIcon.get_combined_minimum_size().x + 2 * %Head.get_theme_constant("separation")
-	if l.get_theme_font("font").get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x > room:
-		l.theme_type_variation = &"Small"
+	l.theme_type_variation = &"SceneText"
+	if l.get_theme_font("font").get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x > l.size.x:
+		l.theme_type_variation = &"SceneSmall"
 
 
 # 지금 차례·마우스·쓰러짐에 따른 색

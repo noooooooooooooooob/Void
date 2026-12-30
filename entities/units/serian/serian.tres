@@ -3,6 +3,7 @@
 [ext_resource type="SpriteFrames" uid="uid://beit5ksqp3gn1" path="res://entities/units/serian/serian_frames.tres" id="1_ov1k5"]
 [ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="2_8rrgk"]
 [ext_resource type="Script" uid="uid://kisxlddil2ft" path="res://Scripts/cards/card_pose.gd" id="2_sf2hw"]
+[ext_resource type="Texture2D" uid="uid://cfkcyfxh52c74" path="res://Art/characters/serian/serian_bust.png" id="2_vliuq"]
 [ext_resource type="Resource" uid="uid://bcro5bq723igu" path="res://cards/data/common/타격.tres" id="3_v85xy"]
 [ext_resource type="Resource" uid="uid://hgxecy5umc0r" path="res://cards/data/common/방어.tres" id="4_es5im"]
 [ext_resource type="Resource" uid="uid://8tur81lky8gg" path="res://cards/data/common/사격.tres" id="5_rlgns"]
@@ -10,6 +11,7 @@
 [ext_resource type="Script" uid="uid://c8h6cb4oavceo" path="res://Scripts/statuses/equipment_data.gd" id="7_b1mex"]
 [ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="8_8rrgk"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="8_lahkn"]
+[ext_resource type="Texture2D" uid="uid://bbfuujow0m1le" path="res://Art/characters/serian/serian_face.png" id="9_xxv8d"]
 [ext_resource type="Script" uid="uid://d1mc58d4xcsay" path="res://Scripts/battle/unit_data.gd" id="9_y855w"]
 [ext_resource type="Texture2D" uid="uid://s55qjusmww5y" path="res://Art/ui/ink/people/serian.png" id="11_w42mh"]
 [ext_resource type="Texture2D" uid="uid://bj1udxpuk8nnd" path="res://Art/ui/ink/people/serian_small.png" id="12_xxv8d"]
@@ -43,6 +45,8 @@ intro_loc = Dictionary[String, String]({
 })
 photo = ExtResource("11_w42mh")
 photo_small = ExtResource("12_xxv8d")
+bust = ExtResource("2_vliuq")
+face = ExtResource("9_xxv8d")
 battle_frames = ExtResource("1_ov1k5")
 battle_scale = 10.0
 battle_pixel_art = true

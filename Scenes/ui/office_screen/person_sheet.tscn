@@ -122,6 +122,7 @@ editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다
 custom_minimum_size = Vector2(366, 378)
 layout_mode = 2
 mouse_filter = 2
+illustration = true
 picture = ExtResource("6_dpp54")
 
 [node name="Stats" type="VBoxContainer" parent="Scroll/Pad/Rows/Middle" unique_id=123351339]

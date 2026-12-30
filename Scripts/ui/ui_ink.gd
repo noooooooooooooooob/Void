@@ -48,9 +48,8 @@ const ATTACK := Color("b8352c")
 const SKILL := Color("2f6ea3")
 const SPECIAL := Color("6e52ad")
 const ENEMY := Color("2b2d34")
-## 스태미너 막대 / 그 숫자
+## 스태미너 막대
 const STAMINA := Color("a7a8ab")
-const STAMINA_TEXT := Color("b4b5b8")
 
 
 ## 길이 px 를 홀수 점(3·9·15…)으로 올린 값.
