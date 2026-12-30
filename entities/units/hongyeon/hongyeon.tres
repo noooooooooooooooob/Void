@@ -6,6 +6,7 @@
 [ext_resource type="SpriteFrames" uid="uid://dst3h74a34jsb" path="res://entities/units/hongyeon/hongyeon_emission_frames.tres" id="2_dat57"]
 [ext_resource type="Resource" uid="uid://bcro5bq723igu" path="res://cards/data/common/타격.tres" id="3_4xdjw"]
 [ext_resource type="Script" uid="uid://kisxlddil2ft" path="res://Scripts/cards/card_pose.gd" id="4_3l1sn"]
+[ext_resource type="Texture2D" uid="uid://c0mgt8vhxaoij" path="res://Art/characters/hongyeon/hongyeon_bust.png" id="4_gqnbm"]
 [ext_resource type="Resource" uid="uid://hgxecy5umc0r" path="res://cards/data/common/방어.tres" id="4_wsoff"]
 [ext_resource type="Resource" uid="uid://vjp3d22oqhak" path="res://cards/data/홍연/할퀴기.tres" id="6_5n5g0"]
 [ext_resource type="Resource" uid="uid://drerr65kixt0m" path="res://cards/data/홍연/덮치기.tres" id="7_cf473"]
@@ -65,6 +66,7 @@ intro_loc = Dictionary[String, String]({
 })
 photo = ExtResource("28_ojxnv")
 photo_small = ExtResource("29_gqnbm")
+bust = ExtResource("4_gqnbm")
 battle_frames = ExtResource("1_b6ncs")
 battle_scale = 10.0
 battle_pixel_art = true

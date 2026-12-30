@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://b0bmdg5kmcbas" path="res://Scripts/ui/unit_ghost.gd" id="13_l2q53"]
 [ext_resource type="PackedScene" uid="uid://hnrjvqpehfxa" path="res://Scenes/ui/settings_panel/settings_panel.tscn" id="13_yl6x5"]
 [ext_resource type="Shader" uid="uid://btn3daj58g643" path="res://Scripts/ui/ink.gdshader" id="15_gro3q"]
+[ext_resource type="Texture2D" uid="uid://c0mgt8vhxaoij" path="res://Art/characters/hongyeon/hongyeon_bust.png" id="15_tfsj1"]
 [ext_resource type="Script" uid="uid://c7yl5wm6oiqm3" path="res://Scripts/ui/battle_ink.gd" id="16_tfsj1"]
 [ext_resource type="Script" uid="uid://ctsak36qo1tu5" path="res://Scripts/ui/aim_notes.gd" id="17_0j4tu"]
 [ext_resource type="PackedScene" uid="uid://c0n8fkm11u3ea" path="res://Scenes/ui/battle_screen/field_icon.tscn" id="18_a8igu"]
@@ -82,6 +83,50 @@ shader_parameter/small = 9.0
 shader_parameter/grain = 3.6
 shader_parameter/soft = 12.0
 shader_parameter/seed = null
+
+[sub_resource type="Animation" id="Animation_0j4tu"]
+length = 0.24
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Bust:offset_left")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.24),
+"transitions": PackedFloat32Array(0.35, 0.35),
+"update": 0,
+"values": [-69.0, -9.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Bust:offset_right")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.24),
+"transitions": PackedFloat32Array(0.35, 0.35),
+"update": 0,
+"values": [321.0, 381.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Bust:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a8igu"]
+_data = {
+&"come": SubResource("Animation_0j4tu")
+}
 
 [node name="BattleScreen" type="Control" unique_id=1934429999]
 texture_filter = 1
@@ -204,6 +249,22 @@ unique_name_in_owner = true
 [node name="UiLayer" type="CanvasLayer" parent="." unique_id=241261196]
 layer = 2
 follow_viewport_enabled = true
+
+[node name="Bust" type="TextureRect" parent="UiLayer" unique_id=1683372027]
+unique_name_in_owner = true
+editor_description = "예시 그림: 실행하면 스크립트가 지금 차례인 사람으로 바꾼다"
+visible = false
+texture_filter = 4
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -9.0
+offset_top = -390.0
+offset_right = 381.0
+mouse_filter = 2
+texture = ExtResource("15_tfsj1")
+expand_mode = 1
+stretch_mode = 4
 
 [node name="InkFrame" type="ColorRect" parent="UiLayer" unique_id=765901350]
 unique_name_in_owner = true
@@ -523,6 +584,10 @@ theme_override_colors/font_color = Color(1, 0.47843137, 0.41960785, 1)
 text = "SP가 모자랍니다"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="BustMove" type="AnimationPlayer" parent="UiLayer" unique_id=1514802298]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_a8igu")
 
 [node name="FrontLayer" type="CanvasLayer" parent="." unique_id=1689466342]
 layer = 3

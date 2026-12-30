@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://ch8yf8t555qjj"]
 
+[ext_resource type="Texture2D" uid="uid://cnv1oklhrntph" path="res://Art/characters/edmund/edmund_bust.png" id="1_kd3la"]
 [ext_resource type="Script" uid="uid://kisxlddil2ft" path="res://Scripts/cards/card_pose.gd" id="1_ou57m"]
 [ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="2_kd3la"]
 [ext_resource type="Script" uid="uid://c8h6cb4oavceo" path="res://Scripts/statuses/equipment_data.gd" id="3_l8ll4"]
@@ -20,3 +21,4 @@ intro_loc = Dictionary[String, String]({
 })
 photo = ExtResource("6_yx662")
 photo_small = ExtResource("7_s5fdj")
+bust = ExtResource("1_kd3la")

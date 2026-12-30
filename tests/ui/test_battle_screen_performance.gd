@@ -291,7 +291,8 @@ func test_hitstop_pauses_performance_and_target():
 	var perf := _queue(s).current_performance()
 	assert_eq(perf.get_node("%AnimationPlayer").speed_scale, 0.0)
 	assert_eq(foe_sprite.speed_scale, 0.0)
-	await wait_seconds(0.2)
+	# 멈춤(0.1초)이 끝난 뒤, 연출이 끝나 지워지기 전
+	await wait_seconds(0.14)
 	assert_eq(perf.get_node("%AnimationPlayer").speed_scale, 1.0)
 	assert_eq(foe_sprite.speed_scale, 1.0)
 

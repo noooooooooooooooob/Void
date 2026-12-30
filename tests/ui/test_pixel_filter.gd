@@ -90,7 +90,7 @@ var SCENES: Array[PackedScene] = [
 ## 아직 옛 모습이라 나중 작업에서 바꿀 부분 (그 노드와 아래는 보지 않는다)
 const OLD_PARTS := ["Log"]
 ## 도트가 아닌 일러스트라 부드럽게 그리는 그림
-const ILLUSTRATIONS := ["PortraitArt"]
+const ILLUSTRATIONS := ["PortraitArt", "Bust"]
 
 
 func test_text_and_pictures_are_drawn_pixel_by_pixel():

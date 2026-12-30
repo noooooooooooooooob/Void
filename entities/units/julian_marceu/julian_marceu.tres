@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://bruw0vyfwbuk6"]
 
 [ext_resource type="Script" uid="uid://kisxlddil2ft" path="res://Scripts/cards/card_pose.gd" id="1_a06ll"]
+[ext_resource type="Texture2D" uid="uid://bbcu1invsdrhf" path="res://Art/characters/julian_marceu/julian_marceu_bust.png" id="1_ex7l6"]
 [ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="2_ex7l6"]
 [ext_resource type="Script" uid="uid://c8h6cb4oavceo" path="res://Scripts/statuses/equipment_data.gd" id="3_lvje5"]
 [ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="4_mqbpx"]
@@ -20,3 +21,4 @@ intro_loc = Dictionary[String, String]({
 })
 photo = ExtResource("6_rrvy4")
 photo_small = ExtResource("7_xwoq7")
+bust = ExtResource("1_ex7l6")

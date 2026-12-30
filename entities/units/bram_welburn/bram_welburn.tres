@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="1_e7lks"]
 [ext_resource type="Script" uid="uid://kisxlddil2ft" path="res://Scripts/cards/card_pose.gd" id="2_1o3yg"]
 [ext_resource type="Resource" uid="uid://71r6u07dt4h3" path="res://cards/data/브람/돌주먹.tres" id="2_08hrn"]
+[ext_resource type="Texture2D" uid="uid://cjlfpa3jv1s2o" path="res://Art/characters/bram_welburn/bram_welburn_bust.png" id="2_tyvnk"]
 [ext_resource type="Resource" uid="uid://mrwjdmvvqq4k" path="res://cards/data/브람/바위 팔 막기.tres" id="3_bbsqc"]
 [ext_resource type="Resource" uid="uid://djw5t4jfwvpnt" path="res://cards/data/브람/굳은살.tres" id="4_t7mrm"]
 [ext_resource type="Resource" uid="uid://dfcxlgclwkren" path="res://cards/data/브람/작업조.tres" id="5_y1gjr"]
@@ -49,6 +50,7 @@ intro_loc = Dictionary[String, String]({
 })
 photo = ExtResource("17_oq8gm")
 photo_small = ExtResource("18_tyvnk")
+bust = ExtResource("2_tyvnk")
 battle_frames = ExtResource("1_08hrn")
 battle_scale = 10.0
 battle_pixel_art = true

@@ -326,3 +326,34 @@ func test_first_expedition_hints_are_in_the_scene():
 	for p in ["%DangerHint", "%PatternHint"]:
 		assert_true(root.get_node("%FirstHints").is_ancestor_of(root.get_node(p)), p)
 	root.free()
+
+
+# --- 왼쪽 아래의 상반신 ---
+
+func test_bust_follows_the_active_ally():
+	var a := _slot("가", 9, Vector2i(0, 0))
+	var b := _slot("나", 8, Vector2i(1, 0))
+	a.unit.bust = PlaceholderTexture2D.new()
+	b.unit.bust = PlaceholderTexture2D.new()
+	await _open([a, b], [_slot("적", 1, Vector2i(0, 0))])
+	var bust: TextureRect = s.get_node("%Bust")
+	assert_true(bust.visible)
+	assert_eq(bust.texture, a.unit.bust)
+	assert_eq(bust.mouse_filter, Control.MOUSE_FILTER_IGNORE, "뒤의 것을 누르는 데 걸리지 않는다")
+	assert_lt(bust.get_index(), s.get_node("%InkFrame").get_index(), "아래쪽이 먹에 잠긴다")
+	s.session.end_player_turn()
+	s.refresh()
+	await wait_process_frames(2)
+	assert_eq(bust.texture, b.unit.bust)
+
+
+func test_no_bust_without_a_picture_or_on_the_enemy_turn():
+	var a := _slot("가", 9, Vector2i(0, 0))
+	await _open([a], [_slot("적", 1, Vector2i(0, 0))])
+	var bust: TextureRect = s.get_node("%Bust")
+	assert_false(bust.visible, "그림이 없는 사람")
+	a.unit.bust = PlaceholderTexture2D.new()
+	s.refresh()
+	assert_true(bust.visible)
+	s.get_node("UiLayer/BottomLeft").hide()
+	assert_false(bust.visible, "적 차례")

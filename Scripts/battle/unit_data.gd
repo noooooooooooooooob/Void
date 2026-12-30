@@ -17,6 +17,8 @@ extends Resource
 @export var photo: Texture2D
 ## 사진 벽의 작은 사진 (48×48 도트)
 @export var photo_small: Texture2D
+## 전투에서 자기 차례에 왼쪽 아래에 뜨는 상반신 (780×780, 배경 없음). `Art_src/ui/make_people.py` 가 만든다. 비우면 안 뜬다
+@export var bust: Texture2D
 
 @export_group("전투 그림")
 ## 전투 타일 위에서 쓰는 애니메이션 묶음 (SpriteFrames).
