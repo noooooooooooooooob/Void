@@ -2,43 +2,80 @@
 
 [ext_resource type="Theme" uid="uid://bg60h8oud1q" path="res://Scenes/ui/office_theme.tres" id="1_nnimy"]
 [ext_resource type="Script" uid="uid://bcxx2tgl5obbd" path="res://Scripts/ui/office_screen.gd" id="1_r4vve"]
+[ext_resource type="Texture2D" uid="uid://fgn7iquavndi" path="res://Art/ui/ink/icons/gear.png" id="3_d33an"]
 [ext_resource type="PackedScene" uid="uid://hdafmwwkxdgd" path="res://Scenes/ui/office_screen/office_room.tscn" id="3_mraar"]
-[ext_resource type="Script" uid="uid://cqd2sempb66eu" path="res://Scripts/ui/notice_label.gd" id="3_xc16o"]
+[ext_resource type="Texture2D" uid="uid://gjg43a11chwe" path="res://Art/ui/ink/paper/strip_sheet.png" id="4_okekv"]
 [ext_resource type="PackedScene" uid="uid://b4yy0v4jchs0b" path="res://Scenes/ui/office_screen/office_panel.tscn" id="5_4hiev"]
 [ext_resource type="PackedScene" uid="uid://d2xagdew48uhn" path="res://Scenes/ui/office_screen/requests_board.tscn" id="5_q3eep"]
-[ext_resource type="FontFile" uid="uid://c4325xmxdye0y" path="res://Art/fonts/ibm_plex_mono/ibm_plex_mono_semibold.ttf" id="6_mpcxj"]
-[ext_resource type="FontVariation" uid="uid://csicnbyuchdyq" path="res://Art/fonts/cormorant_garamond/cormorant_garamond_semibold_italic.tres" id="7_h6aq4"]
 [ext_resource type="PackedScene" uid="uid://3infvfg4a5l6" path="res://Scenes/ui/office_screen/void_map.tscn" id="7_ldpts"]
 [ext_resource type="PackedScene" uid="uid://cw5i1ejrw2l0e" path="res://Scenes/ui/office_screen/story_list.tscn" id="8_ggube"]
-[ext_resource type="Texture2D" uid="uid://cupijw6mpvqpn" path="res://Art/ui/office/funds_plate.svg" id="8_ndi68"]
-[ext_resource type="Texture2D" uid="uid://b86fgsd2k1mqk" path="res://Art/ui/office/funds_diamond.svg" id="9_fm2cq"]
-[ext_resource type="FontFile" uid="uid://cc8dsa111yanu" path="res://Art/fonts/gowun_batang/gowun_batang_bold.ttf" id="9_nnimy"]
-[ext_resource type="FontFile" uid="uid://b5j2oe1q1rfql" path="res://Art/fonts/ibm_plex_mono/ibm_plex_mono_medium.ttf" id="10_d33an"]
-[ext_resource type="Script" uid="uid://bxpo4vwv0uuj6" path="res://Scripts/ui/ko_only_label.gd" id="11_ojh3c"]
-[ext_resource type="Texture2D" uid="uid://bxod6sjo3lx3c" path="res://Art/ui/office/settings_button.svg" id="11_okekv"]
-[ext_resource type="FontFile" uid="uid://c13si8xashwfm" path="res://Art/fonts/noto_sans_kr/noto_sans_kr_medium.otf" id="12_6l8h4"]
+[ext_resource type="PackedScene" uid="uid://beb67ocipats8" path="res://Scenes/ui/toast/toast.tscn" id="10_6l8h4"]
 [ext_resource type="PackedScene" uid="uid://hnrjvqpehfxa" path="res://Scenes/ui/settings_panel/settings_panel.tscn" id="18_mraar"]
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d33an"]
+content_margin_left = 27.0
+content_margin_top = 15.0
+content_margin_right = 33.0
+content_margin_bottom = 21.0
+texture = ExtResource("4_okekv")
+texture_margin_left = 60.0
+texture_margin_right = 60.0
+axis_stretch_horizontal = 1
+
+[sub_resource type="Animation" id="Animation_okekv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hint:visible")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_6l8h4"]
+length = 9.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hint:visible")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r4vve"]
+_data = {
+&"RESET": SubResource("Animation_okekv"),
+&"show": SubResource("Animation_6l8h4")
+}
+
 [node name="OfficeScreen" type="Control" unique_id=607673499]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_nnimy")
 script = ExtResource("1_r4vve")
 
-[node name="Room" parent="." unique_id=788409446 instance=ExtResource("3_mraar")]
+[node name="Room" parent="." unique_id=2105916923 instance=ExtResource("3_mraar")]
 unique_name_in_owner = true
-z_index = -100
 layout_mode = 1
 anchors_preset = 15
 
-[node name="Panels" type="Control" parent="." unique_id=130956704]
+[node name="Hud" type="Control" parent="." unique_id=1855863610]
 unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 8
+anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -47,290 +84,211 @@ offset_left = -960.0
 offset_top = -540.0
 offset_right = 960.0
 offset_bottom = 540.0
-grow_horizontal = 2
-grow_vertical = 2
 mouse_filter = 2
 
-[node name="Requests" parent="Panels" unique_id=2086747318 instance=ExtResource("5_4hiev")]
+[node name="Top" type="HBoxContainer" parent="Hud" unique_id=1661942296]
+layout_mode = 0
+offset_left = 1101.0
+offset_top = 9.0
+offset_right = 1902.0
+offset_bottom = 81.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="FundsPlate" type="PanelContainer" parent="Hud/Top" unique_id=236531556]
+custom_minimum_size = Vector2(0, 69)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"BoardPlate"
+
+[node name="FundsLabel" type="Label" parent="Hud/Top/FundsPlate" unique_id=31960848]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_colors/font_color = Color(0.043137256, 0.043137256, 0.05490196, 1)
+text = "자금 1,250"
+vertical_alignment = 1
+
+[node name="Low" type="MarginContainer" parent="Hud/Top" unique_id=2063371783]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_top = 12
+
+[node name="Tags" type="HBoxContainer" parent="Hud/Top/Low" unique_id=283748696]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="EndDayButton" type="Button" parent="Hud/Top/Low/Tags" unique_id=1600630399]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TagButton"
+text = "UI_OFFICE_END_DAY"
+
+[node name="SettingsButton" type="Button" parent="Hud/Top/Low/Tags" unique_id=630548604]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "UI_COMMON_SETTINGS"
+focus_mode = 0
+theme_type_variation = &"TagButton"
+icon = ExtResource("3_d33an")
+
+[node name="Bottom" type="HBoxContainer" parent="Hud" unique_id=1982039096]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 1002.0
+offset_right = 1500.0
+offset_bottom = 1056.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="FirstButton" type="Button" parent="Hud/Bottom" unique_id=1311301448]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"LampSmallButton"
+text = "UI_OFFICE_FIRST"
+
+[node name="StoryButton" type="Button" parent="Hud/Bottom" unique_id=775746415]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"SmallButton"
+text = "UI_OFFICE_STORY"
+
+[node name="Hint" type="PanelContainer" parent="Hud" unique_id=367795230]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 918.0
+offset_bottom = 987.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_d33an")
+
+[node name="Text" type="Label" parent="Hud/Hint" unique_id=470977733]
+layout_mode = 2
+theme_type_variation = &"PaperText"
+text = "UI_OFFICE_HINT"
+horizontal_alignment = 1
+
+[node name="HintPlayer" type="AnimationPlayer" parent="Hud" unique_id=757068973]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_r4vve")
+
+[node name="Panels" type="Control" parent="." unique_id=1746896143]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Requests" parent="Panels" unique_id=2101721919 instance=ExtResource("5_4hiev")]
+visible = false
 layout_mode = 1
-offset_left = 480.0
-offset_top = 96.0
-offset_right = 1880.0
-offset_bottom = 1040.0
+anchors_preset = 15
 title_key = "UI_OFFICE_MENU_REQUESTS"
-subtitle = "Requests"
-path_label = "BUREAU   /   REQUESTS"
 show_placeholder = false
 
 [node name="RequestsBoard" parent="Panels/Requests" unique_id=1985691114 instance=ExtResource("5_q3eep")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 48.0
-offset_top = 168.0
-offset_right = 1352.0
-offset_bottom = 904.0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -652.0
+offset_top = -368.0
+offset_right = 652.0
+offset_bottom = 368.0
+theme = ExtResource("1_nnimy")
 
-[node name="VoidMap" parent="Panels" unique_id=1502112603 instance=ExtResource("5_4hiev")]
+[node name="VoidMap" parent="Panels" unique_id=775622474 instance=ExtResource("5_4hiev")]
+visible = false
 layout_mode = 1
-offset_left = 480.0
-offset_top = 96.0
-offset_right = 1880.0
-offset_bottom = 1040.0
-number = 2
+anchors_preset = 15
 title_key = "UI_OFFICE_MENU_VOID_MAP"
-subtitle = "Void Map"
-path_label = "BUREAU   /   VOID MAP"
 show_placeholder = false
 
 [node name="VoidMapView" parent="Panels/VoidMap" unique_id=1479323189 instance=ExtResource("7_ldpts")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 48.0
-offset_top = 168.0
-offset_right = 1352.0
-offset_bottom = 904.0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -652.0
+offset_top = -368.0
+offset_right = 652.0
+offset_bottom = 368.0
 
-[node name="Personnel" parent="Panels" unique_id=1109078988 instance=ExtResource("5_4hiev")]
+[node name="Personnel" parent="Panels" unique_id=33100293 instance=ExtResource("5_4hiev")]
+visible = false
 layout_mode = 1
-offset_left = 480.0
-offset_top = 96.0
-offset_right = 1880.0
-offset_bottom = 1040.0
-number = 3
+anchors_preset = 15
 title_key = "UI_OFFICE_MENU_PERSONNEL"
-subtitle = "Personnel"
-path_label = "BUREAU   /   PERSONNEL"
 
-[node name="Promotion" parent="Panels" unique_id=96298419 instance=ExtResource("5_4hiev")]
+[node name="Promotion" parent="Panels" unique_id=1139173147 instance=ExtResource("5_4hiev")]
+visible = false
 layout_mode = 1
-offset_left = 480.0
-offset_top = 96.0
-offset_right = 1880.0
-offset_bottom = 1040.0
-number = 4
+anchors_preset = 15
 title_key = "UI_OFFICE_MENU_PROMOTION"
-subtitle = "Promotion Hall"
-path_label = "BUREAU   /   PROMOTION"
 
-[node name="Spa" parent="Panels" unique_id=1024215093 instance=ExtResource("5_4hiev")]
+[node name="Spa" parent="Panels" unique_id=110606929 instance=ExtResource("5_4hiev")]
+visible = false
 layout_mode = 1
-offset_left = 480.0
-offset_top = 96.0
-offset_right = 1880.0
-offset_bottom = 1040.0
-number = 5
+anchors_preset = 15
 title_key = "UI_OFFICE_MENU_SPA"
-subtitle = "Spa"
-path_label = "BUREAU   /   SPA"
 
-[node name="Storage" parent="Panels" unique_id=1999564642 instance=ExtResource("5_4hiev")]
+[node name="Storage" parent="Panels" unique_id=352778340 instance=ExtResource("5_4hiev")]
+visible = false
 layout_mode = 1
-offset_left = 480.0
-offset_top = 96.0
-offset_right = 1880.0
-offset_bottom = 1040.0
-number = 6
+anchors_preset = 15
 title_key = "UI_OFFICE_MENU_STORAGE"
-subtitle = "Storage"
-path_label = "BUREAU   /   STORAGE"
 
-[node name="Journal" parent="Panels" unique_id=3283959 instance=ExtResource("5_4hiev")]
+[node name="Journal" parent="Panels" unique_id=697764401 instance=ExtResource("5_4hiev")]
+visible = false
 layout_mode = 1
-offset_left = 480.0
-offset_top = 96.0
-offset_right = 1880.0
-offset_bottom = 1040.0
-number = 7
+anchors_preset = 15
 title_key = "UI_OFFICE_MENU_JOURNAL"
-subtitle = "Journal"
-path_label = "BUREAU   /   JOURNAL"
 show_placeholder = false
 
 [node name="StoryList" parent="Panels/Journal" unique_id=340290682 instance=ExtResource("8_ggube")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 48.0
-offset_top = 168.0
-offset_right = 1352.0
-offset_bottom = 452.0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -652.0
+offset_top = -368.0
+offset_right = 652.0
+offset_bottom = -84.0
+theme = ExtResource("1_nnimy")
 
-[node name="EndDayButton" type="Button" parent="." unique_id=1035624560]
+[node name="Toast" parent="." unique_id=613964733 instance=ExtResource("10_6l8h4")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 0
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 48.0
-offset_top = -140.0
-offset_right = 404.0
-offset_bottom = -64.0
-focus_mode = 0
-theme_type_variation = &"PrimaryButton"
-
-[node name="Ko" type="Label" parent="EndDayButton" unique_id=1371926158]
-layout_mode = 0
-offset_left = 32.0
-offset_top = 8.0
-offset_right = 32.0
-offset_bottom = 8.0
-theme_override_colors/font_color = Color(0.8627451, 0.78431374, 0.6039216, 1)
-theme_override_fonts/font = ExtResource("9_nnimy")
-theme_override_font_sizes/font_size = 24
-text = "UI_OFFICE_END_DAY"
-
-[node name="En" type="Label" parent="EndDayButton" unique_id=1626300552]
-layout_mode = 0
-offset_left = 32.0
-offset_top = 44.0
-offset_right = 32.0
-offset_bottom = 44.0
-theme_override_colors/font_color = Color(0.8627451, 0.78431374, 0.6039216, 0.7019608)
-theme_override_fonts/font = ExtResource("7_h6aq4")
-theme_override_font_sizes/font_size = 15
-text = "End the Day"
-script = ExtResource("11_ojh3c")
-
-[node name="Arrow" type="Label" parent="EndDayButton" unique_id=114604722]
-layout_mode = 0
-offset_left = 300.0
-offset_top = 20.0
-offset_right = 300.0
-offset_bottom = 20.0
-theme_override_colors/font_color = Color(0.8627451, 0.78431374, 0.6039216, 1)
-theme_override_font_sizes/font_size = 26
-text = "→"
-
-[node name="Hud" type="Control" parent="." unique_id=1112978838]
-anchors_preset = 0
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -392.0
-offset_top = 24.0
-offset_right = -40.0
-offset_bottom = 80.0
-mouse_filter = 2
-
-[node name="FundsPlate" type="TextureRect" parent="Hud" unique_id=1697758493]
-layout_mode = 0
-mouse_filter = 2
-texture = ExtResource("8_ndi68")
-
-[node name="FundsDiamond" type="TextureRect" parent="Hud" unique_id=1084816157]
-layout_mode = 0
-offset_left = 19.0
-offset_top = 21.0
-offset_right = 19.0
-offset_bottom = 21.0
-mouse_filter = 2
-texture = ExtResource("9_fm2cq")
-
-[node name="FundsCaption" type="Label" parent="Hud" unique_id=1019884678]
-layout_mode = 0
-offset_left = 46.0
-offset_top = 6.0
-offset_right = 46.0
-offset_bottom = 6.0
-theme_type_variation = &"MonoLabel"
-theme_override_colors/font_color = Color(0.65882355, 0.5686275, 0.41568628, 1)
-theme_override_font_sizes/font_size = 10
-text = "UI_OFFICE_FUNDS"
-
-[node name="FundsRow" type="HBoxContainer" parent="Hud" unique_id=119195765]
-layout_mode = 0
-offset_left = 46.0
-offset_top = 20.0
-offset_right = 46.0
-offset_bottom = 20.0
-mouse_filter = 2
-theme_override_constants/separation = 6
-
-[node name="FundsLabel" type="Label" parent="Hud/FundsRow" unique_id=1242208883]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.8627451, 0.78431374, 0.6039216, 1)
-theme_override_fonts/font = ExtResource("6_mpcxj")
-theme_override_font_sizes/font_size = 22
-text = "0"
-
-[node name="Cr" type="Label" parent="Hud/FundsRow" unique_id=707199]
-layout_mode = 2
-size_flags_vertical = 8
-theme_override_colors/font_color = Color(0.6901961, 0.5411765, 0.2901961, 1)
-theme_override_fonts/font = ExtResource("7_h6aq4")
-theme_override_font_sizes/font_size = 16
-text = "cr."
-
-[node name="Plus" type="Label" parent="Hud" unique_id=1159022600]
-layout_mode = 0
-offset_left = 212.0
-offset_top = 12.0
-offset_right = 212.0
-offset_bottom = 12.0
-theme_override_colors/font_color = Color(0.65882355, 0.5686275, 0.41568628, 1)
-theme_override_fonts/font = ExtResource("10_d33an")
-theme_override_font_sizes/font_size = 22
-text = "+"
-
-[node name="SettingsButton" type="TextureButton" parent="Hud" unique_id=292509791]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 264.0
-offset_right = 352.0
-offset_bottom = 56.0
-focus_mode = 0
-texture_normal = ExtResource("11_okekv")
-
-[node name="Ko" type="Label" parent="Hud/SettingsButton" unique_id=1175185248]
-layout_mode = 0
-offset_top = 8.0
-offset_right = 88.0
-offset_bottom = 31.0
-theme_override_colors/font_color = Color(0.13725491, 0.101960786, 0.07058824, 1)
-theme_override_fonts/font = ExtResource("12_6l8h4")
-theme_override_font_sizes/font_size = 15
-text = "UI_COMMON_SETTINGS"
-horizontal_alignment = 1
-
-[node name="En" type="Label" parent="Hud/SettingsButton" unique_id=1154865510]
-layout_mode = 0
-offset_top = 32.0
-offset_right = 88.0
-offset_bottom = 55.0
-theme_type_variation = &"MonoLabel"
-theme_override_colors/font_color = Color(0.36862746, 0.2627451, 0.14901961, 1)
-theme_override_font_sizes/font_size = 9
-text = "SETTINGS"
-horizontal_alignment = 1
-script = ExtResource("11_ojh3c")
-
-[node name="EmptyHint" type="Label" parent="." unique_id=182654031]
-unique_name_in_owner = true
-layout_mode = 0
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -660.0
-offset_top = -80.0
-offset_right = -60.0
-offset_bottom = -57.0
-theme_override_colors/font_color = Color(0.8627451, 0.78431374, 0.6039216, 0.7019608)
-theme_override_font_sizes/font_size = 18
-text = "UI_OFFICE_EMPTY_HINT"
-horizontal_alignment = 2
-
-[node name="Notice" type="Label" parent="." unique_id=1362764189]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 460.0
-offset_top = 1000.0
-offset_right = 1460.0
-offset_bottom = 1024.0
-theme_type_variation = &"StatusText"
-horizontal_alignment = 1
-script = ExtResource("3_xc16o")
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = -438.0
+offset_bottom = -438.0
+grow_horizontal = 2
 
 [node name="SettingsPanel" parent="." unique_id=1102423267 instance=ExtResource("18_mraar")]
 unique_name_in_owner = true
 layout_mode = 1
+anchors_preset = 15
 grow_horizontal = 2
 grow_vertical = 2
+theme = null

@@ -71,14 +71,14 @@ def cut(d, x, y, w, h, c):
     box(d, x, y + 4, 1, h - 8, c)
 
 
-def tag(name, fill, edge, hole, hover=None, lift=0):
+def tag(name, fill, edge, hole, hover=None, lift=0, h=16):
     """종이 꼬리표: 왼쪽에 끈 구멍. 그림자까지 들어 있다"""
-    w, h = 24, 16
+    w = 24
     im = Image.new('RGBA', (w + 4, h + 5), (0, 0, 0, 0))
     sh = Image.new('RGBA', im.size, (0, 0, 0, 0))
     ds, d = ImageDraw.Draw(sh), ImageDraw.Draw(im)
     x, y = 1, 2 - lift
-    box(ds, x + 2, y + 3, w - 1, h - 1, (20, 10, 7, 115))
+    box(ds, x + 2, y + 3, w - 1, h - 1, (20, 10, 7, 187))  # 게임은 빛의 양으로 섞으므로 시안(.45)보다 진하게
     if hover:
         cut(d, x - 1, y - 1, w + 2, h + 2, hover)
     cut(d, x, y, w, h, fill)
@@ -201,6 +201,8 @@ def main():
     tag('tag_hover', '#dcc89a', '#a8916a', '#6b4a30', hover=WHITE, lift=1)
     tag('tag_lamp_hover', '#dcc89a', '#a8916a', '#6b4a30', hover=LAMP, lift=1)
     tag('tag_on', LAMP, LAMP3, LAMP3, lift=1)
+    tag('tag_near', LAMP, LAMP3, LAMP3, h=20)
+    tag('tag_near_hover', LAMP, LAMP3, LAMP3, hover=WHITE, h=20)
     panel('tip', INK, LINE)
     panel('tip_strong', INK, '#5b5f6b')
     frame('select', LAMP, INK)

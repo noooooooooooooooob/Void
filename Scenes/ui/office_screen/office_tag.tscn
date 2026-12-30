@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://ce7xcg8l7cck4"]
+
+[ext_resource type="Script" uid="uid://bqhkrqafk1f2k" path="res://Scripts/ui/office_tag.gd" id="1_w1mlc"]
+[ext_resource type="Texture2D" uid="uid://loh50f02kp6q" path="res://Art/ui/ink/icons/key_e.png" id="2_r2rxv"]
+
+[node name="OfficeTag" type="Button" unique_id=1465939429]
+texture_filter = 1
+focus_mode = 0
+theme_type_variation = &"TagButton"
+text = "UI_OFFICE_MENU_REQUESTS"
+script = ExtResource("1_w1mlc")
+key_icon = ExtResource("2_r2rxv")
+
+[node name="Badge" type="PanelContainer" parent="." unique_id=1123793187]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -18.0
+offset_top = -12.0
+offset_right = -18.0
+offset_bottom = -12.0
+mouse_filter = 2
+theme_type_variation = &"Badge"
+
+[node name="Count" type="Label" parent="Badge" unique_id=458984239]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+theme_type_variation = &"Strong"
+text = "7"
+horizontal_alignment = 1

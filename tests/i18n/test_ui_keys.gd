@@ -28,7 +28,7 @@ const DONE_FILES: Array[String] = [
 	"res://Scripts/requests/request_data.gd",
 	"res://Scripts/ui/stage_map.gd", "res://Scripts/ui/stage_node_view.gd", "res://Scripts/ui/shop_screen.gd",
 	"res://Scripts/ui/room_screen.gd", "res://Scripts/ui/card_gallery.gd", "res://Scripts/ui/card_view.gd",
-	"res://Scripts/ui/bag_panel.gd", "res://Scripts/ui/item_slot.gd", "res://Scripts/ui/notice_label.gd",
+	"res://Scripts/ui/bag_panel.gd", "res://Scripts/ui/item_slot.gd",
 	"res://Scripts/items/consumable_line.gd", "res://Scripts/stage/stage_run.gd", "res://Scripts/shop/shop_data.gd",
 	"res://Scripts/ui/battle_screen.gd", "res://Scripts/ui/unit_status_row.gd", "res://Scripts/ui/instinct_card.gd",
 	"res://Scripts/instincts/instinct_data.gd",

@@ -3,9 +3,9 @@ extends GutTest
 
 const THEME := preload("res://Scenes/ui/ink_theme.tres")
 const SIZES := [24, 30, 36, 45, 48, 54, 78, 102, 198]
-const LABELS := ["Small", "Strong", "Title45", "Title54", "Title78", "Title102", "Title198",
+const LABELS := ["Small", "PlateTitle", "Strong", "Title45", "Title54", "Title78", "Title102", "Title198",
 	"PaperSmall", "PaperText", "PaperStrong", "PaperTitle45", "PaperTitle54", "PaperTitle78", "Number", "PaperNumber"]
-const BUTTONS := ["LampButton", "SmallButton", "QuietButton", "SegButton", "TagButton", "TagLampButton", "ClearButton"]
+const BUTTONS := ["LampButton", "SmallButton", "QuietButton", "SegButton", "TagButton", "TagLampButton", "TagNearButton", "ClearButton"]
 const BARS := ["AllyHpBar", "EnemyHpBar", "StaminaBar"]
 
 
@@ -97,3 +97,20 @@ func test_old_themes_do_not_pick_up_new_values() -> void:
 	# 엔진 기본 테마에도 없던 둘은 옛 화면에서 쓰지 않는다
 	missing = missing.filter(func(m): return not m.ends_with("TooltipLabel/line_spacing") and not m.ends_with("Button/hover_pressed"))
 	assert_eq(missing, [])
+
+## 이름표는 높이가 16도트(48px), 바라볼 때는 20도트(60px)다. 글이 길어져도 높이는 그대로
+func test_tag_heights_are_whole_dots():
+	for q in [["TagButton", 48.0], ["TagLampButton", 48.0], ["TagNearButton", 60.0]]:
+		var b := Button.new()
+		b.theme = THEME
+		b.theme_type_variation = q[0]
+		b.text = "의뢰 게시판"
+		add_child_autofree(b)
+		assert_eq(b.get_combined_minimum_size().y, q[1], q[0])
+
+
+## 보드의 이름판과 새 의뢰 수 딱지는 PanelContainer 의 변형
+func test_board_parts():
+	for v in ["BoardPlate", "Badge"]:
+		assert_eq(THEME.get_type_variation_base(v), &"PanelContainer", v)
+		assert_true(THEME.has_stylebox("panel", v), v)

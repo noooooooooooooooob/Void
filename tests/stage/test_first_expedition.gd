@@ -47,13 +47,11 @@ func test_office_shows_city_and_outskirts_with_separate_pins():
 		var file := "outskirts" if req.outskirts else "decapolis"
 		assert_same(chart.atlas,load("res://Art/expedition/"+file+".png"))
 		assert_eq(chart.region,Rect2(140,0,360,360))
-		var found := false
-		for child in room.find_children("*","TextureRect",true,false):
-			var plate := child.texture as AtlasTexture
-			if plate and plate.atlas == chart.atlas and plate.region == chart.region:
-				found = true
-				assert_eq(child.size.x,child.size.y)
-		assert_true(found)
+		# 사무소 벽에도 두 도판이 나란히 걸려 있다 (도트에 맞게 줄인 그림이라 파일은 따로)
+		var wall: TextureRect = room.get_node("%WallOutskirts" if req.outskirts else "%WallCity")
+		assert_true(wall.is_visible_in_tree())
+		assert_eq(wall.size.x,wall.size.y)
+		assert_string_ends_with(wall.texture.resource_path,"wall_%s.png" % ("outskirts" if req.outskirts else "city"))
 	panel.show_area(false)
 	r.set_accepted(first,false)
 	r.set_accepted(first,true)

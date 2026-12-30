@@ -10,6 +10,8 @@ import sys
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# 종이와 핀의 그림자. 게임은 색을 빛의 양으로 섞어서 같은 투명도라도 옅어 보이므로 키울 때 진하게 바꾼다
+SHADOW = {107: 178, 115: 187}
 SRC, DST = os.path.join(HERE, '1x'), os.path.join(HERE, '..', '..', 'Art', 'ui', 'ink')
 
 
@@ -23,6 +25,8 @@ def main(only):
             if only and not any(rel.startswith(o) for o in only):
                 continue
             im = Image.open(os.path.join(SRC, rel)).convert('RGBA')
+            if rel.startswith(('paper/', 'board/')):
+                im.putalpha(im.getchannel('A').point([SHADOW.get(a, a) for a in range(256)]))
             out = os.path.join(DST, rel)
             os.makedirs(os.path.dirname(out), exist_ok=True)
             big = im.resize((im.width * 3, im.height * 3), Image.NEAREST)
