@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://c28kdgfyx5yo3"]
+
+[ext_resource type="Script" uid="uid://biwqfsaignxr1" path="res://Scripts/ui/upgrade_offer.gd" id="1_8dmek"]
+[ext_resource type="PackedScene" uid="uid://cctjoo3l04gvq" path="res://Scenes/ui/card_view/card_view.tscn" id="2_2gll0"]
+
+[sub_resource type="Animation" id="Animation_8dmek"]
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.33333334, 1),
+"update": 0,
+"values": [Vector2(0, 60), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2gll0"]
+_data = {
+&"appear": SubResource("Animation_8dmek")
+}
+
+[node name="UpgradeOffer" type="Button" unique_id=329846086]
+texture_filter = 1
+custom_minimum_size = Vector2(396, 492)
+offset_right = 396.0
+offset_bottom = 492.0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ClearButton"
+script = ExtResource("1_8dmek")
+
+[node name="Body" type="Control" parent="." unique_id=849354615]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Lift" type="Control" parent="Body" unique_id=541819378]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Card" parent="Body/Lift" unique_id=214984525 instance=ExtResource("2_2gll0")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 396.0
+offset_bottom = 492.0
+mouse_filter = 2
+full_width = 396.0
+full_picture = 186.0
+full_height = 492.0
+tips_on_hover = false
+tips_offset = Vector2(18, 0)
+
+[node name="Change" type="Label" parent="Body" unique_id=249377234]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 0
+offset_left = -21.0
+offset_top = 516.0
+offset_right = 417.0
+offset_bottom = 594.0
+theme_override_colors/font_color = Color(0.6039216, 0.627451, 0.67058825, 1)
+theme_override_constants/line_spacing = 9
+text = "피해 60% ▸ 50%
+출혈 3 ▸ 5"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Player" type="AnimationPlayer" parent="." unique_id=163714522]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_2gll0")

@@ -1,0 +1,167 @@
+[gd_scene format=3 uid="uid://bbsd6a3domuof"]
+
+[ext_resource type="Script" uid="uid://cgii0vv532sxs" path="res://Scripts/ui/upgrade_pick.gd" id="1_tqb1i"]
+[ext_resource type="PackedScene" uid="uid://cctjoo3l04gvq" path="res://Scenes/ui/card_view/card_view.tscn" id="2_ujcjy"]
+[ext_resource type="Texture2D" uid="uid://cq3fpf3jai63f" path="res://Art/ui/ink/marks/row_pointer.png" id="3_7b1vr"]
+[ext_resource type="PackedScene" uid="uid://c28kdgfyx5yo3" path="res://Scenes/ui/shop_screen/upgrade_offer.tscn" id="4_efx01"]
+[ext_resource type="PackedScene" uid="uid://3cswsh18yh6i" path="res://Scenes/ui/shop_screen/price_tag.tscn" id="5_bx7us"]
+
+[node name="UpgradePick" type="Control" unique_id=1638950928]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_tqb1i")
+
+[node name="Back" type="ColorRect" parent="." unique_id=347261516]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.043137256, 0.043137256, 0.05490196, 1)
+
+[node name="Content" type="Control" parent="." unique_id=896871119]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Content" unique_id=1224669339]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 0
+offset_left = 48.0
+offset_top = 14.0
+offset_right = 1608.0
+offset_bottom = 128.0
+theme_type_variation = &"Title78"
+text = "할퀴기 강화"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Other" type="Button" parent="Content" unique_id=49073626]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -192.0
+offset_top = 42.0
+offset_right = -30.0
+offset_bottom = 93.0
+grow_horizontal = 0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"QuietButton"
+text = "UI_SHOP_OTHER"
+
+[node name="Now" parent="Content" unique_id=214984525 instance=ExtResource("2_ujcjy")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 60.0
+offset_top = 252.0
+offset_right = 426.0
+offset_bottom = 744.0
+full_width = 366.0
+full_picture = 186.0
+full_height = 492.0
+
+[node name="NowText" type="Label" parent="Content" unique_id=489476675]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 60.0
+offset_top = 768.0
+offset_right = 426.0
+offset_bottom = 801.0
+theme_override_colors/font_color = Color(0.6039216, 0.627451, 0.67058825, 1)
+text = "UI_SHOP_NOW"
+horizontal_alignment = 1
+
+[node name="Arrow" type="TextureRect" parent="Content" unique_id=1867583816]
+modulate = Color(1, 0.7254902, 0.23529412, 1)
+layout_mode = 0
+offset_left = 480.0
+offset_top = 450.0
+offset_right = 513.0
+offset_bottom = 513.0
+mouse_filter = 2
+texture = ExtResource("3_7b1vr")
+expand_mode = 1
+flip_h = true
+
+[node name="Offers" type="Control" parent="Content" unique_id=1723404561]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Offer1" parent="Content/Offers" unique_id=329846086 instance=ExtResource("4_efx01")]
+layout_mode = 0
+offset_left = 564.0
+offset_top = 252.0
+offset_right = 960.0
+offset_bottom = 744.0
+
+[node name="Offer2" parent="Content/Offers" unique_id=1304668945 instance=ExtResource("4_efx01")]
+layout_mode = 0
+offset_left = 1002.0
+offset_top = 252.0
+offset_right = 1398.0
+offset_bottom = 744.0
+
+[node name="Offer3" parent="Content/Offers" unique_id=1024109557 instance=ExtResource("4_efx01")]
+layout_mode = 0
+offset_left = 1440.0
+offset_top = 252.0
+offset_right = 1836.0
+offset_bottom = 744.0
+
+[node name="Confirm" type="Button" parent="Content" unique_id=100068941]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 564.0
+offset_top = 924.0
+offset_right = 1398.0
+offset_bottom = 1032.0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"LampButton"
+theme_override_font_sizes/font_size = 78
+text = "UI_SHOP_UPGRADE_BTN"
+
+[node name="PriceBack" type="ColorRect" parent="Content/Confirm" unique_id=1817673751]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -117.0
+offset_top = -30.0
+offset_right = -15.0
+offset_bottom = 21.0
+mouse_filter = 2
+color = Color(0.043137256, 0.043137256, 0.05490196, 1)
+
+[node name="Price" parent="Content/Confirm/PriceBack" unique_id=1106875908 instance=ExtResource("5_bx7us")]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 6
+
+[node name="Stop" type="Button" parent="Content" unique_id=970744203]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1440.0
+offset_top = 924.0
+offset_right = 1836.0
+offset_bottom = 1032.0
+mouse_default_cursor_shape = 2
+text = "UI_SHOP_STOP"

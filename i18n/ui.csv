@@ -111,22 +111,31 @@ UI_STAGE_CRYSTAL_ON,결정 효과 줄,{name}: {effect},{name}: {effect}
 UI_STAGE_CRYSTAL_PURE,정화한 결정 줄,{name}: 정화함,{name}: purified
 UI_STAGE_MEMBER,파티원 체력 줄,{name}  {hp}/{max},{name}  {hp}/{max}
 UI_SHOP_TITLE,상점 화면 제목,상점,Shop
-UI_SHOP_SHARDS,상점 보유 공허 조각 (%d = 조각 수),공허 조각 %d,Void Shards %d
-UI_SHOP_CARDS,상점 카드 진열 제목,카드,Cards
-UI_SHOP_ITEMS,상점 아이템 진열 제목,소비 아이템,Consumables
-UI_SHOP_REMOVE,상점 카드 제거 버튼 (%d = 가격),카드 제거 (%d),Remove Card (%d)
-UI_SHOP_UPGRADE,상점 카드 강화 버튼 (%d = 가격),카드 강화 (%d),Upgrade Card (%d)
+UI_SHOP_REMOVE,상점 아래 칸: 덱에서 카드 한 장 없애기,카드 빼기,Remove card
+UI_SHOP_UPGRADE,상점 아래 칸: 카드 한 장 강화,카드 강화,Upgrade card
 UI_SHOP_LEAVE,상점 나가기 버튼,나가기,Leave
-UI_SHOP_PICK_REMOVE,제거할 카드 고르기 안내,제거할 카드를 고르세요,Choose a card to remove
-UI_SHOP_PICK_UPGRADE,강화할 카드 고르기 안내,강화할 카드를 고르세요,Choose a card to upgrade
-UI_SHOP_PICK_UPGRADE_TO,강화 결과 카드 고르기 안내 (씬 기본 글),강화 카드를 고르세요,Choose the upgrade
-UI_SHOP_PARTY,상점 덱 패널 파티원 줄 제목,파티원,Party
-UI_SHOP_BUY,상점 구매 버튼,구매,Buy
-UI_SHOP_BUY_PRICE,상점 아이템 구매 버튼 (%d = 가격),구매 %d,Buy %d
-UI_SHOP_SOLD,상점 팔린 칸 버튼,판매됨,Sold
-UI_SHOP_REMOVE_BTN,덱 패널 카드 제거 버튼,제거,Remove
-UI_SHOP_UPGRADE_BTN,덱 패널 카드 강화 버튼,강화,Upgrade
-UI_SHOP_SELECT,강화 후보 선택 버튼,선택,Select
+UI_SHOP_PICK_REMOVE,카드 빼기: 카드 고르기 제목,뺄 카드를 고르세요,Pick a card to remove
+UI_SHOP_PICK_UPGRADE,카드 강화: 카드 고르기 제목,강화할 카드를 고르세요,Pick a card to upgrade
+UI_SHOP_PICK_UPGRADE_TO,카드 강화: 후보를 고르기 전의 버튼,하나를 고르세요,Pick one
+UI_SHOP_BUY,상점: 펼친 카드 밑의 버튼,산다,Buy
+UI_SHOP_SOLD,상점: 팔린 자리,팔렸음,Sold
+UI_SHOP_UPGRADE_BTN,카드 강화: 정하는 버튼,강화,Upgrade
+UI_SHOP_SHORT,"상점: 조각이 모자랄 때 ""산다"" 대신",모자람,Short
+UI_SHOP_REMOVE_NOTE,카드 빼기 설명 쪽지,덱에서 카드 한 장을 없앤다,Remove one card from a deck
+UI_SHOP_UPGRADE_NOTE,카드 강화 설명 쪽지,카드 한 장을 세 갈래 중 하나로 바꾼다,Turn one card into one of up to three versions
+UI_SHOP_POOR,상점 알림: 조각 부족,공허 조각이 모자랍니다,Not enough void shards
+UI_SHOP_POOR_NOTE,상점 설명 쪽지의 끝 줄: 조각 부족,조각이 모자란다,Not enough shards
+UI_SHOP_BAG_FULL,상점 알림: 가방이 가득 참,가방이 가득 찼습니다,The bag is full
+UI_SHOP_BOUGHT,상점 알림: 카드를 삼 ({card} {name}),{card}을(를) {name} 덱에 넣었습니다,{card} added to {name}'s deck
+UI_SHOP_REMOVED,상점 알림: 카드를 뺌 ({card} {name}),{card}을(를) {name} 덱에서 뺐습니다,{card} removed from {name}'s deck
+UI_SHOP_UPGRADED,상점 알림: 강화함 ({old} {new}),{old}이(가) {new}이(가) 되었습니다,{old} became {new}
+UI_SHOP_NO_UPGRADE,상점 알림: 강화가 없는 카드,강화할 수 없는 카드입니다,This card can't be upgraded
+UI_SHOP_UPGRADE_TITLE,카드 강화 제목 (%s = 지금 카드),%s 강화,Upgrade %s
+UI_SHOP_NOW,카드 강화: 지금 카드 밑,지금,Now
+UI_SHOP_OTHER,카드 강화: 카드 고르기로,다른 카드,Another card
+UI_SHOP_STOP,카드 고르기·강화를 그만두고 상점으로,그만둔다,Never mind
+UI_SHOP_EMPTY_DECK,카드 고르기: 덱에 카드가 없음,덱이 비어 있다,The deck is empty
+UI_SHOP_BAG_HINT,상점 가방 아래 안내,버릴 것은 버리기 칸으로 끌어다 놓는다,Drag onto Discard to throw away
 UI_ROOM_REST_BODY,휴식 방 본문,모닥불을 피우고 숨을 돌린다.,You light a fire and catch your breath.
 UI_ROOM_CLEAR,의뢰를 보스까지 끝낸 화면의 큰 글자,정화했다,Purified
 UI_ROOM_ALL_HP,방에서 고를 것에 적는 모두의 HP 변화 ({change} = -6 또는 +30%),모두 {change},All {change}
@@ -423,3 +432,14 @@ UI_JOURNAL_HINT,일지의 이름판 옆 안내,지나온 장면을 골라 다시
 UI_JOURNAL_AGAIN,고른 장면의 딱지,다시 보기,Replay
 UI_JOURNAL_LOCKED,아직 겪지 않은 장면의 종이,아직 겪지 않은 장면,Still to come
 UI_JOURNAL_NOT_YET,아직 겪지 않은 장면을 눌렀을 때,아직 겪지 않은 장면입니다,That scene is still to come
+UI_CHANGE_LINE,강화하면 달라지는 것 한 줄,{what} {from} ▸ {to},{what} {from} ▸ {to}
+UI_CHANGE_DAMAGE,강화로 달라지는 것의 이름,피해,Damage
+UI_CHANGE_BLOCK,강화로 달라지는 것의 이름,방어도,Block
+UI_CHANGE_HEAL,강화로 달라지는 것의 이름,회복,Heal
+UI_CHANGE_LOSE_HP,강화로 달라지는 것의 이름,HP 소모,HP cost
+UI_CHANGE_GAIN_SP,강화로 달라지는 것의 이름,얻는 SP,SP gained
+UI_CHANGE_LEVEL,강화로 달라지는 것의 이름,본능 레벨,Instinct level
+UI_CHANGE_DRAW,강화로 달라지는 것의 이름,드로우,Draw
+UI_CHANGE_COST,강화로 달라지는 것의 이름 (드는 SP),SP,SP
+UI_CHANGE_CELLS,강화로 달라지는 것의 이름 (광역 칸 수),맞는 칸,Cells hit
+UI_CHANGE_TEXT,숫자는 같고 설명만 다를 때,설명이 달라진다,Different effect

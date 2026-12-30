@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://cqkiejadg1ch1"]
+
+[ext_resource type="Script" uid="uid://c0ua8i25sm3rt" path="res://Scripts/ui/shop_thing.gd" id="1_ickg0"]
+[ext_resource type="Texture2D" uid="uid://bvtsbg1v18r41" path="res://Art/ui/ink/things/scissors.png" id="2_a1qk5"]
+[ext_resource type="Material" uid="uid://c8xqjx1tib301" path="res://Scenes/ui/lamp_outline.tres" id="3_a7yqg"]
+[ext_resource type="PackedScene" uid="uid://3cswsh18yh6i" path="res://Scenes/ui/shop_screen/price_tag.tscn" id="4_hux07"]
+
+[node name="ShopThing" type="Button" unique_id=1329411587]
+texture_filter = 1
+custom_minimum_size = Vector2(240, 222)
+offset_right = 240.0
+offset_bottom = 222.0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ClearButton"
+script = ExtResource("1_ickg0")
+title_key = "UI_SHOP_REMOVE"
+note_key = "UI_SHOP_REMOVE_NOTE"
+picture = ExtResource("2_a1qk5")
+outline = ExtResource("3_a7yqg")
+
+[node name="Name" type="Label" parent="." unique_id=1868175950]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -27.0
+offset_top = 18.0
+offset_right = 267.0
+offset_bottom = 51.0
+theme_override_colors/font_color = Color(1, 0.9137255, 0.8117647, 1)
+theme_override_colors/font_outline_color = Color(0.043137256, 0.043137256, 0.05490196, 1)
+theme_override_constants/outline_size = 9
+text = "UI_SHOP_REMOVE"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Picture" type="TextureRect" parent="." unique_id=1212356423]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 66.0
+offset_top = 60.0
+offset_right = 174.0
+offset_bottom = 156.0
+mouse_filter = 2
+texture = ExtResource("2_a1qk5")
+stretch_mode = 3
+
+[node name="Sold" type="Label" parent="." unique_id=1175026618]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_top = 93.0
+offset_right = 240.0
+offset_bottom = 126.0
+theme_override_colors/font_color = Color(1, 0.9137255, 0.8117647, 1)
+theme_override_colors/font_outline_color = Color(0.043137256, 0.043137256, 0.05490196, 1)
+theme_override_constants/outline_size = 9
+text = "UI_SHOP_SOLD"
+horizontal_alignment = 1
+
+[node name="Price" parent="." unique_id=1106875908 instance=ExtResource("4_hux07")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 174.0
+offset_right = 240.0
+offset_bottom = 216.0

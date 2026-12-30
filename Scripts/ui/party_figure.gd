@@ -11,6 +11,8 @@ extends Node2D
 		_refresh()
 ## 서 있는 동작을 몇 번째 장부터 시작할지 (여럿이 똑같이 숨 쉬지 않게)
 @export var first_frame := 0
+## 가리킬 때의 테두리 색 (light)
+@export var light_color := Color("ffb93c")
 
 ## 여기 선 사람 (없으면 빈자리)
 var unit: BattleUnit
@@ -25,6 +27,16 @@ func set_unit(u: BattleUnit) -> void:
 	unit = u
 	look = u.data
 	%Tag.set_hp(u.hp, u.get_stat(BattleTypes.Stat.HP))
+
+
+## 이 사람을 가리킨다: 둘레에 light_color 테두리 (상점에서 카드가 누구 덱에 들어가는지)
+func light(on: bool) -> void:
+	%Outline.show_color(light_color if on else Color.TRANSPARENT)
+
+
+## 테두리가 켜져 있는지
+func is_lit() -> bool:
+	return %Outline.visible
 
 
 func _refresh() -> void:

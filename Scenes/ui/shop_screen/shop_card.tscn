@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://voet6p3dqjsh"]
+
+[ext_resource type="Script" uid="uid://sxfyghr5ukcx" path="res://Scripts/ui/shop_card.gd" id="1_xqmbx"]
+[ext_resource type="PackedScene" uid="uid://cctjoo3l04gvq" path="res://Scenes/ui/card_view/card_view.tscn" id="2_2nxo6"]
+[ext_resource type="PackedScene" uid="uid://3cswsh18yh6i" path="res://Scenes/ui/shop_screen/price_tag.tscn" id="3_f3o5q"]
+
+[node name="ShopCard" type="Button" unique_id=337843948]
+texture_filter = 1
+custom_minimum_size = Vector2(210, 231)
+offset_right = 210.0
+offset_bottom = 231.0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ClearButton"
+script = ExtResource("1_xqmbx")
+
+[node name="Card" parent="." unique_id=214984525 instance=ExtResource("2_2nxo6")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 231)
+layout_mode = 0
+offset_right = 210.0
+offset_bottom = 231.0
+mouse_filter = 2
+compact = true
+compact_size = Vector2(210, 231)
+tips_on_hover = false
+
+[node name="Sold" type="ColorRect" parent="." unique_id=385268676]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 198.0
+offset_bottom = 234.0
+mouse_filter = 2
+color = Color(0.11764706, 0.07058824, 0.047058824, 0.7)
+
+[node name="Word" type="Label" parent="Sold" unique_id=859649044]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(1, 0.9137255, 0.8117647, 1)
+theme_override_colors/font_outline_color = Color(0.043137256, 0.043137256, 0.05490196, 1)
+theme_override_constants/outline_size = 9
+text = "UI_SHOP_SOLD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Price" parent="." unique_id=1106875908 instance=ExtResource("3_f3o5q")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 252.0
+offset_right = 210.0
+offset_bottom = 294.0
+
+[node name="Open" type="Control" parent="." unique_id=2047907760]
+unique_name_in_owner = true
+editor_description = "가리켰을 때 펼쳐지는 카드와 \"산다\""
+visible = false
+z_index = 1
+anchors_preset = 0
+offset_left = -48.0
+offset_top = -90.0
+offset_right = 258.0
+offset_bottom = 370.0
+mouse_filter = 2
+
+[node name="Big" parent="Open" unique_id=1691378698 instance=ExtResource("2_2nxo6")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 306.0
+offset_bottom = 368.0
+mouse_filter = 2
+full_width = 306.0
+selected = true
+tips_on_hover = false
+tips_offset = Vector2(18, 0)
+
+[node name="BuyPlate" type="Button" parent="Open" unique_id=215312555]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 380.0
+offset_right = 306.0
+offset_bottom = 458.0
+focus_mode = 0
+mouse_filter = 2
+theme_type_variation = &"LampButton"
+text = "UI_SHOP_BUY"
+alignment = 0
+
+[node name="PriceBack" type="ColorRect" parent="Open/BuyPlate" unique_id=417457637]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -108.0
+offset_top = -24.0
+offset_right = -12.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(0.043137256, 0.043137256, 0.05490196, 1)
+
+[node name="PlatePrice" parent="Open/BuyPlate/PriceBack" unique_id=1828116827 instance=ExtResource("3_f3o5q")]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 6

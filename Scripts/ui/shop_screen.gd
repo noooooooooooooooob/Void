@@ -1,262 +1,289 @@
 class_name ShopScreen
 extends Control
-## 상점 화면. shop_screen.tscn 의 스크립트. 의뢰 지도에서 상점 노드로 들어오면 열린다 (StageRun.scene_for).
-## 거래 규칙은 Shop(순수 로직)이 하고, 여기서는 진열·버튼을 그리고 누름을 Shop 에 넘기기만 한다.
+## 상점 (`Scenes/ui/shop_screen/shop_screen.tscn`). 의뢰 지도에서 상점 칸으로 들어오면 열린다 (StageRun.scene_for).
+## 거래 규칙은 Shop(순수 로직)이 하고, 여기서는 진열을 그리고 누름을 Shop 에 넘긴다.
 ## 규칙: docs/superpowers/specs/2026-11-17-shop-design.md
 ##
-## 화면 구성 (노드·배치는 shop_screen.tscn 에서 에디터로 고친다):
-##   - 위: 공허 조각 수 / 진열 카드 줄 / 진열 아이템 줄 / 카드 제거·카드 강화·나가기 버튼 / 가방
-##   - 덱 패널(%DeckPanel): 제거·강화할 카드를 고른다 (파티원 탭 + 의뢰 덱 카드)
-##   - 강화 패널(%UpgradePanel): 강화 후보(최대 3장) 중 하나를 고른다
-## 진열·덱 카드 한 칸은 shop_card_offer.tscn(카드 + 버튼), 진열 아이템 한 칸은 shop_item_offer.tscn(아이템 칸 + 버튼)을 복제한다.
+## - 위 칸: 카드 다섯 (ShopCard). 가리키면 펼쳐지고, 그 카드가 들어갈 덱의 주인에게 테두리가 생긴다
+## - 아래 칸: 소비 아이템 셋과 카드 빼기·카드 강화 (ShopThing)
+## - 맨 아래: 살아 있는 사람들 · 가방(끌어서 버리기) · 나가기
+## - 카드 빼기·강화는 DeckPick 에서 카드를 고르고, 강화는 UpgradePick 에서 전후를 견주어 정한다
+## 자리와 모양은 모두 씬에서 고친다. ESC = 열린 것 닫기 → 설정.
 
-## 진열·덱·강화 카드 한 칸의 틀 (CardView %Card + Button %Button)
-const CARD_OFFER := preload("res://Scenes/ui/shop_screen/shop_card_offer.tscn")
-## 진열 아이템 한 칸의 틀 (ItemSlot %Item + Button %Button)
-const ITEM_OFFER := preload("res://Scenes/ui/shop_screen/shop_item_offer.tscn")
-
-## 덱 패널을 연 목적
-enum Mode { NONE, REMOVE, UPGRADE }
+## 날아가는 것 하나의 틀
+const FLIGHT := preload("res://Scenes/ui/flight/flight.tscn")
 
 ## 가격·진열 개수 (보통 res://shop/shop_data.tres)
 @export var shop_data: ShopData
+## 의뢰 없이 바로 실행했을 때(F6) 가지고 시작하는 조각
+@export var test_shards := 200
+
+@export_group("날아가는 것")  # i18n-ignore 에디터 인스펙터 묶음 이름
+## 산 것이 주인·가방까지 날아가는 시간 (초)
+@export var fly_time := 0.26
+## 날아가는 카드의 크기: 떠날 때 / 닿을 때 (px)
+@export var card_size_from := Vector2(192, 210)
+@export var card_size_to := Vector2(27, 39)
+## 카드가 닿는 자리: 주인의 발밑에서 얼마나 위인지 (px)
+@export var card_above_feet := 84.0
 
 ## 이번 상점의 진열과 거래
 var shop: Shop
-## 덱 패널을 연 목적 (Mode)
-var mode: int = Mode.NONE
-## 덱 패널에서 보고 있는 파티원
-var viewing: BattleUnit = null
-## 강화 패널에 띄운 후보들
-var upgrade_choices: Array[CardData] = []
+## 게임의 카드 전부 (강화할 수 있는 카드인지 볼 때)
+var pool: Array[CardData] = []
 
-var _pool: Array[CardData] = []     # 게임의 카드 전부 (강화 가능 여부 판정용)
 var _pick_unit: BattleUnit = null   # 강화하려고 고른 카드의 주인
 var _pick_index := -1               # 강화하려고 고른 카드의 의뢰 덱 칸
+var _upgrading := false             # DeckPick 을 강화하려고 열었는지 (아니면 빼기)
+var _left := false                  # 나가기를 눌렀는지 (두 번 눌러도 한 번만)
 
-@onready var _shard_label: Label = %ShardLabel
-@onready var _card_row: HBoxContainer = %CardRow
-@onready var _item_row: HBoxContainer = %ItemRow
-@onready var _remove_button: Button = %RemoveButton
-@onready var _upgrade_button: Button = %UpgradeButton
-@onready var _leave_button: Button = %LeaveButton
-@onready var _bag: BagPanel = %BagPanel
-@onready var _deck_panel: Control = %DeckPanel
-@onready var _deck_title: Label = %DeckTitle
-@onready var _unit_tabs: HBoxContainer = %UnitTabs
-@onready var _unit_tab_template: Button = %UnitTabTemplate
-@onready var _deck_grid: GridContainer = %DeckGrid
-@onready var _deck_cancel: Button = %DeckCancel
-@onready var _upgrade_panel: Control = %UpgradePanel
-@onready var _upgrade_row: HBoxContainer = %UpgradeRow
-@onready var _upgrade_cancel: Button = %UpgradeCancel
+
+func _enter_tree() -> void:
+	# 의뢰 없이 바로 실행했을 때: 시험 의뢰로
+	if not StageRun.is_active():
+		StageRun.start_run()
+		StageRun.wallet.add(test_shards)
 
 
 func _ready() -> void:
-	# 1. 이번 상점: 살아 있는 파티원만 (HP 0 으로 빠진 파티원은 상점에서도 빠진다)
+	# 1. 이번 상점: 살아 있는 사람만 (HP 0 으로 빠진 사람은 상점에서도 빠진다)
 	if shop_data == null:
 		shop_data = ShopData.new()
-	_pool = CardPool.load_all()
+	pool = CardPool.load_all()
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
-	shop = Shop.new(shop_data, StageRun.living_party(), StageRun.wallet, StageRun.inventory,
-			_pool, StageRun.item_pool(), rng)
-	# 2. 버튼 연결
-	_remove_button.pressed.connect(open_remove)
-	_upgrade_button.pressed.connect(open_upgrade)
-	_leave_button.pressed.connect(leave)
-	_deck_cancel.pressed.connect(close_panels)
-	_upgrade_cancel.pressed.connect(close_panels)
-	_bag.discard_requested.connect(_on_discard)
-	_unit_tab_template.visible = false
-	close_panels()
+	shop = Shop.new(shop_data, StageRun.living_party(), StageRun.wallet, StageRun.inventory, pool, StageRun.item_pool(), rng)
+	# 2. 진열
+	var card_slots := %Cards.get_children()
+	for i in card_slots.size():
+		card_slots[i].visible = i < shop.cards.size()
+		if i < shop.cards.size():
+			card_slots[i].set_offer(shop.cards[i], shop.card_owners[i])
+			card_slots[i].pressed.connect(_buy_card.bind(i))
+			card_slots[i].looked.connect(_on_card_looked.bind(card_slots[i]))
+	var item_slots := %Items.get_children()
+	for i in item_slots.size():
+		item_slots[i].visible = i < shop.items.size()
+		if i < shop.items.size():
+			item_slots[i].set_item(shop.items[i])
+			item_slots[i].pressed.connect(_buy_item.bind(i))
+	for thing: ShopThing in item_slots + [%Remove, %Upgrade]:
+		thing.looked.connect(_on_thing_looked.bind(thing))
+	%Party.set_party(StageRun.living_party())
+	# 3. 버튼과 고르는 화면들
+	%Remove.pressed.connect(_open_deck.bind(false))
+	%Upgrade.pressed.connect(_open_deck.bind(true))
+	%LeaveButton.pressed.connect(leave)
+	%SettingsButton.pressed.connect(%SettingsPanel.open)
+	%BagPanel.discard_requested.connect(_on_discard)
+	%BagPanel.item_pressed.connect(%BagPanel.hold)
+	%BagPanel.item_released.connect(%BagPanel.hold.bind(-1).unbind(1))
+	%DeckPick.covered.connect(_on_covered)
+	%DeckPick.picked.connect(_on_deck_picked)
+	%DeckPick.refused.connect(_say.bind("UI_SHOP_NO_UPGRADE"))
+	%DeckPick.closed.connect(_back_to_shop)
+	%UpgradePick.confirmed.connect(_on_upgrade_confirmed)
+	%UpgradePick.other_requested.connect(_back_to_deck)
+	%UpgradePick.closed.connect(_back_to_shop)
+	%Tip.hide()
+	refresh()
+	%LeaveButton.grab_focus(true)
 
 
-## 화면 전체를 지금 상태로 다시 그린다 (조각 수, 진열, 버튼 가능 여부, 가방, 열린 패널)
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("ui_cancel"):
+		return
+	if %UpgradePick.visible:
+		_back_to_deck()
+	elif %DeckPick.visible:
+		%DeckPick.close()
+	else:
+		%SettingsPanel.open()
+	get_viewport().set_input_as_handled()
+
+
+## 조각 수, 살 수 있는지, 가방을 지금에 맞춘다
 func refresh() -> void:
-	var wallet := StageRun.wallet
-	_shard_label.text = tr("UI_SHOP_SHARDS") % wallet.shards
-	_draw_cards()
-	_draw_items()
-	_remove_button.text = tr("UI_SHOP_REMOVE") % shop_data.remove_price
-	_upgrade_button.text = tr("UI_SHOP_UPGRADE") % shop_data.upgrade_price
-	_remove_button.disabled = shop.party.is_empty() or not wallet.can_pay(shop_data.remove_price)
-	_upgrade_button.disabled = shop.party.is_empty() or not wallet.can_pay(shop_data.upgrade_price)
-	_bag.show_items(StageRun.inventory.items, true, -1)
-	if _deck_panel.visible:
-		_draw_deck()
+	var purse := StageRun.wallet
+	%ShardCount.text = str(purse.shards)
+	for c in cards():
+		c.set_price(shop_data.card_price, purse.can_pay(shop_data.card_price))
+	for i in items():
+		i.set_price(shop_data.item_price, purse.can_pay(shop_data.item_price))
+	%Remove.set_price(shop_data.remove_price, purse.can_pay(shop_data.remove_price))
+	%Upgrade.set_price(shop_data.upgrade_price, purse.can_pay(shop_data.upgrade_price))
+	%BagPanel.show_items(StageRun.inventory.items, true, -1)
 
 
-## 진열 카드 i 를 산다
-func click_buy_card(i: int) -> void:
-	shop.buy_card(i)
-	refresh()
+## 진열한 카드들 (팔린 자리 포함, 왼쪽부터)
+func cards() -> Array[ShopCard]:
+	var out: Array[ShopCard] = []
+	out.assign(%Cards.get_children().filter(func(c): return c.visible))
+	return out
 
 
-## 진열 아이템 i 를 산다
-func click_buy_item(i: int) -> void:
-	shop.buy_item(i)
-	refresh()
+## 진열한 아이템들 (팔린 자리 포함, 왼쪽부터)
+func items() -> Array[ShopThing]:
+	var out: Array[ShopThing] = []
+	out.assign(%Items.get_children().filter(func(i): return i.visible))
+	return out
 
 
-## 카드 제거: 덱 패널을 연다
-func open_remove() -> void:
-	_open_deck(Mode.REMOVE)
-
-
-## 카드 강화: 덱 패널을 연다
-func open_upgrade() -> void:
-	_open_deck(Mode.UPGRADE)
-
-
-## 덱 패널에서 볼 파티원을 바꾼다 (파티원 탭)
-func select_unit(unit: BattleUnit) -> void:
-	viewing = unit
-	_draw_deck()
-
-
-## 덱 패널에서 unit 의 의뢰 덱 deck_index 칸 카드를 골랐을 때.
-## 제거면 바로 빼고 닫는다. 강화면 후보를 뽑아 강화 패널을 연다.
-func pick_deck_card(unit: BattleUnit, deck_index: int) -> void:
-	if mode == Mode.REMOVE:
-		if shop.remove_card(unit, deck_index):
-			close_panels()
-	elif mode == Mode.UPGRADE:
-		upgrade_choices = shop.upgrade_choices(unit, deck_index)
-		if upgrade_choices.is_empty():
-			return
-		_pick_unit = unit
-		_pick_index = deck_index
-		_draw_upgrades()
-		_upgrade_panel.visible = true
-
-
-## 강화 패널에서 후보 하나를 골랐을 때: 그 카드로 바꾸고 패널을 닫는다
-func pick_upgrade(choice: CardData) -> void:
-	if shop.upgrade_card(_pick_unit, _pick_index, choice):
-		close_panels()
-
-
-## 덱·강화 패널을 닫고 다시 그린다
-func close_panels() -> void:
-	mode = Mode.NONE
-	upgrade_choices = []
-	_pick_unit = null
-	_pick_index = -1
-	_deck_panel.visible = false
-	_upgrade_panel.visible = false
-	refresh()
-
-
-## 나가기: 상점 노드를 클리어로 처리하고 지도로 (다시 들어올 수 없다)
+## 나가기: 이 칸을 끝내고 지도로 (다시 들어올 수 없다)
 func leave() -> void:
-	StageRun.complete_node()
+	if not _left:
+		_left = true
+		StageRun.complete_node()
 
 
-# --- 내부 ---
+# ---------------- 사기 ----------------
 
-## 덱 패널 열기 (첫 파티원부터)
-func _open_deck(m: int) -> void:
-	if shop.party.is_empty():
+func _buy_card(i: int) -> void:
+	var offer := cards()[i]
+	if offer.is_sold or not _can_pay(shop_data.card_price):
 		return
-	mode = m
-	viewing = shop.party[0]
-	_deck_title.text = tr("UI_SHOP_PICK_REMOVE") if m == Mode.REMOVE else tr("UI_SHOP_PICK_UPGRADE")
-	_deck_panel.visible = true
-	_upgrade_panel.visible = false
-	_draw_deck()
+	shop.buy_card(i)
+	offer.set_sold()
+	refresh()
+	_say_with("UI_SHOP_BOUGHT", offer.card, offer.owner_unit)
+	# 카드가 작아지며 주인에게 날아간다
+	for p: PartyFigure in %Party.people():
+		if p.unit == offer.owner_unit:
+			var f := _flight()
+			f.show_card(offer.card.category, card_size_from, card_size_to)
+			_send(f, offer, p.global_position - Vector2(0.0, card_above_feet))
 
 
-## 진열 카드 줄 그리기
-func _draw_cards() -> void:
-	_clear(_card_row)
-	for i in shop.cards.size():
-		var offer := CARD_OFFER.instantiate()
-		_card_row.add_child(offer)
-		var card := shop.cards[i]
-		var view: CardView = offer.get_node("%Card")
-		var button: Button = offer.get_node("%Button")
-		if card == null:
-			view.visible = false
-			button.text = tr("UI_SHOP_SOLD")
-			button.disabled = true
-			continue
-		view.set_card(card, shop.card_owners[i].data)
-		button.text = "%s · %d" % [shop.card_owners[i].data.loc_name(), shop_data.card_price]
-		button.disabled = not StageRun.wallet.can_pay(shop_data.card_price)
-		button.pressed.connect(click_buy_card.bind(i))
-
-
-## 진열 아이템 줄 그리기 (가방이 가득 차면 살 수 없음)
-func _draw_items() -> void:
-	_clear(_item_row)
-	for i in shop.items.size():
-		var offer := ITEM_OFFER.instantiate()
-		_item_row.add_child(offer)
-		var item := shop.items[i]
-		var slot: ItemSlot = offer.get_node("%Item")
-		var button: Button = offer.get_node("%Button")
-		slot.set_item(item)
-		if item == null:
-			button.text = tr("UI_SHOP_SOLD")
-			button.disabled = true
-			continue
-		button.text = tr("UI_SHOP_BUY_PRICE") % shop_data.item_price
-		button.disabled = StageRun.inventory.is_full() or not StageRun.wallet.can_pay(shop_data.item_price)
-		button.pressed.connect(click_buy_item.bind(i))
-
-
-## 덱 패널 그리기: 파티원 탭 + 보고 있는 파티원의 의뢰 덱
-func _draw_deck() -> void:
-	# 1. 파티원 탭 (탭 틀을 복제)
-	_clear(_unit_tabs, _unit_tab_template)
-	for u in shop.party:
-		var tab := _unit_tab_template.duplicate() as Button
-		tab.visible = true
-		tab.text = u.data.loc_name()
-		tab.button_pressed = u == viewing
-		tab.pressed.connect(select_unit.bind(u))
-		_unit_tabs.add_child(tab)
-	# 2. 의뢰 덱 카드 (강화 모드면 강화 후보가 없는 카드는 못 고름)
-	_clear(_deck_grid)
-	if viewing == null:
+func _buy_item(i: int) -> void:
+	var thing := items()[i]
+	if thing.is_sold or not _can_pay(shop_data.item_price):
 		return
-	for i in viewing.run_deck.size():
-		var card := viewing.run_deck[i]
-		var offer := CARD_OFFER.instantiate()
-		_deck_grid.add_child(offer)
-		(offer.get_node("%Card") as CardView).set_card(card, viewing.data)
-		var button: Button = offer.get_node("%Button")
-		if mode == Mode.REMOVE:
-			button.text = tr("UI_SHOP_REMOVE_BTN")
-		else:
-			button.text = tr("UI_SHOP_UPGRADE_BTN")
-			button.disabled = CardPool.upgrade_options(card, _pool).is_empty()
-		button.pressed.connect(pick_deck_card.bind(viewing, i))
+	if StageRun.inventory.is_full():
+		_say("UI_SHOP_BAG_FULL")
+		return
+	shop.buy_item(i)
+	thing.set_sold()
+	refresh()
+	# 그림이 가방의 새 칸으로 날아간다. 닿을 때까지 그 칸은 비어 보인다
+	if GameSettings.ink_motion:
+		var slot: ItemSlot = %BagPanel.slots()[StageRun.inventory.items.size() - 1]
+		slot.set_concealed(true)
+		var f := _flight()
+		f.show_item(thing.picture)
+		f.arrived.connect(slot.set_concealed.bind(false))
+		_send(f, thing, slot.get_global_rect().get_center())
 
 
-## 강화 패널 그리기: 후보 카드마다 "선택"
-func _draw_upgrades() -> void:
-	_clear(_upgrade_row)
-	for c in upgrade_choices:
-		var offer := CARD_OFFER.instantiate()
-		_upgrade_row.add_child(offer)
-		(offer.get_node("%Card") as CardView).set_card(c, viewing.data)
-		var button: Button = offer.get_node("%Button")
-		button.text = tr("UI_SHOP_SELECT")
-		button.pressed.connect(pick_upgrade.bind(c))
+# 조각이 모자라면 그렇다고 알린다
+func _can_pay(price: int) -> bool:
+	if StageRun.wallet.can_pay(price):
+		return true
+	_say("UI_SHOP_POOR")
+	return false
 
 
-## 가방의 버리기 칸에 아이템을 끌어다 놓았을 때: 버린다
+func _flight() -> Flight:
+	var f: Flight = FLIGHT.instantiate()
+	%Flights.add_child(f)
+	f.seconds = fly_time
+	f.rise = 90.0
+	return f
+
+
+func _send(f: Flight, from: Control, to: Vector2) -> void:
+	if GameSettings.ink_motion:
+		f.fly(from.get_global_rect().get_center(), to)
+	else:
+		f.queue_free()
+
+
+# ---------------- 가리키기 ----------------
+
+# 누구 덱에 들어가는 카드인지
+func _on_card_looked(on: bool, offer: ShopCard) -> void:
+	var party: PartyCrowd = get_node_or_null("%Party")  # null = 화면이 지워지는 중
+	if party:
+		for p in party.people():
+			p.light(on and not offer.is_sold and p.unit == offer.owner_unit)
+
+
+func _on_thing_looked(on: bool, thing: ShopThing) -> void:
+	var tip: InfoTip = get_node_or_null("%Tip")  # null = 화면이 지워지는 중
+	if tip == null:
+		return
+	tip.visible = on and not thing.is_sold
+	if tip.visible:
+		var poor: bool = thing.get_node("%Price").is_poor
+		tip.show_text(thing.title(), thing.note() + ("\n" + tr("UI_SHOP_POOR_NOTE") if poor else ""))
+		tip.place_above(thing.get_global_rect())
+
+
+# ---------------- 카드 빼기 · 카드 강화 ----------------
+
+func _open_deck(upgrading: bool) -> void:
+	if shop.party.is_empty() or not _can_pay(shop_data.upgrade_price if upgrading else shop_data.remove_price):
+		return
+	_upgrading = upgrading
+	%Tip.hide()
+	if upgrading:
+		%DeckPick.open("UI_SHOP_PICK_UPGRADE", shop.party, func(c): return not CardPool.upgrade_options(c, pool).is_empty())
+	else:
+		%DeckPick.open("UI_SHOP_PICK_REMOVE", shop.party, func(_c): return true)
+
+
+# 먹이 다 덮으면 뒤의 진열대를 숨긴다 (방향 글쇠가 뒤로 새지 않게)
+func _on_covered() -> void:
+	if %DeckPick.visible:
+		%Page.hide()
+
+
+func _on_deck_picked(unit: BattleUnit, index: int) -> void:
+	var card := unit.run_deck[index]
+	if not _upgrading:
+		if shop.remove_card(unit, index):
+			_back_to_shop()
+			_say_with("UI_SHOP_REMOVED", card, unit)
+		return
+	_pick_unit = unit
+	_pick_index = index
+	%DeckPick.hide()
+	%Page.hide()
+	%UpgradePick.open(card, unit, shop.upgrade_choices(unit, index), shop_data.upgrade_price)
+
+
+func _on_upgrade_confirmed(choice: CardData) -> void:
+	var was := _pick_unit.run_deck[_pick_index]
+	if shop.upgrade_card(_pick_unit, _pick_index, choice):
+		_back_to_shop()
+		%Toast.say(Loc.josa(tr("UI_SHOP_UPGRADED").format({"old": was.loc_name(), "new": choice.loc_name()})))
+
+
+func _back_to_deck() -> void:
+	%UpgradePick.hide()
+	%DeckPick.show()
+	%DeckPick.grab_first(not KeyFocus.in_use(self))
+
+
+func _back_to_shop() -> void:
+	var keys := KeyFocus.in_use(self)
+	%UpgradePick.hide()
+	%DeckPick.hide()
+	%Page.show()
+	refresh()
+	(%Upgrade if _upgrading else %Remove).grab_focus(not keys)
+
+
+# ---------------- 그 밖 ----------------
+
+# 가방의 버리기 칸에 놓음
 func _on_discard(index: int) -> void:
 	StageRun.inventory.remove_at(index)
 	refresh()
 
 
-## parent 의 자식을 모두 지운다 (keep 은 남김). 바로 빼서 개수가 즉시 맞게 한다
-func _clear(parent: Node, keep: Node = null) -> void:
-	for c in parent.get_children():
-		if c == keep:
-			continue
-		parent.remove_child(c)
-		c.queue_free()
+func _say(key: String) -> void:
+	%Toast.say(tr(key))
+
+
+func _say_with(key: String, card: CardData, of: BattleUnit) -> void:
+	%Toast.say(Loc.josa(tr(key).format({"card": card.loc_name(), "name": of.data.loc_name()})))

@@ -54,6 +54,11 @@ func set_selected(on: bool) -> void:
 	_refresh()
 
 
+## 칸의 그림을 잠깐 숨긴다 (새로 산 아이템이 날아오는 동안)
+func set_concealed(on: bool) -> void:
+	%Content.visible = not on
+
+
 ## 어둡게 표시 중인지
 func is_dimmed() -> bool:
 	return _dimmed

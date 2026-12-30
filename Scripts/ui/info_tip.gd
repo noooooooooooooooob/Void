@@ -16,6 +16,7 @@ const LINE := preload("res://Scenes/ui/info_tip/info_tip_line.tscn")
 var _placed := false
 var _at := Vector2.ZERO
 var _grow_left := false
+var _above := false
 
 
 func _ready() -> void:
@@ -58,6 +59,17 @@ func show_text(title: String, body: String, symbol: Texture2D = null, color := C
 
 ## 왼쪽 위(grow_left 면 오른쪽 위) 모서리를 at 에 둔다. 밖으로 나가면 안으로 밀어 넣는다
 func place(at: Vector2, grow_left := false) -> void:
+	_above = false
+	_place(at, grow_left)
+
+
+## 화면의 네모 around 바로 위에, 가운데를 맞춰 둔다 (상점의 물건). 밖으로 나가면 안으로 밀어 넣는다
+func place_above(around: Rect2) -> void:
+	_above = true
+	_place(Vector2(around.get_center().x, around.position.y), false)
+
+
+func _place(at: Vector2, grow_left: bool) -> void:
 	_placed = true
 	_at = at
 	_grow_left = grow_left
@@ -70,7 +82,7 @@ func _fit() -> void:
 	if not _placed:
 		return
 	var box := area if area.has_area() else Rect2(Vector2.ZERO, get_viewport_rect().size)
-	var p := _at - Vector2(size.x if _grow_left else 0.0, 0.0)
+	var p := _at - (Vector2(size.x * 0.5, size.y) if _above else Vector2(size.x if _grow_left else 0.0, 0.0))
 	position = p.clamp(box.position, (box.end - size).max(box.position)).round()
 
 

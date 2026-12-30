@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bwp3e8crbnog0"]
+
+[ext_resource type="Script" uid="uid://cpyo3av01r8fh" path="res://Scripts/ui/deck_pick_card.gd" id="1_sray8"]
+[ext_resource type="PackedScene" uid="uid://ch83y450ws44w" path="res://Scenes/ui/office_screen/deck_card.tscn" id="2_s6hsr"]
+
+[node name="DeckPickCard" type="Button" unique_id=1330190112]
+texture_filter = 1
+custom_minimum_size = Vector2(210, 225)
+offset_right = 210.0
+offset_bottom = 225.0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ClearButton"
+script = ExtResource("1_sray8")
+
+[node name="Deck" parent="." unique_id=1017444047 instance=ExtResource("2_s6hsr")]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+pin = null

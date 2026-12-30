@@ -25,7 +25,7 @@ func _ready() -> void:
 func _gui_input(event: InputEvent) -> void:
 	for q: Array in [[&"ui_left", -1], [&"ui_right", 1]]:
 		if event.is_action_pressed(q[0], true):
-			_pick(clampi(selected + q[1], 0, get_child_count() - 1))
+			_pick(clampi(selected + q[1], 0, _shown() - 1))
 			accept_event()
 
 
@@ -34,6 +34,11 @@ func _pick(index: int) -> void:
 	selected = index  # 켜진 버튼을 다시 눌러도 꺼지지 않게 모양을 늘 다시 맞춘다
 	if changed:
 		picked.emit(index)
+
+
+# 보이는 버튼 수 (남는 버튼은 뒤에서부터 숨겨 둔다)
+func _shown() -> int:
+	return get_children().filter(func(b): return b.visible).size()
 
 
 func _refresh() -> void:
