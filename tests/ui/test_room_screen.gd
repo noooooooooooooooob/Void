@@ -227,3 +227,30 @@ func test_opens_without_a_run():
 	assert_true(StageRun.is_active())
 	assert_eq(StageRun.progress.entering.kind, K.LOOT)
 	assert_eq(r.choices().size(), 1)
+
+
+# --- 진짜 마우스 ---
+
+# 위에 겹친 것(먹·글 칸)이 고를 것의 누름을 삼키지 않는지
+func test_real_mouse_reaches_the_choices():
+	StageRun.progress.entering = _node(K.EVENT)
+	var view := SubViewport.new()
+	view.size = Vector2i(1920, 1080)
+	add_child_autofree(view)
+	var r: RoomScreen = HOUSE.instantiate()
+	view.add_child(r)
+	await wait_physics_frames(2)
+	var at := r.choices()[1].get_global_rect().get_center()
+	var lamp := StageRun.progress.lamp
+	var move := InputEventMouseMotion.new()
+	move.position = at
+	move.global_position = at
+	view.push_input(move, true)
+	for down in [true, false]:
+		var e := InputEventMouseButton.new()
+		e.button_index = MOUSE_BUTTON_LEFT
+		e.pressed = down
+		e.position = at
+		e.global_position = at
+		view.push_input(e, true)
+	assert_eq(StageRun.progress.lamp, lamp + _data.event_lamp)

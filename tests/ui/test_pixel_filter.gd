@@ -65,6 +65,13 @@ var SCENES: Array[PackedScene] = [
 	preload("res://Scenes/ui/stamp/stamp_round.tscn"),
 	preload("res://Scenes/ui/stamp/stamp_grade.tscn"),
 	preload("res://Scenes/ui/photo_print/photo_print.tscn"),
+	preload("res://Scenes/ui/room_screen/house_room.tscn"),
+	preload("res://Scenes/ui/room_screen/loot_room.tscn"),
+	preload("res://Scenes/ui/room_screen/rest_room.tscn"),
+	preload("res://Scenes/ui/room_screen/clear_screen.tscn"),
+	preload("res://Scenes/ui/room_screen/room_choice.tscn"),
+	preload("res://Scenes/ui/party_crowd/party_crowd.tscn"),
+	preload("res://Scenes/ui/party_crowd/party_figure.tscn"),
 	preload("res://Scenes/ui/weather_row/weather_row.tscn"),
 ]
 ## 아직 옛 모습이라 나중 작업에서 바꿀 부분 (그 노드와 아래는 보지 않는다)

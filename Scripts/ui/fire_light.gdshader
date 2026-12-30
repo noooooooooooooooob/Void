@@ -30,6 +30,8 @@ uniform float seed = 14.0;
 group_uniforms colors; // 낮 풍경에 곱하는 색
 /** 불빛 */
 uniform vec3 warm = vec3(1.12, 0.82, 0.52);
+/** 불빛에 더하는 색 (바닥이 거의 검은 곳에서도 불 둘레가 보이게) */
+uniform vec3 warm_add = vec3(0.11, 0.055, 0.012);
 /** 밤 */
 uniform vec3 night = vec3(0.30, 0.34, 0.55);
 /** 밤에 더하는 색 (가장 어두운 곳도 푸르게) */
@@ -76,7 +78,7 @@ void fragment() {
 	near += sway * hash(vec2(beat, 3.0), 8.0) * ink_motion;
 	// 2. 낮 풍경을 불빛과 밤으로
 	vec3 day = min(seen(texture(behind, SCREEN_UV).rgb), vec3(1.0));
-	vec3 lit = day * warm;
+	vec3 lit = day * warm + warm_add;
 	vec3 dark = day * night + night_add;
 	vec3 c = near > bright_from ? lit : near > dim_from ? lit * 0.72 + dark * 0.2 : lit * 0.3 + dark * 0.75;
 	COLOR = vec4(light_of(c), COLOR.a);
