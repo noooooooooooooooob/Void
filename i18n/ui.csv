@@ -182,6 +182,11 @@ UI_BATTLE_TURN_ENEMY,적 차례에 왼쪽 아래와 차례 종료 버튼,적 차
 UI_BATTLE_DECK,덱 장수 옆,덱,Deck
 UI_BATTLE_GRAVE,묘지 장수 옆,묘지,Grave
 UI_BATTLE_EXILE,제외 장수 옆,제외,Exile
+UI_PILE_TITLE,덱·묘지 보기 제목 ({name} = 사람),{name}의 카드,{name}'s cards
+UI_PILE_ORDER,덱 보기 안내,뽑을 순서와는 상관없이 놓였다,Not in draw order
+UI_PILE_CLOSE,덱·묘지 보기 닫기 버튼,닫기,Close
+UI_PILE_EMPTY_GRAVE,묘지에 카드가 없음,묘지가 비어 있다,The grave is empty
+UI_PILE_EMPTY_EXILE,제외한 카드가 없음,제외한 카드가 없다,No exiled cards
 UI_BATTLE_MOVE,이동 버튼 (%d = 남은 이동력),이동 %d,Move %d
 UI_BATTLE_END_TURN,차례 종료 버튼,차례 종료,End Turn
 UI_BAG_BUTTON,전투 가방 버튼 ({count} = 든 개수),가방 {count},Bag {count}

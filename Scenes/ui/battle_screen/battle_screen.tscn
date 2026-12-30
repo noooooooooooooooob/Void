@@ -36,6 +36,7 @@
 [ext_resource type="PackedScene" uid="uid://bb431gadmjr7" path="res://Scenes/ui/battle_screen/instinct_pick.tscn" id="33_gro3q"]
 [ext_resource type="PackedScene" uid="uid://gqw3t7wwufvf" path="res://Scenes/ui/battle_screen/enemy_card.tscn" id="33_l2q53"]
 [ext_resource type="PackedScene" uid="uid://beb67ocipats8" path="res://Scenes/ui/toast/toast.tscn" id="34_gr7h5"]
+[ext_resource type="PackedScene" uid="uid://pcu5877acnca" path="res://Scenes/ui/battle_screen/pile_view.tscn" id="34_tfsj1"]
 [ext_resource type="PackedScene" uid="uid://bxxtby7h4avw8" path="res://Scenes/ui/info_tip/info_tip.tscn" id="35_xrib5"]
 [ext_resource type="Script" uid="uid://dbujq00fgqfjk" path="res://Scripts/ui/battle_tips.gd" id="37_5a88a"]
 
@@ -627,6 +628,12 @@ visible = false
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="PileView" parent="OverlayLayer" unique_id=2111102732 instance=ExtResource("34_tfsj1")]
+unique_name_in_owner = true
+visible = false
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="IntentCard" parent="OverlayLayer" unique_id=544420323 instance=ExtResource("33_l2q53")]
 unique_name_in_owner = true
 visible = false
@@ -653,6 +660,8 @@ layer = 10
 [node name="SettingsPanel" parent="SettingsLayer" unique_id=1102423267 instance=ExtResource("13_yl6x5")]
 unique_name_in_owner = true
 anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2
 pause_game = true
 
 [node name="Tips" type="Node" parent="." unique_id=2082670627 node_paths=PackedStringArray("tip")]

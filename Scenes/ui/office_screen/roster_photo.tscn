@@ -47,6 +47,7 @@ offset_right = 174.0
 offset_bottom = 174.0
 mouse_filter = 2
 theme_type_variation = &"PhotoPaperSmall"
+illustration = true
 
 [node name="Words" type="HBoxContainer" parent="Body" unique_id=1360606284]
 unique_name_in_owner = true

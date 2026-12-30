@@ -12,6 +12,7 @@ var SCENES: Array[PackedScene] = [
 	preload("res://Scenes/ui/battle_screen/bag_panel.tscn"),
 	preload("res://Scenes/ui/battle_screen/sp_flames.tscn"),
 	preload("res://Scenes/ui/battle_screen/pile_button.tscn"),
+	preload("res://Scenes/ui/battle_screen/pile_view.tscn"),
 	preload("res://Scenes/ui/battle_screen/enemy_card.tscn"),
 	preload("res://Scenes/ui/battle_screen/enemy_chip.tscn"),
 	preload("res://Scenes/ui/info_tip/info_tip.tscn"),

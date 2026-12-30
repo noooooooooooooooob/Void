@@ -326,6 +326,9 @@ var _fx_rng := RandomNumberGenerator.new()  # 흔들림·음높이·아이템 �
 func _ready() -> void:
 	_end_turn.pressed.connect(press_end_turn)
 	_bag_button.pressed.connect(toggle_bag)
+	_deck_pile.pressed.connect(open_pile.bind(PileView.Pile.DECK))
+	_discard_pile.pressed.connect(open_pile.bind(PileView.Pile.GRAVE))
+	_exile_pile.pressed.connect(open_pile.bind(PileView.Pile.EXILE))
 	# "← 사무소로": 확인 없이 의뢰를 끝내고 사무소로 (F6 시험 전투에서도 사무소로)
 	%BackButton.pressed.connect(StageRun.leave_run)
 	%SettingsButton.pressed.connect(%SettingsPanel.open)
@@ -508,6 +511,14 @@ func toggle_bag() -> void:
 	if session:
 		_draw_bag()
 		refresh()
+
+
+## 덱·묘지·제외의 카드를 펼쳐 본다. 오른쪽 아래의 장수가 가리키는 그 사람의 것이다 (적 차례에는 살아 있는 첫 아군)
+func open_pile(pile: PileView.Pile) -> void:
+	var who := _hand_owner if _hand_owner else _first_living_ally()
+	if who:
+		# 카드의 숫자는 자기 차례일 때만 계산할 수 있다 (그 밖에는 %)
+		%PileView.open_pile(who, pile, session.card_numbers if who == session.active else Callable())
 
 
 ## 가방이 열려 있는지
