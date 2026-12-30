@@ -4,6 +4,7 @@ extends Control
 ## 사무소 화면(office_screen.tscn)의 맨 뒤에 깔리고, 물건을 쓰면 prop_used 로 열 보드 번호를 알린다.
 ## - WASD·방향키: 한 칸씩 걷기. 막힌 칸이면 그쪽을 바라보기만 한다
 ## - 바라보는 칸이 물건이면 이름표가 켜지고 E·스페이스·엔터로 쓴다. 물건이나 이름표를 눌러도 된다
+## - 직원을 누르면 머리 위에 말풍선이 잠깐 뜬다 (할 말은 사람 노드의 line_key, 뜨는 시간은 %SpeechTimer)
 ## - 방 그림·벽 지도·물건·사람은 모두 씬에 놓여 있다. 걷는 칸은 %Floor (에디터에서 줄이 보인다)
 
 ## 물건을 썼다. panel_index = 열 사무소 보드 번호
@@ -26,6 +27,8 @@ var enabled := true:
 		enabled = v
 		if is_node_ready():
 			_update_near()
+			if not enabled:
+				_hush()
 
 ## 주인공이 선 칸
 var cell := Vector2i.ZERO
@@ -44,12 +47,28 @@ func _ready() -> void:
 	for prop in props():
 		if prop.tag:
 			prop.tag.pressed.connect(_use.bind(prop))
+	for person: OfficePerson in %People.get_children():
+		person.clicked.connect(_talk.bind(person))
+	%SpeechTimer.timeout.connect(_hush)
+	_hush()
 	_update_near()
 
 
 func _use(prop: OfficeProp) -> void:
 	if enabled:
 		prop_used.emit(prop.panel_index)
+
+
+# 직원이 한마디 한다
+func _talk(person: OfficePerson) -> void:
+	if enabled:
+		%Speech.show_line(tr(person.name_key), tr(person.line_key), null, person.head_on_screen())
+		%SpeechTimer.start()
+
+
+func _hush() -> void:
+	%Speech.hide()
+	%SpeechTimer.stop()
 
 
 ## 격자 크기 (열, 행)

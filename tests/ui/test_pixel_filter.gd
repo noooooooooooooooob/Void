@@ -70,6 +70,10 @@ var SCENES: Array[PackedScene] = [
 	preload("res://Scenes/ui/room_screen/rest_room.tscn"),
 	preload("res://Scenes/ui/room_screen/clear_screen.tscn"),
 	preload("res://Scenes/ui/room_screen/room_choice.tscn"),
+	preload("res://Scenes/ui/speech_bubble/speech_bubble.tscn"),
+	preload("res://Scenes/ui/cutscene_controls/cutscene_controls.tscn"),
+	preload("res://Scenes/ui/cutscene_controls/cutscene_frame.tscn"),
+	preload("res://Scenes/ui/cutscene_controls/cutscene_log_row.tscn"),
 	preload("res://Scenes/ui/shop_screen/shop_screen.tscn"),
 	preload("res://Scenes/ui/shop_screen/deck_pick.tscn"),
 	preload("res://Scenes/ui/shop_screen/upgrade_pick.tscn"),
@@ -84,6 +88,8 @@ var SCENES: Array[PackedScene] = [
 ]
 ## 아직 옛 모습이라 나중 작업에서 바꿀 부분 (그 노드와 아래는 보지 않는다)
 const OLD_PARTS := ["Log"]
+## 도트가 아닌 일러스트라 부드럽게 그리는 그림
+const ILLUSTRATIONS := ["PortraitArt"]
 
 
 func test_text_and_pictures_are_drawn_pixel_by_pixel():
@@ -109,7 +115,7 @@ func test_long_text_breaks_between_words():
 
 
 func _check(node: Node, root: Node, bad: Array[String]) -> void:
-	if node.name in OLD_PARTS:
+	if node.name in OLD_PARTS or node.name in ILLUSTRATIONS:
 		return
 	# 도장 안쪽은 곱게 그리고 셰이더가 도트로 찍는다 (test_stamp.gd)
 	if node is Stamp:

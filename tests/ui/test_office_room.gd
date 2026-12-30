@@ -155,3 +155,58 @@ func test_tag_count_badge():
 	assert_eq(tag.get_node("%Count").text, "3")
 	tag.count = 0
 	assert_false(tag.get_node("%Badge").visible)
+
+# --- 직원에게 말 걸기 ---
+
+func _staff(r: OfficeRoom) -> Array:
+	return r.get_node("%People").get_children().filter(func(p): return p.line_key != "")
+
+func test_clicking_staff_makes_them_talk_for_a_while():
+	var r := _room()
+	var bubble: SpeechBubble = r.get_node("%Speech")
+	assert_false(bubble.visible)
+	assert_eq(_staff(r).size(), 3)
+	for p in _staff(r):
+		p.get_node("%Click").pressed.emit()
+		assert_true(bubble.visible)
+		assert_eq(bubble.get_node("%PlainName").text, tr(p.name_key))
+		assert_eq(bubble.get_node("%PlainText").text, tr(p.line_key))
+		assert_ne(tr(p.line_key), p.line_key, "번역이 있어야 함")
+	r.get_node("%SpeechTimer").timeout.emit()
+	assert_false(bubble.visible)
+
+func test_staff_do_not_talk_behind_a_board():
+	var r := _room()
+	_staff(r)[0].get_node("%Click").pressed.emit()
+	r.enabled = false
+	assert_false(r.get_node("%Speech").visible)
+	_staff(r)[0].get_node("%Click").pressed.emit()
+	assert_false(r.get_node("%Speech").visible)
+
+func test_staff_outline_only_while_pointed_at():
+	var r := _room()
+	var p: OfficePerson = _staff(r)[0]
+	p.get_node("%Click").mouse_entered.emit()
+	assert_true(p.get_node("%Outline").visible)
+	p.get_node("%Click").mouse_exited.emit()
+	assert_false(p.get_node("%Outline").visible)
+	assert_false(r.get_node("%Hero").get_node("%Click").visible, "주인공은 누를 수 없다")
+
+func test_real_mouse_reaches_staff():
+	var view := SubViewport.new()
+	view.size = Vector2i(1920, 1080)
+	add_child_autofree(view)
+	var s: OfficeScreen = load("res://Scenes/ui/office_screen/office_screen.tscn").instantiate()
+	view.add_child(s)
+	await wait_physics_frames(2)
+	var r: OfficeRoom = s.get_node("%Room")
+	for p in _staff(r):
+		var at: Vector2 = p.get_global_transform_with_canvas() * Vector2(0, -25)
+		for down in [true, false]:
+			var e := InputEventMouseButton.new()
+			e.button_index = MOUSE_BUTTON_LEFT
+			e.pressed = down
+			e.position = at
+			e.global_position = at
+			view.push_input(e, true)
+		assert_eq(r.get_node("%Speech/%PlainName").text, tr(p.name_key))

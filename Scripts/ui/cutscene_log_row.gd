@@ -1,5 +1,5 @@
 class_name CutsceneLogRow
-extends VBoxContainer
+extends HBoxContainer
 ## 컷신 기록 창의 대사 한 줄 (말한 사람 이름 + 대사). 기록 창(CutsceneControls)이 지난 대사 수만큼 복제해 쓴다.
 
 @onready var _name: Label = %SpeakerName

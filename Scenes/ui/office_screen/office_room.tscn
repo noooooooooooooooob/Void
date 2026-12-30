@@ -11,8 +11,9 @@
 [ext_resource type="SpriteFrames" uid="uid://vspoagxgjoob" path="res://entities/units/wes_brandt/wes_brandt_frames.tres" id="8_t2m0f"]
 [ext_resource type="SpriteFrames" uid="uid://buujt2oh7xoy1" path="res://entities/units/ines_halver/ines_halver_frames.tres" id="9_isgwu"]
 [ext_resource type="PackedScene" uid="uid://ce7xcg8l7cck4" path="res://Scenes/ui/office_screen/office_tag.tscn" id="11_k63yq"]
+[ext_resource type="PackedScene" uid="uid://ccf6fwp2edjni" path="res://Scenes/ui/speech_bubble/speech_bubble.tscn" id="12_elf7v"]
 
-[node name="OfficeRoom" type="Control" unique_id=2105916923]
+[node name="OfficeRoom" type="Control" unique_id=1023635225]
 texture_filter = 1
 layout_mode = 3
 anchors_preset = 0
@@ -21,14 +22,14 @@ anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("1_ot0dj")
 
-[node name="Backdrop" type="ColorRect" parent="." unique_id=1406037300]
+[node name="Backdrop" type="ColorRect" parent="." unique_id=491250500]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.043137256, 0.043137256, 0.05490196, 1)
 
-[node name="World" type="Control" parent="." unique_id=301282647]
+[node name="World" type="Control" parent="." unique_id=2059332242]
 unique_name_in_owner = true
 anchors_preset = 0
 anchor_left = 0.5
@@ -41,7 +42,7 @@ offset_right = 960.0
 offset_bottom = 540.0
 mouse_filter = 2
 
-[node name="Picture" type="TextureRect" parent="World" unique_id=1464589509]
+[node name="Picture" type="TextureRect" parent="World" unique_id=140776934]
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
@@ -49,7 +50,7 @@ mouse_filter = 2
 texture = ExtResource("2_j52v0")
 expand_mode = 1
 
-[node name="WallCity" type="TextureRect" parent="World" unique_id=718762286]
+[node name="WallCity" type="TextureRect" parent="World" unique_id=598544025]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 423.0
@@ -59,7 +60,7 @@ offset_bottom = 213.0
 mouse_filter = 2
 texture = ExtResource("3_elf7v")
 
-[node name="WallOutskirts" type="TextureRect" parent="World" unique_id=1412863392]
+[node name="WallOutskirts" type="TextureRect" parent="World" unique_id=506784263]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 579.0
@@ -69,7 +70,7 @@ offset_bottom = 213.0
 mouse_filter = 2
 texture = ExtResource("4_gfxcn")
 
-[node name="Floor" type="Control" parent="World" unique_id=980821531]
+[node name="Floor" type="Control" parent="World" unique_id=817880505]
 unique_name_in_owner = true
 anchors_preset = 0
 offset_left = 141.0
@@ -79,35 +80,41 @@ offset_bottom = 1062.0
 mouse_filter = 2
 script = ExtResource("2_a3oj7")
 
-[node name="People" type="Node2D" parent="World" unique_id=117128736]
+[node name="People" type="Node2D" parent="World" unique_id=1040513651]
 unique_name_in_owner = true
 y_sort_enabled = true
 
-[node name="Holt" parent="World/People" unique_id=761339505 instance=ExtResource("6_fisk6")]
+[node name="Holt" parent="World/People" unique_id=81736037 instance=ExtResource("6_fisk6")]
 position = Vector2(708, 546)
 sprite_frames = ExtResource("7_c884b")
+name_key = "NAME_HOLT"
+line_key = "UI_OFFICE_SAY_HOLT"
 
-[node name="Wes" parent="World/People" unique_id=952946303 instance=ExtResource("6_fisk6")]
+[node name="Wes" parent="World/People" unique_id=1285020468 instance=ExtResource("6_fisk6")]
 position = Vector2(456, 672)
 sprite_frames = ExtResource("8_t2m0f")
+name_key = "NAME_BRANDT"
+line_key = "UI_OFFICE_SAY_WES"
 
-[node name="Ines" parent="World/People" unique_id=483882535 instance=ExtResource("6_fisk6")]
+[node name="Ines" parent="World/People" unique_id=650986811 instance=ExtResource("6_fisk6")]
 position = Vector2(1338, 672)
 sprite_frames = ExtResource("9_isgwu")
 flip_h = true
+name_key = "NAME_INES"
+line_key = "UI_OFFICE_SAY_INES"
 
-[node name="Hero" parent="World/People" unique_id=800644209 instance=ExtResource("6_fisk6")]
+[node name="Hero" parent="World/People" unique_id=1027340919 instance=ExtResource("6_fisk6")]
 unique_name_in_owner = true
 position = Vector2(1086, 420)
 
-[node name="Props" type="Control" parent="World" unique_id=2079879130]
+[node name="Props" type="Control" parent="World" unique_id=963673042]
 unique_name_in_owner = true
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="Desk" type="Control" parent="World/Props" unique_id=1760557329]
+[node name="Desk" type="Control" parent="World/Props" unique_id=826457828]
 anchors_preset = 0
 offset_left = 756.0
 offset_top = 555.0
@@ -116,7 +123,7 @@ offset_bottom = 729.0
 mouse_filter = 2
 script = ExtResource("3_o5wro")
 
-[node name="VoidMap" type="Control" parent="World/Props" unique_id=525583107]
+[node name="VoidMap" type="Control" parent="World/Props" unique_id=1395602887]
 anchors_preset = 0
 offset_left = 393.0
 offset_top = 39.0
@@ -135,7 +142,7 @@ offset_bottom = 171.0
 grow_horizontal = 2
 text = "UI_OFFICE_MENU_VOID_MAP"
 
-[node name="Requests" type="Control" parent="World/Props" unique_id=1304879896]
+[node name="Requests" type="Control" parent="World/Props" unique_id=1473057679]
 anchors_preset = 0
 offset_left = 867.0
 offset_top = 48.0
@@ -145,7 +152,7 @@ mouse_filter = 2
 script = ExtResource("3_o5wro")
 panel_index = 0
 
-[node name="Tag" parent="World/Props/Requests" unique_id=975654552 instance=ExtResource("11_k63yq")]
+[node name="Tag" parent="World/Props/Requests" unique_id=1995850084 instance=ExtResource("11_k63yq")]
 layout_mode = 0
 offset_left = 180.0
 offset_top = 162.0
@@ -153,7 +160,7 @@ offset_right = 180.0
 offset_bottom = 162.0
 grow_horizontal = 2
 
-[node name="Promotion" type="Control" parent="World/Props" unique_id=1438772059]
+[node name="Promotion" type="Control" parent="World/Props" unique_id=862772113]
 anchors_preset = 0
 offset_left = 1308.0
 offset_top = 72.0
@@ -163,7 +170,7 @@ mouse_filter = 2
 script = ExtResource("3_o5wro")
 panel_index = 3
 
-[node name="Tag" parent="World/Props/Promotion" unique_id=1872256841 instance=ExtResource("11_k63yq")]
+[node name="Tag" parent="World/Props/Promotion" unique_id=1148135100 instance=ExtResource("11_k63yq")]
 layout_mode = 0
 offset_left = 72.0
 offset_top = 138.0
@@ -172,7 +179,7 @@ offset_bottom = 138.0
 grow_horizontal = 2
 text = "UI_OFFICE_MENU_PROMOTION"
 
-[node name="Personnel" type="Control" parent="World/Props" unique_id=1816431403]
+[node name="Personnel" type="Control" parent="World/Props" unique_id=1861420590]
 anchors_preset = 0
 offset_right = 150.0
 offset_bottom = 501.0
@@ -180,7 +187,7 @@ mouse_filter = 2
 script = ExtResource("3_o5wro")
 panel_index = 2
 
-[node name="Tag" parent="World/Props/Personnel" unique_id=347225248 instance=ExtResource("11_k63yq")]
+[node name="Tag" parent="World/Props/Personnel" unique_id=1061416513 instance=ExtResource("11_k63yq")]
 layout_mode = 0
 offset_left = 12.0
 offset_top = 330.0
@@ -188,7 +195,7 @@ offset_right = 12.0
 offset_bottom = 330.0
 text = "UI_OFFICE_MENU_PERSONNEL"
 
-[node name="Journal" type="Control" parent="World/Props" unique_id=1725470523]
+[node name="Journal" type="Control" parent="World/Props" unique_id=1054618532]
 anchors_preset = 0
 offset_left = 1800.0
 offset_right = 1920.0
@@ -197,7 +204,7 @@ mouse_filter = 2
 script = ExtResource("3_o5wro")
 panel_index = 6
 
-[node name="Tag" parent="World/Props/Journal" unique_id=2036735955 instance=ExtResource("11_k63yq")]
+[node name="Tag" parent="World/Props/Journal" unique_id=1096220320 instance=ExtResource("11_k63yq")]
 layout_mode = 0
 offset_left = 21.0
 offset_top = 330.0
@@ -206,7 +213,7 @@ offset_bottom = 330.0
 grow_horizontal = 2
 text = "UI_OFFICE_MENU_JOURNAL"
 
-[node name="Storage" type="Control" parent="World/Props" unique_id=2082275247]
+[node name="Storage" type="Control" parent="World/Props" unique_id=353629129]
 anchors_preset = 0
 offset_left = 1740.0
 offset_top = 801.0
@@ -216,7 +223,7 @@ mouse_filter = 2
 script = ExtResource("3_o5wro")
 panel_index = 5
 
-[node name="Tag" parent="World/Props/Storage" unique_id=317527453 instance=ExtResource("11_k63yq")]
+[node name="Tag" parent="World/Props/Storage" unique_id=946229989 instance=ExtResource("11_k63yq")]
 layout_mode = 0
 offset_left = 78.0
 offset_top = 201.0
@@ -225,7 +232,7 @@ offset_bottom = 201.0
 grow_horizontal = 2
 text = "UI_OFFICE_MENU_STORAGE"
 
-[node name="Spa" type="Control" parent="World/Props" unique_id=830522290]
+[node name="Spa" type="Control" parent="World/Props" unique_id=1599994425]
 anchors_preset = 0
 offset_left = 81.0
 offset_top = 861.0
@@ -235,7 +242,7 @@ mouse_filter = 2
 script = ExtResource("3_o5wro")
 panel_index = 4
 
-[node name="Tag" parent="World/Props/Spa" unique_id=348112491 instance=ExtResource("11_k63yq")]
+[node name="Tag" parent="World/Props/Spa" unique_id=1676510228 instance=ExtResource("11_k63yq")]
 layout_mode = 0
 offset_left = 141.0
 offset_top = 39.0
@@ -243,3 +250,16 @@ offset_right = 141.0
 offset_bottom = 39.0
 grow_horizontal = 2
 text = "UI_OFFICE_MENU_SPA"
+
+[node name="Speech" parent="." unique_id=443066085 instance=ExtResource("12_elf7v")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+chars_per_second = 36.0
+show_mark = false
+plain_text_width = 408.0
+
+[node name="SpeechTimer" type="Timer" parent="." unique_id=1355903627]
+unique_name_in_owner = true
+wait_time = 2.6
+one_shot = true

@@ -4,6 +4,7 @@ extends Node2D
 ## 대사 표(CSV)에서 화자를 찾아 그 배우(CutsceneActor) 머리 위에 말풍선을 띄운다.
 ## 입력(ui_accept·마우스 왼쪽): 글을 찍는 중이면 한 번에 다 보이고, 다 찍혔으면 말풍선을 닫고 애니메이션을 이어 간다.
 ## 애니메이션이 끝나면 finished 를 내고, next_scene 이 있으면 그 씬으로 간다. 말풍선은 씬의 %BubbleLayer(CanvasLayer) 아래에 둔다.
+## 그림은 1920×1080 을 (0, 0) 에 놓고 Camera(960, 540)가 창 가운데에 맞춘다. 위아래 먹 테두리는 Frame(cutscene_frame.tscn).
 ## 씬에 %Controls(CutsceneControls)가 있으면 숨기기·자동·기록·건너뛰기 버튼도 쓴다 (없어도 재생은 된다).
 
 ## 애니메이션이 끝나 컷신이 끝났을 때

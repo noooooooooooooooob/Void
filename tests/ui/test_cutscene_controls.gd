@@ -58,3 +58,10 @@ func test_every_cutscene_has_working_controls() -> void:
 		watch_signals(cs)
 		c.get_node("%SkipButton").pressed.emit()
 		assert_signal_emit_count(cs, "finished", 1)
+
+func test_every_cutscene_is_centred_and_framed_in_ink() -> void:
+	for path in SCENES:
+		var cs: Node = load(path).instantiate()
+		assert_eq(cs.get_node("Camera").position, Vector2(960, 540), path)
+		assert_lt(cs.get_node("Frame").layer, cs.get_node("%BubbleLayer").layer, "말풍선은 먹 위에")
+		cs.free()

@@ -8,6 +8,7 @@
 [ext_resource type="SpriteFrames" uid="uid://nkvpw0pr645q" path="res://entities/units/kasper_holt/kasper_holt_frames.tres" id="5_fyugq"]
 [ext_resource type="SpriteFrames" uid="uid://vspoagxgjoob" path="res://entities/units/wes_brandt/wes_brandt_frames.tres" id="6_4bay3"]
 [ext_resource type="PackedScene" uid="uid://dkpo6odapetvu" path="res://Scenes/ui/cutscene_controls/cutscene_controls.tscn" id="7_l4ugk"]
+[ext_resource type="PackedScene" uid="uid://by2lo3c6eugka" path="res://Scenes/ui/cutscene_controls/cutscene_frame.tscn" id="8_aqvrs"]
 
 [sub_resource type="Animation" id="Animation_6fsky"]
 length = 11.6
@@ -107,9 +108,20 @@ _data = {
 }
 
 [node name="Scene03Train" type="Node2D" unique_id=856628944]
+texture_filter = 1
 script = ExtResource("1_tv27g")
 dialogue_csv = "res://dialogue/scene_03.csv"
 next_scene = "res://Scenes/ui/office_screen/office_screen.tscn"
+
+[node name="Backdrop" type="CanvasLayer" parent="." unique_id=1007650119]
+layer = -10
+
+[node name="Ink" type="ColorRect" parent="Backdrop" unique_id=1236632932]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.043137256, 0.043137256, 0.05490196, 1)
 
 [node name="Train" type="Node2D" parent="." unique_id=1914848364]
 
@@ -199,6 +211,8 @@ autoplay = "idle"
 offset = Vector2(0, -32)
 flip_h = true
 
+[node name="Frame" parent="." unique_id=2099451339 instance=ExtResource("8_aqvrs")]
+
 [node name="BubbleLayer" type="CanvasLayer" parent="." unique_id=556375658]
 unique_name_in_owner = true
 layer = 8
@@ -220,3 +234,6 @@ libraries/ = SubResource("AnimationLibrary_pm7pu")
 
 [node name="Controls" parent="." unique_id=1200010226 instance=ExtResource("7_l4ugk")]
 unique_name_in_owner = true
+
+[node name="Camera" type="Camera2D" parent="." unique_id=965381663]
+position = Vector2(960, 540)

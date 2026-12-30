@@ -96,6 +96,22 @@ def panel(name, fill, line):
     im.save(os.path.join(OUT, name + '.png'))
 
 
+def bubble():
+    """말풍선: 흰 덩어리에 먹 테두리 1도트, 안팎의 모서리를 깎음. 꼬리는 첫 줄이 상자의 테두리를 덮는다"""
+    im, d = canvas(12, 12, 1)
+    box(d, 0, 2, 14, 10, INK)
+    box(d, 2, 0, 10, 14, INK)
+    box(d, 1, 1, 12, 12, INK)
+    box(d, 2, 1, 10, 12, WHITE)
+    box(d, 1, 2, 12, 10, WHITE)
+    im.save(os.path.join(OUT, 'bubble.png'))
+    im, d = canvas(11, 8, 0)
+    for i in range(8):
+        box(d, i // 2, i, 11 - i, 1, INK)
+        box(d, 1 + i // 2, i, 9 - i, 1, WHITE)
+    im.save(os.path.join(OUT, '..', 'marks', 'bubble_tail.png'))
+
+
 def frame(name, c, inner=None):
     """고른 카드 둘레 테두리 (가운데는 비어 있음)"""
     im, d = canvas(12, 12, 2)
@@ -272,6 +288,7 @@ def main():
     dashes('dashes_full', '#8a6d42', full=True)
     panel('tip', INK, LINE)
     panel('tip_strong', INK, '#5b5f6b')
+    bubble()
     frame('select', LAMP, INK)
     frame('select_white', '#fff3d0', INK)
     card_edge()
