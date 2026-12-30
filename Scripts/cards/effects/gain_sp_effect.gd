@@ -12,6 +12,12 @@ extends CardEffect
 @export var multiplier: ValueSource
 
 
+func add_numbers(ctx: EffectContext, out: CardNumbers) -> void:
+	var change := floori(amount * scale_of(ctx, multiplier)) if ctx else (amount if multiplier == null else 0)
+	if change != 0:
+		out.add(CardNumbers.Kind.SP, "%+d" % change)
+
+
 func apply(ctx: EffectContext) -> void:
 	var mult := scale_of(ctx, multiplier)
 	if mult <= 0.0:

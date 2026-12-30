@@ -5,8 +5,10 @@
 [ext_resource type="Script" uid="uid://bqyw7ng7acpwr" path="res://Scripts/requests/request_data.gd" id="2_v0k3f"]
 [ext_resource type="Resource" uid="uid://xa4gjp2b8xj5" path="res://battles/requests/mountain_shrine_boss.tres" id="3_1dy2y"]
 [ext_resource type="Script" uid="uid://bdkb4lvbm8n5j" path="res://Scripts/battle/battle_slot.gd" id="4_ep1ot"]
+[ext_resource type="Texture2D" uid="uid://b5fi0mjnmkf7r" path="res://Art/ui/ink/requests/shrine_garden_note.png" id="4_rwtax"]
 [ext_resource type="Resource" uid="uid://b0dqweeokxjet" path="res://entities/units/hongyeon/hongyeon.tres" id="5_2byw1"]
 [ext_resource type="Resource" uid="uid://bwlfpjsus5qu" path="res://entities/units/serian/serian.tres" id="6_txo0q"]
+[ext_resource type="Texture2D" uid="uid://epokrnshr385" path="res://Art/ui/ink/requests/shrine_garden.png" id="8_evgwx"]
 [ext_resource type="Script" uid="uid://ca2p2p884mb7r" path="res://Scripts/battle/weather_data.gd" id="8_mjhto"]
 [ext_resource type="Resource" uid="uid://cj2thgak2j4tk" path="res://weather/clear.tres" id="9_48o31"]
 [ext_resource type="Resource" uid="uid://df1gmjoylqayp" path="res://weather/wind.tres" id="10_rwtax"]
@@ -36,6 +38,8 @@ client_loc = Dictionary[String, String]({
 quote_loc = Dictionary[String, String]({
 "ko": "“해질 녘이면 정원 등롱이 하나씩 꺼져요. 불을 다시 켜도 뭔가 불을 먹어 버립니다.”"
 })
+photo = ExtResource("8_evgwx")
+note_photo = ExtResource("4_rwtax")
 rank_loc = Dictionary[String, String]({
 "ko": "5급 이상"
 })
@@ -54,6 +58,9 @@ objectives_loc = Array[Dictionary]([{
 }])
 reward_text_loc = Dictionary[String, String]({
 "ko": "자금 150"
+})
+cleared_loc = Dictionary[String, String]({
+"ko": "정원의 등롱이 하나씩 켜진다"
 })
 background = ExtResource("1_ep1ot")
 weathers = Array[ExtResource("8_mjhto")]([ExtResource("9_48o31"), ExtResource("10_rwtax"), ExtResource("11_evgwx")])

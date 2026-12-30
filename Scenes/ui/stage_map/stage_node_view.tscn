@@ -4,6 +4,7 @@
 [ext_resource type="SpriteFrames" uid="uid://2hu63x2qu2gp" path="res://entities/units/enemies/void_mirror/void_hound/void_hound_frames.tres" id="2_dy60r"]
 [ext_resource type="SpriteFrames" uid="uid://r6cgfq17mssy" path="res://entities/units/enemies/void_mirror/rift_watcher/rift_watcher_frames.tres" id="3_10fxr"]
 [ext_resource type="PackedScene" uid="uid://cnx2jt305cjwx" path="res://Scenes/ui/battle_screen/weather_icon.tscn" id="4_10fxr"]
+[ext_resource type="Theme" uid="uid://duclqgolp11xj" path="res://Scenes/ui/void_theme.tres" id="4_tju1j"]
 
 [node name="StageNodeView" type="Node2D" unique_id=1005420538]
 script = ExtResource("1_ahcln")
@@ -192,6 +193,7 @@ offset_left = -40.0
 offset_top = -28.0
 offset_right = 40.0
 offset_bottom = 28.0
+theme = ExtResource("4_tju1j")
 theme_override_colors/font_color = Color(0.56078434, 0.50980395, 0.7411765, 1)
 theme_override_font_sizes/font_size = 34
 text = "?"
@@ -205,6 +207,7 @@ offset_left = -110.0
 offset_top = 42.0
 offset_right = 110.0
 offset_bottom = 74.0
+theme = ExtResource("4_tju1j")
 theme_override_colors/font_color = Color(0.94509804, 0.9254902, 0.9843137, 1)
 theme_override_colors/font_outline_color = Color(0.08235294, 0.07450981, 0.16470589, 1)
 theme_override_constants/outline_size = 8
@@ -220,3 +223,4 @@ offset_right = 53.0
 offset_bottom = -6.0
 scale = Vector2(0.72, 0.72)
 mouse_filter = 2
+theme = ExtResource("4_tju1j")

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://ktdtdnncfm26"]
+
+[ext_resource type="Script" uid="uid://b25xee01fcl8b" path="res://Scripts/ui/woken_instinct.gd" id="1_md3fh"]
+[ext_resource type="Texture2D" uid="uid://c3q6ir2bygb8s" path="res://Art/ui/ink/icons/fang.png" id="2_pa1tl"]
+
+[node name="WokenInstinct" type="HBoxContainer" unique_id=1493362939]
+texture_filter = 1
+mouse_filter = 2
+theme_override_constants/separation = 12
+script = ExtResource("1_md3fh")
+
+[node name="Symbol" type="TextureRect" parent="." unique_id=1919412662]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+modulate = Color(1, 0.6901961, 0.6431373, 1)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_pa1tl")
+stretch_mode = 3
+
+[node name="Name" type="Label" parent="." unique_id=705273562]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+text = "송곳니"

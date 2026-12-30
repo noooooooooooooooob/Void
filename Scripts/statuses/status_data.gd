@@ -9,6 +9,9 @@ extends Resource
 ## - 수치 감소 규칙은 상태마다 다르므로 공통 시스템이 없다. 각자 트리거로 정한다.
 ##   예) "차례 종료 시 수치 −1" = TURN_END 트리거 + ModifyStacksEffect(−1)
 
+## 숫자가 뜻하는 것: 수치 / 남은 차례 / 남은 횟수
+enum CountKind { STACKS, TURNS, TIMES }
+
 ## 상태 id. 같은 id 면 같은 상태로 보고 수치를 합친다. 비용·배율·트리거가 이 id 로 상태를 찾는다.
 @export var id: String
 ## 언어별 이름 묶음 ({"ko": ..., "en": ...}). 화면에는 loc_name() 으로 읽는다.
@@ -91,8 +94,14 @@ extends Resource
 ## 상태 칸(아이콘)에 보이지 않는 상태. 규칙은 그대로 적용된다.
 ## 예) 혈안의 레벨 효과(미몽·반개·개안·충혈·혈안) — 혈안 아이콘 툴팁에 단계 줄로만 보인다 (홍연 2단계 2026-12-05)
 @export var hidden: bool = false
-## 상태 패널 아이콘 그림 (정사각형 권장, 32×32 칸에 맞춰 그림). 비우면 분류 색 네모 + 이름 첫 글자로 임시 표시.
+## 상태 기호 그림 (`Art/ui/ink/icons/` 의 흰 도트 그림, 아래 색을 입힌다). 비우면 이름 첫 글자로 임시 표시.
 @export var icon: Texture2D
+## 기호에 입힐 색
+@export var icon_color: Color = Color.WHITE
+## 숫자의 뜻. 설명 쪽지에 "수치 3" / "3차례 남음" / "3번 남음" 으로 보인다 (규칙에는 영향 없음)
+@export var count_kind: CountKind = CountKind.STACKS
+## true 면 상태 칸에 수치 대신 레벨(StatusInstance.level)을 보인다. 예) 혈안 — 수치는 본능 코인이라 설명 쪽지에만 나온다
+@export var show_level: bool = false
 
 @export_group("전투 이펙트")
 ## 이 상태를 가진 동안 유닛 그림 **뒤**에 반복 재생할 애니메이션 묶음 (첫 애니메이션을 튼다). 비우면 없음.
@@ -100,6 +109,21 @@ extends Resource
 @export var effect_behind: SpriteFrames
 ## 이 상태를 가진 동안 유닛 그림 **앞**에 반복 재생할 애니메이션 묶음. 비우면 없음.
 @export var effect_front: SpriteFrames
+
+
+# 상태 id → StatusData. find() 가 처음 쓰일 때 폴더를 한 번 훑어 채운다
+static var _by_id := {}
+
+
+## id 로 상태 데이터를 찾는다 (파일 이름은 id 와 다를 수 있다). 없으면 null.
+## 상태를 id 로만 아는 효과(출혈 2배 등)가 카드에 그 상태의 기호를 보일 때 쓴다.
+static func find(status_id: String) -> StatusData:
+	if _by_id.is_empty():
+		for path in ResDir.tres_paths("res://statuses/data"):
+			var data := load(path) as StatusData
+			if data:
+				_by_id[data.id] = data
+	return _by_id.get(status_id)
 
 
 ## 지금 언어의 이름

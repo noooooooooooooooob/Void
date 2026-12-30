@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://df6qsqg0x7obu"]
 
+[ext_resource type="Texture2D" uid="uid://b7ekvi2dexd6q" path="res://Art/ui/ink/icons/gate.png" id="1_brcxk"]
 [ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_f6hwj"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_brcxk"]
 [ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_qln4m"]
@@ -32,3 +33,5 @@ description_loc = Dictionary[String, String]({
 "ko": "이번 전투 동안 내 차례 시작 시 SP +1 (수치만큼)"
 })
 triggers = Array[ExtResource("3_qln4m")]([SubResource("Resource_px3om")])
+icon = ExtResource("1_brcxk")
+icon_color = Color(1, 0.7254902, 0.23529412, 1)

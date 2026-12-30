@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://oglygafn440q"]
 
+[ext_resource type="Texture2D" uid="uid://d1s4lp1o6v4k7" path="res://Art/ui/ink/icons/cardmin.png" id="1_myk70"]
 [ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_sjpw6"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_myk70"]
 [ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_nlvlk"]
@@ -30,3 +31,5 @@ description_loc = Dictionary[String, String]({
 tag = 1
 triggers = Array[ExtResource("3_nlvlk")]([SubResource("Resource_lgfli")])
 draw_change = -1
+icon = ExtResource("1_myk70")
+icon_color = Color(0.7254902, 0.6392157, 0.91764706, 1)

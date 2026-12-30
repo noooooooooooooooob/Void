@@ -22,17 +22,29 @@ func test_panel_fills_five_slots_and_title():
 	var p := _panel([_item("회복약"), _item("기력약")])
 	assert_eq(p.slots().size(), 5)
 	assert_eq(p.get_node("%Title").text, tr("UI_BAG_TITLE").format({"count": 2, "max": 5}))
-	assert_eq(p.slots()[0].get_node("%Name").text, "회복약")
-	assert_eq(p.slots()[2].get_node("%Name").text, "")
+	assert_eq(p.slots()[0].item.loc_name(), "회복약")
+	assert_eq(p.slots()[0].get_node("%Letter").text, "회", "그림이 없으면 이름 첫 글자")
+	assert_null(p.slots()[2].item)
+	assert_false(p.slots()[2].get_node("%Letter").visible)
 
-func test_slot_shows_lines_and_tooltip():
+func test_hovered_item_is_explained_below_the_slots():
 	var item := _item("회복약")
 	item.description_loc = {"ko": "상처를 낫게 한다"}
 	var l := ConsumableLine.new()
 	l.amount = 30
 	item.lines.assign([l])
 	var p := _panel([item])
-	assert_eq(p.slots()[0].get_node("%Lines").text, tr("UI_ITEM_HEAL_HP") + " +30")
+	assert_false(p.get_node("%ItemName").visible)
+	assert_eq(p.get_node("%ItemText").text, tr("UI_BAG_HINT_USE"))
+	p.slots()[0].mouse_entered.emit()
+	assert_eq(p.get_node("%ItemName").text, "회복약")
+	assert_eq(p.get_node("%ItemText").text, "상처를 낫게 한다")
+	item.description_loc = {}
+	p.slots()[0].mouse_entered.emit()
+	assert_eq(p.get_node("%ItemText").text, tr("UI_ITEM_HEAL_HP") + " +30", "설명이 없으면 효과 줄")
+	item.description_loc = {"ko": "상처를 낫게 한다"}
+	p.slots()[0].mouse_exited.emit()
+	assert_false(p.get_node("%ItemName").visible)
 	assert_eq(p.slots()[0].tooltip_text, "회복약\n상처를 낫게 한다\n" + tr("UI_ITEM_HEAL_HP") + " +30")
 	assert_eq(p.slots()[1].tooltip_text, "")
 

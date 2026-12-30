@@ -107,16 +107,16 @@ func _queue(s: BattleScreen) -> PerformanceQueue:
 func test_card_without_performance_is_immediate():
 	var s := _screen()
 	_use(s, "타격")
-	assert_eq(_hp_text(s, _unit(s, "적A")), "35/45")
+	assert_eq(_hp_text(s, _unit(s, "적A")), "35")
 	assert_false(_queue(s).is_busy())
 
 func test_hp_waits_for_show_results():
 	var s := _screen()
 	_use(s, "연출타격")
 	assert_true(_queue(s).is_busy())
-	assert_eq(_hp_text(s, _unit(s, "적A")), "45/45")
+	assert_eq(_hp_text(s, _unit(s, "적A")), "45")
 	await wait_for_signal(_queue(s).drained, 2.0)
-	assert_eq(_hp_text(s, _unit(s, "적A")), "35/45")
+	assert_eq(_hp_text(s, _unit(s, "적A")), "35")
 
 func test_input_ignored_while_playing():
 	var s := _screen()
@@ -133,9 +133,9 @@ func test_result_waits_for_queue():
 	_use(s, "타격")  # 적A 처치 (연출 없음)
 	_use(s, "연출타격")  # 다음 맨 앞 = 적B 처치 → 전투 끝
 	assert_true(s.session.is_finished())
-	assert_false(s.get_node("%ResultOverlay").visible)
+	assert_false(s.get_node("%RewardPanel").visible)
 	await wait_for_signal(_queue(s).drained, 2.0)
-	assert_true(s.get_node("%ResultOverlay").visible)
+	assert_true(s.get_node("%RewardPanel").visible)
 
 func test_two_enemy_cards_show_their_own_hp():
 	var s := _screen(_data(45, _std_perf()))
@@ -150,16 +150,16 @@ func test_two_enemy_cards_show_their_own_hp():
 	await wait_for_signal(_queue(s).drained, 3.0)
 	assert_eq(seen.size(), 2)
 	for e in seen:
-		assert_eq(e[0], "%d/%d" % [e[1], hero.get_stat(BattleTypes.Stat.HP)])
+		assert_eq(e[0], str(e[1]))
 		assert_eq(e[2], e[0])  # 옆 상태 패널도 같은 단계 값
 	assert_gt(seen[0][1], seen[1][1])
 
 func test_no_show_results_key_shows_at_end():
 	var s := _screen(_data(45, null, _perf([[0.1, "hit", []]], 0.2)))
 	_use(s, "연출타격")
-	assert_eq(_hp_text(s, _unit(s, "적A")), "45/45")
+	assert_eq(_hp_text(s, _unit(s, "적A")), "45")
 	await wait_for_signal(_queue(s).drained, 2.0)
-	assert_eq(_hp_text(s, _unit(s, "적A")), "35/45")
+	assert_eq(_hp_text(s, _unit(s, "적A")), "35")
 
 func test_auto_return_after_move():
 	var s := _screen(_data(45, null, _perf_x([[0.0, 0.0], [0.05, 200.0]], 0.15)))
@@ -359,13 +359,13 @@ func test_card_override_hitstop_freeze():
 
 func test_hitstop_freeze_only():
 	var s := _screen(_data(45, null, _perf([[0.1, "hit", []]], 1.0)))
-	s.hitstop_freeze = 0.1
+	s.hitstop_freeze = 0.4  # 컴퓨터가 바빠 한 프레임이 길어도 멈춘 동안에 본다
 	s.hitstop_time = 0.0
 	var foe_sprite: AnimatedSprite2D = s._tokens[_unit(s, "적A")].sprite()
 	_use(s, "연출타격")
 	await wait_for_signal(_queue(s).hit, 1.0)
 	assert_eq(foe_sprite.speed_scale, 0.0)
-	await wait_seconds(0.2)
+	await wait_seconds(0.6)
 	assert_eq(foe_sprite.speed_scale, 1.0)
 
 # 정지 중에 연출 씬이 지워져도 대상 그림은 다시 움직여야 한다 (리뷰 지적, 2026-12-07)
@@ -528,7 +528,7 @@ func _perf_with(props: Dictionary) -> PackedScene:
 	return ps
 
 func test_card_override_flash_color():
-	var s := _screen(_data(45, null, _perf_with({"flash_color": Color(0, 2, 0)})))
+	var s := _screen(_data(45, null, _perf_with({"flash_color": Color(0, 2, 0), "flash_time": 0.4})))
 	var sprite: AnimatedSprite2D = s._tokens[_unit(s, "적A")].sprite()
 	_use(s, "연출타격")
 	await wait_for_signal(_queue(s).hit, 1.0)
@@ -565,11 +565,12 @@ func test_card_override_hitstop_zero_skips_pause():
 
 func test_hit_flashes_target():
 	var s := _screen()
+	s.flash_time = 0.4   # 컴퓨터가 바빠 한 장이 길어져도 재기 전에 끝나지 않게
 	var sprite: AnimatedSprite2D = s._tokens[_unit(s, "적A")].sprite()
 	_use(s, "연출타격")
 	await wait_for_signal(_queue(s).hit, 1.0)
 	assert_gt(sprite.modulate.r, 1.0)
-	await wait_seconds(0.4)
+	await wait_seconds(0.8)
 	assert_eq(sprite.modulate, Color.WHITE)
 
 func test_knockback_pushes_away_and_returns():
@@ -781,12 +782,12 @@ func test_overlapping_hitstops_each_resume():
 	a.play(null)
 	b.play(null)
 	var none: Array[BattleUnit] = []
-	s._hitstop(a, none, 0.25)
+	s._hitstop(a, none, 0.8)
 	s._hitstop(b, none, 0.05)
-	await wait_seconds(0.12)
+	await wait_seconds(0.2)
 	assert_eq(b.get_node("%AnimationPlayer").speed_scale, 1.0)
 	assert_eq(a.get_node("%AnimationPlayer").speed_scale, 0.0)
-	await wait_seconds(0.25)
+	await wait_seconds(0.8)
 	assert_eq(a.get_node("%AnimationPlayer").speed_scale, 1.0)
 
 func test_damage_number_has_no_sign_and_is_red():
@@ -940,9 +941,9 @@ func test_card_without_performance_uses_actor_attack_performance():
 	var s := _screen(d)
 	_use(s, "타격")
 	assert_true(_queue(s).is_busy())
-	assert_eq(_hp_text(s, _unit(s, "적A")), "45/45")
+	assert_eq(_hp_text(s, _unit(s, "적A")), "45")
 	await wait_for_signal(_queue(s).drained, 2.0)
-	assert_eq(_hp_text(s, _unit(s, "적A")), "35/45")
+	assert_eq(_hp_text(s, _unit(s, "적A")), "35")
 
 
 # 카드를 쓰면 연출 중에도 조준 화살표·대상 칸 표시가 바로 사라진다 (2026-12-08 사용자 요청)

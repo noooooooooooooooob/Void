@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://c0n8fkm11u3ea"]
+
+[ext_resource type="Script" uid="uid://gebtjwdjedyp" path="res://Scripts/ui/field_icon.gd" id="1_omwle"]
+[ext_resource type="Texture2D" uid="uid://bsd3wlnoo8mbw" path="res://Art/ui/ink/icons/sun.png" id="2_h8nx6"]
+
+[node name="FieldIcon" type="HBoxContainer" unique_id=698521570]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+texture_filter = 1
+custom_minimum_size = Vector2(0, 45)
+theme_override_constants/separation = 12
+script = ExtResource("1_omwle")
+
+[node name="Symbol" type="TextureRect" parent="." unique_id=525894888]
+unique_name_in_owner = true
+modulate = Color(1, 0.7254902, 0.23529412, 1)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_h8nx6")
+stretch_mode = 3
+
+[node name="Text" type="Label" parent="." unique_id=1575543687]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+text = "맑음"

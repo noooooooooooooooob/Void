@@ -1,0 +1,296 @@
+[gd_scene format=3 uid="uid://btdsjapqlbv13"]
+
+[ext_resource type="Script" uid="uid://d3bk3kvnherpe" path="res://Scripts/ui/clear_screen.gd" id="1_wd0md"]
+[ext_resource type="Script" uid="uid://bg1mn2nn7kqc" path="res://Scripts/ui/request_place.gd" id="2_vsfnm"]
+[ext_resource type="PackedScene" uid="uid://goar44l5p1ya" path="res://Scenes/backgrounds/mountain_shrine.tscn" id="3_yuoq3"]
+[ext_resource type="PackedScene" uid="uid://dtanj53sxqr7m" path="res://Scenes/ui/party_crowd/party_crowd.tscn" id="4_0rtrd"]
+[ext_resource type="Shader" uid="uid://btn3daj58g643" path="res://Scripts/ui/ink.gdshader" id="5_b8ffj"]
+[ext_resource type="Script" uid="uid://35p1eyldr5dj" path="res://Scripts/ui/key_focus.gd" id="6_0sjem"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wd0md"]
+resource_local_to_scene = true
+shader = ExtResource("5_b8ffj")
+shader_parameter/ink_color = null
+shader_parameter/margin = Vector4(-1, -1, -1, -1)
+shader_parameter/bottom_lift = null
+shader_parameter/hole = Vector4(1920, 1182, 180, 156)
+shader_parameter/hole_b = null
+shader_parameter/spread = null
+shader_parameter/side_weight = null
+shader_parameter/big = 39.0
+shader_parameter/small = 18.0
+shader_parameter/grain = 6.0
+shader_parameter/soft = null
+shader_parameter/seed = null
+
+[sub_resource type="Animation" id="Animation_vsfnm"]
+length = 1.9
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Front/Page/Ink:material:shader_parameter/spread")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.9),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [0.0, -1860.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Front/Page/Ink:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Front/Page/Title:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.425),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Front/Page/Line:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.425),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Front/Page/OfficeButton:visible")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_yuoq3"]
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Front/Page/Ink:material:shader_parameter/spread")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [0.0, -1860.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Front/Page/Ink:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Front/Page/Title:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.225),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Front/Page/Line:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.225),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Front/Page/OfficeButton:visible")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0rtrd"]
+_data = {
+&"open": SubResource("Animation_vsfnm"),
+&"open_plain": SubResource("Animation_yuoq3")
+}
+
+[node name="ClearScreen" type="Control" unique_id=863169650]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_wd0md")
+
+[node name="Place" type="Control" parent="." unique_id=1722522617]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("2_vsfnm")
+
+[node name="MountainShrine" parent="Place" unique_id=796481465 instance=ExtResource("3_yuoq3")]
+editor_description = "에디터에서 보기 위한 배경. 실행하면 지금 의뢰의 배경으로 바뀐다"
+layout_mode = 1
+
+[node name="Front" type="CanvasLayer" parent="." unique_id=963685003]
+editor_description = "배경의 조명·번짐이 닿지 않는 층"
+layer = 2
+
+[node name="Page" type="Control" parent="Front" unique_id=2111496335]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+
+[node name="Party" parent="Front/Page" unique_id=1534764862 instance=ExtResource("4_0rtrd")]
+unique_name_in_owner = true
+show_hp = false
+
+[node name="Spot1" parent="Front/Page/Party/Spots/One" parent_id_path=PackedInt32Array(1534764862, 1240147307) index="0" unique_id=1509171855]
+position = Vector2(960, 711)
+
+[node name="Spot1" parent="Front/Page/Party/Spots/Two" parent_id_path=PackedInt32Array(1534764862, 1402440211) index="0" unique_id=906434177]
+position = Vector2(870, 684)
+
+[node name="Spot2" parent="Front/Page/Party/Spots/Two" parent_id_path=PackedInt32Array(1534764862, 1402440211) index="1" unique_id=1766862099]
+position = Vector2(1050, 711)
+
+[node name="Spot1" parent="Front/Page/Party/Spots/Three" parent_id_path=PackedInt32Array(1534764862, 628236156) index="0" unique_id=572164112]
+position = Vector2(792, 678)
+
+[node name="Spot2" parent="Front/Page/Party/Spots/Three" parent_id_path=PackedInt32Array(1534764862, 628236156) index="1" unique_id=741999787]
+position = Vector2(960, 720)
+
+[node name="Spot3" parent="Front/Page/Party/Spots/Three" parent_id_path=PackedInt32Array(1534764862, 628236156) index="2" unique_id=1897354260]
+position = Vector2(1128, 684)
+
+[node name="Spot1" parent="Front/Page/Party/Spots/Four" parent_id_path=PackedInt32Array(1534764862, 1202623294) index="0" unique_id=1259920203]
+position = Vector2(708, 678)
+
+[node name="Spot2" parent="Front/Page/Party/Spots/Four" parent_id_path=PackedInt32Array(1534764862, 1202623294) index="1" unique_id=2008290347]
+position = Vector2(876, 720)
+
+[node name="Spot3" parent="Front/Page/Party/Spots/Four" parent_id_path=PackedInt32Array(1534764862, 1202623294) index="2" unique_id=470925776]
+position = Vector2(1044, 684)
+
+[node name="Spot4" parent="Front/Page/Party/Spots/Four" parent_id_path=PackedInt32Array(1534764862, 1202623294) index="3" unique_id=1085082820]
+position = Vector2(1212, 717)
+
+[node name="Person1" parent="Front/Page/Party/People" parent_id_path=PackedInt32Array(1534764862, 2497304) index="0" unique_id=942352541]
+position = Vector2(792, 678)
+
+[node name="Person2" parent="Front/Page/Party/People" parent_id_path=PackedInt32Array(1534764862, 2497304) index="1" unique_id=622608494]
+position = Vector2(960, 720)
+
+[node name="Person3" parent="Front/Page/Party/People" parent_id_path=PackedInt32Array(1534764862, 2497304) index="2" unique_id=920241750]
+position = Vector2(1128, 684)
+
+[node name="Ink" type="ColorRect" parent="Front/Page" unique_id=1625840923]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_wd0md")
+layout_mode = 0
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 2880.0
+offset_bottom = 1620.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Front/Page" unique_id=907756798]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 111.0
+offset_right = 1920.0
+offset_bottom = 399.0
+theme_type_variation = &"Title198"
+theme_override_colors/font_outline_color = Color(0.043137256, 0.043137256, 0.05490196, 1)
+theme_override_constants/outline_size = 18
+text = "UI_ROOM_CLEAR"
+horizontal_alignment = 1
+
+[node name="Line" type="Label" parent="Front/Page" unique_id=929029040]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 0
+offset_left = 120.0
+offset_top = 414.0
+offset_right = 1800.0
+offset_bottom = 504.0
+theme_type_variation = &"SceneStrong"
+text = "산 신사의 종이 다시 울린다"
+horizontal_alignment = 1
+autowrap_mode = 3
+language = "ko@lw=phrase"
+
+[node name="OfficeButton" type="Button" parent="Front/Page" unique_id=761398824]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 750.0
+offset_top = 900.0
+offset_right = 1170.0
+offset_bottom = 1014.0
+grow_horizontal = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"LampButton"
+theme_override_font_sizes/font_size = 78
+text = "UI_RESULT_TO_OFFICE"
+
+[node name="KeyFocus" type="Node" parent="." unique_id=1704799495]
+script = ExtResource("6_0sjem")
+
+[node name="Player" type="AnimationPlayer" parent="." unique_id=63452263]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_0rtrd")
+
+[editable path="Front/Page/Party"]

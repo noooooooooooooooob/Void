@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://c5rd1rublc5ed" path="res://Scripts/cards/effects/apply_status_effect.gd" id="5_a87cs"]
 [ext_resource type="Resource" uid="uid://df6qsqg0x7obu" path="res://statuses/data/threshold_sp.tres" id="6_qv4os"]
 [ext_resource type="PackedScene" uid="uid://4tig5nnqiwrm" path="res://Scenes/performances/hongyeon/hongyeon_awaken.tscn" id="7_a87cs"]
+[ext_resource type="Script" uid="uid://kisxlddil2ft" path="res://Scripts/cards/card_pose.gd" id="8_qv4os"]
 [ext_resource type="Resource" uid="uid://cku51q88fwlaa" path="res://statuses/data/threshold_bleed.tres" id="8_xjblf"]
 [ext_resource type="Resource" uid="uid://bcfcwmmkg55b0" path="res://statuses/data/threshold_guard.tres" id="9_0xvjp"]
 
@@ -20,10 +21,21 @@ script = ExtResource("5_a87cs")
 status = ExtResource("6_qv4os")
 target = 1
 
+[sub_resource type="Resource" id="Resource_xjblf"]
+script = ExtResource("8_qv4os")
+animation = &"ult"
+frame = 5
+top = 6
+
 [sub_resource type="Resource" id="Resource_p3wci"]
 script = ExtResource("5_a87cs")
 status = ExtResource("6_qv4os")
 target = 1
+
+[sub_resource type="Resource" id="Resource_0xvjp"]
+script = ExtResource("8_qv4os")
+animation = &"ult"
+frame = 2
 
 [sub_resource type="Resource" id="Resource_e1tl6"]
 script = ExtResource("4_6l057")
@@ -39,6 +51,7 @@ keywords = PackedStringArray("43vgq4le8g7ma4i9bc0u", "d22dskk3ouqo23i46ahj")
 build = "frenzy"
 effects = Array[ExtResource("3_xih61")]([SubResource("Resource_p3wci")])
 performance = ExtResource("7_a87cs")
+pose = SubResource("Resource_0xvjp")
 
 [sub_resource type="Resource" id="Resource_vqs3l"]
 script = ExtResource("2_fmx2y")
@@ -48,6 +61,12 @@ status_id = "frenzy"
 script = ExtResource("5_a87cs")
 status = ExtResource("8_xjblf")
 target = 1
+
+[sub_resource type="Resource" id="Resource_qekav"]
+script = ExtResource("8_qv4os")
+animation = &"ult"
+frame = 6
+top = 6
 
 [sub_resource type="Resource" id="Resource_fmx2y"]
 script = ExtResource("4_6l057")
@@ -66,6 +85,7 @@ build = "bleed"
 conditions = Array[ExtResource("1_8lmak")]([SubResource("Resource_vqs3l")])
 effects = Array[ExtResource("3_xih61")]([SubResource("Resource_piuk2")])
 performance = ExtResource("7_a87cs")
+pose = SubResource("Resource_qekav")
 
 [sub_resource type="Resource" id="Resource_5psr8"]
 script = ExtResource("2_fmx2y")
@@ -75,6 +95,11 @@ status_id = "frenzy"
 script = ExtResource("5_a87cs")
 status = ExtResource("9_0xvjp")
 target = 1
+
+[sub_resource type="Resource" id="Resource_wqx4l"]
+script = ExtResource("8_qv4os")
+animation = &"ult"
+top = 6
 
 [sub_resource type="Resource" id="Resource_a87cs"]
 script = ExtResource("4_6l057")
@@ -92,6 +117,7 @@ build = "survival"
 conditions = Array[ExtResource("1_8lmak")]([SubResource("Resource_5psr8")])
 effects = Array[ExtResource("3_xih61")]([SubResource("Resource_qprkk")])
 performance = ExtResource("7_a87cs")
+pose = SubResource("Resource_wqx4l")
 
 [resource]
 script = ExtResource("4_6l057")
@@ -108,7 +134,9 @@ category = "special"
 attack_type = "self"
 keywords = PackedStringArray("43vgq4le8g7ma4i9bc0u", "d22dskk3ouqo23i46ahj")
 upgrades = Array[ExtResource("4_6l057")]([SubResource("Resource_e1tl6"), SubResource("Resource_fmx2y"), SubResource("Resource_a87cs")])
+unlock_grade = 5
 build = "frenzy"
 conditions = Array[ExtResource("1_8lmak")]([SubResource("Resource_lhwmi")])
 effects = Array[ExtResource("3_xih61")]([SubResource("Resource_2iccy")])
 performance = ExtResource("7_a87cs")
+pose = SubResource("Resource_xjblf")

@@ -1,53 +1,73 @@
 [gd_scene format=3 uid="uid://owjdiyboiiwf"]
 
 [ext_resource type="Script" uid="uid://dltretw455ht4" path="res://Scripts/ui/status_icon.gd" id="1_p1ts7"]
+[ext_resource type="Texture2D" uid="uid://ch6ys1c84rldo" path="res://Art/ui/ink/icons/blood.png" id="2_xpmf1"]
 
-[node name="StatusIcon" type="Control" unique_id=1767571855]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 3
-anchors_preset = 0
-offset_right = 32.0
-offset_bottom = 32.0
+[node name="StatusIcon" type="MarginContainer" unique_id=1351139307]
+texture_filter = 1
+custom_minimum_size = Vector2(0, 33)
 script = ExtResource("1_p1ts7")
 
-[node name="Fallback" type="ColorRect" parent="." unique_id=1769231936]
-unique_name_in_owner = true
-layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
+[node name="Under" type="Control" parent="." unique_id=715640151]
+layout_mode = 2
 mouse_filter = 2
-color = Color(0.27, 0.47, 0.85, 1)
 
-[node name="Letter" type="Label" parent="." unique_id=1927347317]
+[node name="Hover" type="ColorRect" parent="Under" unique_id=1751168995]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -6.0
+offset_top = -3.0
+offset_right = 6.0
+offset_bottom = 3.0
+mouse_filter = 2
+
+[node name="Box" type="HBoxContainer" parent="." unique_id=1183839825]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Picture" type="TextureRect" parent="Box" unique_id=1630046731]
+unique_name_in_owner = true
+modulate = Color(0.8862745, 0.28235295, 0.23921569, 1)
+texture_filter = 1
+custom_minimum_size = Vector2(0, 27)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+texture = ExtResource("2_xpmf1")
+stretch_mode = 3
+
+[node name="Fallback" type="ColorRect" parent="Box" unique_id=1809280743]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(27, 27)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="Letter" type="Label" parent="Box/Fallback" unique_id=1590320787]
 unique_name_in_owner = true
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Small"
 text = "S"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Picture" type="TextureRect" parent="." unique_id=1301175345]
+[node name="Stacks" type="Label" parent="Box" unique_id=251978754]
 unique_name_in_owner = true
-texture_filter = 1
-layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"Small"
+text = "4"
 
-[node name="Stacks" type="Label" parent="." unique_id=1700762104]
+[node name="Line" type="ColorRect" parent="." unique_id=1503491783]
 unique_name_in_owner = true
-layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = -1.0
-offset_bottom = 2.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 12
-text = "0"
-horizontal_alignment = 2
-vertical_alignment = 2
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2

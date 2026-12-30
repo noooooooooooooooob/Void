@@ -13,3 +13,7 @@ func _init(v: float = 1.0) -> void:
 
 func evaluate(_ctx: EffectContext) -> float:
 	return value
+
+
+func outside_percent() -> float:
+	return value * 100.0

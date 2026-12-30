@@ -1,23 +1,34 @@
 [gd_scene format=3 uid="uid://cpf4aaa6d2m8d"]
 
 [ext_resource type="Script" uid="uid://6cblja556jof" path="res://Scripts/ui/cutscene_log_row.gd" id="1_efddi"]
-[ext_resource type="FontFile" uid="uid://c13si8xashwfm" path="res://Art/fonts/noto_sans_kr/noto_sans_kr_medium.otf" id="2_iljgv"]
 
-[node name="CutsceneLogRow" type="VBoxContainer" unique_id=1331834329]
+[node name="CutsceneLogRow" type="HBoxContainer" unique_id=247380881]
+texture_filter = 1
 size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 36
 script = ExtResource("1_efddi")
 
-[node name="SpeakerName" type="Label" parent="." unique_id=1438029608]
+[node name="SpeakerName" type="Label" parent="." unique_id=1439821132]
 unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+custom_minimum_size = Vector2(282, 45)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
-theme_override_fonts/font = ExtResource("2_iljgv")
-theme_override_font_sizes/font_size = 22
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.6039216, 0.627451, 0.67058825, 1)
+text = "주인공"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
 
-[node name="LineText" type="Label" parent="." unique_id=387082829]
+[node name="LineText" type="Label" parent="." unique_id=234828819]
 unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("2_iljgv")
-theme_override_font_sizes/font_size = 28
+size_flags_horizontal = 3
+theme_type_variation = &"Strong"
+theme_override_colors/font_color = Color(0.9137255, 0.9254902, 0.9254902, 1)
+text = "…이걸 저희 넷이서 가요?"
 autowrap_mode = 3
+language = "ko@lw=phrase"

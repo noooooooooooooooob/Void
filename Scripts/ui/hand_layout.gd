@@ -9,7 +9,8 @@ extends RefCounted
 ## count 장을 width 폭에 놓을 때 카드마다 왼쪽 x (손패 영역 기준, 왼쪽 → 오른쪽).
 ## 전체 폭(count × card_w + 사이 간격)이 width 이하면 가운데 정렬·간격 gap,
 ## 넘으면 첫 카드 x = 0, 마지막 카드 오른쪽 끝 = width 가 되게 간격을 줄인다 (음수 간격 = 겹침).
-static func xs(count: int, card_w: float, width: float, gap: float) -> Array[float]:
+## dot 을 주면 자리를 그 배수로 맞춘다 (픽셀 아트의 한 점 = 3px. 어긋나면 카드 픽셀이 반 칸씩 밀려 보인다).
+static func xs(count: int, card_w: float, width: float, gap: float, dot := 0.0) -> Array[float]:
 	var out: Array[float] = []
 	if count <= 0:
 		return out
@@ -20,7 +21,7 @@ static func xs(count: int, card_w: float, width: float, gap: float) -> Array[flo
 		start = 0.0
 		step = (width - card_w) / (count - 1)
 	for i in count:
-		out.append(start + i * step)
+		out.append(snappedf(start + i * step, dot))
 	return out
 
 

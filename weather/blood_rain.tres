@@ -4,6 +4,7 @@
 [ext_resource type="Resource" uid="uid://bk7hx0rvjfi3h" path="res://statuses/data/weather_blood_rain_ally.tres" id="2_kbocm"]
 [ext_resource type="Resource" uid="uid://yh6q3i64r1x0" path="res://statuses/data/weather_blood_scent.tres" id="3_isdj1"]
 [ext_resource type="Script" uid="uid://ca2p2p884mb7r" path="res://Scripts/battle/weather_data.gd" id="4_b3m0a"]
+[ext_resource type="Texture2D" uid="uid://c8jo3qtn12c17" path="res://Art/ui/ink/icons/drops.png" id="5_kbocm"]
 
 [resource]
 script = ExtResource("4_b3m0a")
@@ -20,5 +21,7 @@ All units gain 1 Bleed every draw phase",
 출혈 걸린 적에게 준 피해의 10%만큼 공격한 아군이 회복
 모든 유닛의 드로우 턴에 출혈 1"
 })
+symbol = ExtResource("5_kbocm")
+symbol_color = Color(1, 0.47843137, 0.41960785, 1)
 ally_statuses = Array[ExtResource("1_4t7um")]([ExtResource("2_kbocm"), ExtResource("3_isdj1")])
 enemy_statuses = Array[ExtResource("1_4t7um")]([ExtResource("3_isdj1")])

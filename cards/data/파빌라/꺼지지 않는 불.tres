@@ -18,3 +18,4 @@ description_loc = Dictionary[String, String]({
 category = "special"
 attack_type = "self"
 keywords = PackedStringArray()
+unlock_grade = 4

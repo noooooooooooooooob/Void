@@ -1,376 +1,190 @@
 [gd_scene format=3 uid="uid://bmj4g8acdo5ev"]
 
-[ext_resource type="Theme" uid="uid://bg60h8oud1q" path="res://Scenes/ui/office_theme.tres" id="1_8258y"]
 [ext_resource type="Script" uid="uid://gb44x6igk73j" path="res://Scripts/ui/title_screen.gd" id="1_s84n8"]
-[ext_resource type="Texture2D" uid="uid://b44diavn2et4c" path="res://Art/ui/title/lavender_grade.svg" id="2_22d8f"]
 [ext_resource type="PackedScene" uid="uid://pltad7wklrlt" path="res://Scenes/ui/office_screen/office_screen.tscn" id="2_s7roi"]
-[ext_resource type="Texture2D" uid="uid://dfeuj2ve5ckwa" path="res://Art/backgrounds/screens/title.png" id="2_w7rxo"]
-[ext_resource type="Texture2D" uid="uid://c30xfse8hquip" path="res://Art/ui/title/vignette.svg" id="3_1qn60"]
-[ext_resource type="Texture2D" uid="uid://5bcu5ngh2vyi" path="res://Art/ui/title/left_fade.svg" id="4_1vd5w"]
-[ext_resource type="Texture2D" uid="uid://dd6uky1xh3v88" path="res://Art/ui/title/bottom_fade.svg" id="5_n5d5u"]
-[ext_resource type="Texture2D" uid="uid://b5lut8uwnkk4l" path="res://Art/ui/title/logo_backdrop.svg" id="6_p1fis"]
-[ext_resource type="Texture2D" uid="uid://c85l5w5lvvl5g" path="res://Art/ui/title/press_key_backdrop.svg" id="7_cru3i"]
-[ext_resource type="Texture2D" uid="uid://ny2kuykrag1" path="res://Art/ui/main_menu/logo_diamond.svg" id="8_cyoyx"]
-[ext_resource type="FontFile" uid="uid://c4325xmxdye0y" path="res://Art/fonts/ibm_plex_mono/ibm_plex_mono_semibold.ttf" id="9_6wkoc"]
-[ext_resource type="Texture2D" uid="uid://db7hom27tei3u" path="res://Art/ui/main_menu/save_card_plate.svg" id="10_gkr08"]
-[ext_resource type="Script" uid="uid://cqd2sempb66eu" path="res://Scripts/ui/notice_label.gd" id="10_rgbmc"]
+[ext_resource type="Texture2D" uid="uid://dd5ycuobwdwvx" path="res://Art/ui/ink/title/logo.png" id="3_6wkoc"]
+[ext_resource type="Texture2D" uid="uid://m6ctdnrrrge" path="res://Art/ui/ink/title/logo_en.png" id="4_rgbmc"]
+[ext_resource type="Texture2D" uid="uid://cwbavlbi27yks" path="res://Art/ui/ink/title/title.png" id="5_gkr08"]
+[ext_resource type="Shader" uid="uid://btn3daj58g643" path="res://Scripts/ui/ink.gdshader" id="6_yukm4"]
+[ext_resource type="PackedScene" uid="uid://beb67ocipats8" path="res://Scenes/ui/toast/toast.tscn" id="8_s2ssk"]
 [ext_resource type="PackedScene" uid="uid://dfrdutfsf8fei" path="res://Scenes/ui/title_screen/main_menu_item.tscn" id="10_yukm4"]
-[ext_resource type="Script" uid="uid://bxpo4vwv0uuj6" path="res://Scripts/ui/ko_only_label.gd" id="11_g1h17"]
 [ext_resource type="PackedScene" uid="uid://hnrjvqpehfxa" path="res://Scenes/ui/settings_panel/settings_panel.tscn" id="15_s7roi"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6wkoc"]
+resource_local_to_scene = true
+shader = ExtResource("6_yukm4")
+shader_parameter/ink_color = null
+shader_parameter/margin = Vector4(-1, -1, -1, -1)
+shader_parameter/bottom_lift = null
+shader_parameter/hole = Vector4(1548, 534, 708, 588)
+shader_parameter/hole_b = null
+shader_parameter/spread = null
+shader_parameter/side_weight = null
+shader_parameter/big = 39.0
+shader_parameter/small = 18.0
+shader_parameter/grain = 6.0
+shader_parameter/soft = null
+shader_parameter/seed = null
+
+[sub_resource type="Animation" id="Animation_rgbmc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ink:material:shader_parameter/spread")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_gkr08"]
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ink:material:shader_parameter/spread")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(0.33333334, 1),
+"update": 0,
+"values": [690.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yukm4"]
+_data = {
+&"RESET": SubResource("Animation_rgbmc"),
+&"open": SubResource("Animation_gkr08")
+}
+
 [node name="TitleScreen" type="Control" unique_id=1423069208]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_8258y")
 script = ExtResource("1_s84n8")
 office_scene = ExtResource("2_s7roi")
+logos = Dictionary[String, Texture2D]({
+"en": ExtResource("4_rgbmc"),
+"ko": ExtResource("3_6wkoc")
+})
 
-[node name="Bg" type="ColorRect" parent="." unique_id=471232286]
-layout_mode = 1
-anchors_preset = 15
+[node name="Back" type="ColorRect" parent="." unique_id=50984044]
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 mouse_filter = 2
-color = Color(0.101960786, 0.07450981, 0.047058824, 1)
+color = Color(0.043137256, 0.043137256, 0.05490196, 1)
 
-[node name="KeyArt" type="TextureRect" parent="." unique_id=802669218]
-layout_mode = 1
-anchors_preset = 15
+[node name="Picture" type="TextureRect" parent="." unique_id=821266902]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_left = -1920.0
 mouse_filter = 2
-texture = ExtResource("2_w7rxo")
+texture = ExtResource("5_gkr08")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="LavenderGrade" type="TextureRect" parent="." unique_id=1578728921]
-layout_mode = 1
-anchors_preset = 15
+[node name="Ink" type="ColorRect" parent="." unique_id=1195318487]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_6wkoc")
+layout_mode = 0
+anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_left = -1920.0
 mouse_filter = 2
-texture = ExtResource("2_22d8f")
-expand_mode = 1
 
-[node name="Vignette" type="TextureRect" parent="." unique_id=925422957]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("3_1qn60")
-expand_mode = 1
-
-[node name="LeftFade" type="TextureRect" parent="." unique_id=471279520]
+[node name="Logo" type="TextureRect" parent="." unique_id=55596000]
 unique_name_in_owner = true
 layout_mode = 0
-offset_right = 1100.0
-offset_bottom = 1080.0
+offset_left = 90.0
+offset_top = 120.0
+offset_right = 780.0
+offset_bottom = 600.0
 mouse_filter = 2
-texture = ExtResource("4_1vd5w")
-expand_mode = 1
+texture = ExtResource("3_6wkoc")
 
-[node name="BottomFade" type="TextureRect" parent="." unique_id=550229605]
-layout_mode = 0
-offset_top = 880.0
-offset_right = 1920.0
-offset_bottom = 1080.0
-mouse_filter = 2
-texture = ExtResource("5_n5d5u")
-expand_mode = 1
-
-[node name="VerticalLabel" type="Label" parent="." unique_id=2033449042]
-modulate = Color(1, 1, 1, 0.45)
-layout_mode = 0
-offset_left = 1890.0
-offset_top = 300.0
-offset_right = 1890.0
-offset_bottom = 300.0
-rotation = 1.5708
-theme_type_variation = &"MonoLabel"
-theme_override_colors/font_color = Color(0.65882355, 0.5686275, 0.41568628, 1)
-text = "VOID PURIFIER   —   DISTRICT 07   —   EST. 1924"
-
-[node name="LogoBackdrop" type="TextureRect" parent="." unique_id=128832623]
+[node name="Menu" type="VBoxContainer" parent="." unique_id=917432690]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 330.0
-offset_top = 160.0
-offset_right = 330.0
-offset_bottom = 160.0
-mouse_filter = 2
-texture = ExtResource("6_p1fis")
-
-[node name="PressKeyBackdrop" type="TextureRect" parent="." unique_id=1389293190]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 510.0
-offset_top = 680.0
+offset_left = 120.0
+offset_top = 627.0
 offset_right = 510.0
-offset_bottom = 680.0
-mouse_filter = 2
-texture = ExtResource("7_cru3i")
-
-[node name="Logo" type="VBoxContainer" parent="." unique_id=1627530758]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 460.0
-offset_top = 300.0
-offset_right = 1460.0
-offset_bottom = 300.0
+offset_bottom = 1005.0
 mouse_filter = 2
 theme_override_constants/separation = 0
-
-[node name="Sub" type="Label" parent="Logo" unique_id=282247654]
-layout_mode = 2
-theme_type_variation = &"MonoLabel"
-theme_override_colors/font_color = Color(0.6901961, 0.5411765, 0.2901961, 1)
-theme_override_font_sizes/font_size = 13
-text = "A  VOID  PURIFICATION  TALE"
-horizontal_alignment = 1
-
-[node name="TitleKo" type="Label" parent="Logo" unique_id=1652136997]
-layout_mode = 2
-theme_type_variation = &"LogoKo"
-text = "UI_TITLE_NAME"
-horizontal_alignment = 1
-
-[node name="TitleEn" type="Label" parent="Logo" unique_id=1592065651]
-layout_mode = 2
-theme_type_variation = &"LogoEn"
-text = "Void Purifier"
-horizontal_alignment = 1
-script = ExtResource("11_g1h17")
-
-[node name="Working" type="Label" parent="Logo" unique_id=1423094126]
-layout_mode = 2
-theme_type_variation = &"MonoLabel"
-theme_override_colors/font_color = Color(0.8627451, 0.78431374, 0.6039216, 0.54901963)
-theme_override_font_sizes/font_size = 12
-text = "UI_TITLE_WORKING"
-horizontal_alignment = 1
-
-[node name="RuleRow" type="HBoxContainer" parent="Logo" unique_id=743588085]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = -5
-alignment = 1
-
-[node name="Line" type="ColorRect" parent="Logo/RuleRow" unique_id=1256973768]
-custom_minimum_size = Vector2(400, 1)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-color = Color(0.6901961, 0.5411765, 0.2901961, 0.6)
-
-[node name="Diamond" type="TextureRect" parent="Logo/RuleRow" unique_id=65180063]
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("8_cyoyx")
-stretch_mode = 3
-
-[node name="PressAnyKey" type="Control" parent="." unique_id=525655630]
-unique_name_in_owner = true
-anchors_preset = 0
-offset_left = 560.0
-offset_top = 790.0
-offset_right = 1360.0
-offset_bottom = 850.0
-mouse_filter = 2
-
-[node name="LineL" type="ColorRect" parent="PressAnyKey" unique_id=1889045315]
-layout_mode = 0
-offset_left = 100.0
-offset_top = 28.0
-offset_right = 240.0
-offset_bottom = 29.0
-mouse_filter = 2
-color = Color(0.6901961, 0.5411765, 0.2901961, 0.6)
-
-[node name="LineR" type="ColorRect" parent="PressAnyKey" unique_id=210749103]
-layout_mode = 0
-offset_left = 560.0
-offset_top = 28.0
-offset_right = 700.0
-offset_bottom = 29.0
-mouse_filter = 2
-color = Color(0.6901961, 0.5411765, 0.2901961, 0.6)
-
-[node name="PressAnyKeyText" type="Label" parent="PressAnyKey" unique_id=1069741238]
-unique_name_in_owner = true
-layout_mode = 0
-offset_top = 16.0
-offset_right = 800.0
-offset_bottom = 40.0
-theme_override_colors/font_color = Color(0.8627451, 0.78431374, 0.6039216, 1)
-theme_override_fonts/font = ExtResource("9_6wkoc")
-theme_override_font_sizes/font_size = 16
-text = "PRESS ANY KEY"
-horizontal_alignment = 1
-
-[node name="Ko" type="Label" parent="PressAnyKey" unique_id=1380901797]
-layout_mode = 0
-offset_top = 40.0
-offset_right = 800.0
-offset_bottom = 63.0
-theme_type_variation = &"StatusText"
-theme_override_colors/font_color = Color(0.65882355, 0.5686275, 0.41568628, 1)
-text = "UI_TITLE_PRESS_ANY_KEY"
-horizontal_alignment = 1
-script = ExtResource("11_g1h17")
-
-[node name="Menu" type="VBoxContainer" parent="." unique_id=618770792]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 104.0
-offset_top = 440.0
-offset_right = 624.0
-offset_bottom = 440.0
-theme_override_constants/separation = 8
 
 [node name="Continue" parent="Menu" unique_id=1540801926 instance=ExtResource("10_yukm4")]
 layout_mode = 2
 title_key = "UI_TITLE_MENU_CONTINUE"
-subtitle = "Continue"
+disabled = true
 
-[node name="NewGame" parent="Menu" unique_id=1185472046 instance=ExtResource("10_yukm4")]
+[node name="NewGame" parent="Menu" unique_id=1066799548 instance=ExtResource("10_yukm4")]
 layout_mode = 2
-number = "02"
-title_key = "UI_TITLE_MENU_NEW_GAME"
-subtitle = "New Game"
 
-[node name="Load" parent="Menu" unique_id=1330866965 instance=ExtResource("10_yukm4")]
+[node name="Load" parent="Menu" unique_id=718442934 instance=ExtResource("10_yukm4")]
 layout_mode = 2
-number = "03"
 title_key = "UI_TITLE_MENU_LOAD"
-subtitle = "Load"
+disabled = true
 
-[node name="Settings" parent="Menu" unique_id=1275052362 instance=ExtResource("10_yukm4")]
+[node name="Settings" parent="Menu" unique_id=901270132 instance=ExtResource("10_yukm4")]
 layout_mode = 2
-number = "04"
 title_key = "UI_COMMON_SETTINGS"
-subtitle = "Settings"
 
-[node name="Credits" parent="Menu" unique_id=192942510 instance=ExtResource("10_yukm4")]
+[node name="Credits" parent="Menu" unique_id=249407971 instance=ExtResource("10_yukm4")]
 layout_mode = 2
-number = "05"
 title_key = "UI_TITLE_MENU_CREDITS"
-subtitle = "Credits"
 
-[node name="Quit" parent="Menu" unique_id=1723972456 instance=ExtResource("10_yukm4")]
+[node name="Quit" parent="Menu" unique_id=726730610 instance=ExtResource("10_yukm4")]
 layout_mode = 2
-number = "06"
 title_key = "UI_TITLE_MENU_QUIT"
-subtitle = "Quit"
 
-[node name="SaveCard" type="Control" parent="." unique_id=1978737907]
-unique_name_in_owner = true
-visible = false
-anchors_preset = 0
-offset_left = 620.0
-offset_top = 432.0
-offset_right = 1020.0
-offset_bottom = 622.0
-mouse_filter = 2
-
-[node name="Link" type="ColorRect" parent="SaveCard" unique_id=354879410]
+[node name="Version" type="Label" parent="." unique_id=659522268]
 layout_mode = 0
-offset_left = -60.0
-offset_top = 40.0
-offset_bottom = 41.0
-mouse_filter = 2
-color = Color(0.49411765, 0.16470589, 0.11764706, 0.6)
-
-[node name="Plate" type="TextureRect" parent="SaveCard" unique_id=692009398]
-layout_mode = 0
-offset_left = -20.0
-offset_top = -20.0
-offset_right = -20.0
-offset_bottom = -20.0
-mouse_filter = 2
-texture = ExtResource("10_gkr08")
-
-[node name="Caption" type="Label" parent="SaveCard" unique_id=1454945032]
-layout_mode = 0
-offset_left = 24.0
-offset_top = 20.0
-offset_right = 24.0
-offset_bottom = 20.0
-theme_type_variation = &"MonoLabel"
-text = "UI_TITLE_SAVE_CAPTION"
-
-[node name="Day" type="Label" parent="SaveCard" unique_id=1926411196]
-layout_mode = 0
-offset_left = 24.0
-offset_top = 44.0
-offset_right = 24.0
-offset_bottom = 44.0
-theme_type_variation = &"TitleKo"
-text = "UI_TITLE_SAVE_DAY"
-
-[node name="Detail" type="Label" parent="SaveCard" unique_id=665720569]
-layout_mode = 0
-offset_left = 24.0
-offset_top = 90.0
-offset_right = 24.0
-offset_bottom = 90.0
-theme_type_variation = &"StatusText"
-text = "UI_TITLE_SAVE_PENDING"
-
-[node name="Hint" type="Label" parent="." unique_id=811367733]
-unique_name_in_owner = true
-modulate = Color(1, 1, 1, 0.6)
-layout_mode = 0
-offset_left = 1020.0
-offset_top = 1020.0
-offset_right = 1820.0
-offset_bottom = 1043.0
-theme_type_variation = &"MonoLabel"
-theme_override_colors/font_color = Color(0.65882355, 0.5686275, 0.41568628, 1)
-theme_override_font_sizes/font_size = 12
-text = "UI_TITLE_HINT"
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -330.0
+offset_top = -48.0
+offset_right = -30.0
+offset_bottom = -21.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_type_variation = &"Small"
+theme_override_colors/font_color = Color(0.6039216, 0.627451, 0.67058825, 1)
+text = "0.1.0"
 horizontal_alignment = 2
 
-[node name="Version" type="Label" parent="." unique_id=1937246130]
-modulate = Color(1, 1, 1, 0.5)
-layout_mode = 0
-offset_left = 120.0
-offset_top = 1022.0
-offset_right = 120.0
-offset_bottom = 1022.0
-theme_type_variation = &"MonoLabel"
-theme_override_colors/font_color = Color(0.65882355, 0.5686275, 0.41568628, 1)
-theme_override_font_sizes/font_size = 12
-text = "v0.1.0"
-
-[node name="Notice" type="Label" parent="." unique_id=1470687000]
+[node name="Toast" parent="." unique_id=613964733 instance=ExtResource("8_s2ssk")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 0
-offset_left = 460.0
-offset_top = 980.0
-offset_right = 1460.0
-offset_bottom = 1004.0
-theme_type_variation = &"StatusText"
-theme_override_colors/font_color = Color(0.8627451, 0.78431374, 0.6039216, 1)
-horizontal_alignment = 1
-script = ExtResource("10_rgbmc")
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 102.0
+offset_bottom = 102.0
+grow_horizontal = 2
 
-[node name="SettingsPanel" parent="." unique_id=1102423267 instance=ExtResource("15_s7roi")]
+[node name="SettingsPanel" parent="." unique_id=321158834 instance=ExtResource("15_s7roi")]
 unique_name_in_owner = true
 layout_mode = 1
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = 15
 show_language = true
+dim_behind = false
+
+[node name="Player" type="AnimationPlayer" parent="." unique_id=1327813882]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_yukm4")

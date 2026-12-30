@@ -1,0 +1,428 @@
+[gd_scene format=3 uid="uid://qayk2qhih6p6"]
+
+[ext_resource type="Script" uid="uid://rca4tysajt36" path="res://Scripts/ui/journal.gd" id="1_2gwx1"]
+[ext_resource type="Texture2D" uid="uid://dibk5pnwjh2mk" path="res://Art/ui/ink/board/board.png" id="2_sa4mi"]
+[ext_resource type="Texture2D" uid="uid://mtofg1ag0l7w" path="res://Art/ui/ink/icons/esc.png" id="3_ch3cy"]
+[ext_resource type="Texture2D" uid="uid://bdhpa4mv0om0q" path="res://Art/ui/ink/paper/note_a.png" id="4_8k3vo"]
+[ext_resource type="Texture2D" uid="uid://c7hsmipncltsc" path="res://Art/ui/ink/board/pin_brass.png" id="5_dywm5"]
+[ext_resource type="PackedScene" uid="uid://n64lsla8yt1s" path="res://Scenes/ui/office_screen/page_strip.tscn" id="6_jgfhr"]
+[ext_resource type="Script" uid="uid://hk0n7b17i4oe" path="res://Scripts/ui/swipe_row.gd" id="7_06phj"]
+[ext_resource type="PackedScene" uid="uid://cd11iwd83wemd" path="res://Scenes/ui/office_screen/journal_photo.tscn" id="8_hpncc"]
+[ext_resource type="Texture2D" uid="uid://dk2saxwar2ki4" path="res://Art/ui/ink/journal/orphanage.png" id="9_awgcn"]
+[ext_resource type="Texture2D" uid="uid://r5is4cb6yeyq" path="res://Art/ui/ink/journal/first_office.png" id="10_ne0td"]
+[ext_resource type="Texture2D" uid="uid://bx32hjeom4jnx" path="res://Art/ui/ink/paper/journal_b.png" id="11_48vlm"]
+[ext_resource type="Texture2D" uid="uid://d2gde0tt36dvu" path="res://Art/ui/ink/paper/journal_locked_b.png" id="12_3metd"]
+[ext_resource type="Texture2D" uid="uid://jws6l2j87ant" path="res://Art/ui/ink/journal/train.png" id="13_16eus"]
+[ext_resource type="Texture2D" uid="uid://smjd6nvpj3i3" path="res://Art/ui/ink/paper/journal_c.png" id="14_aaf5s"]
+[ext_resource type="Texture2D" uid="uid://bhfx4ys8lxuch" path="res://Art/ui/ink/paper/journal_locked_c.png" id="15_sq5cu"]
+[ext_resource type="Script" uid="uid://cffp4h4q0l1uy" path="res://Scripts/ui/red_thread.gd" id="16_xaku1"]
+[ext_resource type="Texture2D" uid="uid://cm22q8ox1aria" path="res://Art/ui/ink/icons/left.png" id="17_ay5kg"]
+[ext_resource type="Texture2D" uid="uid://cr10l1vmsf61y" path="res://Art/ui/ink/icons/right.png" id="18_aqhts"]
+[ext_resource type="PackedScene" uid="uid://beb67ocipats8" path="res://Scenes/ui/toast/toast.tscn" id="19_li2bw"]
+
+[node name="Journal" type="Control" unique_id=2101721919]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_2gwx1")
+title_key = "UI_OFFICE_MENU_JOURNAL"
+show_placeholder = false
+
+[node name="Board" type="NinePatchRect" parent="." unique_id=462361504]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("2_sa4mi")
+patch_margin_left = 81
+patch_margin_top = 81
+patch_margin_right = 81
+patch_margin_bottom = 81
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Content" type="Control" parent="." unique_id=342373181]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+
+[node name="Head" type="HBoxContainer" parent="Content" unique_id=708142103]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 72.0
+offset_top = 12.0
+offset_right = 1572.0
+offset_bottom = 84.0
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Plate" type="PanelContainer" parent="Content/Head" unique_id=1529472747]
+custom_minimum_size = Vector2(0, 69)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"BoardPlate"
+
+[node name="Title" type="Label" parent="Content/Head/Plate" unique_id=1756701713]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PlateTitle"
+text = "UI_OFFICE_MENU_JOURNAL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HintBox" type="MarginContainer" parent="Content/Head" unique_id=151738338]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 21
+theme_override_constants/margin_top = 27
+
+[node name="Hint" type="Label" parent="Content/Head/HintBox" unique_id=206982124]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8627451, 0.77254903, 0.57254905, 1)
+text = "UI_JOURNAL_HINT"
+
+[node name="CloseButton" type="Button" parent="Content" unique_id=1077800678]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1818.0
+offset_top = 30.0
+offset_right = 1818.0
+offset_bottom = 30.0
+grow_horizontal = 0
+focus_mode = 0
+theme_type_variation = &"TagButton"
+text = "UI_OFFICE_PANEL_CLOSE"
+icon = ExtResource("3_ch3cy")
+icon_alignment = 2
+
+[node name="Note" type="TextureRect" parent="Content" unique_id=1668253038]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 795.0
+offset_top = 387.0
+offset_right = 1125.0
+offset_bottom = 693.0
+mouse_filter = 2
+texture = ExtResource("4_8k3vo")
+
+[node name="Pin" type="TextureRect" parent="Content/Note" unique_id=1840263278]
+layout_mode = 0
+offset_left = 150.0
+offset_top = -6.0
+offset_right = 174.0
+offset_bottom = 18.0
+mouse_filter = 2
+texture = ExtResource("5_dywm5")
+
+[node name="Text" type="Label" parent="Content/Note" unique_id=1444732245]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 60.0
+offset_right = 294.0
+offset_bottom = 240.0
+theme_type_variation = &"PaperText"
+text = "UI_COMMON_PREPARING"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+language = "ko@lw=phrase"
+
+[node name="Row" type="Control" parent="." unique_id=345994733 node_paths=PackedStringArray("track")]
+unique_name_in_owner = true
+clip_contents = true
+anchors_preset = 0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 33.0
+offset_top = -447.0
+offset_right = -33.0
+offset_bottom = 507.0
+script = ExtResource("7_06phj")
+track = NodePath("Track")
+
+[node name="Track" type="Control" parent="Row" unique_id=733653142]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -960.0
+offset_right = 4434.0
+mouse_filter = 2
+
+[node name="Photos" type="Control" parent="Row/Track" unique_id=1958793614]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Photo1" parent="Row/Track/Photos" unique_id=1517850814 instance=ExtResource("8_hpncc")]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 189.0
+offset_right = 618.0
+offset_bottom = 603.0
+cutscene = "res://Scenes/cutscenes/scene_01_orphanage.tscn"
+title_key = "UI_STORY_01"
+picture = ExtResource("9_awgcn")
+
+[node name="Photo2" parent="Row/Track/Photos" unique_id=1369285253 instance=ExtResource("8_hpncc")]
+layout_mode = 0
+offset_left = 639.0
+offset_top = 279.0
+offset_right = 1209.0
+offset_bottom = 693.0
+cutscene = "res://Scenes/cutscenes/scene_02_first_office.tscn"
+number = 2
+title_key = "UI_STORY_02"
+picture = ExtResource("10_ne0td")
+paper = ExtResource("11_48vlm")
+locked_paper = ExtResource("12_3metd")
+
+[node name="Photo3" parent="Row/Track/Photos" unique_id=1619322374 instance=ExtResource("8_hpncc")]
+layout_mode = 0
+offset_left = 1230.0
+offset_top = 171.0
+offset_right = 1800.0
+offset_bottom = 585.0
+cutscene = "res://Scenes/cutscenes/scene_03_train.tscn"
+number = 3
+title_key = "UI_STORY_03"
+picture = ExtResource("13_16eus")
+selected = true
+paper = ExtResource("14_aaf5s")
+locked_paper = ExtResource("15_sq5cu")
+
+[node name="Photo4" parent="Row/Track/Photos" unique_id=338029321 instance=ExtResource("8_hpncc")]
+layout_mode = 0
+offset_left = 1821.0
+offset_top = 261.0
+offset_right = 2391.0
+offset_bottom = 675.0
+number = 4
+
+[node name="Photo5" parent="Row/Track/Photos" unique_id=1766839030 instance=ExtResource("8_hpncc")]
+layout_mode = 0
+offset_left = 2412.0
+offset_top = 195.0
+offset_right = 2982.0
+offset_bottom = 609.0
+number = 5
+paper = ExtResource("11_48vlm")
+locked_paper = ExtResource("12_3metd")
+
+[node name="Photo6" parent="Row/Track/Photos" unique_id=1009407972 instance=ExtResource("8_hpncc")]
+layout_mode = 0
+offset_left = 3003.0
+offset_top = 285.0
+offset_right = 3573.0
+offset_bottom = 699.0
+number = 6
+paper = ExtResource("14_aaf5s")
+locked_paper = ExtResource("15_sq5cu")
+
+[node name="Photo7" parent="Row/Track/Photos" unique_id=1841333789 instance=ExtResource("8_hpncc")]
+layout_mode = 0
+offset_left = 3594.0
+offset_top = 177.0
+offset_right = 4164.0
+offset_bottom = 591.0
+number = 7
+
+[node name="Photo8" parent="Row/Track/Photos" unique_id=2144042652 instance=ExtResource("8_hpncc")]
+layout_mode = 0
+offset_left = 4185.0
+offset_top = 255.0
+offset_right = 4755.0
+offset_bottom = 669.0
+number = 8
+paper = ExtResource("11_48vlm")
+locked_paper = ExtResource("12_3metd")
+
+[node name="Photo9" parent="Row/Track/Photos" unique_id=549403439 instance=ExtResource("8_hpncc")]
+layout_mode = 0
+offset_left = 4776.0
+offset_top = 201.0
+offset_right = 5346.0
+offset_bottom = 615.0
+number = 9
+paper = ExtResource("14_aaf5s")
+locked_paper = ExtResource("15_sq5cu")
+
+[node name="Threads" type="Control" parent="Row/Track" unique_id=2087517888]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Thread0" type="Control" parent="Row/Track/Threads" unique_id=1270233032 node_paths=PackedStringArray("to_node")]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("16_xaku1")
+from = Vector2(-990, -279)
+to_node = NodePath("../../Photos/Photo1")
+sag = 528.0
+
+[node name="Thread1" type="Control" parent="Row/Track/Threads" unique_id=1659585320 node_paths=PackedStringArray("from_node", "to_node")]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("16_xaku1")
+from_node = NodePath("../../Photos/Photo1")
+to_node = NodePath("../../Photos/Photo2")
+sag = 66.0
+
+[node name="Thread2" type="Control" parent="Row/Track/Threads" unique_id=2069166803 node_paths=PackedStringArray("from_node", "to_node")]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("16_xaku1")
+from_node = NodePath("../../Photos/Photo2")
+to_node = NodePath("../../Photos/Photo3")
+sag = 66.0
+
+[node name="Thread3" type="Control" parent="Row/Track/Threads" unique_id=73376338 node_paths=PackedStringArray("from_node", "to_node")]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("16_xaku1")
+from_node = NodePath("../../Photos/Photo3")
+to_node = NodePath("../../Photos/Photo4")
+sag = 66.0
+
+[node name="Thread4" type="Control" parent="Row/Track/Threads" unique_id=824911781 node_paths=PackedStringArray("from_node", "to_node")]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("16_xaku1")
+from_node = NodePath("../../Photos/Photo4")
+to_node = NodePath("../../Photos/Photo5")
+sag = 66.0
+
+[node name="Thread5" type="Control" parent="Row/Track/Threads" unique_id=1584197524 node_paths=PackedStringArray("from_node", "to_node")]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("16_xaku1")
+from_node = NodePath("../../Photos/Photo5")
+to_node = NodePath("../../Photos/Photo6")
+sag = 66.0
+
+[node name="Thread6" type="Control" parent="Row/Track/Threads" unique_id=2088295510 node_paths=PackedStringArray("from_node", "to_node")]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("16_xaku1")
+from_node = NodePath("../../Photos/Photo6")
+to_node = NodePath("../../Photos/Photo7")
+sag = 66.0
+
+[node name="Thread7" type="Control" parent="Row/Track/Threads" unique_id=590204642 node_paths=PackedStringArray("from_node", "to_node")]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("16_xaku1")
+from_node = NodePath("../../Photos/Photo7")
+to_node = NodePath("../../Photos/Photo8")
+sag = 66.0
+
+[node name="Thread8" type="Control" parent="Row/Track/Threads" unique_id=1001352653 node_paths=PackedStringArray("from_node", "to_node")]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("16_xaku1")
+from_node = NodePath("../../Photos/Photo8")
+to_node = NodePath("../../Photos/Photo9")
+sag = 66.0
+
+[node name="Thread9" type="Control" parent="Row/Track/Threads" unique_id=1747781653 node_paths=PackedStringArray("from_node")]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("16_xaku1")
+to = Vector2(6384, 204)
+from_node = NodePath("../../Photos/Photo9")
+sag = 306.0
+
+[node name="Strip" parent="." unique_id=543595003 instance=ExtResource("6_jgfhr")]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -282.0
+offset_top = 435.0
+offset_right = 282.0
+offset_bottom = 477.0
+grow_horizontal = 2
+
+[node name="Left" type="Button" parent="." unique_id=172073023]
+unique_name_in_owner = true
+z_index = 2
+layout_mode = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 66.0
+offset_bottom = 108.0
+focus_mode = 0
+theme_type_variation = &"SideButton"
+icon = ExtResource("17_ay5kg")
+icon_alignment = 1
+
+[node name="Right" type="Button" parent="." unique_id=1095948985]
+unique_name_in_owner = true
+z_index = 2
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -66.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 108.0
+focus_mode = 0
+theme_type_variation = &"SideButton"
+icon = ExtResource("18_aqhts")
+icon_alignment = 1
+
+[node name="Toast" parent="." unique_id=613964733 instance=ExtResource("19_li2bw")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = -438.0
+offset_bottom = -438.0
+grow_horizontal = 2

@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://b0aivv6wy5tjq"]
+
+[ext_resource type="Script" uid="uid://day48ntu4y3sf" path="res://Scripts/ui/room_choice.gd" id="1_33dwt"]
+[ext_resource type="Texture2D" uid="uid://dervl35rmwuwx" path="res://Art/ui/ink/icons/heart.png" id="2_mvh7y"]
+[ext_resource type="Texture2D" uid="uid://0dxh1rd7rr4l" path="res://Art/ui/ink/icons/shard.png" id="3_5fv62"]
+[ext_resource type="Texture2D" uid="uid://750y76lc58cg" path="res://Art/ui/ink/marks/lamp_on.png" id="4_3wflv"]
+
+[node name="RoomChoice" type="Button" unique_id=1178677766]
+texture_filter = 1
+custom_minimum_size = Vector2(678, 138)
+offset_right = 678.0
+offset_bottom = 138.0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"RowButton"
+script = ExtResource("1_33dwt")
+title_key = "UI_ROOM_HOUSE_ENTER"
+effect = 1
+
+[node name="Lift" type="Control" parent="." unique_id=1469926138]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Lift" unique_id=1755019987]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+offset_left = 30.0
+offset_top = -3.0
+offset_right = -21.0
+offset_bottom = 76.0
+theme_type_variation = &"Title54"
+theme_override_colors/font_color = Color(0.043137256, 0.043137256, 0.05490196, 1)
+text = "UI_ROOM_HOUSE_ENTER"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Parts" type="HBoxContainer" parent="Lift" unique_id=1520320430]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 30.0
+offset_top = 84.0
+offset_right = 30.0
+offset_bottom = 126.0
+mouse_filter = 2
+theme_override_constants/separation = 36
+
+[node name="Hurt" type="HBoxContainer" parent="Lift/Parts" unique_id=220111720]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Lift/Parts/Hurt" unique_id=1428840952]
+modulate = Color(0.5568628, 0.11372549, 0.09411765, 1)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_mvh7y")
+stretch_mode = 3
+
+[node name="HurtText" type="Label" parent="Lift/Parts/Hurt" unique_id=2141783978]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_colors/font_color = Color(0.5568628, 0.11372549, 0.09411765, 1)
+text = "모두 -6"
+
+[node name="Heal" type="HBoxContainer" parent="Lift/Parts" unique_id=1416350954]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Lift/Parts/Heal" unique_id=434278387]
+modulate = Color(0.12156863, 0.3137255, 0.09803922, 1)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_mvh7y")
+stretch_mode = 3
+
+[node name="HealText" type="Label" parent="Lift/Parts/Heal" unique_id=1312857341]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_colors/font_color = Color(0.12156863, 0.3137255, 0.09803922, 1)
+text = "모두 +30%"
+
+[node name="Shard" type="HBoxContainer" parent="Lift/Parts" unique_id=1335002364]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Lift/Parts/Shard" unique_id=681928987]
+modulate = Color(0.27450982, 0.1882353, 0.6039216, 1)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_5fv62")
+stretch_mode = 3
+
+[node name="ShardText" type="Label" parent="Lift/Parts/Shard" unique_id=874989341]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_colors/font_color = Color(0.27450982, 0.1882353, 0.6039216, 1)
+text = "+30"
+
+[node name="Lamp" type="HBoxContainer" parent="Lift/Parts" unique_id=123516097]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Lift/Parts/Lamp" unique_id=1531200041]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("4_3wflv")
+stretch_mode = 3
+
+[node name="LampText" type="Label" parent="Lift/Parts/Lamp" unique_id=903315447]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_colors/font_color = Color(0.043137256, 0.043137256, 0.05490196, 1)
+text = "+2"

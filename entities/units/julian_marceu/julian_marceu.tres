@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://bruw0vyfwbuk6"]
+
+[ext_resource type="Script" uid="uid://kisxlddil2ft" path="res://Scripts/cards/card_pose.gd" id="1_a06ll"]
+[ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="2_ex7l6"]
+[ext_resource type="Script" uid="uid://c8h6cb4oavceo" path="res://Scripts/statuses/equipment_data.gd" id="3_lvje5"]
+[ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="4_mqbpx"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="5_113hs"]
+[ext_resource type="Texture2D" uid="uid://bd1kt3smv6yax" path="res://Art/ui/ink/people/julian_marceu.png" id="6_rrvy4"]
+[ext_resource type="Texture2D" uid="uid://d1j2fq3cyyaeo" path="res://Art/ui/ink/people/julian_marceu_small.png" id="7_xwoq7"]
+[ext_resource type="Script" uid="uid://d1mc58d4xcsay" path="res://Scripts/battle/unit_data.gd" id="8_w16ey"]
+
+[resource]
+script = ExtResource("8_w16ey")
+name_loc = Dictionary[String, String]({
+"ko": "율리안 마르소"
+})
+grade = 5
+intro_loc = Dictionary[String, String]({
+"ko": "빛의 교단"
+})
+photo = ExtResource("6_rrvy4")
+photo_small = ExtResource("7_xwoq7")

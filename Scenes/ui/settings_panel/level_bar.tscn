@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://v3tixmvik8mh"]
+
+[ext_resource type="Script" uid="uid://1jlw32bsa2i8" path="res://Scripts/ui/level_bar.gd" id="1_wekvt"]
+
+[node name="LevelBar" type="HSlider" unique_id=2075236099]
+texture_filter = 1
+custom_minimum_size = Vector2(420, 45)
+offset_right = 420.0
+offset_bottom = 45.0
+mouse_filter = 1
+theme_type_variation = &"LevelBar"
+max_value = 10.0
+value = 6.0
+script = ExtResource("1_wekvt")
+
+[node name="Number" type="Label" parent="." unique_id=2111070176]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 0
+offset_left = 444.0
+offset_top = 6.0
+offset_right = 534.0
+offset_bottom = 48.0
+theme_type_variation = &"Strong"
+text = "6"

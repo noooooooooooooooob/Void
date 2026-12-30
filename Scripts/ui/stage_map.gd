@@ -231,14 +231,8 @@ func _arrive() -> void:
 		return
 	elif node.is_battle():
 		_ask_battle()
-	elif node.kind == K.LOOT:
-		var data := StageRun.EXPLORE
-		var body := tr("UI_STAGE_LOOT_LAMP").format({"lamp": data.loot_lamp}) if StageRun.pick_loot() \
-			else tr("UI_STAGE_LOOT_SHARDS").format({"shards": data.loot_shards})
-		_show_panel(_kind_name(node), body)
-		refresh()
 	else:
-		# 이벤트·휴식·상점은 바로 그 화면으로
+		# 이벤트·짐·휴식·상점은 바로 그 화면으로
 		StageRun.enter_current()
 
 

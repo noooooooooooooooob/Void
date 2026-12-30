@@ -27,3 +27,7 @@ func evaluate(ctx: EffectContext) -> float:
 	var missing := (1.0 - float(u.hp) / max_hp) * 100.0
 	# 부동소수 오차로 30.000001% 가 2단계가 되지 않게 아주 작은 값을 더해 내림
 	return base + per_step * floorf(missing / step_percent + 0.000001)
+
+
+func outside_percent() -> float:
+	return base * 100.0

@@ -72,6 +72,7 @@ static func contract() -> RequestData:
 	r.outskirts = true
 	r.map_position = Vector2(.505,.245)
 	r.background = load("res://Scenes/backgrounds/village_square.tscn")
+	r.photo = load("res://Art/ui/ink/requests/village.png")
 	return r
 
 

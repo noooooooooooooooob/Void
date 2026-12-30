@@ -58,6 +58,8 @@ func open_log(lines: Array[Dictionary]) -> void:
 		row.set_line(line["name"], line["text"])
 	_bar.hide()  # 기록 창 닫기 버튼과 겹쳐 보이지 않게
 	_log_panel.show()
+	%Player.play(&"open")
+	%Player.advance(0.0 if GameSettings.ink_motion else %Player.current_animation_length)
 	get_tree().paused = true
 	# 줄바꿈 높이가 정해지려면 배치가 두 번 돌아야 한다 → 그 뒤 가장 최근 대사(맨 아래)로 내린다
 	await get_tree().process_frame

@@ -85,3 +85,29 @@ func test_pick_list_skips_non_dictionary() -> void:
 func test_pick_string_name_value() -> void:
 	TranslationServer.set_locale("en")
 	assert_eq(Loc.pick({"ko": &"방어"}), "방어")
+
+
+# --- 조사 (2026-12-30): 글에 "을(를)" 처럼 적어 두면 앞 글자의 받침에 맞춰 하나만 남긴다 ---
+
+func test_josa_follows_final_consonant() -> void:
+	assert_eq(Loc.josa("폭탄을(를) 버리고 쉴드를(을) 받는다"), "폭탄을 버리고 쉴드를(을) 받는다")   # 정해진 꼴만 바꾼다
+	assert_eq(Loc.josa("폭탄을(를) 버리고 HP 포션을(를) 받는다"), "폭탄을 버리고 HP 포션을 받는다")
+	assert_eq(Loc.josa("산 신사을(를) 덮었다"), "산 신사를 덮었다")
+	assert_eq(Loc.josa("홍연이(가) 브람이(가)"), "홍연이 브람이")
+	assert_eq(Loc.josa("세리아이(가) 고성은(는) 광산과(와)"), "세리아가 고성은 광산과")
+
+
+func test_josa_ro_after_rieul() -> void:
+	assert_eq(Loc.josa("마을으로(로) 항구으로(로) 산으로(로)"), "마을로 항구로 산으로")
+
+
+func test_josa_after_digits_and_latin_letters() -> void:
+	# 숫자는 읽는 소리대로: 3(삼) 받침 있음, 2(이) 없음. 영어 글자는 L M N R 만 받침 있음
+	assert_eq(Loc.josa("3을(를) 2을(를) 1으로(로)"), "3을 2를 1로")
+	assert_eq(Loc.josa("SP을(를) ATM을(를)"), "SP를 ATM을")
+
+
+func test_josa_skips_closing_marks_and_leaves_other_text() -> void:
+	assert_eq(Loc.josa("\"폭탄\"을(를) [쉴드]을(를)"), "\"폭탄\"을 [쉴드]를")
+	assert_eq(Loc.josa("Discard Bomb"), "Discard Bomb")
+	assert_eq(Loc.josa("을(를)"), "을(를)", "앞에 글자가 없으면 그대로")

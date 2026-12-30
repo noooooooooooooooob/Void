@@ -2,6 +2,7 @@
 
 [ext_resource type="SpriteFrames" uid="uid://buujt2oh7xoy1" path="res://entities/units/ines_halver/ines_halver_frames.tres" id="1_kyb8m"]
 [ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="2_fkiba"]
+[ext_resource type="Script" uid="uid://kisxlddil2ft" path="res://Scripts/cards/card_pose.gd" id="2_wpgeb"]
 [ext_resource type="Resource" uid="uid://bcro5bq723igu" path="res://cards/data/common/타격.tres" id="3_83qit"]
 [ext_resource type="Resource" uid="uid://hgxecy5umc0r" path="res://cards/data/common/방어.tres" id="4_mnd5r"]
 [ext_resource type="Resource" uid="uid://8tur81lky8gg" path="res://cards/data/common/사격.tres" id="5_70odp"]
@@ -10,13 +11,52 @@
 [ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="8_fkiba"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="8_x6bta"]
 [ext_resource type="Script" uid="uid://d1mc58d4xcsay" path="res://Scripts/battle/unit_data.gd" id="9_57g1j"]
+[ext_resource type="Texture2D" uid="uid://jm6mhtitxim5" path="res://Art/ui/ink/people/ines_halver.png" id="11_2hdqj"]
+[ext_resource type="Texture2D" uid="uid://cp8game77v1yc" path="res://Art/ui/ink/people/ines_halver_small.png" id="12_i6c2r"]
+
+[sub_resource type="Resource" id="Resource_i6c2r"]
+script = ExtResource("2_wpgeb")
+animation = &"attack"
+frame = 2
+
+[sub_resource type="Resource" id="Resource_2hdqj"]
+script = ExtResource("2_wpgeb")
+animation = &"idle"
+
+[sub_resource type="Resource" id="Resource_5gnh2"]
+script = ExtResource("2_wpgeb")
+animation = &"attack"
+frame = 6
+
+[sub_resource type="Resource" id="Resource_rwyyd"]
+script = ExtResource("2_wpgeb")
+animation = &"attack"
+frame = 3
+
+[sub_resource type="Resource" id="Resource_nlvh6"]
+script = ExtResource("2_wpgeb")
+animation = &"attack"
+frame = 5
 
 [resource]
 script = ExtResource("9_57g1j")
 name_loc = Dictionary[String, String]({
 "ko": "이네스 할버"
 })
+grade = 3
+intro_loc = Dictionary[String, String]({
+"ko": "도데카폴리스 출신"
+})
+photo = ExtResource("11_2hdqj")
+photo_small = ExtResource("12_i6c2r")
 battle_frames = ExtResource("1_kyb8m")
 battle_scale = 20.0
 battle_pixel_art = true
 deck = Array[ExtResource("2_fkiba")]([ExtResource("3_83qit"), ExtResource("4_mnd5r"), ExtResource("5_70odp"), ExtResource("6_sjbwo"), ExtResource("3_83qit"), ExtResource("4_mnd5r"), ExtResource("5_70odp"), ExtResource("6_sjbwo")])
+card_poses = Dictionary[String, ExtResource("2_wpgeb")]({
+"12ti4nm7cblpn3dv610s": SubResource("Resource_i6c2r"),
+"3b7asor29yhlmm7jreze": SubResource("Resource_2hdqj"),
+"b5ll0v6dcxe70z83n1zs": SubResource("Resource_5gnh2"),
+"hb_skill_3": SubResource("Resource_rwyyd"),
+"klparn54qzko5aq3rn1l": SubResource("Resource_nlvh6")
+})

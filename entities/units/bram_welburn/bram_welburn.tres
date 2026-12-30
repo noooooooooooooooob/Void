@@ -2,6 +2,7 @@
 
 [ext_resource type="SpriteFrames" uid="uid://ciiv4k826tf1k" path="res://entities/units/bram_welburn/bram_frames.tres" id="1_08hrn"]
 [ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="1_e7lks"]
+[ext_resource type="Script" uid="uid://kisxlddil2ft" path="res://Scripts/cards/card_pose.gd" id="2_1o3yg"]
 [ext_resource type="Resource" uid="uid://71r6u07dt4h3" path="res://cards/data/브람/돌주먹.tres" id="2_08hrn"]
 [ext_resource type="Resource" uid="uid://mrwjdmvvqq4k" path="res://cards/data/브람/바위 팔 막기.tres" id="3_bbsqc"]
 [ext_resource type="Resource" uid="uid://djw5t4jfwvpnt" path="res://cards/data/브람/굳은살.tres" id="4_t7mrm"]
@@ -16,12 +17,38 @@
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="13_eoqry"]
 [ext_resource type="Script" uid="uid://d1mc58d4xcsay" path="res://Scripts/battle/unit_data.gd" id="14_04rbb"]
 [ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="14_bbsqc"]
+[ext_resource type="Texture2D" uid="uid://i1yem761ghup" path="res://Art/ui/ink/people/bram_welburn.png" id="17_oq8gm"]
+[ext_resource type="Texture2D" uid="uid://c7uu2bjo4vpn6" path="res://Art/ui/ink/people/bram_welburn_small.png" id="18_tyvnk"]
+
+[sub_resource type="Resource" id="Resource_tyvnk"]
+script = ExtResource("2_1o3yg")
+animation = &"attack"
+top = 3
+
+[sub_resource type="Resource" id="Resource_oq8gm"]
+script = ExtResource("2_1o3yg")
+animation = &"idle"
+
+[sub_resource type="Resource" id="Resource_lqs5b"]
+script = ExtResource("2_1o3yg")
+animation = &"hit"
+
+[sub_resource type="Resource" id="Resource_xqv06"]
+script = ExtResource("2_1o3yg")
+animation = &"attack"
+frame = 1
 
 [resource]
 script = ExtResource("14_04rbb")
 name_loc = Dictionary[String, String]({
 "ko": "브람 웰번"
 })
+grade = 2
+intro_loc = Dictionary[String, String]({
+"ko": "북부의 공장 노동자. 동네를 위해 돈을 번다"
+})
+photo = ExtResource("17_oq8gm")
+photo_small = ExtResource("18_tyvnk")
 battle_frames = ExtResource("1_08hrn")
 battle_scale = 10.0
 battle_pixel_art = true
@@ -29,3 +56,9 @@ crit_rate = 1
 crit_damage = 175
 aggro = 100
 deck = Array[ExtResource("1_e7lks")]([ExtResource("2_08hrn"), ExtResource("3_bbsqc"), ExtResource("4_t7mrm"), ExtResource("5_y1gjr"), ExtResource("6_0i37n"), ExtResource("7_lnq7u"), ExtResource("8_ruoax"), ExtResource("9_3pc2t"), ExtResource("10_a2syn"), ExtResource("11_t0ili")])
+card_poses = Dictionary[String, ExtResource("2_1o3yg")]({
+"12ti4nm7cblpn3dv610s": SubResource("Resource_tyvnk"),
+"3b7asor29yhlmm7jreze": SubResource("Resource_oq8gm"),
+"b5ll0v6dcxe70z83n1zs": SubResource("Resource_lqs5b"),
+"klparn54qzko5aq3rn1l": SubResource("Resource_xqv06")
+})

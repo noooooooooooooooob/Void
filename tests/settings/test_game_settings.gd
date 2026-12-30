@@ -118,3 +118,33 @@ func test_has_pseudo_arg():
 	assert_true(g.has_pseudo_arg(PackedStringArray(["en", "--loc-pseudo"])))
 	assert_false(g.has_pseudo_arg(PackedStringArray(["en"])))
 	assert_false(g.has_pseudo_arg(PackedStringArray()))
+
+
+# 긴 글 시험: 글을 늘리되 자리표시자와 BBCode 는 그대로 두어야 화면이 제대로 채워진다
+func test_long_text_mode_keeps_placeholders():
+	var g: Node = _settings()
+	g.use_long_text()
+	var text := str(TranslationServer.pseudolocalize("{name} %d [b]글[/b]"))
+	Loc.pseudo = false
+	TranslationServer.pseudolocalization_enabled = false
+	assert_string_contains(text, "{name} %d [b]글[/b]")
+	assert_gt(text.length(), "{name} %d [b]글[/b]".length())
+
+
+func test_ink_motion_saved_and_loaded():
+	var g := _settings()
+	assert_true(g.ink_motion, "기본 = 켜짐")
+	g.set_ink_motion(false)
+	var h := _settings()
+	assert_true(h.load_settings())
+	assert_false(h.ink_motion)
+	assert_true(h.screen_flash, "다른 값은 그대로")
+
+
+func test_ink_motion_bad_value_falls_back_to_on():
+	var cfg := ConfigFile.new()
+	cfg.set_value("effects", "ink_motion", 3)
+	cfg.save(PATH)
+	var g := _settings()
+	g.load_settings()
+	assert_true(g.ink_motion)

@@ -1,0 +1,184 @@
+[gd_scene format=3 uid="uid://cd11iwd83wemd"]
+
+[ext_resource type="Script" uid="uid://ckobi154f6rh" path="res://Scripts/ui/journal_photo.gd" id="1_i6m7j"]
+[ext_resource type="Texture2D" uid="uid://u8i5sb76qlft" path="res://Art/ui/ink/paper/journal_a.png" id="2_aq48t"]
+[ext_resource type="Texture2D" uid="uid://cn54s8fgr3axi" path="res://Art/ui/ink/paper/journal_locked_a.png" id="3_8ysvl"]
+[ext_resource type="Texture2D" uid="uid://h4o2b3gxwnoi" path="res://Art/ui/ink/board/pin_red.png" id="4_inela"]
+[ext_resource type="Texture2D" uid="uid://cbi6hasmtjgk6" path="res://Art/ui/ink/board/pin_iron.png" id="5_8tuls"]
+[ext_resource type="Material" uid="uid://cahwjktcb77bu" path="res://Scenes/ui/paper_selected.tres" id="6_cjrul"]
+[ext_resource type="Texture2D" uid="uid://dk2saxwar2ki4" path="res://Art/ui/ink/journal/orphanage.png" id="7_o0u42"]
+[ext_resource type="Texture2D" uid="uid://cr10l1vmsf61y" path="res://Art/ui/ink/icons/right.png" id="8_pnhmx"]
+[ext_resource type="Texture2D" uid="uid://dxgtpudn5ktyh" path="res://Art/ui/ink/icons/lock.png" id="9_biwix"]
+
+[node name="JournalPhoto" type="Button" unique_id=1517850814]
+texture_filter = 1
+custom_minimum_size = Vector2(570, 414)
+offset_right = 570.0
+offset_bottom = 414.0
+focus_mode = 0
+mouse_filter = 1
+theme_type_variation = &"ClearButton"
+script = ExtResource("1_i6m7j")
+paper = ExtResource("2_aq48t")
+locked_paper = ExtResource("3_8ysvl")
+pin = ExtResource("4_inela")
+locked_pin = ExtResource("5_8tuls")
+selected_outline = ExtResource("6_cjrul")
+
+[node name="Body" type="Control" parent="." unique_id=678740466]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 576.0
+offset_bottom = 423.0
+mouse_filter = 2
+
+[node name="Paper" type="TextureRect" parent="Body" unique_id=1587907636]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 576.0
+offset_bottom = 423.0
+mouse_filter = 2
+texture = ExtResource("2_aq48t")
+
+[node name="Known" type="Control" parent="Body" unique_id=1238242924]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Frame" type="ColorRect" parent="Body/Known" unique_id=1296583489]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 27.0
+offset_right = 552.0
+offset_bottom = 330.0
+mouse_filter = 2
+color = Color(0.56078434, 0.47843137, 0.33333334, 1)
+
+[node name="Picture" type="TextureRect" parent="Body/Known" unique_id=1259884631]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 0
+offset_left = 21.0
+offset_top = 30.0
+offset_right = 549.0
+offset_bottom = 327.0
+mouse_filter = 2
+texture = ExtResource("7_o0u42")
+
+[node name="Words" type="HBoxContainer" parent="Body/Known" unique_id=815294800]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 351.0
+offset_right = 546.0
+offset_bottom = 393.0
+mouse_filter = 2
+theme_override_constants/separation = 30
+
+[node name="Number" type="Label" parent="Body/Known/Words" unique_id=1526134047]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+theme_type_variation = &"PaperStrong"
+text = "1"
+
+[node name="Title" type="Label" parent="Body/Known/Words" unique_id=177270589]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PaperStrong"
+text = "UI_STORY_01"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Again" type="PanelContainer" parent="Body/Known" unique_id=1040458261]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 546.0
+offset_top = 342.0
+offset_right = 546.0
+offset_bottom = 393.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_type_variation = &"LampTag"
+
+[node name="Row" type="HBoxContainer" parent="Body/Known/Again" unique_id=1497472143]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 15
+
+[node name="Arrow" type="TextureRect" parent="Body/Known/Again/Row" unique_id=867045965]
+self_modulate = Color(0.043137256, 0.043137256, 0.05490196, 1)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+texture = ExtResource("8_pnhmx")
+stretch_mode = 3
+
+[node name="TextBox" type="MarginContainer" parent="Body/Known/Again/Row" unique_id=1771316846]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_top = 3
+
+[node name="AgainText" type="Label" parent="Body/Known/Again/Row/TextBox" unique_id=2090309667]
+layout_mode = 2
+theme_type_variation = &"PaperText"
+theme_override_colors/font_color = Color(0.043137256, 0.043137256, 0.05490196, 1)
+text = "UI_JOURNAL_AGAIN"
+
+[node name="Locked" type="Control" parent="Body" unique_id=663497666]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Lock" type="TextureRect" parent="Body/Locked" unique_id=1275810407]
+self_modulate = Color(0.9137255, 0.9254902, 0.9254902, 1)
+layout_mode = 0
+offset_left = 270.0
+offset_top = 183.0
+offset_right = 300.0
+offset_bottom = 213.0
+mouse_filter = 2
+texture = ExtResource("9_biwix")
+stretch_mode = 3
+
+[node name="LockedText" type="Label" parent="Body/Locked" unique_id=1019808844]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 240.0
+offset_right = 552.0
+offset_bottom = 273.0
+theme_override_colors/font_color = Color(0.8352941, 0.8509804, 0.8745098, 1)
+text = "UI_JOURNAL_LOCKED"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="LockedNumber" type="Label" parent="Body/Locked" unique_id=1685194103]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 0
+offset_left = 36.0
+offset_top = 351.0
+offset_right = 126.0
+offset_bottom = 393.0
+theme_type_variation = &"Strong"
+theme_override_colors/font_color = Color(0.6039216, 0.627451, 0.67058825, 1)
+text = "4"
+
+[node name="Pin" type="TextureRect" parent="." unique_id=835612182]
+unique_name_in_owner = true
+z_index = 1
+layout_mode = 0
+offset_left = 276.0
+offset_top = 3.0
+offset_right = 300.0
+offset_bottom = 27.0
+mouse_filter = 2
+texture = ExtResource("4_inela")

@@ -1,82 +1,290 @@
 [gd_scene format=3 uid="uid://bmud0tetgl1r8"]
 
 [ext_resource type="Script" uid="uid://di8tppeis6t2" path="res://Scripts/ui/unit_status_row.gd" id="1_h1bts"]
+[ext_resource type="Texture2D" uid="uid://bluk4rwapwpka" path="res://Art/ui/ink/battle/stroke_left_a.png" id="2_x83la"]
+[ext_resource type="Texture2D" uid="uid://dsk5ygaatq7yc" path="res://Art/ui/ink/battle/stroke_left_b.png" id="3_61lmw"]
+[ext_resource type="Texture2D" uid="uid://dt5rbw43avfu1" path="res://Art/ui/ink/battle/stroke_left_c.png" id="4_qplvv"]
+[ext_resource type="PackedScene" uid="uid://q71w541a8rmj" path="res://Scenes/ui/unit_portrait/unit_portrait.tscn" id="5_6y3yp"]
+[ext_resource type="Texture2D" uid="uid://iop2c6j0rat" path="res://Art/ui/ink/icons/defs.png" id="6_6ylao"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h1bts"]
-bg_color = Color(0.16470589, 0.15294118, 0.2, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x83la"]
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.34509805, 0.6509804, 0.84705883, 1)
+anti_aliasing = false
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_agksi"]
-bg_color = Color(0.7882353, 0.30980393, 0.3529412, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_61lmw"]
+content_margin_left = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+bg_color = Color(0.2, 0.21176471, 0.24705882, 1)
+anti_aliasing = false
 
-[node name="UnitStatusRow" type="PanelContainer" unique_id=533676070]
-custom_minimum_size = Vector2(300, 0)
+[sub_resource type="Animation" id="Animation_qplvv"]
+length = 0.52
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Info/Bars/HpBar/HpNext:modulate")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.8, 0.84, 0.86, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Info/Bars/StaminaBar/StaminaNext:modulate")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.26),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.4, 0.42, 0.47, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_6y3yp"]
+length = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Flash:self_modulate")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.5568628, 0.1254902, 0.09411765, 0.85), Color(0.5568628, 0.1254902, 0.09411765, 0.45), Color(0.5568628, 0.1254902, 0.09411765, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6ylao"]
+_data = {
+&"blink": SubResource("Animation_qplvv"),
+&"hit": SubResource("Animation_6y3yp")
+}
+
+[node name="UnitStatusRow" type="Control" unique_id=866670403]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 378.0
+offset_bottom = 141.0
+mouse_filter = 1
 script = ExtResource("1_h1bts")
+strokes = Array[Texture2D]([ExtResource("2_x83la"), ExtResource("3_61lmw"), ExtResource("4_qplvv")])
 
-[node name="Box" type="VBoxContainer" parent="." unique_id=1098586393]
-layout_mode = 2
-
-[node name="Title" type="HBoxContainer" parent="Box" unique_id=1714806773]
-layout_mode = 2
-
-[node name="Name" type="Label" parent="Box/Title" unique_id=499056556]
+[node name="Stroke" type="NinePatchRect" parent="." unique_id=867644021]
 unique_name_in_owner = true
+self_modulate = Color(0.043137256, 0.043137256, 0.05490196, 0.87)
+layout_mode = 0
+anchor_bottom = 1.0
+offset_right = 468.0
+texture = ExtResource("2_x83la")
+patch_margin_top = 48
+patch_margin_bottom = 48
+axis_stretch_vertical = 1
+
+[node name="Flash" type="NinePatchRect" parent="." unique_id=117151785]
+unique_name_in_owner = true
+self_modulate = Color(0.5568628, 0.1254902, 0.09411765, 0)
+layout_mode = 0
+anchor_bottom = 1.0
+offset_right = 468.0
+texture = ExtResource("2_x83la")
+patch_margin_top = 48
+patch_margin_bottom = 48
+axis_stretch_vertical = 1
+
+[node name="Portrait" parent="." unique_id=2083718948 instance=ExtResource("5_6y3yp")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 15.0
+offset_top = 12.0
+offset_right = 105.0
+offset_bottom = 90.0
+
+[node name="Info" type="Control" parent="." unique_id=1411752333]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 117.0
+offset_right = 354.0
+offset_bottom = 99.0
+mouse_filter = 2
+
+[node name="Head" type="HBoxContainer" parent="Info" unique_id=1100189898]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 3.0
+offset_right = 237.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Name" type="Label" parent="Info/Head" unique_id=1565739872]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 18
-text = "Name"
-vertical_alignment = 1
+text = "홍연"
+clip_text = true
+text_overrun_behavior = 1
 
-[node name="UltimateButton" type="Button" parent="Box/Title" unique_id=874587857]
+[node name="BlockIcon" type="TextureRect" parent="Info/Head" unique_id=1294539773]
 unique_name_in_owner = true
-visible = false
-custom_minimum_size = Vector2(40, 0)
+modulate = Color(0.34509805, 0.6509804, 0.84705883, 1)
 layout_mode = 2
-tooltip_text = "UI_STATUS_ULTIMATE"
-focus_mode = 0
-text = "★"
+mouse_filter = 2
+texture = ExtResource("6_6ylao")
+stretch_mode = 3
 
-[node name="HpBar" type="ProgressBar" parent="Box" unique_id=772034664]
+[node name="Block" type="Label" parent="Info/Head" unique_id=1960700502]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 14)
 layout_mode = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_h1bts")
-theme_override_styles/fill = SubResource("StyleBoxFlat_agksi")
+text = "5"
+
+[node name="Bars" type="Control" parent="Info" unique_id=732614051]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_top = 36.0
+offset_right = 162.0
+offset_bottom = 69.0
+mouse_filter = 2
+
+[node name="HpBar" type="ProgressBar" parent="Info/Bars" unique_id=1572497772]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 162.0
+offset_bottom = 18.0
+mouse_filter = 2
+theme_type_variation = &"AllyHpBar"
+value = 72.0
 show_percentage = false
 
-[node name="Hp" type="Label" parent="Box" unique_id=1455887689]
+[node name="HpNext" type="ColorRect" parent="Info/Bars/HpBar" unique_id=171095322]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 14
-text = "0/0"
-vertical_alignment = 1
+visible = false
+layout_mode = 0
+anchor_left = 0.72
+anchor_right = 0.86
+anchor_bottom = 1.0
+mouse_filter = 2
 
-[node name="Line" type="HBoxContainer" parent="Box" unique_id=1909453005]
-layout_mode = 2
-
-[node name="Block" type="Label" parent="Box/Line" unique_id=1649268708]
+[node name="BlockFrame" type="Panel" parent="Info/Bars/HpBar" unique_id=1067231564]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 14
-text = "Block 0"
-vertical_alignment = 1
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 3.0
+offset_bottom = 3.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_x83la")
 
-[node name="Stamina" type="Label" parent="Box/Line" unique_id=395490428]
+[node name="StaminaBar" type="ProgressBar" parent="Info/Bars" unique_id=116587205]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 14
-text = "Stamina 0"
-vertical_alignment = 1
+layout_mode = 0
+offset_top = 24.0
+offset_right = 162.0
+offset_bottom = 33.0
+mouse_filter = 2
+theme_type_variation = &"StaminaBar"
+value = 64.0
+show_percentage = false
 
-[node name="StatusIcons" type="HFlowContainer" parent="Box" unique_id=423443071]
+[node name="StaminaNext" type="ColorRect" parent="Info/Bars/StaminaBar" unique_id=585736968]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/h_separation = 4
-theme_override_constants/v_separation = 4
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.64
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Hp" type="Label" parent="Info" unique_id=1390639950]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 168.0
+offset_top = 33.0
+offset_right = 237.0
+offset_bottom = 75.0
+theme_type_variation = &"Strong"
+text = "72"
+horizontal_alignment = 2
+
+[node name="Stamina" type="Label" parent="Info" unique_id=1777040811]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 168.0
+offset_top = 72.0
+offset_right = 237.0
+offset_bottom = 99.0
+theme_type_variation = &"Small"
+theme_override_colors/font_color = Color(0.7058824, 0.70980394, 0.72156864, 1)
+text = "64"
+horizontal_alignment = 2
+
+[node name="Down" type="Label" parent="Info" unique_id=526009741]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_top = 42.0
+offset_right = 237.0
+offset_bottom = 75.0
+theme_override_colors/font_color = Color(1, 0.47843137, 0.41960785, 1)
+text = "UI_STATUS_DOWN"
+
+[node name="Strip" type="Control" parent="." unique_id=359891715]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 15.0
+offset_top = 105.0
+offset_right = 354.0
+offset_bottom = 141.0
+mouse_filter = 2
+
+[node name="StatusIcons" type="HFlowContainer" parent="Strip" unique_id=1454245577]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 3
+
+[node name="More" type="Label" parent="Strip" unique_id=2131632985]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(51, 30)
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -51.0
+offset_top = -36.0
+offset_bottom = -6.0
+grow_horizontal = 0
+mouse_filter = 1
+theme_type_variation = &"Small"
+theme_override_styles/normal = SubResource("StyleBoxFlat_61lmw")
+text = "+3"
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=805844032]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_6ylao")
+
+[node name="Blink" type="AnimationPlayer" parent="." unique_id=1710867121]
+libraries/ = SubResource("AnimationLibrary_6ylao")
+autoplay = &"blink"

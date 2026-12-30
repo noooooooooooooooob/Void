@@ -27,8 +27,11 @@ const DONE_FILES: Array[String] = [
 	"res://Scripts/ui/request_card.gd", "res://Scripts/ui/requests_board.gd", "res://Scripts/ui/void_map.gd",
 	"res://Scripts/requests/request_data.gd",
 	"res://Scripts/ui/stage_map.gd", "res://Scripts/ui/stage_node_view.gd", "res://Scripts/ui/shop_screen.gd",
+	"res://Scripts/ui/look_button.gd", "res://Scripts/ui/shop_card.gd", "res://Scripts/ui/shop_thing.gd",
+	"res://Scripts/ui/price_tag.gd", "res://Scripts/ui/deck_pick.gd", "res://Scripts/ui/deck_pick_card.gd",
+	"res://Scripts/ui/upgrade_pick.gd", "res://Scripts/ui/upgrade_offer.gd", "res://Scripts/cards/card_change.gd",
 	"res://Scripts/ui/room_screen.gd", "res://Scripts/ui/card_gallery.gd", "res://Scripts/ui/card_view.gd",
-	"res://Scripts/ui/bag_panel.gd", "res://Scripts/ui/item_slot.gd", "res://Scripts/ui/notice_label.gd",
+	"res://Scripts/ui/bag_panel.gd", "res://Scripts/ui/item_slot.gd",
 	"res://Scripts/items/consumable_line.gd", "res://Scripts/stage/stage_run.gd", "res://Scripts/shop/shop_data.gd",
 	"res://Scripts/ui/battle_screen.gd", "res://Scripts/ui/unit_status_row.gd", "res://Scripts/ui/instinct_card.gd",
 	"res://Scripts/instincts/instinct_data.gd",
@@ -41,8 +44,11 @@ const DONE_SCENES: Array[String] = [
 	"res://Scenes/ui/office_screen/requests_board.tscn", "res://Scenes/ui/office_screen/request_card.tscn",
 	"res://Scenes/ui/office_screen/void_map.tscn",
 	"res://Scenes/ui/office_screen/office_room.tscn", "res://Scenes/ui/stage_map/stage_map.tscn", "res://Scenes/ui/stage_map/stage_node_view.tscn",
-	"res://Scenes/ui/shop_screen/shop_screen.tscn", "res://Scenes/ui/shop_screen/shop_card_offer.tscn",
-	"res://Scenes/ui/shop_screen/shop_item_offer.tscn", "res://Scenes/ui/room_screen/room_screen.tscn",
+	"res://Scenes/ui/shop_screen/shop_screen.tscn", "res://Scenes/ui/shop_screen/shop_card.tscn",
+	"res://Scenes/ui/shop_screen/shop_thing.tscn", "res://Scenes/ui/shop_screen/price_tag.tscn",
+	"res://Scenes/ui/shop_screen/deck_pick.tscn", "res://Scenes/ui/shop_screen/deck_pick_card.tscn",
+	"res://Scenes/ui/shop_screen/upgrade_pick.tscn", "res://Scenes/ui/shop_screen/upgrade_offer.tscn",
+	"res://Scenes/ui/room_screen/room_screen.tscn",
 	"res://Scenes/ui/card_gallery/card_gallery.tscn", "res://Scenes/ui/card_view/card_view.tscn",
 	"res://Scenes/ui/battle_screen/bag_panel.tscn", "res://Scenes/ui/battle_screen/item_slot.tscn",
 	"res://Scenes/ui/battle_screen/battle_screen.tscn", "res://Scenes/ui/battle_screen/status_icon.tscn",
@@ -230,11 +236,31 @@ func _is_scene_hangul(line: String) -> bool:
 	re.compile("\"(?:[^\"\\\\]|\\\\.)*[\\x{AC00}-\\x{D7A3}](?:[^\"\\\\]|\\\\.)*\"")
 	return re.search(t) != null
 
+# 씬 글에서 한글이 박힌 줄들. 노드마다 나눠 보고, 에디터 설명이 "예시" 로 시작하는 노드는 넘어간다
+func _scene_hangul_lines(text: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	for block in ("\n" + text).split("\n["):
+		if block.contains('\neditor_description = "예시'):
+			continue
+		# 첫 줄은 [node …] 같은 머리줄이라 뺀다
+		for line in block.split("\n").slice(1):
+			if not line.begins_with("editor_description = ") and _is_scene_hangul(line):
+				out.append(line.strip_edges())
+	return out
+
 func test_scene_detector():
 	assert_true(_is_scene_hangul('text = "시작"'))
 	assert_true(_is_scene_hangul('popup/item_0/text = "창"'))
 	assert_false(_is_scene_hangul('[node name="한글" type="Label"]'))
 	assert_false(_is_scene_hangul('text = "UI_A_B"'))
+
+# 실행하면 스크립트가 바꾸는 예시 글은 에디터 설명을 "예시" 로 시작하게 적은 노드에만 한글로 둘 수 있다
+func test_scene_sample_text():
+	var plain := '[node name="A" type="Label"]\ntext = "시작"\n\n[node name="B" type="Label"]\ntext = "UI_A_B"\n'
+	assert_eq(_scene_hangul_lines(plain), PackedStringArray(['text = "시작"']))
+	var sample := '[node name="A" type="Label"]\neditor_description = "예시 글: 스크립트가 바꾼다"\ntext = "시작"\n\n[node name="B" type="Label"]\ntext = "끝"\n'
+	assert_eq(_scene_hangul_lines(sample), PackedStringArray(['text = "끝"']), "다음 노드에는 이어지지 않는다")
+	assert_eq(_scene_hangul_lines('[node name="A"]\neditor_description = "여기를 고친다"\n'), PackedStringArray(), "에디터 설명은 게임에 안 나온다")
 
 func test_autotranslate_detector():
 	var scene := '[node name="A" type="Label"]\ntext = "UI_A_B"\nauto_translate_mode = 2\n\n[node name="B" type="Label"]\ntext = "UI_A_B"\n'
@@ -286,9 +312,6 @@ func test_no_hangul_in_player_text():
 func test_no_hangul_in_scenes():
 	var scenes := _guarded_scenes()
 	for p in scenes:
-		var n := 0
-		for line in _read(p).split("\n"):
-			n += 1
-			if _is_scene_hangul(line):
-				fail_test("%s:%d 씬에 글자가 한글로 박혀 있음 — %s" % [p, n, line.strip_edges()])
+		for line in _scene_hangul_lines(_read(p)):
+			fail_test("%s 씬에 글자가 한글로 박혀 있음 (키로 바꾸거나, 스크립트가 바꾸는 예시 글이면 에디터 설명을 '예시' 로 시작하게) — %s" % [p, line])
 	pass_test("씬 %d 개 검사" % scenes.size())

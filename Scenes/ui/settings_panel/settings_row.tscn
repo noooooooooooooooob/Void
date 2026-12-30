@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://c2ypuwqv80yvw"]
+
+[ext_resource type="Script" uid="uid://dj518jriiflk8" path="res://Scripts/ui/settings_row.gd" id="1_em22g"]
+[ext_resource type="Texture2D" uid="uid://750y76lc58cg" path="res://Art/ui/ink/marks/lamp_on.png" id="2_lianl"]
+
+[node name="SettingsRow" type="Control" unique_id=1484767385]
+texture_filter = 1
+custom_minimum_size = Vector2(1290, 93)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1290.0
+offset_bottom = 93.0
+mouse_filter = 1
+script = ExtResource("1_em22g")
+
+[node name="Lamp" type="TextureRect" parent="." unique_id=1519355594]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 3.0
+offset_top = 21.0
+offset_right = 36.0
+offset_bottom = 63.0
+mouse_filter = 2
+texture = ExtResource("2_lianl")
+
+[node name="Caption" type="Label" parent="." unique_id=1496742300]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 60.0
+offset_top = 9.0
+offset_right = 345.0
+offset_bottom = 93.0
+theme_type_variation = &"Strong"
+vertical_alignment = 1
+autowrap_mode = 3
+text_overrun_behavior = 3
+max_lines_visible = 2
+language = "ko@lw=phrase"

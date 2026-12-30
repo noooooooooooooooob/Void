@@ -24,3 +24,11 @@ func test_pair_up_removed_card():
 
 func test_pair_up_all_new():
 	assert_eq(HandLayout.pair_up([], ["a", "b"]), [-1, -1] as Array[int])
+
+
+func test_can_land_on_the_dot_grid():
+	# 네 장이면 가운데 정렬 자리가 112.5 → 한 점(3px)의 배수로 맞춘다
+	assert_eq(HandLayout.xs(4, 210, 1092, 9, 3.0), [114.0, 333.0, 552.0, 771.0] as Array[float])
+	for n in range(1, 9):
+		for x in HandLayout.xs(n, 210, 1092, 9, 3.0):
+			assert_almost_eq(fposmod(x, 3.0), 0.0, 0.001, "%d장" % n)

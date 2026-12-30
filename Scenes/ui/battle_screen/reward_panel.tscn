@@ -1,0 +1,665 @@
+[gd_scene format=3 uid="uid://c0sohqfcpree"]
+
+[ext_resource type="Script" uid="uid://cfct7dsjcj0an" path="res://Scripts/ui/reward_panel.gd" id="1_jfnnc"]
+[ext_resource type="Shader" uid="uid://btn3daj58g643" path="res://Scripts/ui/ink.gdshader" id="2_ioq18"]
+[ext_resource type="PackedScene" uid="uid://cgrpu3ajhbcpt" path="res://Scenes/ui/hp_tag/hp_tag.tscn" id="3_4mmjt"]
+[ext_resource type="Texture2D" uid="uid://mtofg1ag0l7w" path="res://Art/ui/ink/icons/esc.png" id="4_vdoub"]
+[ext_resource type="PackedScene" uid="uid://cnis87a82royk" path="res://Scenes/ui/battle_screen/reward_card.tscn" id="5_ws843"]
+[ext_resource type="PackedScene" uid="uid://dsu7jahc0f5io" path="res://Scenes/ui/battle_screen/swap_choice.tscn" id="6_uhql6"]
+[ext_resource type="Texture2D" uid="uid://0dxh1rd7rr4l" path="res://Art/ui/ink/icons/shard.png" id="7_x7miy"]
+[ext_resource type="PackedScene" uid="uid://b4yjd1n1jfhlh" path="res://Scenes/ui/battle_screen/bag_strip.tscn" id="8_sv40m"]
+[ext_resource type="PackedScene" uid="uid://bbqwjgtydecdu" path="res://Scenes/ui/battle_screen/reward_row.tscn" id="9_wdb64"]
+[ext_resource type="PackedScene" uid="uid://bxxtby7h4avw8" path="res://Scenes/ui/info_tip/info_tip.tscn" id="10_wla0v"]
+[ext_resource type="Script" uid="uid://35p1eyldr5dj" path="res://Scripts/ui/key_focus.gd" id="11_gh72d"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jfnnc"]
+resource_local_to_scene = true
+shader = ExtResource("2_ioq18")
+shader_parameter/ink_color = null
+shader_parameter/margin = Vector4(0, 0, 0, 0)
+shader_parameter/bottom_lift = null
+shader_parameter/hole = null
+shader_parameter/hole_b = null
+shader_parameter/spread = 760.0
+shader_parameter/side_weight = null
+shader_parameter/big = 39.0
+shader_parameter/small = 18.0
+shader_parameter/grain = 6.0
+shader_parameter/soft = null
+shader_parameter/seed = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ioq18"]
+resource_local_to_scene = true
+shader = ExtResource("2_ioq18")
+shader_parameter/ink_color = null
+shader_parameter/margin = Vector4(-1, -1, -1, -1)
+shader_parameter/bottom_lift = null
+shader_parameter/hole = Vector4(1548, 1170, 540, 366)
+shader_parameter/hole_b = null
+shader_parameter/spread = null
+shader_parameter/side_weight = null
+shader_parameter/big = 24.0
+shader_parameter/small = 15.0
+shader_parameter/grain = 6.0
+shader_parameter/soft = null
+shader_parameter/seed = null
+
+[sub_resource type="Animation" id="Animation_4mmjt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Page/Ink:material:shader_parameter/hole")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector4(1548, 1170, 540, 366)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Page/Won:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Page/Choice:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Flood:material:shader_parameter/spread")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [760.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("BannerLift:position:y")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_vdoub"]
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Page/Ink:material:shader_parameter/hole")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Vector4(1548, 1422, 396, 162), Vector4(1548, 1170, 540, 366)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Page/Won:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Page/Choice:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_ws843"]
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Page/Ink:material:shader_parameter/hole")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Vector4(1548, 1170, 540, 366), Vector4(1548, 1422, 396, 162)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Page/Won:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Page/Choice:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_reveal"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_uhql6"]
+markers = [{
+"color": Color(1, 1, 1, 1),
+"name": &"settled",
+"time": 0.72
+}]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BannerLift:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26),
+"transitions": PackedFloat32Array(0.33333334, 1),
+"update": 0,
+"values": [-12.0, 24.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Flood:material:shader_parameter/spread")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.72),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-60.0, 760.0]
+}
+
+[sub_resource type="Animation" id="Animation_x7miy"]
+markers = [{
+"color": Color(1, 1, 1, 1),
+"name": &"settled",
+"time": 0.26
+}]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BannerLift:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26),
+"transitions": PackedFloat32Array(0.33333334, 1),
+"update": 0,
+"values": [-36.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sv40m"]
+_data = {
+&"RESET": SubResource("Animation_4mmjt"),
+&"choice_close": SubResource("Animation_vdoub"),
+&"choice_open": SubResource("Animation_ws843"),
+&"lose": SubResource("Animation_uhql6"),
+&"win": SubResource("Animation_x7miy")
+}
+
+[node name="RewardPanel" type="Control" unique_id=1922253508]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_jfnnc")
+
+[node name="Flood" type="ColorRect" parent="." unique_id=1224952646]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_jfnnc")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Page" type="Control" parent="." unique_id=983406568]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+
+[node name="Ink" type="ColorRect" parent="Page" unique_id=258287565]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_ioq18")
+layout_mode = 0
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 2880.0
+offset_bottom = 1620.0
+mouse_filter = 2
+
+[node name="Spots" type="Control" parent="Page" unique_id=1010360394]
+unique_name_in_owner = true
+editor_description = "이긴 사람들이 서는 자리 (발밑). 사람 수마다 한 묶음. Marker2D 를 옮기면 게임에서도 옮겨진다"
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="One" type="Node2D" parent="Page/Spots" unique_id=2087616752]
+
+[node name="Spot1" type="Marker2D" parent="Page/Spots/One" unique_id=1784120890]
+position = Vector2(588, 915)
+
+[node name="Two" type="Node2D" parent="Page/Spots" unique_id=1439578232]
+
+[node name="Spot1" type="Marker2D" parent="Page/Spots/Two" unique_id=944733041]
+position = Vector2(495, 900)
+
+[node name="Spot2" type="Marker2D" parent="Page/Spots/Two" unique_id=959267979]
+position = Vector2(681, 909)
+
+[node name="Three" type="Node2D" parent="Page/Spots" unique_id=916601205]
+
+[node name="Spot1" type="Marker2D" parent="Page/Spots/Three" unique_id=1795010884]
+position = Vector2(402, 879)
+
+[node name="Spot2" type="Marker2D" parent="Page/Spots/Three" unique_id=1305107539]
+position = Vector2(588, 915)
+
+[node name="Spot3" type="Marker2D" parent="Page/Spots/Three" unique_id=1889711994]
+position = Vector2(774, 885)
+
+[node name="Four" type="Node2D" parent="Page/Spots" unique_id=2031030480]
+
+[node name="Spot1" type="Marker2D" parent="Page/Spots/Four" unique_id=1085297992]
+position = Vector2(309, 885)
+
+[node name="Spot2" type="Marker2D" parent="Page/Spots/Four" unique_id=168150420]
+position = Vector2(495, 915)
+
+[node name="Spot3" type="Marker2D" parent="Page/Spots/Four" unique_id=544947781]
+position = Vector2(681, 891)
+
+[node name="Spot4" type="Marker2D" parent="Page/Spots/Four" unique_id=1570486143]
+position = Vector2(867, 909)
+
+[node name="Tags" type="Control" parent="Page" unique_id=1687576898]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Tag1" parent="Page/Tags" unique_id=419734319 instance=ExtResource("3_4mmjt")]
+layout_mode = 0
+offset_left = 354.0
+offset_top = 891.0
+offset_right = 450.0
+offset_bottom = 942.0
+
+[node name="Tag2" parent="Page/Tags" unique_id=1305351143 instance=ExtResource("3_4mmjt")]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 927.0
+offset_right = 636.0
+offset_bottom = 978.0
+
+[node name="Tag3" parent="Page/Tags" unique_id=430526942 instance=ExtResource("3_4mmjt")]
+layout_mode = 0
+offset_left = 726.0
+offset_top = 897.0
+offset_right = 822.0
+offset_bottom = 948.0
+
+[node name="Tag4" parent="Page/Tags" unique_id=1020755895 instance=ExtResource("3_4mmjt")]
+visible = false
+layout_mode = 0
+offset_left = 726.0
+offset_top = 897.0
+offset_right = 822.0
+offset_bottom = 948.0
+
+[node name="Won" type="Label" parent="Page" unique_id=541618079]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 54.0
+offset_top = 36.0
+offset_right = 54.0
+offset_bottom = 36.0
+theme_type_variation = &"Title102"
+theme_override_colors/font_color = Color(1, 0.7254902, 0.23529412, 1)
+text = "UI_BATTLE_VICTORY"
+
+[node name="Choice" type="Control" parent="Page" unique_id=2046608631]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="ChoiceTitle" type="Label" parent="Page/Choice" unique_id=1124633844]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 45.0
+offset_top = 38.0
+offset_right = 45.0
+offset_bottom = 38.0
+theme_type_variation = &"Title78"
+text = "UI_REWARD_PICK_CARD"
+
+[node name="Later" type="Button" parent="Page/Choice" unique_id=1639152537]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1140.0
+offset_top = 78.0
+offset_right = 1140.0
+offset_bottom = 129.0
+grow_horizontal = 0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"QuietButton"
+theme_override_colors/icon_normal_color = Color(0.6039216, 0.627451, 0.67058825, 1)
+theme_override_colors/icon_pressed_color = Color(0.6039216, 0.627451, 0.67058825, 1)
+theme_override_colors/icon_hover_color = Color(0.6039216, 0.627451, 0.67058825, 1)
+text = "UI_REWARD_LATER"
+icon = ExtResource("4_vdoub")
+icon_alignment = 2
+
+[node name="Offers" type="HBoxContainer" parent="Page/Choice" unique_id=1769993986]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 42.0
+offset_top = 192.0
+offset_right = 1122.0
+offset_bottom = 690.0
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="Card1" parent="Page/Choice/Offers" unique_id=259554122 instance=ExtResource("5_ws843")]
+layout_mode = 2
+
+[node name="Card2" parent="Page/Choice/Offers" unique_id=1917282986 instance=ExtResource("5_ws843")]
+layout_mode = 2
+
+[node name="Card3" parent="Page/Choice/Offers" unique_id=659931127 instance=ExtResource("5_ws843")]
+layout_mode = 2
+
+[node name="Swaps" type="HBoxContainer" parent="Page/Choice" unique_id=321098477]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 42.0
+offset_top = 198.0
+offset_right = 1140.0
+offset_bottom = 534.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Slot1" parent="Page/Choice/Swaps" unique_id=1921188142 instance=ExtResource("6_uhql6")]
+layout_mode = 2
+
+[node name="Slot2" parent="Page/Choice/Swaps" unique_id=1237757552 instance=ExtResource("6_uhql6")]
+layout_mode = 2
+
+[node name="Slot3" parent="Page/Choice/Swaps" unique_id=1345214820 instance=ExtResource("6_uhql6")]
+layout_mode = 2
+
+[node name="Slot4" parent="Page/Choice/Swaps" unique_id=525677510 instance=ExtResource("6_uhql6")]
+layout_mode = 2
+
+[node name="Slot5" parent="Page/Choice/Swaps" unique_id=985676458 instance=ExtResource("6_uhql6")]
+layout_mode = 2
+
+[node name="SwapLine" type="Label" parent="Page/Choice" unique_id=1851287625]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 42.0
+offset_top = 570.0
+offset_right = 1140.0
+offset_bottom = 618.0
+theme_override_colors/font_color = Color(0.6039216, 0.627451, 0.67058825, 1)
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="Page" unique_id=2012801543]
+layout_mode = 0
+offset_left = 1188.0
+offset_top = 38.0
+offset_right = 1188.0
+offset_bottom = 38.0
+theme_type_variation = &"Title78"
+text = "UI_BATTLE_REWARDS"
+
+[node name="Purse" type="HBoxContainer" parent="Page" unique_id=1256215040]
+layout_mode = 0
+offset_left = 1866.0
+offset_top = 33.0
+offset_right = 1866.0
+offset_bottom = 75.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="ShardIcon" type="TextureRect" parent="Page/Purse" unique_id=351885340]
+unique_name_in_owner = true
+modulate = Color(0.6431373, 0.5294118, 0.9019608, 1)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+texture = ExtResource("7_x7miy")
+stretch_mode = 3
+
+[node name="Shards" type="Label" parent="Page/Purse" unique_id=74824651]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+theme_type_variation = &"Strong"
+text = "140"
+
+[node name="Bag" parent="Page" unique_id=1921440539 instance=ExtResource("8_sv40m")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1647.0
+offset_top = 87.0
+offset_right = 1869.0
+offset_bottom = 135.0
+
+[node name="Scroll" type="ScrollContainer" parent="Page" unique_id=501954494]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1164.0
+offset_top = 156.0
+offset_right = 1896.0
+offset_bottom = 912.0
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Margin" type="MarginContainer" parent="Page/Scroll" unique_id=338994744]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 6
+
+[node name="Rows" type="VBoxContainer" parent="Page/Scroll/Margin" unique_id=1845228259]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Row1" parent="Page/Scroll/Margin/Rows" unique_id=1890475022 instance=ExtResource("9_wdb64")]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+
+[node name="Row2" parent="Page/Scroll/Margin/Rows" unique_id=1065992499 instance=ExtResource("9_wdb64")]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+
+[node name="Row3" parent="Page/Scroll/Margin/Rows" unique_id=1395434186 instance=ExtResource("9_wdb64")]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+
+[node name="LeaveNote" type="Label" parent="Page" unique_id=1516071104]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1188.0
+offset_top = 960.0
+offset_right = 1188.0
+offset_bottom = 960.0
+theme_override_colors/font_color = Color(0.6039216, 0.627451, 0.67058825, 1)
+text = "UI_REWARD_LEAVE_NOTE"
+
+[node name="Continue" type="Button" parent="Page" unique_id=1549191721]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1512.0
+offset_top = 945.0
+offset_right = 1872.0
+offset_bottom = 1047.0
+mouse_default_cursor_shape = 2
+text = "UI_BATTLE_CONTINUE"
+
+[node name="Flights" type="Control" parent="Page" unique_id=845421170]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="End" type="Control" parent="." unique_id=1187894485]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+
+[node name="EndLine" type="Label" parent="End" unique_id=106236379]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 120.0
+offset_top = 588.0
+offset_right = 1800.0
+offset_bottom = 684.0
+theme_type_variation = &"Strong"
+theme_override_colors/font_color = Color(0.6039216, 0.627451, 0.67058825, 1)
+horizontal_alignment = 1
+autowrap_mode = 3
+language = "ko@lw=phrase"
+
+[node name="EndButton" type="Button" parent="End" unique_id=2108256728]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 750.0
+offset_top = 714.0
+offset_right = 1170.0
+offset_bottom = 828.0
+grow_horizontal = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"LampButton"
+theme_override_font_sizes/font_size = 78
+text = "UI_RESULT_TO_OFFICE"
+
+[node name="BannerLift" type="Control" parent="." unique_id=33535438]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Banner" type="Label" parent="BannerLift" unique_id=2099959196]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -292.0
+offset_bottom = -4.0
+theme_type_variation = &"Title198"
+theme_override_colors/font_color = Color(1, 0.7254902, 0.23529412, 1)
+theme_override_colors/font_outline_color = Color(0.043137256, 0.043137256, 0.05490196, 1)
+theme_override_constants/outline_size = 18
+text = "UI_BATTLE_VICTORY"
+horizontal_alignment = 1
+
+[node name="Tip" parent="." unique_id=913878529 instance=ExtResource("10_wla0v")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+
+[node name="KeyFocus" type="Node" parent="." unique_id=1751025294]
+script = ExtResource("11_gh72d")
+
+[node name="Player" type="AnimationPlayer" parent="." unique_id=802137946]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_sv40m")

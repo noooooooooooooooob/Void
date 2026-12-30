@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://dd14wqtcrf888"]
 
 [ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_dxgmk"]
+[ext_resource type="Texture2D" uid="uid://c4csau03j8cb6" path="res://Art/ui/ink/icons/moon.png" id="1_pg6o6"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_pg6o6"]
 [ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_o184u"]
 [ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_y5453"]
@@ -28,3 +29,5 @@ description_loc = Dictionary[String, String]({
 tag = 2
 uses_stacks = false
 triggers = Array[ExtResource("3_o184u")]([SubResource("Resource_pcn7j")])
+icon = ExtResource("1_pg6o6")
+icon_color = Color(0.49803922, 0.6627451, 0.8117647, 1)

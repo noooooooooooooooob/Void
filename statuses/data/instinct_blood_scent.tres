@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://c8ml73d8jcfhg"]
 
+[ext_resource type="Texture2D" uid="uid://d1j8gufqwgodi" path="res://Art/ui/ink/icons/scent.png" id="1_g512i"]
 [ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_tk1ip"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_g512i"]
 [ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_mjra4"]
@@ -16,3 +17,5 @@ description_loc = Dictionary[String, String]({
 uses_stacks = false
 bonus_vs_status_id = "bleed"
 bonus_vs_status_percent = 20.0
+icon = ExtResource("1_g512i")
+icon_color = Color(1, 0.6901961, 0.6431373, 1)

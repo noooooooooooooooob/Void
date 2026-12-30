@@ -63,6 +63,26 @@ func _amount_on(ctx: EffectContext, hit: BattleUnit) -> int:
 	return ctx.battle.damage_result(ctx.owner if act_as_owner else ctx.actor, hit, amount, bonus) if ctx.battle else amount
 
 
+func add_numbers(ctx: EffectContext, out: CardNumbers) -> void:
+	if ctx == null:
+		var share := CardNumbers.share_text(percent, use_flat, flat, multiplier)
+		if share != "":
+			out.add(CardNumbers.Kind.DAMAGE, share)
+		return
+	var amount := preview_amount(ctx)
+	if amount >= 0:
+		out.add(CardNumbers.Kind.DAMAGE, str(amount))
+
+
+func forecast(ctx: EffectContext, out: BattleForecast) -> void:
+	var actor: BattleUnit = ctx.owner if act_as_owner else ctx.actor
+	for t in resolve_targets(ctx):
+		var amount := _amount_on(ctx, t) if out.survives(t) else 0
+		if amount > 0:
+			out.hit(actor, t, amount)
+			ctx.values["dealt"] = int(ctx.values.get("dealt", 0)) + amount
+
+
 ## 카드 대상이 이미 쓰러져 이 피해가 들어가지 않을 때, 들어갔을 수치를 HIT_SKIPPED 로 알리기만 한다.
 ## 전투는 아무것도 바뀌지 않는다. 연타 연출이 정해진 횟수를 끝까지 보여 주는 데 쓴다 (본능의 발톱 2026-12-28)
 func skip(ctx: EffectContext) -> void:

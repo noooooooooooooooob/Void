@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://cqxwuf5rg0o6d" path="res://Scripts/cards/effects/modify_stacks_effect.gd" id="4_tl815"]
 [ext_resource type="PackedScene" uid="uid://b0t2mnhoxhwmu" path="res://Scenes/performances/hongyeon/hongyeon_wound.tscn" id="5_tl815"]
 [ext_resource type="Script" uid="uid://dtjli7ufk8b1m" path="res://Scripts/cards/values/recorded_value.gd" id="6_fharg"]
+[ext_resource type="Script" uid="uid://kisxlddil2ft" path="res://Scripts/cards/card_pose.gd" id="6_s7nbm"]
 [ext_resource type="Script" uid="uid://c7o0uvntceaq8" path="res://Scripts/cards/effects/block_effect.gd" id="7_s7nbm"]
 
 [sub_resource type="Resource" id="Resource_ibiu0"]
@@ -14,10 +15,22 @@ script = ExtResource("4_tl815")
 status_id = "bleed"
 double = true
 
+[sub_resource type="Resource" id="Resource_xbylt"]
+script = ExtResource("6_s7nbm")
+animation = &"wound"
+frame = 4
+top = 8
+
 [sub_resource type="Resource" id="Resource_bo42l"]
 script = ExtResource("4_tl815")
 status_id = "bleed"
 double = true
+
+[sub_resource type="Resource" id="Resource_qkvao"]
+script = ExtResource("6_s7nbm")
+animation = &"wound"
+frame = 3
+top = 8
 
 [sub_resource type="Resource" id="Resource_tl815"]
 script = ExtResource("4_4y1mb")
@@ -34,11 +47,18 @@ keywords = PackedStringArray()
 build = "bleed"
 effects = Array[ExtResource("3_aj1xx")]([SubResource("Resource_bo42l")])
 performance = ExtResource("5_tl815")
+pose = SubResource("Resource_qkvao")
 
 [sub_resource type="Resource" id="Resource_uu7fi"]
 script = ExtResource("4_tl815")
 status_id = "bleed"
 double = true
+
+[sub_resource type="Resource" id="Resource_d1knp"]
+script = ExtResource("6_s7nbm")
+animation = &"wound"
+frame = 5
+top = 8
 
 [sub_resource type="Resource" id="Resource_fharg"]
 script = ExtResource("4_4y1mb")
@@ -56,6 +76,7 @@ keywords = PackedStringArray()
 build = "bleed"
 effects = Array[ExtResource("3_aj1xx")]([SubResource("Resource_uu7fi")])
 performance = ExtResource("5_tl815")
+pose = SubResource("Resource_d1knp")
 
 [sub_resource type="Resource" id="Resource_prxsa"]
 script = ExtResource("4_tl815")
@@ -73,6 +94,12 @@ flat = 1
 multiplier = SubResource("Resource_oonfx")
 target = 1
 
+[sub_resource type="Resource" id="Resource_rl3p0"]
+script = ExtResource("6_s7nbm")
+animation = &"wound"
+frame = 6
+top = 8
+
 [sub_resource type="Resource" id="Resource_s7nbm"]
 script = ExtResource("4_4y1mb")
 name_loc = Dictionary[String, String]({
@@ -88,6 +115,7 @@ keywords = PackedStringArray()
 build = "survival"
 effects = Array[ExtResource("3_aj1xx")]([SubResource("Resource_prxsa"), SubResource("Resource_e1yaq")])
 performance = ExtResource("5_tl815")
+pose = SubResource("Resource_rl3p0")
 
 [resource]
 script = ExtResource("4_4y1mb")
@@ -103,6 +131,8 @@ category = "skill"
 attack_type = "ranged"
 keywords = PackedStringArray()
 upgrades = Array[ExtResource("4_4y1mb")]([SubResource("Resource_tl815"), SubResource("Resource_fharg"), SubResource("Resource_s7nbm")])
+unlock_grade = 2
 build = "bleed"
 effects = Array[ExtResource("3_aj1xx")]([SubResource("Resource_ibiu0")])
 performance = ExtResource("5_tl815")
+pose = SubResource("Resource_xbylt")

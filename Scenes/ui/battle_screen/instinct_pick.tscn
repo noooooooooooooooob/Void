@@ -1,0 +1,317 @@
+[gd_scene format=3 uid="uid://bb431gadmjr7"]
+
+[ext_resource type="Script" uid="uid://c3s2ndlbw4b43" path="res://Scripts/ui/instinct_pick.gd" id="1_c4a53"]
+[ext_resource type="Shader" uid="uid://btn3daj58g643" path="res://Scripts/ui/ink.gdshader" id="2_tyt5x"]
+[ext_resource type="Texture2D" uid="uid://cmy3ihajnqnf6" path="res://Art/ui/ink/icons/eye.png" id="3_nugw3"]
+[ext_resource type="PackedScene" uid="uid://ktdtdnncfm26" path="res://Scenes/ui/battle_screen/woken_instinct.tscn" id="4_iprfw"]
+[ext_resource type="PackedScene" uid="uid://c6kxicqj3l3lq" path="res://Scenes/ui/battle_screen/instinct_card.tscn" id="5_5e05k"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c4a53"]
+resource_local_to_scene = true
+shader = ExtResource("2_tyt5x")
+shader_parameter/ink_color = null
+shader_parameter/margin = Vector4(-1, -1, -1, 219)
+shader_parameter/bottom_lift = null
+shader_parameter/hole = Vector4(495, 657, 252, 216)
+shader_parameter/hole_b = null
+shader_parameter/spread = 0.0
+shader_parameter/side_weight = null
+shader_parameter/big = 24.0
+shader_parameter/small = 13.5
+shader_parameter/grain = 6.0
+shader_parameter/soft = null
+shader_parameter/seed = null
+
+[sub_resource type="Animation" id="Animation_tyt5x"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ink:material:shader_parameter/spread")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Cards:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_nugw3"]
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ink:material:shader_parameter/spread")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(3, 1),
+"update": 0,
+"values": [0.0, -1080.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Cards:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_iprfw"]
+length = 0.45
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ink:material:shader_parameter/spread")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(0.33333334, 1),
+"update": 0,
+"values": [-1080.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Cards:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.16, 0.3, 0.37, 0.44),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"_cover"
+}, {
+"args": [0],
+"method": &"_show_card"
+}, {
+"args": [1],
+"method": &"_show_card"
+}, {
+"args": [2],
+"method": &"_show_card"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5e05k"]
+_data = {
+&"RESET": SubResource("Animation_tyt5x"),
+&"close": SubResource("Animation_nugw3"),
+&"open": SubResource("Animation_iprfw")
+}
+
+[node name="InstinctPick" type="Control" unique_id=1540008728]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_c4a53")
+
+[node name="Ink" type="ColorRect" parent="." unique_id=23832865]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_c4a53")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Head" type="Control" parent="." unique_id=1773838064]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+offset_bottom = 300.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Head" unique_id=8293629]
+layout_mode = 0
+anchor_right = 1.0
+offset_top = 27.0
+offset_bottom = 177.0
+theme_type_variation = &"Title102"
+text = "UI_BATTLE_PICK_INSTINCT"
+horizontal_alignment = 1
+
+[node name="WhyRow" type="HBoxContainer" parent="Head" unique_id=2106721394]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+offset_top = 177.0
+offset_bottom = 216.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Eye" type="TextureRect" parent="Head/WhyRow" unique_id=433805028]
+modulate = Color(0.8862745, 0.28235295, 0.23921569, 1)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_nugw3")
+stretch_mode = 3
+
+[node name="Why" type="Label" parent="Head/WhyRow" unique_id=393331331]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+text = "혈안 3단계 · 충혈 — 출혈 걸린 적에게 주는 피해 +20%"
+
+[node name="SoFar" type="HBoxContainer" parent="Head" unique_id=987097454]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+offset_top = 228.0
+offset_bottom = 267.0
+mouse_filter = 2
+theme_override_constants/separation = 36
+alignment = 1
+
+[node name="Word" type="Label" parent="Head/SoFar" unique_id=881734423]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6039216, 0.627451, 0.67058825, 1)
+text = "UI_BATTLE_PICK_SO_FAR"
+
+[node name="Woken" type="HBoxContainer" parent="Head/SoFar" unique_id=327642327]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 36
+
+[node name="예시" parent="Head/SoFar/Woken" unique_id=1493362939 instance=ExtResource("4_iprfw")]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+
+[node name="Cards" type="HBoxContainer" parent="." unique_id=102994309]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -909.0
+offset_top = -186.0
+offset_right = 909.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Card1" parent="Cards" unique_id=1026462317 instance=ExtResource("5_5e05k")]
+layout_mode = 2
+
+[node name="Card2" parent="Cards" unique_id=2075355671 instance=ExtResource("5_5e05k")]
+layout_mode = 2
+
+[node name="Card3" parent="Cards" unique_id=1098106835 instance=ExtResource("5_5e05k")]
+layout_mode = 2
+
+[node name="Player" type="AnimationPlayer" parent="." unique_id=860840427]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_5e05k")

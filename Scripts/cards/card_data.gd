@@ -39,6 +39,9 @@ extends Resource
 @export var upgrades: Array[CardData] = []
 
 @export_group("Godot")
+## 이 급부터 전투 보상과 상점에 나온다 (2026-12-30, Godot 담당 칸 — 카드 가져오기가 덮어쓰지 않음). TRAINEE(수습) = 처음부터.
+## 덱 보기에서는 급이 모자라면 "아직 잠긴 카드"에 꽂힌다. 강화 카드에는 뜻이 없다 (원래 카드의 급을 본다).
+@export var unlock_grade: UnitGrade.Rank = UnitGrade.Rank.TRAINEE
 ## 빌드 분류 (홍연 3단계 2026-12-05, 사용자 결정: 웹 에디터엔 없고 Godot 담당 칸 — 카드 가져오기가 덮어쓰지 않음).
 ## none 없음(세지 않음) / bleed 출혈 / frenzy 광폭 / survival 생존 / link 연계 / common 공용.
 ## 전투에서 쓴 카드의 빌드를 세어, 본능 고르기 후보 1장을 "가장 많이 쓴 빌드"에서 뽑는다.
@@ -63,6 +66,9 @@ extends Resource
 ## 이 카드를 쓸 때 재생할 연출 씬 (루트 = CardPerformance). 비우면 연출 없이 결과를 바로 보여 준다.
 ## 이동 좌표·시간·피격 반응 변경 등은 전부 연출 씬 안에서 정한다. Godot 담당 칸이라 카드 가져오기가 덮어쓰지 않는다.
 @export var performance: PackedScene
+## 카드 그림으로 쓸 동작 한 장 (주인의 전투 그림에서 고른다). 위의 art 에 그림이 있으면 그 그림이 먼저다.
+## 비우면 공격 카드는 공격 동작의 마지막 장, 나머지는 서 있는 모습. 공용 카드는 유닛마다 UnitData.card_poses 에서 고른다.
+@export var pose: CardPose
 
 
 ## 지금 언어의 이름

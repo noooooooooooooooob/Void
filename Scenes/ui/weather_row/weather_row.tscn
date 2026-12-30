@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c1jxbaylo5rox"]
+
+[ext_resource type="Script" uid="uid://dvxge1ecg2k10" path="res://Scripts/ui/weather_row.gd" id="1_b2dp8"]
+[ext_resource type="PackedScene" uid="uid://bd1v6eap3jmp4" path="res://Scenes/ui/weather_row/weather_entry.tscn" id="2_5714g"]
+
+[node name="WeatherRow" type="HFlowContainer" unique_id=1705075683]
+texture_filter = 1
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 6
+script = ExtResource("1_b2dp8")
+
+[node name="Sample1" parent="." unique_id=785342097 instance=ExtResource("2_5714g")]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+
+[node name="Sample2" parent="." unique_id=2088854229 instance=ExtResource("2_5714g")]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://gqcggsh4niuy"]
 
+[ext_resource type="Texture2D" uid="uid://c7n515mebf3a4" path="res://Art/ui/ink/icons/keen.png" id="1_gy4df"]
 [ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_sf8fa"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_gy4df"]
 [ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_m3kvd"]
@@ -34,3 +35,6 @@ description_loc = Dictionary[String, String]({
 })
 triggers = Array[ExtResource("3_m3kvd")]([SubResource("Resource_xtjup")])
 modifiers = Array[ExtResource("1_sf8fa")]([SubResource("Resource_1h84s")])
+icon = ExtResource("1_gy4df")
+icon_color = Color(0.9137255, 0.9254902, 0.9254902, 1)
+count_kind = 1

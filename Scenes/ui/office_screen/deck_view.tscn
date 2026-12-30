@@ -1,0 +1,292 @@
+[gd_scene format=3 uid="uid://bidgv8twsmfyh"]
+
+[ext_resource type="Script" uid="uid://dlvix1y5twqw6" path="res://Scripts/ui/deck_view.gd" id="1_4usj6"]
+[ext_resource type="Texture2D" uid="uid://dibk5pnwjh2mk" path="res://Art/ui/ink/board/board.png" id="2_gflfu"]
+[ext_resource type="Texture2D" uid="uid://mtofg1ag0l7w" path="res://Art/ui/ink/icons/esc.png" id="3_yw7bw"]
+[ext_resource type="Texture2D" uid="uid://bdhpa4mv0om0q" path="res://Art/ui/ink/paper/note_a.png" id="4_l7fal"]
+[ext_resource type="Texture2D" uid="uid://c7hsmipncltsc" path="res://Art/ui/ink/board/pin_brass.png" id="5_ruqu1"]
+[ext_resource type="Theme" uid="uid://bk0v5cbwddjbr" path="res://Scenes/ui/board_scroll.tres" id="6_e0xll"]
+[ext_resource type="PackedScene" uid="uid://dwhqyvvjagpur" path="res://Scenes/ui/office_screen/deck_section.tscn" id="7_ymwon"]
+[ext_resource type="PackedScene" uid="uid://cctjoo3l04gvq" path="res://Scenes/ui/card_view/card_view.tscn" id="8_kqmye"]
+[ext_resource type="PackedScene" uid="uid://ch83y450ws44w" path="res://Scenes/ui/office_screen/deck_card.tscn" id="8_ymwon"]
+[ext_resource type="PackedScene" uid="uid://cbnc1g0ybjy5u" path="res://Scenes/ui/office_screen/locked_card.tscn" id="9_kqmye"]
+[ext_resource type="Texture2D" uid="uid://es06k7e1i7n2" path="res://Art/ui/ink/paper/card_locked_b.png" id="10_lgkeh"]
+[ext_resource type="Texture2D" uid="uid://bnrctmav5klk0" path="res://Art/ui/ink/paper/card_locked_c.png" id="11_54i3k"]
+[ext_resource type="Texture2D" uid="uid://co5j25wpylvpi" path="res://Art/ui/ink/paper/card_locked_d.png" id="12_mpncv"]
+[ext_resource type="Texture2D" uid="uid://1g2denvs3fr7" path="res://Art/ui/ink/paper/card_locked_e.png" id="13_opnmu"]
+
+[node name="DeckView" type="Control" unique_id=2101721919]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_4usj6")
+show_placeholder = false
+
+[node name="Board" type="NinePatchRect" parent="." unique_id=462361504]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("2_gflfu")
+patch_margin_left = 81
+patch_margin_top = 81
+patch_margin_right = 81
+patch_margin_bottom = 81
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Content" type="Control" parent="." unique_id=342373181]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+
+[node name="Head" type="HBoxContainer" parent="Content" unique_id=708142103]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 72.0
+offset_top = 12.0
+offset_right = 1572.0
+offset_bottom = 84.0
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Plate" type="PanelContainer" parent="Content/Head" unique_id=1529472747]
+custom_minimum_size = Vector2(0, 69)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"BoardPlate"
+
+[node name="Title" type="Label" parent="Content/Head/Plate" unique_id=1756701713]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+theme_type_variation = &"PlateTitle"
+text = "홍연의 덱"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GradeBox" type="MarginContainer" parent="Content/Head" unique_id=202769354]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 27
+
+[node name="GradeNow" type="Label" parent="Content/Head/GradeBox" unique_id=1537514038]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8627451, 0.77254903, 0.57254905, 1)
+text = "지금 5급"
+
+[node name="CloseButton" type="Button" parent="Content" unique_id=1077800678]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1818.0
+offset_top = 30.0
+offset_right = 1818.0
+offset_bottom = 30.0
+grow_horizontal = 0
+focus_mode = 0
+theme_type_variation = &"TagButton"
+text = "UI_OFFICE_PANEL_CLOSE"
+icon = ExtResource("3_yw7bw")
+icon_alignment = 2
+
+[node name="Note" type="TextureRect" parent="Content" unique_id=1668253038]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 795.0
+offset_top = 387.0
+offset_right = 1125.0
+offset_bottom = 693.0
+mouse_filter = 2
+texture = ExtResource("4_l7fal")
+
+[node name="Pin" type="TextureRect" parent="Content/Note" unique_id=1840263278]
+layout_mode = 0
+offset_left = 150.0
+offset_top = -6.0
+offset_right = 174.0
+offset_bottom = 18.0
+mouse_filter = 2
+texture = ExtResource("5_ruqu1")
+
+[node name="Text" type="Label" parent="Content/Note" unique_id=1444732245]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 60.0
+offset_right = 294.0
+offset_bottom = 240.0
+theme_type_variation = &"PaperText"
+text = "UI_COMMON_PREPARING"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+language = "ko@lw=phrase"
+
+[node name="Scroll" type="ScrollContainer" parent="Content" unique_id=431217731]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 33.0
+offset_top = 93.0
+offset_right = 1872.0
+offset_bottom = 1047.0
+theme = ExtResource("6_e0xll")
+horizontal_scroll_mode = 3
+
+[node name="Pad" type="MarginContainer" parent="Content/Scroll" unique_id=1906395587]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/margin_left = 51
+theme_override_constants/margin_top = 9
+
+[node name="Sections" type="VBoxContainer" parent="Content/Scroll/Pad" unique_id=475798333]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Start" parent="Content/Scroll/Pad/Sections" unique_id=324581287 instance=ExtResource("7_ymwon")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Sample1" parent="Content/Scroll/Pad/Sections/Start/Cards" parent_id_path=PackedInt32Array(324581287, 2043988968) index="0" unique_id=1017444047 instance=ExtResource("8_ymwon")]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+pin = ExtResource("5_ruqu1")
+
+[node name="Sample2" parent="Content/Scroll/Pad/Sections/Start/Cards" parent_id_path=PackedInt32Array(324581287, 2043988968) index="1" unique_id=1628691399 instance=ExtResource("8_ymwon")]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+
+[node name="Sample3" parent="Content/Scroll/Pad/Sections/Start/Cards" parent_id_path=PackedInt32Array(324581287, 2043988968) index="2" unique_id=1302293605 instance=ExtResource("8_ymwon")]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+
+[node name="Sample4" parent="Content/Scroll/Pad/Sections/Start/Cards" parent_id_path=PackedInt32Array(324581287, 2043988968) index="3" unique_id=181962735 instance=ExtResource("8_ymwon")]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+pin = ExtResource("5_ruqu1")
+
+[node name="Open" parent="Content/Scroll/Pad/Sections" unique_id=1293391271 instance=ExtResource("7_ymwon")]
+unique_name_in_owner = true
+layout_mode = 2
+title_key = "UI_DECK_OPEN"
+note_key = "UI_DECK_OPEN_NOTE"
+empty_key = "UI_DECK_OPEN_EMPTY"
+
+[node name="Sample1" parent="Content/Scroll/Pad/Sections/Open/Cards" parent_id_path=PackedInt32Array(1293391271, 2043988968) index="0" unique_id=525585055 instance=ExtResource("8_ymwon")]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+pin = ExtResource("5_ruqu1")
+
+[node name="Sample2" parent="Content/Scroll/Pad/Sections/Open/Cards" parent_id_path=PackedInt32Array(1293391271, 2043988968) index="1" unique_id=915380552 instance=ExtResource("8_ymwon")]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+
+[node name="Sample3" parent="Content/Scroll/Pad/Sections/Open/Cards" parent_id_path=PackedInt32Array(1293391271, 2043988968) index="2" unique_id=1667687428 instance=ExtResource("8_ymwon")]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+
+[node name="Locked" parent="Content/Scroll/Pad/Sections" unique_id=2075000252 instance=ExtResource("7_ymwon")]
+unique_name_in_owner = true
+layout_mode = 2
+title_key = "UI_DECK_LOCKED"
+note_key = "UI_DECK_LOCKED_NOTE"
+
+[node name="Sample1" parent="Content/Scroll/Pad/Sections/Locked/Cards" parent_id_path=PackedInt32Array(2075000252, 2043988968) index="0" unique_id=1291627831 instance=ExtResource("9_kqmye")]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+
+[node name="Sample2" parent="Content/Scroll/Pad/Sections/Locked/Cards" parent_id_path=PackedInt32Array(2075000252, 2043988968) index="1" unique_id=205671157 instance=ExtResource("9_kqmye")]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+paper = ExtResource("10_lgkeh")
+
+[node name="Sample3" parent="Content/Scroll/Pad/Sections/Locked/Cards" parent_id_path=PackedInt32Array(2075000252, 2043988968) index="2" unique_id=221694951 instance=ExtResource("9_kqmye")]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+paper = ExtResource("11_54i3k")
+
+[node name="Sample4" parent="Content/Scroll/Pad/Sections/Locked/Cards" parent_id_path=PackedInt32Array(2075000252, 2043988968) index="3" unique_id=1353814516 instance=ExtResource("9_kqmye")]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+paper = ExtResource("12_mpncv")
+
+[node name="Sample5" parent="Content/Scroll/Pad/Sections/Locked/Cards" parent_id_path=PackedInt32Array(2075000252, 2043988968) index="4" unique_id=259544596 instance=ExtResource("9_kqmye")]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+paper = ExtResource("13_opnmu")
+
+[node name="NoCards" type="VBoxContainer" parent="Content" unique_id=741275968]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 60.0
+offset_top = 422.0
+offset_right = 1860.0
+offset_bottom = 622.0
+mouse_filter = 2
+theme_override_constants/separation = 21
+
+[node name="NoCardsTitle" type="Label" parent="Content/NoCards" unique_id=929500378]
+layout_mode = 2
+theme_type_variation = &"Title78"
+theme_override_colors/font_color = Color(0.94509804, 0.8784314, 0.7137255, 1)
+theme_override_constants/line_spacing = -26
+text = "UI_DECK_NO_CARDS"
+horizontal_alignment = 1
+autowrap_mode = 3
+language = "ko@lw=phrase"
+
+[node name="NoCardsHint" type="Label" parent="Content/NoCards" unique_id=1919839178]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8627451, 0.77254903, 0.57254905, 1)
+text = "UI_DECK_NO_CARDS_HINT"
+horizontal_alignment = 1
+autowrap_mode = 3
+language = "ko@lw=phrase"
+
+[node name="OpenCard" parent="Content" unique_id=214984525 instance=ExtResource("8_kqmye")]
+unique_name_in_owner = true
+visible = false
+z_index = 1
+layout_mode = 0
+offset_left = 42.0
+offset_top = 99.0
+offset_right = 354.0
+offset_bottom = 504.0
+mouse_filter = 2
+full_width = 312.0
+selected = true
+tips_on_hover = false
+tips_offset = Vector2(18, 0)
+
+[node name="Shadow" type="ColorRect" parent="Content/OpenCard" unique_id=433999057]
+show_behind_parent = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 18.0
+offset_right = 12.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(0.078431375, 0.039215688, 0.02745098, 0.78)
+
+[editable path="Content/Scroll/Pad/Sections/Start"]
+[editable path="Content/Scroll/Pad/Sections/Open"]
+[editable path="Content/Scroll/Pad/Sections/Locked"]

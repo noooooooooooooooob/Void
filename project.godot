@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 StageRun="*res://Scripts/stage/stage_run.gd"
 GameSettings="*res://Scripts/settings/game_settings.gd"
+ScreenTransition="*res://Scenes/ui/screen_transition/screen_transition.tscn"
 _mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
 
 [display]
@@ -37,7 +38,7 @@ enabled=PackedStringArray("res://addons/board_shape_editor/plugin.cfg", "res://a
 [gui]
 
 timers/tooltip_delay_sec=0.0
-theme/custom="uid://duclqgolp11xj"
+theme/custom="uid://ctwnchpl6ogc5"
 
 [input]
 
@@ -72,3 +73,10 @@ locale/fallback="ko"
 
 rendering_device/driver.windows="d3d12"
 viewport/hdr_2d=true
+
+[shader_globals]
+
+ink_motion={
+"type": "float",
+"value": 1.0
+}

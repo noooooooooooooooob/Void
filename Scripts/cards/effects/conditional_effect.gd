@@ -25,6 +25,22 @@ func preview_amount(ctx: EffectContext) -> int:
 	return -1
 
 
+func add_numbers(ctx: EffectContext, out: CardNumbers) -> void:
+	if ctx == null:
+		out.add_conditional(effects)
+	elif conditions.all(func(c): return c == null or c.check(ctx)):
+		out.add_repeated(effects, ctx, 1)
+
+
+func forecast(ctx: EffectContext, out: BattleForecast) -> void:
+	for cond in conditions:
+		if cond and not cond.check(ctx):
+			return
+	for effect in effects:
+		if effect:
+			effect.forecast(ctx, out)
+
+
 func apply(ctx: EffectContext) -> void:
 	for cond in conditions:
 		if cond and not cond.check(ctx):

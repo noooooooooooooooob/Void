@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dm6h4d3bch7ie"]
+
+[ext_resource type="Material" uid="uid://twwukjghando" path="res://Scenes/ui/ink_outline.tres" id="1_hm3c1"]
+[ext_resource type="Texture2D" uid="uid://ch6ys1c84rldo" path="res://Art/ui/ink/icons/blood.png" id="2_lvomt"]
+
+[node name="AimNoteStatus" type="HBoxContainer" unique_id=1515117622]
+texture_filter = 1
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Symbol" type="TextureRect" parent="." unique_id=1592719383]
+unique_name_in_owner = true
+modulate = Color(0.8862745, 0.28235295, 0.23921569, 1)
+material = ExtResource("1_hm3c1")
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_lvomt")
+stretch_mode = 3
+
+[node name="Text" type="Label" parent="." unique_id=309800818]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+theme_type_variation = &"SceneTitle"
+theme_override_font_sizes/font_size = 45
+text = "+3"

@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://00gbnwt47xsd"]
+
+[ext_resource type="Script" uid="uid://cfvwi3i6i47sm" path="res://Scripts/ui/flight.gd" id="1_jhq16"]
+[ext_resource type="Material" uid="uid://twwukjghando" path="res://Scenes/ui/ink_outline.tres" id="2_50ide"]
+[ext_resource type="Texture2D" uid="uid://0dxh1rd7rr4l" path="res://Art/ui/ink/icons/shard.png" id="3_cp7yj"]
+[ext_resource type="Texture2D" uid="uid://w7mcldvp2b7r" path="res://Art/ui/ink/things/hp_potion.png" id="4_5thkc"]
+[ext_resource type="PackedScene" uid="uid://b0txqykbswe0w" path="res://Scenes/ui/card_view/mini_card.tscn" id="5_eypg8"]
+
+[node name="Flight" type="Control" unique_id=1281085335]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1_jhq16")
+
+[node name="Shard" type="TextureRect" parent="." unique_id=769879412]
+unique_name_in_owner = true
+modulate = Color(0.6431373, 0.5294118, 0.9019608, 1)
+material = ExtResource("2_50ide")
+layout_mode = 0
+offset_left = -9.0
+offset_top = -15.0
+offset_right = 12.0
+offset_bottom = 15.0
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_cp7yj")
+stretch_mode = 3
+
+[node name="Item" type="TextureRect" parent="." unique_id=1976904435]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+visible = false
+layout_mode = 0
+offset_left = -30.0
+offset_top = -42.0
+offset_right = 30.0
+offset_bottom = 42.0
+mouse_filter = 2
+texture = ExtResource("4_5thkc")
+stretch_mode = 3
+
+[node name="Card" parent="." unique_id=346874799 instance=ExtResource("5_eypg8")]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 0)
+layout_mode = 0
+offset_left = -12.0
+offset_top = -18.0
+offset_right = 12.0
+offset_bottom = 18.0

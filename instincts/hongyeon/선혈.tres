@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="InstinctData" format=3 uid="uid://8oqvejn2onrd"]
 
 [ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="1_5382o"]
+[ext_resource type="Texture2D" uid="uid://cpuptl01jvjp6" path="res://Art/ui/ink/instincts/fresh_blood.png" id="1_f7nag"]
 [ext_resource type="Resource" uid="uid://bt4qdt3xhwj0t" path="res://statuses/data/instinct_fresh_blood.tres" id="2_f7nag"]
 
 [resource]
@@ -13,4 +14,5 @@ description_loc = Dictionary[String, String]({
 "ko": "엔드 페이즈 때마다 모든 적에게 출혈 1"
 })
 build = "bleed"
+art = ExtResource("1_f7nag")
 status = ExtResource("2_f7nag")

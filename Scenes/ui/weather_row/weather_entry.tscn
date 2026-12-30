@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bd1v6eap3jmp4"]
+
+[ext_resource type="Texture2D" uid="uid://bsd3wlnoo8mbw" path="res://Art/ui/ink/icons/sun.png" id="1_omsaj"]
+
+[node name="WeatherEntry" type="HBoxContainer" unique_id=785342097]
+texture_filter = 1
+theme_override_constants/separation = 9
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1797439673]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+self_modulate = Color(0.6016, 0.39516863, 0.026541166, 1)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("1_omsaj")
+stretch_mode = 2
+
+[node name="Name" type="Label" parent="." unique_id=1511598983]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+theme_type_variation = &"PaperText"
+text = "맑음"

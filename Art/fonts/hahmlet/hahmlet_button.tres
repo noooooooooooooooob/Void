@@ -1,0 +1,11 @@
+[gd_resource type="FontVariation" format=3 uid="uid://78747d5w7bdy"]
+
+[ext_resource type="FontFile" uid="uid://da7e1lu5mo3mn" path="res://Art/fonts/hahmlet/hahmlet_variable.ttf" id="1_lrotg"]
+
+[resource]
+base_font = ExtResource("1_lrotg")
+variation_opentype = {
+2003265652: 900
+}
+spacing_top = -18
+spacing_bottom = -6

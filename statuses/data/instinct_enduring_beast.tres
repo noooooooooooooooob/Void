@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://twsd2nekatm6"]
 
+[ext_resource type="Texture2D" uid="uid://d2ckrcf3lcxif" path="res://Art/ui/ink/icons/hide.png" id="1_4j80y"]
 [ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_8qlpu"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_4j80y"]
 [ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_bfiw2"]
@@ -16,3 +17,5 @@ description_loc = Dictionary[String, String]({
 uses_stacks = false
 damage_taken_percent = -20.0
 requires_status_id = "frenzy"
+icon = ExtResource("1_4j80y")
+icon_color = Color(1, 0.6901961, 0.6431373, 1)

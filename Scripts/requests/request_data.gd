@@ -1,15 +1,15 @@
 @tool  # 에디터(Godot AI MCP)에서 의뢰 .tres 를 만들고 고칠 수 있게. 부작용 없는 데이터라 안전
 class_name RequestData
 extends Resource
-## 의뢰 한 건 (사무소 의뢰 게시판에 붙는 카드 하나). `.tres` 는 `requests/` 폴더에 둔다.
-## 의뢰 게시판(RequestsBoard)이 이 폴더를 읽어 카드 목록과 오른쪽 자세히 보기를 만든다.
+## 의뢰 한 건 (사무소 의뢰 게시판에 꽂히는 쪽지 하나). `.tres` 는 `requests/` 폴더에 둔다.
+## 의뢰 게시판(RequestsBoard)이 이 폴더를 읽어 쪽지와 오른쪽 의뢰서를 만든다.
 ## 설계 docs/superpowers/specs/2026-11-24-request-board-design.md
 ##
 ## 지금은 어떤 의뢰를 골라도 같은 1층 의뢰(랜덤 지도)가 시작되고, 전투 배경만 의뢰마다 다르다(background).
 ## 고른 의뢰는 StageRun.current_request 에 남는다.
 ## 등급·지역·보상·목표는 글일 뿐이다 (자금·명성·목표 진행 시스템이 아직 없음).
 
-## 의뢰 종류. 필터 탭·카드 칩·장 줄이 이것을 본다 (값 순서는 .tres 에 숫자로 저장되므로 바꾸지 않는다)
+## 의뢰 종류. 게시판의 종류 탭과 의뢰서의 종류 줄이 이것을 본다 (값 순서는 .tres 에 숫자로 저장되므로 바꾸지 않는다)
 enum Kind {
 	MAIN,    ## 본 이야기 (장 번호가 있음)
 	REPEAT,  ## 반복 의뢰 (끝내도 게시판에 남음)
@@ -29,7 +29,7 @@ enum Sort {
 ## 정렬 버튼에 보이는 이름의 번역 키 (Sort 순서)
 const SORT_KEYS := ["UI_BOARD_SORT_DEFAULT", "UI_BOARD_SORT_DIFFICULTY", "UI_BOARD_SORT_CODE", "UI_BOARD_SORT_TITLE"]
 
-## 의뢰 번호. 카드 오른쪽 위에 보인다 ("REQ-0312"). 같은 번호는 정렬 마지막 기준
+## 의뢰 번호. 의뢰서의 종류 줄 오른쪽 끝에 보인다 ("REQ-0312"). 정렬의 마지막 기준
 @export var code := "REQ-0000"
 ## 언어별 의뢰 제목 묶음 ("하수도에서 올라온 검은 것"). 본 이야기면 카드에서 앞에 "3장 · " 이 자동으로 붙는다
 @export var title_loc: Dictionary[String, String] = {}
@@ -37,16 +37,22 @@ const SORT_KEYS := ["UI_BOARD_SORT_DEFAULT", "UI_BOARD_SORT_DIFFICULTY", "UI_BOA
 @export var kind := Kind.REPEAT
 ## 본 이야기의 장 번호 (1~). 반복 의뢰는 쓰지 않는다
 @export_range(0, 99) var chapter := 0
-## 긴급 의뢰. 카드 칩이 "긴급"(빨강)이 되고 자세히 보기에 도장이 찍힌다. 목록 맨 앞으로 간다
+## 급한 의뢰. 쪽지에 붉은 "급함" 딱지가 붙고 의뢰서에 둥근 도장이 찍힌다. 목록 맨 앞으로 간다
 @export var urgent := false
 
 @export_group("의뢰인")  # i18n-ignore (인스펙터 묶음 이름)
-## 언어별 의뢰인 이름 묶음 (카드 "의뢰인 · 하수도 감독관", 초상 밑)
+## 언어별 의뢰인 이름 묶음 (의뢰서의 말 끝에 "- 하수도 감독관")
 @export var client_loc: Dictionary[String, String] = {}
-## 의뢰인 초상 그림. 비어 있으면 "의뢰인 초상" 글이 보인다
+## 의뢰인 초상 그림. 지금 보이는 곳은 없다 (의뢰서는 장소 사진을 쓴다, 2026-12-30)
 @export var portrait: Texture2D
-## 언어별 의뢰인 대사 묶음 (자세히 보기의 인용, 따옴표까지 넣어서)
+## 언어별 의뢰인 대사 묶음 (의뢰서의 붉은 줄 옆, 따옴표까지 넣어서)
 @export var quote_loc: Dictionary[String, String] = {}
+
+@export_group("사진")  # i18n-ignore (인스펙터 묶음 이름)
+## 의뢰서와 공허 지도의 장소 쪽지에 붙는 사진 (630×384, 아래쪽이 늘 보인다). `Art_src/ui/make_photos.py` 가 배경과 적 그림으로 만든다
+@export var photo: Texture2D
+## 게시판 쪽지에 붙는 풍경 사진 (288×108). 같은 스크립트가 만든다
+@export var note_photo: Texture2D
 
 @export_group("정보")  # i18n-ignore (인스펙터 묶음 이름)
 ## 언어별 권장 등급 글 묶음 ("3급 이상"). 사원 등급 시스템이 생기기 전까지 글일 뿐
@@ -57,9 +63,11 @@ const SORT_KEYS := ["UI_BOARD_SORT_DEFAULT", "UI_BOARD_SORT_DIFFICULTY", "UI_BOA
 @export var enemies_loc: Dictionary[String, String] = {}
 ## 언어별 목표 목록 (원소 하나 = 목표 하나의 언어 묶음, 위에서부터). 지금은 체크 없이 글만 보인다
 @export var objectives_loc: Array[Dictionary] = []
-## 언어별 보상 글 묶음 ("자금 500 · 카드 팩 ×1"). 카드 아래와 보상 칸 밑에 보인다
+## 언어별 보상 글 묶음 ("자금 500 · 카드 팩 ×1"). 쪽지에는 첫 토막만, 의뢰서에는 전부 보인다. 토막은 " · " 로 나눈다
 @export var reward_text_loc: Dictionary[String, String] = {}
-## 난이도 (1~3). 카드 오른쪽 아래 ◆ 3개 중 이만큼 밝게
+## 언어별 끝낸 뒤의 한 줄 묶음 ("산 신사의 종이 다시 울린다"). 정화 화면의 큰 글자 밑에 뜬다. 비우면 장소 이름으로 만든다
+@export var cleared_loc: Dictionary[String, String] = {}
+## 난이도 (1~3). 쪽지와 의뢰서의 붉은 점 수
 @export_range(1, 3) var difficulty := 1:
 	set(v):
 		difficulty = clampi(v, 1, 3)
@@ -80,38 +88,36 @@ const SORT_KEYS := ["UI_BOARD_SORT_DEFAULT", "UI_BOARD_SORT_DIFFICULTY", "UI_BOA
 @export var party: Array[BattleSlot] = []
 
 @export_group("공허 지도")  # i18n-ignore (인스펙터 묶음 이름)
-## 공허 지도 위 핀 자리 (0~1, 지도 왼쪽 위 = (0,0), 오른쪽 아래 = (1,1)). 수락한 의뢰만 지도에 핀으로 보인다
+## 공허 지도에서 이 의뢰의 장소 (0~1, 지도 그림의 왼쪽 위 = (0,0), 오른쪽 아래 = (1,1)). 수락하기 전에는 먹에 잠겨 있다
 @export var map_position := Vector2(0.5, 0.5)
-## 수도권 안쪽과 성벽 밖은 서로 다른 축척의 지도다. 핀 좌표도 각 지도 기준이다.
+## 수도권 안쪽과 성벽 밖은 서로 다른 축척의 지도다. 장소도 각 지도 기준이다.
 @export var outskirts := false
 
 @export_group("잠금")  # i18n-ignore (인스펙터 묶음 이름)
 ## 잠긴 의뢰 (스토리 진행 전). 목록 맨 뒤에 흐리게 보이고 고를 수 없다
 @export var locked := false
-## 언어별 해금 조건 글 묶음 (잠긴 카드에 보임, "3장 완료 후 해금")
+## 언어별 해금 조건 글 묶음 (잠긴 쪽지에 보임, "3장 완료 후 해금")
 @export var unlock_hint_loc: Dictionary[String, String] = {}
 
 
-## 카드 제목: 본 이야기는 "3장 · 제목", 반복 의뢰는 제목 그대로
-func card_title() -> String:
-	if kind == Kind.MAIN and chapter > 0:
-		return tr("UI_REQ_CARD_TITLE").format({"chapter": chapter, "title": loc_title()})
-	return loc_title()
+## 의뢰서의 종류 줄 ("본편 2장 · 북서부 · 산 신사" / "반복 · 남부 · 항구"). 지역 글이 없으면 종류만
+func kind_line() -> String:
+	var kind_text := tr("UI_REQ_KIND_REPEAT")
+	if kind == Kind.SIDE:
+		kind_text = tr("UI_REQ_KIND_SIDE")
+	elif kind == Kind.MAIN:
+		kind_text = tr("UI_REQ_KIND_CHAPTER").format({"chapter": chapter}) if chapter > 0 else tr("UI_REQ_KIND_MAIN")
+	return kind_text if loc_region() == "" else kind_text + " · " + loc_region()
 
 
-## 자세히 보기 맨 위 줄 ("CHAPTER 03  —  MAIN STORY" / "REPEATABLE  —  SIDE REQUEST")
-func chapter_line() -> String:
-	match kind:
-		Kind.MAIN:
-			return "CHAPTER %02d  —  MAIN STORY" % chapter
-		Kind.SIDE:
-			return "ONE-OFF  —  SIDE REQUEST"
-	return "REPEATABLE  —  SIDE REQUEST"
+## 쪽지에 적는 보상: 보상 글의 첫 토막 ("자금 320 · 카드 팩 ×1" → "자금 320")
+func money_text() -> String:
+	return loc_reward_text().get_slice(" · ", 0)
 
 
-## 카드의 의뢰인 줄 ("의뢰인 · 하수도 감독관" / "Client · Sewer Inspector")
-func client_line() -> String:
-	return tr("UI_REQ_CLIENT_LINE").format({"client": loc_client()})
+## 의뢰서에 적는 보상 글 (BBCode): 첫 숫자를 굵게 ("자금 [b]320[/b] · 카드 팩 ×1")
+func reward_markup() -> String:
+	return RegEx.create_from_string("\\d[\\d,]*").sub(loc_reward_text(), "[b]$0[/b]")
 
 
 ## 게시판에서 고를 수 있는지 (잠기지 않았으면)
@@ -119,7 +125,7 @@ func is_selectable() -> bool:
 	return not locked
 
 
-## 필터 칩에 걸리는지
+## 종류 탭에 걸리는지
 func matches(filter: Filter) -> bool:
 	match filter:
 		Filter.MAIN:
@@ -226,6 +232,11 @@ func loc_region() -> String:
 	return Loc.pick(region_loc)
 
 
+## 장소 이름만: 지역 글의 마지막 토막 ("북서부 · 산 신사" → "산 신사"). 지역 글이 없으면 ""
+func loc_place() -> String:
+	return loc_region().split(" · ")[-1]
+
+
 ## 지금 언어의 적 정보 글
 func loc_enemies() -> String:
 	return Loc.pick(enemies_loc)
@@ -234,6 +245,11 @@ func loc_enemies() -> String:
 ## 지금 언어의 보상 글
 func loc_reward_text() -> String:
 	return Loc.pick(reward_text_loc)
+
+
+## 지금 언어의 끝낸 뒤의 한 줄 (안 적었으면 "")
+func loc_cleared() -> String:
+	return Loc.pick(cleared_loc)
 
 
 ## 지금 언어의 목표 목록

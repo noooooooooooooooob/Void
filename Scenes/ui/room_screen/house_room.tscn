@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://fh2urbt505we"]
+
+[ext_resource type="PackedScene" uid="uid://dq2lenauc53wa" path="res://Scenes/ui/room_screen/room_screen.tscn" id="1_vy21l"]
+[ext_resource type="Texture2D" uid="uid://dutc41oti74h7" path="res://Art/expedition/square.png" id="2_en7ms"]
+[ext_resource type="Shader" uid="uid://btn3daj58g643" path="res://Scripts/ui/ink.gdshader" id="4_iqtpi"]
+[ext_resource type="PackedScene" uid="uid://b0aivv6wy5tjq" path="res://Scenes/ui/room_screen/room_choice.tscn" id="5_fi3oh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_klv53"]
+atlas = ExtResource("2_en7ms")
+region = Rect2(0, 40, 380, 300)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ehu4o"]
+resource_local_to_scene = true
+shader = ExtResource("4_iqtpi")
+shader_parameter/ink_color = null
+shader_parameter/margin = Vector4(-1, 618, 2742, 666)
+shader_parameter/bottom_lift = null
+shader_parameter/hole = Vector4(528, 1068, 600, 480)
+shader_parameter/hole_b = null
+shader_parameter/spread = null
+shader_parameter/side_weight = null
+shader_parameter/big = 30.0
+shader_parameter/small = 15.0
+shader_parameter/grain = 6.0
+shader_parameter/soft = null
+shader_parameter/seed = null
+
+[node name="HouseRoom" unique_id=1634380019 instance=ExtResource("1_vy21l")]
+editor_description = ""
+anchors_preset = 15
+
+[node name="Square" type="TextureRect" parent="Place" parent_id_path=PackedInt32Array(1058415978) index="0" unique_id=424262003]
+texture_filter = 1
+layout_mode = 0
+offset_top = 72.0
+offset_right = 1140.0
+offset_bottom = 972.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_klv53")
+expand_mode = 1
+
+[node name="Page" parent="SceneLayer" parent_id_path=PackedInt32Array(595468286) index="0" unique_id=727577148]
+grow_vertical = 2
+
+[node name="Ink" parent="SceneLayer/Page" index="2" unique_id=673253620]
+material = SubResource("ShaderMaterial_ehu4o")
+
+[node name="Side" parent="TextLayer" parent_id_path=PackedInt32Array(2032577955) index="0" unique_id=58040506]
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Enter" parent="TextLayer/Side/Column/Choices" parent_id_path=PackedInt32Array(746051777) index="0" unique_id=1178677766 instance=ExtResource("5_fi3oh")]
+layout_mode = 2
+result_key = "UI_ROOM_HOUSE_ENTER_DONE"
+
+[node name="Oil" parent="TextLayer/Side/Column/Choices" parent_id_path=PackedInt32Array(746051777) index="1" unique_id=1794813149 instance=ExtResource("5_fi3oh")]
+layout_mode = 2
+title_key = "UI_ROOM_HOUSE_OIL"
+effect = 2
+result_key = "UI_ROOM_HOUSE_OIL_DONE"
+
+[node name="SettingsPanel" parent="SettingsLayer" parent_id_path=PackedInt32Array(1414920503) index="0" unique_id=321158834]
+grow_horizontal = 2
+grow_vertical = 2

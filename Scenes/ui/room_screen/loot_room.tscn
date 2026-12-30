@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://dctaixuq1whv1"]
+
+[ext_resource type="PackedScene" uid="uid://dq2lenauc53wa" path="res://Scenes/ui/room_screen/room_screen.tscn" id="1_3irt7"]
+[ext_resource type="Script" uid="uid://bg1mn2nn7kqc" path="res://Scripts/ui/request_place.gd" id="2_v4kqd"]
+[ext_resource type="PackedScene" uid="uid://goar44l5p1ya" path="res://Scenes/backgrounds/mountain_shrine.tscn" id="3_25gyw"]
+[ext_resource type="Texture2D" uid="uid://bct81qvrr7k1c" path="res://Art/ui/ink/things/pack.png" id="4_0y5t5"]
+[ext_resource type="Shader" uid="uid://btn3daj58g643" path="res://Scripts/ui/ink.gdshader" id="6_ncexf"]
+[ext_resource type="PackedScene" uid="uid://b0aivv6wy5tjq" path="res://Scenes/ui/room_screen/room_choice.tscn" id="7_1gknf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_epmfv"]
+resource_local_to_scene = true
+shader = ExtResource("6_ncexf")
+shader_parameter/ink_color = null
+shader_parameter/margin = Vector4(-1, 630, 2742, 702)
+shader_parameter/bottom_lift = null
+shader_parameter/hole = Vector4(552, 1098, 600, 450)
+shader_parameter/hole_b = null
+shader_parameter/spread = null
+shader_parameter/side_weight = null
+shader_parameter/big = 30.0
+shader_parameter/small = 15.0
+shader_parameter/grain = 6.0
+shader_parameter/soft = null
+shader_parameter/seed = null
+
+[node name="LootRoom" unique_id=187804849 instance=ExtResource("1_3irt7")]
+editor_description = ""
+anchors_preset = 15
+kind = 8
+
+[node name="Place" parent="." index="1" unique_id=1058415978]
+offset_left = -750.0
+offset_top = -678.0
+offset_right = 1170.0
+offset_bottom = 402.0
+script = ExtResource("2_v4kqd")
+
+[node name="MountainShrine" parent="Place" index="0" unique_id=796481465 instance=ExtResource("3_25gyw")]
+editor_description = "에디터에서 보기 위한 배경. 실행하면 지금 의뢰의 배경으로 바뀐다"
+layout_mode = 1
+
+[node name="Page" parent="SceneLayer" parent_id_path=PackedInt32Array(595468286) index="0" unique_id=727577148]
+grow_vertical = 2
+
+[node name="Pack" type="TextureRect" parent="SceneLayer/Page/Props" parent_id_path=PackedInt32Array(1527276831) index="0" unique_id=126860500]
+layout_mode = 0
+offset_left = 810.0
+offset_top = 669.0
+offset_right = 882.0
+offset_bottom = 750.0
+mouse_filter = 2
+texture = ExtResource("4_0y5t5")
+
+[node name="Ink" parent="SceneLayer/Page" index="2" unique_id=673253620]
+material = SubResource("ShaderMaterial_epmfv")
+
+[node name="Side" parent="TextLayer" parent_id_path=PackedInt32Array(2032577955) index="0" unique_id=58040506]
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" parent="TextLayer/Side" index="0" unique_id=1820457346]
+text = "UI_ROOM_LOOT_TITLE"
+
+[node name="Body" parent="TextLayer/Side/Column" parent_id_path=PackedInt32Array(2021671743) index="0" unique_id=1287684383]
+text = "UI_ROOM_LOOT_BODY"
+
+[node name="Choices" parent="TextLayer/Side/Column" parent_id_path=PackedInt32Array(2021671743) index="1" unique_id=746051777]
+editor_description = "짐에 무엇이 들었는지는 칸마다 정해져 있어서, 실행하면 둘 중 하나만 보인다"
+
+[node name="Oil" parent="TextLayer/Side/Column/Choices" index="0" unique_id=1178677766 instance=ExtResource("7_1gknf")]
+layout_mode = 2
+title_key = "UI_ROOM_LOOT_OIL"
+effect = 3
+result_key = "UI_ROOM_LOOT_OIL_DONE"
+
+[node name="Shards" parent="TextLayer/Side/Column/Choices" index="1" unique_id=913119142 instance=ExtResource("7_1gknf")]
+layout_mode = 2
+title_key = "UI_ROOM_LOOT_SHARDS"
+effect = 4
+result_key = "UI_ROOM_LOOT_SHARDS_DONE"
+
+[node name="SettingsPanel" parent="SettingsLayer" parent_id_path=PackedInt32Array(1414920503) index="0" unique_id=321158834]
+grow_horizontal = 2
+grow_vertical = 2

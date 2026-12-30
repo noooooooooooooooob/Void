@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bubrtaft5lcun" path="res://Scripts/cards/effects/damage_effect.gd" id="4_b4mtu"]
 [ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="4_gjul5"]
 [ext_resource type="PackedScene" uid="uid://cn447hnnko0i1" path="res://Scenes/performances/hongyeon/hongyeon_flykick.tscn" id="5_t8qi6"]
+[ext_resource type="Script" uid="uid://kisxlddil2ft" path="res://Scripts/cards/card_pose.gd" id="6_ovtpe"]
 [ext_resource type="Script" uid="uid://c5rd1rublc5ed" path="res://Scripts/cards/effects/apply_status_effect.gd" id="6_t8qi6"]
 [ext_resource type="Resource" uid="uid://cyk6ri76lk4mm" path="res://statuses/data/blood.tres" id="7_ovtpe"]
 [ext_resource type="Script" uid="uid://bfayoypmpdeej" path="res://Scripts/cards/effects/push_effect.gd" id="8_d5qyy"]
@@ -16,6 +17,12 @@
 [sub_resource type="Resource" id="Resource_m0quv"]
 script = ExtResource("4_b4mtu")
 percent = 80.0
+
+[sub_resource type="Resource" id="Resource_d5qyy"]
+script = ExtResource("6_ovtpe")
+animation = &"flykick"
+frame = 5
+top = 3
 
 [sub_resource type="Resource" id="Resource_hdsjs"]
 script = ExtResource("4_b4mtu")
@@ -29,6 +36,12 @@ stacks = 4
 [sub_resource type="Resource" id="Resource_h4gel"]
 script = ExtResource("8_d5qyy")
 blocked_effects = Array[ExtResource("3_dxoqf")]([SubResource("Resource_erc57")])
+
+[sub_resource type="Resource" id="Resource_bwi82"]
+script = ExtResource("6_ovtpe")
+animation = &"flykick"
+frame = 6
+top = 3
 
 [sub_resource type="Resource" id="Resource_ghgox"]
 script = ExtResource("4_gjul5")
@@ -44,6 +57,7 @@ build = "bleed"
 dash_range = 2
 effects = Array[ExtResource("3_dxoqf")]([SubResource("Resource_hdsjs"), SubResource("Resource_h4gel")])
 performance = ExtResource("5_t8qi6")
+pose = SubResource("Resource_bwi82")
 
 [sub_resource type="Resource" id="Resource_e5b1v"]
 script = ExtResource("9_bwi82")
@@ -55,6 +69,12 @@ plus = 1.0
 script = ExtResource("4_b4mtu")
 percent = 80.0
 multiplier = SubResource("Resource_e5b1v")
+
+[sub_resource type="Resource" id="Resource_qy30d"]
+script = ExtResource("6_ovtpe")
+animation = &"flykick"
+frame = 4
+top = 3
 
 [sub_resource type="Resource" id="Resource_2fg4b"]
 script = ExtResource("4_gjul5")
@@ -70,6 +90,7 @@ build = "frenzy"
 dash_range = 2
 effects = Array[ExtResource("3_dxoqf")]([SubResource("Resource_fhjm0")])
 performance = ExtResource("5_t8qi6")
+pose = SubResource("Resource_qy30d")
 
 [sub_resource type="Resource" id="Resource_e3ly1"]
 script = ExtResource("10_qy30d")
@@ -96,6 +117,12 @@ script = ExtResource("11_ynoo5")
 conditions = Array[ExtResource("1_lpgyv")]([SubResource("Resource_5kcib")])
 effects = Array[ExtResource("3_dxoqf")]([SubResource("Resource_ph2ff")])
 
+[sub_resource type="Resource" id="Resource_ynoo5"]
+script = ExtResource("6_ovtpe")
+animation = &"flykick"
+frame = 7
+top = 3
+
 [sub_resource type="Resource" id="Resource_3ojw6"]
 script = ExtResource("4_gjul5")
 name_loc = Dictionary[String, String]({
@@ -110,6 +137,7 @@ build = "link"
 dash_range = 2
 effects = Array[ExtResource("3_dxoqf")]([SubResource("Resource_anagy"), SubResource("Resource_qxcsd")])
 performance = ExtResource("5_t8qi6")
+pose = SubResource("Resource_ynoo5")
 
 [resource]
 script = ExtResource("4_gjul5")
@@ -127,3 +155,4 @@ build = "common"
 dash_range = 2
 effects = Array[ExtResource("3_dxoqf")]([SubResource("Resource_m0quv")])
 performance = ExtResource("5_t8qi6")
+pose = SubResource("Resource_d5qyy")

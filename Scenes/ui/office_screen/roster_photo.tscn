@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://c774s3xobke0g"]
+
+[ext_resource type="Script" uid="uid://dqs7g6n41waad" path="res://Scripts/ui/roster_photo.gd" id="1_0ipqq"]
+[ext_resource type="Texture2D" uid="uid://2mey13cnfo1" path="res://Art/ui/ink/paper/polaroid_a.png" id="2_p7ext"]
+[ext_resource type="Texture2D" uid="uid://cbi6hasmtjgk6" path="res://Art/ui/ink/board/pin_iron.png" id="3_fptv2"]
+[ext_resource type="Material" uid="uid://c17ohph55wv74" path="res://Scenes/ui/paper_hover.tres" id="4_re5wv"]
+[ext_resource type="Material" uid="uid://cahwjktcb77bu" path="res://Scenes/ui/paper_selected.tres" id="5_8va00"]
+[ext_resource type="PackedScene" uid="uid://dxvmtxo4153rl" path="res://Scenes/ui/photo_print/photo_print.tscn" id="6_iw0vl"]
+
+[node name="RosterPhoto" type="Button" unique_id=1091012331]
+texture_filter = 1
+custom_minimum_size = Vector2(213, 234)
+offset_right = 213.0
+offset_bottom = 234.0
+focus_mode = 0
+theme_type_variation = &"ClearButton"
+script = ExtResource("1_0ipqq")
+paper = ExtResource("2_p7ext")
+pin = ExtResource("3_fptv2")
+hover_outline = ExtResource("4_re5wv")
+selected_outline = ExtResource("5_8va00")
+
+[node name="Body" type="Control" parent="." unique_id=1743351815]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 9.0
+offset_top = 6.0
+offset_right = 207.0
+offset_bottom = 240.0
+mouse_filter = 2
+
+[node name="Paper" type="TextureRect" parent="Body" unique_id=877742505]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 198.0
+offset_bottom = 234.0
+mouse_filter = 2
+texture = ExtResource("2_p7ext")
+
+[node name="Print" parent="Body" unique_id=1975938268 instance=ExtResource("6_iw0vl")]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 0
+offset_left = 18.0
+offset_top = 18.0
+offset_right = 174.0
+offset_bottom = 174.0
+mouse_filter = 2
+theme_type_variation = &"PhotoPaperSmall"
+
+[node name="Words" type="HBoxContainer" parent="Body" unique_id=1360606284]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 3.0
+offset_top = 180.0
+offset_right = 189.0
+offset_bottom = 213.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Name" type="Label" parent="Body/Words" unique_id=30590553]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PaperText"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Grade" type="Label" parent="Body/Words" unique_id=643614951]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PaperSmall"
+theme_override_colors/font_color = Color(0.2627451, 0.17254902, 0.08235294, 1)
+
+[node name="Pin" type="TextureRect" parent="Body" unique_id=780023905]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 87.0
+offset_top = 3.0
+offset_right = 111.0
+offset_bottom = 27.0
+mouse_filter = 2
+texture = ExtResource("3_fptv2")

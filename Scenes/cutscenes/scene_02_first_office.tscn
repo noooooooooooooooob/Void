@@ -10,6 +10,7 @@
 [ext_resource type="SpriteFrames" uid="uid://buujt2oh7xoy1" path="res://entities/units/ines_halver/ines_halver_frames.tres" id="7_w7paj"]
 [ext_resource type="SpriteFrames" uid="uid://bx6g0f6d0byko" path="res://entities/units/protagonist/protagonist_frames.tres" id="8_qvr4e"]
 [ext_resource type="FontFile" uid="uid://c13si8xashwfm" path="res://Art/fonts/noto_sans_kr/noto_sans_kr_medium.otf" id="9_4osll"]
+[ext_resource type="PackedScene" uid="uid://by2lo3c6eugka" path="res://Scenes/ui/cutscene_controls/cutscene_frame.tscn" id="10_p4qjf"]
 [ext_resource type="PackedScene" uid="uid://dkpo6odapetvu" path="res://Scenes/ui/cutscene_controls/cutscene_controls.tscn" id="10_xi771"]
 
 [sub_resource type="Animation" id="Animation_nqr8p"]
@@ -269,9 +270,20 @@ _data = {
 }
 
 [node name="Scene02FirstOffice" type="Node2D" unique_id=714338420]
+texture_filter = 1
 script = ExtResource("1_nqr8p")
 dialogue_csv = "res://dialogue/scene_02.csv"
 next_scene = "res://Scenes/ui/office_screen/office_screen.tscn"
+
+[node name="Backdrop" type="CanvasLayer" parent="." unique_id=1205924884]
+layer = -10
+
+[node name="Ink" type="ColorRect" parent="Backdrop" unique_id=576780986]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.043137256, 0.043137256, 0.05490196, 1)
 
 [node name="Outside" type="TextureRect" parent="." unique_id=390076308]
 offset_right = 1920.0
@@ -362,6 +374,8 @@ animation = &"idle"
 autoplay = "idle"
 offset = Vector2(0, -32)
 
+[node name="Frame" parent="." unique_id=2099451339 instance=ExtResource("10_p4qjf")]
+
 [node name="BubbleLayer" type="CanvasLayer" parent="." unique_id=1728922667]
 unique_name_in_owner = true
 layer = 8
@@ -394,3 +408,6 @@ libraries/ = SubResource("AnimationLibrary_xi771")
 
 [node name="Controls" parent="." unique_id=1200010226 instance=ExtResource("10_xi771")]
 unique_name_in_owner = true
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1011035589]
+position = Vector2(960, 540)

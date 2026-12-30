@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://b4yjd1n1jfhlh"]
+
+[ext_resource type="Script" uid="uid://dk8ri8tql2hag" path="res://Scripts/ui/bag_strip.gd" id="1_1dhix"]
+[ext_resource type="PackedScene" uid="uid://drgdeb6eronkg" path="res://Scenes/ui/battle_screen/bag_strip_slot.tscn" id="2_sb1kd"]
+
+[node name="BagStrip" type="Control" unique_id=1921440539]
+texture_filter = 1
+custom_minimum_size = Vector2(222, 48)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 222.0
+offset_bottom = 48.0
+mouse_filter = 1
+script = ExtResource("1_1dhix")
+
+[node name="Slots" type="Control" parent="." unique_id=1033105016]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Slot1" parent="Slots" unique_id=490637989 instance=ExtResource("2_sb1kd")]
+layout_mode = 0
+
+[node name="Slot2" parent="Slots" unique_id=618892289 instance=ExtResource("2_sb1kd")]
+layout_mode = 0
+offset_left = 45.0
+offset_right = 87.0
+
+[node name="Slot3" parent="Slots" unique_id=795923323 instance=ExtResource("2_sb1kd")]
+layout_mode = 0
+offset_left = 90.0
+offset_right = 132.0
+
+[node name="Slot4" parent="Slots" unique_id=1532952978 instance=ExtResource("2_sb1kd")]
+layout_mode = 0
+offset_left = 135.0
+offset_right = 177.0
+
+[node name="Slot5" parent="Slots" unique_id=1256510677 instance=ExtResource("2_sb1kd")]
+layout_mode = 0
+offset_left = 180.0
+offset_right = 222.0

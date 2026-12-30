@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="InstinctData" format=3 uid="uid://bk5hnpvx6fydu"]
 
+[ext_resource type="Texture2D" uid="uid://dpj3div1npfgl" path="res://Art/ui/ink/instincts/fang.png" id="1_rgb10"]
 [ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="1_yayly"]
 [ext_resource type="Resource" uid="uid://6a2725arpuav" path="res://statuses/data/instinct_fang.tres" id="2_rgb10"]
 
@@ -13,4 +14,5 @@ description_loc = Dictionary[String, String]({
 "ko": "공격 카드가 적에게 HP 피해를 주면 출혈 1"
 })
 build = "bleed"
+art = ExtResource("1_rgb10")
 status = ExtResource("2_rgb10")

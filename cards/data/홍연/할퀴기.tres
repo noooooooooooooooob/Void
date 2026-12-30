@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://c5rd1rublc5ed" path="res://Scripts/cards/effects/apply_status_effect.gd" id="5_ixc4c"]
 [ext_resource type="Resource" uid="uid://cyk6ri76lk4mm" path="res://statuses/data/blood.tres" id="6_3sc4f"]
 [ext_resource type="PackedScene" uid="uid://bfif2gqijoh2f" path="res://Scenes/performances/hongyeon/hongyeon_harqui.tscn" id="7_ixc4c"]
+[ext_resource type="Script" uid="uid://kisxlddil2ft" path="res://Scripts/cards/card_pose.gd" id="8_3sc4f"]
 [ext_resource type="Script" uid="uid://bnh0ympppx7jt" path="res://Scripts/cards/conditions/has_status_condition.gd" id="8_fnykp"]
 [ext_resource type="Script" uid="uid://qpoi5nbu362n" path="res://Scripts/cards/effects/conditional_effect.gd" id="9_nmmxu"]
 
@@ -20,6 +21,12 @@ script = ExtResource("5_ixc4c")
 status = ExtResource("6_3sc4f")
 stacks = 3
 
+[sub_resource type="Resource" id="Resource_fnykp"]
+script = ExtResource("8_3sc4f")
+animation = &"claws"
+frame = 8
+top = 2
+
 [sub_resource type="Resource" id="Resource_5705i"]
 script = ExtResource("4_yd3oy")
 percent = 50.0
@@ -28,6 +35,11 @@ percent = 50.0
 script = ExtResource("5_ixc4c")
 status = ExtResource("6_3sc4f")
 stacks = 5
+
+[sub_resource type="Resource" id="Resource_nmmxu"]
+script = ExtResource("8_3sc4f")
+animation = &"claws"
+frame = 7
 
 [sub_resource type="Resource" id="Resource_1dkv1"]
 script = ExtResource("4_1v828")
@@ -41,6 +53,7 @@ keywords = PackedStringArray()
 build = "bleed"
 effects = Array[ExtResource("3_m0non")]([SubResource("Resource_5705i"), SubResource("Resource_yxip6")])
 performance = ExtResource("7_ixc4c")
+pose = SubResource("Resource_nmmxu")
 
 [sub_resource type="Resource" id="Resource_g6s4d"]
 script = ExtResource("4_yd3oy")
@@ -50,6 +63,11 @@ percent = 40.0
 script = ExtResource("5_ixc4c")
 status = ExtResource("6_3sc4f")
 stacks = 3
+
+[sub_resource type="Resource" id="Resource_3enuu"]
+script = ExtResource("8_3sc4f")
+animation = &"claws"
+frame = 9
 
 [sub_resource type="Resource" id="Resource_0naf0"]
 script = ExtResource("4_1v828")
@@ -64,6 +82,7 @@ keywords = PackedStringArray()
 build = "bleed"
 effects = Array[ExtResource("3_m0non")]([SubResource("Resource_g6s4d"), SubResource("Resource_fxglj")])
 performance = ExtResource("7_ixc4c")
+pose = SubResource("Resource_3enuu")
 
 [sub_resource type="Resource" id="Resource_nblml"]
 script = ExtResource("4_yd3oy")
@@ -92,6 +111,12 @@ script = ExtResource("9_nmmxu")
 conditions = Array[ExtResource("1_srh24")]([SubResource("Resource_yiuuf")])
 effects = Array[ExtResource("3_m0non")]([SubResource("Resource_ewujh"), SubResource("Resource_pwmid")])
 
+[sub_resource type="Resource" id="Resource_otgkn"]
+script = ExtResource("8_3sc4f")
+animation = &"claws"
+frame = 15
+top = 2
+
 [sub_resource type="Resource" id="Resource_snk4q"]
 script = ExtResource("4_1v828")
 name_loc = Dictionary[String, String]({
@@ -106,6 +131,7 @@ keywords = PackedStringArray()
 build = "frenzy"
 effects = Array[ExtResource("3_m0non")]([SubResource("Resource_nblml"), SubResource("Resource_hj5oe"), SubResource("Resource_dmiuu")])
 performance = ExtResource("7_ixc4c")
+pose = SubResource("Resource_otgkn")
 
 [resource]
 script = ExtResource("4_1v828")
@@ -123,3 +149,4 @@ upgrades = Array[ExtResource("4_1v828")]([SubResource("Resource_1dkv1"), SubReso
 build = "bleed"
 effects = Array[ExtResource("3_m0non")]([SubResource("Resource_1oarr"), SubResource("Resource_wfgma")])
 performance = ExtResource("7_ixc4c")
+pose = SubResource("Resource_fnykp")

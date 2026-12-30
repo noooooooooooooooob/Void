@@ -17,6 +17,20 @@ extends CardEffect
 @export var by_applier: bool = false
 
 
+func add_numbers(ctx: EffectContext, out: CardNumbers) -> void:
+	# 그때그때 다른 수치(잃은 HP 만큼 등)는 전투 안에서만 적는다
+	if ctx:
+		out.add_status(status, floori(stacks * scale_of(ctx, multiplier)))
+	else:
+		out.add_status(status, stacks if multiplier == null else 0)
+
+
+func forecast(ctx: EffectContext, out: BattleForecast) -> void:
+	if status:
+		for t in resolve_targets(ctx):
+			out.add_status(t, status, floori(stacks * scale_of(ctx, multiplier)))
+
+
 func apply(ctx: EffectContext) -> void:
 	if status == null:
 		return

@@ -8,6 +8,16 @@ extends Resource
 ## 화면에 보일 이름의 언어별 묶음 ({"ko": ..., "en": ...}). loc_name() 으로 읽는다.
 @export var name_loc: Dictionary[String, String] = {}
 
+@export_group("사원 명부")
+## 급. 이 급까지 열린 카드만 보상과 상점에 나온다 (UnitGrade)
+@export var grade: UnitGrade.Rank = UnitGrade.Rank.TRAINEE
+## 이름 밑에 적는 한 줄 소개의 언어별 묶음. loc_intro() 로 읽는다. 비우면 "아직 적힌 것이 없다"
+@export var intro_loc: Dictionary[String, String] = {}
+## 오른쪽 종이에 붙는 큰 사진 (116×120 도트). `Art_src/ui/make_people.py` 가 일러스트로 만든다
+@export var photo: Texture2D
+## 사진 벽의 작은 사진 (48×48 도트)
+@export var photo_small: Texture2D
+
 @export_group("전투 그림")
 ## 전투 타일 위에서 쓰는 애니메이션 묶음 (SpriteFrames).
 ## 애니메이션 "idle" = 서 있을 때. 카드를 쓰면 그 카드의 animation 이름을 한 번 재생하고 idle 로 돌아온다.
@@ -22,6 +32,10 @@ extends Resource
 ## 발광 그림 묶음 (2026-12-21, 없어도 됨). 조명을 무시하고 전투 그림 위에 겹쳐 그린다 (EmissionOverlay).
 ## 동작 이름·장 수·장 길이는 battle_frames 와 같게 맞추고 그림만 발광 시트로. 없는 동작이면 그동안 발광을 숨긴다.
 @export var battle_emission_frames: SpriteFrames
+
+## 얼굴 칸(상태 줄·순서·명부)에서 보일 자리를 옮기는 양 (도트, +x = 오른쪽, +y = 아래).
+## 얼굴 칸은 전투 그림의 머리를 저절로 찾는데, 망치처럼 머리보다 높은 것이 있는 그림만 이 값으로 맞춘다
+@export var portrait_shift: Vector2i = Vector2i.ZERO
 ## 기본 연출 (2026-12-06): 연출 씬이 없는 카드를 쓰면 카드 분류에 맞는 이 씬을 재생한다 (루트 = CardPerformance).
 ## 비우면 그 분류는 연출 없이 카드의 animation 만 제자리에서 재생. 적 전용 카드는 기본 연출 없음.
 ## 공격 카드의 기본 연출
@@ -68,6 +82,9 @@ extends Resource
 @export var is_boss: bool = false
 ## 전투에 들고 가는 카드들
 @export var deck: Array[CardData] = []
+## 공용 카드(타격·방어 …)의 그림으로 쓸 동작: 카드 id → 이 캐릭터의 동작 한 장 (CardPose).
+## 이 캐릭터만 쓰는 카드는 여기 말고 카드 쪽(CardData.pose)에 둔다
+@export var card_poses: Dictionary[String, CardPose] = {}
 
 @export_group("패시브·장비")
 ## 전투 시작 시 붙는 패시브 상태들
@@ -81,3 +98,8 @@ extends Resource
 ## 지금 언어의 이름
 func loc_name() -> String:
 	return Loc.pick(name_loc)
+
+
+## 지금 언어의 한 줄 소개 (없으면 "")
+func loc_intro() -> String:
+	return Loc.pick(intro_loc)

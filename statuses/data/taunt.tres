@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://bnip3lagjq38v"]
 
 [ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_fiuev"]
+[ext_resource type="Texture2D" uid="uid://brtkmf376j7ia" path="res://Art/ui/ink/icons/flag.png" id="1_x7n7y"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_x7n7y"]
 [ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_h044v"]
 [ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_qyfn1"]
@@ -29,3 +30,6 @@ description_loc = Dictionary[String, String]({
 })
 taunts = true
 triggers = Array[ExtResource("3_h044v")]([SubResource("Resource_w7taw")])
+icon = ExtResource("1_x7n7y")
+icon_color = Color(1, 0.7254902, 0.23529412, 1)
+count_kind = 1

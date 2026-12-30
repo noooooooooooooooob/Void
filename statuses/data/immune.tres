@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://b2mbavh5kju48"]
 
 [ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_e2fro"]
+[ext_resource type="Texture2D" uid="uid://qnhidtqspa4b" path="res://Art/ui/ink/icons/immune.png" id="1_hsai8"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_hsai8"]
 [ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_wweyj"]
 
@@ -14,3 +15,6 @@ description_loc = Dictionary[String, String]({
 "ko": "다음에 받는 디버프 1회를 무효 (수치만큼 횟수)"
 })
 blocks_debuffs = true
+icon = ExtResource("1_hsai8")
+icon_color = Color(0.49803922, 0.7529412, 0.91764706, 1)
+count_kind = 2

@@ -79,15 +79,36 @@ func test_clamp_into_screen():
 	var r := SpeechBubble.clamp_into(Rect2(1900, -20, 200, 80), Rect2(0, 0, 1920, 1080), 16.0)
 	assert_eq(r.position, Vector2(1704, 16))
 
-func test_plain_box_has_padding_and_mark_clear_of_text():
-	var b := _bubble(); b.show_line("A", "안녕하세요", null, Vector2(500, 400))
-	var sb: StyleBoxFlat = b.get_node("%PlainBox").get_theme_stylebox("panel")
-	assert_eq(sb.content_margin_left, b.box_padding.x)
-	assert_eq(sb.content_margin_top, b.box_padding.y)
-	var box: Control = b.get_node("%PlainBox"); var mark: Control = b.get_node("%NextMark")
-	var text_rect := Rect2(box.position + Vector2(sb.content_margin_left, sb.content_margin_top), b.get_node("%PlainText").size)
-	assert_false(text_rect.intersects(Rect2(mark.position, mark.size)))
-	assert_true(box.get_rect().encloses(Rect2(mark.position, mark.size)))
+func test_name_and_text_sit_inside_and_clear_of_mark():
+	var b := _bubble()
+	for long in [false, true]:
+		b.show_line("A", "안녕하세요. ".repeat(12 if long else 1), null, Vector2(700, 600))
+		b.finish_typing()
+		await wait_process_frames(2)
+		var box: Rect2 = b.get_node("%PlainBox").get_global_rect()
+		var text: Rect2 = b.get_node("%PlainText").get_global_rect()
+		var mark: Rect2 = b.get_node("%NextMark").get_global_rect()
+		assert_true(box.encloses(b.get_node("%PlainName").get_global_rect()))
+		assert_true(box.encloses(text))
+		assert_true(box.encloses(mark))
+		assert_false(text.intersects(mark))
+		assert_eq(b.get_node("%PlainName").get_global_rect().intersects(text), false)
+
+func test_box_width_is_fixed_and_height_follows_lines():
+	var b := _bubble()
+	b.show_line("A", "안녕", null, Vector2(700, 600))
+	var one: Vector2 = b.get_node("%PlainBox").size
+	b.show_line("A", "긴 대사입니다. ".repeat(12), null, Vector2(700, 600))
+	var many: Vector2 = b.get_node("%PlainBox").size
+	assert_eq(one, Vector2(708, 144))
+	assert_eq(many.x, one.x)
+	assert_eq(fmod(many.y - one.y, 51.0), 0.0)
+	assert_gt(many.y, one.y)
+
+func test_mark_can_be_left_out():
+	var b := _bubble(); b.show_mark = false
+	b.show_line("A", "안녕", null, Vector2(500, 300)); b.finish_typing()
+	assert_false(b.get_node("%NextMark").visible)
 
 func test_show_line_shows_hidden_bubble():
 	var b := _bubble(); b.hide()

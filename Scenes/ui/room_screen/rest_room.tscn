@@ -1,0 +1,203 @@
+[gd_scene format=3 uid="uid://d3g3lhwbr8bhp"]
+
+[ext_resource type="PackedScene" uid="uid://dq2lenauc53wa" path="res://Scenes/ui/room_screen/room_screen.tscn" id="1_0ggyf"]
+[ext_resource type="Script" uid="uid://bg1mn2nn7kqc" path="res://Scripts/ui/request_place.gd" id="2_x3e43"]
+[ext_resource type="PackedScene" uid="uid://goar44l5p1ya" path="res://Scenes/backgrounds/mountain_shrine.tscn" id="3_ye7db"]
+[ext_resource type="Shader" uid="uid://cvx5o2d5d8u4b" path="res://Scripts/ui/fire_light.gdshader" id="4_qup4y"]
+[ext_resource type="Texture2D" uid="uid://bhw7e44dhv6os" path="res://Art/ui/ink/things/fire.png" id="5_0s52u"]
+[ext_resource type="Shader" uid="uid://btn3daj58g643" path="res://Scripts/ui/ink.gdshader" id="7_olng2"]
+[ext_resource type="PackedScene" uid="uid://b0aivv6wy5tjq" path="res://Scenes/ui/room_screen/room_choice.tscn" id="8_5522c"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_43tbr"]
+shader = ExtResource("4_qup4y")
+shader_parameter/fire = Vector4(558, 588, 510, 336)
+shader_parameter/bright_from = null
+shader_parameter/dim_from = null
+shader_parameter/sway = null
+shader_parameter/big = null
+shader_parameter/small = null
+shader_parameter/grain = null
+shader_parameter/seed = null
+shader_parameter/warm = null
+shader_parameter/warm_add = null
+shader_parameter/night = null
+shader_parameter/night_add = null
+
+[sub_resource type="Curve" id="Curve_jo750"]
+_data = [Vector2(0, 1), 0.0, -0.5, 1, 1, Vector2(1, 0.5), -0.5, 0.0, 1, 1]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_y3et2"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(1, 0.7254902, 0.23529412, 1, 0.72156864, 0.3137255, 0.11764706, 1, 0.72156864, 0.3137255, 0.11764706, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vkpo0"]
+resource_local_to_scene = true
+shader = ExtResource("7_olng2")
+shader_parameter/ink_color = null
+shader_parameter/margin = Vector4(-1, 636, -1, 756)
+shader_parameter/bottom_lift = null
+shader_parameter/hole = Vector4(558, 1128, 510, 336)
+shader_parameter/hole_b = null
+shader_parameter/spread = -36.0
+shader_parameter/side_weight = null
+shader_parameter/big = 21.0
+shader_parameter/small = 12.0
+shader_parameter/grain = 4.5
+shader_parameter/soft = null
+shader_parameter/seed = null
+
+[sub_resource type="Animation" id="Animation_1afol"]
+length = 0.52
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SceneLayer/Page/Props/Fire:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.26, 0.39),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x3e43"]
+_data = {
+&"burn": SubResource("Animation_1afol")
+}
+
+[node name="RestRoom" unique_id=715540564 instance=ExtResource("1_0ggyf")]
+editor_description = ""
+anchors_preset = 15
+kind = 5
+
+[node name="Place" parent="." index="1" unique_id=1058415978]
+offset_left = -390.0
+offset_top = -690.0
+offset_right = 1530.0
+offset_bottom = 390.0
+script = ExtResource("2_x3e43")
+
+[node name="MountainShrine" parent="Place" index="0" unique_id=796481465 instance=ExtResource("3_ye7db")]
+editor_description = "에디터에서 보기 위한 배경. 실행하면 지금 의뢰의 배경으로 바뀐다"
+layout_mode = 1
+
+[node name="Page" parent="SceneLayer" parent_id_path=PackedInt32Array(595468286) index="0" unique_id=727577148]
+grow_vertical = 2
+
+[node name="FireLight" type="ColorRect" parent="SceneLayer/Page/Props" parent_id_path=PackedInt32Array(1527276831) index="0" unique_id=1411513450]
+editor_description = "뒤 풍경을 밤으로 바꾸고 불 둘레만 따뜻하게. 값은 Material 의 Shader Parameters"
+material = SubResource("ShaderMaterial_43tbr")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="FireShadow" type="ColorRect" parent="SceneLayer/Page/Props" parent_id_path=PackedInt32Array(1527276831) index="1" unique_id=1276846260]
+layout_mode = 0
+offset_left = 576.0
+offset_top = 636.0
+offset_right = 675.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0.039, 0.031, 0.055, 0.71)
+
+[node name="Fire" type="Sprite2D" parent="SceneLayer/Page/Props" parent_id_path=PackedInt32Array(1527276831) index="2" unique_id=1986596990]
+position = Vector2(585, 558)
+texture = ExtResource("5_0s52u")
+centered = false
+hframes = 4
+
+[node name="Sparks" type="CPUParticles2D" parent="SceneLayer/Page/Props" parent_id_path=PackedInt32Array(1527276831) index="3" unique_id=568269522]
+position = Vector2(624, 588)
+amount = 5
+lifetime = 0.9
+randomness = 0.6
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(18, 3)
+direction = Vector2(0, -1)
+spread = 14.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 80.0
+initial_velocity_max = 125.0
+scale_amount_min = 6.0
+scale_amount_max = 6.0
+scale_amount_curve = SubResource("Curve_jo750")
+color_ramp = SubResource("Gradient_y3et2")
+
+[node name="Spot1" parent="SceneLayer/Page/Party/Spots/One" parent_id_path=PackedInt32Array(1534764862, 1240147307) index="0" unique_id=1509171855]
+position = Vector2(474, 696)
+
+[node name="Spot1" parent="SceneLayer/Page/Party/Spots/Two" parent_id_path=PackedInt32Array(1534764862, 1402440211) index="0" unique_id=906434177]
+position = Vector2(438, 666)
+
+[node name="Spot2" parent="SceneLayer/Page/Party/Spots/Two" parent_id_path=PackedInt32Array(1534764862, 1402440211) index="1" unique_id=1766862099]
+position = Vector2(768, 678)
+
+[node name="Spot1" parent="SceneLayer/Page/Party/Spots/Three" parent_id_path=PackedInt32Array(1534764862, 628236156) index="0" unique_id=572164112]
+position = Vector2(354, 642)
+
+[node name="Spot2" parent="SceneLayer/Page/Party/Spots/Three" parent_id_path=PackedInt32Array(1534764862, 628236156) index="1" unique_id=741999787]
+position = Vector2(486, 708)
+
+[node name="Spot3" parent="SceneLayer/Page/Party/Spots/Three" parent_id_path=PackedInt32Array(1534764862, 628236156) index="2" unique_id=1897354260]
+position = Vector2(762, 666)
+
+[node name="Spot1" parent="SceneLayer/Page/Party/Spots/Four" parent_id_path=PackedInt32Array(1534764862, 1202623294) index="0" unique_id=1259920203]
+position = Vector2(318, 642)
+
+[node name="Spot2" parent="SceneLayer/Page/Party/Spots/Four" parent_id_path=PackedInt32Array(1534764862, 1202623294) index="1" unique_id=2008290347]
+position = Vector2(462, 714)
+
+[node name="Spot3" parent="SceneLayer/Page/Party/Spots/Four" parent_id_path=PackedInt32Array(1534764862, 1202623294) index="2" unique_id=470925776]
+position = Vector2(774, 654)
+
+[node name="Spot4" parent="SceneLayer/Page/Party/Spots/Four" parent_id_path=PackedInt32Array(1534764862, 1202623294) index="3" unique_id=1085082820]
+position = Vector2(906, 708)
+
+[node name="Person1" parent="SceneLayer/Page/Party/People" parent_id_path=PackedInt32Array(1534764862, 2497304) index="0" unique_id=942352541]
+position = Vector2(354, 642)
+
+[node name="Person2" parent="SceneLayer/Page/Party/People" parent_id_path=PackedInt32Array(1534764862, 2497304) index="1" unique_id=622608494]
+position = Vector2(486, 708)
+
+[node name="Person3" parent="SceneLayer/Page/Party/People" parent_id_path=PackedInt32Array(1534764862, 2497304) index="2" unique_id=920241750]
+position = Vector2(762, 666)
+
+[node name="Ink" parent="SceneLayer/Page" index="2" unique_id=673253620]
+material = SubResource("ShaderMaterial_vkpo0")
+
+[node name="Side" parent="TextLayer" parent_id_path=PackedInt32Array(2032577955) index="0" unique_id=58040506]
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" parent="TextLayer/Side" index="0" unique_id=1820457346]
+text = "UI_ROOM_REST_TITLE"
+
+[node name="Body" parent="TextLayer/Side/Column" parent_id_path=PackedInt32Array(2021671743) index="0" unique_id=1287684383]
+text = "UI_ROOM_REST_BODY"
+
+[node name="Take" parent="TextLayer/Side/Column/Choices" parent_id_path=PackedInt32Array(746051777) index="0" unique_id=1178677766 instance=ExtResource("8_5522c")]
+layout_mode = 2
+title_key = "UI_ROOM_REST_TAKE"
+effect = 5
+result_key = "UI_ROOM_REST_TAKE_DONE"
+
+[node name="Skip" parent="TextLayer/Side/Column/Choices" parent_id_path=PackedInt32Array(746051777) index="1" unique_id=978012687 instance=ExtResource("8_5522c")]
+layout_mode = 2
+title_key = "UI_ROOM_REST_SKIP"
+effect = 0
+result_key = "UI_ROOM_REST_SKIP_DONE"
+
+[node name="SettingsPanel" parent="SettingsLayer" parent_id_path=PackedInt32Array(1414920503) index="0" unique_id=321158834]
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fire" type="AnimationPlayer" parent="." index="7" unique_id=1096300722]
+libraries/ = SubResource("AnimationLibrary_x3e43")
+autoplay = &"burn"
+
+[editable path="SceneLayer/Page/Party"]

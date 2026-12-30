@@ -15,6 +15,7 @@ enum Mark {
 	MOVE,    ## 이동할 수 있는 칸
 	TARGET,  ## 적 행동 예고에 마우스를 올렸을 때 그 적의 대상이 있는 칸
 	AREA,    ## 조준 화살표가 닿았을 때 맞는 유닛이 있는 칸
+	PICK,    ## 이동·덮치기에서 지금 마우스를 올린 칸 (여기로 간다)
 }
 
 ## 칸이 눌렸을 때. side = BattleTypes.Side, cell = 격자 좌표 (x 열, y 행)
@@ -38,14 +39,23 @@ signal custom_corners_changed
 @export var mark_colors: Dictionary = {
 	Mark.NONE: Color(0, 0, 0, 0),
 	Mark.MOVE: Color(0.35, 0.8, 0.95, 0.35),
-	Mark.TARGET: Color(0.95, 0.3, 0.3, 0.35),
+	Mark.TARGET: Color("ff33286b"),
 	Mark.AREA: Color(1.0, 0.55, 0.2, 0.55),
+	Mark.PICK: Color("ffb93c8c"),
 }
+## 지금 차례인 유닛이 선 칸의 색. 다른 표시가 있으면 그 표시가 이긴다
+@export var active_color := Color("ffb93c3d")
 
 ## 모서리 표시의 진하기 (0 = 안 보임). 격자판의 칸은 판(BattleBoard.corner_strength)이 정하므로 인스펙터에는 내놓지 않는다
 var corner_strength := 0.5:
 	set(value):
 		corner_strength = value
+		queue_redraw()
+
+## 아무 표시도 그리지 않는다 (전투가 끝나 칸이 자리로만 쓰일 때)
+var bare := false:
+	set(value):
+		bare = value
 		queue_redraw()
 
 ## 직접 잡은 네 꼭짓점 (판 기준 좌표, 왼쪽 위부터 시계 방향).
@@ -66,6 +76,8 @@ const CORNER_SHADOW := Color(0.02, 0.02, 0.05, 0.65)
 ## 표시한 칸 테두리: 표시 색보다 밝은 정도와 진하기
 const EDGE_LIGHTEN := 0.35
 const EDGE_ALPHA := 0.9
+## 지금 차례인 유닛의 칸: 바닥은 옅게, 테두리는 등불색 그대로 또렷하게
+const ACTIVE_LIGHTEN := 0.12
 
 ## 이 칸이 속한 편 (BattleTypes.Side)
 var side: int = BattleTypes.Side.ALLY
@@ -73,6 +85,12 @@ var side: int = BattleTypes.Side.ALLY
 var cell: Vector2i
 ## 지금 모양의 네 꼭짓점 (칸 기준 좌표). 비어 있으면 칸 네모 전체
 var quad: PackedVector2Array
+## 지금 차례인 유닛이 서 있는지
+var active := false:
+	set(on):
+		if active != on:
+			active = on
+			queue_redraw()
 
 var _mark_color := Color(0, 0, 0, 0)  # 지금 덧칠 색
 var _lifted := false  # 표시를 조준 판(AimVeil)이 대신 그리는지
@@ -135,39 +153,43 @@ func can_fill() -> bool:
 
 ## 이동 표시와 별개로 공격이 닿을 칸에 경고 테두리를 유지한다.
 var danger := 0
-var raw_damage := 0
-@onready var _danger_mark: DangerMark = $DangerMark  # 캐릭터 위에 그리는 테두리와 숫자
+@onready var _danger_mark: DangerMark = $DangerMark  # 캐릭터 위에 그리는 귀퉁이 표시
 
 
-## 방어를 적용하기 전의 합계와 예정된 타격 횟수.
-func set_danger(count: int, amount: int) -> void:
-	if danger != count or raw_damage != amount:
+## 이 칸을 칠 공격이 몇 번 오는지 (0 = 붉은 표시 없음)
+func set_danger(count: int) -> void:
+	if danger != count:
 		danger = count
-		raw_damage = amount
-		_danger_mark.show_danger(_corners(), center(), danger, raw_damage)
+		_show_danger()
 		queue_redraw()
 
 
+func _show_danger() -> void:
+	_danger_mark.show_danger(corner_pixels(corners(), _pixel_origin()), danger > 0)
+
+
 func _draw() -> void:
+	if bare:
+		return
 	_draw_base()
 	if danger <= 0:
 		return
-	# 붉은 바닥만 여기서(캐릭터 아래) 그린다. 테두리와 숫자는 캐릭터 위의 DangerMark 가 그린다.
+	# 붉은 바닥만 여기서(캐릭터 아래) 그린다. 귀퉁이 표시는 캐릭터 위의 DangerMark 가 그린다.
 	# 칸 크기가 나중에 정해지는 기본 격자도 맞도록 그릴 때마다 모양을 넘긴다
-	var points := _corners()
+	var points := corners()
 	draw_colored_polygon(points, Color("ff332866"))
-	_danger_mark.show_danger(points, center(), danger, raw_damage)
+	_show_danger()
 
 
 ## 칸의 네 꼭짓점 (칸 기준 좌표). 기본 격자는 칸 네모
-func _corners() -> PackedVector2Array:
+func corners() -> PackedVector2Array:
 	if quad.is_empty():
 		return PackedVector2Array([Vector2.ZERO, Vector2(size.x, 0), size, Vector2(0, size.y)])
 	return quad.duplicate()
 
 
 func _draw_base() -> void:
-	var points := _corners()
+	var points := corners()
 	# 1. 꼬인 모양은 채울 수 없으니 외곽선만 그린다 (드래그 도중에 생길 수 있음)
 	if not can_fill():
 		points.append(points[0])
@@ -194,18 +216,19 @@ func _draw_base() -> void:
 ## 표시 색을 on 에 그린다 (on 의 그리기 좌표 = 이 칸의 좌표). on 은 이 칸 자신이거나 조준 판(AimVeil)이다.
 ## strength: 진하기 (1 = mark_colors 그대로)
 func paint_mark(on: CanvasItem, strength := 1.0) -> void:
-	if _mark_color.a <= 0.0 or not can_fill():
+	var color := _mark_color if _mark_color.a > 0.0 or not active else active_color
+	if color.a <= 0.0 or not can_fill():
 		return
-	var points := _corners()
+	var points := corners()
 	# 칸 그림이 있으면 모양대로 덧칠만 한다
 	if cell_texture:
-		on.draw_colored_polygon(points, Color(_mark_color, _mark_color.a * strength))
+		on.draw_colored_polygon(points, Color(color, color.a * strength))
 		return
 	for r in fill_rects(points, _pixel_origin()):
-		on.draw_rect(r, Color(_mark_color, _mark_color.a * strength))
+		on.draw_rect(r, Color(color, color.a * strength))
 	# 칸마다 안쪽에 밝은 테두리: 옆 칸과 색이 이어져도 몇 칸인지 바로 세어진다 (2026-12-25 사용자 결정)
 	for d in edge_pixels(points, _pixel_origin()):
-		on.draw_rect(Rect2(d, Vector2.ONE * PIXEL), Color(_mark_color.lightened(EDGE_LIGHTEN), EDGE_ALPHA * strength))
+		on.draw_rect(Rect2(d, Vector2.ONE * PIXEL), Color(color.lightened(EDGE_LIGHTEN if _mark_color.a > 0.0 else ACTIVE_LIGHTEN), EDGE_ALPHA * strength))
 
 
 ## 배경 씬에서 이 칸이 놓인 자리. 화면이 흔들리는 동안 다시 그려도 표시가 떨리지 않게 전역 좌표 대신 쓴다
@@ -255,7 +278,8 @@ static func _line_pixels(a: Vector2, b: Vector2, origin: Vector2, seen: Dictiona
 		seen[Vector2i(from.lerp(to, float(i) / steps).round())] = true
 
 
-## 칸 안쪽을 채우는 가로줄들 (칸 기준 좌표, 높이 = PIXEL). 칸마다 직접 잡은 모양도 되게 줄마다 양 끝을 구한다
+## 볼록한 모양의 안쪽을 채우는 가로줄들 (칸 기준 좌표, 높이 = PIXEL). 칸마다 직접 잡은 모양도 되게 줄마다 양 끝을 구한다.
+## 화살표(TargetArrow)도 이것으로 그린다
 static func fill_rects(points: PackedVector2Array, origin: Vector2) -> Array[Rect2]:
 	var out: Array[Rect2] = []
 	var top := INF
@@ -268,9 +292,9 @@ static func fill_rects(points: PackedVector2Array, origin: Vector2) -> Array[Rec
 		var y := (row + 0.5) * PIXEL - origin.y
 		var left := INF
 		var right := -INF
-		for i in 4:
+		for i in points.size():
 			var a := points[i]
-			var b := points[(i + 1) % 4]
+			var b := points[(i + 1) % points.size()]
 			if (a.y <= y) != (b.y <= y):
 				var x := lerpf(a.x, b.x, (y - a.y) / (b.y - a.y))
 				left = minf(left, x)

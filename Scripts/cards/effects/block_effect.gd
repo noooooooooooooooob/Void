@@ -40,21 +40,46 @@ func _base_preview(ctx: EffectContext) -> int:
 	return maxi(final_amount(who.get_stat(BattleTypes.Stat.DEFENSE) * percent / 100.0 * mult), minimum)
 
 
+func add_numbers(ctx: EffectContext, out: CardNumbers) -> void:
+	if ctx == null:
+		var share := CardNumbers.share_text(percent, use_flat, flat, multiplier)
+		# 그때그때 다른 값이면 최소 방어도라도 적는다 (피의 막)
+		if share == "" and min_percent > 0.0:
+			share = "%d%%" % roundi(min_percent)
+		if share != "":
+			out.add(CardNumbers.Kind.BLOCK, share)
+		return
+	var amount := preview_amount(ctx)
+	if amount >= 0:
+		out.add(CardNumbers.Kind.BLOCK, str(amount))
+
+
+func forecast(ctx: EffectContext, out: BattleForecast) -> void:
+	for t in resolve_targets(ctx):
+		out.add_block(t, _amount(ctx))
+
+
 func apply(ctx: EffectContext) -> void:
+	var amount := _amount(ctx)
+	if amount <= 0:
+		return
+	for t in resolve_targets(ctx):
+		ctx.battle.add_block(t, amount, ctx.source)
+
+
+# 줄 방어도 (받는 유닛의 % 적용 전). 줄 것이 없으면 0
+func _amount(ctx: EffectContext) -> int:
 	var mult := scale_of(ctx, multiplier)
 	var who := stat_unit(ctx)
 	# 최소 방어도 (min_percent): 배율이 0 이어도 준다
 	var minimum := floori(who.get_stat(BattleTypes.Stat.DEFENSE) * min_percent / 100.0) if who and min_percent > 0.0 else 0
 	if mult <= 0.0 and minimum <= 0:
-		return
+		return 0
 	var base: float
 	if use_flat:
 		base = flat
 	elif who:
 		base = who.get_stat(BattleTypes.Stat.DEFENSE) * percent / 100.0
 	else:
-		return
-	var amount := final_amount(base * mult) if mult > 0.0 else 0
-	amount = maxi(amount, minimum)
-	for t in resolve_targets(ctx):
-		ctx.battle.add_block(t, amount, ctx.source)
+		return 0
+	return maxi(final_amount(base * mult) if mult > 0.0 else 0, minimum)

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://ch8yf8t555qjj"]
+
+[ext_resource type="Script" uid="uid://kisxlddil2ft" path="res://Scripts/cards/card_pose.gd" id="1_ou57m"]
+[ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="2_kd3la"]
+[ext_resource type="Script" uid="uid://c8h6cb4oavceo" path="res://Scripts/statuses/equipment_data.gd" id="3_l8ll4"]
+[ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="4_rvakr"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="5_mi7iq"]
+[ext_resource type="Texture2D" uid="uid://chjc3a82lu1vu" path="res://Art/ui/ink/people/edmund.png" id="6_yx662"]
+[ext_resource type="Texture2D" uid="uid://cbh3rffktcncm" path="res://Art/ui/ink/people/edmund_small.png" id="7_s5fdj"]
+[ext_resource type="Script" uid="uid://d1mc58d4xcsay" path="res://Scripts/battle/unit_data.gd" id="8_mf7bh"]
+
+[resource]
+script = ExtResource("8_mf7bh")
+name_loc = Dictionary[String, String]({
+"ko": "에드몽 소렐"
+})
+grade = 6
+intro_loc = Dictionary[String, String]({
+"ko": "혈귀. 공장장"
+})
+photo = ExtResource("6_yx662")
+photo_small = ExtResource("7_s5fdj")

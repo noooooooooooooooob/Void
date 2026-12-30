@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://gqw3t7wwufvf"]
+
+[ext_resource type="Script" uid="uid://d27j2t4na4bqg" path="res://Scripts/ui/enemy_card.gd" id="1_eyx6l"]
+[ext_resource type="PackedScene" uid="uid://bvjsvota7v4u3" path="res://Scenes/ui/card_view/card_picture.tscn" id="2_ibcvw"]
+[ext_resource type="Script" uid="uid://kisxlddil2ft" path="res://Scripts/cards/card_pose.gd" id="3_vccbn"]
+[ext_resource type="PackedScene" uid="uid://c35ksdlflwst2" path="res://Scenes/ui/battle_screen/enemy_chip.tscn" id="4_4qtlw"]
+
+[sub_resource type="Resource" id="Resource_eyx6l"]
+script = ExtResource("3_vccbn")
+animation = &"idle"
+top = -1
+side = -2
+
+[node name="EnemyCard" type="Control" unique_id=1766604120]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 336.0
+offset_bottom = 303.0
+mouse_filter = 2
+script = ExtResource("1_eyx6l")
+
+[node name="Rim" type="ColorRect" parent="." unique_id=1098933735]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -6.0
+offset_top = -6.0
+offset_right = 6.0
+offset_bottom = 6.0
+mouse_filter = 2
+color = Color(0.043137256, 0.043137256, 0.05490196, 1)
+
+[node name="Line" type="ColorRect" parent="." unique_id=1996969604]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 3.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.8862745, 0.28235295, 0.23921569, 1)
+
+[node name="Face" type="ColorRect" parent="." unique_id=1453091070]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.101960786, 0.105882354, 0.1254902, 1)
+
+[node name="Picture" parent="." unique_id=1340844296 instance=ExtResource("2_ibcvw")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 330.0
+offset_bottom = 96.0
+enemy_shade = Color(0.2901961, 0.10980392, 0.101960786, 1)
+fixed_pose = SubResource("Resource_eyx6l")
+fixed_category = "enemy"
+
+[node name="Body" type="Control" parent="." unique_id=540132847]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_top = 96.0
+offset_right = 336.0
+offset_bottom = 303.0
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Body" unique_id=913326436]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 0
+offset_left = 18.0
+offset_top = 12.0
+offset_right = 321.0
+offset_bottom = 54.0
+theme_type_variation = &"Strong"
+text = "원혼 물결"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Numbers" type="HBoxContainer" parent="Body" unique_id=1267942100]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 81)
+layout_mode = 0
+offset_left = 18.0
+offset_top = 36.0
+offset_right = 218.0
+offset_bottom = 117.0
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="예시" parent="Body/Numbers" unique_id=1731986461 instance=ExtResource("4_4qtlw")]
+layout_mode = 2
+
+[node name="Text" type="Label" parent="Body" unique_id=279289956]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 0
+offset_left = 18.0
+offset_top = 114.0
+offset_right = 321.0
+offset_bottom = 192.0
+theme_override_constants/line_spacing = 6
+text = "한 줄의 아군 모두에게 피해"
+autowrap_mode = 3
+language = "ko@lw=phrase"

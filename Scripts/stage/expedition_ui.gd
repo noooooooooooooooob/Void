@@ -64,15 +64,6 @@ static func button(parent: Node,text: String,r: Rect2,action: Callable,accent :=
 	return b
 
 
-## 수도와 근교의 축척이 다르다. 640×360 안의 360×360 도판만 표시한다.
-static func chart(outskirts := false) -> AtlasTexture:
-	var plate := AtlasTexture.new()
-	plate.atlas = load("res://Art/expedition/outskirts.png" if outskirts else "res://Art/expedition/decapolis.png")
-	plate.region = Rect2(140,0,360,360)
-	plate.filter_clip = true
-	return plate
-
-
 static func picture(parent: Node,tex: Texture2D,r: Rect2) -> TextureRect:
 	var t := TextureRect.new()
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE

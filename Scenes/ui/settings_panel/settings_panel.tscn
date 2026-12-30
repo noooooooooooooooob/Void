@@ -1,131 +1,433 @@
 [gd_scene format=3 uid="uid://hnrjvqpehfxa"]
 
+[ext_resource type="Theme" uid="uid://ctwnchpl6ogc5" path="res://Scenes/ui/ink_theme.tres" id="1_ln3m8"]
 [ext_resource type="Script" uid="uid://ctuhxydhueypj" path="res://Scripts/ui/settings_panel.gd" id="1_p4vm0"]
+[ext_resource type="Shader" uid="uid://btn3daj58g643" path="res://Scripts/ui/ink.gdshader" id="3_2wawx"]
+[ext_resource type="PackedScene" uid="uid://c2ypuwqv80yvw" path="res://Scenes/ui/settings_panel/settings_row.tscn" id="4_4c01i"]
+[ext_resource type="Script" uid="uid://8ber1wnr1gr5" path="res://Scripts/ui/choice_strip.gd" id="5_0lkbd"]
+[ext_resource type="Texture2D" uid="uid://bg2tvcurw5vm6" path="res://Art/ui/ink/icons/key_esc.png" id="5_35uar"]
+[ext_resource type="Script" uid="uid://35p1eyldr5dj" path="res://Scripts/ui/key_focus.gd" id="6_0lkbd"]
+[ext_resource type="PackedScene" uid="uid://d1awkj4ws2mo0" path="res://Scenes/ui/settings_panel/step_pick.tscn" id="6_ftcmh"]
+[ext_resource type="PackedScene" uid="uid://v3tixmvik8mh" path="res://Scenes/ui/settings_panel/level_bar.tscn" id="7_dfkuf"]
 
-[node name="SettingsPanel" type="Control" unique_id=1102423267]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_35uar"]
+resource_local_to_scene = true
+shader = ExtResource("3_2wawx")
+shader_parameter/ink_color = null
+shader_parameter/margin = Vector4(1410, -1, -1, -1)
+shader_parameter/bottom_lift = null
+shader_parameter/hole = null
+shader_parameter/hole_b = null
+shader_parameter/spread = null
+shader_parameter/side_weight = null
+shader_parameter/big = 42.0
+shader_parameter/small = 18.0
+shader_parameter/grain = 6.0
+shader_parameter/soft = null
+shader_parameter/seed = 3.0
+
+[sub_resource type="Animation" id="Animation_0lkbd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ink:material:shader_parameter/spread")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Dim:modulate:a")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Page:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_ftcmh"]
+length = 0.24
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ink:material:shader_parameter/spread")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.24),
+"transitions": PackedFloat32Array(3, 1),
+"update": 0,
+"values": [0.0, -1500.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Dim:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.24),
+"transitions": PackedFloat32Array(3, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Page:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.125),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_dfkuf"]
+length = 0.24
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ink:material:shader_parameter/spread")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.24),
+"transitions": PackedFloat32Array(0.33333334, 1),
+"update": 0,
+"values": [-1500.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Dim:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.24),
+"transitions": PackedFloat32Array(0.33333334, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Page:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.115),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_64ch2"]
+_data = {
+&"RESET": SubResource("Animation_0lkbd"),
+&"close": SubResource("Animation_ftcmh"),
+&"open": SubResource("Animation_dfkuf")
+}
+
+[node name="SettingsPanel" type="Control" unique_id=321158834]
 process_mode = 3
 visible = false
+texture_filter = 1
 layout_mode = 3
-anchors_preset = 15
+anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+theme = ExtResource("1_ln3m8")
 script = ExtResource("1_p4vm0")
 
-[node name="Dim" type="ColorRect" parent="." unique_id=778504441]
+[node name="Dim" type="ColorRect" parent="." unique_id=2006406702]
+unique_name_in_owner = true
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0, 0, 0, 0.6)
+mouse_filter = 2
+color = Color(0.043137256, 0.043137256, 0.05490196, 0.73)
 
-[node name="Box" type="PanelContainer" parent="Dim" unique_id=676658060]
-custom_minimum_size = Vector2(640, 360)
+[node name="Ink" type="ColorRect" parent="." unique_id=1305279187]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_35uar")
 layout_mode = 0
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-grow_horizontal = 2
-grow_vertical = 2
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
 
-[node name="Margin" type="MarginContainer" parent="Dim/Box" unique_id=1764014982]
-layout_mode = 2
-theme_override_constants/margin_left = 40
-theme_override_constants/margin_top = 32
-theme_override_constants/margin_right = 40
-theme_override_constants/margin_bottom = 32
+[node name="Page" type="Control" parent="." unique_id=1292452114]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
 
-[node name="Rows" type="VBoxContainer" parent="Dim/Box/Margin" unique_id=1974484217]
-layout_mode = 2
-theme_override_constants/separation = 28
-
-[node name="Title" type="Label" parent="Dim/Box/Margin/Rows" unique_id=555050271]
-layout_mode = 2
-theme_type_variation = &"PanelTitle"
+[node name="Title" type="Label" parent="Page" unique_id=1364950146]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 42.0
+offset_right = 1017.0
+offset_bottom = 191.0
+theme_type_variation = &"Title102"
 text = "UI_COMMON_SETTINGS"
 
-[node name="Grid" type="GridContainer" parent="Dim/Box/Margin/Rows" unique_id=1677270798]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/h_separation = 32
-theme_override_constants/v_separation = 18
-columns = 2
+[node name="Rows" type="VBoxContainer" parent="Page" unique_id=1185580801]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 216.0
+offset_right = 1410.0
+offset_bottom = 867.0
+mouse_filter = 2
+theme_override_constants/separation = 0
 
-[node name="ModeLabel" type="Label" parent="Dim/Box/Margin/Rows/Grid" unique_id=1878494398]
+[node name="Mode" parent="Page/Rows" unique_id=1484767385 instance=ExtResource("4_4c01i")]
 layout_mode = 2
-text = "UI_SETTINGS_MODE_LABEL"
+caption = "UI_SETTINGS_MODE_LABEL"
 
-[node name="ModeOption" type="OptionButton" parent="Dim/Box/Margin/Rows/Grid" unique_id=933247429]
+[node name="ModeOption" type="HBoxContainer" parent="Page/Rows/Mode" unique_id=1000265276]
 unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
+layout_mode = 0
+offset_left = 354.0
+offset_top = 18.0
+offset_right = 807.0
+offset_bottom = 75.0
 focus_neighbor_left = NodePath(".")
-focus_neighbor_top = NodePath("../../CloseButton")
+focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath(".")
-focus_neighbor_bottom = NodePath("../SizeOption")
-focus_next = NodePath("../SizeOption")
-focus_previous = NodePath("../../CloseButton")
+focus_previous = NodePath("../../../CloseButton")
+focus_mode = 2
+theme_override_constants/separation = 9
+script = ExtResource("5_0lkbd")
 
-[node name="SizeLabel" type="Label" parent="Dim/Box/Margin/Rows/Grid" unique_id=783764910]
+[node name="Choice1" type="Button" parent="Page/Rows/Mode/ModeOption" unique_id=2143802144]
+custom_minimum_size = Vector2(222, 57)
 layout_mode = 2
-text = "UI_SETTINGS_SIZE_LABEL"
+focus_mode = 0
+mouse_filter = 1
+theme_type_variation = &"SegButton"
+toggle_mode = true
+button_pressed = true
+text = "UI_SETTINGS_MODE_WINDOW"
 
-[node name="SizeOption" type="OptionButton" parent="Dim/Box/Margin/Rows/Grid" unique_id=1176631443]
+[node name="Choice2" type="Button" parent="Page/Rows/Mode/ModeOption" unique_id=1115303790]
+custom_minimum_size = Vector2(222, 57)
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 1
+theme_type_variation = &"SegButton"
+toggle_mode = true
+text = "UI_SETTINGS_MODE_FULLSCREEN"
+
+[node name="Size" parent="Page/Rows" unique_id=862094451 instance=ExtResource("4_4c01i")]
+layout_mode = 2
+caption = "UI_SETTINGS_SIZE_LABEL"
+
+[node name="SizeOption" parent="Page/Rows/Size" unique_id=1605091528 instance=ExtResource("6_ftcmh")]
 unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
+layout_mode = 0
+offset_left = 354.0
+offset_top = 18.0
+offset_right = 807.0
+offset_bottom = 72.0
 focus_neighbor_left = NodePath(".")
-focus_neighbor_top = NodePath("../ModeOption")
 focus_neighbor_right = NodePath(".")
-focus_neighbor_bottom = NodePath("../FlashOption")
-focus_next = NodePath("../FlashOption")
-focus_previous = NodePath("../ModeOption")
 
-[node name="FlashLabel" type="Label" parent="Dim/Box/Margin/Rows/Grid" unique_id=1857180803]
+[node name="Flash" parent="Page/Rows" unique_id=369415878 instance=ExtResource("4_4c01i")]
 layout_mode = 2
-text = "UI_SETTINGS_FLASH_LABEL"
+caption = "UI_SETTINGS_FLASH_LABEL"
 
-[node name="FlashOption" type="OptionButton" parent="Dim/Box/Margin/Rows/Grid" unique_id=143468573]
+[node name="FlashOption" type="HBoxContainer" parent="Page/Rows/Flash" unique_id=1419840722]
 unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
+layout_mode = 0
+offset_left = 354.0
+offset_top = 18.0
+offset_right = 807.0
+offset_bottom = 75.0
 focus_neighbor_left = NodePath(".")
-focus_neighbor_top = NodePath("../SizeOption")
 focus_neighbor_right = NodePath(".")
-focus_neighbor_bottom = NodePath("../../LanguageRow/LanguageOption")
-focus_next = NodePath("../../LanguageRow/LanguageOption")
-focus_previous = NodePath("../SizeOption")
+focus_mode = 2
+theme_override_constants/separation = 9
+script = ExtResource("5_0lkbd")
 
-[node name="LanguageRow" type="HBoxContainer" parent="Dim/Box/Margin/Rows" unique_id=1014479072]
+[node name="Choice1" type="Button" parent="Page/Rows/Flash/FlashOption" unique_id=2118033044]
+custom_minimum_size = Vector2(222, 57)
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 1
+theme_type_variation = &"SegButton"
+toggle_mode = true
+button_pressed = true
+text = "UI_SETTINGS_ON"
+
+[node name="Choice2" type="Button" parent="Page/Rows/Flash/FlashOption" unique_id=2100732779]
+custom_minimum_size = Vector2(222, 57)
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 1
+theme_type_variation = &"SegButton"
+toggle_mode = true
+text = "UI_SETTINGS_OFF"
+
+[node name="Ink" parent="Page/Rows" unique_id=699195968 instance=ExtResource("4_4c01i")]
+layout_mode = 2
+caption = "UI_SETTINGS_INK_LABEL"
+
+[node name="InkMotion" type="HBoxContainer" parent="Page/Rows/Ink" unique_id=1669552949]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 32
-
-[node name="LanguageLabel" type="Label" parent="Dim/Box/Margin/Rows/LanguageRow" unique_id=1077122689]
-layout_mode = 2
-text = "UI_SETTINGS_LANGUAGE_LABEL"
-
-[node name="LanguageOption" type="OptionButton" parent="Dim/Box/Margin/Rows/LanguageRow" unique_id=2029343188]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
+layout_mode = 0
+offset_left = 354.0
+offset_top = 18.0
+offset_right = 807.0
+offset_bottom = 75.0
 focus_neighbor_left = NodePath(".")
-focus_neighbor_top = NodePath("../../Grid/FlashOption")
 focus_neighbor_right = NodePath(".")
-focus_neighbor_bottom = NodePath("../../CloseButton")
-focus_next = NodePath("../../CloseButton")
-focus_previous = NodePath("../../Grid/FlashOption")
+focus_mode = 2
+theme_override_constants/separation = 9
+script = ExtResource("5_0lkbd")
 
-[node name="CloseButton" type="Button" parent="Dim/Box/Margin/Rows" unique_id=280848528]
+[node name="Choice1" type="Button" parent="Page/Rows/Ink/InkMotion" unique_id=96053869]
+custom_minimum_size = Vector2(222, 57)
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 1
+theme_type_variation = &"SegButton"
+toggle_mode = true
+button_pressed = true
+text = "UI_SETTINGS_ON"
+
+[node name="Choice2" type="Button" parent="Page/Rows/Ink/InkMotion" unique_id=563384083]
+custom_minimum_size = Vector2(222, 57)
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 1
+theme_type_variation = &"SegButton"
+toggle_mode = true
+text = "UI_SETTINGS_OFF"
+
+[node name="Music" parent="Page/Rows" unique_id=562624401 instance=ExtResource("4_4c01i")]
+layout_mode = 2
+caption = "UI_SETTINGS_MUSIC_LABEL"
+
+[node name="MusicVolume" parent="Page/Rows/Music" unique_id=2075236099 instance=ExtResource("7_dfkuf")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 354.0
+offset_top = 24.0
+offset_right = 774.0
+offset_bottom = 69.0
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
+
+[node name="Effects" parent="Page/Rows" unique_id=1940486616 instance=ExtResource("4_4c01i")]
+layout_mode = 2
+caption = "UI_SETTINGS_EFFECTS_LABEL"
+
+[node name="EffectsVolume" parent="Page/Rows/Effects" unique_id=1659721948 instance=ExtResource("7_dfkuf")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 354.0
+offset_top = 24.0
+offset_right = 774.0
+offset_bottom = 69.0
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
+
+[node name="LanguageRow" parent="Page/Rows" unique_id=2108957533 instance=ExtResource("4_4c01i")]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 8
+caption = "UI_SETTINGS_LANGUAGE_LABEL"
+
+[node name="LanguageOption" type="HBoxContainer" parent="Page/Rows/LanguageRow" unique_id=2085622234]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 354.0
+offset_top = 18.0
+offset_right = 807.0
+offset_bottom = 75.0
 focus_neighbor_left = NodePath(".")
-focus_neighbor_top = NodePath("../LanguageRow/LanguageOption")
 focus_neighbor_right = NodePath(".")
-focus_neighbor_bottom = NodePath("../Grid/ModeOption")
-focus_next = NodePath("../Grid/ModeOption")
-focus_previous = NodePath("../LanguageRow/LanguageOption")
-theme_type_variation = &"GhostButton"
+focus_mode = 2
+theme_override_constants/separation = 9
+script = ExtResource("5_0lkbd")
+
+[node name="Choice1" type="Button" parent="Page/Rows/LanguageRow/LanguageOption" unique_id=2000357278]
+auto_translate_mode = 2
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+custom_minimum_size = Vector2(222, 57)
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 1
+theme_type_variation = &"SegButton"
+toggle_mode = true
+button_pressed = true
+text = "한국어"
+
+[node name="Choice2" type="Button" parent="Page/Rows/LanguageRow/LanguageOption" unique_id=1155551954]
+auto_translate_mode = 2
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+custom_minimum_size = Vector2(222, 57)
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 1
+theme_type_variation = &"SegButton"
+toggle_mode = true
+text = "English"
+
+[node name="CloseButton" type="Button" parent="Page" unique_id=1885438724]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 120.0
+offset_top = 924.0
+offset_right = 450.0
+offset_bottom = 1014.0
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
+focus_next = NodePath("../Rows/Mode/ModeOption")
 text = "UI_SETTINGS_CLOSE"
+icon = ExtResource("5_35uar")
+icon_alignment = 2
+
+[node name="Credit" type="Label" parent="Page" unique_id=1821671345]
+unique_name_in_owner = true
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 474.0
+offset_top = 957.0
+offset_right = 1314.0
+offset_bottom = 984.0
+tooltip_text = "Lost Frontier   ·   The Pyre   ·   Clash Defiant
+https://creativecommons.org/licenses/by/4.0/"
+mouse_filter = 1
+theme_type_variation = &"Small"
+theme_override_colors/font_color = Color(0.6039216, 0.627451, 0.67058825, 1)
+text = "Music · Kevin MacLeod  /  incompetech.com  /  CC BY 4.0"
+
+[node name="KeyFocus" type="Node" parent="." unique_id=1396469706]
+script = ExtResource("6_0lkbd")
+
+[node name="Player" type="AnimationPlayer" parent="." unique_id=1114832441]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_64ch2")

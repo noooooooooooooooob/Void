@@ -5,10 +5,12 @@
 [ext_resource type="Resource" uid="uid://cfw4rom8nivqm" path="res://battles/requests/neon_street.tres" id="2_mja4x"]
 [ext_resource type="Resource" uid="uid://daslybn3ptn3b" path="res://battles/requests/neon_street_boss.tres" id="3_1stvi"]
 [ext_resource type="Script" uid="uid://bdkb4lvbm8n5j" path="res://Scripts/battle/battle_slot.gd" id="4_8dnwm"]
+[ext_resource type="Texture2D" uid="uid://b30yo4gcsqy0w" path="res://Art/ui/ink/requests/neon_city_note.png" id="4_gvap4"]
 [ext_resource type="Resource" uid="uid://b1mvfbsokntdu" path="res://entities/units/bram_welburn/bram_welburn.tres" id="5_sxb0i"]
 [ext_resource type="Resource" uid="uid://b0dqweeokxjet" path="res://entities/units/hongyeon/hongyeon.tres" id="6_0a6ia"]
 [ext_resource type="Resource" uid="uid://bwufsyync5wwf" path="res://entities/units/protagonist/protagonist.tres" id="7_1i113"]
 [ext_resource type="Script" uid="uid://ca2p2p884mb7r" path="res://Scripts/battle/weather_data.gd" id="9_4mw2a"]
+[ext_resource type="Texture2D" uid="uid://cyughj6y3c4en" path="res://Art/ui/ink/requests/neon_city.png" id="9_tmf7b"]
 [ext_resource type="Resource" uid="uid://cj2thgak2j4tk" path="res://weather/clear.tres" id="10_akain"]
 [ext_resource type="Resource" uid="uid://rgles0kqm3x4" path="res://weather/rain.tres" id="11_gvap4"]
 [ext_resource type="Resource" uid="uid://bes0t8u78lr2u" path="res://weather/fog.tres" id="12_tmf7b"]
@@ -44,6 +46,8 @@ client_loc = Dictionary[String, String]({
 quote_loc = Dictionary[String, String]({
 "ko": "“밤마다 하수구에서 기름 같은 게 올라와요. 아랫동네 애들이 아침에 일어나질 않습니다. 부탁드립니다, 소장님.”"
 })
+photo = ExtResource("9_tmf7b")
+note_photo = ExtResource("4_gvap4")
 rank_loc = Dictionary[String, String]({
 "ko": "3급 이상"
 })
@@ -64,6 +68,9 @@ objectives_loc = Array[Dictionary]([{
 }])
 reward_text_loc = Dictionary[String, String]({
 "ko": "자금 500 · 카드 팩 ×1"
+})
+cleared_loc = Dictionary[String, String]({
+"ko": "아랫동네 아이들이 잠에서 깨어났다"
 })
 difficulty = 3
 background = ExtResource("1_q1wd8")

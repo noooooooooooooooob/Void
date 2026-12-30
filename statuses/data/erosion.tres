@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://c18a5phocwhs1"]
 
 [ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_513vq"]
+[ext_resource type="Texture2D" uid="uid://dgr4y303jltcu" path="res://Art/ui/ink/icons/core.png" id="1_v0mal"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_v0mal"]
 [ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_at5qe"]
 
@@ -12,8 +13,11 @@ name_loc = Dictionary[String, String]({
 "ko": "잠식"
 })
 description_loc = Dictionary[String, String]({
-"en": "Deals 5% more damage per stack",
-"ko": "수치당 주는 피해 +5%"
+"en": "Enemies deal 5% more damage per stack. Walking without lantern light adds 1",
+"ko": "수치당 적이 주는 피해 +5%. 등불이 꺼진 채 걸으면 1 오른다"
 })
 tag = 2
 damage_dealt_percent_per_stack = 5.0
+hidden = true
+icon = ExtResource("1_v0mal")
+icon_color = Color(0.6431373, 0.5294118, 0.9019608, 1)

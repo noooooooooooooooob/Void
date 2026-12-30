@@ -1,95 +1,166 @@
 [gd_scene format=3 uid="uid://ccf6fwp2edjni"]
 
 [ext_resource type="Script" uid="uid://btyb85ukda3r2" path="res://Scripts/ui/speech_bubble.gd" id="1_trcex"]
-[ext_resource type="FontFile" uid="uid://c13si8xashwfm" path="res://Art/fonts/noto_sans_kr/noto_sans_kr_medium.otf" id="2_l6pye"]
-[ext_resource type="Texture2D" uid="uid://61svr346wmd0" path="res://Art/ui/speech_bubble/tail.png" id="3_mcijf"]
+[ext_resource type="Texture2D" uid="uid://bfbr0t5oxbgdv" path="res://Art/ui/ink/marks/bubble_tail.png" id="2_trcex"]
+[ext_resource type="Texture2D" uid="uid://d2o5qguf6nfu1" path="res://Art/ui/ink/icons/down.png" id="3_l6pye"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t6ygo"]
-bg_color = Color(0, 0, 0, 0.88)
+[sub_resource type="Animation" id="Animation_trcex"]
+length = 0.72
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("NextMark:self_modulate")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.36),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7ww13"]
-bg_color = Color(0, 0, 0, 0.62)
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_l6pye"]
+_data = {
+&"blink": SubResource("Animation_trcex")
+}
 
-[node name="SpeechBubble" type="Control" unique_id=1221841349]
+[node name="SpeechBubble" type="Control" unique_id=52256263]
 texture_filter = 1
 layout_mode = 3
 anchors_preset = 0
-grow_horizontal = 2
-grow_vertical = 2
+offset_right = 1920.0
+offset_bottom = 1080.0
 mouse_filter = 2
 script = ExtResource("1_trcex")
 
-[node name="Plain" type="Control" parent="." unique_id=1951298224]
+[node name="Plain" type="Control" parent="." unique_id=973486108]
 unique_name_in_owner = true
 anchors_preset = 0
 mouse_filter = 2
 
-[node name="PlainName" type="Label" parent="Plain" unique_id=378307357]
+[node name="PlainBox" type="PanelContainer" parent="Plain" unique_id=1579861514]
 unique_name_in_owner = true
 layout_mode = 0
-theme_override_fonts/font = ExtResource("2_l6pye")
-theme_override_font_sizes/font_size = 24
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-
-[node name="PlainBox" type="PanelContainer" parent="Plain" unique_id=1231419273]
-unique_name_in_owner = true
-layout_mode = 0
+offset_left = 606.0
+offset_top = 390.0
+offset_right = 1314.0
+offset_bottom = 534.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_t6ygo")
+theme_type_variation = &"SpeechBox"
 
-[node name="PlainText" type="Label" parent="Plain/PlainBox" unique_id=694436783]
-unique_name_in_owner = true
+[node name="Lines" type="VBoxContainer" parent="Plain/PlainBox" unique_id=792992435]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_l6pye")
-theme_override_font_sizes/font_size = 30
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-autowrap_mode = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
 
-[node name="Tail" type="TextureRect" parent="Plain" unique_id=1176189699]
+[node name="PlainName" type="Label" parent="Plain/PlainBox/Lines" unique_id=800751219]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3647059, 0.39215687, 0.4392157, 1)
+text = "주인공"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="PlainText" type="Label" parent="Plain/PlainBox/Lines" unique_id=1621256171]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+custom_minimum_size = Vector2(612, 51)
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_colors/font_color = Color(0.043137256, 0.043137256, 0.05490196, 1)
+theme_override_constants/line_spacing = 9
+text = "…이걸 저희 넷이서 가요?"
+autowrap_mode = 3
+visible_characters_behavior = 1
+language = "ko@lw=phrase"
+
+[node name="Tail" type="TextureRect" parent="Plain" unique_id=882539451]
 unique_name_in_owner = true
 layout_mode = 0
+offset_left = 943.0
+offset_top = 534.0
+offset_right = 976.0
+offset_bottom = 558.0
 mouse_filter = 2
-texture = ExtResource("3_mcijf")
-stretch_mode = 2
+texture = ExtResource("2_trcex")
 
-[node name="Portrait" type="Control" parent="." unique_id=1674164623]
+[node name="Portrait" type="Control" parent="." unique_id=558117208]
 unique_name_in_owner = true
+visible = false
 anchors_preset = 0
 mouse_filter = 2
 
-[node name="PortraitBox" type="PanelContainer" parent="Portrait" unique_id=2023723979]
+[node name="PortraitBox" type="PanelContainer" parent="Portrait" unique_id=649155068]
 unique_name_in_owner = true
 layout_mode = 0
+offset_left = 484.0
+offset_top = 776.0
+offset_right = 1496.0
+offset_bottom = 920.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_7ww13")
+theme_type_variation = &"SpeechBox"
 
-[node name="PortraitText" type="Label" parent="Portrait/PortraitBox" unique_id=2001636485]
+[node name="PortraitPad" type="MarginContainer" parent="Portrait/PortraitBox" unique_id=631014731]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_l6pye")
-theme_override_font_sizes/font_size = 30
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-autowrap_mode = 3
+mouse_filter = 2
+theme_override_constants/margin_left = 156
 
-[node name="PortraitArt" type="TextureRect" parent="Portrait" unique_id=624322440]
+[node name="Lines" type="VBoxContainer" parent="Portrait/PortraitBox/PortraitPad" unique_id=90984810]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="PortraitName" type="Label" parent="Portrait/PortraitBox/PortraitPad/Lines" unique_id=437773050]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3647059, 0.39215687, 0.4392157, 1)
+text = "주인공"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="PortraitText" type="Label" parent="Portrait/PortraitBox/PortraitPad/Lines" unique_id=2137066669]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+custom_minimum_size = Vector2(760, 51)
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_colors/font_color = Color(0.043137256, 0.043137256, 0.05490196, 1)
+theme_override_constants/line_spacing = 9
+text = "…이걸 저희 넷이서 가요?"
+autowrap_mode = 3
+visible_characters_behavior = 1
+language = "ko@lw=phrase"
+
+[node name="PortraitArt" type="TextureRect" parent="Portrait" unique_id=110952031]
 unique_name_in_owner = true
 texture_filter = 2
 layout_mode = 0
+offset_left = 400.0
+offset_top = 600.0
+offset_right = 640.0
+offset_bottom = 920.0
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="PortraitName" type="Label" parent="Portrait" unique_id=704185752]
+[node name="NextMark" type="TextureRect" parent="." unique_id=1738908304]
 unique_name_in_owner = true
+visible = false
+modulate = Color(0.043137256, 0.043137256, 0.05490196, 1)
 layout_mode = 0
-theme_override_fonts/font = ExtResource("2_l6pye")
-theme_override_font_sizes/font_size = 24
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+offset_left = 1260.0
+offset_top = 504.0
+offset_right = 1260.0
+offset_bottom = 504.0
+mouse_filter = 2
+texture = ExtResource("3_l6pye")
 
-[node name="NextMark" type="Label" parent="." unique_id=1564330546]
+[node name="Blink" type="AnimationPlayer" parent="." unique_id=371201958]
 unique_name_in_owner = true
-layout_mode = 0
-theme_override_fonts/font = ExtResource("2_l6pye")
-theme_override_font_sizes/font_size = 24
-theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
-text = "▼"
+libraries/ = SubResource("AnimationLibrary_l6pye")

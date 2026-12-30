@@ -11,13 +11,33 @@
 [ext_resource type="Resource" uid="uid://dqyshapm4yul5" path="res://items/consumables/SP 포션.tres" id="6_yp0aa"]
 [ext_resource type="Resource" uid="uid://bwwjccfn24hbc" path="res://items/consumables/분노 포션.tres" id="7_hxvqh"]
 [ext_resource type="Resource" uid="uid://2i21cekyg8p1" path="res://items/consumables/쉴드 포션.tres" id="8_8gv40"]
-[ext_resource type="PackedScene" uid="uid://dcesqstjti4i6" path="res://Scenes/ui/battle_screen/item_slot.tscn" id="8_yl6x5"]
 [ext_resource type="PackedScene" uid="uid://du83awcoweubk" path="res://Scenes/performances/hit_burst.tscn" id="9_yp0aa"]
 [ext_resource type="PackedScene" uid="uid://bvhyciklu7k4t" path="res://Scenes/performances/shield_effect.tscn" id="10_8gv40"]
 [ext_resource type="Script" uid="uid://bolv7ql7aj5gv" path="res://Scripts/ui/aim_veil.gd" id="11_d72ch"]
-[ext_resource type="PackedScene" uid="uid://cnx2jt305cjwx" path="res://Scenes/ui/battle_screen/weather_icon.tscn" id="11_hxvqh"]
-[ext_resource type="PackedScene" uid="uid://cctjoo3l04gvq" path="res://Scenes/ui/card_view/card_view.tscn" id="13_ui2py"]
+[ext_resource type="Script" uid="uid://b0bmdg5kmcbas" path="res://Scripts/ui/unit_ghost.gd" id="13_l2q53"]
 [ext_resource type="PackedScene" uid="uid://hnrjvqpehfxa" path="res://Scenes/ui/settings_panel/settings_panel.tscn" id="13_yl6x5"]
+[ext_resource type="Shader" uid="uid://btn3daj58g643" path="res://Scripts/ui/ink.gdshader" id="15_gro3q"]
+[ext_resource type="Script" uid="uid://c7yl5wm6oiqm3" path="res://Scripts/ui/battle_ink.gd" id="16_tfsj1"]
+[ext_resource type="Script" uid="uid://ctsak36qo1tu5" path="res://Scripts/ui/aim_notes.gd" id="17_0j4tu"]
+[ext_resource type="PackedScene" uid="uid://c0n8fkm11u3ea" path="res://Scenes/ui/battle_screen/field_icon.tscn" id="18_a8igu"]
+[ext_resource type="Script" uid="uid://ck8ksylu00s3w" path="res://Scripts/ui/turn_order_row.gd" id="19_s6okk"]
+[ext_resource type="Texture2D" uid="uid://d2lv47o45u30t" path="res://Art/ui/ink/icons/bag.png" id="20_q41ti"]
+[ext_resource type="Texture2D" uid="uid://fgn7iquavndi" path="res://Art/ui/ink/icons/gear.png" id="21_godgl"]
+[ext_resource type="PackedScene" uid="uid://be3w0c53ktkg1" path="res://Scenes/ui/battle_screen/status_column.tscn" id="22_vslpq"]
+[ext_resource type="Script" uid="uid://yf1t6xkl7o7v" path="res://Scripts/ui/expedition_hints.gd" id="23_xelx6"]
+[ext_resource type="Script" uid="uid://bm83xx3opwbir" path="res://Scripts/ui/active_panel.gd" id="24_3chkf"]
+[ext_resource type="PackedScene" uid="uid://q71w541a8rmj" path="res://Scenes/ui/unit_portrait/unit_portrait.tscn" id="25_u3s6a"]
+[ext_resource type="PackedScene" uid="uid://gqmqpiyjoj6t" path="res://Scenes/ui/battle_screen/sp_flames.tscn" id="26_elqvk"]
+[ext_resource type="Texture2D" uid="uid://c2cwoq7ddak2k" path="res://Art/ui/ink/icons/move.png" id="27_8fdhk"]
+[ext_resource type="Texture2D" uid="uid://ddybiso4pnk37" path="res://Art/ui/ink/icons/star.png" id="28_qskt2"]
+[ext_resource type="PackedScene" uid="uid://doeq8im2jpbwi" path="res://Scenes/ui/battle_screen/pile_button.tscn" id="29_io5r6"]
+[ext_resource type="PackedScene" uid="uid://c0sohqfcpree" path="res://Scenes/ui/battle_screen/reward_panel.tscn" id="31_gro3q"]
+[ext_resource type="Texture2D" uid="uid://b1mjdyj6qwur" path="res://Art/ui/ink/icons/door.png" id="32_oxrrd"]
+[ext_resource type="PackedScene" uid="uid://bb431gadmjr7" path="res://Scenes/ui/battle_screen/instinct_pick.tscn" id="33_gro3q"]
+[ext_resource type="PackedScene" uid="uid://gqw3t7wwufvf" path="res://Scenes/ui/battle_screen/enemy_card.tscn" id="33_l2q53"]
+[ext_resource type="PackedScene" uid="uid://beb67ocipats8" path="res://Scenes/ui/toast/toast.tscn" id="34_gr7h5"]
+[ext_resource type="PackedScene" uid="uid://bxxtby7h4avw8" path="res://Scenes/ui/info_tip/info_tip.tscn" id="35_xrib5"]
+[ext_resource type="Script" uid="uid://dbujq00fgqfjk" path="res://Scripts/ui/battle_tips.gd" id="37_5a88a"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_yl6x5"]
 light_mode = 1
@@ -25,43 +45,46 @@ light_mode = 1
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_lrg8d"]
 light_mode = 1
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yp0aa"]
-bg_color = Color(0.17, 0.12, 0.26, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.62, 0.5, 0.85, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
+[sub_resource type="Curve" id="Curve_l2q53"]
+_limits = [0.0, 300.0, 0.0, 1.0]
+_data = [Vector2(0, 237), 0.0, -115.38461, 1, 1, Vector2(0.156, 219), -115.38461, -574.4682, 1, 1, Vector2(0.203, 192), -574.4682, 0.0, 1, 1, Vector2(0.781, 192), 0.0, 480.00046, 1, 1, Vector2(0.831, 216), 480.00046, 124.26034, 1, 1, Vector2(1, 237), 124.26034, 0.0, 1, 1]
+point_count = 6
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hxvqh"]
-bg_color = Color(0.17, 0.12, 0.26, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.62, 0.5, 0.85, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
+[sub_resource type="CurveTexture" id="CurveTexture_gro3q"]
+width = 640
+texture_mode = 1
+curve = SubResource("Curve_l2q53")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8gv40"]
-bg_color = Color(0.17, 0.12, 0.26, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.62, 0.5, 0.85, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
+[sub_resource type="Curve" id="Curve_tfsj1"]
+_limits = [0.0, 300.0, 0.0, 1.0]
+_data = [Vector2(0, 66), 0.0, -12.820513, 1, 1, Vector2(0.234, 63), -12.820513, -500.0, 1, 1, Vector2(0.306, 27), -500.0, 319.149, 1, 1, Vector2(0.353, 42), 319.149, 163.26529, 1, 1, Vector2(0.5, 66), 163.26529, -139.53488, 1, 1, Vector2(0.672, 42), -139.53488, -137.61464, 1, 1, Vector2(0.781, 27), -137.61464, 1047.6196, 1, 1, Vector2(0.8125, 60), 1047.6196, 137.93102, 1, 1, Vector2(0.856, 66), 137.93102, 0.0, 1, 1, Vector2(1, 66), 0.0, 0.0, 1, 1]
+point_count = 10
+
+[sub_resource type="CurveTexture" id="CurveTexture_0j4tu"]
+width = 640
+texture_mode = 1
+curve = SubResource("Curve_tfsj1")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a8igu"]
+resource_local_to_scene = true
+shader = ExtResource("15_gro3q")
+shader_parameter/ink_color = null
+shader_parameter/margin = Vector4(9, 0, 12, 0)
+shader_parameter/top_shape = SubResource("CurveTexture_0j4tu")
+shader_parameter/bottom_shape = SubResource("CurveTexture_gro3q")
+shader_parameter/bottom_lift = 0.0
+shader_parameter/hole = null
+shader_parameter/hole_b = null
+shader_parameter/spread = 0.0
+shader_parameter/side_weight = null
+shader_parameter/big = 12.0
+shader_parameter/small = 9.0
+shader_parameter/grain = 3.6
+shader_parameter/soft = 12.0
+shader_parameter/seed = null
 
 [node name="BattleScreen" type="Control" unique_id=1934429999]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -123,6 +146,17 @@ offset_bottom = 400.0
 mouse_filter = 2
 script = ExtResource("11_d72ch")
 
+[node name="TargetArrow" parent="World" unique_id=1799737274 instance=ExtResource("3_h06ft")]
+unique_name_in_owner = true
+visible = false
+
+[node name="DashGhost" type="AnimatedSprite2D" parent="World" unique_id=1232158964]
+unique_name_in_owner = true
+visible = false
+modulate = Color(1, 1, 1, 0.55)
+z_index = 1
+script = ExtResource("13_l2q53")
+
 [node name="AllyGrid" type="GridContainer" parent="World" unique_id=1490610946]
 unique_name_in_owner = true
 layout_mode = 0
@@ -171,284 +205,354 @@ unique_name_in_owner = true
 layer = 2
 follow_viewport_enabled = true
 
-[node name="WeatherIcon" parent="UiLayer" unique_id=1767571855 instance=ExtResource("11_hxvqh")]
+[node name="InkFrame" type="ColorRect" parent="UiLayer" unique_id=765901350]
 unique_name_in_owner = true
-visible = false
-offset_left = 352.0
-offset_top = 26.0
-offset_right = 392.0
-offset_bottom = 66.0
-
-[node name="RoundLabel" type="Label" parent="UiLayer" unique_id=1453502877]
-unique_name_in_owner = true
-offset_left = 400.0
-offset_top = 24.0
-offset_right = 600.0
-offset_bottom = 64.0
-theme_override_font_sizes/font_size = 28
-text = "Round 1"
-
-[node name="TurnQueue" type="HBoxContainer" parent="UiLayer" unique_id=1621226067]
-unique_name_in_owner = true
-offset_left = 560.0
-offset_top = 16.0
-offset_right = 1360.0
-offset_bottom = 106.0
+texture_filter = 1
+material = SubResource("ShaderMaterial_a8igu")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 mouse_filter = 2
-theme_override_constants/separation = 8
-alignment = 1
+script = ExtResource("16_tfsj1")
 
-[node name="TurnBanner" type="Label" parent="UiLayer" unique_id=1372178030]
+[node name="AimNotes" type="Control" parent="UiLayer" unique_id=499532775]
 unique_name_in_owner = true
-offset_left = 560.0
-offset_top = 116.0
-offset_right = 1360.0
-offset_bottom = 148.0
-theme_override_colors/font_color = Color(0.7882353, 0.654902, 1, 1)
-theme_override_font_sizes/font_size = 22
-text = "Your turn"
-horizontal_alignment = 1
-
-[node name="AllyPanel" type="VBoxContainer" parent="UiLayer" unique_id=2036162735]
-unique_name_in_owner = true
-offset_left = 24.0
-offset_top = 160.0
-offset_right = 344.0
-offset_bottom = 520.0
-theme_override_constants/separation = 8
-
-[node name="EnemyPanel" type="VBoxContainer" parent="UiLayer" unique_id=5592723]
-unique_name_in_owner = true
-offset_left = 1576.0
-offset_top = 160.0
-offset_right = 1896.0
-offset_bottom = 520.0
-theme_override_constants/separation = 8
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("17_0j4tu")
 
 [node name="Log" type="Label" parent="UiLayer" unique_id=321385293]
 unique_name_in_owner = true
-offset_left = 24.0
-offset_top = 540.0
-offset_right = 364.0
-offset_bottom = 730.0
-theme_override_colors/font_color = Color(0.72156864, 0.69803923, 0.76862746, 1)
-theme_override_font_sizes/font_size = 15
+visible = false
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -426.0
+offset_right = 480.0
+offset_bottom = -240.0
+theme_type_variation = &"SceneText"
+vertical_alignment = 2
 autowrap_mode = 3
 clip_text = true
+language = "ko@lw=phrase"
+
+[node name="Top" type="HBoxContainer" parent="UiLayer" unique_id=1750231056]
+texture_filter = 1
+offset_left = 30.0
+offset_top = 18.0
+offset_right = 670.0
+offset_bottom = 63.0
+mouse_filter = 2
+theme_override_constants/separation = 27
+
+[node name="RoundLabel" type="Label" parent="UiLayer/Top" unique_id=1395370324]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+theme_type_variation = &"Strong"
+text = "1라운드"
+
+[node name="WeatherIcon" parent="UiLayer/Top" unique_id=698521570 instance=ExtResource("18_a8igu")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="FieldIcons" type="HBoxContainer" parent="UiLayer/Top" unique_id=1543567654]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Order" type="Control" parent="UiLayer" unique_id=1712117525]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 3
+anchor_left = 0.5
+anchor_right = 1.0
+offset_left = -255.0
+offset_right = -324.0
+offset_bottom = 90.0
+mouse_filter = 2
+script = ExtResource("19_s6okk")
+
+[node name="TurnQueue" type="HBoxContainer" parent="UiLayer/Order" unique_id=1622239791]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 600.0
+offset_bottom = 90.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="QueueMore" type="Label" parent="UiLayer/Order" unique_id=1432936824]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+visible = false
+layout_mode = 0
+offset_left = 600.0
+offset_top = 18.0
+offset_right = 660.0
+offset_bottom = 63.0
+theme_type_variation = &"Strong"
+text = "+2"
+
+[node name="BagButton" type="Button" parent="UiLayer" unique_id=1345766326]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+texture_filter = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -312.0
+offset_top = 15.0
+offset_right = -156.0
+offset_bottom = 66.0
+grow_horizontal = 0
+focus_mode = 0
+theme_type_variation = &"QuietButton"
+toggle_mode = true
+text = "가방 1"
+icon = ExtResource("20_q41ti")
+
+[node name="SettingsButton" type="Button" parent="UiLayer" unique_id=520168168]
+unique_name_in_owner = true
+texture_filter = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -84.0
+offset_top = 15.0
+offset_right = -24.0
+offset_bottom = 66.0
+grow_horizontal = 0
+tooltip_text = "UI_BATTLE_SETTINGS_TIP"
+focus_mode = 0
+theme_type_variation = &"QuietButton"
+icon = ExtResource("21_godgl")
+icon_alignment = 1
+
+[node name="AllyPanel" parent="UiLayer" unique_id=771288046 instance=ExtResource("22_vslpq")]
+unique_name_in_owner = true
+offset_top = 81.0
+offset_bottom = 639.0
+
+[node name="EnemyPanel" parent="UiLayer" unique_id=2045816150 instance=ExtResource("22_vslpq")]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -378.0
+offset_top = 81.0
+offset_right = 0.0
+offset_bottom = 639.0
+grow_horizontal = 0
+
+[node name="FirstHints" type="VBoxContainer" parent="UiLayer" unique_id=1580055571]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -480.0
+offset_top = 99.0
+offset_right = 480.0
+offset_bottom = 204.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+script = ExtResource("23_xelx6")
+
+[node name="DangerHint" type="Label" parent="UiLayer/FirstHints" unique_id=1509937385]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"InkLabel"
+text = "UI_HB_GUIDE"
+horizontal_alignment = 1
+
+[node name="PatternHint" type="Label" parent="UiLayer/FirstHints" unique_id=1095966970]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"InkLabel"
+theme_override_colors/font_color = Color(1, 0.7254902, 0.23529412, 1)
+text = "UI_HB_SWEEP_WEST"
+horizontal_alignment = 1
+
+[node name="BottomLeft" type="Control" parent="UiLayer" unique_id=1468665426]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -222.0
+offset_right = 510.0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("24_3chkf")
+
+[node name="ActivePortrait" parent="UiLayer/BottomLeft" unique_id=2083718948 instance=ExtResource("25_u3s6a")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 30.0
+offset_top = 12.0
+offset_right = 138.0
+offset_bottom = 120.0
+frame_color = Color(1, 0.7254902, 0.23529412, 1)
+
+[node name="ActiveName" type="Label" parent="UiLayer/BottomLeft" unique_id=1538323320]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 0
+offset_left = 162.0
+offset_top = -9.0
+offset_right = 492.0
+offset_bottom = 57.0
+theme_type_variation = &"Title54"
+text = "홍연"
+clip_text = true
+text_overrun_behavior = 1
+
+[node name="EnemyTurn" type="Label" parent="UiLayer/BottomLeft" unique_id=1077015200]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 162.0
+offset_top = 66.0
+offset_right = 492.0
+offset_bottom = 102.0
+theme_override_colors/font_color = Color(1, 0.47843137, 0.41960785, 1)
+text = "UI_BATTLE_TURN_ENEMY"
+
+[node name="SpFlames" parent="UiLayer/BottomLeft" unique_id=1430855090 instance=ExtResource("26_elqvk")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 159.0
+offset_top = 72.0
+offset_right = 411.0
+offset_bottom = 120.0
+
+[node name="MoveButton" type="Button" parent="UiLayer/BottomLeft" unique_id=940630477]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 0
+offset_left = 27.0
+offset_top = 135.0
+offset_right = 189.0
+offset_bottom = 183.0
+focus_mode = 0
+theme_type_variation = &"SmallButton"
+toggle_mode = true
+text = "이동 1"
+icon = ExtResource("27_8fdhk")
+alignment = 0
+
+[node name="UltimateButton" type="Button" parent="UiLayer/BottomLeft" unique_id=2121109048]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 198.0
+offset_top = 135.0
+offset_right = 366.0
+offset_bottom = 183.0
+focus_mode = 0
+theme_type_variation = &"DimSmallButton"
+text = "UI_BATTLE_ULTIMATE"
+icon = ExtResource("28_qskt2")
+alignment = 0
+
+[node name="BottomRight" type="Control" parent="UiLayer" unique_id=517772979]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -540.0
+offset_top = -222.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="ExilePile" parent="UiLayer/BottomRight" unique_id=470758943 instance=ExtResource("29_io5r6")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 6.0
+offset_top = 24.0
+offset_right = 156.0
+offset_bottom = 72.0
+word = "UI_BATTLE_EXILE"
+icon_color = Color(0.5411765, 0.5686275, 0.6156863, 1)
+
+[node name="DeckPile" parent="UiLayer/BottomRight" unique_id=1382083391 instance=ExtResource("29_io5r6")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 168.0
+offset_top = 24.0
+offset_right = 306.0
+offset_bottom = 72.0
+
+[node name="DiscardPile" parent="UiLayer/BottomRight" unique_id=1899079194 instance=ExtResource("29_io5r6")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 324.0
+offset_top = 24.0
+offset_right = 486.0
+offset_bottom = 72.0
+word = "UI_BATTLE_GRAVE"
+icon_color = Color(0.5411765, 0.5686275, 0.6156863, 1)
+
+[node name="EndTurnButton" type="Button" parent="UiLayer/BottomRight" unique_id=1583755320]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 174.0
+offset_top = 87.0
+offset_right = 510.0
+offset_bottom = 189.0
+grow_horizontal = 0
+focus_mode = 0
+text = "UI_BATTLE_END_TURN"
 
 [node name="Hand" type="Control" parent="UiLayer" unique_id=1029175165]
 unique_name_in_owner = true
+texture_filter = 1
 layout_mode = 3
-anchors_preset = 0
-offset_left = 380.0
-offset_top = 740.0
-offset_right = 1540.0
-offset_bottom = 1060.0
-mouse_filter = 2
-
-[node name="DeckPile" type="Control" parent="UiLayer" unique_id=1517315368]
-unique_name_in_owner = true
-layout_mode = 3
-anchors_preset = 0
-offset_left = 20.0
-offset_top = 1010.0
-offset_right = 140.0
-offset_bottom = 1180.0
-mouse_filter = 2
-
-[node name="Back0" type="Panel" parent="UiLayer/DeckPile" unique_id=277125910]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 108.0
-offset_bottom = 148.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_yp0aa")
-
-[node name="Mark" type="Label" parent="UiLayer/DeckPile/Back0" unique_id=842687616]
-layout_mode = 0
-anchor_right = 1.0
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
-theme_override_colors/font_color = Color(0.62, 0.5, 0.85, 1)
-theme_override_font_sizes/font_size = 36
-text = "◆"
+offset_left = -552.0
+offset_top = -234.0
+offset_right = 540.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="HandReason" type="Label" parent="UiLayer" unique_id=1760404441]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+visible = false
+z_index = 3
+texture_filter = 1
+offset_left = 860.0
+offset_top = 700.0
+offset_right = 1080.0
+offset_bottom = 748.0
+theme_type_variation = &"InkLabel"
+theme_override_colors/font_color = Color(1, 0.47843137, 0.41960785, 1)
+text = "SP가 모자랍니다"
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="Back1" type="Panel" parent="UiLayer/DeckPile" unique_id=2017720352]
-layout_mode = 0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 104.0
-offset_bottom = 144.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_hxvqh")
-
-[node name="Mark" type="Label" parent="UiLayer/DeckPile/Back1" unique_id=628761416]
-layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-theme_override_colors/font_color = Color(0.62, 0.5, 0.85, 1)
-theme_override_font_sizes/font_size = 36
-text = "◆"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Back2" type="Panel" parent="UiLayer/DeckPile" unique_id=381432080]
-layout_mode = 0
-offset_right = 100.0
-offset_bottom = 140.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_8gv40")
-
-[node name="Mark" type="Label" parent="UiLayer/DeckPile/Back2" unique_id=919758447]
-layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-theme_override_colors/font_color = Color(0.62, 0.5, 0.85, 1)
-theme_override_font_sizes/font_size = 36
-text = "◆"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="DeckLabel" type="Label" parent="UiLayer/DeckPile" unique_id=1733630217]
-unique_name_in_owner = true
-layout_mode = 0
-offset_top = 20.0
-offset_right = 120.0
-offset_bottom = 50.0
-theme_override_font_sizes/font_size = 22
-text = "Deck 5"
-horizontal_alignment = 1
-
-[node name="BottomLeft" type="VBoxContainer" parent="UiLayer" unique_id=1594822253]
-offset_left = 40.0
-offset_top = 860.0
-offset_right = 340.0
-offset_bottom = 1040.0
-
-[node name="SpLabel" type="Label" parent="UiLayer/BottomLeft" unique_id=318964261]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-text = "SP 3 / 3"
-
-[node name="MoveLabel" type="Label" parent="UiLayer/BottomLeft" unique_id=1462058895]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "Move 2"
-
-[node name="DiscardPile" type="Control" parent="UiLayer" unique_id=812834928]
-unique_name_in_owner = true
-layout_mode = 3
-anchors_preset = 0
-offset_left = 1790.0
-offset_top = 690.0
-offset_right = 1910.0
-offset_bottom = 860.0
-mouse_filter = 2
-
-[node name="Back0" type="Panel" parent="UiLayer/DiscardPile" unique_id=521014127]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 108.0
-offset_bottom = 148.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_yp0aa")
-
-[node name="Mark" type="Label" parent="UiLayer/DiscardPile/Back0" unique_id=942022767]
-layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-theme_override_colors/font_color = Color(0.62, 0.5, 0.85, 1)
-theme_override_font_sizes/font_size = 36
-text = "◆"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Back1" type="Panel" parent="UiLayer/DiscardPile" unique_id=1439923851]
-layout_mode = 0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 104.0
-offset_bottom = 144.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_hxvqh")
-
-[node name="Mark" type="Label" parent="UiLayer/DiscardPile/Back1" unique_id=724090918]
-layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-theme_override_colors/font_color = Color(0.62, 0.5, 0.85, 1)
-theme_override_font_sizes/font_size = 36
-text = "◆"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Back2" type="Panel" parent="UiLayer/DiscardPile" unique_id=1874096462]
-layout_mode = 0
-offset_right = 100.0
-offset_bottom = 140.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_8gv40")
-
-[node name="Mark" type="Label" parent="UiLayer/DiscardPile/Back2" unique_id=1221715308]
-layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-theme_override_colors/font_color = Color(0.62, 0.5, 0.85, 1)
-theme_override_font_sizes/font_size = 36
-text = "◆"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="DiscardLabel" type="Label" parent="UiLayer/DiscardPile" unique_id=1772374787]
-unique_name_in_owner = true
-layout_mode = 0
-offset_top = 20.0
-offset_right = 108.0
-offset_bottom = 50.0
-theme_override_font_sizes/font_size = 22
-text = "Discard 0"
-horizontal_alignment = 1
-
-[node name="BottomRight" type="VBoxContainer" parent="UiLayer" unique_id=324942099]
-offset_left = 1600.0
-offset_top = 840.0
-offset_right = 1880.0
-offset_bottom = 1040.0
-grow_horizontal = 0
-
-[node name="ExileLabel" type="Label" parent="UiLayer/BottomRight" unique_id=474284963]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "Exile 0"
-horizontal_alignment = 2
-
-[node name="MoveButton" type="Button" parent="UiLayer/BottomRight" unique_id=251225310]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-toggle_mode = true
-text = "UI_BATTLE_MOVE"
-
-[node name="BagButton" type="Button" parent="UiLayer/BottomRight" unique_id=1742137371]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "Bag 0/5"
-
-[node name="EndTurnButton" type="Button" parent="UiLayer/BottomRight" unique_id=892697868]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 64)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-text = "UI_BATTLE_END_TURN"
 
 [node name="FrontLayer" type="CanvasLayer" parent="." unique_id=1689466342]
 layer = 3
@@ -482,211 +586,76 @@ mouse_filter = 2
 layer = 4
 follow_viewport_enabled = true
 
-[node name="BagPanel" parent="OverlayLayer" unique_id=1869143465 instance=ExtResource("6_78nqw")]
+[node name="BagPanel" parent="OverlayLayer" unique_id=90832477 instance=ExtResource("6_78nqw")]
 unique_name_in_owner = true
 visible = false
-offset_left = 1060.0
-offset_top = 600.0
-offset_right = 1880.0
-offset_bottom = 730.0
-
-[node name="TargetArrow" parent="OverlayLayer" unique_id=1135533263 instance=ExtResource("3_h06ft")]
-unique_name_in_owner = true
-
-[node name="ResultOverlay" type="ColorRect" parent="OverlayLayer" unique_id=910010746]
-unique_name_in_owner = true
-visible = false
-anchors_preset = 15
+anchors_preset = 1
+anchor_left = 1.0
 anchor_right = 1.0
-anchor_bottom = 1.0
-color = Color(0, 0, 0, 0.6)
+offset_left = -918.0
+offset_top = 96.0
+offset_right = -378.0
+offset_bottom = 288.0
+grow_horizontal = 0
 
-[node name="Box" type="VBoxContainer" parent="OverlayLayer/ResultOverlay" unique_id=1968046533]
-layout_mode = 0
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
+[node name="RewardPanel" parent="OverlayLayer" unique_id=1922253508 instance=ExtResource("31_gro3q")]
+unique_name_in_owner = true
+visible = false
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 24
-alignment = 1
-
-[node name="ResultLabel" type="Label" parent="OverlayLayer/ResultOverlay/Box" unique_id=50768377]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 96
-text = "Victory"
-horizontal_alignment = 1
-
-[node name="RewardList" type="VBoxContainer" parent="OverlayLayer/ResultOverlay/Box" unique_id=540267460]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="RewardTemplate" type="Button" parent="OverlayLayer/ResultOverlay/Box/RewardList" unique_id=2047996242]
-unique_name_in_owner = true
-visible = false
-custom_minimum_size = Vector2(480, 64)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-text = "UI_BATTLE_REWARDS"
-
-[node name="DropBox" type="VBoxContainer" parent="OverlayLayer/ResultOverlay/Box" unique_id=1719494287]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="DropLabel" type="Label" parent="OverlayLayer/ResultOverlay/Box/DropBox" unique_id=154083761]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 30
-text = "Your bag is full - pick a slot to swap"
-horizontal_alignment = 1
-
-[node name="DropSlots" type="HBoxContainer" parent="OverlayLayer/ResultOverlay/Box/DropBox" unique_id=1625059042]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 8
-alignment = 1
-
-[node name="Slot0" parent="OverlayLayer/ResultOverlay/Box/DropBox/DropSlots" unique_id=685467998 instance=ExtResource("8_yl6x5")]
-layout_mode = 2
-
-[node name="Slot1" parent="OverlayLayer/ResultOverlay/Box/DropBox/DropSlots" unique_id=993027061 instance=ExtResource("8_yl6x5")]
-layout_mode = 2
-
-[node name="Slot2" parent="OverlayLayer/ResultOverlay/Box/DropBox/DropSlots" unique_id=270287327 instance=ExtResource("8_yl6x5")]
-layout_mode = 2
-
-[node name="Slot3" parent="OverlayLayer/ResultOverlay/Box/DropBox/DropSlots" unique_id=1460131112 instance=ExtResource("8_yl6x5")]
-layout_mode = 2
-
-[node name="Slot4" parent="OverlayLayer/ResultOverlay/Box/DropBox/DropSlots" unique_id=667572604 instance=ExtResource("8_yl6x5")]
-layout_mode = 2
-
-[node name="DropButtons" type="HBoxContainer" parent="OverlayLayer/ResultOverlay/Box/DropBox" unique_id=1960784437]
-layout_mode = 2
-theme_override_constants/separation = 16
-alignment = 1
-
-[node name="SkipButton" type="Button" parent="OverlayLayer/ResultOverlay/Box/DropBox/DropButtons" unique_id=1962193590]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 60)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-text = "UI_COMMON_CANCEL"
-
-[node name="RestartButton" type="Button" parent="OverlayLayer/ResultOverlay/Box" unique_id=696030292]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(280, 72)
-layout_mode = 2
-theme_override_font_sizes/font_size = 30
-text = "UI_BATTLE_RETRY"
-
-[node name="CardPick" type="PanelContainer" parent="OverlayLayer/ResultOverlay" unique_id=1356348610]
-unique_name_in_owner = true
-visible = false
-layout_mode = 0
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Margin" type="MarginContainer" parent="OverlayLayer/ResultOverlay/CardPick" unique_id=612441608]
-layout_mode = 2
-theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 24
-
-[node name="Box" type="VBoxContainer" parent="OverlayLayer/ResultOverlay/CardPick/Margin" unique_id=794888094]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="CardPickTitle" type="Label" parent="OverlayLayer/ResultOverlay/CardPick/Margin/Box" unique_id=620870539]
-layout_mode = 2
-theme_override_font_sizes/font_size = 30
-text = "UI_BATTLE_PICK_CARD"
-horizontal_alignment = 1
-
-[node name="CardPickRow" type="HBoxContainer" parent="OverlayLayer/ResultOverlay/CardPick/Margin/Box" unique_id=1531057949]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 16
-alignment = 1
-
-[node name="CardPickSkip" type="Button" parent="OverlayLayer/ResultOverlay/CardPick/Margin/Box" unique_id=1262200650]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 60)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 26
-text = "UI_BATTLE_SKIP"
 
 [node name="BackButton" type="Button" parent="OverlayLayer" unique_id=1324800908]
 unique_name_in_owner = true
-offset_left = 24.0
-offset_top = 24.0
-offset_right = 184.0
-offset_bottom = 68.0
+texture_filter = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -147.0
+offset_top = 15.0
+offset_right = -93.0
+offset_bottom = 66.0
+grow_horizontal = 0
+tooltip_text = "UI_BATTLE_BACK_TIP"
 focus_mode = 0
-theme_type_variation = &"GhostButton"
-text = "UI_STAGE_BACK"
+theme_type_variation = &"QuietButton"
+icon = ExtResource("32_oxrrd")
+icon_alignment = 1
 
-[node name="InstinctPick" type="Control" parent="OverlayLayer" unique_id=1229473799]
+[node name="InstinctPick" parent="OverlayLayer" unique_id=1540008728 instance=ExtResource("33_gro3q")]
 unique_name_in_owner = true
 visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Dim" type="ColorRect" parent="OverlayLayer/InstinctPick" unique_id=384950295]
-layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-color = Color(0.2, 0.2, 0.2, 0.7)
+[node name="IntentCard" parent="OverlayLayer" unique_id=544420323 instance=ExtResource("33_l2q53")]
+unique_name_in_owner = true
+visible = false
 
-[node name="Box" type="VBoxContainer" parent="OverlayLayer/InstinctPick" unique_id=462362473]
-layout_mode = 0
+[node name="Toast" parent="OverlayLayer" unique_id=613964733 instance=ExtResource("34_gr7h5")]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = 102.0
+offset_right = 60.0
+offset_bottom = 171.0
 grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 32
-alignment = 1
 
-[node name="InstinctTitle" type="Label" parent="OverlayLayer/InstinctPick/Box" unique_id=1609661460]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "UI_BATTLE_PICK_INSTINCT"
-horizontal_alignment = 1
-
-[node name="InstinctRow" type="HBoxContainer" parent="OverlayLayer/InstinctPick/Box" unique_id=1893066142]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 32
-alignment = 1
-
-[node name="IntentCard" parent="OverlayLayer" unique_id=1500508533 instance=ExtResource("13_ui2py")]
+[node name="InfoTip" parent="OverlayLayer" unique_id=913878529 instance=ExtResource("35_xrib5")]
 unique_name_in_owner = true
 visible = false
-mouse_filter = 2
 
 [node name="SettingsLayer" type="CanvasLayer" parent="." unique_id=230055396]
 layer = 10
 
 [node name="SettingsPanel" parent="SettingsLayer" unique_id=1102423267 instance=ExtResource("13_yl6x5")]
 unique_name_in_owner = true
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = 15
 pause_game = true
+
+[node name="Tips" type="Node" parent="." unique_id=2082670627 node_paths=PackedStringArray("tip")]
+unique_name_in_owner = true
+script = ExtResource("37_5a88a")
+tip = NodePath("../OverlayLayer/InfoTip")

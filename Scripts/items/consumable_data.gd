@@ -35,6 +35,8 @@ enum Target {
 @export var lines: Array[ConsumableLine] = []
 
 @export_group("Godot")
+## 가방·상점 칸에 보이는 도트 그림. 비우면 웹 그림(art)을 쓴다
+@export var icon: Texture2D
 ## 특수 효과 (카드와 같은 효과 부품). lines 뒤에 실행된다. 행위자 없음, 주인·대상 = 아이템을 받은 유닛.
 @export var effects: Array[CardEffect] = []
 
@@ -58,6 +60,13 @@ func describe_lines() -> String:
 	return "\n".join(out)
 
 
+## 칸에 보일 그림. 도트 그림(icon) → 웹 그림(art) → 없으면 null
+func picture() -> Texture2D:
+	if icon:
+		return icon
+	return load(art) if art != "" and ResourceLoader.exists(art) else null
+
+
 ## 지금 언어의 이름
 func loc_name() -> String:
 	return Loc.pick(name_loc)
@@ -66,3 +75,9 @@ func loc_name() -> String:
 ## 지금 언어의 설명
 func loc_description() -> String:
 	return Loc.pick(description_loc)
+
+
+## 좁은 자리에 쓰는 한 줄 설명 (가방·보상 줄): 설명이 있으면 설명, 없으면 효과 줄들
+func one_line() -> String:
+	var note := loc_description()
+	return (note if note != "" else describe_lines()).replace("\n", " · ")

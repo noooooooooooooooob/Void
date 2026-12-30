@@ -23,7 +23,6 @@ description_loc = Dictionary[String, String]({
 category = "enemy"
 attack_type = "ranged"
 keywords = PackedStringArray()
-art = "res://cards/art/12e2845ea502944c5e8dfc356b2d1cea.png"
 tile_strike = true
 effects = Array[ExtResource("3_17sw5")]([SubResource("Resource_0jvgo")])
 animation = &"attack"

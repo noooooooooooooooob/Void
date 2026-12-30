@@ -50,18 +50,15 @@ func test_in_battle_only_while_entering_battle_node():
 	r.progress.entering = _node_of(r, K.BOSS)
 	assert_true(r.in_battle())
 
-func test_room_follows_entering_node():
+# 이벤트·버려진 짐·휴식은 저마다 방 화면이 있다
+func test_every_room_has_its_scene():
 	var r := _run()
-	r.progress.entering = _node_of(r, K.EVENT)
-	assert_eq(r.room(), r.Room.EVENT)
-
-func test_rest_node_opens_room():
-	var r := _run()
-	var rest := _node_of(r, K.REST)
-	r.progress.entering = rest
-	assert_false(r.in_battle())
-	assert_eq(r.scene_for(rest), r.ROOM_SCENE)
-	assert_eq(r.room(), r.Room.get("REST"))
+	for pair in [[K.EVENT, r.EVENT_SCENE], [K.LOOT, r.LOOT_SCENE], [K.REST, r.REST_SCENE]]:
+		var node := _node_of(r, pair[0])
+		r.progress.entering = node
+		assert_false(r.in_battle())
+		assert_eq(r.scene_for(node), pair[1])
+		assert_true(ResourceLoader.exists(pair[1]), pair[1])
 
 func test_rest_heals_living_members_up_to_max():
 	var r := _run()
@@ -87,6 +84,15 @@ func test_event_choices():
 	r.event_take_lamp()
 	assert_eq(r.progress.lamp, lamp + r.EXPLORE.event_lamp)
 
+# 고르기 전에 보여 주는 값과 실제로 남는 값이 같다
+func test_event_preview_matches_the_result():
+	var r := _run()
+	r.party[0].hp = 20
+	r.party[1].hp = 3
+	var shown: Array = r.living_party().map(func(u): return r.event_hp_after(u))
+	r.event_take_shards()
+	assert_eq(r.living_party().map(func(u): return u.hp), shown)
+
 func _stand_on(r: Node, node: StageNode) -> void:
 	r.progress.at = r.progress.nodes.find(node)
 
@@ -105,6 +111,20 @@ func test_loot_gives_lamp_or_shards():
 		assert_eq(r.progress.lamp - lamp, r.EXPLORE.loot_lamp if was_lamp else 0)
 		assert_eq(r.wallet.shards - shards, 0 if was_lamp else r.EXPLORE.loot_shards)
 	assert_eq(seen.size(), 2, "등불 짐과 조각 짐이 다 있다")
+
+# 방 화면은 챙기는 것과 칸을 끝내는 것을 따로 한다 (결과를 읽을 틈)
+func test_take_loot_leaves_the_cell_open():
+	var r := _run()
+	var node := _node_of(r, K.LOOT)
+	node.gives_lamp = false
+	_stand_on(r, node)
+	r.enter_current()
+	r.take_loot()
+	assert_eq(r.wallet.shards, r.EXPLORE.loot_shards)
+	assert_false(node.cleared)
+	r.complete_node()
+	assert_true(node.cleared)
+	assert_eq(r.wallet.shards, r.EXPLORE.loot_shards, "한 번만 받는다")
 
 func _field_ids(r: Node) -> Array:
 	var out: Array = r.field_statuses().map(func(f): return f.status.id)
@@ -144,14 +164,12 @@ func test_elite_is_a_normal_battle():
 	assert_false(r.is_boss_battle())
 	assert_eq(r.battle_data(), r.DEFAULT_BATTLE)
 
-func test_room_has_no_shop_kind():
-	# 상점은 ShopScreen 이 맡아서 방 화면에는 오지 않는다 (2026-11-17)
-	assert_false(StageRun.Room.has("SHOP"))
-
-func test_room_is_clear_after_boss():
+func test_after_the_boss_comes_the_clear_screen():
 	var r := _run()
+	assert_eq(r.next_scene(), r.STAGE_MAP_SCENE)
 	_node_of(r, K.BOSS).cleared = true
-	assert_eq(r.room(), r.Room.CLEAR)
+	assert_eq(r.next_scene(), r.CLEAR_SCENE)
+	assert_true(ResourceLoader.exists(r.CLEAR_SCENE))
 
 func test_end_run_clears_state_and_new_run_heals():
 	var r := _run()
@@ -245,7 +263,7 @@ func test_scene_for_each_node_kind():
 	var r := _run()
 	assert_eq(r.scene_for(_node_of(r, K.BATTLE)), r.BATTLE_SCENE)
 	assert_eq(r.scene_for(_node_of(r, K.BOSS)), r.BATTLE_SCENE)
-	assert_eq(r.scene_for(_node_of(r, K.EVENT)), r.ROOM_SCENE)
+	assert_eq(r.scene_for(_node_of(r, K.EVENT)), r.EVENT_SCENE)
 	assert_eq(r.scene_for(_node_of(r, K.SHOP)), r.SHOP_SCENE)
 
 func test_run_end_returns_to_office():
@@ -403,6 +421,26 @@ func test_finishing_request_removes_it_from_accepted():
 	r.finish_run()
 	assert_false(r.is_accepted(req))
 
+# 끝낸 의뢰는 게시판의 "끝냄" 도장과 지도의 정화한 곳이 된다 (2026-12-30). 실패하거나 도망치면 아니다
+func test_finished_request_is_remembered():
+	var r := _run_node()
+	var req := RequestData.new()
+	req.code = "REQ-1"
+	r.start_request(req, 3)
+	r.fail_run()
+	assert_false(r.has_finished(req))
+	r.start_request(req, 3)
+	r.leave_run()
+	assert_false(r.has_finished(req))
+	r.start_request(req, 3)
+	r.finish_run()
+	assert_true(r.has_finished(req))
+	r.start_request(req, 4)
+	r.finish_run()
+	assert_eq(Array(r.finished_codes), ["REQ-1"], "두 번 끝내도 한 번만 적는다")
+	assert_false(r.has_finished(null))
+
+
 func test_failing_request_keeps_it_accepted():
 	var r := _run_node()
 	var req := RequestData.new()
@@ -459,3 +497,15 @@ func test_garden_request_uses_mountain_shrine():
 			assert_eq(req.background.resource_path, SHRINE)
 	assert_true(found)
 	assert_eq((load("res://battles/boss_battle.tres") as BattleData).background.resource_path, SHRINE)
+
+
+# --- 나서는 사람들 (공허 지도의 장소 쪽지) ---
+
+# 쪽지에 보이는 얼굴 = 그 의뢰를 시작했을 때의 파티
+func test_crew_of_is_the_party_that_will_go():
+	var run := _run_node()
+	for request in RequestData.load_all("res://requests") + [RequestData.new(), run.first_request()]:
+		var faces: Array = run.crew_of(request).map(func(u): return u.battle_frames)
+		run.start_request(request, 1)
+		assert_eq(faces, run.party.map(func(u): return u.data.battle_frames), request.code)
+		run.end_run()

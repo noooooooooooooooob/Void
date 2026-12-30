@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://dwpi8n56aacn5"]
+
+[ext_resource type="Script" uid="uid://im5bi8dilt30" path="res://Scripts/ui/screen_transition.gd" id="1_ul1lm"]
+[ext_resource type="Shader" uid="uid://btn3daj58g643" path="res://Scripts/ui/ink.gdshader" id="2_ay6i6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ul1lm"]
+shader = ExtResource("2_ay6i6")
+shader_parameter/ink_color = null
+shader_parameter/margin = Vector4(0, 0, 0, 0)
+shader_parameter/hole = null
+shader_parameter/hole_b = null
+shader_parameter/spread = 860.0
+shader_parameter/side_weight = 0.62
+shader_parameter/big = 42.0
+shader_parameter/small = 15.0
+shader_parameter/grain = 4.5
+shader_parameter/soft = null
+shader_parameter/seed = null
+
+[sub_resource type="Animation" id="Animation_ay6i6"]
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ink:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Ink:material:shader_parameter/spread")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(-1.8, 1),
+"update": 0,
+"values": [-54.0, 860.0]
+}
+
+[sub_resource type="Animation" id="Animation_14eli"]
+length = 0.11
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Plain:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Plain:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.11),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_kpd0e"]
+length = 0.36
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ink:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.36),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Ink:material:shader_parameter/spread")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.36),
+"transitions": PackedFloat32Array(-1.8, 1),
+"update": 0,
+"values": [860.0, -54.0]
+}
+
+[sub_resource type="Animation" id="Animation_jdkm7"]
+length = 0.14
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Plain:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.14),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Plain:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.14),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_g8bfj"]
+_data = {
+&"close": SubResource("Animation_ay6i6"),
+&"close_plain": SubResource("Animation_14eli"),
+&"open": SubResource("Animation_kpd0e"),
+&"open_plain": SubResource("Animation_jdkm7")
+}
+
+[node name="ScreenTransition" type="CanvasLayer" unique_id=2036380559]
+process_mode = 3
+layer = 100
+script = ExtResource("1_ul1lm")
+
+[node name="Ink" type="ColorRect" parent="." unique_id=599681277]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_ul1lm")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Plain" type="ColorRect" parent="." unique_id=1357315970]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1737365319]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_g8bfj")

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://dbxal4dfk7q55"]
 
 [ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_h4tc7"]
+[ext_resource type="Texture2D" uid="uid://dgudmqqshgqt2" path="res://Art/ui/ink/icons/beast_s.png" id="1_sbjmt"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_sbjmt"]
 [ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_b647t"]
 
@@ -16,3 +17,5 @@ description_loc = Dictionary[String, String]({
 uses_stacks = false
 damage_dealt_percent = 20.0
 lifesteal_percent = 10.0
+icon = ExtResource("1_sbjmt")
+icon_color = Color(0.8862745, 0.28235295, 0.23921569, 1)

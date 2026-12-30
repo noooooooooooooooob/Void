@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://s8d0vuarug6b"]
+
+[ext_resource type="Script" uid="uid://bxgn8ip4wlbx7" path="res://Scripts/ui/grade_ladder.gd" id="1_oiubx"]
+
+[node name="GradeLadder" type="HBoxContainer" unique_id=1044959608]
+texture_filter = 1
+custom_minimum_size = Vector2(0, 51)
+mouse_filter = 2
+theme_override_constants/separation = 0
+script = ExtResource("1_oiubx")
+grade = 1
+
+[node name="Step1" type="PanelContainer" parent="." unique_id=1993378234]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"LadderStep"
+
+[node name="Word" type="Label" parent="Step1" unique_id=1746350516]
+layout_mode = 2
+theme_type_variation = &"PaperText"
+text = "UI_GRADE_TRAINEE"
+
+[node name="Road1" type="Control" parent="." unique_id=856091917]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Line" type="ColorRect" parent="Road1" unique_id=1793614098]
+layout_mode = 0
+anchor_right = 1.0
+offset_top = 27.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.627451, 0.5176471, 0.3137255, 1)
+
+[node name="Step2" type="PanelContainer" parent="." unique_id=1068343551]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"LadderStep"
+
+[node name="Word" type="Label" parent="Step2" unique_id=2082668569]
+layout_mode = 2
+theme_type_variation = &"PaperText"
+text = "UI_GRADE_FIFTH"
+
+[node name="Road2" type="Control" parent="." unique_id=1256035541]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Line" type="ColorRect" parent="Road2" unique_id=1702323615]
+layout_mode = 0
+anchor_right = 1.0
+offset_top = 27.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.627451, 0.5176471, 0.3137255, 1)
+
+[node name="Step3" type="PanelContainer" parent="." unique_id=260530883]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"LadderStep"
+
+[node name="Word" type="Label" parent="Step3" unique_id=1767839412]
+layout_mode = 2
+theme_type_variation = &"PaperText"
+text = "UI_GRADE_FOURTH"
+
+[node name="Road3" type="Control" parent="." unique_id=824288260]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Line" type="ColorRect" parent="Road3" unique_id=1365814698]
+layout_mode = 0
+anchor_right = 1.0
+offset_top = 27.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.627451, 0.5176471, 0.3137255, 1)
+
+[node name="Step4" type="PanelContainer" parent="." unique_id=2027671057]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"LadderStep"
+
+[node name="Word" type="Label" parent="Step4" unique_id=1049421290]
+layout_mode = 2
+theme_type_variation = &"PaperText"
+text = "UI_GRADE_THIRD"
+
+[node name="Road4" type="Control" parent="." unique_id=375657268]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Line" type="ColorRect" parent="Road4" unique_id=745663226]
+layout_mode = 0
+anchor_right = 1.0
+offset_top = 27.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.627451, 0.5176471, 0.3137255, 1)
+
+[node name="Step5" type="PanelContainer" parent="." unique_id=247971368]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"LadderStep"
+
+[node name="Word" type="Label" parent="Step5" unique_id=1292124621]
+layout_mode = 2
+theme_type_variation = &"PaperText"
+text = "UI_GRADE_SECOND"
+
+[node name="Road5" type="Control" parent="." unique_id=806815885]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Line" type="ColorRect" parent="Road5" unique_id=1144747509]
+layout_mode = 0
+anchor_right = 1.0
+offset_top = 27.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.627451, 0.5176471, 0.3137255, 1)
+
+[node name="Step6" type="PanelContainer" parent="." unique_id=1170620187]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"LadderStep"
+
+[node name="Word" type="Label" parent="Step6" unique_id=389871911]
+layout_mode = 2
+theme_type_variation = &"PaperText"
+text = "UI_GRADE_FIRST"
+
+[node name="Road6" type="Control" parent="." unique_id=349726686]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Line" type="ColorRect" parent="Road6" unique_id=806447750]
+layout_mode = 0
+anchor_right = 1.0
+offset_top = 27.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.627451, 0.5176471, 0.3137255, 1)
+
+[node name="Step7" type="PanelContainer" parent="." unique_id=723523910]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"LadderStep"
+
+[node name="Word" type="Label" parent="Step7" unique_id=1590589530]
+layout_mode = 2
+theme_type_variation = &"PaperText"
+text = "UI_GRADE_KNIGHT"

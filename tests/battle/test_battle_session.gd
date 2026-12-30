@@ -338,3 +338,46 @@ func test_session_dash_cells_empty_without_sp():
 	s.active.hand.append(c)
 	s.active.sp = 0
 	assert_true(s.dash_cells(c).is_empty())
+
+# --- 왜 못 쓰는지 (손패의 안내 글) ---
+
+func test_why_not_is_empty_for_usable_cards():
+	var s := _started()
+	for c in s.active.hand:
+		assert_eq(s.why_not(c), "", c.loc_name())
+
+func test_why_not_names_the_missing_thing():
+	var s := _started()
+	var strike := _hand_card(s, "타격")
+	var shot := _hand_card(s, "사격")
+	s.active.sp = 0
+	assert_eq(s.why_not(strike), "sp")
+	assert_eq(s.why_not(shot), "sp", "고를 대상이 있어도 SP 가 먼저")
+	s.active.sp = 3
+	var foe := s.battle.melee_target(s.active)
+	foe.cell = Vector2i(3, 0)
+	assert_eq(s.why_not(strike), "melee_target")
+	assert_eq(s.why_not(shot), "")
+
+func test_why_not_tells_which_cost_is_missing():
+	var s := _started()
+	var shot := _hand_card(s, "사격")
+	var hp := HpCost.new()
+	hp.amount = 10
+	shot.costs.assign([hp])
+	assert_eq(s.why_not(shot), "")
+	s.active.hp = 10
+	assert_eq(s.why_not(shot), "hp")
+	shot.costs.assign([BlockCost.new()])
+	assert_eq(s.why_not(shot), "block")
+
+func test_why_not_condition_and_no_target():
+	var s := _started()
+	var shot := _hand_card(s, "사격")
+	var need := HasStatusCondition.new()
+	need.status_id = "frenzy"
+	shot.conditions.assign([need])
+	assert_eq(s.why_not(shot), "condition")
+	shot.conditions.clear()
+	shot.attack_type = "nothing"
+	assert_eq(s.why_not(shot), "origin")

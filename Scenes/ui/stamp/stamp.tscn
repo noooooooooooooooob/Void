@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://cp6txa671ext"]
+
+[ext_resource type="Shader" uid="uid://br5i432ml87un" path="res://Scripts/ui/stamp.gdshader" id="1_3j7xh"]
+[ext_resource type="Script" uid="uid://q2f6r1k2g8jf" path="res://Scripts/ui/stamp.gd" id="2_ia0sl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3j7xh"]
+shader = ExtResource("1_3j7xh")
+shader_parameter/rise_every = 13.0
+shader_parameter/worn = 0.2
+shader_parameter/seed = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ia0sl"]
+content_margin_left = 12.0
+content_margin_top = 9.0
+content_margin_right = 9.0
+content_margin_bottom = 3.0
+bg_color = Color(1, 1, 1, 0)
+draw_center = false
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 1
+anti_aliasing = false
+
+[node name="Stamp" type="SubViewportContainer" unique_id=1658265584]
+self_modulate = Color(0.6039216, 0.17254902, 0.11764706, 1)
+texture_filter = 1
+material = SubResource("ShaderMaterial_3j7xh")
+mouse_filter = 2
+stretch = true
+script = ExtResource("2_ia0sl")
+word = "UI_STAMP_ACCEPTED"
+
+[node name="View" type="SubViewport" parent="." unique_id=1691266585]
+disable_3d = true
+transparent_bg = true
+gui_disable_input = true
+size = Vector2i(2, 2)
+
+[node name="Body" type="PanelContainer" parent="View" unique_id=1233994301]
+unique_name_in_owner = true
+texture_filter = 1
+scale = Vector2(0.33333334, 0.33333334)
+theme_override_styles/panel = SubResource("StyleBoxFlat_ia0sl")
+
+[node name="Word" type="Label" parent="View/Body" unique_id=719362542]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "UI_STAMP_ACCEPTED"
+horizontal_alignment = 1

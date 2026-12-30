@@ -24,6 +24,8 @@ const COMMON_LABEL := "공용"  # i18n-ignore 식별자 (화면에는 display_na
 	set(value):
 		data_dir = value
 		refresh()
+## 유닛 데이터 폴더. 카드 그림은 그 카드를 쓰는 캐릭터의 동작이라 주인을 여기서 찾는다
+@export_dir var unit_dir := "res://entities/units"
 ## 보여줄 덱. "전체" / "공용" / 덱 폴더 이름. 인스펙터에서는 드롭다운으로 고른다.
 ## 바꾸면 바로 다시 그린다.
 @export var deck: String = ALL:
@@ -42,6 +44,8 @@ const COMMON_LABEL := "공용"  # i18n-ignore 식별자 (화면에는 display_na
 
 ## 마지막으로 읽은 카드. 표시 이름("공용", 덱 이름) → 이름순 카드 배열
 var _decks: Dictionary = {}
+## 캐릭터들 (unit_dir 바로 아래 폴더마다 하나, 적과 시험용은 빼고)
+var _units: Array[UnitData] = []
 ## 탭을 코드로 다시 채우는 중인지. 그동안 생기는 tab_changed 신호는 무시한다.
 var _syncing_tabs := false
 
@@ -63,6 +67,7 @@ func refresh() -> void:
 	if not is_node_ready():
 		return  # 씬이 아직 준비 안 됨 (export 값이 먼저 들어오는 경우). _ready 에서 다시 부른다.
 	_decks = _load_decks(data_dir)
+	_units = _load_units(unit_dir)
 
 	# 1. 이전에 그린 덱 제목·카드 줄을 지운다. 안내 문구(EmptyLabel)는 씬 노드라 남긴다.
 	#    remove_child 를 먼저 해서, 지우는 중인 카드가 card_views() 에 잡히지 않게 한다.
@@ -91,13 +96,34 @@ func refresh() -> void:
 		for card in _decks[label]:
 			var view: CardView = CARD_VIEW.instantiate()
 			flow.add_child(view)
-			view.set_card(card)
+			view.set_card(card, _owner_of(card))
 			total += 1
 
 	# 3. 안내 문구, 탭, 인스펙터 드롭다운 갱신
 	empty_label.visible = total == 0
 	_sync_tabs()
 	notify_property_list_changed()
+
+
+## 카드의 주인: 같은 덱(deck_id)의 카드를 가진 캐릭터. 공용 카드는 그 카드를 든 첫 캐릭터. 없으면 null
+func _owner_of(card: CardData) -> UnitData:
+	for u in _units:
+		if CardPool.deck_ids_of(u).has(card.deck_id) or u.deck.has(card):
+			return u
+	return null
+
+
+## 캐릭터 폴더마다의 유닛 데이터
+static func _load_units(dir: String) -> Array[UnitData]:
+	var out: Array[UnitData] = []
+	for sub in DirAccess.get_directories_at(dir):
+		if sub in ["enemies", "test"]:
+			continue
+		for path in ResDir.tres_paths(dir.path_join(sub)):
+			var unit := load(path) as UnitData
+			if unit:
+				out.append(unit)
+	return out
 
 
 ## 덱 선택지: ["전체", "공용"(있으면), 나머지 덱 이름(가나다순)]

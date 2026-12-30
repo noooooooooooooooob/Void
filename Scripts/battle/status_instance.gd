@@ -29,6 +29,13 @@ var notes: PackedStringArray = PackedStringArray()
 var level: int = 0
 ## notes 중 강조(노란 글씨)할 줄 번호. −1 이면 강조 없음. 예) 혈안 — 지금 레벨의 단계 줄
 var highlighted_note: int = -1
+
+
+## 강조된 줄 (예: 혈안 — 지금 단계의 설명). 없으면 ""
+func current_note() -> String:
+	return notes[highlighted_note] if highlighted_note >= 0 and highlighted_note < notes.size() else ""
+
+
 ## 이번 라운드에 이 상태의 트리거가 효과를 실행한 횟수 (StatusData.max_triggers_per_round 용). 라운드 시작에 0.
 var triggers_this_round: int = 0
 ## 이 상태의 트리거들이 BattleEvents 에 구독한 id. 제거할 때 전부 해제한다.

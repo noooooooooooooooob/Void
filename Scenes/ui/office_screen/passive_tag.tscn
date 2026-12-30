@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cuau44qb3vbc0"]
+
+[ext_resource type="Script" uid="uid://cc6w4p8yr44v7" path="res://Scripts/ui/passive_tag.gd" id="1_a4x6d"]
+[ext_resource type="Texture2D" uid="uid://ch6ys1c84rldo" path="res://Art/ui/ink/icons/blood.png" id="2_vnglf"]
+
+[node name="PassiveTag" type="MarginContainer" unique_id=1896332710]
+texture_filter = 1
+custom_minimum_size = Vector2(0, 39)
+script = ExtResource("1_a4x6d")
+
+[node name="Row" type="HBoxContainer" parent="." unique_id=527332843]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Symbol" type="TextureRect" parent="Row" unique_id=1035479067]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+modulate = Color(0.5411765, 0.16470589, 0.10980392, 1)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_vnglf")
+stretch_mode = 3
+
+[node name="Name" type="Label" parent="Row" unique_id=1051706402]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+theme_type_variation = &"PaperText"
+text = "피의 갈망"
+
+[node name="Line" type="ColorRect" parent="." unique_id=1868849642]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.69803923, 0.41960785, 0.07058824, 1)

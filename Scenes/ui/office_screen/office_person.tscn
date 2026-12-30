@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://onr5dwbmu64e"]
+
+[ext_resource type="SpriteFrames" uid="uid://bx6g0f6d0byko" path="res://entities/units/protagonist/protagonist_frames.tres" id="1_nt6xs"]
+[ext_resource type="Script" uid="uid://b02rx6r7b5134" path="res://Scripts/ui/office_person.gd" id="2_vlvre"]
+[ext_resource type="PackedScene" uid="uid://ctuayhu1b1eny" path="res://Scenes/ui/battle_screen/target_outline.tscn" id="3_vybi2"]
+
+[node name="OfficePerson" type="AnimatedSprite2D" unique_id=81736037]
+texture_filter = 1
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("1_nt6xs")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -32)
+script = ExtResource("2_vlvre")
+
+[node name="Outline" parent="." unique_id=79543803 instance=ExtResource("3_vybi2")]
+unique_name_in_owner = true
+
+[node name="Shadow" type="ColorRect" parent="." unique_id=106613114]
+show_behind_parent = true
+offset_left = -11.0
+offset_top = -2.0
+offset_right = 12.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.039215688, 0.03137255, 0.05490196, 0.70980394)
+
+[node name="Click" type="Button" parent="." unique_id=385815797]
+unique_name_in_owner = true
+editor_description = "누르는 자리 (할 말 line_key 가 비면 숨는다)"
+offset_left = -14.0
+offset_top = -52.0
+offset_right = 14.0
+offset_bottom = 2.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ClearButton"

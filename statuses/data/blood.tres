@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://cyk6ri76lk4mm"]
 
 [ext_resource type="Script" uid="uid://chb8g878jiesl" path="res://Scripts/statuses/stat_modifier.gd" id="1_2bvjp"]
+[ext_resource type="Texture2D" uid="uid://ch6ys1c84rldo" path="res://Art/ui/ink/icons/blood.png" id="1_l48xu"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="2_cpfvv"]
 [ext_resource type="Script" uid="uid://ccs11dk06ac8p" path="res://Scripts/statuses/status_trigger.gd" id="3_i267i"]
 [ext_resource type="Script" uid="uid://dm3qvwm4w40i1" path="res://Scripts/cards/card_effect.gd" id="4_cpfvv"]
@@ -45,4 +46,6 @@ description_loc = Dictionary[String, String]({
 })
 tag = 1
 triggers = Array[ExtResource("3_i267i")]([SubResource("Resource_2bvjp")])
+icon = ExtResource("1_l48xu")
+icon_color = Color(0.8862745, 0.28235295, 0.23921569, 1)
 metadata/_custom_type_script = "uid://n76kyaheekpc"

@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://by2lo3c6eugka"]
+
+[ext_resource type="Shader" uid="uid://btn3daj58g643" path="res://Scripts/ui/ink.gdshader" id="1_ud06g"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ud06g"]
+shader = ExtResource("1_ud06g")
+shader_parameter/ink_color = null
+shader_parameter/margin = Vector4(933, 612, 933, 618)
+shader_parameter/bottom_lift = null
+shader_parameter/hole = null
+shader_parameter/hole_b = null
+shader_parameter/spread = null
+shader_parameter/side_weight = null
+shader_parameter/big = 15.0
+shader_parameter/small = 9.0
+shader_parameter/grain = 3.6
+shader_parameter/soft = null
+shader_parameter/seed = null
+
+[node name="CutsceneFrame" type="CanvasLayer" unique_id=2118776910]
+layer = 7
+
+[node name="Ink" type="ColorRect" parent="." unique_id=1753400593]
+material = SubResource("ShaderMaterial_ud06g")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1920.0
+offset_top = -1080.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2

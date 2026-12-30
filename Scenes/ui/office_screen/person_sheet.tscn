@@ -1,0 +1,362 @@
+[gd_scene format=3 uid="uid://bcbsfoublwnbb"]
+
+[ext_resource type="Script" uid="uid://c0socflvy6wk3" path="res://Scripts/ui/person_sheet.gd" id="1_i4cnf"]
+[ext_resource type="Texture2D" uid="uid://bqd1ahajuxmo1" path="res://Art/ui/ink/paper/person_sheet.png" id="2_xqvq1"]
+[ext_resource type="Theme" uid="uid://bk0v5cbwddjbr" path="res://Scenes/ui/board_scroll.tres" id="3_1vehu"]
+[ext_resource type="PackedScene" uid="uid://bfsqht3rblkuj" path="res://Scenes/ui/stamp/stamp_grade.tscn" id="4_i4cnf"]
+[ext_resource type="PackedScene" uid="uid://dxvmtxo4153rl" path="res://Scenes/ui/photo_print/photo_print.tscn" id="5_3uo8e"]
+[ext_resource type="Texture2D" uid="uid://c5ffb3bcon024" path="res://Art/ui/ink/people/hongyeon.png" id="6_dpp54"]
+[ext_resource type="PackedScene" uid="uid://bpkyqd6os7p5f" path="res://Scenes/ui/office_screen/stat_row.tscn" id="7_l7250"]
+[ext_resource type="Texture2D" uid="uid://dervl35rmwuwx" path="res://Art/ui/ink/icons/heart.png" id="8_8ia4x"]
+[ext_resource type="Texture2D" uid="uid://bjlx20laj551u" path="res://Art/ui/ink/icons/atk.png" id="9_map2t"]
+[ext_resource type="Texture2D" uid="uid://btvt1fucys56b" path="res://Art/ui/ink/icons/def.png" id="10_5u7qo"]
+[ext_resource type="Texture2D" uid="uid://c8fqej07h1c77" path="res://Art/ui/ink/icons/fire.png" id="11_cq0bt"]
+[ext_resource type="Texture2D" uid="uid://c2cwoq7ddak2k" path="res://Art/ui/ink/icons/move.png" id="12_xaomr"]
+[ext_resource type="Texture2D" uid="uid://djwgfoydochd1" path="res://Art/ui/ink/icons/wind.png" id="13_nyqjb"]
+[ext_resource type="PackedScene" uid="uid://cuau44qb3vbc0" path="res://Scenes/ui/office_screen/passive_tag.tscn" id="14_jettc"]
+[ext_resource type="Texture2D" uid="uid://c4csau03j8cb6" path="res://Art/ui/ink/icons/moon.png" id="15_gfy3s"]
+[ext_resource type="Texture2D" uid="uid://cmy3ihajnqnf6" path="res://Art/ui/ink/icons/eye.png" id="16_5y0ic"]
+[ext_resource type="PackedScene" uid="uid://dsm4c5urldcb4" path="res://Scenes/ui/office_screen/equip_slot.tscn" id="17_qo1ww"]
+[ext_resource type="PackedScene" uid="uid://s8d0vuarug6b" path="res://Scenes/ui/office_screen/grade_ladder.tscn" id="18_jady4"]
+[ext_resource type="Texture2D" uid="uid://c7hsmipncltsc" path="res://Art/ui/ink/board/pin_brass.png" id="19_afsfv"]
+
+[node name="PersonSheet" type="Control" unique_id=171319436]
+texture_filter = 1
+custom_minimum_size = Vector2(708, 849)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 708.0
+offset_bottom = 849.0
+mouse_filter = 2
+script = ExtResource("1_i4cnf")
+
+[node name="Sheet" type="TextureRect" parent="." unique_id=1649533708]
+layout_mode = 0
+offset_right = 708.0
+offset_bottom = 849.0
+mouse_filter = 2
+texture = ExtResource("2_xqvq1")
+
+[node name="Scroll" type="ScrollContainer" parent="." unique_id=970199299]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 30.0
+offset_top = 12.0
+offset_right = 678.0
+offset_bottom = 831.0
+theme = ExtResource("3_1vehu")
+horizontal_scroll_mode = 3
+
+[node name="Pad" type="MarginContainer" parent="Scroll" unique_id=1196217042]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 12
+
+[node name="Rows" type="VBoxContainer" parent="Scroll/Pad" unique_id=336510046]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Head" type="HBoxContainer" parent="Scroll/Pad/Rows" unique_id=1359610540]
+custom_minimum_size = Vector2(0, 114)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="PersonName" type="Label" parent="Scroll/Pad/Rows/Head" unique_id=2103911928]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+custom_minimum_size = Vector2(492, 0)
+layout_mode = 2
+size_flags_vertical = 8
+theme_type_variation = &"PaperTitle78"
+theme_override_constants/line_spacing = -19
+text = "홍연"
+autowrap_mode = 3
+language = "ko@lw=phrase"
+
+[node name="StampRoom" type="Control" parent="Scroll/Pad/Rows/Head" unique_id=1633297438]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="GradeStamp" parent="Scroll/Pad/Rows/Head/StampRoom" unique_id=663872294 instance=ExtResource("4_i4cnf")]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 0
+offset_left = 12.0
+offset_top = 9.0
+offset_right = 12.0
+offset_bottom = 9.0
+
+[node name="Intro" type="Label" parent="Scroll/Pad/Rows" unique_id=1936164850]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+custom_minimum_size = Vector2(510, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"PaperText"
+theme_override_colors/font_color = Color(0.32941177, 0.22352941, 0.11372549, 1)
+theme_override_constants/line_spacing = 3
+text = "혈귀. 말수가 적고 늘 나른하다"
+autowrap_mode = 3
+language = "ko@lw=phrase"
+
+[node name="GapPhoto" type="Control" parent="Scroll/Pad/Rows" unique_id=283741766]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Middle" type="HBoxContainer" parent="Scroll/Pad/Rows" unique_id=192775725]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 36
+
+[node name="Photo" parent="Scroll/Pad/Rows/Middle" unique_id=1975938268 instance=ExtResource("5_3uo8e")]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+custom_minimum_size = Vector2(366, 378)
+layout_mode = 2
+mouse_filter = 2
+picture = ExtResource("6_dpp54")
+
+[node name="Stats" type="VBoxContainer" parent="Scroll/Pad/Rows/Middle" unique_id=123351339]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Hp" parent="Scroll/Pad/Rows/Middle/Stats" unique_id=2111967252 instance=ExtResource("7_l7250")]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+icon = ExtResource("8_8ia4x")
+icon_color = Color(0.65882355, 0.15686275, 0.12156863, 1)
+key = "UI_STAT_HP"
+value = "100"
+
+[node name="Attack" parent="Scroll/Pad/Rows/Middle/Stats" unique_id=778197252 instance=ExtResource("7_l7250")]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+icon = ExtResource("9_map2t")
+icon_color = Color(0.65882355, 0.15686275, 0.12156863, 1)
+key = "UI_STAT_ATTACK"
+value = "10"
+
+[node name="Defense" parent="Scroll/Pad/Rows/Middle/Stats" unique_id=1335500430 instance=ExtResource("7_l7250")]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+icon = ExtResource("10_5u7qo")
+icon_color = Color(0.12156863, 0.37254903, 0.5803922, 1)
+key = "UI_STAT_DEFENSE"
+value = "10"
+
+[node name="Sp" parent="Scroll/Pad/Rows/Middle/Stats" unique_id=62025611 instance=ExtResource("7_l7250")]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+icon = ExtResource("11_cq0bt")
+icon_color = Color(0.6039216, 0.3529412, 0.023529412, 1)
+key = "UI_STAT_SP"
+value = "3"
+
+[node name="Move" parent="Scroll/Pad/Rows/Middle/Stats" unique_id=1769578695 instance=ExtResource("7_l7250")]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+icon = ExtResource("12_xaomr")
+icon_color = Color(0.13725491, 0.101960786, 0.07058824, 1)
+key = "UI_STAT_MOVE"
+value = "2"
+
+[node name="Speed" parent="Scroll/Pad/Rows/Middle/Stats" unique_id=153045357 instance=ExtResource("7_l7250")]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+icon = ExtResource("13_nyqjb")
+icon_color = Color(0.13725491, 0.101960786, 0.07058824, 1)
+key = "UI_STAT_SPEED"
+value = "1~10"
+underline = false
+
+[node name="GapPassive" type="Control" parent="Scroll/Pad/Rows" unique_id=1447838664]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 27.0
+mouse_filter = 2
+
+[node name="PassiveRow" type="HBoxContainer" parent="Scroll/Pad/Rows" unique_id=1965933301]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="PassiveKey" type="Label" parent="Scroll/Pad/Rows/PassiveRow" unique_id=1296708440]
+custom_minimum_size = Vector2(108, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"PaperText"
+theme_override_colors/font_color = Color(0.32941177, 0.22352941, 0.11372549, 1)
+text = "UI_ROSTER_PASSIVES"
+
+[node name="NoPassive" type="Label" parent="Scroll/Pad/Rows/PassiveRow" unique_id=1724434810]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 39)
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"PaperText"
+text = "UI_ROSTER_NO_PASSIVE"
+
+[node name="Passives" type="HFlowContainer" parent="Scroll/Pad/Rows/PassiveRow" unique_id=635710064]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/h_separation = 27
+theme_override_constants/v_separation = 3
+
+[node name="SampleBlood" parent="Scroll/Pad/Rows/PassiveRow/Passives" unique_id=1896332710 instance=ExtResource("14_jettc")]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+
+[node name="Symbol" parent="Scroll/Pad/Rows/PassiveRow/Passives/SampleBlood/Row" parent_id_path=PackedInt32Array(1896332710, 527332843) index="0" unique_id=1035479067]
+editor_description = "예시: 실행하면 스크립트가 바꾼다"
+
+[node name="Name" parent="Scroll/Pad/Rows/PassiveRow/Passives/SampleBlood/Row" parent_id_path=PackedInt32Array(1896332710, 527332843) index="1" unique_id=1051706402]
+editor_description = "예시: 실행하면 스크립트가 바꾼다"
+
+[node name="SampleMoon" parent="Scroll/Pad/Rows/PassiveRow/Passives" unique_id=1603949547 instance=ExtResource("14_jettc")]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+
+[node name="Symbol" parent="Scroll/Pad/Rows/PassiveRow/Passives/SampleMoon/Row" parent_id_path=PackedInt32Array(1603949547, 527332843) index="0" unique_id=1035479067]
+editor_description = "예시: 실행하면 스크립트가 바꾼다"
+texture = ExtResource("15_gfy3s")
+
+[node name="Name" parent="Scroll/Pad/Rows/PassiveRow/Passives/SampleMoon/Row" parent_id_path=PackedInt32Array(1603949547, 527332843) index="1" unique_id=1051706402]
+editor_description = "예시: 실행하면 스크립트가 바꾼다"
+text = "낮잠"
+
+[node name="SampleEye" parent="Scroll/Pad/Rows/PassiveRow/Passives" unique_id=130974144 instance=ExtResource("14_jettc")]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+
+[node name="Symbol" parent="Scroll/Pad/Rows/PassiveRow/Passives/SampleEye/Row" parent_id_path=PackedInt32Array(130974144, 527332843) index="0" unique_id=1035479067]
+editor_description = "예시: 실행하면 스크립트가 바꾼다"
+texture = ExtResource("16_5y0ic")
+
+[node name="Name" parent="Scroll/Pad/Rows/PassiveRow/Passives/SampleEye/Row" parent_id_path=PackedInt32Array(130974144, 527332843) index="1" unique_id=1051706402]
+editor_description = "예시: 실행하면 스크립트가 바꾼다"
+text = "혈안"
+
+[node name="GapGear" type="Control" parent="Scroll/Pad/Rows" unique_id=1522697747]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 9.0
+mouse_filter = 2
+
+[node name="GearRow" type="HBoxContainer" parent="Scroll/Pad/Rows" unique_id=1911919588]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="GearKeyBox" type="MarginContainer" parent="Scroll/Pad/Rows/GearRow" unique_id=181381446]
+custom_minimum_size = Vector2(108, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_top = 12
+
+[node name="GearKey" type="Label" parent="Scroll/Pad/Rows/GearRow/GearKeyBox" unique_id=1648467519]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"PaperText"
+theme_override_colors/font_color = Color(0.32941177, 0.22352941, 0.11372549, 1)
+text = "UI_ROSTER_EQUIPMENT"
+
+[node name="Equipment" type="HBoxContainer" parent="Scroll/Pad/Rows/GearRow" unique_id=325487280]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Weapon" parent="Scroll/Pad/Rows/GearRow/Equipment" unique_id=26744492 instance=ExtResource("17_qo1ww")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Armor" parent="Scroll/Pad/Rows/GearRow/Equipment" unique_id=159449782 instance=ExtResource("17_qo1ww")]
+layout_mode = 2
+size_flags_horizontal = 3
+slot = "armor"
+
+[node name="Accessory" parent="Scroll/Pad/Rows/GearRow/Equipment" unique_id=537784973 instance=ExtResource("17_qo1ww")]
+layout_mode = 2
+size_flags_horizontal = 3
+slot = "accessory"
+
+[node name="GapLadder" type="Control" parent="Scroll/Pad/Rows" unique_id=1785504347]
+custom_minimum_size = Vector2(0, 9)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 21.0
+mouse_filter = 2
+
+[node name="LadderBox" type="MarginContainer" parent="Scroll/Pad/Rows" unique_id=1123238623]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_right = 3
+
+[node name="LadderClip" type="Control" parent="Scroll/Pad/Rows/LadderBox" unique_id=1724958678]
+custom_minimum_size = Vector2(0, 51)
+clip_contents = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Ladder" parent="Scroll/Pad/Rows/LadderBox/LadderClip" unique_id=1044959608 instance=ExtResource("18_jady4")]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="GapNext" type="Control" parent="Scroll/Pad/Rows" unique_id=1201328644]
+custom_minimum_size = Vector2(0, 9)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 15.0
+mouse_filter = 2
+
+[node name="NextLine" type="Label" parent="Scroll/Pad/Rows" unique_id=1384327954]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+theme_type_variation = &"PaperText"
+theme_override_constants/line_spacing = 3
+text = "4급이 되면 카드 2장이 열린다"
+autowrap_mode = 3
+language = "ko@lw=phrase"
+
+[node name="GapEnd" type="Control" parent="Scroll/Pad/Rows" unique_id=1208251498]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 30.0
+mouse_filter = 2
+
+[node name="Pin" type="TextureRect" parent="." unique_id=952736072]
+layout_mode = 0
+offset_left = 342.0
+offset_top = 6.0
+offset_right = 366.0
+offset_bottom = 30.0
+mouse_filter = 2
+texture = ExtResource("19_afsfv")
+
+[editable path="Scroll/Pad/Rows/PassiveRow/Passives/SampleBlood"]
+[editable path="Scroll/Pad/Rows/PassiveRow/Passives/SampleMoon"]
+[editable path="Scroll/Pad/Rows/PassiveRow/Passives/SampleEye"]

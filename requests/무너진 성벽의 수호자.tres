@@ -5,9 +5,11 @@
 [ext_resource type="Script" uid="uid://bqyw7ng7acpwr" path="res://Scripts/requests/request_data.gd" id="2_wm12i"]
 [ext_resource type="Resource" uid="uid://boufwokj4i6bp" path="res://battles/requests/lilac_castle_boss.tres" id="3_31qib"]
 [ext_resource type="Script" uid="uid://bdkb4lvbm8n5j" path="res://Scripts/battle/battle_slot.gd" id="4_3kp4x"]
+[ext_resource type="Texture2D" uid="uid://d1rvw8w0t084m" path="res://Art/ui/ink/requests/castle_note.png" id="4_d7j62"]
 [ext_resource type="Resource" uid="uid://b1mvfbsokntdu" path="res://entities/units/bram_welburn/bram_welburn.tres" id="5_vpmm8"]
 [ext_resource type="Resource" uid="uid://b0dqweeokxjet" path="res://entities/units/hongyeon/hongyeon.tres" id="6_ckjeh"]
 [ext_resource type="Script" uid="uid://ca2p2p884mb7r" path="res://Scripts/battle/weather_data.gd" id="8_kt1eq"]
+[ext_resource type="Texture2D" uid="uid://c4uxjip6fiwtp" path="res://Art/ui/ink/requests/castle.png" id="8_vka6y"]
 [ext_resource type="Resource" uid="uid://cj2thgak2j4tk" path="res://weather/clear.tres" id="9_d34db"]
 [ext_resource type="Resource" uid="uid://df1gmjoylqayp" path="res://weather/wind.tres" id="10_d7j62"]
 [ext_resource type="Resource" uid="uid://bes0t8u78lr2u" path="res://weather/fog.tres" id="11_vka6y"]
@@ -34,6 +36,8 @@ client_loc = Dictionary[String, String]({
 "en": "Castellan",
 "ko": "성주 대리"
 })
+photo = ExtResource("8_vka6y")
+note_photo = ExtResource("4_d7j62")
 rank_loc = Dictionary[String, String]({
 "ko": "2급 이상"
 })
@@ -42,6 +46,9 @@ region_loc = Dictionary[String, String]({
 })
 enemies_loc = Dictionary[String, String]({
 "ko": "빈 근위병 · 분수 가고일 · 시든 장미 덩굴"
+})
+cleared_loc = Dictionary[String, String]({
+"ko": "고성에 깃발이 다시 걸렸다"
 })
 difficulty = 3
 background = ExtResource("1_nuxj1")

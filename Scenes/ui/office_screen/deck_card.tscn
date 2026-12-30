@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://ch83y450ws44w"]
+
+[ext_resource type="Script" uid="uid://b4unq0eyudo06" path="res://Scripts/ui/deck_card.gd" id="1_k4ymo"]
+[ext_resource type="Texture2D" uid="uid://cbi6hasmtjgk6" path="res://Art/ui/ink/board/pin_iron.png" id="2_t5d1f"]
+[ext_resource type="PackedScene" uid="uid://cctjoo3l04gvq" path="res://Scenes/ui/card_view/card_view.tscn" id="3_8hgao"]
+
+[node name="DeckCard" type="Control" unique_id=1017444047]
+texture_filter = 1
+custom_minimum_size = Vector2(210, 225)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 210.0
+offset_bottom = 225.0
+mouse_filter = 1
+script = ExtResource("1_k4ymo")
+pin = ExtResource("2_t5d1f")
+
+[node name="Single" type="ColorRect" parent="." unique_id=179381970]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 9.0
+offset_top = 12.0
+offset_right = 219.0
+offset_bottom = 237.0
+mouse_filter = 2
+color = Color(0.078431375, 0.039215688, 0.02745098, 0.73)
+
+[node name="More" type="Control" parent="." unique_id=1094994858]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Shadow" type="ColorRect" parent="More" unique_id=1840907954]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 15.0
+offset_right = 228.0
+offset_bottom = 240.0
+mouse_filter = 2
+color = Color(0.078431375, 0.039215688, 0.02745098, 0.73)
+
+[node name="Edge" type="ColorRect" parent="More" unique_id=145266963]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 6.0
+offset_right = 222.0
+offset_bottom = 234.0
+mouse_filter = 2
+color = Color(0.043137256, 0.043137256, 0.05490196, 1)
+
+[node name="Under" type="ColorRect" parent="More" unique_id=370030535]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 6.0
+offset_right = 219.0
+offset_bottom = 231.0
+mouse_filter = 2
+color = Color(0.8039216, 0.7254902, 0.54901963, 1)
+
+[node name="Card" parent="." unique_id=214984525 instance=ExtResource("3_8hgao")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 225)
+layout_mode = 0
+offset_right = 210.0
+offset_bottom = 225.0
+mouse_filter = 2
+compact = true
+compact_size = Vector2(210, 225)
+tips_on_hover = false
+
+[node name="Pin" type="TextureRect" parent="." unique_id=473132152]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 96.0
+offset_top = -9.0
+offset_right = 120.0
+offset_bottom = 15.0
+mouse_filter = 2
+texture = ExtResource("2_t5d1f")
+
+[node name="CountTag" type="PanelContainer" parent="." unique_id=1857787557]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_top = 6.0
+offset_bottom = 6.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_type_variation = &"CountTag"
+
+[node name="CountText" type="Label" parent="CountTag" unique_id=847501720]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Strong"
+text = "×2"

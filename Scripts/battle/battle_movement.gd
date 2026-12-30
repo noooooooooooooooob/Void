@@ -66,12 +66,17 @@ func move(u: BattleUnit, to: Vector2i) -> bool:
 ## 카드 효과로 u 를 to 로 옮긴다 (끌어오기 등). 이동력을 쓰지 않고, 길이 막혀 있어도 도착 칸만 비어 있으면 된다.
 ## 움직였으면 UNIT_MOVED 를 내고 true. 제자리이거나 칸이 차 있거나 격자 밖이면 아무것도 바뀌지 않는다.
 func force_move(u: BattleUnit, to: Vector2i) -> bool:
-	if not u.alive or to == u.cell or not battle.in_grid(u.side, to) or _blocked(u, to):
+	if not can_force_move(u, to):
 		return false
 	var steps: int = absi(to.x - u.cell.x) + absi(to.y - u.cell.y)
 	u.cell = to
 	battle.events.emit(BattleEvent.make(BattleTypes.Event.UNIT_MOVED, u, null, steps))
 	return true
+
+
+## 카드 효과로 u 를 to 로 옮길 수 있는지 (살아 있고, 격자 안의 빈 칸)
+func can_force_move(u: BattleUnit, to: Vector2i) -> bool:
+	return u.alive and to != u.cell and battle.in_grid(u.side, to) and not _blocked(u, to)
 
 
 ## 덮치기로 갈 수 있는 칸들: 지금 칸(0칸) 포함, 가장 짧은 길이 max_steps 이하인 내 진영 칸.

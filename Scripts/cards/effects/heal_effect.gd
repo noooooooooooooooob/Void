@@ -43,19 +43,40 @@ func _base_preview(ctx: EffectContext) -> int:
 	return final_amount(who.get_stat(BattleTypes.Stat.ATTACK) * percent / 100.0 * mult)
 
 
-func apply(ctx: EffectContext) -> void:
-	var mult := scale_of(ctx, multiplier)
-	if mult <= 0.0:
+func add_numbers(ctx: EffectContext, out: CardNumbers) -> void:
+	if ctx == null:
+		var share := "%d%%" % roundi(max_hp_percent) if max_hp_percent > 0.0 else CardNumbers.share_text(percent, use_flat, flat, multiplier)
+		if share != "":
+			out.add(CardNumbers.Kind.HEAL, "+" + share)
 		return
-	var who := stat_unit(ctx)
-	if max_hp_percent <= 0.0 and not use_flat and who == null:
-		return
+	var amount := preview_amount(ctx)
+	if amount > 0:
+		out.add(CardNumbers.Kind.HEAL, "+%d" % amount)
+
+
+func forecast(ctx: EffectContext, out: BattleForecast) -> void:
 	for t in resolve_targets(ctx):
-		var base: float
-		if max_hp_percent > 0.0:
-			base = t.get_stat(BattleTypes.Stat.HP) * max_hp_percent / 100.0
-		elif use_flat:
-			base = flat
-		else:
-			base = who.get_stat(BattleTypes.Stat.ATTACK) * percent / 100.0
-		ctx.battle.heal(t, final_amount(base * mult), ctx.source)
+		out.heal(t, _amount_on(ctx, t))
+
+
+func apply(ctx: EffectContext) -> void:
+	for t in resolve_targets(ctx):
+		var amount := _amount_on(ctx, t)
+		if amount > 0:
+			ctx.battle.heal(t, amount, ctx.source)
+
+
+# t 에게 줄 회복량 (받는 유닛의 % 적용 전). 줄 것이 없으면 0
+func _amount_on(ctx: EffectContext, t: BattleUnit) -> int:
+	var mult := scale_of(ctx, multiplier)
+	var who := stat_unit(ctx)
+	if mult <= 0.0 or (max_hp_percent <= 0.0 and not use_flat and who == null):
+		return 0
+	var base: float
+	if max_hp_percent > 0.0:
+		base = t.get_stat(BattleTypes.Stat.HP) * max_hp_percent / 100.0
+	elif use_flat:
+		base = flat
+	else:
+		base = who.get_stat(BattleTypes.Stat.ATTACK) * percent / 100.0
+	return final_amount(base * mult)

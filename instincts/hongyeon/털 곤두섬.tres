@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="InstinctData" format=3 uid="uid://cj8fe4thn8xin"]
 
 [ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="1_lbxh4"]
+[ext_resource type="Texture2D" uid="uid://dgtrgl8nhanuq" path="res://Art/ui/ink/instincts/bristling.png" id="1_mrthk"]
 [ext_resource type="Resource" uid="uid://8ui1cfixkkj2" path="res://statuses/data/instinct_bristling.tres" id="2_mrthk"]
 
 [resource]
@@ -13,4 +14,5 @@ description_loc = Dictionary[String, String]({
 "ko": "공격을 받으면 ATK 30%로 반격"
 })
 build = "survival"
+art = ExtResource("1_mrthk")
 status = ExtResource("2_mrthk")

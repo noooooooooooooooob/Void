@@ -116,15 +116,16 @@ func test_battle_asks_first_and_can_retreat():
 	assert_true(m.can_walk())
 	assert_eq(_choices(m).size(), 0)
 
-func test_loot_is_picked_on_the_spot():
+# 짐도 저절로 줍지 않는다: 방 화면에서 눌러야 받는다 (2026-12-30)
+func test_loot_opens_its_room():
 	var target := _neighbor_as(K.LOOT)
 	StageRun.progress.nodes[target].gives_lamp = false
 	var m := _map()
+	ScreenTransition.busy = true   # 검사 도중에 화면이 바뀌지 않게
 	await m.walk_to(target)
-	assert_true(StageRun.progress.nodes[target].cleared)
-	assert_eq(StageRun.wallet.shards, StageRun.EXPLORE.loot_shards)
-	assert_eq(m.get_node("%ShardValue").text, str(StageRun.EXPLORE.loot_shards))
-	assert_true(m.can_walk())
+	ScreenTransition.busy = false
+	assert_eq(StageRun.progress.entering, StageRun.progress.nodes[target])
+	assert_eq(StageRun.wallet.shards, 0)
 
 # 서쪽 결정의 수호자를 이기고 돌아온 상태
 func _at_beaten_crystal() -> StageNode:

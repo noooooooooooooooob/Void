@@ -125,7 +125,7 @@ func skip() -> void:
 		ending = true
 		StageRun.story_part = ""
 		StageRun.report = ""
-		get_tree().change_scene_to_file.call_deferred("res://Scenes/ui/title_screen/title_screen.tscn")
+		ScreenTransition.go_file("res://Scenes/ui/title_screen/title_screen.tscn")
 
 
 func _guide() -> void:

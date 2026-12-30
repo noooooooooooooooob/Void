@@ -39,7 +39,7 @@ func _open(data: BattleData, weather: WeatherData) -> BattleScreen:
 	add_child_autofree(s)
 	return s
 
-func _icon(s: BattleScreen) -> WeatherIcon:
+func _icon(s: BattleScreen) -> FieldIcon:
 	return s.get_node("%WeatherIcon")
 
 func _rain(s: BattleScreen) -> float:

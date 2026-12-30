@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="4_3epm0"]
 [ext_resource type="Script" uid="uid://c4r04cjsj5rfw" path="res://Scripts/cards/values/consumed_value.gd" id="5_hcnbd"]
 [ext_resource type="Script" uid="uid://bubrtaft5lcun" path="res://Scripts/cards/effects/damage_effect.gd" id="6_6okjn"]
+[ext_resource type="Script" uid="uid://kisxlddil2ft" path="res://Scripts/cards/card_pose.gd" id="7_hcnbd"]
 
 [sub_resource type="Resource" id="Resource_3epm0"]
 script = ExtResource("3_3epm0")
@@ -21,6 +22,11 @@ use_flat = true
 flat = 1
 multiplier = SubResource("Resource_6okjn")
 can_crit = false
+
+[sub_resource type="Resource" id="Resource_mm8ix"]
+script = ExtResource("7_hcnbd")
+animation = &"punch"
+top = 3
 
 [sub_resource type="Resource" id="Resource_g16yi"]
 script = ExtResource("3_3epm0")
@@ -37,6 +43,11 @@ flat = 1
 multiplier = SubResource("Resource_q8mec")
 can_crit = false
 
+[sub_resource type="Resource" id="Resource_02syt"]
+script = ExtResource("7_hcnbd")
+animation = &"punch"
+top = 3
+
 [sub_resource type="Resource" id="Resource_hcnbd"]
 script = ExtResource("4_3epm0")
 name_loc = Dictionary[String, String]({
@@ -49,6 +60,7 @@ attack_type = "ranged"
 keywords = PackedStringArray()
 costs = Array[ExtResource("2_hd6dg")]([SubResource("Resource_g16yi")])
 effects = Array[ExtResource("3_lj44a")]([SubResource("Resource_1lavs")])
+pose = SubResource("Resource_02syt")
 
 [resource]
 script = ExtResource("4_3epm0")
@@ -66,3 +78,4 @@ upgrades = Array[ExtResource("4_3epm0")]([SubResource("Resource_hcnbd")])
 costs = Array[ExtResource("2_hd6dg")]([SubResource("Resource_3epm0")])
 effects = Array[ExtResource("3_lj44a")]([SubResource("Resource_avuxa")])
 animation = &"punch"
+pose = SubResource("Resource_mm8ix")
