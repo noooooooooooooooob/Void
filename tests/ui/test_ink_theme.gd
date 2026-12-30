@@ -4,7 +4,7 @@ extends GutTest
 const THEME := preload("res://Scenes/ui/ink_theme.tres")
 const SIZES := [24, 30, 36, 45, 48, 54, 78, 102, 198]
 const LABELS := ["Small", "PlateTitle", "Strong", "Title45", "Title54", "Title78", "Title102", "Title198",
-	"PaperSmall", "PaperText", "PaperStrong", "PaperTitle45", "PaperTitle54", "PaperTitle78", "Number", "PaperNumber"]
+	"PaperSmall", "PaperText", "PaperStrong", "PaperTitle45", "PaperTitle54", "PaperTitle78", "Number", "PaperNumber", "WaxLabel"]
 const BUTTONS := ["LampButton", "SmallButton", "QuietButton", "SegButton", "TagButton", "TagLampButton", "TagNearButton", "ClearButton"]
 const BARS := ["AllyHpBar", "EnemyHpBar", "StaminaBar"]
 
@@ -109,8 +109,8 @@ func test_tag_heights_are_whole_dots():
 		assert_eq(b.get_combined_minimum_size().y, q[1], q[0])
 
 
-## 보드의 이름판과 새 의뢰 수 딱지는 PanelContainer 의 변형
+## 보드의 이름판, 새 의뢰 수 딱지, 사진의 흰 테두리는 PanelContainer 의 변형
 func test_board_parts():
-	for v in ["BoardPlate", "Badge"]:
+	for v in ["BoardPlate", "Badge", "PhotoPaper", "PhotoPaperSmall"]:
 		assert_eq(THEME.get_type_variation_base(v), &"PanelContainer", v)
 		assert_true(THEME.has_stylebox("panel", v), v)

@@ -33,18 +33,24 @@ var ink_motion := true
 
 
 func _ready() -> void:
-	# 넘침 확인 모드: 데이터 글(Loc)은 긴 가짜 글로, 화면 글자(번역 키)는 엔진 의사 번역으로 늘린다
 	if has_pseudo_arg(OS.get_cmdline_user_args()):
-		Loc.pseudo = true
-		ProjectSettings.set_setting("internationalization/pseudolocalization/expansion_ratio", PSEUDO_EXPANSION)
-		TranslationServer.pseudolocalization_enabled = true
-		TranslationServer.reload_pseudolocalization()
+		use_long_text()
 	if load_settings():
 		apply()
 	# 언어는 창 적용(에디터·헤드리스 건너뜀)과 무관하게 항상 적용.
 	# 저장된 값이 없으면 OS 언어 대신 프로젝트 기본(ko) — 대사 표·이름표가 한 언어로 맞게 (기획)
 	TranslationServer.set_locale(locale if locale != "" else DEFAULT_LOCALE)
 	_apply_ink_motion()
+
+
+## 넘침 확인 모드: 데이터 글(Loc)은 긴 가짜 글로, 화면 글자(번역 키)는 엔진 의사 번역으로 늘린다.
+## 글자를 악센트 붙은 글자로 바꾸는 것은 끈다. 자리표시자 {name} 과 BBCode 까지 바뀌어 화면이 깨지기 때문
+static func use_long_text() -> void:
+	Loc.pseudo = true
+	ProjectSettings.set_setting("internationalization/pseudolocalization/expansion_ratio", PSEUDO_EXPANSION)
+	ProjectSettings.set_setting("internationalization/pseudolocalization/replace_with_accents", false)
+	TranslationServer.pseudolocalization_enabled = true
+	TranslationServer.reload_pseudolocalization()
 
 
 ## 실행 인자 목록에 넘침 확인 모드 인자(`--loc-pseudo`)가 있으면 true

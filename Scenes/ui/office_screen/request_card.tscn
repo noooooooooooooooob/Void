@@ -1,203 +1,210 @@
 [gd_scene format=3 uid="uid://cxbnxgeg67nrt"]
 
 [ext_resource type="Script" uid="uid://bh2jwbrlxv0dq" path="res://Scripts/ui/request_card.gd" id="1_s5s7m"]
-[ext_resource type="Texture2D" uid="uid://bp2kduj5uqrm2" path="res://Art/ui/requests/card_plate_selected.svg" id="2_bpddc"]
-[ext_resource type="Texture2D" uid="uid://sj057f41ryue" path="res://Art/ui/requests/card_plate.svg" id="2_vfpio"]
-[ext_resource type="Texture2D" uid="uid://css5v3nwsvu20" path="res://Art/ui/requests/card_plate_locked.svg" id="3_yp01l"]
-[ext_resource type="Texture2D" uid="uid://ccomcawpqkm7m" path="res://Art/ui/requests/chip_urgent.svg" id="4_fe1ex"]
-[ext_resource type="Texture2D" uid="uid://517tfvpxr8dj" path="res://Art/ui/requests/diff_on.svg" id="5_e5nip"]
+[ext_resource type="Texture2D" uid="uid://bdhpa4mv0om0q" path="res://Art/ui/ink/paper/note_a.png" id="2_0yt4o"]
+[ext_resource type="Texture2D" uid="uid://de4polffasw71" path="res://Art/ui/ink/paper/note_locked_a.png" id="3_bo5uv"]
+[ext_resource type="Texture2D" uid="uid://c7hsmipncltsc" path="res://Art/ui/ink/board/pin_brass.png" id="4_t154j"]
+[ext_resource type="Material" uid="uid://c17ohph55wv74" path="res://Scenes/ui/paper_hover.tres" id="5_g5ilt"]
+[ext_resource type="Material" uid="uid://cahwjktcb77bu" path="res://Scenes/ui/paper_selected.tres" id="6_df342"]
+[ext_resource type="PackedScene" uid="uid://dxvmtxo4153rl" path="res://Scenes/ui/photo_print/photo_print.tscn" id="7_458j4"]
+[ext_resource type="Texture2D" uid="uid://3anxrb561jp7" path="res://Art/ui/ink/requests/mountain_shrine_note.png" id="8_p38o3"]
+[ext_resource type="Texture2D" uid="uid://dh8aj842q4ds" path="res://Art/ui/ink/marks/dots_off.png" id="9_af021"]
+[ext_resource type="Texture2D" uid="uid://bckqnosnnvtme" path="res://Art/ui/ink/marks/dots_on.png" id="10_pusne"]
+[ext_resource type="PackedScene" uid="uid://cp6txa671ext" path="res://Scenes/ui/stamp/stamp.tscn" id="11_7ufpa"]
+[ext_resource type="Texture2D" uid="uid://dxgtpudn5ktyh" path="res://Art/ui/ink/icons/lock.png" id="12_0b158"]
 
-[node name="RequestCard" type="Control" unique_id=152446221]
-custom_minimum_size = Vector2(520, 146)
-layout_mode = 3
-anchors_preset = 0
-offset_right = 520.0
-offset_bottom = 146.0
+[node name="RequestCard" type="Button" unique_id=896382166]
+texture_filter = 1
+offset_right = 324.0
+offset_bottom = 285.0
+focus_mode = 0
+theme_type_variation = &"ClearButton"
 script = ExtResource("1_s5s7m")
+paper = ExtResource("2_0yt4o")
+locked_paper = ExtResource("3_bo5uv")
+pin = ExtResource("4_t154j")
+hover_edge = ExtResource("5_g5ilt")
+selected_edge = ExtResource("6_df342")
+done_tint = Color(0.923, 0.895, 0.838, 1)
 
-[node name="Plate" type="TextureRect" parent="." unique_id=1963019419]
+[node name="Body" type="Control" parent="." unique_id=2018399669]
 unique_name_in_owner = true
-layout_mode = 0
-offset_right = 521.0
-offset_bottom = 147.0
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
 mouse_filter = 2
-texture = ExtResource("2_vfpio")
 
-[node name="PlateSelected" type="TextureRect" parent="." unique_id=856905577]
+[node name="Paper" type="TextureRect" parent="Body" unique_id=914208728]
 unique_name_in_owner = true
-visible = false
 layout_mode = 0
-offset_left = -19.0
-offset_top = -19.0
-offset_right = 539.0
-offset_bottom = 165.0
+offset_top = -6.0
+offset_right = 330.0
+offset_bottom = 300.0
 mouse_filter = 2
-texture = ExtResource("2_bpddc")
+texture = ExtResource("2_0yt4o")
+stretch_mode = 3
 
-[node name="PlateLocked" type="TextureRect" parent="." unique_id=1856776559]
+[node name="Open" type="Control" parent="Body" unique_id=133155591]
 unique_name_in_owner = true
-visible = false
-layout_mode = 0
-offset_right = 521.0
-offset_bottom = 93.0
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
 mouse_filter = 2
-texture = ExtResource("3_yp01l")
 
-[node name="Chip" type="NinePatchRect" parent="." unique_id=998683602]
+[node name="Photo" parent="Body/Open" unique_id=1975938268 instance=ExtResource("7_458j4")]
 unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
 layout_mode = 0
-offset_left = 20.0
+offset_left = 12.0
 offset_top = 18.0
-offset_right = 64.0
-offset_bottom = 43.0
-texture = ExtResource("4_fe1ex")
-patch_margin_left = 6
-patch_margin_top = 6
-patch_margin_right = 6
-patch_margin_bottom = 6
+offset_right = 312.0
+offset_bottom = 138.0
+mouse_filter = 2
+theme_type_variation = &"PhotoPaperSmall"
+picture = ExtResource("8_p38o3")
 
-[node name="ChipLabel" type="Label" parent="Chip" unique_id=1002052169]
+[node name="Title" type="Label" parent="Body/Open" unique_id=1963924548]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+self_modulate = Color(0.13725491, 0.101960786, 0.07058824, 1)
+layout_mode = 0
+offset_left = 24.0
+offset_top = 150.0
+offset_right = 300.0
+offset_bottom = 222.0
+theme_type_variation = &"PaperText"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/line_spacing = 3
+text = "산 신사의
+끊긴 종소리"
+autowrap_mode = 3
+text_overrun_behavior = 3
+max_lines_visible = 2
+language = "ko@lw=phrase"
+
+[node name="Difficulty" type="TextureProgressBar" parent="Body/Open" unique_id=445835969]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 10.0
+offset_left = 24.0
+offset_top = 240.0
+offset_right = 99.0
+offset_bottom = 261.0
+mouse_filter = 2
+max_value = 3.0
+value = 2.0
+texture_under = ExtResource("9_af021")
+texture_progress = ExtResource("10_pusne")
+
+[node name="Money" type="Label" parent="Body/Open" unique_id=1851359306]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 0
+offset_left = 105.0
+offset_top = 240.0
+offset_right = 300.0
+offset_bottom = 267.0
+theme_type_variation = &"PaperSmall"
+text = "자금 320"
+horizontal_alignment = 2
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Urgent" type="Label" parent="Body/Open" unique_id=212263081]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 12.0
+offset_top = 30.0
+offset_right = 12.0
+offset_bottom = 30.0
+theme_type_variation = &"WaxLabel"
+text = "UI_STAMP_URGENT"
+
+[node name="AcceptedStamp" parent="Body/Open" unique_id=1658265584 instance=ExtResource("11_7ufpa")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 318.0
+offset_top = 216.0
+offset_right = 318.0
+offset_bottom = 216.0
+grow_horizontal = 0
+
+[node name="DoneStamp" parent="Body/Open" unique_id=1360965726 instance=ExtResource("11_7ufpa")]
+unique_name_in_owner = true
+visible = false
+self_modulate = Color(0.18431373, 0.36078432, 0.33333334, 1)
+layout_mode = 0
+offset_left = 312.0
+offset_top = 213.0
+offset_right = 312.0
+offset_bottom = 213.0
+grow_horizontal = 0
+word = "UI_STAMP_DONE"
+
+[node name="Locked" type="VBoxContainer" parent="Body" unique_id=194126567]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 102.0
+offset_right = -24.0
+offset_bottom = 270.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 2
+
+[node name="Lock" type="TextureRect" parent="Body/Locked" unique_id=802291415]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("12_0b158")
+
+[node name="GapTitle" type="Control" parent="Body/Locked" unique_id=1263935717]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="LockedTitle" type="Label" parent="Body/Locked" unique_id=526274449]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+custom_minimum_size = Vector2(276, 0)
+layout_mode = 2
+theme_override_constants/line_spacing = 3
+text = "푸른 궁전의
+소문"
+horizontal_alignment = 1
+autowrap_mode = 3
+text_overrun_behavior = 3
+max_lines_visible = 2
+language = "ko@lw=phrase"
+
+[node name="GapHint" type="Control" parent="Body/Locked" unique_id=1087545415]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="LockedHint" type="Label" parent="Body/Locked" unique_id=1291098571]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+custom_minimum_size = Vector2(276, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6039216, 0.627451, 0.67058825, 1)
+theme_override_constants/line_spacing = 0
+text = "3장 완료 후 해금"
+horizontal_alignment = 1
+autowrap_mode = 3
+text_overrun_behavior = 3
+max_lines_visible = 2
+language = "ko@lw=phrase"
+
+[node name="Pin" type="TextureRect" parent="Body" unique_id=1556303333]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 153.0
 offset_top = 3.0
-offset_right = 10.0
-offset_bottom = 3.0
-theme_override_colors/font_color = Color(0.13725491, 0.101960786, 0.07058824, 1)
-theme_override_font_sizes/font_size = 12
-text = "UI_REQ_KIND_URGENT"
-
-[node name="Code" type="Label" parent="." unique_id=1547066606]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 360.0
-offset_top = 22.0
-offset_right = 500.0
-offset_bottom = 45.0
-theme_type_variation = &"MonoLabel"
-text = "REQ-0312"
-horizontal_alignment = 2
-
-[node name="Title" type="Label" parent="." unique_id=1720263513]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 20.0
-offset_top = 50.0
-offset_right = 20.0
-offset_bottom = 50.0
-theme_type_variation = &"TitleKo"
-theme_override_font_sizes/font_size = 22
-text = "Request title"
-
-[node name="Client" type="Label" parent="." unique_id=833352642]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 20.0
-offset_top = 86.0
-offset_right = 20.0
-offset_bottom = 86.0
-theme_type_variation = &"StatusText"
-text = "Client · Name"
-
-[node name="Reward" type="Label" parent="." unique_id=1454833438]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 20.0
-offset_top = 112.0
-offset_right = 20.0
-offset_bottom = 112.0
-theme_override_colors/font_color = Color(0.13725491, 0.101960786, 0.07058824, 0.8509804)
-theme_override_font_sizes/font_size = 13
-text = "Reward"
-
-[node name="Difficulty" type="HBoxContainer" parent="." unique_id=1648463136]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 446.0
-offset_top = 114.0
-offset_right = 497.0
-offset_bottom = 125.0
+offset_right = 177.0
+offset_bottom = 27.0
 mouse_filter = 2
-theme_override_constants/separation = 9
-
-[node name="Diff1" type="TextureRect" parent="Difficulty" unique_id=297767147]
-custom_minimum_size = Vector2(11, 11)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("5_e5nip")
-stretch_mode = 5
-
-[node name="Diff2" type="TextureRect" parent="Difficulty" unique_id=378688854]
-custom_minimum_size = Vector2(11, 11)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("5_e5nip")
-stretch_mode = 5
-
-[node name="Diff3" type="TextureRect" parent="Difficulty" unique_id=2079555480]
-custom_minimum_size = Vector2(11, 11)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("5_e5nip")
-stretch_mode = 5
-
-[node name="LockedTitle" type="Label" parent="." unique_id=411192478]
-unique_name_in_owner = true
-visible = false
-layout_mode = 0
-offset_left = 20.0
-offset_top = 20.0
-offset_right = 20.0
-offset_bottom = 20.0
-theme_type_variation = &"TitleKo"
-theme_override_colors/font_color = Color(0.36862746, 0.2627451, 0.14901961, 1)
-theme_override_font_sizes/font_size = 20
-text = "Locked request"
-
-[node name="LockedHint" type="Label" parent="." unique_id=901784451]
-unique_name_in_owner = true
-visible = false
-layout_mode = 0
-offset_left = 20.0
-offset_top = 56.0
-offset_right = 20.0
-offset_bottom = 56.0
-theme_type_variation = &"MonoLabel"
-theme_override_font_sizes/font_size = 12
-text = "Unlocks later"
-
-[node name="LockedLabel" type="Label" parent="." unique_id=894100300]
-unique_name_in_owner = true
-visible = false
-layout_mode = 0
-offset_left = 380.0
-offset_top = 34.0
-offset_right = 500.0
-offset_bottom = 57.0
-theme_type_variation = &"MonoLabel"
-theme_override_font_sizes/font_size = 12
-text = "L O C K E D"
-horizontal_alignment = 2
-
-[node name="AcceptedBar" type="ColorRect" parent="." unique_id=339326265]
-unique_name_in_owner = true
-visible = false
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 146.0
-mouse_filter = 2
-color = Color(0.18431373, 0.36078432, 0.33333334, 1)
-
-[node name="AcceptedTag" type="Label" parent="." unique_id=996590158]
-unique_name_in_owner = true
-visible = false
-layout_mode = 0
-offset_left = 220.0
-offset_top = 20.0
-offset_right = 350.0
-offset_bottom = 44.0
-theme_type_variation = &"MonoLabel"
-theme_override_colors/font_color = Color(0.18431373, 0.36078432, 0.33333334, 1)
-theme_override_font_sizes/font_size = 14
-text = "UI_REQ_ACCEPTED_TAG"
-horizontal_alignment = 2
+texture = ExtResource("4_t154j")

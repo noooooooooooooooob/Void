@@ -403,6 +403,26 @@ func test_finishing_request_removes_it_from_accepted():
 	r.finish_run()
 	assert_false(r.is_accepted(req))
 
+# 끝낸 의뢰는 게시판의 "끝냄" 도장과 지도의 정화한 곳이 된다 (2026-12-30). 실패하거나 도망치면 아니다
+func test_finished_request_is_remembered():
+	var r := _run_node()
+	var req := RequestData.new()
+	req.code = "REQ-1"
+	r.start_request(req, 3)
+	r.fail_run()
+	assert_false(r.has_finished(req))
+	r.start_request(req, 3)
+	r.leave_run()
+	assert_false(r.has_finished(req))
+	r.start_request(req, 3)
+	r.finish_run()
+	assert_true(r.has_finished(req))
+	r.start_request(req, 4)
+	r.finish_run()
+	assert_eq(Array(r.finished_codes), ["REQ-1"], "두 번 끝내도 한 번만 적는다")
+	assert_false(r.has_finished(null))
+
+
 func test_failing_request_keeps_it_accepted():
 	var r := _run_node()
 	var req := RequestData.new()

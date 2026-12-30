@@ -4,10 +4,12 @@
 [ext_resource type="Script" uid="uid://bqyw7ng7acpwr" path="res://Scripts/requests/request_data.gd" id="2_iht7g"]
 [ext_resource type="Resource" uid="uid://bpdj27de1nmyv" path="res://battles/requests/dream_cathedral.tres" id="2_wcar1"]
 [ext_resource type="Resource" uid="uid://drgn3c2j4emef" path="res://battles/requests/dream_cathedral_boss.tres" id="3_rp8r0"]
+[ext_resource type="Texture2D" uid="uid://b1n3potcauk4r" path="res://Art/ui/ink/requests/blue_palace_note.png" id="4_dyi8y"]
 [ext_resource type="Script" uid="uid://bdkb4lvbm8n5j" path="res://Scripts/battle/battle_slot.gd" id="4_edbc3"]
 [ext_resource type="Resource" uid="uid://b1mvfbsokntdu" path="res://entities/units/bram_welburn/bram_welburn.tres" id="5_8phyh"]
 [ext_resource type="Resource" uid="uid://bwlfpjsus5qu" path="res://entities/units/serian/serian.tres" id="6_vyyq7"]
 [ext_resource type="Script" uid="uid://ca2p2p884mb7r" path="res://Scripts/battle/weather_data.gd" id="8_r5xek"]
+[ext_resource type="Texture2D" uid="uid://d3x8rl1004p8h" path="res://Art/ui/ink/requests/blue_palace.png" id="8_vagqt"]
 [ext_resource type="Resource" uid="uid://cj2thgak2j4tk" path="res://weather/clear.tres" id="9_opc7y"]
 [ext_resource type="Resource" uid="uid://bes0t8u78lr2u" path="res://weather/fog.tres" id="10_dyi8y"]
 
@@ -33,6 +35,8 @@ client_loc = Dictionary[String, String]({
 "en": "Palace Chamberlain",
 "ko": "궁전 시종장"
 })
+photo = ExtResource("8_vagqt")
+note_photo = ExtResource("4_dyi8y")
 rank_loc = Dictionary[String, String]({
 "ko": "3급 이상"
 })

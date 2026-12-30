@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://b01588mwrc77p"]
+
+[ext_resource type="Texture2D" uid="uid://2r6186mmgtkl" path="res://Art/ui/ink/marks/check_box.png" id="1_kq3d5"]
+[ext_resource type="Texture2D" uid="uid://djbbfuc2hebu1" path="res://Art/ui/ink/icons/check.png" id="2_4603q"]
+
+[node name="GoalRow" type="HBoxContainer" unique_id=1696702479]
+texture_filter = 1
+custom_minimum_size = Vector2(312, 0)
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Box" type="TextureRect" parent="." unique_id=81829968]
+custom_minimum_size = Vector2(24, 33)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+texture = ExtResource("1_kq3d5")
+stretch_mode = 2
+
+[node name="Check" type="TextureRect" parent="Box" unique_id=52039309]
+visible = false
+self_modulate = Color(0.15686275, 0.33333334, 0.30588236, 1)
+layout_mode = 0
+offset_left = 3.0
+offset_right = 30.0
+offset_bottom = 18.0
+mouse_filter = 2
+texture = ExtResource("2_4603q")
+
+[node name="Text" type="Label" parent="." unique_id=1889281832]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_type_variation = &"PaperText"
+text = "돌계단 오르기"
+autowrap_mode = 3
+language = "ko@lw=phrase"

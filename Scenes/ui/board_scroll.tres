@@ -1,0 +1,83 @@
+[gd_resource type="Theme" format=3 uid="uid://bk0v5cbwddjbr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jm1lq"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.90588236, 0.84313726, 0.6901961, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7h85f"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(1, 0.9529412, 0.8156863, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wiruj"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(1, 0.7254902, 0.23529412, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ectqn"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0, 0, 0, 0.675)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ufdsv"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0, 0, 0, 0.675)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_acmnr"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.90588236, 0.84313726, 0.6901961, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wwi57"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(1, 0.9529412, 0.8156863, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lqsm0"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(1, 0.7254902, 0.23529412, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_invel"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0, 0, 0, 0.675)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4xlqn"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0, 0, 0, 0.675)
+
+[resource]
+HScrollBar/styles/grabber = SubResource("StyleBoxFlat_jm1lq")
+HScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_7h85f")
+HScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_wiruj")
+HScrollBar/styles/scroll = SubResource("StyleBoxFlat_ectqn")
+HScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_ufdsv")
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_acmnr")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_wwi57")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_lqsm0")
+VScrollBar/styles/scroll = SubResource("StyleBoxFlat_invel")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_4xlqn")

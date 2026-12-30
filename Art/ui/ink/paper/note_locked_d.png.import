@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://tlssa5ci1kqp"
-path="res://.godot/imported/note_done_b.png-68c2b38c2c4e074b60b75fc763b36a94.ctex"
+uid="uid://c4h3wu4pfwsgu"
+path="res://.godot/imported/note_locked_d.png-4329efbe7a8447d0c2144618f8faff98.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/ui/ink/paper/note_done_b.png"
-dest_files=["res://.godot/imported/note_done_b.png-68c2b38c2c4e074b60b75fc763b36a94.ctex"]
+source_file="res://Art/ui/ink/paper/note_locked_d.png"
+dest_files=["res://.godot/imported/note_locked_d.png-4329efbe7a8447d0c2144618f8faff98.ctex"]
 
 [params]
 

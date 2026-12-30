@@ -170,7 +170,7 @@ func test_requests_board_sits_in_first_board():
 	var o := _office()
 	var board := o.get_node("%RequestsBoard")
 	assert_true(board is RequestsBoard)
-	assert_true(_panels(o)[0].is_ancestor_of(board), "의뢰 게시판 보드 안")
+	assert_same(_panels(o)[0], board, "첫째 보드가 의뢰 게시판")
 	assert_false(_panels(o)[0].show_placeholder, "의뢰 게시판은 '준비 중' 쪽지를 뗀다")
 	assert_true(o.get_node("%VoidMapView") is VoidMap)
 	assert_true(_panels(o)[1].is_ancestor_of(o.get_node("%VoidMapView")), "공허 지도 보드 안")

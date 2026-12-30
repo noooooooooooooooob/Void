@@ -120,6 +120,17 @@ func test_has_pseudo_arg():
 	assert_false(g.has_pseudo_arg(PackedStringArray()))
 
 
+# 긴 글 시험: 글을 늘리되 자리표시자와 BBCode 는 그대로 두어야 화면이 제대로 채워진다
+func test_long_text_mode_keeps_placeholders():
+	var g: Node = _settings()
+	g.use_long_text()
+	var text := str(TranslationServer.pseudolocalize("{name} %d [b]글[/b]"))
+	Loc.pseudo = false
+	TranslationServer.pseudolocalization_enabled = false
+	assert_string_contains(text, "{name} %d [b]글[/b]")
+	assert_gt(text.length(), "{name} %d [b]글[/b]".length())
+
+
 func test_ink_motion_saved_and_loaded():
 	var g := _settings()
 	assert_true(g.ink_motion, "기본 = 켜짐")

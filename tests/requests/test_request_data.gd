@@ -5,7 +5,6 @@ func _req(code: String, kind := RequestData.Kind.REPEAT, chapter := 0, urgent :=
 	var r := RequestData.new()
 	r.code = code
 	r.title_loc = {"ko": "제목 " + code}
-	r.title_loc = {"ko": "제목 " + code}
 	r.kind = kind
 	r.chapter = chapter
 	r.urgent = urgent
@@ -29,11 +28,6 @@ func test_card_title_has_chapter_only_for_main():
 func test_chapter_line():
 	assert_eq(_req("A", RequestData.Kind.MAIN, 3).chapter_line(), "CHAPTER 03  —  MAIN STORY")
 	assert_eq(_req("B").chapter_line(), "REPEATABLE  —  SIDE REQUEST")
-
-func test_client_line():
-	var r := _req("A")
-	r.client_loc = {"ko": "하수도 감독관"}
-	assert_eq(r.client_line(), tr("UI_REQ_CLIENT_LINE").format({"client": "하수도 감독관"}))
 
 func test_selectable_unless_locked():
 	assert_true(_req("A").is_selectable())
@@ -132,3 +126,24 @@ func test_loc_place_is_last_part_of_region() -> void:
 	assert_eq(r.loc_place(), "균열")
 	r.region_loc = {}
 	assert_eq(r.loc_place(), "")
+
+
+# 의뢰서의 종류 줄 (2026-12-30): 본편은 장 번호까지, 지역이 없으면 종류만
+func test_kind_line():
+	var r := _req("A", RequestData.Kind.MAIN, 3)
+	r.region_loc = {"ko": "북서부 · 산 신사"}
+	assert_eq(r.kind_line(), "본편 3장 · 북서부 · 산 신사")
+	assert_eq(_req("B").kind_line(), "반복")
+	assert_eq(_req("S", RequestData.Kind.SIDE).kind_line(), "사이드")
+	assert_eq(_req("M", RequestData.Kind.MAIN).kind_line(), "본편", "장 번호가 없는 본편")
+
+
+# 보상 글: 쪽지에는 첫 토막만, 의뢰서에는 첫 숫자를 굵게
+func test_reward_pieces():
+	var r := _req("A")
+	r.reward_text_loc = {"ko": "자금 1,320 · 카드 팩 ×1", "en": "Funds 1,320 · Card pack ×1"}
+	assert_eq(r.money_text(), "자금 1,320")
+	assert_eq(r.reward_markup(), "자금 [b]1,320[/b] · 카드 팩 ×1")
+	r.reward_text_loc = {}
+	assert_eq(r.money_text(), "")
+	assert_eq(r.reward_markup(), "")

@@ -4,11 +4,13 @@
 [ext_resource type="Script" uid="uid://bqyw7ng7acpwr" path="res://Scripts/requests/request_data.gd" id="2_fhjrf"]
 [ext_resource type="Resource" uid="uid://b60mo5xiac4bd" path="res://battles/requests/amethyst_mine.tres" id="2_g5bw0"]
 [ext_resource type="Resource" uid="uid://v3wbfbgmwpxg" path="res://battles/requests/amethyst_mine_boss.tres" id="3_57mnm"]
+[ext_resource type="Texture2D" uid="uid://fpexjwcln7ei" path="res://Art/ui/ink/requests/mines_note.png" id="4_5xex8"]
 [ext_resource type="Script" uid="uid://bdkb4lvbm8n5j" path="res://Scripts/battle/battle_slot.gd" id="4_c4lsv"]
 [ext_resource type="Resource" uid="uid://cshnt6vc5c0k3" path="res://entities/units/kasper_holt/kasper_holt.tres" id="5_7va18"]
 [ext_resource type="Resource" uid="uid://bwufsyync5wwf" path="res://entities/units/protagonist/protagonist.tres" id="6_x3jfk"]
 [ext_resource type="Resource" uid="uid://ciwheyan4najq" path="res://entities/units/ines_halver/ines_halver.tres" id="7_xo3wt"]
 [ext_resource type="Resource" uid="uid://cw0q6wcvie4d1" path="res://entities/units/wes_brandt/wes_brandt.tres" id="8_kb3vu"]
+[ext_resource type="Texture2D" uid="uid://bc6nk2k8u3jg2" path="res://Art/ui/ink/requests/mines.png" id="10_oycby"]
 [ext_resource type="Script" uid="uid://ca2p2p884mb7r" path="res://Scripts/battle/weather_data.gd" id="10_xo3wt"]
 [ext_resource type="Resource" uid="uid://cj2thgak2j4tk" path="res://weather/clear.tres" id="11_kb3vu"]
 [ext_resource type="Resource" uid="uid://bes0t8u78lr2u" path="res://weather/fog.tres" id="12_5xex8"]
@@ -46,6 +48,8 @@ client_loc = Dictionary[String, String]({
 quote_loc = Dictionary[String, String]({
 "ko": "“지난번 정화 뒤로도 갱도 깊은 데서 검은 안개가 새어 나옵니다. 남은 걸 마저 처리해 주셨으면 합니다.”"
 })
+photo = ExtResource("10_oycby")
+note_photo = ExtResource("4_5xex8")
 rank_loc = Dictionary[String, String]({
 "ko": "4급 이상"
 })

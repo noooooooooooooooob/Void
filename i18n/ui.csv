@@ -40,31 +40,34 @@ UI_STORY_03,일지 이야기 제목 (튜토리얼 씬 3),기차,The Train
 UI_REQ_KIND_MAIN,의뢰 종류 (탭·칩),본편,Main
 UI_REQ_KIND_SIDE,의뢰 종류 (탭·칩),사이드,Side
 UI_REQ_KIND_REPEAT,의뢰 종류 (탭·칩),반복,Repeat
-UI_REQ_KIND_URGENT,긴급 칩·도장,긴급,Urgent
 UI_REQ_CARD_TITLE,"본편 카드 제목 ({chapter}장 번호, {title} 제목)",{chapter}장 · {title},Ch. {chapter} · {title}
-UI_REQ_CLIENT_LINE,카드 의뢰인 줄 ({client}),의뢰인 · {client},Client · {client}
-UI_REQ_ACCEPTED_TAG,수락한 카드 꼬리표,✓ 수락함,✓ Accepted
-UI_BOARD_FILTER_ALL,종류 탭 전체 (%d = 의뢰 수),전체 %d,All %d
-UI_BOARD_SHOW_ALL,수락 보기 (%d = 수),모두 %d,All %d
-UI_BOARD_SHOW_ACCEPTED,수락 보기 (%d = 수),수락함 %d,Accepted %d
-UI_BOARD_SHOW_OPEN,수락 보기 (%d = 수),미수락 %d,Unaccepted %d
-UI_BOARD_SORT,정렬 버튼 ({sort} = 정렬 이름),정렬: {sort}  ▾,Sort: {sort}  ▾
-UI_BOARD_SORT_TIP,정렬 버튼 툴팁,누를 때마다 다음 정렬 (기본 → 난이도 → 번호 → 제목),Click to cycle the sort (Default → Difficulty → Number → Title)
+UI_REQ_KIND_CHAPTER,의뢰서 종류 줄의 본편 ({chapter} = 장 번호),본편 {chapter}장,Main Ch. {chapter}
+UI_BOARD_FILTER_ALL,종류 탭 이름,전체,All
+UI_BOARD_SHOW_ALL,수락 보기 이름,모두,All
+UI_BOARD_SHOW_ACCEPTED,수락 보기 이름,수락함,Accepted
+UI_BOARD_SHOW_OPEN,수락 보기 이름,미수락,Not accepted
+UI_BOARD_SORT,정렬 꼬리표 ({sort} = 지금 정렬),정렬: {sort},Sort: {sort}
+UI_BOARD_SORT_TIP,정렬 꼬리표 툴팁,누를 때마다 다음 정렬 (기본 → 난이도 → 번호 → 제목),Click to cycle (Default → Difficulty → Number → Title)
 UI_BOARD_SORT_DEFAULT,정렬 이름,기본,Default
 UI_BOARD_SORT_DIFFICULTY,정렬 이름,난이도,Difficulty
 UI_BOARD_SORT_CODE,정렬 이름,번호,Number
 UI_BOARD_SORT_TITLE,정렬 이름,제목,Title
-UI_BOARD_PORTRAIT_HINT,초상 그림이 없을 때,의뢰인 초상,Client portrait
 UI_BOARD_RANK,자세히 보기 칸 이름 (공허 지도도 씀),권장 등급,Rank
 UI_BOARD_REGION,자세히 보기 칸 이름 (공허 지도도 씀),지역,Region
 UI_BOARD_ENEMIES,자세히 보기 칸 이름 (공허 지도도 씀),적 정보,Enemies
 UI_BOARD_WEATHER,자세히 보기 칸 이름 (나올 수 있는 날씨),날씨,Weather
 UI_WEATHER_LINE,날씨 한 줄 ({name} = 날씨 이름 {effect} = 효과),{name}: {effect},{name}: {effect}
-UI_BOARD_OBJECTIVES,목표 머리,OBJECTIVES · 목표,OBJECTIVES
-UI_BOARD_REWARDS,보상 머리,REWARDS · 보상,REWARDS
 UI_BOARD_VIEW_MAP,지도에서 보기 버튼,지도에서 보기,View on Map
 UI_BOARD_ACCEPT,의뢰 수락 버튼,의뢰 수락,Accept Request
 UI_BOARD_UNACCEPT,수락한 의뢰의 버튼,수락 취소,Withdraw
+UI_BOARD_TAB,"종류 탭 글 ({name} = 종류, {count} = 장수)",{name} {count},{name} {count}
+UI_BOARD_SHOW,수락 보기 꼬리표 ({show} = 지금 보기),보기: {show},Show: {show}
+UI_BOARD_SHOW_TIP,수락 보기 꼬리표 툴팁,누를 때마다 다음 보기 (모두 → 수락함 → 미수락),Click to cycle (All → Accepted → Not accepted)
+UI_BOARD_DIFFICULTY,의뢰서 칸 이름,난이도,Difficulty
+UI_BOARD_REWARD,의뢰서 칸 이름,보상,Reward
+UI_BOARD_NO_WEATHER,나올 수 있는 날씨가 없는 의뢰,없음,None
+UI_BOARD_AGAIN,끝낸 의뢰를 다시 받는 버튼,다시 수락,Accept Again
+UI_BOARD_EMPTY,보드에 꽂힌 쪽지가 없을 때,꽂힌 의뢰가 없다,No requests pinned here
 UI_MAP_CAPTION,공허 지도 종이 자리 글,VOID MAP  —  DISTRICT 07   (지도 그림 자리),VOID MAP  —  DISTRICT 07   (map art goes here)
 UI_MAP_EMPTY,수락한 의뢰가 없을 때 (두 줄),수락한 의뢰가 없습니다\n의뢰 게시판에서 의뢰를 수락하세요,No accepted requests\nAccept one on the Requests board.
 UI_MAP_REWARD,공허 지도 정보 칸 이름,보상,Reward
@@ -356,3 +359,7 @@ stays behind"
 UI_RESULT_LOST_LINE,전투에서 졌을 때 큰 글자 밑의 한 줄 ({place} = 의뢰 장소),공허가 {place}을(를) 다시 덮었다. 챙긴 것은 모두 두고 나왔다,The void covers {place} again. Everything you gathered is left behind
 UI_RESULT_LOST_LINE_PLAIN,장소 이름이 없는 의뢰에서 졌을 때,공허가 다시 덮었다. 챙긴 것은 모두 두고 나왔다,The void closes in again. Everything you gathered is left behind
 UI_RESULT_TO_OFFICE,전투에서 진 뒤의 버튼,사무소로,To the Office
+UI_STAMP_ACCEPTED,쪽지의 작은 도장,수락함,TAKEN
+UI_STAMP_ACCEPT,의뢰서의 큰 도장,수락,TAKEN
+UI_STAMP_DONE,끝낸 의뢰의 도장,끝냄,DONE
+UI_STAMP_URGENT,급한 의뢰의 딱지와 둥근 도장,급함,RUSH

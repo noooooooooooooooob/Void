@@ -58,3 +58,31 @@ const STAMINA_TEXT := Color("b4b5b8")
 static func odd_dots(px: float) -> float:
 	var dots := ceili(px / DOT)
 	return (dots + 1 - dots % 2) * DOT
+
+
+## 먹 위에서 쓰는 밝은 색을 종이 위에서 읽히는 색으로: 색조는 그대로 두고 짙고 어둡게 (날씨·패시브 기호)
+static func on_paper(color: Color) -> Color:
+	var dark := Color.from_hsv(color.h, minf(color.s * 1.25, 1.0), color.v * 0.64)
+	while dark.srgb_to_linear().get_luminance() > 0.18:
+		dark = dark.darkened(0.06)
+	return dark
+
+
+## 종이에 적는 제목: 두 줄의 폭이 가장 고르게 되는 띄어쓰기에서 줄을 바꿔 넣는다.
+## 그렇게 나눠도 글 칸(자동 줄바꿈을 켠 Label 의 폭)보다 넓으면 글을 그대로 넣고 줄바꿈은 Label 에 맡긴다
+static func put_even(label: Label, text: String) -> void:
+	var room := INF
+	if label.autowrap_mode != TextServer.AUTOWRAP_OFF:
+		room = maxf(label.size.x, label.custom_minimum_size.x)
+	var font := label.get_theme_font("font")
+	var px := label.get_theme_font_size("font_size")
+	var width := func(part: String) -> float: return font.get_string_size(part, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	var best := text
+	for i in text.length():
+		if text[i] != " ":
+			continue
+		var widest := maxf(width.call(text.left(i)), width.call(text.substr(i + 1)))
+		if widest <= room:
+			room = widest
+			best = text.left(i) + "\n" + text.substr(i + 1)
+	label.text = best

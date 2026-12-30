@@ -41,9 +41,17 @@ var SCENES: Array[PackedScene] = [
 	preload("res://Scenes/ui/office_screen/office_screen.tscn"),
 	preload("res://Scenes/ui/office_screen/office_room.tscn"),
 	preload("res://Scenes/ui/office_screen/office_panel.tscn"),
+	preload("res://Scenes/ui/office_screen/requests_board.tscn"),
+	preload("res://Scenes/ui/office_screen/request_card.tscn"),
+	preload("res://Scenes/ui/office_screen/goal_row.tscn"),
+	preload("res://Scenes/ui/stamp/stamp.tscn"),
+	preload("res://Scenes/ui/stamp/stamp_big.tscn"),
+	preload("res://Scenes/ui/stamp/stamp_round.tscn"),
+	preload("res://Scenes/ui/photo_print/photo_print.tscn"),
+	preload("res://Scenes/ui/weather_row/weather_row.tscn"),
 ]
 ## 아직 옛 모습이라 나중 작업에서 바꿀 부분 (그 노드와 아래는 보지 않는다)
-const OLD_PARTS := ["Log", "RequestsBoard", "VoidMapView", "StoryList"]
+const OLD_PARTS := ["Log", "VoidMapView", "StoryList"]
 
 
 func test_text_and_pictures_are_drawn_pixel_by_pixel():

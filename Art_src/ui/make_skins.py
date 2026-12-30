@@ -163,6 +163,39 @@ def pointer():
     im.save(os.path.join(OUT, '..', 'marks', 'row_pointer.png'))
 
 
+def dots():
+    """종이 위 난이도 점 셋: 빈 점 / 켜진 점. TextureProgressBar 가 켜진 그림을 값만큼 왼쪽부터 덮는다"""
+    for name, on in (('dots_off', False), ('dots_on', True)):
+        im, d = canvas(25, 7, 0)
+        for x in (0, 9, 18):
+            c = '#8a2a1c' if on else '#b89b69'
+            box(d, x + 1, 0, 5, 7, c)
+            box(d, x, 1, 7, 5, c)
+            if on:
+                box(d, x + 2, 1, 2, 1, '#c65a48')
+            else:
+                box(d, x + 2, 1, 3, 5, '#dcc89a')
+                box(d, x + 1, 2, 5, 3, '#dcc89a')
+        im.save(os.path.join(OUT, '..', 'marks', name + '.png'))
+
+
+def check_box():
+    """종이 위 목표 줄 앞의 네모 칸"""
+    im, d = canvas(8, 8, 0)
+    box(d, 0, 0, 8, 8, '#54391d')
+    box(d, 1, 1, 6, 6, '#e8d8b0')
+    im.save(os.path.join(OUT, '..', 'marks', 'check_box.png'))
+
+
+def photo_paper():
+    """사진 둘레의 흰 인화지: 오른쪽과 아래에 그늘 1도트"""
+    im, d = canvas(5, 5, 0)
+    box(d, 0, 0, 5, 5, '#efe5cd')
+    box(d, 4, 0, 1, 5, '#bfa981')
+    box(d, 0, 4, 5, 1, '#a8906a')
+    im.save(os.path.join(OUT, 'print.png'))
+
+
 def cell(name, fill, edge):
     """음량 막대의 칸 하나: 12도트 + 사이 2도트. 테마가 옆으로 이어 붙인다"""
     im, d = canvas(14, 15, 0)
@@ -175,6 +208,9 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     pointer()
     intent()
+    dots()
+    check_box()
+    photo_paper()
     block('button', WHITE, EDGE)
     block('button_hover', WHITE, EDGE, hover=LAMP)
     block('button_pressed', WHITE, EDGE, hover=LAMP, down=True)

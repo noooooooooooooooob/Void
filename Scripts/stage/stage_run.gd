@@ -52,6 +52,9 @@ var current_request: RequestData = null
 ## 의뢰 게시판에서 수락해 둔 의뢰 번호들 (RequestData.code, 2026-12-03). 사무소에 있는 동안 유지되고
 ## 공허 지도에 핀으로 보인다. 그 의뢰를 성공하면 빠진다. 저장 기능이 생기기 전까지 게임을 끄면 사라진다
 var accepted_codes := PackedStringArray()
+## 성공으로 끝낸 의뢰의 번호. 게시판에 "끝냄" 도장이 찍히고 공허 지도에서 색이 돌아온다 (2026-12-30).
+## 저장이 생기기 전까지는 수락 목록처럼 게임을 켠 동안만 남는다
+var finished_codes := PackedStringArray()
 ## 첫 원정은 폐촌 전용 길을 쓰되 가방, 일행과 전투 보상은 기존 의뢰와 공유한다.
 var expedition: FirstFloor
 var story_part := ""
@@ -122,6 +125,11 @@ func start_request(request: RequestData, seed_value: int = 0) -> void:
 ## 이 의뢰를 수락해 두었는지
 func is_accepted(request: RequestData) -> bool:
 	return request != null and request.code in accepted_codes
+
+
+## 이 의뢰를 성공으로 끝낸 적이 있는지
+func has_finished(request: RequestData) -> bool:
+	return request != null and request.code in finished_codes
 
 
 ## 의뢰 수락 표시를 켜고 끈다 (잠긴 의뢰는 무시). 바뀌면 accepted_changed
@@ -330,7 +338,7 @@ func leave_run() -> void:
 	_go(OFFICE_SCENE)
 
 
-## 의뢰 성공 화면의 "처음으로": 의뢰를 끝내고 사무소로. 성공한 의뢰는 수락 목록에서 빠진다
+## 의뢰 성공 화면의 "처음으로": 의뢰를 끝내고 사무소로. 성공한 의뢰는 수락 목록에서 빠지고 끝낸 의뢰로 남는다
 func finish_run() -> void:
 	var continue_story := false
 	if expedition:
@@ -340,6 +348,8 @@ func finish_run() -> void:
 		var payout := 180 + expedition.seals(progress) * 30
 		office_pay += payout
 		report = tr("UI_HB_PAY") % payout
+	if current_request and not has_finished(current_request):
+		finished_codes.append(current_request.code)
 	set_accepted(current_request, false)
 	end_run()
 	if continue_story:

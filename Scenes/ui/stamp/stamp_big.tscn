@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://devk2yp1p4p0e"]
+
+[ext_resource type="Shader" uid="uid://br5i432ml87un" path="res://Scripts/ui/stamp.gdshader" id="1_i6oie"]
+[ext_resource type="Script" uid="uid://q2f6r1k2g8jf" path="res://Scripts/ui/stamp.gd" id="2_jgwyj"]
+[ext_resource type="FontFile" uid="uid://da7e1lu5mo3mn" path="res://Art/fonts/hahmlet/hahmlet_variable.ttf" id="3_ptnnh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i6oie"]
+shader = ExtResource("1_i6oie")
+shader_parameter/rise_every = 0.0
+shader_parameter/worn = 0.34
+shader_parameter/seed = 11.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jgwyj"]
+content_margin_left = 42.0
+content_margin_top = 42.0
+content_margin_right = 42.0
+content_margin_bottom = 42.0
+bg_color = Color(1, 1, 1, 0)
+draw_center = false
+border_width_left = 22
+border_width_top = 22
+border_width_right = 22
+border_width_bottom = 22
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+anti_aliasing = false
+
+[sub_resource type="FontVariation" id="FontVariation_ptnnh"]
+base_font = ExtResource("3_ptnnh")
+variation_opentype = {
+2003265652: 900
+}
+spacing_top = -114
+spacing_bottom = -102
+
+[node name="StampBig" type="SubViewportContainer" unique_id=361795474]
+self_modulate = Color(0.6039216, 0.17254902, 0.11764706, 1)
+texture_filter = 1
+material = SubResource("ShaderMaterial_i6oie")
+mouse_filter = 2
+stretch = true
+stretch_shrink = 3
+script = ExtResource("2_jgwyj")
+word = "UI_STAMP_ACCEPT"
+word_size = 408
+most_width = 76
+angle = 8.0
+fine = 12.0
+
+[node name="View" type="SubViewport" parent="." unique_id=593367747]
+disable_3d = true
+transparent_bg = true
+gui_disable_input = true
+
+[node name="Body" type="PanelContainer" parent="View" unique_id=141168690]
+unique_name_in_owner = true
+texture_filter = 1
+scale = Vector2(0.083333336, 0.083333336)
+theme_override_styles/panel = SubResource("StyleBoxFlat_jgwyj")
+
+[node name="Word" type="Label" parent="View/Body" unique_id=1098171250]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("FontVariation_ptnnh")
+theme_override_font_sizes/font_size = 408
+text = "UI_STAMP_ACCEPT"
+horizontal_alignment = 1
+vertical_alignment = 1

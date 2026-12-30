@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ckp1bnl8bux6m"
-path="res://.godot/imported/note_done_a.png-38a9e40d1119a6d51744b4b60b3c59e3.ctex"
+uid="uid://it0huedajq3l"
+path="res://.godot/imported/print.png-728cf0f83763b2eb79101f1f8f1248d3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/ui/ink/paper/note_done_a.png"
-dest_files=["res://.godot/imported/note_done_a.png-38a9e40d1119a6d51744b4b60b3c59e3.ctex"]
+source_file="res://Art/ui/ink/skins/print.png"
+dest_files=["res://.godot/imported/print.png-728cf0f83763b2eb79101f1f8f1248d3.ctex"]
 
 [params]
 
