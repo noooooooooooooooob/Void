@@ -104,3 +104,14 @@ func test_pick_party_cards_empty_party():
 	var r := CardPool.pick_party_cards(party, pool, 3, _rng())
 	assert_eq(r.cards, [])
 	assert_eq(r.owners, [])
+
+func test_pick_party_cards_skips_cards_that_are_not_open_yet():
+	var u := _ally([_card("x", "d1")])
+	u.data.grade = UnitGrade.Rank.FIFTH
+	var now := _card("now", "d1")
+	now.unlock_grade = UnitGrade.Rank.FIFTH
+	var later := _card("later", "d1")
+	later.unlock_grade = UnitGrade.Rank.FOURTH
+	var pool: Array[CardData] = [later, now]
+	var party: Array[BattleUnit] = [u]
+	assert_eq(CardPool.pick_party_cards(party, pool, 3, _rng()).cards, [now])

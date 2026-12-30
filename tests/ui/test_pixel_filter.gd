@@ -46,9 +46,21 @@ var SCENES: Array[PackedScene] = [
 	preload("res://Scenes/ui/office_screen/goal_row.tscn"),
 	preload("res://Scenes/ui/office_screen/void_map.tscn"),
 	preload("res://Scenes/ui/office_screen/map_place.tscn"),
+	preload("res://Scenes/ui/office_screen/roster.tscn"),
+	preload("res://Scenes/ui/office_screen/roster_photo.tscn"),
+	preload("res://Scenes/ui/office_screen/person_sheet.tscn"),
+	preload("res://Scenes/ui/office_screen/grade_ladder.tscn"),
+	preload("res://Scenes/ui/office_screen/stat_row.tscn"),
+	preload("res://Scenes/ui/office_screen/passive_tag.tscn"),
+	preload("res://Scenes/ui/office_screen/equip_slot.tscn"),
+	preload("res://Scenes/ui/office_screen/deck_view.tscn"),
+	preload("res://Scenes/ui/office_screen/deck_section.tscn"),
+	preload("res://Scenes/ui/office_screen/deck_card.tscn"),
+	preload("res://Scenes/ui/office_screen/locked_card.tscn"),
 	preload("res://Scenes/ui/stamp/stamp.tscn"),
 	preload("res://Scenes/ui/stamp/stamp_big.tscn"),
 	preload("res://Scenes/ui/stamp/stamp_round.tscn"),
+	preload("res://Scenes/ui/stamp/stamp_grade.tscn"),
 	preload("res://Scenes/ui/photo_print/photo_print.tscn"),
 	preload("res://Scenes/ui/weather_row/weather_row.tscn"),
 ]
@@ -80,6 +92,9 @@ func test_long_text_breaks_between_words():
 
 func _check(node: Node, root: Node, bad: Array[String]) -> void:
 	if node.name in OLD_PARTS:
+		return
+	# 도장 안쪽은 곱게 그리고 셰이더가 도트로 찍는다 (test_stamp.gd)
+	if node is Stamp:
 		return
 	if (node is Label or node is Button or node is RichTextLabel or node is TextureRect or node is NinePatchRect) and _filter(node) != CanvasItem.TEXTURE_FILTER_NEAREST:
 		bad.append(str(root.get_path_to(node)))

@@ -8,6 +8,16 @@ extends Resource
 ## 화면에 보일 이름의 언어별 묶음 ({"ko": ..., "en": ...}). loc_name() 으로 읽는다.
 @export var name_loc: Dictionary[String, String] = {}
 
+@export_group("사원 명부")
+## 급. 이 급까지 열린 카드만 보상과 상점에 나온다 (UnitGrade)
+@export var grade: UnitGrade.Rank = UnitGrade.Rank.TRAINEE
+## 이름 밑에 적는 한 줄 소개의 언어별 묶음. loc_intro() 로 읽는다. 비우면 "아직 적힌 것이 없다"
+@export var intro_loc: Dictionary[String, String] = {}
+## 오른쪽 종이에 붙는 큰 사진 (116×120 도트). `Art_src/ui/make_people.py` 가 일러스트로 만든다
+@export var photo: Texture2D
+## 사진 벽의 작은 사진 (48×48 도트)
+@export var photo_small: Texture2D
+
 @export_group("전투 그림")
 ## 전투 타일 위에서 쓰는 애니메이션 묶음 (SpriteFrames).
 ## 애니메이션 "idle" = 서 있을 때. 카드를 쓰면 그 카드의 animation 이름을 한 번 재생하고 idle 로 돌아온다.
@@ -88,3 +98,8 @@ extends Resource
 ## 지금 언어의 이름
 func loc_name() -> String:
 	return Loc.pick(name_loc)
+
+
+## 지금 언어의 한 줄 소개 (없으면 "")
+func loc_intro() -> String:
+	return Loc.pick(intro_loc)

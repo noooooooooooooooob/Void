@@ -60,11 +60,12 @@ static func odd_dots(px: float) -> float:
 	return (dots + 1 - dots % 2) * DOT
 
 
-## 먹 위에서 쓰는 밝은 색을 종이 위에서 읽히는 색으로: 색조는 그대로 두고 짙고 어둡게 (날씨·패시브 기호)
+## 먹 위에서 쓰는 밝은 색을 종이 위에서 읽히는 색으로: 색조는 그대로 두고 짙고 어둡게 (날씨·패시브 기호).
+## 흐린 색일수록 더 짙어진다. 회색은 거의 회색으로 남는다
 static func on_paper(color: Color) -> Color:
-	var dark := Color.from_hsv(color.h, minf(color.s * 1.25, 1.0), color.v * 0.64)
-	while dark.srgb_to_linear().get_luminance() > 0.18:
-		dark = dark.darkened(0.06)
+	var dark := Color.from_hsv(color.h, 1.0 - pow(1.0 - color.s, 2.2), minf(color.v, 0.66))
+	while dark.srgb_to_linear().get_luminance() > 0.13:
+		dark = dark.darkened(0.04)
 	return dark
 
 

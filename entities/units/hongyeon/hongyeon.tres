@@ -30,16 +30,8 @@
 [ext_resource type="Resource" uid="uid://bukpeealtiaae" path="res://instincts/hongyeon/무리의 본능.tres" id="20_as77w"]
 [ext_resource type="PackedScene" uid="uid://k8pcxlq0tllr" path="res://Scenes/performances/hongyeon/hongyeon_blood_rain.tscn" id="28_2tak2"]
 [ext_resource type="Resource" uid="uid://bn01pdw3v6blp" path="res://entities/units/hongyeon/hongyeon_ultimate.tres" id="28_k8mbj"]
-
-[sub_resource type="Resource" id="Resource_ig4dl"]
-script = ExtResource("4_3l1sn")
-animation = &"harqui"
-frame = 6
-
-[sub_resource type="Resource" id="Resource_ojxnv"]
-script = ExtResource("4_3l1sn")
-animation = &"flykick"
-frame = 3
+[ext_resource type="Texture2D" uid="uid://c5ffb3bcon024" path="res://Art/ui/ink/people/hongyeon.png" id="28_ojxnv"]
+[ext_resource type="Texture2D" uid="uid://baors0d68cbc1" path="res://Art/ui/ink/people/hongyeon_small.png" id="29_gqnbm"]
 
 [sub_resource type="Resource" id="Resource_gqnbm"]
 script = ExtResource("4_3l1sn")
@@ -47,16 +39,32 @@ animation = &"mark"
 frame = 4
 top = 6
 
+[sub_resource type="Resource" id="Resource_ojxnv"]
+script = ExtResource("4_3l1sn")
+animation = &"flykick"
+frame = 3
+
 [sub_resource type="Resource" id="Resource_p1xrd"]
 script = ExtResource("4_3l1sn")
 animation = &"flykick"
 frame = 8
+
+[sub_resource type="Resource" id="Resource_ig4dl"]
+script = ExtResource("4_3l1sn")
+animation = &"harqui"
+frame = 6
 
 [resource]
 script = ExtResource("16_8hmqd")
 name_loc = Dictionary[String, String]({
 "ko": "홍연"
 })
+grade = 1
+intro_loc = Dictionary[String, String]({
+"ko": "혈귀. 말수가 적고 늘 나른하다"
+})
+photo = ExtResource("28_ojxnv")
+photo_small = ExtResource("29_gqnbm")
 battle_frames = ExtResource("1_b6ncs")
 battle_scale = 10.0
 battle_pixel_art = true

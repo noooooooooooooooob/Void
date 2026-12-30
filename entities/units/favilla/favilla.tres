@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://dtwvmu0i7qfq1"]
+
+[ext_resource type="Script" uid="uid://kisxlddil2ft" path="res://Scripts/cards/card_pose.gd" id="1_ewq7p"]
+[ext_resource type="Script" uid="uid://drftxxrplk2cw" path="res://Scripts/cards/card_data.gd" id="2_yv0q2"]
+[ext_resource type="Resource" uid="uid://ymrh2beluqkq" path="res://cards/data/파빌라/향로 휘두르기.tres" id="3_ya184"]
+[ext_resource type="Resource" uid="uid://dhpqqqpy6kwa2" path="res://cards/data/파빌라/잿불 장막.tres" id="4_4qm5d"]
+[ext_resource type="Resource" uid="uid://dksjkgy47rcwc" path="res://cards/data/파빌라/불티.tres" id="5_5h8ml"]
+[ext_resource type="Script" uid="uid://c8h6cb4oavceo" path="res://Scripts/statuses/equipment_data.gd" id="6_wbej5"]
+[ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="7_3vhbo"]
+[ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="8_cy6f4"]
+[ext_resource type="Texture2D" uid="uid://c8gyowlpwe5kl" path="res://Art/ui/ink/people/favilla.png" id="9_vqjwa"]
+[ext_resource type="Texture2D" uid="uid://b7hibxq3bvt68" path="res://Art/ui/ink/people/favilla_small.png" id="10_we4eh"]
+[ext_resource type="Script" uid="uid://d1mc58d4xcsay" path="res://Scripts/battle/unit_data.gd" id="11_cojvy"]
+
+[resource]
+script = ExtResource("11_cojvy")
+name_loc = Dictionary[String, String]({
+"ko": "파빌라"
+})
+grade = 3
+intro_loc = Dictionary[String, String]({
+"ko": "불의 교단에서 불씨를 지킨다"
+})
+photo = ExtResource("9_vqjwa")
+photo_small = ExtResource("10_we4eh")
+deck = Array[ExtResource("2_yv0q2")]([ExtResource("3_ya184"), ExtResource("3_ya184"), ExtResource("4_4qm5d"), ExtResource("4_4qm5d"), ExtResource("5_5h8ml")])

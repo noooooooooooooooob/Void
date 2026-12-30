@@ -11,20 +11,17 @@
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="8_cowth"]
 [ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="8_u0fje"]
 [ext_resource type="Script" uid="uid://d1mc58d4xcsay" path="res://Scripts/battle/unit_data.gd" id="9_airmd"]
-
-[sub_resource type="Resource" id="Resource_yn8qs"]
-script = ExtResource("2_aambf")
-animation = &"attack"
-frame = 4
-
-[sub_resource type="Resource" id="Resource_ifd1y"]
-script = ExtResource("2_aambf")
-animation = &"idle"
+[ext_resource type="Texture2D" uid="uid://bfb3qqtabm2ma" path="res://Art/ui/ink/people/wes_brandt.png" id="11_ifd1y"]
+[ext_resource type="Texture2D" uid="uid://cq2pg58k71jw7" path="res://Art/ui/ink/people/wes_brandt_small.png" id="12_0b6at"]
 
 [sub_resource type="Resource" id="Resource_0b6at"]
 script = ExtResource("2_aambf")
 animation = &"attack"
 frame = 2
+
+[sub_resource type="Resource" id="Resource_ifd1y"]
+script = ExtResource("2_aambf")
+animation = &"idle"
 
 [sub_resource type="Resource" id="Resource_tvlxh"]
 script = ExtResource("2_aambf")
@@ -36,11 +33,22 @@ script = ExtResource("2_aambf")
 animation = &"attack"
 frame = 3
 
+[sub_resource type="Resource" id="Resource_yn8qs"]
+script = ExtResource("2_aambf")
+animation = &"attack"
+frame = 4
+
 [resource]
 script = ExtResource("9_airmd")
 name_loc = Dictionary[String, String]({
 "ko": "웨스 브랜트"
 })
+grade = 3
+intro_loc = Dictionary[String, String]({
+"ko": "에스트란 출신"
+})
+photo = ExtResource("11_ifd1y")
+photo_small = ExtResource("12_0b6at")
 battle_frames = ExtResource("1_27e0f")
 battle_scale = 20.0
 battle_pixel_art = true

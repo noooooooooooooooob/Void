@@ -11,21 +11,18 @@
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="8_30wlg"]
 [ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="8_vgkfr"]
 [ext_resource type="Script" uid="uid://d1mc58d4xcsay" path="res://Scripts/battle/unit_data.gd" id="9_cwxlx"]
-
-[sub_resource type="Resource" id="Resource_ux2ji"]
-script = ExtResource("2_722gf")
-animation = &"attack"
-frame = 3
-
-[sub_resource type="Resource" id="Resource_peiqc"]
-script = ExtResource("2_722gf")
-animation = &"attack"
-frame = 1
+[ext_resource type="Texture2D" uid="uid://bhosnitpyqw75" path="res://Art/ui/ink/people/kasper_holt.png" id="11_peiqc"]
+[ext_resource type="Texture2D" uid="uid://obnxrw6of511" path="res://Art/ui/ink/people/kasper_holt_small.png" id="12_8s1hj"]
 
 [sub_resource type="Resource" id="Resource_8s1hj"]
 script = ExtResource("2_722gf")
 animation = &"attack"
 frame = 4
+
+[sub_resource type="Resource" id="Resource_peiqc"]
+script = ExtResource("2_722gf")
+animation = &"attack"
+frame = 1
 
 [sub_resource type="Resource" id="Resource_xrxs2"]
 script = ExtResource("2_722gf")
@@ -37,11 +34,22 @@ script = ExtResource("2_722gf")
 animation = &"attack"
 frame = 2
 
+[sub_resource type="Resource" id="Resource_ux2ji"]
+script = ExtResource("2_722gf")
+animation = &"attack"
+frame = 3
+
 [resource]
 script = ExtResource("9_cwxlx")
 name_loc = Dictionary[String, String]({
 "ko": "카스퍼 홀트"
 })
+grade = 4
+intro_loc = Dictionary[String, String]({
+"ko": "도데카폴리스 출신"
+})
+photo = ExtResource("11_peiqc")
+photo_small = ExtResource("12_8s1hj")
 battle_frames = ExtResource("1_e8oin")
 battle_scale = 20.0
 battle_pixel_art = true

@@ -107,6 +107,16 @@ def frame(name, c, inner=None):
     im.save(os.path.join(OUT, name + '.png'))
 
 
+def dashes(name, c, full=False):
+    """종이에 그린 빈 칸: 3도트 긋고 2도트 띄우는 점선 (full = 이어진 줄). 가장자리는 테마에서 이어 붙인다"""
+    im, d = canvas(7, 7, 0)
+    for i in range(7):
+        if full or i % 5 < 3:
+            for x, y in ((i, 0), (i, 6), (0, i), (6, i)):
+                box(d, x, y, 1, 1, c)
+    im.save(os.path.join(OUT, name + '.png'))
+
+
 def card_edge():
     """카드 둘레의 먹 1도트 (모서리 1도트는 깎음). 가운데까지 채워서 카드 종이의 바탕이 된다"""
     im, d = canvas(10, 10, 1)
@@ -243,6 +253,9 @@ def main():
     flat('map_tag', '#e8dcb9', '#a8916a')
     flat('map_tag_hover', '#e8dcb9', '#a8916a', hover=WHITE, thin=True)
     flat('map_tag_on', LAMP, LAMP3)
+    # 사원 명부의 장비 칸: 비었음 / 착용함
+    dashes('dashes', '#8a6d42')
+    dashes('dashes_full', '#8a6d42', full=True)
     panel('tip', INK, LINE)
     panel('tip_strong', INK, '#5b5f6b')
     frame('select', LAMP, INK)

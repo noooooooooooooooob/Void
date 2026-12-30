@@ -4,6 +4,7 @@ extends GutTest
 const STAMP := preload("res://Scenes/ui/stamp/stamp.tscn")
 const BIG := preload("res://Scenes/ui/stamp/stamp_big.tscn")
 const ROUND := preload("res://Scenes/ui/stamp/stamp_round.tscn")
+const GRADE := preload("res://Scenes/ui/stamp/stamp_grade.tscn")
 
 
 func _stamp(scene: PackedScene, word: String) -> Stamp:
@@ -36,10 +37,10 @@ func test_round_stamp_keeps_its_size_and_shrinks_the_word():
 
 
 func test_stamps_are_printed_in_dots():
-	for scene in [STAMP, BIG, ROUND]:
+	for scene in [STAMP, BIG, ROUND, GRADE]:
 		var s := _stamp(scene, "수락함")
 		await wait_physics_frames(2)
 		assert_true(s.stretch)
-		assert_eq(s.stretch_shrink, 3, "도트 하나 = 3px")
+		assert_eq(Vector2(s.get_node("View").size), s.size, "도트 하나를 3×3 번 재서 가는 획도 남긴다")
 		assert_eq(fposmod(s.size.x, 3.0), 0.0)
 		assert_eq(fposmod(s.size.y, 3.0), 0.0)

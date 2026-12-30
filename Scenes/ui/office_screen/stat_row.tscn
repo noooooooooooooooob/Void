@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bpkyqd6os7p5f"]
+
+[ext_resource type="Script" uid="uid://dvmfb7kv2q7yo" path="res://Scripts/ui/stat_row.gd" id="1_pit8e"]
+
+[node name="StatRow" type="VBoxContainer" unique_id=2111967252]
+texture_filter = 1
+custom_minimum_size = Vector2(0, 60)
+mouse_filter = 2
+theme_override_constants/separation = 0
+script = ExtResource("1_pit8e")
+
+[node name="Pad" type="MarginContainer" parent="." unique_id=1841462885]
+custom_minimum_size = Vector2(0, 57)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_top = 15
+
+[node name="Line" type="HBoxContainer" parent="Pad" unique_id=98945152]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Icon" type="TextureRect" parent="Pad/Line" unique_id=1247891628]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 30)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+stretch_mode = 3
+
+[node name="KeyBox" type="MarginContainer" parent="Pad/Line" unique_id=766490030]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/margin_top = 3
+
+[node name="Key" type="Label" parent="Pad/Line/KeyBox" unique_id=177217562]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"PaperText"
+theme_override_colors/font_color = Color(0.32941177, 0.22352941, 0.11372549, 1)
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Value" type="Label" parent="Pad/Line" unique_id=105608828]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"PaperStrong"
+
+[node name="Line" type="ColorRect" parent="." unique_id=1704865169]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.7647059, 0.6627451, 0.45490196, 1)

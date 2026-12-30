@@ -1,0 +1,531 @@
+[gd_scene format=3 uid="uid://cacumcrglnwlq"]
+
+[ext_resource type="Script" uid="uid://lhlf6s16k6ld" path="res://Scripts/ui/roster.gd" id="1_ikpbi"]
+[ext_resource type="Resource" uid="uid://2241y78ua0j3" path="res://entities/roster.tres" id="2_fd8ea"]
+[ext_resource type="Texture2D" uid="uid://dibk5pnwjh2mk" path="res://Art/ui/ink/board/board.png" id="3_kheoi"]
+[ext_resource type="Script" uid="uid://8ber1wnr1gr5" path="res://Scripts/ui/choice_strip.gd" id="4_fgpbp"]
+[ext_resource type="Texture2D" uid="uid://mtofg1ag0l7w" path="res://Art/ui/ink/icons/esc.png" id="5_ysm5k"]
+[ext_resource type="Texture2D" uid="uid://bdhpa4mv0om0q" path="res://Art/ui/ink/paper/note_a.png" id="6_3q58l"]
+[ext_resource type="Texture2D" uid="uid://c7hsmipncltsc" path="res://Art/ui/ink/board/pin_brass.png" id="7_xbbwv"]
+[ext_resource type="Theme" uid="uid://bk0v5cbwddjbr" path="res://Scenes/ui/board_scroll.tres" id="8_kfoht"]
+[ext_resource type="PackedScene" uid="uid://c774s3xobke0g" path="res://Scenes/ui/office_screen/roster_photo.tscn" id="9_awcjp"]
+[ext_resource type="Resource" uid="uid://ch8yf8t555qjj" path="res://entities/units/edmund/edmund.tres" id="10_u1n0b"]
+[ext_resource type="Resource" uid="uid://bruw0vyfwbuk6" path="res://entities/units/julian_marceu/julian_marceu.tres" id="11_wungw"]
+[ext_resource type="Texture2D" uid="uid://c3jqi0odfhjes" path="res://Art/ui/ink/paper/polaroid_b.png" id="12_1v5be"]
+[ext_resource type="Resource" uid="uid://cshnt6vc5c0k3" path="res://entities/units/kasper_holt/kasper_holt.tres" id="13_2davv"]
+[ext_resource type="Texture2D" uid="uid://ess7t60786mk" path="res://Art/ui/ink/paper/polaroid_c.png" id="14_dg2pw"]
+[ext_resource type="Resource" uid="uid://cahg8qdyv0s1" path="res://entities/units/cheongun/cheongun.tres" id="15_v8tay"]
+[ext_resource type="Texture2D" uid="uid://cdytsftmt1rex" path="res://Art/ui/ink/paper/polaroid_d.png" id="16_705qi"]
+[ext_resource type="Resource" uid="uid://cw0q6wcvie4d1" path="res://entities/units/wes_brandt/wes_brandt.tres" id="17_gh43b"]
+[ext_resource type="Resource" uid="uid://ciwheyan4najq" path="res://entities/units/ines_halver/ines_halver.tres" id="18_suwcs"]
+[ext_resource type="Resource" uid="uid://dtwvmu0i7qfq1" path="res://entities/units/favilla/favilla.tres" id="19_huq24"]
+[ext_resource type="Resource" uid="uid://b1mvfbsokntdu" path="res://entities/units/bram_welburn/bram_welburn.tres" id="20_msfdo"]
+[ext_resource type="Resource" uid="uid://dlmdhke3edlc0" path="res://entities/units/mo_liang/mo_liang.tres" id="21_wvqfn"]
+[ext_resource type="Resource" uid="uid://b0dqweeokxjet" path="res://entities/units/hongyeon/hongyeon.tres" id="22_vyiaj"]
+[ext_resource type="Resource" uid="uid://bwlfpjsus5qu" path="res://entities/units/serian/serian.tres" id="23_jp2c0"]
+[ext_resource type="Resource" uid="uid://drosts2fjrpjs" path="res://entities/units/hayeon/hayeon.tres" id="24_0jsqg"]
+[ext_resource type="Resource" uid="uid://bwufsyync5wwf" path="res://entities/units/protagonist/protagonist.tres" id="25_byjib"]
+[ext_resource type="PackedScene" uid="uid://bcbsfoublwnbb" path="res://Scenes/ui/office_screen/person_sheet.tscn" id="26_ta600"]
+[ext_resource type="PackedScene" uid="uid://bxxtby7h4avw8" path="res://Scenes/ui/info_tip/info_tip.tscn" id="27_5e82t"]
+[ext_resource type="PackedScene" uid="uid://bidgv8twsmfyh" path="res://Scenes/ui/office_screen/deck_view.tscn" id="28_k81cr"]
+
+[sub_resource type="Animation" id="Animation_ikpbi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Content/Person:position")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(1164, 84)]
+}
+
+[sub_resource type="Animation" id="Animation_fd8ea"]
+length = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Content/Person:position")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(1164, 57), Vector2(1164, 63), Vector2(1164, 66), Vector2(1164, 69), Vector2(1164, 72), Vector2(1164, 75), Vector2(1164, 78), Vector2(1164, 81), Vector2(1164, 84)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kheoi"]
+_data = {
+&"RESET": SubResource("Animation_ikpbi"),
+&"drop": SubResource("Animation_fd8ea")
+}
+
+[node name="Roster" type="Control" unique_id=2101721919]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_ikpbi")
+roster = ExtResource("2_fd8ea")
+title_key = "UI_OFFICE_MENU_PERSONNEL"
+show_placeholder = false
+
+[node name="Board" type="NinePatchRect" parent="." unique_id=462361504]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("3_kheoi")
+patch_margin_left = 81
+patch_margin_top = 81
+patch_margin_right = 81
+patch_margin_bottom = 81
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Content" type="Control" parent="." unique_id=342373181]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+
+[node name="Head" type="HBoxContainer" parent="Content" unique_id=708142103]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 72.0
+offset_top = 12.0
+offset_right = 1632.0
+offset_bottom = 84.0
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="Plate" type="PanelContainer" parent="Content/Head" unique_id=1529472747]
+custom_minimum_size = Vector2(0, 69)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"BoardPlate"
+
+[node name="Title" type="Label" parent="Content/Head/Plate" unique_id=1756701713]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PlateTitle"
+text = "UI_OFFICE_MENU_PERSONNEL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TabScroll" type="ScrollContainer" parent="Content/Head" unique_id=221173483]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+
+[node name="TabPad" type="MarginContainer" parent="Content/Head/TabScroll" unique_id=471412751]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_right = 9
+
+[node name="Tabs" type="HBoxContainer" parent="Content/Head/TabScroll/TabPad" unique_id=1364620287]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_constants/separation = 12
+script = ExtResource("4_fgpbp")
+
+[node name="All" type="Button" parent="Content/Head/TabScroll/TabPad/Tabs" unique_id=2046705479]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TagButton"
+toggle_mode = true
+button_pressed = true
+text = "전체 13"
+
+[node name="Knight" type="Button" parent="Content/Head/TabScroll/TabPad/Tabs" unique_id=649024979]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TagButton"
+toggle_mode = true
+text = "기사 1"
+
+[node name="First" type="Button" parent="Content/Head/TabScroll/TabPad/Tabs" unique_id=674866467]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TagButton"
+toggle_mode = true
+text = "1급 1"
+
+[node name="Second" type="Button" parent="Content/Head/TabScroll/TabPad/Tabs" unique_id=15149885]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TagButton"
+toggle_mode = true
+text = "2급 2"
+
+[node name="Third" type="Button" parent="Content/Head/TabScroll/TabPad/Tabs" unique_id=1529184347]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TagButton"
+toggle_mode = true
+text = "3급 3"
+
+[node name="Fourth" type="Button" parent="Content/Head/TabScroll/TabPad/Tabs" unique_id=2126319381]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TagButton"
+toggle_mode = true
+text = "4급 2"
+
+[node name="Fifth" type="Button" parent="Content/Head/TabScroll/TabPad/Tabs" unique_id=583236990]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TagButton"
+toggle_mode = true
+text = "5급 3"
+
+[node name="Trainee" type="Button" parent="Content/Head/TabScroll/TabPad/Tabs" unique_id=1969208983]
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TagButton"
+toggle_mode = true
+text = "수습 1"
+
+[node name="CloseButton" type="Button" parent="Content" unique_id=1077800678]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1818.0
+offset_top = 30.0
+offset_right = 1818.0
+offset_bottom = 30.0
+grow_horizontal = 0
+focus_mode = 0
+theme_type_variation = &"TagButton"
+text = "UI_OFFICE_PANEL_CLOSE"
+icon = ExtResource("5_ysm5k")
+icon_alignment = 2
+
+[node name="Note" type="TextureRect" parent="Content" unique_id=1668253038]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 795.0
+offset_top = 387.0
+offset_right = 1125.0
+offset_bottom = 693.0
+mouse_filter = 2
+texture = ExtResource("6_3q58l")
+
+[node name="Pin" type="TextureRect" parent="Content/Note" unique_id=1840263278]
+layout_mode = 0
+offset_left = 150.0
+offset_top = -6.0
+offset_right = 174.0
+offset_bottom = 18.0
+mouse_filter = 2
+texture = ExtResource("7_xbbwv")
+
+[node name="Text" type="Label" parent="Content/Note" unique_id=1444732245]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 60.0
+offset_right = 294.0
+offset_bottom = 240.0
+theme_type_variation = &"PaperText"
+text = "UI_COMMON_PREPARING"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+language = "ko@lw=phrase"
+
+[node name="Wall" type="ScrollContainer" parent="Content" unique_id=1595843830]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 48.0
+offset_top = 84.0
+offset_right = 1140.0
+offset_bottom = 1044.0
+theme = ExtResource("8_kfoht")
+horizontal_scroll_mode = 3
+
+[node name="Photos" type="Control" parent="Content/Wall" unique_id=1116535259]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1080, 957)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Photo01" parent="Content/Wall/Photos" unique_id=1091012331 instance=ExtResource("9_awcjp")]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 21.0
+offset_right = 219.0
+offset_bottom = 255.0
+unit = ExtResource("10_u1n0b")
+selected = true
+pin = ExtResource("7_xbbwv")
+nudge = Vector2(0, 3)
+
+[node name="Photo02" parent="Content/Wall/Photos" unique_id=514808081 instance=ExtResource("9_awcjp")]
+layout_mode = 0
+offset_left = 219.0
+offset_top = 21.0
+offset_right = 432.0
+offset_bottom = 255.0
+unit = ExtResource("11_wungw")
+paper = ExtResource("12_1v5be")
+nudge = Vector2(6, -3)
+
+[node name="Photo03" parent="Content/Wall/Photos" unique_id=1025126835 instance=ExtResource("9_awcjp")]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 21.0
+offset_right = 645.0
+offset_bottom = 255.0
+unit = ExtResource("13_2davv")
+paper = ExtResource("14_dg2pw")
+nudge = Vector2(-3, 0)
+
+[node name="Photo04" parent="Content/Wall/Photos" unique_id=1329826474 instance=ExtResource("9_awcjp")]
+layout_mode = 0
+offset_left = 645.0
+offset_top = 21.0
+offset_right = 858.0
+offset_bottom = 255.0
+unit = ExtResource("15_v8tay")
+paper = ExtResource("16_705qi")
+nudge = Vector2(3, 6)
+
+[node name="Photo05" parent="Content/Wall/Photos" unique_id=888321790 instance=ExtResource("9_awcjp")]
+layout_mode = 0
+offset_left = 858.0
+offset_top = 21.0
+offset_right = 1071.0
+offset_bottom = 255.0
+unit = ExtResource("17_gh43b")
+pin = ExtResource("7_xbbwv")
+
+[node name="Photo06" parent="Content/Wall/Photos" unique_id=1700990547 instance=ExtResource("9_awcjp")]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 255.0
+offset_right = 219.0
+offset_bottom = 489.0
+unit = ExtResource("18_suwcs")
+paper = ExtResource("12_1v5be")
+nudge = Vector2(-6, -3)
+
+[node name="Photo07" parent="Content/Wall/Photos" unique_id=705121747 instance=ExtResource("9_awcjp")]
+layout_mode = 0
+offset_left = 219.0
+offset_top = 255.0
+offset_right = 432.0
+offset_bottom = 489.0
+unit = ExtResource("19_huq24")
+paper = ExtResource("14_dg2pw")
+nudge = Vector2(3, 3)
+
+[node name="Photo08" parent="Content/Wall/Photos" unique_id=1408722191 instance=ExtResource("9_awcjp")]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 255.0
+offset_right = 645.0
+offset_bottom = 489.0
+unit = ExtResource("20_msfdo")
+paper = ExtResource("16_705qi")
+nudge = Vector2(0, -3)
+
+[node name="Photo09" parent="Content/Wall/Photos" unique_id=737491028 instance=ExtResource("9_awcjp")]
+layout_mode = 0
+offset_left = 645.0
+offset_top = 255.0
+offset_right = 858.0
+offset_bottom = 489.0
+unit = ExtResource("21_wvqfn")
+pin = ExtResource("7_xbbwv")
+nudge = Vector2(6, 0)
+
+[node name="Photo10" parent="Content/Wall/Photos" unique_id=477339711 instance=ExtResource("9_awcjp")]
+layout_mode = 0
+offset_left = 858.0
+offset_top = 255.0
+offset_right = 1071.0
+offset_bottom = 489.0
+unit = ExtResource("22_vyiaj")
+paper = ExtResource("12_1v5be")
+nudge = Vector2(-3, 6)
+
+[node name="Photo11" parent="Content/Wall/Photos" unique_id=1274048840 instance=ExtResource("9_awcjp")]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 489.0
+offset_right = 219.0
+offset_bottom = 723.0
+unit = ExtResource("23_jp2c0")
+paper = ExtResource("14_dg2pw")
+nudge = Vector2(3, 0)
+
+[node name="Photo12" parent="Content/Wall/Photos" unique_id=1515595769 instance=ExtResource("9_awcjp")]
+layout_mode = 0
+offset_left = 219.0
+offset_top = 489.0
+offset_right = 432.0
+offset_bottom = 723.0
+unit = ExtResource("24_0jsqg")
+paper = ExtResource("16_705qi")
+nudge = Vector2(0, -3)
+
+[node name="Photo13" parent="Content/Wall/Photos" unique_id=445126338 instance=ExtResource("9_awcjp")]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 489.0
+offset_right = 645.0
+offset_bottom = 723.0
+unit = ExtResource("25_byjib")
+pin = ExtResource("7_xbbwv")
+nudge = Vector2(-6, 3)
+
+[node name="Photo14" parent="Content/Wall/Photos" unique_id=674030580 instance=ExtResource("9_awcjp")]
+visible = false
+layout_mode = 0
+offset_left = 645.0
+offset_top = 489.0
+offset_right = 858.0
+offset_bottom = 723.0
+paper = ExtResource("12_1v5be")
+nudge = Vector2(3, -3)
+
+[node name="Photo15" parent="Content/Wall/Photos" unique_id=67118679 instance=ExtResource("9_awcjp")]
+visible = false
+layout_mode = 0
+offset_left = 858.0
+offset_top = 489.0
+offset_right = 1071.0
+offset_bottom = 723.0
+paper = ExtResource("14_dg2pw")
+
+[node name="Photo16" parent="Content/Wall/Photos" unique_id=1312528464 instance=ExtResource("9_awcjp")]
+visible = false
+layout_mode = 0
+offset_left = 6.0
+offset_top = 723.0
+offset_right = 219.0
+offset_bottom = 957.0
+paper = ExtResource("16_705qi")
+nudge = Vector2(6, 6)
+
+[node name="Photo17" parent="Content/Wall/Photos" unique_id=243951311 instance=ExtResource("9_awcjp")]
+visible = false
+layout_mode = 0
+offset_left = 219.0
+offset_top = 723.0
+offset_right = 432.0
+offset_bottom = 957.0
+pin = ExtResource("7_xbbwv")
+nudge = Vector2(-3, 0)
+
+[node name="Photo18" parent="Content/Wall/Photos" unique_id=450259731 instance=ExtResource("9_awcjp")]
+visible = false
+layout_mode = 0
+offset_left = 432.0
+offset_top = 723.0
+offset_right = 645.0
+offset_bottom = 957.0
+paper = ExtResource("12_1v5be")
+nudge = Vector2(3, -3)
+
+[node name="Photo19" parent="Content/Wall/Photos" unique_id=1037375646 instance=ExtResource("9_awcjp")]
+visible = false
+layout_mode = 0
+offset_left = 645.0
+offset_top = 723.0
+offset_right = 858.0
+offset_bottom = 957.0
+paper = ExtResource("14_dg2pw")
+nudge = Vector2(0, 3)
+
+[node name="Photo20" parent="Content/Wall/Photos" unique_id=565825994 instance=ExtResource("9_awcjp")]
+visible = false
+layout_mode = 0
+offset_left = 858.0
+offset_top = 723.0
+offset_right = 1071.0
+offset_bottom = 957.0
+paper = ExtResource("16_705qi")
+nudge = Vector2(-6, -3)
+
+[node name="EmptyHint" type="Label" parent="Content" unique_id=254843753]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 48.0
+offset_top = 510.0
+offset_right = 1128.0
+offset_bottom = 552.0
+theme_type_variation = &"Strong"
+theme_override_colors/font_color = Color(0.94509804, 0.8784314, 0.7137255, 1)
+text = "UI_ROSTER_EMPTY"
+horizontal_alignment = 1
+
+[node name="Person" parent="Content" unique_id=171319436 instance=ExtResource("26_ta600")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1164.0
+offset_top = 84.0
+offset_right = 1872.0
+offset_bottom = 933.0
+
+[node name="DeckButton" type="Button" parent="Content" unique_id=597296608]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1386.0
+offset_top = 939.0
+offset_right = 1866.0
+offset_bottom = 1035.0
+grow_horizontal = 0
+focus_mode = 0
+theme_type_variation = &"LampButton"
+text = "UI_ROSTER_DECK"
+
+[node name="Tip" parent="." unique_id=913878529 instance=ExtResource("27_5e82t")]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+visible = false
+layout_mode = 0
+offset_left = 1230.0
+offset_top = 480.0
+offset_right = 1842.0
+offset_bottom = 630.0
+
+[node name="DeckView" parent="." unique_id=1266893105 instance=ExtResource("28_k81cr")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Motion" type="AnimationPlayer" parent="." unique_id=1090616547]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_kheoi")

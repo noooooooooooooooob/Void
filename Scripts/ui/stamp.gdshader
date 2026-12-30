@@ -1,5 +1,6 @@
 shader_type canvas_item;
-// 종이에 찍힌 도장 (Stamp 씬들). 도트 크기로 작게 그린 글과 테두리를 받아, 잉크가 덜 묻은 자리를 비우고 노드 색(Self Modulate)으로 칠한다.
+// 종이에 찍힌 도장 (Stamp 씬들). 곱게 그린 글과 테두리를 도트로 찍는다: 도트 하나를 SAMPLES×SAMPLES 번 재서 반쯤 차면 찍고,
+// 잉크가 덜 묻은 자리를 비운 뒤 노드 색(Self Modulate)으로 칠한다.
 
 /** 이 도트 수마다 한 도트씩 오른쪽이 올라간다 (0 = 반듯하게) */
 uniform float rise_every = 0.0;
@@ -7,6 +8,9 @@ uniform float rise_every = 0.0;
 uniform float worn : hint_range(0.0, 1.0) = 0.3;
 /** 비는 자리의 무늬 번호 */
 uniform float seed = 1.0;
+
+// 도트 하나를 가로·세로로 재는 횟수 (stamp.gd 의 SAMPLES 와 같게)
+const int SAMPLES = 3;
 
 varying vec4 tint;
 
@@ -26,15 +30,22 @@ float noise(vec2 p) {
 
 void fragment() {
 	// 이 자리의 도트
-	vec2 dots = round(1.0 / TEXTURE_PIXEL_SIZE);
+	vec2 dots = round(1.0 / TEXTURE_PIXEL_SIZE / float(SAMPLES));
 	vec2 at = floor(UV * dots);
 	// 오른쪽으로 갈수록 한 도트씩 올린다
 	vec2 from = at;
 	if (rise_every > 0.0) {
 		from.y -= floor((dots.x - 1.0) / rise_every) - floor(at.x / rise_every);
 	}
-	float ink = from.y < 0.0 ? 0.0 : texture(TEXTURE, (from + 0.5) / dots).a;
+	// 도트 안이 얼마나 찼는지
+	float ink = 0.0;
+	if (from.y >= 0.0) {
+		for (int i = 0; i < SAMPLES * SAMPLES; i++) {
+			vec2 spot = from + (vec2(float(i % SAMPLES), float(i / SAMPLES)) + 0.5) / float(SAMPLES);
+			ink += texture(TEXTURE, spot / dots).a / float(SAMPLES * SAMPLES);
+		}
+	}
 	// 넓은 얼룩 + 자잘한 점으로 잉크를 뺀다
 	float cover = noise(at / 5.0) + 0.7 * hash(at + 3.7);
-	COLOR = vec4(tint.rgb, tint.a * step(0.46, ink) * step(worn, cover));
+	COLOR = vec4(tint.rgb, tint.a * step(0.44, ink) * step(worn, cover));
 }

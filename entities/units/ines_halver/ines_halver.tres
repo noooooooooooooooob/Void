@@ -11,20 +11,17 @@
 [ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="8_fkiba"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="8_x6bta"]
 [ext_resource type="Script" uid="uid://d1mc58d4xcsay" path="res://Scripts/battle/unit_data.gd" id="9_57g1j"]
-
-[sub_resource type="Resource" id="Resource_nlvh6"]
-script = ExtResource("2_wpgeb")
-animation = &"attack"
-frame = 5
-
-[sub_resource type="Resource" id="Resource_2hdqj"]
-script = ExtResource("2_wpgeb")
-animation = &"idle"
+[ext_resource type="Texture2D" uid="uid://jm6mhtitxim5" path="res://Art/ui/ink/people/ines_halver.png" id="11_2hdqj"]
+[ext_resource type="Texture2D" uid="uid://cp8game77v1yc" path="res://Art/ui/ink/people/ines_halver_small.png" id="12_i6c2r"]
 
 [sub_resource type="Resource" id="Resource_i6c2r"]
 script = ExtResource("2_wpgeb")
 animation = &"attack"
 frame = 2
+
+[sub_resource type="Resource" id="Resource_2hdqj"]
+script = ExtResource("2_wpgeb")
+animation = &"idle"
 
 [sub_resource type="Resource" id="Resource_5gnh2"]
 script = ExtResource("2_wpgeb")
@@ -36,11 +33,22 @@ script = ExtResource("2_wpgeb")
 animation = &"attack"
 frame = 3
 
+[sub_resource type="Resource" id="Resource_nlvh6"]
+script = ExtResource("2_wpgeb")
+animation = &"attack"
+frame = 5
+
 [resource]
 script = ExtResource("9_57g1j")
 name_loc = Dictionary[String, String]({
 "ko": "이네스 할버"
 })
+grade = 3
+intro_loc = Dictionary[String, String]({
+"ko": "도데카폴리스 출신"
+})
+photo = ExtResource("11_2hdqj")
+photo_small = ExtResource("12_i6c2r")
 battle_frames = ExtResource("1_kyb8m")
 battle_scale = 20.0
 battle_pixel_art = true

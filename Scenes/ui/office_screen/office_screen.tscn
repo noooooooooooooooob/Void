@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://b4yy0v4jchs0b" path="res://Scenes/ui/office_screen/office_panel.tscn" id="5_4hiev"]
 [ext_resource type="PackedScene" uid="uid://d2xagdew48uhn" path="res://Scenes/ui/office_screen/requests_board.tscn" id="5_q3eep"]
 [ext_resource type="PackedScene" uid="uid://3infvfg4a5l6" path="res://Scenes/ui/office_screen/void_map.tscn" id="7_ldpts"]
+[ext_resource type="PackedScene" uid="uid://cacumcrglnwlq" path="res://Scenes/ui/office_screen/roster.tscn" id="7_okekv"]
 [ext_resource type="PackedScene" uid="uid://cw5i1ejrw2l0e" path="res://Scenes/ui/office_screen/story_list.tscn" id="8_ggube"]
 [ext_resource type="PackedScene" uid="uid://beb67ocipats8" path="res://Scenes/ui/toast/toast.tscn" id="10_6l8h4"]
 [ext_resource type="PackedScene" uid="uid://hnrjvqpehfxa" path="res://Scenes/ui/settings_panel/settings_panel.tscn" id="18_mraar"]
@@ -206,13 +207,11 @@ layout_mode = 1
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Personnel" parent="Panels" unique_id=33100293 instance=ExtResource("5_4hiev")]
+[node name="Roster" parent="Panels" unique_id=1307714408 instance=ExtResource("7_okekv")]
 visible = false
 layout_mode = 1
-anchors_preset = 15
 grow_horizontal = 2
 grow_vertical = 2
-title_key = "UI_OFFICE_MENU_PERSONNEL"
 
 [node name="Promotion" parent="Panels" unique_id=1139173147 instance=ExtResource("5_4hiev")]
 visible = false

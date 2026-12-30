@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://dwhqyvvjagpur"]
+
+[ext_resource type="Script" uid="uid://bwxl4te7f06r5" path="res://Scripts/ui/deck_section.gd" id="1_r7v0w"]
+[ext_resource type="Texture2D" uid="uid://c7hsmipncltsc" path="res://Art/ui/ink/board/pin_brass.png" id="2_cffkp"]
+[ext_resource type="Texture2D" uid="uid://cbi6hasmtjgk6" path="res://Art/ui/ink/board/pin_iron.png" id="3_rv7t7"]
+[ext_resource type="Texture2D" uid="uid://b8g8r6mjp3wt7" path="res://Art/ui/ink/paper/card_locked_a.png" id="4_ux72q"]
+[ext_resource type="Texture2D" uid="uid://es06k7e1i7n2" path="res://Art/ui/ink/paper/card_locked_b.png" id="5_aad5h"]
+[ext_resource type="Texture2D" uid="uid://bnrctmav5klk0" path="res://Art/ui/ink/paper/card_locked_c.png" id="6_85ahi"]
+[ext_resource type="Texture2D" uid="uid://co5j25wpylvpi" path="res://Art/ui/ink/paper/card_locked_d.png" id="7_iyfld"]
+[ext_resource type="Texture2D" uid="uid://1g2denvs3fr7" path="res://Art/ui/ink/paper/card_locked_e.png" id="8_ayvhv"]
+
+[node name="DeckSection" type="VBoxContainer" unique_id=324581287]
+texture_filter = 1
+mouse_filter = 2
+theme_override_constants/separation = 0
+script = ExtResource("1_r7v0w")
+title_key = "UI_DECK_START"
+note_key = "UI_DECK_START_NOTE"
+empty_key = "UI_DECK_START_EMPTY"
+pins = Array[Texture2D]([ExtResource("2_cffkp"), ExtResource("3_rv7t7"), ExtResource("3_rv7t7")])
+locked_papers = Array[Texture2D]([ExtResource("4_ux72q"), ExtResource("5_aad5h"), ExtResource("6_85ahi"), ExtResource("7_iyfld"), ExtResource("8_ayvhv")])
+
+[node name="Head" type="HBoxContainer" parent="." unique_id=1760183746]
+custom_minimum_size = Vector2(0, 63)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="TitleBox" type="MarginContainer" parent="Head" unique_id=1451005984]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 24
+
+[node name="SectionTitle" type="Label" parent="Head/TitleBox" unique_id=428002237]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"PlateTitle"
+theme_override_colors/font_color = Color(0.94509804, 0.8784314, 0.7137255, 1)
+text = "UI_DECK_START"
+
+[node name="CountBox" type="MarginContainer" parent="Head" unique_id=1742025297]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 30
+
+[node name="Count" type="Label" parent="Head/CountBox" unique_id=695255833]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"Strong"
+theme_override_colors/font_color = Color(1, 0.8862745, 0.627451, 1)
+text = "6장"
+
+[node name="NoteBox" type="MarginContainer" parent="Head" unique_id=975939590]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_top = 18
+
+[node name="SectionNote" type="Label" parent="Head/NoteBox" unique_id=862492185]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.8627451, 0.77254903, 0.57254905, 1)
+text = "UI_DECK_START_NOTE"
+
+[node name="Cards" type="GridContainer" parent="." unique_id=2043988968]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 42
+theme_override_constants/v_separation = 27
+columns = 7
+
+[node name="Empty" type="Label" parent="." unique_id=951773174]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 51)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94509804, 0.8784314, 0.7137255, 1)
+text = "UI_DECK_START_EMPTY"
+
+[node name="GapEnd" type="Control" parent="." unique_id=1419349194]
+custom_minimum_size = Vector2(0, 27)
+layout_mode = 2
+mouse_filter = 2

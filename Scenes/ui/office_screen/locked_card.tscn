@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://cbnc1g0ybjy5u"]
+
+[ext_resource type="Script" uid="uid://dlboc0msy0m00" path="res://Scripts/ui/locked_card.gd" id="1_rpy7r"]
+[ext_resource type="Texture2D" uid="uid://b8g8r6mjp3wt7" path="res://Art/ui/ink/paper/card_locked_a.png" id="2_x7k0w"]
+[ext_resource type="Texture2D" uid="uid://cbi6hasmtjgk6" path="res://Art/ui/ink/board/pin_iron.png" id="3_p2ec3"]
+[ext_resource type="Texture2D" uid="uid://dxgtpudn5ktyh" path="res://Art/ui/ink/icons/lock.png" id="4_ot1wk"]
+
+[node name="LockedCard" type="Control" unique_id=1291627831]
+texture_filter = 1
+custom_minimum_size = Vector2(210, 225)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 210.0
+offset_bottom = 225.0
+mouse_filter = 1
+script = ExtResource("1_rpy7r")
+paper = ExtResource("2_x7k0w")
+
+[node name="Paper" type="TextureRect" parent="." unique_id=1507373938]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 216.0
+offset_bottom = 234.0
+mouse_filter = 2
+texture = ExtResource("2_x7k0w")
+
+[node name="Pin" type="TextureRect" parent="." unique_id=16116250]
+layout_mode = 0
+offset_left = 96.0
+offset_top = -6.0
+offset_right = 120.0
+offset_bottom = 18.0
+mouse_filter = 2
+texture = ExtResource("3_p2ec3")
+
+[node name="Lock" type="TextureRect" parent="." unique_id=271413722]
+modulate = Color(0.9137255, 0.9254902, 0.9254902, 1)
+layout_mode = 0
+offset_left = 90.0
+offset_top = 72.0
+offset_right = 120.0
+offset_bottom = 102.0
+mouse_filter = 2
+texture = ExtResource("4_ot1wk")
+stretch_mode = 3
+
+[node name="Name" type="Label" parent="." unique_id=1924716292]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 0
+offset_left = 9.0
+offset_top = 102.0
+offset_right = 201.0
+offset_bottom = 177.0
+theme_type_variation = &"PaperText"
+theme_override_colors/font_color = Color(0.8352941, 0.8509804, 0.8745098, 1)
+theme_override_constants/line_spacing = 3
+text = "덧난 상처"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+text_overrun_behavior = 3
+max_lines_visible = 2
+language = "ko@lw=phrase"
+
+[node name="When" type="Label" parent="." unique_id=258143037]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 0
+offset_left = 6.0
+offset_top = 186.0
+offset_right = 204.0
+offset_bottom = 219.0
+theme_type_variation = &"PaperText"
+theme_override_colors/font_color = Color(0.6039216, 0.627451, 0.67058825, 1)
+text = "4급에 해금"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3

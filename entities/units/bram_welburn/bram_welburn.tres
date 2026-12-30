@@ -17,30 +17,38 @@
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="13_eoqry"]
 [ext_resource type="Script" uid="uid://d1mc58d4xcsay" path="res://Scripts/battle/unit_data.gd" id="14_04rbb"]
 [ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="14_bbsqc"]
-
-[sub_resource type="Resource" id="Resource_xqv06"]
-script = ExtResource("2_1o3yg")
-animation = &"attack"
-frame = 1
-
-[sub_resource type="Resource" id="Resource_oq8gm"]
-script = ExtResource("2_1o3yg")
-animation = &"idle"
+[ext_resource type="Texture2D" uid="uid://i1yem761ghup" path="res://Art/ui/ink/people/bram_welburn.png" id="17_oq8gm"]
+[ext_resource type="Texture2D" uid="uid://c7uu2bjo4vpn6" path="res://Art/ui/ink/people/bram_welburn_small.png" id="18_tyvnk"]
 
 [sub_resource type="Resource" id="Resource_tyvnk"]
 script = ExtResource("2_1o3yg")
 animation = &"attack"
 top = 3
 
+[sub_resource type="Resource" id="Resource_oq8gm"]
+script = ExtResource("2_1o3yg")
+animation = &"idle"
+
 [sub_resource type="Resource" id="Resource_lqs5b"]
 script = ExtResource("2_1o3yg")
 animation = &"hit"
+
+[sub_resource type="Resource" id="Resource_xqv06"]
+script = ExtResource("2_1o3yg")
+animation = &"attack"
+frame = 1
 
 [resource]
 script = ExtResource("14_04rbb")
 name_loc = Dictionary[String, String]({
 "ko": "브람 웰번"
 })
+grade = 2
+intro_loc = Dictionary[String, String]({
+"ko": "북부의 공장 노동자. 동네를 위해 돈을 번다"
+})
+photo = ExtResource("17_oq8gm")
+photo_small = ExtResource("18_tyvnk")
 battle_frames = ExtResource("1_08hrn")
 battle_scale = 10.0
 battle_pixel_art = true

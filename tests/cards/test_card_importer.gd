@@ -327,6 +327,15 @@ func test_import_keeps_build_on_card_and_upgrades():
 	assert_eq(card.build, "bleed")
 	assert_eq(card.upgrades[0].build, "frenzy")
 
+# 열리는 급 (2026-12-30): Godot 담당 칸이라 다시 가져와도 유지
+func test_import_keeps_unlock_grade():
+	_import(_export([_card("c1", "베기")]))
+	var card: CardData = _load(_common("베기"))
+	card.unlock_grade = UnitGrade.Rank.THIRD
+	ResourceSaver.save(card, _common("베기"))
+	_import(_export([_card("c1", "베기", null, 2)]))
+	assert_eq(_load(_common("베기")).unlock_grade, UnitGrade.Rank.THIRD)
+
 func test_import_keeps_dash_range():
 	_import(_export([_card("c1", "베기", null, 1, [_face("베기+", 1)])]))
 	var card: CardData = _load(_common("베기"))

@@ -363,3 +363,49 @@ UI_STAMP_ACCEPTED,쪽지의 작은 도장,수락함,TAKEN
 UI_STAMP_ACCEPT,의뢰서의 큰 도장,수락,TAKEN
 UI_STAMP_DONE,끝낸 의뢰의 도장,끝냄,DONE
 UI_STAMP_URGENT,급한 의뢰의 딱지와 둥근 도장,급함,RUSH
+UI_GRADE_TRAINEE,사원의 급,수습,Trainee
+UI_GRADE_FIFTH,사원의 급. 영어는 짧은 이름만 (문장에서는 뒤에 class 를 붙인다),5급,5th
+UI_GRADE_FOURTH,사원의 급,4급,4th
+UI_GRADE_THIRD,사원의 급,3급,3rd
+UI_GRADE_SECOND,사원의 급,2급,2nd
+UI_GRADE_FIRST,사원의 급,1급,1st
+UI_GRADE_KNIGHT,사원의 급 (가장 높음),기사,Knight
+UI_GRADE_MARK_TRAINEE,둥근 급 도장의 짧은 글,수습,T
+UI_GRADE_MARK_FIFTH,둥근 급 도장의 짧은 글,5급,5th
+UI_GRADE_MARK_FOURTH,둥근 급 도장의 짧은 글,4급,4th
+UI_GRADE_MARK_THIRD,둥근 급 도장의 짧은 글,3급,3rd
+UI_GRADE_MARK_SECOND,둥근 급 도장의 짧은 글,2급,2nd
+UI_GRADE_MARK_FIRST,둥근 급 도장의 짧은 글,1급,1st
+UI_GRADE_MARK_KNIGHT,둥근 급 도장의 짧은 글,기사,K
+UI_STAT_HP,명부의 능력치,체력,HP
+UI_STAT_ATTACK,명부의 능력치,공격,Attack
+UI_STAT_DEFENSE,명부의 능력치,방어,Defense
+UI_STAT_SP,명부의 능력치,SP,SP
+UI_STAT_MOVE,명부의 능력치,이동,Move
+UI_STAT_SPEED,명부의 능력치,속도,Speed
+UI_EQUIP_WEAPON,비어 있는 장비 칸,무기,Weapon
+UI_EQUIP_ARMOR,비어 있는 장비 칸,방어구,Armor
+UI_EQUIP_ACCESSORY,비어 있는 장비 칸,장신구,Trinket
+UI_ROSTER_EMPTY,급으로 걸렀는데 사람이 없음,이 급에는 아직 아무도 없다,No one is in this class yet
+UI_ROSTER_NO_INTRO,한 줄 소개가 없음,아직 적힌 것이 없다,Nothing written yet
+UI_ROSTER_PASSIVES,명부의 패시브 줄,패시브,Passives
+UI_ROSTER_NO_PASSIVE,패시브가 없음,없음,None
+UI_ROSTER_EQUIPMENT,명부의 장비 줄,장비,Gear
+UI_ROSTER_NEXT,다음에 카드가 열리는 급과 장수,{grade}이(가) 되면 카드 {count}장이 열린다,New cards at {grade} class: {count}
+UI_ROSTER_TOP_GRADE,기사,가장 높은 급이다,Already the highest class
+UI_ROSTER_NO_NEXT,더 열릴 카드가 없음,급마다 열릴 카드는 아직 없다,No cards to unlock by class yet
+UI_ROSTER_DECK,명부의 버튼,덱 보기,View deck
+UI_DECK_TITLE,덱 보기의 이름판,{name}의 덱,{name}'s deck
+UI_DECK_GRADE_NOW,덱 보기 이름판 옆,지금 %s,Now %s class
+UI_DECK_COUNT,카드 장수,%d장,%d
+UI_DECK_START,덱 보기의 첫 묶음,시작 덱,Start deck
+UI_DECK_START_NOTE,시작 덱 설명,의뢰를 시작할 때 들고 간다,Taken along when a request begins
+UI_DECK_START_EMPTY,시작 덱이 없음,시작 덱이 비어 있다,The start deck is empty
+UI_DECK_OPEN,덱 보기의 둘째 묶음,사용 가능한 카드,Available cards
+UI_DECK_OPEN_NOTE,사용 가능한 카드 설명,의뢰 중 보상과 상점에서 나온다,Found in rewards and shops during a request
+UI_DECK_OPEN_EMPTY,사용 가능한 카드가 없음,시작 덱 말고는 아직 없다,Nothing beyond the start deck yet
+UI_DECK_LOCKED,덱 보기의 셋째 묶음,아직 잠긴 카드,Locked cards
+UI_DECK_LOCKED_NOTE,잠긴 카드 설명,승급하면 열린다,Unlocked by promotion
+UI_DECK_LOCKED_UNTIL,잠긴 카드가 열리는 급,%s에 해금,At %s class
+UI_DECK_NO_CARDS,카드가 하나도 없는 사람,아직 카드가 없다,No cards yet
+UI_DECK_NO_CARDS_HINT,카드가 하나도 없는 사람,이 사람의 카드를 만들면 여기에 꽂힌다,Cards made for this person will be pinned here

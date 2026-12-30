@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="RosterData" format=3 uid="uid://2241y78ua0j3"]
+
+[ext_resource type="Script" uid="uid://lf2inhr2jsvd" path="res://Scripts/battle/roster_data.gd" id="1_6olda"]
+[ext_resource type="Script" uid="uid://d1mc58d4xcsay" path="res://Scripts/battle/unit_data.gd" id="2_73aah"]
+[ext_resource type="Resource" uid="uid://b0dqweeokxjet" path="res://entities/units/hongyeon/hongyeon.tres" id="3_4dl6s"]
+[ext_resource type="Resource" uid="uid://bwufsyync5wwf" path="res://entities/units/protagonist/protagonist.tres" id="4_eqi1o"]
+[ext_resource type="Resource" uid="uid://bwlfpjsus5qu" path="res://entities/units/serian/serian.tres" id="5_nmltm"]
+[ext_resource type="Resource" uid="uid://b1mvfbsokntdu" path="res://entities/units/bram_welburn/bram_welburn.tres" id="6_oe0w3"]
+[ext_resource type="Resource" uid="uid://cshnt6vc5c0k3" path="res://entities/units/kasper_holt/kasper_holt.tres" id="7_pe3x7"]
+[ext_resource type="Resource" uid="uid://cw0q6wcvie4d1" path="res://entities/units/wes_brandt/wes_brandt.tres" id="8_uqou7"]
+[ext_resource type="Resource" uid="uid://ciwheyan4najq" path="res://entities/units/ines_halver/ines_halver.tres" id="9_yle7p"]
+[ext_resource type="Resource" uid="uid://dtwvmu0i7qfq1" path="res://entities/units/favilla/favilla.tres" id="10_g14of"]
+[ext_resource type="Resource" uid="uid://drosts2fjrpjs" path="res://entities/units/hayeon/hayeon.tres" id="11_f2yh0"]
+[ext_resource type="Resource" uid="uid://ch8yf8t555qjj" path="res://entities/units/edmund/edmund.tres" id="12_dhbmn"]
+[ext_resource type="Resource" uid="uid://bruw0vyfwbuk6" path="res://entities/units/julian_marceu/julian_marceu.tres" id="13_eohx0"]
+[ext_resource type="Resource" uid="uid://cahg8qdyv0s1" path="res://entities/units/cheongun/cheongun.tres" id="14_u5cso"]
+[ext_resource type="Resource" uid="uid://dlmdhke3edlc0" path="res://entities/units/mo_liang/mo_liang.tres" id="15_4phrj"]
+
+[resource]
+script = ExtResource("1_6olda")
+units = Array[ExtResource("2_73aah")]([ExtResource("3_4dl6s"), ExtResource("4_eqi1o"), ExtResource("5_nmltm"), ExtResource("6_oe0w3"), ExtResource("7_pe3x7"), ExtResource("8_uqou7"), ExtResource("9_yle7p"), ExtResource("10_g14of"), ExtResource("11_f2yh0"), ExtResource("12_dhbmn"), ExtResource("13_eohx0"), ExtResource("14_u5cso"), ExtResource("15_4phrj")])

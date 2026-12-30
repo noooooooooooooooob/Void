@@ -56,6 +56,13 @@ func test_colours_are_darkened_for_paper():
 	assert_almost_eq(UiInk.on_paper(UiInk.RED).h, UiInk.RED.h, .01, "색조는 그대로")
 
 
+# 먹 위의 흐린 색(피의 갈망·낮잠)을 그대로 어둡게만 하면 종이 위에서 흙빛이 된다
+func test_muted_colours_get_vivid_on_paper():
+	for c in [Color("a8605a"), Color("7fa9cf")]:
+		assert_gt(UiInk.on_paper(c).s, .6, c.to_html(false))
+	assert_lt(UiInk.on_paper(Color("8a919d")).s, .3, "안개의 회색은 회색으로")
+
+
 func _light(c: Color) -> float:
 	return c.srgb_to_linear().get_luminance()
 

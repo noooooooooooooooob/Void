@@ -134,6 +134,7 @@ category = "special"
 attack_type = "self"
 keywords = PackedStringArray("43vgq4le8g7ma4i9bc0u", "d22dskk3ouqo23i46ahj")
 upgrades = Array[ExtResource("4_6l057")]([SubResource("Resource_e1tl6"), SubResource("Resource_fmx2y"), SubResource("Resource_a87cs")])
+unlock_grade = 5
 build = "frenzy"
 conditions = Array[ExtResource("1_8lmak")]([SubResource("Resource_lhwmi")])
 effects = Array[ExtResource("3_xih61")]([SubResource("Resource_2iccy")])

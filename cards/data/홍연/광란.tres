@@ -148,6 +148,7 @@ description_loc = Dictionary[String, String]({
 })
 keywords = PackedStringArray()
 upgrades = Array[ExtResource("4_wdu5i")]([SubResource("Resource_dcjjb"), SubResource("Resource_l6qaf"), SubResource("Resource_pws4a")])
+unlock_grade = 3
 build = "frenzy"
 effects = Array[ExtResource("3_d01xj")]([SubResource("Resource_w8hys")])
 performance = ExtResource("6_y35xu")

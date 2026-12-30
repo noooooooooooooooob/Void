@@ -11,30 +11,38 @@
 [ext_resource type="Script" uid="uid://bg4kl3xvdawc2" path="res://Scripts/instincts/instinct_data.gd" id="8_8rrgk"]
 [ext_resource type="Script" uid="uid://n76kyaheekpc" path="res://Scripts/statuses/status_data.gd" id="8_lahkn"]
 [ext_resource type="Script" uid="uid://d1mc58d4xcsay" path="res://Scripts/battle/unit_data.gd" id="9_y855w"]
+[ext_resource type="Texture2D" uid="uid://s55qjusmww5y" path="res://Art/ui/ink/people/serian.png" id="11_w42mh"]
+[ext_resource type="Texture2D" uid="uid://bj1udxpuk8nnd" path="res://Art/ui/ink/people/serian_small.png" id="12_xxv8d"]
 
-[sub_resource type="Resource" id="Resource_xnswt"]
+[sub_resource type="Resource" id="Resource_xxv8d"]
 script = ExtResource("2_sf2hw")
 animation = &"attack"
-frame = 1
 
 [sub_resource type="Resource" id="Resource_w42mh"]
 script = ExtResource("2_sf2hw")
 animation = &"idle"
 top = 2
 
-[sub_resource type="Resource" id="Resource_xxv8d"]
-script = ExtResource("2_sf2hw")
-animation = &"attack"
-
 [sub_resource type="Resource" id="Resource_vliuq"]
 script = ExtResource("2_sf2hw")
 animation = &"hit"
+
+[sub_resource type="Resource" id="Resource_xnswt"]
+script = ExtResource("2_sf2hw")
+animation = &"attack"
+frame = 1
 
 [resource]
 script = ExtResource("9_y855w")
 name_loc = Dictionary[String, String]({
 "ko": "세리안"
 })
+grade = 1
+intro_loc = Dictionary[String, String]({
+"ko": "북부의 대장장이. 더 많은 장비를 보러 왔다"
+})
+photo = ExtResource("11_w42mh")
+photo_small = ExtResource("12_xxv8d")
 battle_frames = ExtResource("1_ov1k5")
 battle_scale = 10.0
 battle_pixel_art = true

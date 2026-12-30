@@ -39,6 +39,9 @@ extends Resource
 @export var upgrades: Array[CardData] = []
 
 @export_group("Godot")
+## 이 급부터 전투 보상과 상점에 나온다 (2026-12-30, Godot 담당 칸 — 카드 가져오기가 덮어쓰지 않음). TRAINEE(수습) = 처음부터.
+## 덱 보기에서는 급이 모자라면 "아직 잠긴 카드"에 꽂힌다. 강화 카드에는 뜻이 없다 (원래 카드의 급을 본다).
+@export var unlock_grade: UnitGrade.Rank = UnitGrade.Rank.TRAINEE
 ## 빌드 분류 (홍연 3단계 2026-12-05, 사용자 결정: 웹 에디터엔 없고 Godot 담당 칸 — 카드 가져오기가 덮어쓰지 않음).
 ## none 없음(세지 않음) / bleed 출혈 / frenzy 광폭 / survival 생존 / link 연계 / common 공용.
 ## 전투에서 쓴 카드의 빌드를 세어, 본능 고르기 후보 1장을 "가장 많이 쓴 빌드"에서 뽑는다.

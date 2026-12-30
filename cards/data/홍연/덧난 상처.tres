@@ -131,6 +131,7 @@ category = "skill"
 attack_type = "ranged"
 keywords = PackedStringArray()
 upgrades = Array[ExtResource("4_4y1mb")]([SubResource("Resource_tl815"), SubResource("Resource_fharg"), SubResource("Resource_s7nbm")])
+unlock_grade = 2
 build = "bleed"
 effects = Array[ExtResource("3_aj1xx")]([SubResource("Resource_ibiu0")])
 performance = ExtResource("5_tl815")

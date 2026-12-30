@@ -1,8 +1,9 @@
 @tool  # 에디터에서 글을 바꾸면 도장 크기가 바로 따라오게
 class_name Stamp
 extends SubViewportContainer
-## 종이에 찍힌 도장 하나. 글과 테두리를 도트 크기로 작게 그린 뒤 3배로 키우고, 셰이더(stamp.gdshader)가 잉크가 덜 묻은 자리를 비운다.
-## 씬 세 개 (`Scenes/ui/stamp/`): stamp(쪽지의 작은 도장, 오른쪽이 조금씩 올라감) · stamp_big(비스듬히 크게) · stamp_round(둥근 도장).
+## 종이에 찍힌 도장 하나. 글과 테두리를 곱게 그려 두면 셰이더(stamp.gdshader)가 도트로 찍고, 잉크가 덜 묻은 자리를 비운다.
+## 씬 네 개 (`Scenes/ui/stamp/`): stamp(쪽지의 작은 도장, 오른쪽이 조금씩 올라감) · stamp_big(비스듬히 크게) · stamp_round(둥근 도장) ·
+## stamp_grade(사원 명부의 급 도장, stamp_round 를 줄인 것).
 ## 색은 이 노드의 Self Modulate, 닳은 정도는 Material 의 값, 테두리와 글꼴은 안쪽 Body·Word 노드에서 고친다.
 ## 글이 길어지면 도장도 커진다. 종이 오른쪽에 놓을 때는 Grow Horizontal 을 Begin 으로 두어 왼쪽으로 자라게 한다.
 
@@ -31,8 +32,11 @@ extends SubViewportContainer
 	set(v):
 		fixed_size = v
 		_fit()
-## Body 안에서 도트 하나의 크기 (px). 작은 도장은 화면과 같은 3, 기울여 찍는 큰 도장은 12 (글씨의 선이 곱게 나온다)
+## Body 안에서 도트 하나의 크기 (px). 도트 글꼴을 쓰는 작은 도장은 화면과 같은 3, 기울여 찍는 도장은 6 (글씨의 선이 곱게 나온다)
 @export var fine := 3.0
+
+## 도트 하나를 가로·세로로 몇 번 재는지 (stamp.gdshader 의 SAMPLES 와 같게)
+const SAMPLES := 3.0
 
 
 func _ready() -> void:
@@ -63,11 +67,11 @@ func _fit() -> void:
 	var dots := Vector2.ONE * fixed_size
 	if fixed_size == 0:
 		dots = (Transform2D(deg_to_rad(angle), Vector2.ZERO) * Rect2(Vector2.ZERO, body.size / fine)).size.snappedf(0.01).ceil()
-	# 3. 가운데에 놓고 도트 크기로 줄여 그린다
+	# 3. 가운데에 놓고, 도트 하나가 SAMPLES 칸이 되게 줄여 그린다
 	body.pivot_offset = body.size / 2.0
-	body.scale = Vector2.ONE / fine
+	body.scale = Vector2.ONE * SAMPLES / fine
 	body.rotation_degrees = angle
-	body.position = dots / 2.0 - body.pivot_offset
+	body.position = dots * SAMPLES / 2.0 - body.pivot_offset
 	# 4. 오른쪽이 올라가는 도장은 올라간 만큼 더 높다
 	var rise: Variant = (material as ShaderMaterial).get_shader_parameter("rise_every")
 	if rise:

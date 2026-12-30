@@ -109,8 +109,8 @@ func test_tag_heights_are_whole_dots():
 		assert_eq(b.get_combined_minimum_size().y, q[1], q[0])
 
 
-## 보드의 이름판, 새 의뢰 수 딱지, 사진의 흰 테두리는 PanelContainer 의 변형
+## 보드의 이름판, 딱지, 사진의 흰 테두리, 지도 이름표, 명부의 칸들은 PanelContainer 의 변형
 func test_board_parts():
-	for v in ["BoardPlate", "Badge", "PhotoPaper", "PhotoPaperSmall"]:
+	for v in ["BoardPlate", "Badge", "PhotoPaper", "PhotoPaperSmall", "MapTag", "MapTagHover", "MapTagOn", "LadderStep", "LadderStepOn", "EquipBox", "EquipBoxWorn", "CountTag"]:
 		assert_eq(THEME.get_type_variation_base(v), &"PanelContainer", v)
 		assert_true(THEME.has_stylebox("panel", v), v)
