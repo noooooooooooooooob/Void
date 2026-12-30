@@ -46,6 +46,9 @@ region_loc = Dictionary[String, String]({
 enemies_loc = Dictionary[String, String]({
 "ko": "비친 기사 · 거울 사제 · 유령 등불"
 })
+cleared_loc = Dictionary[String, String]({
+"ko": "푸른 궁전에 아침이 들었다"
+})
 difficulty = 2
 background = ExtResource("1_jhxca")
 weathers = Array[ExtResource("8_r5xek")]([ExtResource("9_opc7y"), ExtResource("10_dyi8y")])

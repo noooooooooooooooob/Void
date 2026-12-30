@@ -53,8 +53,8 @@ script = ExtResource("1_tv5ph")
 
 [node name="Frame" type="ColorRect" parent="." unique_id=1127448023]
 layout_mode = 0
+anchor_right = 1.0
 offset_top = 33.0
-offset_right = 96.0
 offset_bottom = 51.0
 mouse_filter = 2
 color = Color(0.043137256, 0.043137256, 0.05490196, 1)
@@ -62,9 +62,10 @@ color = Color(0.043137256, 0.043137256, 0.05490196, 1)
 [node name="Back" type="ColorRect" parent="." unique_id=434122507]
 unique_name_in_owner = true
 layout_mode = 0
+anchor_right = 1.0
 offset_left = 3.0
 offset_top = 36.0
-offset_right = 93.0
+offset_right = -3.0
 offset_bottom = 48.0
 mouse_filter = 2
 color = Color(0.22745098, 0.23921569, 0.27450982, 1)

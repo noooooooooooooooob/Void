@@ -46,3 +46,44 @@ func test_preview_of_same_value_shows_nothing() -> void:
 	var t := _tag(100, 100)
 	t.preview(100)
 	assert_false(t.get_node("%After").visible)
+
+
+# 줄어들면 숫자는 바로, 막대는 잃은 만큼이 하얗게 남았다가 따라 줄어든다
+func test_loss_drains_the_bar() -> void:
+	var t := _tag(60, 100)
+	t.move_to(30)
+	assert_eq(t.get_node("%Number").text, "30")
+	assert_almost_eq(t.fill_ratio(), 0.30, 0.02)
+	assert_true(t.get_node("%Next").visible, "잃은 만큼이 남아 있다")
+	assert_almost_eq(t.get_node("%Next").size.x / t.get_node("%Back").size.x, 0.30, 0.05)
+	await wait_seconds(1.2)
+	assert_false(t.get_node("%Next").visible)
+
+
+# 늘어나면 숫자는 바로, 막대는 차오른다
+func test_gain_fills_the_bar() -> void:
+	var t := _tag(30, 100)
+	t.move_to(60)
+	assert_eq(t.get_node("%Number").text, "60")
+	assert_lt(t.fill_ratio(), 0.4)
+	await wait_seconds(1.2)
+	assert_almost_eq(t.fill_ratio(), 0.60, 0.01)
+
+
+func test_no_motion_when_ink_motion_is_off() -> void:
+	GameSettings.ink_motion = false
+	var t := _tag(60, 100)
+	t.move_to(30)
+	GameSettings.ink_motion = true
+	assert_false(t.get_node("%Next").visible)
+	assert_almost_eq(t.fill_ratio(), 0.30, 0.01)
+
+
+# 자리에 맞춰 넓히면 막대도 같이 넓어진다
+func test_bar_follows_the_width() -> void:
+	var t: HpTag = TAG.instantiate()
+	t.size.x = 120.0
+	add_child_autofree(t)
+	t.set_hp(50, 100)
+	assert_almost_eq(t.get_node("%Back").size.x, 114.0, 0.01)
+	assert_almost_eq(t.fill_ratio(), 0.5, 0.02)

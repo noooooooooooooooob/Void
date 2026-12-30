@@ -7,26 +7,27 @@ extends Node
 ##   공허 지도에서 수락한 의뢰 핀 → "공허로 진입" → start_request() → 지도(StageMap) → 걸어가서 enter_current()
 ##     (지도 씬을 F6 으로 바로 열면 StageMap 이 start_run() 한다)
 ##     전투·엘리트·보스 → 전투 화면(stage 모드) → 승리 complete_node() / 패배 fail_run()
-##     이벤트·휴식 → 방 화면(RoomScreen) → 선택지·다음 complete_node()
+##     이벤트·버려진 짐·휴식 → 그 방 화면(RoomScreen) → 고르면 complete_node()
 ##     상점 → 상점 화면(ShopScreen) → 나가기 complete_node()
-##     결정 → 수호자 전투 → 지도에서 purify() / 버려진 짐 → 지도에서 바로 pick_loot()
-##   complete_node() 후 보스까지 끝났으면 방 화면(의뢰 성공) → "처음으로" end_run() → 사무소
+##     결정 → 수호자 전투 → 지도에서 purify()
+##   complete_node() 후 보스까지 끝났으면 정화 화면(ClearScreen) → "사무소로" finish_run() → 사무소
 ## 규칙 (CLAUDE.md 의뢰 스테이지): 의뢰 안에서는 체력 유지, HP 0 파티원은 남은 전투 제외,
 ##   의뢰가 끝나면 전원 회복(다음 start_run 에서 파티를 새로 만든다)
 
 ## 수락한 의뢰 목록이 바뀌었다 (게시판·공허 지도가 다시 그린다)
 signal accepted_changed
 
-## 방 화면이 무엇을 보여줄지
-## 상점은 상점 화면(ShopScreen)이 맡아서 방 화면에는 오지 않는다 (2026-11-17)
-enum Room { EVENT, CLEAR, REST }
-
 ## 씬 경로 (파일을 옮기면 여기도 고친다)
 ## 의뢰가 끝나면(성공·실패) 돌아갈 사무소 (2026-11-21, 그전엔 시작 화면)
 const OFFICE_SCENE := "res://Scenes/ui/office_screen/office_screen.tscn"
 const STAGE_MAP_SCENE := "res://Scenes/ui/stage_map/stage_map.tscn"
 const BATTLE_SCENE := "res://Scenes/ui/battle_screen/battle_screen.tscn"
-const ROOM_SCENE := "res://Scenes/ui/room_screen/room_screen.tscn"
+## 의뢰 안의 방: 이벤트 칸(지금은 빈집 하나) / 버려진 짐 / 휴식. 모두 room_screen.tscn 을 상속한 씬 (2026-12-30)
+const EVENT_SCENE := "res://Scenes/ui/room_screen/house_room.tscn"
+const LOOT_SCENE := "res://Scenes/ui/room_screen/loot_room.tscn"
+const REST_SCENE := "res://Scenes/ui/room_screen/rest_room.tscn"
+## 보스까지 끝낸 뒤: 정화했다
+const CLEAR_SCENE := "res://Scenes/ui/room_screen/clear_screen.tscn"
 ## 상점 노드가 여는 상점 화면 (상점 설계 2026-11-17)
 const SHOP_SCENE := "res://Scenes/ui/shop_screen/shop_screen.tscn"
 ## 일반 전투 노드가 쓰는 전투 데이터 (지금은 시험 전투 하나. 노드별 전투 데이터는 나중에)
@@ -182,15 +183,21 @@ func enter_current() -> void:
 	_go(scene_for(node))
 
 
-## 지금 칸의 버려진 짐을 줍는다. 등불이었으면 true, 공허 조각이었으면 false
-func pick_loot() -> bool:
-	var node := progress.enter()
-	progress.complete()
-	if node.gives_lamp:
+## 들어가 있는 칸의 버려진 짐을 챙긴다. 등불이었으면 true, 공허 조각이었으면 false. 칸을 끝내는 것은 따로다 (complete_node)
+func take_loot() -> bool:
+	if progress.entering.gives_lamp:
 		progress.lamp += EXPLORE.loot_lamp
-	else:
-		wallet.add(EXPLORE.loot_shards)
-	return node.gives_lamp
+		return true
+	wallet.add(EXPLORE.loot_shards)
+	return false
+
+
+## 길에서 바로 줍는 짐 (첫 원정): 들어가서 챙기고 그 칸을 끝낸다. 돌려주는 값은 take_loot 와 같다
+func pick_loot() -> bool:
+	progress.enter()
+	var got_lamp := take_loot()
+	progress.complete()
+	return got_lamp
 
 
 ## 지금 칸의 결정을 정화한다 (수호자를 이긴 뒤에만)
@@ -199,10 +206,15 @@ func purify() -> void:
 	progress.purify(FirstFloor.RECOVER_LIGHT if expedition else EXPLORE.purify_lamp)
 
 
-## 이벤트 첫째 선택지: 살아 있는 전원이 HP 를 잃고(1 은 남는다) 공허 조각을 얻는다
+## 이벤트 첫째 선택지를 고르면 u 에게 남는 HP (1 은 남는다). 고르기 전에 보여 주는 값과 실제가 같게 여기서만 센다
+func event_hp_after(u: BattleUnit) -> int:
+	return maxi(1, u.hp - EXPLORE.event_hp_loss)
+
+
+## 이벤트 첫째 선택지: 살아 있는 전원이 HP 를 잃고 공허 조각을 얻는다
 func event_take_shards() -> void:
 	for u in living_party():
-		u.hp = maxi(1, u.hp - EXPLORE.event_hp_loss)
+		u.hp = event_hp_after(u)
 	wallet.add(EXPLORE.event_shards)
 
 
@@ -239,13 +251,18 @@ func field_statuses() -> Array[FieldStatus]:
 	return out
 
 
-## 노드 종류마다 여는 화면: 전투·엘리트·보스·결정(수호자) → 전투 화면, 상점 → 상점 화면, 이벤트·휴식 → 방 화면
+## 노드 종류마다 여는 화면: 전투·엘리트·보스·결정(수호자) → 전투 화면, 상점 → 상점 화면, 나머지는 저마다의 방
 func scene_for(node: StageNode) -> String:
 	if node.is_battle():
 		return BATTLE_SCENE
-	if node.kind == StageNode.Kind.SHOP:
-		return SHOP_SCENE
-	return ROOM_SCENE
+	match node.kind:
+		StageNode.Kind.SHOP:
+			return SHOP_SCENE
+		StageNode.Kind.REST:
+			return REST_SCENE
+		StageNode.Kind.LOOT:
+			return LOOT_SCENE
+	return EVENT_SCENE
 
 
 ## 지금 전투 노드에 들어가 있는지 (전투 화면이 의뢰 모드로 돌지 판단)
@@ -313,17 +330,7 @@ func living_party() -> Array[BattleUnit]:
 	return out
 
 
-## 방 화면이 보여줄 것: 보스까지 끝났으면 의뢰 성공, 아니면 들어가 있는 노드 종류(휴식/이벤트)
-func room() -> Room:
-	if is_active() and progress.is_finished():
-		return Room.CLEAR
-	if is_active() and progress.entering != null and progress.entering.kind == StageNode.Kind.REST:
-		return Room.REST
-	return Room.EVENT
-
-
-## 들어가 있던 노드를 끝낸다 (전투 승리, 이벤트 선택, 상점 다음).
-## 보스였으면 방 화면(의뢰 성공), 아니면 지도로 돌아간다
+## 들어가 있던 노드를 끝낸다 (전투 승리, 방에서 고른 뒤, 상점 나가기). 갈 곳은 next_scene
 func complete_node() -> void:
 	if not is_active():
 		_go(OFFICE_SCENE)
@@ -331,10 +338,12 @@ func complete_node() -> void:
 	if expedition and in_battle():
 		expedition.fights += 1
 	progress.complete()
-	if progress.is_finished() and not expedition:
-		_go(ROOM_SCENE)
-	else:
-		_go(chart())
+	_go(next_scene())
+
+
+## 칸을 끝낸 다음에 여는 화면: 보스까지 끝났으면 정화 화면, 아니면 지도. 첫 원정은 끝도 지도에서 맺는다
+func next_scene() -> String:
+	return CLEAR_SCENE if progress.is_finished() and not expedition else chart()
 
 
 ## 의뢰 실패 (전투 패배): 의뢰를 끝내고 사무소로
@@ -350,7 +359,7 @@ func leave_run() -> void:
 	_go(OFFICE_SCENE)
 
 
-## 의뢰 성공 화면의 "처음으로": 의뢰를 끝내고 사무소로. 성공한 의뢰는 수락 목록에서 빠지고 끝낸 의뢰로 남는다
+## 정화 화면의 "사무소로": 의뢰를 끝내고 사무소로. 성공한 의뢰는 수락 목록에서 빠지고 끝낸 의뢰로 남는다
 func finish_run() -> void:
 	var continue_story := false
 	if expedition:

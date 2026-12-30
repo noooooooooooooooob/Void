@@ -208,11 +208,9 @@ _data = {
 [node name="InstinctPick" type="Control" unique_id=1540008728]
 texture_filter = 1
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 1920.0
-offset_bottom = 1080.0
 script = ExtResource("1_c4a53")
 
 [node name="Ink" type="ColorRect" parent="." unique_id=23832865]

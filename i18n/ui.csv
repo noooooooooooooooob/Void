@@ -107,8 +107,6 @@ UI_STAGE_PURIFY_BODY,정화 안내 (두 줄),정화하면 이 효과가 꺼지�
 UI_STAGE_PURIFY_BATTLES,정화 안내: 사라지는 전투,이 구역에 남은 전투 {count}곳과 그 보상도 사라진다.,The {count} battles left in this zone vanish along with their rewards.
 UI_STAGE_PURIFIED,정화한 뒤 안내,땅이 되살아난다. 이 구역에서는 등불이 줄지 않는다.,The land revives. Your lamp no longer burns down here.
 UI_STAGE_LEFT_CRYSTAL,정화를 미룬 뒤 안내,다시 오면 정화할 수 있다.,You can come back to purify it.
-UI_STAGE_LOOT_LAMP,짐에서 등불을 얻음,등불 기름을 찾았다. 등불 +{lamp},You find lamp oil. Lamp +{lamp}
-UI_STAGE_LOOT_SHARDS,짐에서 조각을 얻음,공허 조각을 찾았다. 조각 +{shards},You find void shards. Shards +{shards}
 UI_STAGE_CRYSTAL_ON,결정 효과 줄,{name}: {effect},{name}: {effect}
 UI_STAGE_CRYSTAL_PURE,정화한 결정 줄,{name}: 정화함,{name}: purified
 UI_STAGE_MEMBER,파티원 체력 줄,{name}  {hp}/{max},{name}  {hp}/{max}
@@ -129,16 +127,28 @@ UI_SHOP_SOLD,상점 팔린 칸 버튼,판매됨,Sold
 UI_SHOP_REMOVE_BTN,덱 패널 카드 제거 버튼,제거,Remove
 UI_SHOP_UPGRADE_BTN,덱 패널 카드 강화 버튼,강화,Upgrade
 UI_SHOP_SELECT,강화 후보 선택 버튼,선택,Select
-UI_ROOM_EVENT,이벤트 방 제목,이벤트,Event
-UI_ROOM_EVENT_BODY,이벤트 방 본문,빈집 안에서 무언가 반짝인다.,Something glints inside an empty house.
-UI_ROOM_CHOICE_A,이벤트 첫째 선택지,"들어가 본다: 전원 HP −{hp}, 공허 조각 +{shards}","Go in: everyone HP −{hp}, Void Shards +{shards}"
-UI_ROOM_CHOICE_B,이벤트 둘째 선택지,기름만 챙긴다: 등불 +{lamp},Just take the oil: Lamp +{lamp}
-UI_ROOM_REST,휴식 방 제목,휴식,Rest
-UI_ROOM_REST_BODY,휴식 방 본문 (두 줄),잠시 숨을 돌린다.\n살아 있는 전원이 최대 HP의 {percent}%를 회복한다.,You catch your breath.\nEveryone standing heals {percent}% of max HP.
-UI_ROOM_NEXT,방 다음 버튼,다음,Next
-UI_ROOM_CLEAR,의뢰 성공 제목,의뢰 성공,Request Complete
-UI_ROOM_CLEAR_BODY,의뢰 성공 본문,보스를 쓰러뜨렸다.,The boss is down.
-UI_ROOM_RESTART,의뢰 성공 후 버튼,처음으로,Back to Start
+UI_ROOM_REST_BODY,휴식 방 본문,모닥불을 피우고 숨을 돌린다.,You light a fire and catch your breath.
+UI_ROOM_CLEAR,의뢰를 보스까지 끝낸 화면의 큰 글자,정화했다,Purified
+UI_ROOM_ALL_HP,방에서 고를 것에 적는 모두의 HP 변화 ({change} = -6 또는 +30%),모두 {change},All {change}
+UI_ROOM_HOUSE_TITLE,빈집(이벤트 칸) 제목,빈집,Empty House
+UI_ROOM_HOUSE_BODY,빈집 본문,빈집 안에서 무언가 반짝인다.,Something glints inside an empty house.
+UI_ROOM_HOUSE_ENTER,빈집 첫째: HP 를 잃고 조각,들어가 본다,Go inside
+UI_ROOM_HOUSE_ENTER_DONE,빈집 첫째를 고른 뒤,깨진 창틀에 긁혔지만 조각을 한 움큼 쥐고 나왔다.,"The broken window left scratches, but you come out with a handful of shards."
+UI_ROOM_HOUSE_OIL,빈집 둘째: 등불,기름만 챙긴다,Take only the oil
+UI_ROOM_HOUSE_OIL_DONE,빈집 둘째를 고른 뒤,문 앞의 기름통을 챙겼다.,You take the oil can by the door.
+UI_ROOM_LOOT_TITLE,버려진 짐 방 제목,버려진 짐,Abandoned Pack
+UI_ROOM_LOOT_BODY,버려진 짐 본문,누군가 급히 내려놓고 간 짐이다.,Someone dropped this in a hurry.
+UI_ROOM_LOOT_OIL,버려진 짐에 등불 기름이 들었을 때,기름을 챙긴다,Take the oil
+UI_ROOM_LOOT_OIL_DONE,기름을 챙긴 뒤,등불에 기름을 채웠다.,You refill the lamp.
+UI_ROOM_LOOT_SHARDS,버려진 짐에 공허 조각이 들었을 때,조각을 챙긴다,Take the shards
+UI_ROOM_LOOT_SHARDS_DONE,조각을 챙긴 뒤,짐 속에서 공허 조각을 찾았다.,You find void shards in the pack.
+UI_ROOM_REST_TITLE,휴식 방 제목,휴식,Rest
+UI_ROOM_REST_TAKE,휴식 첫째: 회복,쉰다,Rest
+UI_ROOM_REST_TAKE_DONE,쉰 뒤,몸이 한결 가벼워졌다.,Everyone feels a little lighter.
+UI_ROOM_REST_SKIP,휴식 둘째: 아무 일 없음,그냥 간다,Move on
+UI_ROOM_REST_SKIP_DONE,그냥 갈 때,불씨만 살려 두고 길을 나선다.,You leave the embers glowing and set off.
+UI_ROOM_CLEAR_LINE,정화 화면의 한 줄: 의뢰에 적어 둔 글이 없을 때,{place}의 색이 돌아왔다,Color returns to {place}
+UI_ROOM_CLEAR_LINE_PLAIN,정화 화면의 한 줄: 장소 이름도 없을 때,이곳의 색이 돌아왔다,Color returns to this place
 UI_GALLERY_ALL,카드 갤러리 전체 탭,전체,All
 UI_GALLERY_COMMON,카드 갤러리 공용 덱 이름,공용,Common
 UI_GALLERY_EMPTY,카드 갤러리 카드 없음 안내,카드가 없어요. 프로젝트 → 도구 → 카드 가져오기... 로 먼저 가져오세요.,No cards yet. Import them first with Project → Tools → Import Cards...

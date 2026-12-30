@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://dtanj53sxqr7m"]
+
+[ext_resource type="Script" uid="uid://doqh6lhiarkrw" path="res://Scripts/ui/party_crowd.gd" id="1_f7mkt"]
+[ext_resource type="PackedScene" uid="uid://cjrph6yvtrqbd" path="res://Scenes/ui/party_crowd/party_figure.tscn" id="2_v85td"]
+[ext_resource type="Resource" uid="uid://bwlfpjsus5qu" path="res://entities/units/serian/serian.tres" id="3_gxha6"]
+[ext_resource type="Resource" uid="uid://bwufsyync5wwf" path="res://entities/units/protagonist/protagonist.tres" id="4_t651v"]
+[ext_resource type="Resource" uid="uid://b1mvfbsokntdu" path="res://entities/units/bram_welburn/bram_welburn.tres" id="5_sdilk"]
+
+[node name="PartyCrowd" type="Node2D" unique_id=1534764862]
+texture_filter = 1
+script = ExtResource("1_f7mkt")
+
+[node name="Spots" type="Node2D" parent="." unique_id=39913508]
+unique_name_in_owner = true
+editor_description = "사람 수마다 서는 자리 (발밑). Marker2D 를 옮기면 게임에서도 옮겨진다"
+
+[node name="One" type="Node2D" parent="Spots" unique_id=1240147307]
+
+[node name="Spot1" type="Marker2D" parent="Spots/One" unique_id=1509171855]
+position = Vector2(486, 762)
+
+[node name="Two" type="Node2D" parent="Spots" unique_id=1402440211]
+
+[node name="Spot1" type="Marker2D" parent="Spots/Two" unique_id=906434177]
+position = Vector2(396, 744)
+
+[node name="Spot2" type="Marker2D" parent="Spots/Two" unique_id=1766862099]
+position = Vector2(576, 762)
+
+[node name="Three" type="Node2D" parent="Spots" unique_id=628236156]
+
+[node name="Spot1" type="Marker2D" parent="Spots/Three" unique_id=572164112]
+position = Vector2(312, 738)
+
+[node name="Spot2" type="Marker2D" parent="Spots/Three" unique_id=741999787]
+position = Vector2(486, 786)
+
+[node name="Spot3" type="Marker2D" parent="Spots/Three" unique_id=1897354260]
+position = Vector2(672, 744)
+
+[node name="Four" type="Node2D" parent="Spots" unique_id=1202623294]
+
+[node name="Spot1" type="Marker2D" parent="Spots/Four" unique_id=1259920203]
+position = Vector2(228, 738)
+
+[node name="Spot2" type="Marker2D" parent="Spots/Four" unique_id=2008290347]
+position = Vector2(390, 786)
+
+[node name="Spot3" type="Marker2D" parent="Spots/Four" unique_id=470925776]
+position = Vector2(552, 744)
+
+[node name="Spot4" type="Marker2D" parent="Spots/Four" unique_id=1085082820]
+position = Vector2(714, 780)
+
+[node name="People" type="Node2D" parent="." unique_id=2497304]
+unique_name_in_owner = true
+y_sort_enabled = true
+
+[node name="Person1" parent="People" unique_id=942352541 instance=ExtResource("2_v85td")]
+position = Vector2(312, 738)
+look = ExtResource("3_gxha6")
+
+[node name="Person2" parent="People" unique_id=622608494 instance=ExtResource("2_v85td")]
+position = Vector2(486, 786)
+first_frame = 2
+
+[node name="Person3" parent="People" unique_id=920241750 instance=ExtResource("2_v85td")]
+position = Vector2(672, 744)
+look = ExtResource("4_t651v")
+first_frame = 4
+
+[node name="Person4" parent="People" unique_id=1595017551 instance=ExtResource("2_v85td")]
+visible = false
+look = ExtResource("5_sdilk")
+first_frame = 6

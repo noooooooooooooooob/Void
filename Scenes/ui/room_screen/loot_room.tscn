@@ -1,0 +1,240 @@
+[gd_scene format=3 uid="uid://dctaixuq1whv1"]
+
+[ext_resource type="Script" uid="uid://dqn4t6mpv7w4t" path="res://Scripts/ui/room_screen.gd" id="1_h0s8v"]
+[ext_resource type="Script" uid="uid://bg1mn2nn7kqc" path="res://Scripts/ui/request_place.gd" id="2_v4kqd"]
+[ext_resource type="PackedScene" uid="uid://goar44l5p1ya" path="res://Scenes/backgrounds/mountain_shrine.tscn" id="3_25gyw"]
+[ext_resource type="Texture2D" uid="uid://bct81qvrr7k1c" path="res://Art/ui/ink/things/pack.png" id="4_0y5t5"]
+[ext_resource type="PackedScene" uid="uid://dtanj53sxqr7m" path="res://Scenes/ui/party_crowd/party_crowd.tscn" id="5_7ykap"]
+[ext_resource type="Shader" uid="uid://btn3daj58g643" path="res://Scripts/ui/ink.gdshader" id="6_ncexf"]
+[ext_resource type="PackedScene" uid="uid://b0aivv6wy5tjq" path="res://Scenes/ui/room_screen/room_choice.tscn" id="7_1gknf"]
+[ext_resource type="Texture2D" uid="uid://750y76lc58cg" path="res://Art/ui/ink/marks/lamp_on.png" id="8_s8iep"]
+[ext_resource type="Texture2D" uid="uid://0dxh1rd7rr4l" path="res://Art/ui/ink/icons/shard.png" id="9_3v7ms"]
+[ext_resource type="PackedScene" uid="uid://hnrjvqpehfxa" path="res://Scenes/ui/settings_panel/settings_panel.tscn" id="10_r6im2"]
+[ext_resource type="Script" uid="uid://35p1eyldr5dj" path="res://Scripts/ui/key_focus.gd" id="11_0oy5m"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h0s8v"]
+resource_local_to_scene = true
+shader = ExtResource("6_ncexf")
+shader_parameter/ink_color = null
+shader_parameter/margin = Vector4(-1, 630, 2742, 702)
+shader_parameter/bottom_lift = null
+shader_parameter/hole = Vector4(552, 1098, 600, 450)
+shader_parameter/hole_b = null
+shader_parameter/spread = null
+shader_parameter/side_weight = null
+shader_parameter/big = 30.0
+shader_parameter/small = 15.0
+shader_parameter/grain = 6.0
+shader_parameter/soft = null
+shader_parameter/seed = null
+
+[node name="LootRoom" type="Control" unique_id=1272615843]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_h0s8v")
+kind = 8
+
+[node name="Back" type="ColorRect" parent="." unique_id=306067081]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.043137256, 0.043137256, 0.05490196, 1)
+
+[node name="Place" type="Control" parent="." unique_id=1058415978]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -750.0
+offset_top = -678.0
+offset_right = 1170.0
+offset_bottom = 402.0
+mouse_filter = 2
+script = ExtResource("2_v4kqd")
+
+[node name="MountainShrine" parent="Place" unique_id=796481465 instance=ExtResource("3_25gyw")]
+editor_description = "에디터에서 보기 위한 배경. 실행하면 지금 의뢰의 배경으로 바뀐다"
+layout_mode = 1
+
+[node name="SceneLayer" type="CanvasLayer" parent="." unique_id=595468286]
+editor_description = "배경의 조명·번짐이 닿지 않는 층"
+layer = 2
+
+[node name="Page" type="Control" parent="SceneLayer" unique_id=727577148]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -540.0
+offset_right = 1920.0
+offset_bottom = 540.0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Props" type="Control" parent="SceneLayer/Page" unique_id=1527276831]
+unique_name_in_owner = true
+editor_description = "사람들 뒤에 놓이는 물건 (짐·모닥불)"
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Pack" type="TextureRect" parent="SceneLayer/Page/Props" unique_id=1420724064]
+layout_mode = 0
+offset_left = 810.0
+offset_top = 669.0
+offset_right = 882.0
+offset_bottom = 750.0
+mouse_filter = 2
+texture = ExtResource("4_0y5t5")
+
+[node name="Party" parent="SceneLayer/Page" unique_id=1534764862 instance=ExtResource("5_7ykap")]
+unique_name_in_owner = true
+
+[node name="Ink" type="ColorRect" parent="SceneLayer/Page" unique_id=673253620]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_h0s8v")
+layout_mode = 0
+offset_top = -540.0
+offset_right = 3840.0
+offset_bottom = 1620.0
+mouse_filter = 2
+
+[node name="TextLayer" type="CanvasLayer" parent="." unique_id=2032577955]
+layer = 3
+
+[node name="Side" type="Control" parent="TextLayer" unique_id=58040506]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 216.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="TextLayer/Side" unique_id=1820457346]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -6.0
+offset_top = 177.0
+offset_right = -6.0
+offset_bottom = 177.0
+theme_type_variation = &"Title102"
+text = "UI_ROOM_LOOT_TITLE"
+
+[node name="Column" type="VBoxContainer" parent="TextLayer/Side" unique_id=2021671743]
+layout_mode = 0
+offset_top = 348.0
+offset_right = 690.0
+offset_bottom = 948.0
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Body" type="Label" parent="TextLayer/Side/Column" unique_id=1287684383]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(690, 102)
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"Strong"
+theme_override_constants/line_spacing = 9
+text = "UI_ROOM_LOOT_BODY"
+autowrap_mode = 3
+language = "ko@lw=phrase"
+
+[node name="Choices" type="VBoxContainer" parent="TextLayer/Side/Column" unique_id=746051777]
+unique_name_in_owner = true
+editor_description = "짐에 무엇이 들었는지는 칸마다 정해져 있어서, 실행하면 둘 중 하나만 보인다"
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Oil" parent="TextLayer/Side/Column/Choices" unique_id=1178677766 instance=ExtResource("7_1gknf")]
+layout_mode = 2
+title_key = "UI_ROOM_LOOT_OIL"
+effect = 3
+result_key = "UI_ROOM_LOOT_OIL_DONE"
+
+[node name="Shards" parent="TextLayer/Side/Column/Choices" unique_id=100744586 instance=ExtResource("7_1gknf")]
+layout_mode = 2
+title_key = "UI_ROOM_LOOT_SHARDS"
+effect = 4
+result_key = "UI_ROOM_LOOT_SHARDS_DONE"
+
+[node name="Counts" type="HBoxContainer" parent="TextLayer" unique_id=664813368]
+texture_filter = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -54.0
+offset_top = 33.0
+offset_right = -54.0
+offset_bottom = 75.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="LampIcon" type="TextureRect" parent="TextLayer/Counts" unique_id=63923601]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("8_s8iep")
+stretch_mode = 3
+
+[node name="LampCount" type="Label" parent="TextLayer/Counts" unique_id=1479828268]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+theme_type_variation = &"Strong"
+theme_override_colors/font_color = Color(1, 0.7254902, 0.23529412, 1)
+text = "7"
+
+[node name="Gap" type="Control" parent="TextLayer/Counts" unique_id=200776384]
+custom_minimum_size = Vector2(6, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ShardIcon" type="TextureRect" parent="TextLayer/Counts" unique_id=120814799]
+modulate = Color(0.6431373, 0.5294118, 0.9019608, 1)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("9_3v7ms")
+stretch_mode = 3
+
+[node name="ShardCount" type="Label" parent="TextLayer/Counts" unique_id=474644986]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 2
+theme_type_variation = &"Strong"
+text = "30"
+
+[node name="SettingsLayer" type="CanvasLayer" parent="." unique_id=1414920503]
+layer = 10
+
+[node name="SettingsPanel" parent="SettingsLayer" unique_id=321158834 instance=ExtResource("10_r6im2")]
+unique_name_in_owner = true
+anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2
+pause_game = true
+
+[node name="Leave" type="Timer" parent="." unique_id=1197473608]
+unique_name_in_owner = true
+editor_description = "고른 뒤 결과를 보여 주는 시간. 끝나면 지도로 돌아간다"
+wait_time = 1.05
+one_shot = true
+
+[node name="KeyFocus" type="Node" parent="." unique_id=1160391061]
+script = ExtResource("11_0oy5m")

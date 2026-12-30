@@ -65,6 +65,8 @@ const SORT_KEYS := ["UI_BOARD_SORT_DEFAULT", "UI_BOARD_SORT_DIFFICULTY", "UI_BOA
 @export var objectives_loc: Array[Dictionary] = []
 ## 언어별 보상 글 묶음 ("자금 500 · 카드 팩 ×1"). 쪽지에는 첫 토막만, 의뢰서에는 전부 보인다. 토막은 " · " 로 나눈다
 @export var reward_text_loc: Dictionary[String, String] = {}
+## 언어별 끝낸 뒤의 한 줄 묶음 ("산 신사의 종이 다시 울린다"). 정화 화면의 큰 글자 밑에 뜬다. 비우면 장소 이름으로 만든다
+@export var cleared_loc: Dictionary[String, String] = {}
 ## 난이도 (1~3). 쪽지와 의뢰서의 붉은 점 수
 @export_range(1, 3) var difficulty := 1:
 	set(v):
@@ -243,6 +245,11 @@ func loc_enemies() -> String:
 ## 지금 언어의 보상 글
 func loc_reward_text() -> String:
 	return Loc.pick(reward_text_loc)
+
+
+## 지금 언어의 끝낸 뒤의 한 줄 (안 적었으면 "")
+func loc_cleared() -> String:
+	return Loc.pick(cleared_loc)
 
 
 ## 지금 언어의 목표 목록

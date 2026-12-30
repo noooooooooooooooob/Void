@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://cjrph6yvtrqbd"]
+
+[ext_resource type="Script" uid="uid://dt7d2yqgdmttd" path="res://Scripts/ui/party_figure.gd" id="1_x8sgx"]
+[ext_resource type="Resource" uid="uid://b0dqweeokxjet" path="res://entities/units/hongyeon/hongyeon.tres" id="2_gcxyf"]
+[ext_resource type="PackedScene" uid="uid://bxh1u5ux775ra" path="res://Scenes/ui/battle_screen/emission_overlay.tscn" id="3_bw47i"]
+[ext_resource type="PackedScene" uid="uid://cgrpu3ajhbcpt" path="res://Scenes/ui/hp_tag/hp_tag.tscn" id="4_vbd31"]
+
+[node name="PartyFigure" type="Node2D" unique_id=942352541]
+texture_filter = 1
+script = ExtResource("1_x8sgx")
+look = ExtResource("2_gcxyf")
+
+[node name="Shadow" type="ColorRect" parent="." unique_id=1820099432]
+offset_left = -36.0
+offset_top = -6.0
+offset_right = 39.0
+offset_bottom = 6.0
+mouse_filter = 2
+color = Color(0.039, 0.031, 0.055, 0.71)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1491955054]
+unique_name_in_owner = true
+texture_filter = 1
+
+[node name="Emission" parent="Sprite" unique_id=1215798384 instance=ExtResource("3_bw47i")]
+unique_name_in_owner = true
+
+[node name="Tag" parent="." unique_id=419734319 instance=ExtResource("4_vbd31")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 51)
+offset_left = -60.0
+offset_top = 12.0
+offset_right = 60.0
+offset_bottom = 63.0

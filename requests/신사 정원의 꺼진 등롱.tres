@@ -59,6 +59,9 @@ objectives_loc = Array[Dictionary]([{
 reward_text_loc = Dictionary[String, String]({
 "ko": "자금 150"
 })
+cleared_loc = Dictionary[String, String]({
+"ko": "정원의 등롱이 하나씩 켜진다"
+})
 background = ExtResource("1_ep1ot")
 weathers = Array[ExtResource("8_mjhto")]([ExtResource("9_48o31"), ExtResource("10_rwtax"), ExtResource("11_evgwx")])
 battle = ExtResource("2_rk4wr")
