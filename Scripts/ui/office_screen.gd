@@ -53,6 +53,7 @@ func _ready() -> void:
 	%StoryButton.pressed.connect(_story)
 	# 3. 보드 안의 것들
 	%RequestsBoard.map_requested.connect(_on_map_requested)
+	%VoidMapView.board_requested.connect(open_panel.bind(REQUESTS_INDEX))
 	%StoryList.story_picked.connect(_on_story_picked)
 	StageRun.accepted_changed.connect(_count_requests)
 	_count_requests()

@@ -46,7 +46,9 @@ func test_office_shows_city_and_outskirts_with_separate_pins():
 		var chart := panel.get_node("%MapArea/MapPaper").texture as AtlasTexture
 		var file := "outskirts" if req.outskirts else "decapolis"
 		assert_same(chart.atlas,load("res://Art/expedition/"+file+".png"))
-		assert_eq(chart.region,Rect2(140,0,360,360))
+		# 보드에 꽂힌 지도는 위아래를 조금 잘라 쓴다
+		assert_eq(chart.region.position.x,140.0)
+		assert_eq(chart.region.size,Vector2(360,304))
 		# 사무소 벽에도 두 도판이 나란히 걸려 있다 (도트에 맞게 줄인 그림이라 파일은 따로)
 		var wall: TextureRect = room.get_node("%WallOutskirts" if req.outskirts else "%WallCity")
 		assert_true(wall.is_visible_in_tree())

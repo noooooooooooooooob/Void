@@ -37,6 +37,28 @@ func close() -> void:
 	hide()
 
 
+# --- 보드들이 같이 쓰는 글쇠 ---
+
+## 방향 글쇠(화살표·WASD)가 가리키는 쪽. 방향 글쇠가 아니거나 뗄 때는 (0, 0), 누르고 있으면 되풀이된다
+static func direction_of(event: InputEvent) -> Vector2i:
+	if event is InputEventKey and event.pressed:
+		match event.keycode:
+			KEY_A, KEY_LEFT:
+				return Vector2i.LEFT
+			KEY_D, KEY_RIGHT:
+				return Vector2i.RIGHT
+			KEY_W, KEY_UP:
+				return Vector2i.UP
+			KEY_S, KEY_DOWN:
+				return Vector2i.DOWN
+	return Vector2i.ZERO
+
+
+## 고른 것을 쓰는 글쇠(Enter·Space·E)를 막 눌렀는지
+static func confirms(event: InputEvent) -> bool:
+	return event.is_action_pressed("ui_accept") or (event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E)
+
+
 # 이름판과 쪽지를 지금 값으로
 func _refresh() -> void:
 	if is_node_ready():

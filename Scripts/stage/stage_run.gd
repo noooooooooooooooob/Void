@@ -122,6 +122,18 @@ func start_request(request: RequestData, seed_value: int = 0) -> void:
 	_go(STAGE_MAP_SCENE)
 
 
+## 이 의뢰에 나서는 사람들 (공허 지도의 장소 쪽지에 얼굴로 보인다). start_request 가 만드는 파티와 같다
+func crew_of(request: RequestData) -> Array[UnitData]:
+	var crew: Array[UnitData] = []
+	if request.code == FirstFloor.CODE:
+		crew.assign(FirstFloor.CREW)
+		return crew
+	for slot: BattleSlot in (DEFAULT_BATTLE.allies if request.party.is_empty() else request.party):
+		if slot and slot.unit:
+			crew.append(slot.unit)
+	return crew
+
+
 ## 이 의뢰를 수락해 두었는지
 func is_accepted(request: RequestData) -> bool:
 	return request != null and request.code in accepted_codes

@@ -40,7 +40,6 @@ UI_STORY_03,일지 이야기 제목 (튜토리얼 씬 3),기차,The Train
 UI_REQ_KIND_MAIN,의뢰 종류 (탭·칩),본편,Main
 UI_REQ_KIND_SIDE,의뢰 종류 (탭·칩),사이드,Side
 UI_REQ_KIND_REPEAT,의뢰 종류 (탭·칩),반복,Repeat
-UI_REQ_CARD_TITLE,"본편 카드 제목 ({chapter}장 번호, {title} 제목)",{chapter}장 · {title},Ch. {chapter} · {title}
 UI_REQ_KIND_CHAPTER,의뢰서 종류 줄의 본편 ({chapter} = 장 번호),본편 {chapter}장,Main Ch. {chapter}
 UI_BOARD_FILTER_ALL,종류 탭 이름,전체,All
 UI_BOARD_SHOW_ALL,수락 보기 이름,모두,All
@@ -52,9 +51,7 @@ UI_BOARD_SORT_DEFAULT,정렬 이름,기본,Default
 UI_BOARD_SORT_DIFFICULTY,정렬 이름,난이도,Difficulty
 UI_BOARD_SORT_CODE,정렬 이름,번호,Number
 UI_BOARD_SORT_TITLE,정렬 이름,제목,Title
-UI_BOARD_RANK,자세히 보기 칸 이름 (공허 지도도 씀),권장 등급,Rank
-UI_BOARD_REGION,자세히 보기 칸 이름 (공허 지도도 씀),지역,Region
-UI_BOARD_ENEMIES,자세히 보기 칸 이름 (공허 지도도 씀),적 정보,Enemies
+UI_BOARD_RANK,난이도에 마우스를 올리면 (의뢰서·공허 지도),권장 등급,Rank
 UI_BOARD_WEATHER,자세히 보기 칸 이름 (나올 수 있는 날씨),날씨,Weather
 UI_WEATHER_LINE,날씨 한 줄 ({name} = 날씨 이름 {effect} = 효과),{name}: {effect},{name}: {effect}
 UI_BOARD_VIEW_MAP,지도에서 보기 버튼,지도에서 보기,View on Map
@@ -68,10 +65,16 @@ UI_BOARD_REWARD,의뢰서 칸 이름,보상,Reward
 UI_BOARD_NO_WEATHER,나올 수 있는 날씨가 없는 의뢰,없음,None
 UI_BOARD_AGAIN,끝낸 의뢰를 다시 받는 버튼,다시 수락,Accept Again
 UI_BOARD_EMPTY,보드에 꽂힌 쪽지가 없을 때,꽂힌 의뢰가 없다,No requests pinned here
-UI_MAP_CAPTION,공허 지도 종이 자리 글,VOID MAP  —  DISTRICT 07   (지도 그림 자리),VOID MAP  —  DISTRICT 07   (map art goes here)
-UI_MAP_EMPTY,수락한 의뢰가 없을 때 (두 줄),수락한 의뢰가 없습니다\n의뢰 게시판에서 의뢰를 수락하세요,No accepted requests\nAccept one on the Requests board.
-UI_MAP_REWARD,공허 지도 정보 칸 이름,보상,Reward
-UI_MAP_ENTER,공허 진입 버튼,공허로 진입  →,Enter the Void  →
+UI_MAP_ENTER,공허 지도: 고른 장소로 들어가는 버튼,공허로 들어간다,Enter the Void
+UI_MAP_OUTSKIRTS,공허 지도 탭 (도시 밖),근교,Outskirts
+UI_MAP_CITY,공허 지도 탭 (도시 안),데카폴리스 시내,Decapolis
+UI_MAP_CREW,장소 쪽지 칸 이름 (같이 갈 사람),동료,Crew
+UI_MAP_ACCEPT_FIRST,수락하지 않은 장소를 눌렀을 때,게시판에서 의뢰를 먼저 수락하세요,Accept the request on the board first
+UI_MAP_CLEANSED,정화한 장소에 마우스를 올리면,정화한 곳. 색이 돌아왔다,Cleansed. Its colors have returned.
+UI_MAP_NOTHING,수락한 의뢰가 없을 때 쪽지 제목,갈 곳이 없다,Nowhere to go
+UI_MAP_NOTHING_HINT,수락한 의뢰가 하나도 없을 때,의뢰를 수락하면 그 자리에 등불이 켜집니다.,Accept a request and a lamp will light up at its place.
+UI_MAP_NO_LOCAL_HINT,다른 지도에만 수락한 의뢰가 있을 때,이 지역에는 수락한 의뢰가 없습니다.,No accepted requests in this area.
+UI_MAP_TO_BOARD,갈 곳이 없을 때의 버튼,의뢰 게시판으로,To the Request Board
 UI_COMMON_CANCEL,취소 버튼 (공용),취소,Cancel
 UI_STAGE_BACK,스테이지 지도 사무소 복귀 버튼,←  사무소로,←  Back to Office
 UI_STAGE_KIND_START,스테이지 노드 종류 이름,시작,Start
@@ -298,9 +301,6 @@ UI_HB_FINISH,원정,"첫 원정 종료","End of the first expedition"
 UI_HB_PICK_TILE,원정,"푸른 칸으로 이동하세요. 적 위 아이콘에 마우스를 올리면 공격받을 칸이 보입니다.","Click a blue tile to move. Hover an enemy's icon to see where it will hit."
 UI_HB_HBAG,원정,"공허 조각   %d","Void shards   %d"
 UI_HB_RECORD,원정,"전투 이동  {steps}회     사용한 공허 조각  {spent}","Moves  {steps}      Void shards spent  {spent}"
-UI_HB_CITY,원정,"데카폴리스 시내","Decapolis"
-UI_HB_COUNTRY,원정,"데카폴리스 근교","Outskirts"
-UI_HB_NO_LOCAL,원정,"이 지역에는 수락한 의뢰가 없습니다.","No accepted requests in this area."
 UI_HB_VIGIL,원정,"버려진 예배당","Chapel"
 UI_HB_FORGE,원정,"꺼져 가는 대장간","Dying forge"
 UI_HB_VIGIL_NOTE,원정,"공허 조각 35개로 쓰러진 동료 한 명을 되살립니다. 모두 살아 있다면 체력 비율이 가장 낮은 동료가 최대 체력의 50%를 회복합니다.","Spend 35 shards to revive one ally at half health, or restore 50% of max HP to the most wounded ally."

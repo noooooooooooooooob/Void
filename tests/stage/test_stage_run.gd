@@ -479,3 +479,15 @@ func test_garden_request_uses_mountain_shrine():
 			assert_eq(req.background.resource_path, SHRINE)
 	assert_true(found)
 	assert_eq((load("res://battles/boss_battle.tres") as BattleData).background.resource_path, SHRINE)
+
+
+# --- 나서는 사람들 (공허 지도의 장소 쪽지) ---
+
+# 쪽지에 보이는 얼굴 = 그 의뢰를 시작했을 때의 파티
+func test_crew_of_is_the_party_that_will_go():
+	var run := _run_node()
+	for request in RequestData.load_all("res://requests") + [RequestData.new(), run.first_request()]:
+		var faces: Array = run.crew_of(request).map(func(u): return u.battle_frames)
+		run.start_request(request, 1)
+		assert_eq(faces, run.party.map(func(u): return u.data.battle_frames), request.code)
+		run.end_run()

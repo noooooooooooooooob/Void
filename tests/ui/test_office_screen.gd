@@ -173,11 +173,30 @@ func test_requests_board_sits_in_first_board():
 	assert_same(_panels(o)[0], board, "첫째 보드가 의뢰 게시판")
 	assert_false(_panels(o)[0].show_placeholder, "의뢰 게시판은 '준비 중' 쪽지를 뗀다")
 	assert_true(o.get_node("%VoidMapView") is VoidMap)
-	assert_true(_panels(o)[1].is_ancestor_of(o.get_node("%VoidMapView")), "공허 지도 보드 안")
+	assert_same(_panels(o)[1], o.get_node("%VoidMapView"), "둘째 보드가 공허 지도")
 	assert_false(_panels(o)[1].show_placeholder)
 	assert_true(_panels(o)[3].show_placeholder)
 	assert_true(_panels(o)[3].get_node("%Note").visible)
 	assert_false(_panels(o)[0].get_node("%Note").visible)
+
+# 방향 글쇠: 화살표와 WASD 는 같은 뜻. 누르고 있으면 되풀이된다
+func test_direction_keys_are_shared_by_the_boards():
+	for q in [[KEY_A, Vector2i.LEFT], [KEY_LEFT, Vector2i.LEFT], [KEY_D, Vector2i.RIGHT], [KEY_W, Vector2i.UP], [KEY_DOWN, Vector2i.DOWN], [KEY_X, Vector2i.ZERO]]:
+		var e := InputEventKey.new()
+		e.keycode = q[0]
+		e.physical_keycode = q[0]
+		e.pressed = true
+		assert_eq(OfficePanel.direction_of(e), q[1], OS.get_keycode_string(q[0]))
+		e.echo = true
+		assert_eq(OfficePanel.direction_of(e), q[1], "누르고 있는 동안에도")
+		e.pressed = false
+		assert_eq(OfficePanel.direction_of(e), Vector2i.ZERO, "뗄 때는 아님")
+
+func test_map_leads_back_to_the_board():
+	var o := _office()
+	o.open_panel(OfficeScreen.VOID_MAP_INDEX)
+	o.get_node("%VoidMapView").board_requested.emit()
+	assert_eq(o.open_index, OfficeScreen.REQUESTS_INDEX)
 
 func test_map_button_opens_void_map_board():
 	var o := _office()

@@ -239,6 +239,10 @@ def main():
     tag('tag_on', LAMP, LAMP3, LAMP3, lift=1)
     tag('tag_near', LAMP, LAMP3, LAMP3, h=20)
     tag('tag_near_hover', LAMP, LAMP3, LAMP3, hover=WHITE, h=20)
+    # 공허 지도의 이름표: 평소 / 올림 / 고름
+    flat('map_tag', '#e8dcb9', '#a8916a')
+    flat('map_tag_hover', '#e8dcb9', '#a8916a', hover=WHITE, thin=True)
+    flat('map_tag_on', LAMP, LAMP3)
     panel('tip', INK, LINE)
     panel('tip_strong', INK, '#5b5f6b')
     frame('select', LAMP, INK)

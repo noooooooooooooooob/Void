@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://x3761nlkhxm8"]
+
+[ext_resource type="Script" uid="uid://b7miulisap8s0" path="res://Scripts/ui/map_place.gd" id="1_bo25f"]
+[ext_resource type="Material" uid="uid://twwukjghando" path="res://Scenes/ui/ink_outline.tres" id="2_2njop"]
+[ext_resource type="Material" uid="uid://djkdsxxkw5id7" path="res://Scenes/ui/white_outline.tres" id="3_4cfvq"]
+[ext_resource type="Material" uid="uid://c8xqjx1tib301" path="res://Scenes/ui/lamp_outline.tres" id="4_nyxhr"]
+[ext_resource type="Texture2D" uid="uid://dxgtpudn5ktyh" path="res://Art/ui/ink/icons/lock.png" id="5_ly3cb"]
+[ext_resource type="Texture2D" uid="uid://bmw8dh3hf23gg" path="res://Art/ui/ink/icons/event.png" id="6_ytp8u"]
+[ext_resource type="Texture2D" uid="uid://750y76lc58cg" path="res://Art/ui/ink/marks/lamp_on.png" id="7_5h5dt"]
+[ext_resource type="Texture2D" uid="uid://djbbfuc2hebu1" path="res://Art/ui/ink/icons/check.png" id="8_j2och"]
+
+[sub_resource type="Animation" id="Animation_bo25f"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Lamp:position")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(75, 27)]
+}
+
+[sub_resource type="Animation" id="Animation_2njop"]
+length = 1.64
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Lamp:position")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.68, 0.95, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(75, 27), Vector2(75, 30), Vector2(75, 27), Vector2(75, 24), Vector2(75, 27)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4cfvq"]
+_data = {
+&"RESET": SubResource("Animation_bo25f"),
+&"sway": SubResource("Animation_2njop")
+}
+
+[node name="MapPlace" type="Button" unique_id=308726113]
+texture_filter = 1
+custom_minimum_size = Vector2(180, 132)
+offset_right = 180.0
+offset_bottom = 132.0
+focus_mode = 0
+theme_type_variation = &"ClearButton"
+script = ExtResource("1_bo25f")
+plain_edge = ExtResource("2_2njop")
+hover_edge = ExtResource("3_4cfvq")
+selected_edge = ExtResource("4_nyxhr")
+locked_icon = ExtResource("5_ly3cb")
+unknown_icon = ExtResource("6_ytp8u")
+
+[node name="Point" type="Marker2D" parent="." unique_id=1224079588]
+unique_name_in_owner = true
+position = Vector2(90, 60)
+
+[node name="Lamp" type="TextureRect" parent="." unique_id=2131668084]
+unique_name_in_owner = true
+material = ExtResource("2_2njop")
+layout_mode = 0
+offset_left = 75.0
+offset_top = 27.0
+offset_right = 108.0
+offset_bottom = 69.0
+mouse_filter = 2
+texture = ExtResource("7_5h5dt")
+stretch_mode = 3
+
+[node name="Tag" type="PanelContainer" parent="." unique_id=1533706859]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 24.0
+offset_top = 84.0
+offset_right = 156.0
+offset_bottom = 129.0
+mouse_filter = 2
+theme_type_variation = &"MapTag"
+
+[node name="Row" type="HBoxContainer" parent="Tag" unique_id=1682907143]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Check" type="TextureRect" parent="Tag/Row" unique_id=760801087]
+unique_name_in_owner = true
+visible = false
+modulate = Color(0.15686275, 0.33333334, 0.30588236, 1)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("8_j2och")
+stretch_mode = 3
+
+[node name="Name" type="Label" parent="Tag/Row" unique_id=1946486191]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PaperText"
+
+[node name="ClosedIcon" type="TextureRect" parent="." unique_id=133308194]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 75.0
+offset_top = 24.0
+offset_right = 105.0
+offset_bottom = 54.0
+mouse_filter = 2
+texture = ExtResource("5_ly3cb")
+stretch_mode = 3
+
+[node name="ClosedName" type="Label" parent="." unique_id=529702342]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 24.0
+offset_top = 69.0
+offset_right = 156.0
+offset_bottom = 102.0
+theme_type_variation = &"SceneText"
+horizontal_alignment = 1
+
+[node name="Player" type="AnimationPlayer" parent="." unique_id=2124623433]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_4cfvq")

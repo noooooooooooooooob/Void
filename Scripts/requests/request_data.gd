@@ -86,9 +86,9 @@ const SORT_KEYS := ["UI_BOARD_SORT_DEFAULT", "UI_BOARD_SORT_DIFFICULTY", "UI_BOA
 @export var party: Array[BattleSlot] = []
 
 @export_group("공허 지도")  # i18n-ignore (인스펙터 묶음 이름)
-## 공허 지도 위 핀 자리 (0~1, 지도 왼쪽 위 = (0,0), 오른쪽 아래 = (1,1)). 수락한 의뢰만 지도에 핀으로 보인다
+## 공허 지도에서 이 의뢰의 장소 (0~1, 지도 그림의 왼쪽 위 = (0,0), 오른쪽 아래 = (1,1)). 수락하기 전에는 먹에 잠겨 있다
 @export var map_position := Vector2(0.5, 0.5)
-## 수도권 안쪽과 성벽 밖은 서로 다른 축척의 지도다. 핀 좌표도 각 지도 기준이다.
+## 수도권 안쪽과 성벽 밖은 서로 다른 축척의 지도다. 장소도 각 지도 기준이다.
 @export var outskirts := false
 
 @export_group("잠금")  # i18n-ignore (인스펙터 묶음 이름)
@@ -96,23 +96,6 @@ const SORT_KEYS := ["UI_BOARD_SORT_DEFAULT", "UI_BOARD_SORT_DIFFICULTY", "UI_BOA
 @export var locked := false
 ## 언어별 해금 조건 글 묶음 (잠긴 쪽지에 보임, "3장 완료 후 해금")
 @export var unlock_hint_loc: Dictionary[String, String] = {}
-
-
-## 카드 제목: 본 이야기는 "3장 · 제목", 반복 의뢰는 제목 그대로
-func card_title() -> String:
-	if kind == Kind.MAIN and chapter > 0:
-		return tr("UI_REQ_CARD_TITLE").format({"chapter": chapter, "title": loc_title()})
-	return loc_title()
-
-
-## 자세히 보기 맨 위 줄 ("CHAPTER 03  —  MAIN STORY" / "REPEATABLE  —  SIDE REQUEST")
-func chapter_line() -> String:
-	match kind:
-		Kind.MAIN:
-			return "CHAPTER %02d  —  MAIN STORY" % chapter
-		Kind.SIDE:
-			return "ONE-OFF  —  SIDE REQUEST"
-	return "REPEATABLE  —  SIDE REQUEST"
 
 
 ## 의뢰서의 종류 줄 ("본편 2장 · 북서부 · 산 신사" / "반복 · 남부 · 항구"). 지역 글이 없으면 종류만

@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c8xqjx1tib301"]
+
+[ext_resource type="Shader" uid="uid://dp737pfyqj2tc" path="res://Scripts/ui/pixel_outline.gdshader" id="1_meffs"]
+
+[resource]
+shader = ExtResource("1_meffs")
+shader_parameter/line_color = Color(1, 0.7254902, 0.23529412, 1)
+shader_parameter/dot = null
+shader_parameter/thickness = null
+shader_parameter/solid_from = null

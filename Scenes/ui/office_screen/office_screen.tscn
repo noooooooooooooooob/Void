@@ -199,26 +199,12 @@ layout_mode = 1
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VoidMap" parent="Panels" unique_id=775622474 instance=ExtResource("5_4hiev")]
+[node name="VoidMapView" parent="Panels" unique_id=2082183699 instance=ExtResource("7_ldpts")]
+unique_name_in_owner = true
 visible = false
 layout_mode = 1
-anchors_preset = 15
 grow_horizontal = 2
 grow_vertical = 2
-title_key = "UI_OFFICE_MENU_VOID_MAP"
-show_placeholder = false
-
-[node name="VoidMapView" parent="Panels/VoidMap" unique_id=1479323189 instance=ExtResource("7_ldpts")]
-unique_name_in_owner = true
-layout_mode = 0
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -652.0
-offset_top = -368.0
-offset_right = 652.0
-offset_bottom = 368.0
 
 [node name="Personnel" parent="Panels" unique_id=33100293 instance=ExtResource("5_4hiev")]
 visible = false

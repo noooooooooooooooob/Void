@@ -21,10 +21,6 @@ const GOAL := preload("res://Scenes/ui/office_screen/goal_row.tscn")
 ## 종류 탭 이름 (RequestData.Filter 순서) / 수락 보기 이름 (RequestData.Show 순서)
 const TAB_KEYS := ["UI_BOARD_FILTER_ALL", "UI_REQ_KIND_MAIN", "UI_REQ_KIND_SIDE", "UI_REQ_KIND_REPEAT"]
 const SHOW_KEYS := ["UI_BOARD_SHOW_ALL", "UI_BOARD_SHOW_ACCEPTED", "UI_BOARD_SHOW_OPEN"]
-## 글쇠마다 옮기는 쪽지 수
-const STEPS := {KEY_A: -1, KEY_D: 1, KEY_W: -COLUMNS, KEY_S: COLUMNS}
-const STEP_ACTIONS := {&"ui_left": -1, &"ui_right": 1, &"ui_up": -COLUMNS, &"ui_down": COLUMNS}
-
 ## 의뢰 데이터(.tres) 폴더. 시작할 때 이 폴더의 의뢰를 모두 읽는다
 @export_dir var request_dir := "res://requests"
 ## 쪽지 한 줄의 높이 (px). 넷째 줄부터 이만큼씩 아래에 꽂는다
@@ -163,10 +159,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	# 보드가 닫혀 있으면 글쇠를 받지 않는다
 	if not is_visible_in_tree():
 		return
-	var step := _step_of(event)
-	if step != 0:
-		move_selection(step)
-	elif event.is_action_pressed("ui_accept") or _is_key(event, KEY_E):
+	var way := direction_of(event)
+	if way != Vector2i.ZERO:
+		move_selection(way.x + way.y * COLUMNS)
+	elif confirms(event):
 		if is_accepted(selected):
 			map_requested.emit(selected)
 		else:
@@ -311,18 +307,3 @@ func _write_goals(goals: PackedStringArray, done: bool) -> void:
 func _play(motion: StringName) -> void:
 	%Motion.stop()
 	%Motion.play(motion)
-
-
-# --- 글쇠 ---
-
-# 글쇠가 옮기는 쪽지 수 (옮기는 글쇠가 아니면 0)
-func _step_of(event: InputEvent) -> int:
-	for action: StringName in STEP_ACTIONS:
-		if event.is_action_pressed(action, true):
-			return STEP_ACTIONS[action]
-	return STEPS.get(event.keycode, 0) if event is InputEventKey and event.pressed else 0
-
-
-# keycode 를 막 누른 순간인지
-func _is_key(event: InputEvent, keycode: Key) -> bool:
-	return event is InputEventKey and event.pressed and not event.echo and event.keycode == keycode

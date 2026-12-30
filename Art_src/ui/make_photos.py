@@ -44,6 +44,9 @@ PHOTOS = {
                     foes_of('dream_cathedral', 'reflected_knight', 'mirror_priest', 'lantern_wisp'), False, (100, 0, 535, 190)),
     'castle': (['castle/castle_1_sky', 'castle/castle_2_islands', 'castle/castle_3_walls', 'castle/castle_4_floor'], 100,
                foes_of('lilac_castle', 'hollow_guard', 'fountain_gargoyle', 'withered_rose'), False, (100, 10, 535, 200)),
+    # 첫 원정: 전투 배경과 적 그림이 Art/expedition 에 있다
+    'village': (['../../expedition/square'], 92,
+                ('expedition/void_hound', 'expedition/rift_watcher', 'expedition/void_hound'), False, (100, 0, 535, 190)),
 }
 
 

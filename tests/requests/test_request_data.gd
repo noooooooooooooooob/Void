@@ -17,18 +17,6 @@ func _codes(list: Array[RequestData]) -> Array:
 		out.append(r.code)
 	return out
 
-func test_card_title_has_chapter_only_for_main():
-	var main := _req("A", RequestData.Kind.MAIN, 3)
-	main.title_loc = {"ko": "하수도에서 올라온 검은 것"}
-	assert_eq(main.card_title(), tr("UI_REQ_CARD_TITLE").format({"chapter": 3, "title": "하수도에서 올라온 검은 것"}))
-	var rep := _req("B")
-	rep.title_loc = {"ko": "남부 항구 창고 청소"}
-	assert_eq(rep.card_title(), "남부 항구 창고 청소")
-
-func test_chapter_line():
-	assert_eq(_req("A", RequestData.Kind.MAIN, 3).chapter_line(), "CHAPTER 03  —  MAIN STORY")
-	assert_eq(_req("B").chapter_line(), "REPEATABLE  —  SIDE REQUEST")
-
 func test_selectable_unless_locked():
 	assert_true(_req("A").is_selectable())
 	assert_false(_req("B", RequestData.Kind.MAIN, 4, false, true).is_selectable())
@@ -79,11 +67,10 @@ func test_example_requests_are_scattered_on_the_map():
 		assert_false(seen.has(r.map_position), r.code + " 핀 자리가 겹침")
 		seen[r.map_position] = true
 
-func test_side_kind_filter_and_chapter_line():
+func test_side_kind_filter():
 	var side := _req("S", RequestData.Kind.SIDE)
 	assert_true(side.matches(RequestData.Filter.SIDE))
 	assert_false(side.matches(RequestData.Filter.REPEAT))
-	assert_eq(side.chapter_line(), "ONE-OFF  —  SIDE REQUEST")
 
 func test_default_sort_accepted_first_then_main_side_repeat():
 	var list: Array[RequestData] = [_req("R1"), _req("S1", RequestData.Kind.SIDE), _req("M1", RequestData.Kind.MAIN, 1), _req("R2")]
