@@ -359,13 +359,13 @@ func test_card_override_hitstop_freeze():
 
 func test_hitstop_freeze_only():
 	var s := _screen(_data(45, null, _perf([[0.1, "hit", []]], 1.0)))
-	s.hitstop_freeze = 0.1
+	s.hitstop_freeze = 0.4  # 컴퓨터가 바빠 한 프레임이 길어도 멈춘 동안에 본다
 	s.hitstop_time = 0.0
 	var foe_sprite: AnimatedSprite2D = s._tokens[_unit(s, "적A")].sprite()
 	_use(s, "연출타격")
 	await wait_for_signal(_queue(s).hit, 1.0)
 	assert_eq(foe_sprite.speed_scale, 0.0)
-	await wait_seconds(0.2)
+	await wait_seconds(0.6)
 	assert_eq(foe_sprite.speed_scale, 1.0)
 
 # 정지 중에 연출 씬이 지워져도 대상 그림은 다시 움직여야 한다 (리뷰 지적, 2026-12-07)
@@ -782,12 +782,12 @@ func test_overlapping_hitstops_each_resume():
 	a.play(null)
 	b.play(null)
 	var none: Array[BattleUnit] = []
-	s._hitstop(a, none, 0.25)
+	s._hitstop(a, none, 0.8)
 	s._hitstop(b, none, 0.05)
-	await wait_seconds(0.12)
+	await wait_seconds(0.2)
 	assert_eq(b.get_node("%AnimationPlayer").speed_scale, 1.0)
 	assert_eq(a.get_node("%AnimationPlayer").speed_scale, 0.0)
-	await wait_seconds(0.25)
+	await wait_seconds(0.8)
 	assert_eq(a.get_node("%AnimationPlayer").speed_scale, 1.0)
 
 func test_damage_number_has_no_sign_and_is_red():

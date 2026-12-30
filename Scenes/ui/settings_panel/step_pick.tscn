@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://d1awkj4ws2mo0"]
+
+[ext_resource type="Script" uid="uid://dct3jbc0em57i" path="res://Scripts/ui/step_pick.gd" id="1_c6qxc"]
+[ext_resource type="Texture2D" uid="uid://cm22q8ox1aria" path="res://Art/ui/ink/icons/left.png" id="2_frvna"]
+[ext_resource type="Texture2D" uid="uid://cr10l1vmsf61y" path="res://Art/ui/ink/icons/right.png" id="3_8guc1"]
+
+[node name="StepPick" type="Control" unique_id=1605091528]
+texture_filter = 1
+custom_minimum_size = Vector2(453, 54)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 453.0
+offset_bottom = 54.0
+focus_mode = 2
+mouse_filter = 1
+script = ExtResource("1_c6qxc")
+
+[node name="Previous" type="Button" parent="." unique_id=393599788]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 66.0
+offset_bottom = 54.0
+focus_mode = 0
+mouse_filter = 1
+theme_type_variation = &"SmallButton"
+icon = ExtResource("2_frvna")
+icon_alignment = 1
+
+[node name="Value" type="Label" parent="." unique_id=1632360619]
+unique_name_in_owner = true
+editor_description = "예시 글·그림: 실행하면 스크립트가 바꾼다"
+layout_mode = 0
+offset_left = 66.0
+offset_top = 12.0
+offset_right = 390.0
+offset_bottom = 54.0
+theme_type_variation = &"Strong"
+theme_override_colors/font_color = Color(1, 0.7254902, 0.23529412, 1)
+text = "1600 × 900"
+horizontal_alignment = 1
+
+[node name="Next" type="Button" parent="." unique_id=1422401343]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 387.0
+offset_right = 453.0
+offset_bottom = 54.0
+focus_mode = 0
+mouse_filter = 1
+theme_type_variation = &"SmallButton"
+icon = ExtResource("3_8guc1")
+icon_alignment = 1

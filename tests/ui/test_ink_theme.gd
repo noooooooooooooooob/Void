@@ -34,6 +34,16 @@ func test_pressed_button_moves_its_text_down_with_the_block() -> void:
 	assert_eq(p.get_minimum_size().y, n.get_minimum_size().y, "눌러도 버튼 높이는 그대로")
 
 
+# 큰 글자는 글꼴의 줄이 글자보다 훨씬 높다. 버튼용 글꼴은 그 여백을 줄여서 30도트짜리 버튼도 된다
+func test_big_button_can_be_thirty_dots_high() -> void:
+	for v in [&"", &"LampButton"]:
+		var b := Button.new()
+		b.theme_type_variation = v
+		b.text = "닫기"
+		add_child_autofree(b)
+		assert_lte(b.get_combined_minimum_size().y, 90.0, v)
+
+
 func test_bars_exist() -> void:
 	for v in BARS:
 		assert_eq(THEME.get_type_variation_base(v), &"ProgressBar", v)

@@ -32,9 +32,15 @@ var SCENES: Array[PackedScene] = [
 	preload("res://Scenes/ui/hp_tag/hp_tag.tscn"),
 	preload("res://Scenes/ui/flight/flight.tscn"),
 	preload("res://Scenes/ui/card_view/mini_card.tscn"),
+	preload("res://Scenes/ui/title_screen/title_screen.tscn"),
+	preload("res://Scenes/ui/title_screen/main_menu_item.tscn"),
+	preload("res://Scenes/ui/settings_panel/settings_panel.tscn"),
+	preload("res://Scenes/ui/settings_panel/settings_row.tscn"),
+	preload("res://Scenes/ui/settings_panel/step_pick.tscn"),
+	preload("res://Scenes/ui/settings_panel/level_bar.tscn"),
 ]
 ## 아직 옛 모습이라 나중 작업에서 바꿀 부분 (그 노드와 아래는 보지 않는다)
-const OLD_PARTS := ["SettingsPanel", "Log"]
+const OLD_PARTS := ["Log"]
 
 
 func test_text_and_pictures_are_drawn_pixel_by_pixel():

@@ -3,27 +3,23 @@ UI_COMMON_UNNAMED,이름 없는 항목 대체 글,이름 없음,Unnamed
 UI_COMMON_SETTINGS,설정 버튼·창 제목,설정,Settings
 UI_COMMON_PREPARING,자리만 있는 칸,준비 중,Coming soon
 UI_COMMON_PREPARING_NOTICE,아직 없는 기능 알림,준비 중입니다,Coming soon.
-UI_TITLE_NAME,타이틀 로고 글 (가제),공허 정화자,Void Purifier
-UI_TITLE_WORKING,로고 밑 가제 표시,가제  ·  WORKING TITLE,WORKING TITLE
-UI_TITLE_PRESS_ANY_KEY,타이틀 상태 안내,아무 키나 누르세요,Press any key
 UI_TITLE_MENU_CONTINUE,메인 메뉴,이어하기,Continue
 UI_TITLE_MENU_NEW_GAME,메인 메뉴,새 게임,New Game
 UI_TITLE_MENU_LOAD,메인 메뉴,불러오기,Load
 UI_TITLE_MENU_CREDITS,메인 메뉴,제작진,Credits
 UI_TITLE_MENU_QUIT,메인 메뉴,종료,Quit
-UI_TITLE_SAVE_CAPTION,최근 저장 카드 머리,LAST SAVE  ·  최근 기록,LAST SAVE
-UI_TITLE_SAVE_DAY,최근 저장 카드 날짜 (자리 글),DAY 03  ·  오후,DAY 03  ·  AFTERNOON
-UI_TITLE_SAVE_PENDING,최근 저장 카드 내용,저장 기능 준비 중,Saving is coming soon
-UI_TITLE_HINT,메뉴 아래 키 안내,ENTER  선택      ↑ ↓  이동      ESC  뒤로,ENTER  Select      ↑ ↓  Move      ESC  Back
 UI_SETTINGS_MODE_LABEL,설정 창 줄 이름,화면 모드,Display Mode
 UI_SETTINGS_SIZE_LABEL,설정 창 줄 이름,창 크기,Window Size
-UI_SETTINGS_FLASH_LABEL,설정 창 줄 이름 (번개 등 화면이 번쩍이는 효과),화면 번쩍임,Screen Flashes
+UI_SETTINGS_FLASH_LABEL,설정 창 줄 이름 (번개 등 화면이 번쩍이는 효과),화면 번쩍임,Screen Flash
 UI_SETTINGS_ON,켜기/끄기 선택지,켜기,On
 UI_SETTINGS_OFF,켜기/끄기 선택지,끄기,Off
 UI_SETTINGS_LANGUAGE_LABEL,설정 창 줄 이름 (타이틀만),언어,Language
 UI_SETTINGS_MODE_WINDOW,화면 모드 선택지,창,Windowed
 UI_SETTINGS_MODE_FULLSCREEN,화면 모드 선택지,전체화면,Fullscreen
-UI_SETTINGS_CLOSE,설정 창 닫기 버튼,닫기  ESC,Close  ESC
+UI_SETTINGS_CLOSE,설정 창 닫기 버튼 (ESC 는 그림으로 붙는다),닫기,Close
+UI_SETTINGS_INK_LABEL,설정 창 줄 이름 (화면 가장자리의 먹이 일렁이는 것),먹 움직임,Ink Motion
+UI_SETTINGS_MUSIC_LABEL,설정 창 줄 이름,음악,Music
+UI_SETTINGS_EFFECTS_LABEL,설정 창 줄 이름,효과음,Sounds
 UI_OFFICE_END_DAY,하루 마치기 버튼,하루 마치기,End Day
 UI_OFFICE_END_DAY_SOON,하루 마치기 눌렀을 때 알림,하루 마치기는 준비 중입니다,Ending the day is coming soon.
 UI_OFFICE_FUNDS,자금 HUD 머리,FUNDS · 자금,FUNDS
@@ -325,8 +321,6 @@ UI_HB_CACHE_NOTE,원정,"공허 조각 15개가 남아 있습니다. 연못에�
 UI_HB_SEALED,원정,"봉인됨   ·   결정 1개 필요","Sealed   ·   1 crystal required"
 UI_HB_PRIZE,원정,"승리 보상   ·   공허 조각 %d개와 카드 선택","Victory   ·   %d shards and a card choice"
 UI_HB_CLEAR_ZONE,원정,"정화하면 이 효과가 사라지고 등불을 1칸 회복합니다.","Purify to end this effect and recover 1 lamp."
-UI_HB_MUSIC,원정,"음악","Music"
-UI_HB_EFFECTS,원정,"효과음","Sound effects"
 UI_HB_CHARM,원정,"첫 전리품","First spoils"
 UI_HB_KEEP,원정,"이번 원정에서 일행이 함께 쓸 장신구를 하나 고르세요.","Choose one charm for the crew until you return to the office."
 UI_HB_FEATHER,원정,"바람깃","Wind feather"

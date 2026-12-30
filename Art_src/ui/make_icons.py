@@ -14,9 +14,22 @@ ICONS = {
     'esc': ['###..###..###', '#...#....#...', '#...#....#...', '###..##..#...', '#......#.#...', '#......#.#...', '###.###...###'],
 }
 
+# 큰 버튼 안의 글쇠 딱지: 꽉 찬 네모에서 글자를 도려낸다 (버튼 글자색으로 물들면 글자 자리에 버튼 색이 비친다).
+# 맨 아래 1도트는 비워 둔다: 높이가 홀수 도트라야 버튼 가운데에 놓아도 반 도트씩 어긋나지 않는다
+KEYS = {'key_esc': 'esc'}
+
+
+def key(rows):
+    w = max(map(len, rows)) + 8
+    out = ['#' * w] * 3
+    for row in rows:
+        out.append('####' + ''.join('.' if c == '#' else '#' for c in row.ljust(w - 8, '.')) + '####')
+    return out + ['#' * w] * 2 + ['.' * w]
+
 
 def main():
     out = os.path.join(HERE, '1x', 'icons')
+    ICONS.update({name: key(ICONS[of]) for name, of in KEYS.items()})
     for name, rows in ICONS.items():
         w, h = max(map(len, rows)), len(rows)
         im = Image.new('RGBA', (w, h))

@@ -163,6 +163,14 @@ def pointer():
     im.save(os.path.join(OUT, '..', 'marks', 'row_pointer.png'))
 
 
+def cell(name, fill, edge):
+    """음량 막대의 칸 하나: 12도트 + 사이 2도트. 테마가 옆으로 이어 붙인다"""
+    im, d = canvas(14, 15, 0)
+    box(d, 0, 0, 12, 13, fill)
+    box(d, 0, 13, 12, 2, edge)
+    im.save(os.path.join(OUT, name + '.png'))
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     pointer()
@@ -186,6 +194,9 @@ def main():
     flat('seg', '#24262c', '#3f434d')
     flat('seg_hover', '#24262c', '#3f434d', hover=LAMP, thin=True)
     flat('seg_on', LAMP, LAMP3)
+    cell('level_on', LAMP, LAMP3)
+    cell('level_off', OFF, OFF_EDGE)
+    canvas(1, 1, 0)[0].save(os.path.join(OUT, 'none.png'))  # 빈 그림: 음량 막대의 손잡이를 없앤다
     tag('tag', '#dcc89a', '#a8916a', '#6b4a30')
     tag('tag_hover', '#dcc89a', '#a8916a', '#6b4a30', hover=WHITE, lift=1)
     tag('tag_lamp_hover', '#dcc89a', '#a8916a', '#6b4a30', hover=LAMP, lift=1)
